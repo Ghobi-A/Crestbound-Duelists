@@ -271,21 +271,33 @@ func _draw_status() -> void:
 	var entry := _member()
 	var stats := GameState.member_stats(entry)
 	var x := CONTENT.position.x + 8
-	var y := CONTENT.position.y + 27
-	_text(Vector2(x, y), "%s  ·  %s" % [_role(build), _crest_name(build)], 7)
+	var width := CONTENT.size.x - 16
+	var y := CONTENT.position.y + 26
+	_text(Vector2(x, y), "%s  ·  %s" % [_role(build), _crest_name(build)], 7, UiStyle.TEXT)
+	# Stats: a 3 x 2 grid of cells, label left and value right in one size.
+	var cell := Vector2((width - 8) / 3.0, 12)
 	for i in STAT_ORDER.size():
 		var stat: String = STAT_ORDER[i]
-		var at := Vector2(x + (i % 3) * 72, y + 14 + (i / 3) * 12)
-		_text(at, stat.to_upper(), 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-		_text(at + Vector2(22, 0), str(stats.get(stat, 0)), 7)
+		var box := Rect2(Vector2(x + (i % 3) * (cell.x + 4), y + 6 + (i / 3) * (cell.y + 3)), cell)
+		_page.draw_rect(box, Color(UiStyle.SURFACE_RAISED, 0.7))
+		UiStyle.draw_text(_page, box.position + Vector2(4, 8.5), stat.to_upper(), 6, UiStyle.GOLD, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+		UiStyle.draw_text(_page, box.position + Vector2(0, 8.5), str(stats.get(stat, 0)), 6, UiStyle.TEXT, cell.x - 4, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.SEMIBOLD)
+	# Affinities and the charm: one label column, one value column.
+	var rows_y := y + 44
+	UiStyle.draw_divider(_page, Vector2(x, rows_y - 6), width, Color(UiStyle.GOLD, 0.25), false)
 	var affinity := _affinity(build)
-	_text(Vector2(x, y + 46), "Weak to", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-	_text(Vector2(x + 44, y + 46), ", ".join(affinity.get("weak", [])).capitalize() if not affinity.get("weak", []).is_empty() else "nothing", 7)
-	_text(Vector2(x, y + 58), "Resists", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-	_text(Vector2(x + 44, y + 58), ", ".join(affinity.get("resist", [])).capitalize() if not affinity.get("resist", []).is_empty() else "nothing", 7)
+	var weak: Array = affinity.get("weak", [])
+	var resist: Array = affinity.get("resist", [])
 	var charm := str(entry.get("equipment", ""))
-	_text(Vector2(x, y + 72), "Charm", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-	_text(Vector2(x + 44, y + 72), str(GameData.get_equipment(charm).get("name", charm)) if charm != "" else "none", 7)
+	var lines := [
+		["Weak to", ", ".join(weak).capitalize() if not weak.is_empty() else "Nothing"],
+		["Resists", ", ".join(resist).capitalize() if not resist.is_empty() else "Nothing"],
+		["Charm", str(GameData.get_equipment(charm).get("name", charm)) if charm != "" else "None equipped"],
+	]
+	for i in lines.size():
+		var at := Vector2(x, rows_y + 4 + i * 11)
+		UiStyle.draw_text(_page, at, str(lines[i][0]), 6, UiStyle.GOLD, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+		UiStyle.draw_text(_page, at + Vector2(48, 0), str(lines[i][1]), 6, UiStyle.TEXT, width - 48, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.REGULAR)
 
 
 func _draw_abilities() -> void:
