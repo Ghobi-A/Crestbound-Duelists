@@ -42,7 +42,7 @@ window/stretch/scale_mode="integer"
 ; than per-Label so every Control and every
 ; draw_string(get_theme_default_font(), ...) picks it up. Note: running
 ; Godot's importer rewrites this file and strips these comments.
-theme/custom_font="res://assets/ui/fonts/IBMPlexMono-Regular.ttf"
+theme/custom_font="res://assets/ui/fonts/IBMPlexSans-Regular.ttf"
 
 [input]
 

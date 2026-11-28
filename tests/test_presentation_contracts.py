@@ -112,10 +112,10 @@ def test_ui_uses_the_licensed_vector_face_at_a_readable_size() -> None:
     theme overrides must respect the same floor.
     """
     project = (GAME / "project.godot").read_text(encoding="utf-8")
-    assert 'theme/custom_font="res://assets/ui/fonts/IBMPlexMono-Regular.ttf"' in project
+    assert 'theme/custom_font="res://assets/ui/fonts/IBMPlexSans-Regular.ttf"' in project
     assert (GAME / "assets/ui/fonts/OFL.txt").read_text(encoding="utf-8").startswith("Copyright")
     for weight in ("Regular", "Medium", "SemiBold"):
-        imported = (GAME / f"assets/ui/fonts/IBMPlexMono-{weight}.ttf.import").read_text(encoding="utf-8")
+        imported = (GAME / f"assets/ui/fonts/IBMPlexSans-{weight}.ttf.import").read_text(encoding="utf-8")
         assert "multichannel_signed_distance_field=true" in imported
     # Serif display faces (titles, commands) are OFL and also MSDF.
     for face in ("Cinzel", "EBGaramond"):

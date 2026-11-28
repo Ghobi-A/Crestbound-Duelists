@@ -36,7 +36,7 @@ const TITLE_SIZE := 7
 const REGULAR := "Regular"
 const MEDIUM := "Medium"
 const SEMIBOLD := "SemiBold"
-const FONT_PATH := "res://assets/ui/fonts/IBMPlexMono-%s.ttf"
+const FONT_PATH := "res://assets/ui/fonts/IBMPlexSans-%s.ttf"
 # Display faces (OFL, variable weight): Cinzel's inscriptional capitals for
 # titles and place names, EB Garamond for command lists. They pass through
 # the same `weight` argument as Plex so every draw helper can use them.

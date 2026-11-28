@@ -22,8 +22,11 @@ art-direction reference: deep navy glass panels, gold hairline frames
 with small corner brackets and star-cross ornaments, and letter-spaced
 capitals for titles.
 
-- **Type.** IBM Plex Mono (SIL OFL, `game/assets/ui/fonts/OFL.txt`) in
-  Regular, Medium and SemiBold, imported as MSDF so it stays sharp at
+- **Type.** IBM Plex Sans (SIL OFL, `game/assets/ui/fonts/OFL.txt`; IBM's
+  `@ibm/plex-sans` 2.0.0, converted from WOFF) for body copy and numbers, in
+  Regular, Medium and SemiBold, with Cinzel for titles and EB Garamond for
+  command lists. Monospace (Plex Mono) is retired from the interface: it
+  read as unfinished mixed with the serif faces. Plex Sans is imported as MSDF so it stays sharp at
   every integer output scale. Body copy is 5 logical px (10 physical px
   at 640x360, 20-30 at 720p-1080p); `UiStyle.MIN_FONT_SIZE` is the floor
   and every helper clamps to it. Spaced capitals use fractional
