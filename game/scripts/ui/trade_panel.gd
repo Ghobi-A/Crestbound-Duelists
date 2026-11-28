@@ -4,9 +4,10 @@ class_name TradePanel
 
 signal closed
 
-const PANEL_RECT := Rect2(49, 25, 222, 129)
-const LIST_TOP := 60.0
+const PANEL_RECT := Rect2(49, 18, 222, 144)
+const LIST_TOP := 35.0     # panel-relative, under the heading's divider
 const ROW_HEIGHT := 13.0
+const VISIBLE_ROWS := 4    # the list scrolls past this; the description sits below it
 
 var active := false
 var shopping := false
@@ -17,6 +18,10 @@ var _scrim: ColorRect
 var _heading: Label
 var _funds: Label
 var _rows: Array[Label] = []
+var _prices: Array[Label] = []
+var _owned: Array[Label] = []
+var _scroll := 0
+var _hints: HintBar
 var _band: UiDecor
 var _description: Label
 var _party: Label
@@ -35,15 +40,25 @@ func _ready() -> void:
 	_heading = UiStyle.make_label(_panel, Rect2(9, 7, 146, 10), "", 7, UiStyle.GOLD_BRIGHT, UiStyle.SEMIBOLD, 1)
 	_funds = UiStyle.make_label(_panel, Rect2(157, 8, 56, 9), "", 5, UiStyle.TEXT_DIM, UiStyle.MEDIUM)
 	_funds.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_band = UiDecor.create("selection", Rect2(8, LIST_TOP - PANEL_RECT.position.y - 2, 205, ROW_HEIGHT))
+	_band = UiDecor.create("selection", Rect2(8, LIST_TOP - 2, 205, ROW_HEIGHT))
 	_panel.add_child(_band)
-	for i in 4:
-		_rows.append(UiStyle.make_label(_panel, Rect2(16, LIST_TOP - PANEL_RECT.position.y + i * ROW_HEIGHT, 194, 10), "", 6, UiStyle.TEXT, UiStyle.MEDIUM))
-	_description = UiStyle.make_label(_panel, Rect2(10, 73, 202, 14), "", 5, UiStyle.TEXT_DIM)
+	# Name, price and stock in aligned columns, one row each.
+	for i in VISIBLE_ROWS:
+		var y := LIST_TOP + i * ROW_HEIGHT
+		_rows.append(UiStyle.make_label(_panel, Rect2(16, y, 118, 10), "", 6, UiStyle.TEXT, UiStyle.MEDIUM))
+		var price := UiStyle.make_label(_panel, Rect2(134, y, 34, 10), "", 6, UiStyle.TEXT, UiStyle.MEDIUM)
+		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_prices.append(price)
+		var owned := UiStyle.make_label(_panel, Rect2(170, y, 38, 10), "", 5, UiStyle.TEXT_DIM, UiStyle.MEDIUM)
+		owned.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_owned.append(owned)
+	var below := LIST_TOP + VISIBLE_ROWS * ROW_HEIGHT + 3
+	_panel.add_child(UiDecor.create("rule", Rect2(10, below - 2, 202, 1)))
+	_description = UiStyle.make_label(_panel, Rect2(10, below + 1, 202, 16), "", 5, UiStyle.TEXT_DIM)
 	_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_party = UiStyle.make_label(_panel, Rect2(10, 91, 202, 8), "", 5, UiStyle.GOLD_BRIGHT)
-	_message = UiStyle.make_label(_panel, Rect2(10, 104, 202, 16), "", 5, UiStyle.TEXT_DIM)
-	_message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_party = UiStyle.make_label(_panel, Rect2(10, below + 19, 202, 8), "", 5, UiStyle.GOLD_BRIGHT)
+	_message = UiStyle.make_label(_panel, Rect2(10, below + 29, 202, 9), "", 5, UiStyle.TEXT)
+	_hints = HintBar.create(_panel, Rect2(8, PANEL_RECT.size.y - 13, 206, 10), [])
 	visible = false
 
 func open(as_shop: bool) -> void:
@@ -51,7 +66,11 @@ func open(as_shop: bool) -> void:
 	_items = ItemCatalog.all()
 	cursor = 0
 	target = 0
-	_message.text = "Z buy · X leave" if shopping else "Left/Right choose Duelist · Z use · X leave"
+	_message.text = ""
+	_scroll = 0
+	# Prompts name the buttons on the device in hand (HintBar), never fixed keys.
+	_hints.set_items([["move_v", "Choose"], ["interact", "Buy"], ["cancel", "Leave"]] if shopping
+		else [["move_v", "Choose"], ["move_h", "Duelist"], ["interact", "Use"], ["cancel", "Leave"]])
 	active = true
 	visible = true
 	_refresh()
@@ -64,14 +83,25 @@ func close() -> void:
 func _refresh() -> void:
 	_heading.text = "GELL'S GOODS" if shopping else "FIELD BAG"
 	_funds.text = "%d CROWNS" % GameState.crowns
-	_band.position.y = LIST_TOP - PANEL_RECT.position.y - 2 + cursor * ROW_HEIGHT
+	# Scroll so the cursor's row is always in view.
+	_scroll = clampi(_scroll, cursor - VISIBLE_ROWS + 1, cursor)
+	_scroll = clampi(_scroll, 0, maxi(0, _items.size() - VISIBLE_ROWS))
+	_band.position.y = LIST_TOP - 2 + (cursor - _scroll) * ROW_HEIGHT
 	for i in _rows.size():
-		_rows[i].visible = i < _items.size()
-		if i < _items.size():
-			var item: Dictionary = _items[i]
+		var index := _scroll + i
+		var shown := index < _items.size()
+		_rows[i].visible = shown
+		_prices[i].visible = shown and shopping
+		_owned[i].visible = shown
+		if shown:
+			var item: Dictionary = _items[index]
 			var id := str(item.id)
-			_rows[i].text = "%s   %d C   OWN %d" % [str(item.name), int(item.price), int(GameState.inventory.get(id, 0))] if shopping else "%s   x%d" % [str(item.name), int(GameState.inventory.get(id, 0))]
-			_rows[i].add_theme_color_override("font_color", UiStyle.GOLD_BRIGHT if i == cursor else UiStyle.TEXT)
+			_rows[i].text = str(item.name)
+			_prices[i].text = "%d C" % int(item.price)
+			_owned[i].text = ("OWN %d" if shopping else "x%d") % int(GameState.inventory.get(id, 0))
+			var colour := UiStyle.GOLD_BRIGHT if index == cursor else UiStyle.TEXT
+			_rows[i].add_theme_color_override("font_color", colour)
+			_prices[i].add_theme_color_override("font_color", colour)
 	if _items.is_empty():
 		_description.text = "No supplies available."
 	else:
