@@ -20,6 +20,8 @@ ALIASES = {
     "senna": ["townsfolk/elder_woman", "elder_woman", "senna"],
     "stranger": ["townsfolk/hooded_stranger", "hooded_stranger", "stranger"],
     "ferris": ["townsfolk/torch_bearer", "torch_bearer", "ferris"],
+    # Hale walks the map on Kai's proportions; his battle figure stays separate.
+    "hale": ["hale"],
 }
 MAX_ROW_GAP = 4  # empty rows that separate a spark from the body
 

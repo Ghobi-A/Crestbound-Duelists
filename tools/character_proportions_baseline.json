@@ -23,6 +23,10 @@
     "head_ratio": 0.295,
     "width_ratio": 0.59
   },
+  "hale": {
+    "head_ratio": 0.272,
+    "width_ratio": 0.641
+  },
   "hexbound_adept": {
     "head_ratio": 0.273,
     "width_ratio": 0.636
@@ -32,32 +36,32 @@
     "width_ratio": 0.585
   },
   "kai_assassin": {
-    "head_ratio": 0.304,
-    "width_ratio": 0.581
+    "head_ratio": 0.292,
+    "width_ratio": 0.585
   },
   "kai_guardian": {
-    "head_ratio": 0.241,
-    "width_ratio": 0.751
+    "head_ratio": 0.292,
+    "width_ratio": 0.632
   },
   "kai_mage": {
-    "head_ratio": 0.273,
-    "width_ratio": 0.712
+    "head_ratio": 0.302,
+    "width_ratio": 0.689
   },
   "kai_neutral": {
-    "head_ratio": 0.281,
-    "width_ratio": 0.665
+    "head_ratio": 0.302,
+    "width_ratio": 0.585
   },
   "kai_sorcerer": {
-    "head_ratio": 0.281,
-    "width_ratio": 0.704
+    "head_ratio": 0.292,
+    "width_ratio": 0.604
   },
   "kai_unbonded": {
     "head_ratio": 0.302,
     "width_ratio": 0.585
   },
   "kai_warrior": {
-    "head_ratio": 0.281,
-    "width_ratio": 0.627
+    "head_ratio": 0.292,
+    "width_ratio": 0.604
   },
   "lena": {
     "head_ratio": 0.327,
@@ -74,10 +78,6 @@
   "record:assessor": {
     "head_ratio": 0.388,
     "width_ratio": 1.041
-  },
-  "record:hale": {
-    "head_ratio": 0.332,
-    "width_ratio": 0.898
   },
   "record:route01_challenger": {
     "head_ratio": 0.293,
