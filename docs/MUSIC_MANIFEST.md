@@ -56,7 +56,11 @@ that loops cleanly and sits under dialogue.
 > Tense orchestral battle music for fighting ghostly light creatures in a sunken stone temple. Driving low ostinato strings, taiko and frame drums, sharp col legno hits, a wordless choir answering in short phrases, glassy synth shimmer for the Riven light. Urgent but restrained, room for sound effects. 120 BPM, E minor, seamless loop.
 
 **`greymaw_boss`: the optional wolf boss, loops, about 2:15.**
-> Folk-orchestral boss battle against an ancient giant wolf in a forest hollow at dusk. Pounding low drums like a heartbeat, snarling cellos and basses, a mournful fiddle and whistle carrying a village-legend melody, horn calls that feel like a howl, and a rising choir at the climax. Wild and primal, earthy rather than magical. 132 BPM, A minor, seamless loop.
+> Dark Slavic pagan folk boss battle soundtrack for Greymaw, an ancient monstrous wolf lurking beneath the forests of Greymere. Ferocious female white singing, raw wordless folk chants, ritualistic cries and animalistic vocalisations. Relentless galloping saz ostinatos, abrasive kemenche, frantic fiddle melodies, bowed lyre and haunting hurdy-gurdy drones. Thunderous davul drums and irregular, syncopated percussion resembling a racing heartbeat. Dissonant modal melodies, descending chromatic phrases and a recurring ominous four-note motif representing Greymaw. Ancient woodland folklore, desperate survival, blood and earth. Wild, sinister, visceral and unrelenting. Authentic acoustic folk instrumentation with restrained orchestral backing. 132 BPM, A minor with Phrygian inflections. Immediate combat intensity, escalating rhythmic complexity, seamless RPG boss battle loop. No heroic fanfare, modern synthesisers or Hollywood trailer orchestration.
+
+Working title: *Greymaw — The Hollow's Hunger*.
+
+Optional future musical variations (not implemented): mournful fiddle motif on approach, silence and a drum strike on reveal, intensified percussion below 30% HP, and a sorrowful motif on defeat.
 
 **`choir_boss`: the climax, loops, about 2:30.**
 > Epic choral orchestral final-boss music for the opening chapter of a fantasy RPG: an ancient containment rite turned hostile, a ring of singing stone statues. Massive wordless choir in Latin-like syllables, pipe organ, full brass, relentless string ostinato and war drums. A bell tolls on the downbeats, and there is a fragile solo-soprano bridge before the final surge. Grand, sacred and threatening. 140 BPM, C minor, seamless loop.
