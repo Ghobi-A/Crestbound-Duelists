@@ -46,18 +46,20 @@ func _draw() -> void:
 		var key := str(ROWS[i][0])
 		var band := Rect2(2, i * PITCH, size.x - 4, PITCH - 2)
 		var selected := active and i == row
+		var value_end := band.end.x - 6.0
+		var track_x := band.position.x + band.size.x * 0.48
 		if selected:
 			UiStyle.draw_selection_band(self, band)
 		UiStyle.draw_text(self, band.position + Vector2(5, 9), str(ROWS[i][1]), 7,
-			UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
+			UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 		if key == "graphics":
-			UiStyle.draw_text(self, band.position + Vector2(110, 9), GraphicsSettings.preset().capitalize(), 7,
-				UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
+			UiStyle.draw_text(self, Vector2(value_end - 58, band.position.y + 9), GraphicsSettings.preset().capitalize(), 7,
+				UiStyle.TEXT, 58, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
 		else:
 			var level := AudioSettings.level(key)
-			UiStyle.draw_bar(self, Rect2(band.position.x + 110, band.position.y + 4, 80, 4),
+			UiStyle.draw_bar(self, Rect2(track_x, band.position.y + 4, value_end - track_x - 17, 4),
 				float(level) / AudioSettings.MAX_LEVEL, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
-			UiStyle.draw_text(self, band.position + Vector2(196, 9), str(level), 7, UiStyle.TEXT, 20,
+			UiStyle.draw_text(self, Vector2(value_end - 14, band.position.y + 9), str(level), 7, UiStyle.TEXT, 14,
 				HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
 	if note != "":
 		UiStyle.draw_text(self, Vector2(6, ROWS.size() * PITCH + 8), note, 6, UiStyle.GOLD, size.x - 12,

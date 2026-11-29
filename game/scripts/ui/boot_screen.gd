@@ -36,6 +36,7 @@ var _body_panel: UiPanel
 var _menu_rows: Array[Label] = []
 var _menu_band: UiDecor
 var _class_heading: Label
+var _class_prompt: Label
 var _settings: SettingsPanel
 
 # Menu row geometry, shared by the labels and the selection band drawn
@@ -86,7 +87,7 @@ func _build_ui() -> void:
 	_menu_band.visible = false
 	add_child(_menu_band)
 
-	_title_label = _make_label(Vector2(0, 18), 18, UiStyle.GOLD_BRIGHT, UiStyle.SEMIBOLD, 3)
+	_title_label = _make_label(Vector2(0, 18), 18, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY, 2)
 	_title_label.text = "CRESTBOUND"
 	_title_label.visible = true
 	_subtitle_label = _make_label(Vector2(0, 49), 6, UiStyle.TEXT_DIM, UiStyle.MEDIUM)
@@ -107,7 +108,8 @@ func _build_ui() -> void:
 	_hints = HintBar.create(self, Rect2(0, 162, 320, 12), [])
 	_error_label = _make_label(Vector2(0, 80), 6, PlaceholderPalette.TEXT_DANGER)
 
-	_class_heading = UiStyle.make_label(self, Rect2(30, 76, 190, 15), "", 10, UiStyle.GOLD_BRIGHT, UiStyle.SEMIBOLD)
+	_class_prompt = UiStyle.make_label(self, Rect2(30, 63, 190, 10), "Choose your class", 7, UiStyle.TEXT_DIM, UiStyle.MEDIUM)
+	_class_heading = UiStyle.make_label(self, Rect2(30, 76, 190, 17), "", 12, UiStyle.GOLD_BRIGHT, UiStyle.SEMIBOLD)
 	_settings = SettingsPanel.new()
 	_settings.position = Vector2(48, 64)
 	_settings.size = Vector2(224, 96)
@@ -149,6 +151,7 @@ func _position_menu_band() -> void:
 func _refresh() -> void:
 	_position_menu_band()
 	_class_heading.visible = _screen == Screen.CLASS_SELECT
+	_class_prompt.visible = _class_heading.visible
 	_settings.visible = _screen == Screen.SETTINGS
 	_settings.queue_redraw()
 	if _screen != Screen.MENU:
@@ -156,6 +159,8 @@ func _refresh() -> void:
 			row.visible = false
 	_detail_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_detail_label.size.x = 260
+	_detail_label.add_theme_font_size_override("font_size", 6)
+	_detail_label.add_theme_color_override("font_color", UiStyle.TEXT_DIM)
 	match _screen:
 		Screen.MENU:
 			# The panel hugs however many options this run offers.
@@ -190,7 +195,9 @@ func _refresh() -> void:
 			var record := GameData.get_class_record(class_id)
 			var crest_id: String = GameState.DEFAULT_CREST_BY_CLASS.get(class_id, "")
 			var crest := GameData.get_crest(crest_id)
-			_list_label.text = "Choose your class"
+			_list_label.text = ""
+			_detail_label.add_theme_font_size_override("font_size", 7)
+			_detail_label.add_theme_color_override("font_color", UiStyle.TEXT)
 			_class_heading.text = "‹  %s  ›" % record.get("name", class_id)
 			var stats: Dictionary = record.get("base_stats", {})
 			_detail_label.text = (

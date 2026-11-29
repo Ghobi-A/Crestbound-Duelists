@@ -38,7 +38,7 @@ func _set_pad(value: bool) -> void:
 
 
 func _touch_pad_shown() -> bool:
-	## The shell shows its pad before the game takes input, so one look is enough.
+	## The shell publishes its input mode before the game starts.
 	if not _touch_checked:
 		_touch_checked = true
 		# Compared as text: the bridge hands a JavaScript boolean back as an int.
@@ -53,4 +53,4 @@ func touch_pad() -> bool:
 
 func cap(action: String) -> String:
 	## The letter on the key cap for an action ("Z" or "A" for interact).
-	return str((PAD if using_pad else KEYBOARD).get(action, ""))
+	return str((PAD if using_pad or _touch_pad_shown() else KEYBOARD).get(action, ""))

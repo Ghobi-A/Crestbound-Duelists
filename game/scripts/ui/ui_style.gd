@@ -6,7 +6,7 @@ extends RefCounted
 ## exploration HUD, dialogue, party setup, battle HUD and results read as
 ## one designed system. The look is "moonlit ledger": deep navy glass
 ## panels, gold hairline frames with small star-cross ornaments, a
-## letter-spaced monospace face (IBM Plex Mono, OFL) for values and body
+## sans-serif face (IBM Plex Sans, OFL) for values and body
 ## copy, and serif display faces (Cinzel, EB Garamond; OFL) for titles and
 ## commands. All are vector faces, crisp at every integer output scale.
 ##
@@ -25,7 +25,7 @@ const NEUTRAL := "neutral"
 const HAIR := 0.5
 const CORNER_LENGTH := 4
 
-# Body copy size. Plex Mono is a vector face, so the old bitmap-font
+# Body copy size. Plex Sans is a vector face, so the old bitmap-font
 # floor of 8px no longer applies; 5px is 10 physical px at 640x360 and
 # 20-30px at 720p-1080p. Nothing smaller than MIN_FONT_SIZE is allowed.
 const FONT_SIZE := 5
@@ -80,7 +80,7 @@ static func accent_color(role: String) -> Color:
 
 
 static func font(weight := REGULAR, spacing := 0) -> Font:
-	## Plex Mono in a weight. `spacing` (whole font px) is only for Labels;
+	## Plex Sans in a weight. `spacing` (whole font px) is only for Labels;
 	## drawn text uses fractional tracking in draw_text instead.
 	var key := "%s/%d" % [weight, spacing]
 	if _fonts.has(key):
@@ -173,18 +173,14 @@ static func draw_frame(canvas: CanvasItem, rect: Rect2, colour: Color, width := 
 
 
 static func draw_panel(canvas: CanvasItem, rect: Rect2, role := NEUTRAL, ornate := true) -> void:
-	## Navy glass with a gold (or role) hairline, a faint inner frame and,
-	## when ornate, small bracket marks at each corner.
+	## Quiet surfaces keep the field art visible and reserve gold for focus.
 	var accent := accent_color(role)
-	canvas.draw_rect(rect, SURFACE_OUTER)
-	canvas.draw_rect(rect.grow(-1.5), SURFACE_INNER)
-	# Soft top light: the panel reads as raised glass rather than a flat box.
-	canvas.draw_rect(Rect2(rect.position + Vector2(1.5, 1.5), Vector2(rect.size.x - 3, 2)), Color(1, 1, 1, 0.025))
-	draw_frame(canvas, rect, accent.darkened(0.35))
-	draw_frame(canvas, rect.grow(-1.5), Color(accent, 0.16))
+	canvas.draw_rect(Rect2(rect.position + Vector2(0, 1), rect.size), Color(0, 0, 0, 0.3))
+	canvas.draw_rect(rect, SURFACE_INNER)
+	draw_frame(canvas, rect, Color(accent, 0.55 if ornate else 0.32))
+	canvas.draw_rect(Rect2(rect.position, Vector2(rect.size.x, HAIR)), Color(accent, 0.82 if ornate else 0.42))
 	if ornate:
-		draw_corner_marks(canvas, rect, accent)
-
+		draw_corner_marks(canvas, rect, Color(accent, 0.75))
 
 static func draw_corner_marks(canvas: CanvasItem, rect: Rect2, colour: Color) -> void:
 	## Short brackets at each corner, drawn just inside the frame.
@@ -259,13 +255,11 @@ static func draw_key_cap(canvas: CanvasItem, at: Vector2, key: String, label: St
 
 
 static func draw_selection_band(canvas: CanvasItem, rect: Rect2, role := COMMAND) -> void:
-	## The selected list row: a warm raised fill inside a bright hairline
-	## frame, with a solid pointer to its left so a still frame reads.
+	## An accent edge and a tinted surface mark keyboard and pad focus.
 	var accent := accent_color(role)
-	canvas.draw_rect(rect, Color(accent, 0.13))
-	draw_frame(canvas, rect, accent.lightened(0.15))
+	canvas.draw_rect(rect, Color(accent, 0.16))
+	canvas.draw_rect(Rect2(rect.position, Vector2(1, rect.size.y)), accent.lightened(0.18))
 	draw_pointer(canvas, Vector2(rect.position.x - 1.2, rect.position.y + rect.size.y / 2.0), accent.lightened(0.2))
-
 
 static func draw_pointer(canvas: CanvasItem, tip: Vector2, colour := GOLD_BRIGHT, size := 2.4) -> void:
 	## Right-pointing triangle whose tip sits at `tip`.

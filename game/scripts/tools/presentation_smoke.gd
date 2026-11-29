@@ -136,13 +136,13 @@ func check_story_dialogue() -> void:
 	check(box._stage.has_figure(StoryStage.player_key()), "Kai missing from story stage")
 	check(box._stage.figure_x(StoryStage.player_key()) < 160.0 and box._stage.figure_x("elara") > 160.0, "Story eyelines not opposed")
 	check(box.revealing and box._text_label.visible_characters < box._text_label.get_total_character_count(), "Line did not reveal gradually")
-	check(not box._advance_chevron.visible, "Continue cue shown before the line finished")
+	check(not box._advance_hint.visible, "Continue cue shown before the line finished")
 	# Confirm (Z) completes the reveal and stays on the line.
 	var at := [box._entry_index, box._line_index, box._page_index]
 	await press(key_event(KEY_Z))
 	check(not box.revealing and box._text_label.visible_characters == -1, "Confirm did not complete the reveal")
 	check([box._entry_index, box._line_index, box._page_index] == at, "First confirm skipped the line")
-	check(box._advance_chevron.visible, "Continue cue missing after reveal")
+	check(box._advance_hint.visible, "Continue cue missing after reveal")
 	# The next press advances; a controller A press behaves the same.
 	await press(pad_event(JOY_BUTTON_A))
 	check([box._entry_index, box._line_index, box._page_index] != at and box.revealing, "Second confirm did not advance")
@@ -377,6 +377,15 @@ func check_battle_flow(force_defeat: bool) -> void:
 	print("BATTLE_SMOKE_RESULT: force_defeat=%s victory=%s defeat=%s" % [force_defeat, scene.runtime.victory(), scene.runtime.defeat()])
 	check(scene.runtime.defeat() if force_defeat else scene.runtime.victory(), "Unexpected battle result")
 	check(scene.result_presentation != null, "Result presentation missing")
+	if force_defeat and scene.result_presentation != null:
+		var result: ResultPresentation = scene.result_presentation
+		check(result._choice_labels.size() == 2, "Defeat retry choices missing")
+		if result._choice_labels.size() == 2:
+			var first := result._choice_labels[0].get_rect()
+			var second := result._choice_labels[1].get_rect()
+			check(first.end.y < second.position.y, "Defeat retry choices overlap")
+			await press(pad_event(JOY_BUTTON_DPAD_DOWN))
+			check(result._selection.position.y == second.position.y, "Defeat focus did not move to Give up")
 	Engine.time_scale = 1
 	scene.queue_free()
 	await get_tree().process_frame

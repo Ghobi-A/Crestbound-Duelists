@@ -2,26 +2,29 @@ extends Control
 class_name ActionMenu
 ## The per-Duelist action list: Basic / Signature / Gambit / Brace.
 ## A heading names the commanded Duelist; rows show cooldowns and
-## Hex blocks. BattleHud renders the focused entry's description. The
+## Hex blocks. The focused entry's details sit directly below the choices. The
 ## controller drives cursor movement.
-
-signal cursor_moved
 
 var _refuse_shake: Tween
 var _rest_x := 0.0
 
-const WIDTH := 76.0
+const WIDTH := 105.0
 const BANNER_HEIGHT := 9.0
-const ROW_PITCH := 8.5
+const ROW_PITCH := 9.0
+const TOUCH_WIDTH := 112.0
+const TOUCH_ROW_PITCH := 10.0
 
 var entries: Array = []   # {label, kind, move, enabled, note, description}
 var cursor := 0
 var _heading := ""
+var _width := WIDTH
+var _pitch := ROW_PITCH
+var _body_size := 6
+var _details := PackedStringArray()
 
 
 func _init() -> void:
-	size = Vector2(WIDTH, BANNER_HEIGHT + ROW_PITCH * 4 + 3)
-	custom_minimum_size = size
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}) -> void:
@@ -70,9 +73,8 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 		entries.append({"label": "Flee", "kind": "flee", "move": {}, "enabled": true, "note": "", "description": "Withdraw safely.\nKeep damage. No victory or rewards."})
 	cursor = 0
 	_ensure_valid_cursor(1)
-	size.y = BANNER_HEIGHT + ROW_PITCH * entries.size() + 3
 	_heading = unit.display_name
-	queue_redraw()
+	_refresh_layout()
 
 
 static func usable_items(inventory: Dictionary) -> Array:
@@ -96,9 +98,7 @@ func build_items(_unit: BattleUnit, inventory: Dictionary) -> void:
 	entries.append({"label": "Back", "kind": "back", "move": {}, "enabled": true, "note": "", "description": "Return to commands."})
 	_heading = "Items"
 	cursor = 0
-	size.y = BANNER_HEIGHT + ROW_PITCH * entries.size() + 3
-	queue_redraw()
-	cursor_moved.emit()
+	_refresh_layout()
 
 
 func _describe_move(unit: BattleUnit, move: Dictionary) -> String:
@@ -135,8 +135,23 @@ func move_cursor(delta: int) -> void:
 	# Unavailable commands can be focused, so the player can read why; only
 	# the opening position skips them (see build_for).
 	cursor = wrapi(cursor + delta, 0, entries.size())
+	_refresh_layout()
+
+
+func _refresh_layout() -> void:
+	var touch := InputDevice.touch_pad()
+	_width = TOUCH_WIDTH if touch else WIDTH
+	_pitch = TOUCH_ROW_PITCH if touch else ROW_PITCH
+	_body_size = 7 if touch else 6
+	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 5.0
+	var detail_pitch := _body_size + 1
+	_details = UiStyle.wrap(str(current_entry().description), _width - 14.0, _body_size)
+	var line_budget := maxi(1, floori((140.0 - position.y - footer_y - 13.0) / detail_pitch))
+	if _details.size() > line_budget:
+		_details.resize(line_budget)
+		_details[line_budget - 1] += "…"
+	size = Vector2(_width, footer_y + 13.0 + detail_pitch * _details.size())
 	queue_redraw()
-	cursor_moved.emit()
 
 
 func _ensure_valid_cursor(direction: int) -> void:
@@ -164,19 +179,20 @@ func current_entry() -> Dictionary:
 
 
 func _draw() -> void:
+	if entries.is_empty():
+		return
 	# Framed column: a heading followed by commands; the focused row is lit
 	# gold with a pointer.
 	var frame := Rect2(Vector2.ZERO, size)
-	UiStyle.draw_glow_frame(self, frame, Color("c8d4ff"), 2.0, 0.12)
 	UiStyle.draw_panel(self, frame, UiStyle.NEUTRAL, false)
-	draw_rect(Rect2(1, 1, WIDTH - 2, BANNER_HEIGHT - 1), Color(0.05, 0.06, 0.1, 0.95))
-	draw_rect(Rect2(1, BANNER_HEIGHT, WIDTH - 2, UiStyle.HAIR), Color(UiStyle.GOLD, 0.5))
-	UiStyle.draw_text(self, Vector2(5, 7), _heading, 6, UiStyle.TEXT, WIDTH - 10, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
+	draw_rect(Rect2(1, 1, _width - 2, BANNER_HEIGHT - 1), Color(0.05, 0.06, 0.1, 0.95))
+	draw_rect(Rect2(1, BANNER_HEIGHT, _width - 2, UiStyle.HAIR), Color(UiStyle.GOLD, 0.5))
+	UiStyle.draw_text(self, Vector2(5, 7), _heading, 6, UiStyle.TEXT, _width - 10, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
 	for i in entries.size():
 		var entry: Dictionary = entries[i]
-		var row := Rect2(4, BANNER_HEIGHT + 1.5 + i * ROW_PITCH, WIDTH - 7, ROW_PITCH - 1)
+		var row := Rect2(4, BANNER_HEIGHT + 1.5 + i * _pitch, _width - 7, _pitch - 1)
 		if i == cursor and entry.enabled:
-			UiStyle.draw_gilded_band(self, row)
+			UiStyle.draw_selection_band(self, row)
 		elif i == cursor:
 			# Focused but unavailable: a muted frame, never the gold band.
 			draw_rect(row, Color(1, 1, 1, 0.04))
@@ -198,5 +214,10 @@ func _draw() -> void:
 			note_width = UiStyle.text_width(entry.note, 5) + 2.0
 			UiStyle.draw_text(self, Vector2(text_x, row.position.y + 5.4), entry.note, 5, UiStyle.TEXT_DIM,
 				row.end.x - text_x - 1.5, HORIZONTAL_ALIGNMENT_RIGHT)
-		UiStyle.draw_text(self, Vector2(text_x, row.position.y + 5.9), str(entry.label), 6, colour,
-			row.end.x - text_x - 1.5 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
+		UiStyle.draw_text(self, Vector2(text_x, row.position.y + 5.9), str(entry.label), _body_size, colour,
+			row.end.x - text_x - 1.5 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 5.0
+	UiStyle.draw_divider(self, Vector2(5, footer_y), _width - 10, UiStyle.GOLD, false)
+	UiStyle.draw_text(self, Vector2(7, footer_y + 9), str(current_entry().label), _body_size, UiStyle.TEXT, _width - 14, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
+	for i in _details.size():
+		UiStyle.draw_text(self, Vector2(7, footer_y + 10 + (i + 1) * (_body_size + 1)), _details[i], _body_size, UiStyle.TEXT_DIM, _width - 14)

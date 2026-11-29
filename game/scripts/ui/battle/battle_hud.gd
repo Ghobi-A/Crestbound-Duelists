@@ -3,11 +3,12 @@ class_name BattleHud
 ## Battle UI composition over a full-bleed battlefield: a turn-order rail
 ## of portrait diamonds (top left), the encounter title box and command
 ## list (top right), a caption for resolution messages, and floating party
-## cards (built for 1-3 units) beside the description / target panel.
+## cards built for 1–3 units. The target estimate appears above the deck.
 
-const CARD_AREA := Rect2(6, 0, 186, 31)
-const MENU_POS := Vector2(240, 25)
-const INFO_RECT := Rect2(198, 0, 116, 31)
+const CARD_AREA := Rect2(40, 0, 240, 31)
+const MENU_TOP := 25.0
+const INFO_RECT := Rect2(202, -31, 112, 29)
+const TOUCH_CARD_AREA := Rect2(6, 0, 308, 31)
 const RAIL := Rect2(6, 3, 222, 26)
 const CONTROLS := ""
 
@@ -18,6 +19,7 @@ var _chrome: BattleChrome
 var _message_label: Label
 var _message_plate: ColorRect
 var _info_label: Label
+var _card_area := CARD_AREA
 var _info_panel: UiPanel
 var _rows: Dictionary = {}   # BattleUnit -> UnitStatusPanel
 var _tokens: Dictionary = {} # BattleUnit -> TurnToken
@@ -31,6 +33,8 @@ var _subphase := ""
 
 func _ready() -> void:
 	layer = 5
+	if InputDevice.touch_pad():
+		_card_area = TOUCH_CARD_AREA
 	_chrome = BattleChrome.new()
 	add_child(_chrome)
 
@@ -53,17 +57,16 @@ func _ready() -> void:
 	add_child(bottom)
 
 	_rows_container = HBoxContainer.new()
-	_rows_container.position = CARD_AREA.position
+	_rows_container.position = _card_area.position
 	_rows_container.add_theme_constant_override("separation", 3)
 	bottom.add_child(_rows_container)
 
 	action_menu = ActionMenu.new()
-	action_menu.position = MENU_POS
+	action_menu.position.y = MENU_TOP
 	action_menu.visible = false
 	add_child(action_menu)
 
-	# The focused command's description, or the target estimate in violet,
-	# share one panel beside the party cards so layout never shifts.
+	# Target estimates stay above the party deck and clear of the footer.
 	_info_panel = UiPanel.create(INFO_RECT.position, INFO_RECT.size, UiStyle.TARGET)
 	_info_panel.visible = false
 	bottom.add_child(_info_panel)
@@ -91,11 +94,11 @@ func build_rows(player_units: Array) -> void:
 	var count := maxi(1, player_units.size())
 	# A duel gets one substantial centered card; full parties divide the
 	# same bounded area without reserving blank slots for absent members.
-	var card_width := minf(130.0, (CARD_AREA.size.x - 3.0 * (count - 1)) / count)
-	_rows_container.position.x = CARD_AREA.position.x + (CARD_AREA.size.x - card_width * count - 3.0 * (count - 1)) / 2.0
+	var card_width := minf(130.0, (_card_area.size.x - 3.0 * (count - 1)) / count)
+	_rows_container.position.x = _card_area.position.x + (_card_area.size.x - card_width * count - 3.0 * (count - 1)) / 2.0
 	for unit in player_units:
 		var row := UnitStatusPanel.new()
-		row.custom_minimum_size = Vector2(card_width, CARD_AREA.size.y)
+		row.custom_minimum_size = Vector2(card_width, _card_area.size.y)
 		row.size = row.custom_minimum_size
 		_rows_container.add_child(row)
 		row.bind(unit)
@@ -218,23 +221,14 @@ func set_message(text: String) -> void:
 
 func show_menu(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}) -> void:
 	action_menu.build_for(unit, allow_flee, inventory)
-	if not action_menu.cursor_moved.is_connected(_show_description):
-		action_menu.cursor_moved.connect(_show_description)
+	action_menu.position.x = 314.0 - action_menu.size.x
+	_info_panel.visible = false
 	action_menu.visible = true
 	action_menu.modulate.a = 0.0
-	action_menu.position.y = MENU_POS.y + 2
+	action_menu.position.y = MENU_TOP + 2
 	var reveal := create_tween().set_parallel()
-	reveal.tween_property(action_menu, "position:y", MENU_POS.y, 0.12).set_ease(Tween.EASE_OUT)
+	reveal.tween_property(action_menu, "position:y", MENU_TOP, 0.12).set_ease(Tween.EASE_OUT)
 	reveal.tween_property(action_menu, "modulate:a", 1.0, 0.12)
-	_show_description()
-
-
-func _show_description() -> void:
-	## The focused command's description, gold heading over dim detail.
-	_info_panel.set_role(UiStyle.NEUTRAL)
-	_info_label.text = str(action_menu.current_entry().description)
-	_info_panel.visible = true
-
 
 func hide_menu() -> void:
 	action_menu.visible = false

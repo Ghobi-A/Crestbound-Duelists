@@ -42,7 +42,7 @@ const TEXT_MARGIN_RIGHT := 6.0
 const REVEAL_RATE := 55.0       # characters per second
 const PUNCTUATION_PAUSE := 0.1  # extra seconds after . , ! ? ; : and dashes
 const STORY_PANEL_RECT := Rect2(8, 126, 304, 50)
-const STORY_TEXT_RECT := Rect2(10, 6, 284, 38)
+const STORY_TEXT_RECT := Rect2(10, 6, 284, 32)
 const STORY_FONT_SIZE := 8
 const STORY_TAB_HEIGHT := 11.0
 
@@ -64,7 +64,7 @@ var _portrait_frame: UiPanel
 var _nameplate: ColorRect
 var _speaker_label: Label
 var _text_label: Label
-var _advance_chevron: Control
+var _advance_hint: HintBar
 var _stage: StoryStage
 var _tab: UiPanel
 var _tab_label: Label
@@ -104,21 +104,8 @@ func _ready() -> void:
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text_label.add_theme_constant_override("line_spacing", PresentationLayout.DIALOGUE_LINE_GAP)
 
-	# Continue cue: a small gold chevron that bobs once the line is shown.
-	# The holder is placed per layout; only the inner mark bobs.
-	_advance_chevron = Control.new()
-	_advance_chevron.size = Vector2(6, 6)
-	_advance_chevron.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_panel.add_child(_advance_chevron)
-	var mark := Control.new()
-	mark.size = Vector2(6, 5)
-	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	mark.draw.connect(func() -> void:
-		mark.draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(5, 0), Vector2(2.5, 3.2)]), UiStyle.GOLD_BRIGHT))
-	_advance_chevron.add_child(mark)
-	var bob := create_tween().set_loops().set_trans(Tween.TRANS_SINE)
-	bob.tween_property(mark, "position:y", 1.2, 0.45)
-	bob.tween_property(mark, "position:y", 0.0, 0.45)
+	_advance_hint = HintBar.create(_panel, Rect2(0, 0, 65, 8), [["interact", "Continue"]], HORIZONTAL_ALIGNMENT_RIGHT)
+	_advance_hint.visible = false
 
 	# Story staging sits under the panel; the nameplate tab rides above it.
 	_stage = StoryStage.new()
@@ -204,7 +191,7 @@ func _layout(story: bool) -> void:
 	_text_label.add_theme_font_size_override("font_size", font_size)
 	_text_label.position.y = STORY_TEXT_RECT.position.y if story else PresentationLayout.TEXT_TOP
 	_text_label.size.y = STORY_TEXT_RECT.size.y if story else PresentationLayout.TEXT_HEIGHT
-	_advance_chevron.position = rect.size - Vector2(10, 8)
+	_advance_hint.position = rect.size - Vector2(73, 10)
 	if not story:
 		_stage.clear()
 
@@ -238,7 +225,7 @@ func _show_page(text: String) -> void:
 	_reveal = 0.0
 	_pause = 0.0
 	revealing = true
-	_advance_chevron.visible = false
+	_advance_hint.visible = false
 	# Narration reads as a quieter voice than a character's line.
 	_text_label.add_theme_color_override("font_color", UiStyle.TEXT if not _speaker_label.text.is_empty() else Color(UiStyle.TEXT, 0.82))
 
@@ -246,7 +233,7 @@ func _show_page(text: String) -> void:
 func complete_reveal() -> void:
 	_text_label.visible_characters = -1
 	revealing = false
-	_advance_chevron.visible = true
+	_advance_hint.visible = true
 
 
 func confirm() -> void:
@@ -388,7 +375,7 @@ func _next_entry() -> void:
 func _open_choices(offered: Array) -> void:
 	_choices = offered
 	_choice_index = 0
-	_advance_chevron.visible = false
+	_advance_hint.visible = false
 	_choice_box.visible = true
 	_choice_box.queue_redraw()
 

@@ -7,83 +7,92 @@ signal acknowledged
 ## in a battle that allows it).
 signal chose(choice: String)
 
-const BANNER_SIZE := Vector2(180, 60)
+const WIDTH := 174.0
+const INSET := 12.0
+const CHOICE_TOP := 48.0
+const ROW_HEIGHT := 14.0
+const ROW_GAP := 3.0
+const RETRY_LABELS := ["Retry the battle", "Give up"]
 
 var _active := false
 var _choices: Array = []
 var _cursor := 0
-var _choice_labels: Array = []
+var _choice_labels: Array[Label] = []
+var _selection: UiDecor
 
 
 func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void:
 	layer = 20
 	_active = true
 	var shade := ColorRect.new()
-	shade.color = Color(0.03, 0.025, 0.06, 0.78)
-	shade.size = Vector2(320, 180)
+	shade.color = Color(0.025, 0.031, 0.048, 0.85)
+	shade.size = PresentationLayout.CANVAS
 	add_child(shade)
 	var key := "victory" if victory else "defeat"
-	# One shared-style banner: gold (command) for victory, neutral slate for
-	# defeat, so results read with the same panel grammar as the HUD.
-	var banner := UiPanel.create(Vector2((320 - BANNER_SIZE.x) / 2.0, 50), BANNER_SIZE, UiStyle.COMMAND if victory else UiStyle.NEUTRAL)
+	_choices = ["retry", "give_up"] if not victory and can_retry else ["continue"]
+	var reward_lines := PackedStringArray()
+	if victory:
+		for reward in rewards:
+			reward_lines.append_array(UiStyle.wrap(str(reward), WIDTH - INSET * 2, 7, UiStyle.MEDIUM))
+	var footer_y := 33.0
+	if not reward_lines.is_empty():
+		footer_y = 45.0 + reward_lines.size() * 10.0
+	elif _choices.size() > 1:
+		footer_y = CHOICE_TOP + _choices.size() * (ROW_HEIGHT + ROW_GAP) + 1
+	elif not victory:
+		footer_y = 48.0
+	var size := Vector2(WIDTH, footer_y + 17)
+	var origin := ((PresentationLayout.CANVAS - size) / 2.0).round()
+	var banner := UiPanel.create(origin, size, UiStyle.COMMAND if victory else UiStyle.NEUTRAL)
 	add_child(banner)
+	var ink := UiStyle.GOLD_BRIGHT if victory else UiStyle.TEXT
 	var path := "res://assets/ui/results/%s.png" % key
 	if ResourceLoader.exists(path):
 		var ornament := TextureRect.new()
 		ornament.texture = load(path)
-		PresentationLayout.texture_box(ornament, Rect2(80, 24, 160, 32))
-		add_child(ornament)
-	_line(banner, key.to_upper(), 8, 20, 15,
-		UiStyle.GOLD_BRIGHT if victory else UiStyle.TEXT, UiStyle.DISPLAY, 1)
+		PresentationLayout.texture_box(ornament, Rect2(INSET, 8, 17, 17))
+		banner.add_child(ornament)
+	_label(banner, Rect2(0, 7, WIDTH, 22), key.to_upper(), 15, ink, UiStyle.DISPLAY)
 	banner.with_divider(30)
 	if not victory:
-		_line(banner, "The party has fallen", 34, 10, 7, UiStyle.TEXT_DIM, UiStyle.REGULAR, 0)
-	# Rewards sit under the banner, one per line.
-	if victory and not rewards.is_empty():
-		banner.size.y = 58 + rewards.size() * 10
-		_line(banner, "Rewards", 34, 9, 6, UiStyle.GOLD, UiStyle.MEDIUM, 1)
-		for i in rewards.size():
-			_line(banner, str(rewards[i]), 44 + i * 10, 10, 7, UiStyle.TEXT, UiStyle.REGULAR, 0)
-	_choices = ["retry", "give_up"] if (not victory and can_retry) else ["continue"]
-	var hints: Control
-	if _choices.size() == 1:
-		hints = HintBar.create(banner, Rect2(0, banner.size.y - 13, BANNER_SIZE.x, 10), [["interact", "Continue"]])
-	else:
-		banner.size.y += 18
+		_label(banner, Rect2(0, 34, WIDTH, 10), "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
+	if not reward_lines.is_empty():
+		_label(banner, Rect2(INSET, 34, WIDTH - INSET * 2, 10), "Rewards", 6, UiStyle.GOLD, UiStyle.SEMIBOLD, HORIZONTAL_ALIGNMENT_LEFT)
+		for i in reward_lines.size():
+			_label(banner, Rect2(INSET, 44 + i * 10, WIDTH - INSET * 2, 10), reward_lines[i], 7, UiStyle.TEXT, UiStyle.MEDIUM, HORIZONTAL_ALIGNMENT_LEFT)
+	if _choices.size() > 1:
+		_selection = UiDecor.create("selection", Rect2(INSET, CHOICE_TOP, WIDTH - INSET * 2, ROW_HEIGHT))
+		banner.add_child(_selection)
 		for i in _choices.size():
-			var label := _line(banner, ["Retry the battle", "Give up"][i], banner.size.y - 30 + i * 9, 9, 7, UiStyle.TEXT_DIM, UiStyle.MEDIUM, 0)
-			_choice_labels.append(label)
+			var row_y := CHOICE_TOP + i * (ROW_HEIGHT + ROW_GAP)
+			_choice_labels.append(_label(banner, Rect2(INSET + 6, row_y, WIDTH - INSET * 2 - 12, ROW_HEIGHT),
+				RETRY_LABELS[i], 8, UiStyle.TEXT, UiStyle.MEDIUM, HORIZONTAL_ALIGNMENT_LEFT))
 		_refresh_choices()
-		hints = HintBar.create(banner, Rect2(0, banner.size.y - 11, BANNER_SIZE.x, 10), [["move_v", "Choose"], ["interact", "Confirm"]])
-	# Subtle entrance: the shade and banner fade in, the banner settles into
-	# place, and the prompt breathes so the screen never looks frozen.
+	var hints := [["move_v", "Choose"], ["interact", "Confirm"]] if _choices.size() > 1 else [["interact", "Continue"]]
+	var footer := HintBar.create(banner, Rect2(INSET, footer_y, WIDTH - INSET * 2, 14), hints)
+	footer.colour = UiStyle.TEXT
 	shade.modulate.a = 0.0
 	banner.modulate.a = 0.0
-	banner.position.y += 6
+	banner.position.y += 4
 	var enter := create_tween().set_parallel(true)
-	enter.tween_property(shade, "modulate:a", 1.0, 0.25)
-	enter.tween_property(banner, "modulate:a", 1.0, 0.3).set_delay(0.1)
-	enter.tween_property(banner, "position:y", (180.0 - banner.size.y) / 2.0, 0.3).set_delay(0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	# The prompt breathes so the screen never looks frozen.
-	var pulse := create_tween().set_loops()
-	pulse.tween_property(hints, "modulate:a", 0.55, 0.8)
-	pulse.tween_property(hints, "modulate:a", 1.0, 0.8)
+	enter.tween_property(shade, "modulate:a", 1.0, 0.18)
+	enter.tween_property(banner, "modulate:a", 1.0, 0.22)
+	enter.tween_property(banner, "position:y", origin.y, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	AudioRouter.play_music(key)
 	AudioRouter.play_sfx("battle", key)
 
 
-func _line(parent: Control, text: String, y: float, height: float, size: int, colour: Color, weight: String, spacing: int) -> Label:
-	var label := UiStyle.make_label(parent, Rect2(0, y, BANNER_SIZE.x, height), text, size, colour, weight, spacing)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+func _label(parent: Control, box: Rect2, text: String, font_size: int, colour: Color, weight: String, alignment := HORIZONTAL_ALIGNMENT_CENTER) -> Label:
+	var label := UiStyle.make_label(parent, box, text, font_size, colour, weight)
+	label.horizontal_alignment = alignment
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return label
 
 
 func _refresh_choices() -> void:
+	_selection.position.y = CHOICE_TOP + _cursor * (ROW_HEIGHT + ROW_GAP)
 	for i in _choice_labels.size():
-		var label: Label = _choice_labels[i]
-		label.add_theme_color_override("font_color", UiStyle.GOLD_BRIGHT if i == _cursor else UiStyle.TEXT_DIM)
-		label.text = ("▸ " if i == _cursor else "") + ["Retry the battle", "Give up"][i]
+		_choice_labels[i].add_theme_color_override("font_color", UiStyle.GOLD_BRIGHT if i == _cursor else UiStyle.TEXT)
 
 
 func _unhandled_input(event: InputEvent) -> void:

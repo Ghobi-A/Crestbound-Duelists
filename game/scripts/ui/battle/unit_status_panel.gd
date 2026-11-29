@@ -74,7 +74,7 @@ func _draw() -> void:
 	UiStyle.draw_bar(self, Rect2(x, 17.5, column, 2.2), unit.hp_ratio(),
 		UiStyle.HP_LOW if low else UiStyle.HP_FILL, UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
 	if not unit.crest_record.is_empty():
-		UiStyle.draw_text(self, Vector2(x, 25), "RS", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+		UiStyle.draw_text(self, Vector2(x, 25), "Resonance" if column >= 52 else "Res.", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 		UiStyle.draw_text(self, Vector2(x, 25), "%d%%" % unit.resonance, 6, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
 		UiStyle.draw_bar(self, Rect2(x, 26.5, column, 2.2), unit.resonance / 100.0, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
 
