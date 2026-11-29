@@ -36,32 +36,32 @@
     "width_ratio": 0.585
   },
   "kai_assassin": {
-    "head_ratio": 0.292,
-    "width_ratio": 0.585
+    "head_ratio": 0.304,
+    "width_ratio": 0.581
   },
   "kai_guardian": {
-    "head_ratio": 0.292,
-    "width_ratio": 0.632
+    "head_ratio": 0.241,
+    "width_ratio": 0.751
   },
   "kai_mage": {
-    "head_ratio": 0.302,
-    "width_ratio": 0.689
+    "head_ratio": 0.273,
+    "width_ratio": 0.712
   },
   "kai_neutral": {
-    "head_ratio": 0.302,
-    "width_ratio": 0.585
+    "head_ratio": 0.281,
+    "width_ratio": 0.665
   },
   "kai_sorcerer": {
-    "head_ratio": 0.292,
-    "width_ratio": 0.604
+    "head_ratio": 0.281,
+    "width_ratio": 0.704
   },
   "kai_unbonded": {
     "head_ratio": 0.302,
     "width_ratio": 0.585
   },
   "kai_warrior": {
-    "head_ratio": 0.292,
-    "width_ratio": 0.604
+    "head_ratio": 0.281,
+    "width_ratio": 0.627
   },
   "lena": {
     "head_ratio": 0.327,
