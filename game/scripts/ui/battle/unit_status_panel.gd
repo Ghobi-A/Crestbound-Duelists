@@ -59,19 +59,19 @@ func _draw() -> void:
 	var name := unit.display_name.trim_prefix("Warden ").to_upper()
 	# Spaced capitals when they fit; long names close the tracking instead
 	# of being cut.
-	var tracking := 0.6 if UiStyle.text_width(name, 5, UiStyle.MEDIUM, 0.6) <= column else 0.0
-	UiStyle.draw_text(self, Vector2(x, 7.2), name, 5, UiStyle.GOLD_BRIGHT if highlighted else ink, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM, tracking)
+	var tracking := 0.6 if UiStyle.text_width(name, 6, UiStyle.MEDIUM, 0.6) <= column else 0.0
+	UiStyle.draw_text(self, Vector2(x, 8), name, 6, UiStyle.GOLD_BRIGHT if highlighted else ink, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM, tracking)
 
 	# HP: label left, value right, gauge beneath.
-	UiStyle.draw_text(self, Vector2(x, 14.2), "HP", 5, UiStyle.TEXT_DIM, column)
-	UiStyle.draw_text(self, Vector2(x, 14.2), "%d/%d" % [unit.hp, unit.max_hp], 5, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
+	UiStyle.draw_text(self, Vector2(x, 16), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+	UiStyle.draw_text(self, Vector2(x, 16), "%d/%d" % [unit.hp, unit.max_hp], 6, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
 	var low := unit.hp_ratio() <= 0.25
-	UiStyle.draw_bar(self, Rect2(x, 15.6, column, 2.2), unit.hp_ratio(),
+	UiStyle.draw_bar(self, Rect2(x, 17.5, column, 2.2), unit.hp_ratio(),
 		UiStyle.HP_LOW if low else UiStyle.HP_FILL, UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
 	if not unit.crest_record.is_empty():
-		UiStyle.draw_text(self, Vector2(x, 23.4), "RS", 5, UiStyle.TEXT_DIM, column)
-		UiStyle.draw_text(self, Vector2(x, 23.4), "%d/100" % unit.resonance, 5, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
-		UiStyle.draw_bar(self, Rect2(x, 24.8, column, 2.2), unit.resonance / 100.0, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
+		UiStyle.draw_text(self, Vector2(x, 25), "RS", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+		UiStyle.draw_text(self, Vector2(x, 25), "%d%%" % unit.resonance, 6, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
+		UiStyle.draw_bar(self, Rect2(x, 26.5, column, 2.2), unit.resonance / 100.0, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
 
 	var tag := status_tag()
 	if tag != "":

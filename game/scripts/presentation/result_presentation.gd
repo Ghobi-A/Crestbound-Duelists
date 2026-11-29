@@ -7,7 +7,7 @@ signal acknowledged
 ## in a battle that allows it).
 signal chose(choice: String)
 
-const BANNER_SIZE := Vector2(168, 60)
+const BANNER_SIZE := Vector2(180, 60)
 
 var _active := false
 var _choices: Array = []
@@ -25,7 +25,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void
 	var key := "victory" if victory else "defeat"
 	# One shared-style banner: gold (command) for victory, neutral slate for
 	# defeat, so results read with the same panel grammar as the HUD.
-	var banner := UiPanel.create(Vector2(76, 50), BANNER_SIZE, UiStyle.COMMAND if victory else UiStyle.NEUTRAL)
+	var banner := UiPanel.create(Vector2((320 - BANNER_SIZE.x) / 2.0, 50), BANNER_SIZE, UiStyle.COMMAND if victory else UiStyle.NEUTRAL)
 	add_child(banner)
 	var path := "res://assets/ui/results/%s.png" % key
 	if ResourceLoader.exists(path):
@@ -33,16 +33,17 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void
 		ornament.texture = load(path)
 		PresentationLayout.texture_box(ornament, Rect2(80, 24, 160, 32))
 		add_child(ornament)
-	_line(banner, key.to_upper(), 9, 18, 14,
-		UiStyle.GOLD_BRIGHT if victory else Color("b7aec8"), UiStyle.SEMIBOLD, 2)
+	_line(banner, key.to_upper(), 8, 20, 15,
+		UiStyle.GOLD_BRIGHT if victory else UiStyle.TEXT, UiStyle.DISPLAY, 1)
 	banner.with_divider(30)
-	_line(banner, "ENCOUNTER WON" if victory else "THE PARTY HAS FALLEN", 34, 10, 6, UiStyle.TEXT, UiStyle.MEDIUM, 0)
+	if not victory:
+		_line(banner, "The party has fallen", 34, 10, 7, UiStyle.TEXT_DIM, UiStyle.REGULAR, 0)
 	# Rewards sit under the banner, one per line.
 	if victory and not rewards.is_empty():
-		banner.size.y = BANNER_SIZE.y + 10 + rewards.size() * 9
-		_line(banner, "REWARDS", 46, 8, 5, UiStyle.GOLD, UiStyle.MEDIUM, 1)
+		banner.size.y = 58 + rewards.size() * 10
+		_line(banner, "Rewards", 34, 9, 6, UiStyle.GOLD, UiStyle.MEDIUM, 1)
 		for i in rewards.size():
-			_line(banner, str(rewards[i]), 55 + i * 9, 9, 6, UiStyle.TEXT, UiStyle.SERIF, 0)
+			_line(banner, str(rewards[i]), 44 + i * 10, 10, 7, UiStyle.TEXT, UiStyle.REGULAR, 0)
 	_choices = ["retry", "give_up"] if (not victory and can_retry) else ["continue"]
 	var hints: Control
 	if _choices.size() == 1:
@@ -50,7 +51,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void
 	else:
 		banner.size.y += 18
 		for i in _choices.size():
-			var label := _line(banner, ["Retry the battle", "Give up"][i], banner.size.y - 30 + i * 9, 9, 6, UiStyle.TEXT_DIM, UiStyle.SERIF, 0)
+			var label := _line(banner, ["Retry the battle", "Give up"][i], banner.size.y - 30 + i * 9, 9, 7, UiStyle.TEXT_DIM, UiStyle.MEDIUM, 0)
 			_choice_labels.append(label)
 		_refresh_choices()
 		hints = HintBar.create(banner, Rect2(0, banner.size.y - 11, BANNER_SIZE.x, 10), [["move_v", "Choose"], ["interact", "Confirm"]])
