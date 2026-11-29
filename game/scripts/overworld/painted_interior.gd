@@ -164,7 +164,7 @@ func _dress_floor() -> void:
 		if occupied.has(cell) or occupied.has(cell + Vector2i.UP):
 			continue
 		# Keep the full plant within the floor boundary and clear of the wall.
-		var inset := 7.5 if cell.x == floor_rect.position.x else -7.5
+		var inset := 2.0 if cell.x == floor_rect.position.x else -2.0
 		var x := clampf(cell.x * TILE + TILE / 2.0 + inset,
 			floor_rect.position.x * TILE + WIDTHS["plant"] / 2.0,
 			floor_rect.end.x * TILE - WIDTHS["plant"] / 2.0)
