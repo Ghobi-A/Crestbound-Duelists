@@ -11,8 +11,11 @@ const BOOT_SCENE := "res://scenes/boot/boot.tscn"
 # so a recruiter reaches gameplay in one press.
 const QUICK_BATTLE_CLASS := "warrior"
 
-const CONTROLS_TEXT := "             KEYBOARD                CONTROLLER\nMOVE         WASD / Arrow keys       D-pad / left stick\nCONFIRM      Z / Enter / Space       A\nBACK         X / Escape              B\nObjective: speak to Warden Almyra, then investigate the Hollow Court."
-const TOUCH_CONTROLS_TEXT := "             ON-SCREEN BUTTONS\nMOVE         D-pad, left\nCONFIRM      A, right\nBACK, MENU   B, right\nHold A to skip the opening."
+# Columns are tab stops (CONTROLS_TABS), so they line up in a proportional face.
+const CONTROLS_TEXT := "\tKEYBOARD\tCONTROLLER\nMOVE\tWASD / Arrow keys\tD-pad / left stick\nCONFIRM\tZ / Enter / Space\tA\nBACK\tX / Escape\tB\nObjective: speak to Warden Almyra, then investigate the Hollow Court."
+const TOUCH_CONTROLS_TEXT := "\tON-SCREEN BUTTONS\nMOVE\tD-pad, left\nCONFIRM\tA, right\nBACK, MENU\tB, right\nHold A to skip the opening."
+const CONTROLS_TABS := [52.0, 88.0]  # widths between stops, not positions
+const STAT_TABS := [20.0, 26.0, 20.0, 26.0, 20.0]
 
 enum Screen { MENU, CLASS_SELECT, CONTROLS, SETTINGS }
 
@@ -187,14 +190,15 @@ func _refresh() -> void:
 			_list_label.text = "Choose your class:\n< %s >" % record.get("name", class_id)
 			var stats: Dictionary = record.get("base_stats", {})
 			_detail_label.text = (
-				"%s\nHP %d  ATK %d  DEF %d\nMAG %d  RES %d  SPD %d\nCrest: %s"
+				"%s\nHP\t%d\tATK\t%d\tDEF\t%d\nMAG\t%d\tRES\t%d\tSPD\t%d\nCrest\t%s"
 				% [
-					record.get("role", "").replace("_", " "),
+					str(record.get("role", "")).replace("_", " ").capitalize(),
 					int(stats.get("hp", 0)), int(stats.get("atk", 0)), int(stats.get("def", 0)),
 					int(stats.get("mag", 0)), int(stats.get("res", 0)), int(stats.get("spd", 0)),
 					crest.get("name", "—"),
 				]
 			)
+			_detail_label.tab_stops = PackedFloat32Array(STAT_TABS)
 			_hints.set_items([["move_h", "Class"], ["interact", "Begin"], ["cancel", "Back"]])
 			_update_preview(class_id)
 		Screen.SETTINGS:
@@ -211,6 +215,7 @@ func _refresh() -> void:
 			_body_panel.position = Vector2(12, 56)
 			_list_label.text = "Controls"
 			_detail_label.text = TOUCH_CONTROLS_TEXT if InputDevice.touch_pad() else CONTROLS_TEXT
+			_detail_label.tab_stops = PackedFloat32Array(CONTROLS_TABS)
 			_detail_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 			_preview.visible = false
 			_hints.set_items([["cancel", "Back"]])

@@ -122,20 +122,29 @@ func _describe_move(unit: BattleUnit, move: Dictionary) -> String:
 	## First line is the move's slot and type (drawn gold); the rest wraps
 	## into the description panel, which shows at most four lines.
 	var parts: Array[String] = []
-	parts.append("%s %s" % [str(move.get("slot", "")).capitalize(), str(move.get("move_type", ""))])
-	var stat_line := "PWR %d  ACC %d%%" % [
+	var heading := [str(move.get("slot", "")).capitalize(), str(move.get("move_type", "")).capitalize()]
+	if str(move.get("property", "")) != "":
+		heading.append(str(move.get("property", "")).capitalize())
+	parts.append("  ·  ".join(heading))
+	var stat_line := "Power %d  ·  Accuracy %d%%" % [
 		int(move.get("power", 0)), roundi(float(move.get("accuracy", 1.0)) * 100)
 	]
+	if int(move.get("speed", 0)) != 0:
+		stat_line += "  ·  Speed %+d" % int(move.get("speed", 0))
 	var effects: Array[String] = []
 	for mod in move.get("target_stat_mods", []):
-		effects.append("%s%+d" % [str(mod.stat).to_upper(), int(mod.amount)])
+		effects.append("Target %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
 	for mod in move.get("self_stat_mods", []):
-		effects.append("self %s%+d" % [str(mod.stat).to_upper(), int(mod.amount)])
+		effects.append("Self %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
 	for effect in move.get("status_effects", []):
-		effects.append(str(effect.get("status", "")).to_upper())
+		effects.append(str(effect.get("status", "")).capitalize())
+	if bool(move.get("telegraph", false)):
+		effects.append("Winds up for a round")
+	if str(move.get("target_rule", "enemy")) == "all_enemies":
+		effects.append("Hits every enemy")
 	parts.append(stat_line)
 	if not effects.is_empty():
-		parts.append(" ".join(effects))
+		parts.append("  ·  ".join(effects))
 	return "\n".join(parts)
 
 

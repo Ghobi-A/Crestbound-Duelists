@@ -1252,7 +1252,7 @@
     },
     "kai_assassin": {
       "atlas": "res://assets/overworld/kai_assassin.png",
-      "native_body_height": 267,
+      "native_body_height": 265,
       "frames": {
         "down": [
           {
@@ -2674,7 +2674,7 @@
             ],
             "foot": [
               156.5,
-              279
+              278
             ]
           },
           {
@@ -2686,7 +2686,7 @@
             ],
             "foot": [
               156.5,
-              280
+              278
             ]
           },
           {
@@ -2698,7 +2698,7 @@
             ],
             "foot": [
               157.0,
-              279
+              280
             ]
           }
         ]
