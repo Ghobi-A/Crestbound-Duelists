@@ -322,6 +322,9 @@ func check_world_and_setup() -> void:
 	check(world._camera.offset == Vector2.ZERO, "Dialogue camera not restored")
 	for i in 3: await get_tree().process_frame
 	check(world._hud._notice.modulate.a > 0.9 and world._hud._notice_label.text == "Smoke quest updated", "Quest notice not shown after the dialogue")
+	var notice_label: Label = world._hud._notice_label
+	var font_height := notice_label.get_theme_font("font").get_height(notice_label.get_theme_font_size("font_size"))
+	check(notice_label.size.y >= font_height, "Quest notice text has no room to draw")
 	# Creature moves play their own sounds (moves.yaml sfx); each must load.
 	var named := 0
 	for move in GameData.datasets.get("moves", {}).values():

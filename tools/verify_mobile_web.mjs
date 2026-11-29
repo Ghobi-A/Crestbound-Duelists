@@ -157,7 +157,8 @@ for (const [code, n] of [['ArrowRight', 1], ['ArrowLeft', 2]]) {
   await page.waitForTimeout(1500);
   if (doors(await audio(), doorMark) > 0) break;
   for (let i = 0; i < n; i++) await stepOnce(code);
-  await press('ArrowDown', 60);
+  // A side step can leave Kai a tile short of the doorway. Walk down to it.
+  await press('ArrowDown', 400);
   doorMark = await now();
   await tapA();
 }
