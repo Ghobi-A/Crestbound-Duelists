@@ -338,8 +338,10 @@ func _apply_portrait(portrait_key: String, expression := "neutral") -> void:
 	CharacterPresentation.apply_portrait(_portrait, StoryStage.resolve(portrait_key), expression)
 	var shown := _portrait.texture != null
 	_portrait_frame.visible = shown
-	var text_x := PresentationLayout.PORTRAIT_RECT.end.x + 6.0 if shown else 6.0
-	var text_width := _panel.size.x - text_x - PresentationLayout.RIGHT_MARGIN
+	var padding := STORY_TEXT_RECT.position.x if staged else 6.0
+	var text_x := PresentationLayout.PORTRAIT_RECT.end.x + padding if shown else padding
+	var right_margin := padding if staged else PresentationLayout.RIGHT_MARGIN
+	var text_width := _panel.size.x - text_x - right_margin
 	_nameplate.position.x = text_x
 	_nameplate.size.x = minf(text_width, UiStyle.text_width(_speaker_label.text.to_upper(), 6, UiStyle.MEDIUM, 1.0) + 10.0)
 	_speaker_label.position.x = text_x

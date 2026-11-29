@@ -35,6 +35,7 @@ var _preview: TextureRect
 var _body_panel: UiPanel
 var _menu_rows: Array[Label] = []
 var _menu_band: UiDecor
+var _class_heading: Label
 var _settings: SettingsPanel
 
 # Menu row geometry, shared by the labels and the selection band drawn
@@ -106,6 +107,7 @@ func _build_ui() -> void:
 	_hints = HintBar.create(self, Rect2(0, 162, 320, 12), [])
 	_error_label = _make_label(Vector2(0, 80), 6, PlaceholderPalette.TEXT_DANGER)
 
+	_class_heading = UiStyle.make_label(self, Rect2(30, 76, 190, 15), "", 11, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY)
 	_settings = SettingsPanel.new()
 	_settings.position = Vector2(48, 64)
 	_settings.size = Vector2(224, 96)
@@ -146,6 +148,7 @@ func _position_menu_band() -> void:
 
 func _refresh() -> void:
 	_position_menu_band()
+	_class_heading.visible = _screen == Screen.CLASS_SELECT
 	_settings.visible = _screen == Screen.SETTINGS
 	_settings.queue_redraw()
 	if _screen != Screen.MENU:
@@ -187,7 +190,8 @@ func _refresh() -> void:
 			var record := GameData.get_class_record(class_id)
 			var crest_id: String = GameState.DEFAULT_CREST_BY_CLASS.get(class_id, "")
 			var crest := GameData.get_crest(crest_id)
-			_list_label.text = "Choose your class:\n< %s >" % record.get("name", class_id)
+			_list_label.text = "Choose your class"
+			_class_heading.text = "‹  %s  ›" % record.get("name", class_id)
 			var stats: Dictionary = record.get("base_stats", {})
 			_detail_label.text = (
 				"%s\nHP\t%d\tATK\t%d\tDEF\t%d\nMAG\t%d\tRES\t%d\tSPD\t%d\nCrest\t%s"

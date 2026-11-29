@@ -11,12 +11,14 @@ var _scrim: ColorRect
 var menu_status: Label
 var _menu_rows: Array[Label] = []
 var _menu_band: UiDecor
-var _notice: Control
+var _notice: UiPanel
 var _notice_label: Label
 var _notice_tween: Tween
 var _pending_notices: Array[String] = []
 var _notice_showing := false
 const NOTICE_SECONDS := 2.6
+const NOTICE_WIDTH := 180.0
+const NOTICE_PADDING := 6.0
 const MENU_SIZE := Vector2(150, 110)
 const MENU_PADDING := 10.0
 const HUD_HEIGHT := 12.0
@@ -37,12 +39,12 @@ func _ready() -> void:
 	var mark := UiDecor.create("rule", Rect2(3, HUD_HEIGHT / 2.0 - 2, 6, 4))
 	plate.add_child(mark)
 	location_label = UiStyle.make_label(plate, Rect2(12, 1.8, 136, 9), "", 6, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY, 1)
-	_notice = Control.new()
+	_notice = UiPanel.create(Vector2(6, HUD_HEIGHT + 3), Vector2(NOTICE_WIDTH, 20), UiStyle.NEUTRAL, false)
 	_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_notice.modulate.a = 0.0
 	add_child(_notice)
-	_notice.add_child(UiDecor.create("fade_left", Rect2(0, HUD_HEIGHT + 1, 190, 10)))
-	_notice_label = UiStyle.make_label(_notice, Rect2(12, HUD_HEIGHT + 2.2, 176, 8), "", 5, UiStyle.TEXT, UiStyle.MEDIUM)
+	_notice_label = UiStyle.make_label(_notice, Rect2(NOTICE_PADDING, NOTICE_PADDING, NOTICE_WIDTH - 2 * NOTICE_PADDING, 8), "", 6, UiStyle.TEXT, UiStyle.MEDIUM)
+	_notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	GameState.quest_updated.connect(_on_quest_updated)
 	add_child(UiDecor.create("fade_right", Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 150, HUD_HEIGHT)))
 	prompt = HintBar.create(self, Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 144, HUD_HEIGHT), [["cancel", "Menu"]], HORIZONTAL_ALIGNMENT_RIGHT)
@@ -105,6 +107,9 @@ func _show_notice(text: String) -> void:
 	## A journal entry changed: a line under the location plate, then gone.
 	_notice_showing = true
 	_notice_label.text = text
+	_notice_label.size.y = _notice_label.get_combined_minimum_size().y
+	_notice.size.y = _notice_label.size.y + 2 * NOTICE_PADDING
+	_notice.queue_redraw()
 	_notice.modulate.a = 1.0
 	AudioRouter.play_sfx("ui", "quest")
 	_notice_tween = create_tween()

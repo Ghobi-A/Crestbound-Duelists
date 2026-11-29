@@ -57,8 +57,8 @@ func _draw() -> void:
 			var level := AudioSettings.level(key)
 			UiStyle.draw_bar(self, Rect2(band.position.x + 110, band.position.y + 4, 80, 4),
 				float(level) / AudioSettings.MAX_LEVEL, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
-			UiStyle.draw_text(self, band.position + Vector2(196, 9), str(level), 6, UiStyle.TEXT_DIM, -1,
-				HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+			UiStyle.draw_text(self, band.position + Vector2(196, 9), str(level), 7, UiStyle.TEXT, 20,
+				HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
 	if note != "":
 		UiStyle.draw_text(self, Vector2(6, ROWS.size() * PITCH + 8), note, 6, UiStyle.GOLD, size.x - 12,
 			HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
