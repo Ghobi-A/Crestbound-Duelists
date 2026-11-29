@@ -93,4 +93,6 @@ def test_attacks_name_a_contact_frame_and_reactions_return_to_their_pose():
 
 def test_presentation_lands_damage_on_the_contact_frame():
     source = (ROOT / "game/scripts/presentation/battle_presentation.gd").read_text()
-    assert "sprites[actor].contact_time()" in source
+    assert "attacker.contact_time()" in source
+    assert "create_timer(effect_delay - contact)" in source
+    assert "create_timer(contact - effect_delay)" in source

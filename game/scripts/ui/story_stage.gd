@@ -11,7 +11,8 @@ extends Control
 const FEET_Y := 182.0          # the panel covers everything below the waist
 const BODY_DISPLAY := 140.0    # head-to-foot height on the 320x180 canvas
 const PLAYER_X := 70.0
-const RIGHT_SLOTS := {1: [250.0], 2: [226.0, 284.0]}
+const RIGHT_SLOTS := {1: [240.0], 2: [166.0, 266.0]}
+const ENSEMBLE_HEIGHT := 103.0
 const LISTENER := Color(0.4, 0.43, 0.55)
 const NARRATION := Color(0.62, 0.65, 0.74)
 const SINK := 5.0              # listeners drop this far
@@ -76,13 +77,15 @@ static func cast_for(entries: Array) -> Array[String]:
 func begin(entries: Array) -> void:
 	clear()
 	visible = true
+	var cast := cast_for(entries)
+	var ensemble := cast.size() == 2
+	var height := ENSEMBLE_HEIGHT if ensemble else BODY_DISPLAY
 	var player := figure_record(player_key())
 	if not player.is_empty():
-		_add_figure(player, PLAYER_X, false)
-	var cast := cast_for(entries)
+		_add_figure(player, 59.0 if ensemble else PLAYER_X, false, height, ensemble)
 	var slots: Array = RIGHT_SLOTS.get(cast.size(), [])
 	for i in cast.size():
-		_add_figure(CharacterPresentation.record_for(cast[i]), float(slots[i]), true)
+		_add_figure(CharacterPresentation.record_for(cast[i]), float(slots[i]), true, height, ensemble)
 	var material := _backdrop.material as ShaderMaterial
 	material.set_shader_parameter("fade", 0.0)
 	create_tween().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v), 0.0, 1.0, 0.25)
@@ -124,7 +127,7 @@ func focus(portrait_key: String) -> void:
 		move_child(_figures[speaker], -1)
 
 
-func _add_figure(record: Dictionary, x: float, faces_left: bool) -> void:
+func _add_figure(record: Dictionary, x: float, faces_left: bool, height: float, ensemble: bool) -> void:
 	var path := str(record.battle_sheet)
 	var sidecar: Dictionary = VisualAsset.sidecar_for(path)
 	var sprite := Sprite2D.new()
@@ -136,18 +139,19 @@ func _add_figure(record: Dictionary, x: float, faces_left: bool) -> void:
 	var frame := Vector2(float(sidecar.frame_width), float(sidecar.frame_height))
 	var flip := PresentationLayout.needs_flip(str(sidecar.get("native_facing", "right")), "enemy" if faces_left else "player")
 	sprite.flip_h = flip
-	var scale_factor := BODY_DISPLAY / maxf(1.0, float(sidecar.body_height))
+	var scale_factor := height / maxf(1.0, float(sidecar.body_height))
 	sprite.scale = Vector2.ONE * scale_factor
 	var anchor := Vector2(float(sidecar.anchor[0]), float(sidecar.anchor[1]))
 	sprite.position = -PresentationLayout.mirrored_anchor(anchor, frame.x, flip) * scale_factor
 	var holder := Node2D.new()
 	holder.add_child(sprite)
-	var home := Vector2(x, FEET_Y)
+	var home := Vector2(x, 167.0 if ensemble else FEET_Y)
 	holder.set_meta("home", home)
 	holder.set_meta("sheet", {"sprite": sprite, "frame": frame, "columns": int(sidecar.get("columns", 0)),
 		"idle": sidecar.get("states", {}).get("idle", {"start": 0, "count": 1, "fps": 1}), "time": 0.55 * _order.size()})
 	holder.modulate = Color(NARRATION, 0.0)
-	holder.position = home + Vector2(24.0 if faces_left else -24.0, SINK)
+	var entry_x := 0.0 if ensemble else (16.0 if faces_left else -16.0)
+	holder.position = home + Vector2(entry_x, SINK + 4.0)
 	add_child(holder)
 	_set_frame(holder, 0)
 	var id := str(record.canonical_id)

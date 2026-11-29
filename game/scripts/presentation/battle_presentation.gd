@@ -47,23 +47,7 @@ func play_events(action: Dictionary, events: Array) -> void:
 					continue
 				target = event.get("target", target)
 				hud.set_message("%s  ·  %s" % [actor.display_name, event.label])
-				if sprites.has(actor): sprites[actor].play("attack")
-				# A creature's move names its own sound in moves.yaml (sfx); the rest swing.
-				var own_sfx := str(move.get("sfx", ""))
-				AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
-				# Authored attacks land on their contact frame, never mid wind-up.
-				var windup := ANTICIPATION if weight == "basic" else ANTICIPATION_HEAVY
-				if sprites.has(actor):
-					windup = maxf(windup, sprites[actor].contact_time())
-				await get_tree().create_timer(windup).timeout
-				if target != null and sprites.has(target):
-					# The effect plays on through the hit; damage, hit-stop
-					# and the reaction land on its impact frame.
-					var key := str(move.get("vfx_key", ""))
-					var struck: DuelistSprite = sprites[target]
-					vfx.play_effect(key, struck.effect_origin(), impact_kind, weight, "default",
-						struck.position, target.team == "player", struck.z_index)
-					await get_tree().create_timer(BattleVfx.impact_delay(key)).timeout
+				await _play_strike(actor, target, move, impact_kind, weight, events)
 			"brace":
 				hud.set_message("%s braces" % actor.display_name)
 				if sprites.has(actor): sprites[actor].play("brace")
@@ -121,6 +105,48 @@ func play_events(action: Dictionary, events: Array) -> void:
 				await play_extra_event(event)
 		for sprite in sprites.values(): sprite.refresh()
 	await get_tree().create_timer(RECOVERY).timeout
+
+
+func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impact_kind: String, weight: String, events: Array) -> void:
+	var victims: Array[BattleUnit] = []
+	var missed := false
+	for event in events:
+		if event.type == "damage" and sprites.has(event.target) and not victims.has(event.target):
+			victims.append(event.target)
+		elif event.type == "miss":
+			missed = true
+	if victims.is_empty() and not missed and target != null and sprites.has(target):
+		victims.append(target)
+
+	var attacker: DuelistSprite = sprites.get(actor)
+	var contact := attacker.contact_time() if attacker != null else 0.0
+	if contact <= 0.0:
+		contact = ANTICIPATION if weight == "basic" else ANTICIPATION_HEAVY
+	var key := str(move.get("vfx_key", ""))
+	var effect_delay := BattleVfx.impact_delay(key) if not victims.is_empty() else 0.0
+	# Start the longer wind-up first so the sprite and effect reach contact together.
+	if effect_delay > contact:
+		_start_impact_effects(victims, key, impact_kind, weight)
+		await get_tree().create_timer(effect_delay - contact).timeout
+	if attacker != null:
+		attacker.play("attack")
+	var own_sfx := str(move.get("sfx", ""))
+	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
+	if effect_delay <= contact:
+		if contact > effect_delay:
+			await get_tree().create_timer(contact - effect_delay).timeout
+		_start_impact_effects(victims, key, impact_kind, weight)
+		if effect_delay > 0.0:
+			await get_tree().create_timer(effect_delay).timeout
+	else:
+		await get_tree().create_timer(contact).timeout
+
+
+func _start_impact_effects(victims: Array[BattleUnit], key: String, impact_kind: String, weight: String) -> void:
+	for victim in victims:
+		var struck: DuelistSprite = sprites[victim]
+		vfx.play_effect(key, struck.effect_origin(), impact_kind, weight, "default",
+			struck.position, victim.team == "player", struck.z_index)
 
 
 func play_extra_event(event: Dictionary) -> void:

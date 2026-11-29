@@ -298,14 +298,15 @@ func _setup_entity() -> void:
 func _process(delta: float) -> void:
 	if _entity_sprite != null:
 		_entity_clock += delta
-		if _entity_clock >= 1.0 / _entity_fps:
-			_entity_clock = 0.0
-			_entity_frame = (_entity_frame + 1) % _entity_frame_count
+		var entity_step := 1.0 / _entity_fps
+		if _entity_clock >= entity_step:
+			var elapsed_frames := floori(_entity_clock / entity_step)
+			_entity_clock = fmod(_entity_clock, entity_step)
 			var frame_width := _entity_sprite.region_rect.size.x
 			var state: Dictionary = _entity_states.get(_entity_state, _entity_states.get("idle", {}))
 			var start := int(state.get("start", 0))
 			var count := maxi(1, int(state.get("count", _entity_frame_count)))
-			_entity_frame = (_entity_frame + 1) % count
+			_entity_frame = (_entity_frame + elapsed_frames) % count
 			_entity_sprite.region_rect.position.x = (start + _entity_frame) * frame_width
 
 	if not _has_sheet or _holding:
@@ -314,13 +315,14 @@ func _process(delta: float) -> void:
 	if state.is_empty():
 		return
 	_frame_clock += delta
-	if _frame_clock < 1.0 / float(state.get("fps", 4)):
+	var frame_step := 1.0 / maxf(1.0, float(state.get("fps", 4)))
+	if _frame_clock < frame_step:
 		return
-	_frame_clock = 0.0
-	_frame += 1
+	_frame += floori(_frame_clock / frame_step)
+	_frame_clock = fmod(_frame_clock, frame_step)
 	if _frame >= int(state.get("count", 1)):
 		if bool(state.get("loop", false)):
-			_frame = 0
+			_frame %= int(state.get("count", 1))
 		else:
 			_frame = int(state.get("count", 1)) - 1
 			if _state == "defeat":
