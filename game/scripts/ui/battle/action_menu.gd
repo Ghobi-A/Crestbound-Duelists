@@ -187,7 +187,7 @@ func _draw() -> void:
 	UiStyle.draw_panel(self, frame, UiStyle.NEUTRAL, false)
 	draw_rect(Rect2(1, 1, _width - 2, BANNER_HEIGHT - 1), Color(0.05, 0.06, 0.1, 0.95))
 	draw_rect(Rect2(1, BANNER_HEIGHT, _width - 2, UiStyle.HAIR), Color(UiStyle.GOLD, 0.5))
-	UiStyle.draw_text(self, Vector2(5, 7), _heading, 6, UiStyle.TEXT, _width - 10, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
+	UiStyle.draw_text(self, Vector2(5, 7), _heading, 6, UiStyle.TEXT, _width - 10, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	for i in entries.size():
 		var entry: Dictionary = entries[i]
 		var row := Rect2(4, BANNER_HEIGHT + 1.5 + i * _pitch, _width - 7, _pitch - 1)
@@ -215,9 +215,9 @@ func _draw() -> void:
 			UiStyle.draw_text(self, Vector2(text_x, row.position.y + 5.4), entry.note, 5, UiStyle.TEXT_DIM,
 				row.end.x - text_x - 1.5, HORIZONTAL_ALIGNMENT_RIGHT)
 		UiStyle.draw_text(self, Vector2(text_x, row.position.y + 5.9), str(entry.label), _body_size, colour,
-			row.end.x - text_x - 1.5 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+			row.end.x - text_x - 1.5 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 5.0
 	UiStyle.draw_divider(self, Vector2(5, footer_y), _width - 10, UiStyle.GOLD, false)
-	UiStyle.draw_text(self, Vector2(7, footer_y + 9), str(current_entry().label), _body_size, UiStyle.TEXT, _width - 14, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
+	UiStyle.draw_text(self, Vector2(7, footer_y + 9), str(current_entry().label), _body_size, UiStyle.TEXT, _width - 14, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	for i in _details.size():
 		UiStyle.draw_text(self, Vector2(7, footer_y + 10 + (i + 1) * (_body_size + 1)), _details[i], _body_size, UiStyle.TEXT_DIM, _width - 14)

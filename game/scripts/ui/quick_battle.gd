@@ -86,12 +86,15 @@ func _draw() -> void:
 		"",
 	]
 	for i in ROWS.size():
-		var band := Rect2(40, 50 + i * 22, 240, 18)
+		var band := Rect2(40, 50 + i * 22, 111, 18)
 		if i == row:
 			UiStyle.draw_selection_band(self, band)
-		UiStyle.draw_text(self, band.position + Vector2(6, 8), ROWS[i].to_upper(), 6, UiStyle.GOLD, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM, 1.0)
+		UiStyle.draw_text(self, band.position + Vector2(6, 8), ROWS[i].to_upper(), 6, UiStyle.GOLD, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE, 1.0)
 		if i < 3:
-			UiStyle.draw_text(self, band.position + Vector2(6, 16), "<  %s  >" % values[i], 7, UiStyle.GOLD_BRIGHT if i == row else UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
+			UiStyle.draw_text(self, band.position + Vector2(6, 16), "‹ %s ›" % values[i], 7, UiStyle.GOLD_BRIGHT if i == row else UiStyle.TEXT, 101, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+	UiStyle.draw_panel(self, Rect2(158, 50, 124, 82), UiStyle.NEUTRAL, false)
+	UiStyle.draw_text(self, Vector2(166, 63), "BASE STATS", 7, UiStyle.GOLD, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE, 0.6)
+	UiStyle.draw_stat_profile(self, Vector2(166, 72), 108, class_record.get("base_stats", {}))
 	var detail := str(CHALLENGES[challenge_index][2])
 	if entity_id != "":
 		detail += ".  " + str(GameData.get_entity(entity_id).get("description", ""))

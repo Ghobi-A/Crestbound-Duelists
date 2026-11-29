@@ -66,7 +66,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void
 		for i in _choices.size():
 			var row_y := CHOICE_TOP + i * (ROW_HEIGHT + ROW_GAP)
 			_choice_labels.append(_label(banner, Rect2(INSET + 6, row_y, WIDTH - INSET * 2 - 12, ROW_HEIGHT),
-				RETRY_LABELS[i], 8, UiStyle.TEXT, UiStyle.MEDIUM, HORIZONTAL_ALIGNMENT_LEFT))
+				RETRY_LABELS[i], 9, UiStyle.TEXT, UiStyle.INTERFACE, HORIZONTAL_ALIGNMENT_LEFT))
 		_refresh_choices()
 	var hints := [["move_v", "Choose"], ["interact", "Confirm"]] if _choices.size() > 1 else [["interact", "Continue"]]
 	var footer := HintBar.create(banner, Rect2(INSET, footer_y, WIDTH - INSET * 2, 14), hints)

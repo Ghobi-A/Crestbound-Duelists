@@ -13,7 +13,6 @@ signal title_requested
 
 const TABS := ["Party", "Status", "Abilities", "Crests", "Entities", "Inventory", "Journal", "Settings", "Save", "Title"]
 const ENTERABLE := ["Abilities", "Inventory", "Settings", "Save", "Title"]
-const STAT_ORDER := ["hp", "atk", "def", "mag", "res", "spd"]
 const CONTENT := Rect2(86, 20, 226, 136)
 const TAB_TOP := 22.0
 const TAB_PITCH := 12.5
@@ -231,7 +230,7 @@ func _draw_page() -> void:
 		var band := Rect2(10, TAB_TOP + i * TAB_PITCH, 68, TAB_PITCH - 1.5)
 		if i == tab:
 			UiStyle.draw_selection_band(_page, band, UiStyle.COMMAND)
-		_text(band.position + Vector2(5, 8), TABS[i], 7, UiStyle.GOLD_BRIGHT if i == tab else UiStyle.TEXT)
+		_text(band.position + Vector2(5, 8), TABS[i], 7, UiStyle.GOLD_BRIGHT if i == tab else UiStyle.TEXT, -1, UiStyle.INTERFACE)
 	UiStyle.draw_panel(_page, CONTENT, UiStyle.NEUTRAL, false)
 	call("_draw_" + current_tab().to_lower())
 	if status_text != "":
@@ -274,16 +273,9 @@ func _draw_status() -> void:
 	var width := CONTENT.size.x - 16
 	var y := CONTENT.position.y + 26
 	_text(Vector2(x, y), "%s  ·  %s" % [_role(build), _crest_name(build)], 7, UiStyle.TEXT)
-	# Stats: a 3 x 2 grid of cells, label left and value right in one size.
-	var cell := Vector2((width - 8) / 3.0, 12)
-	for i in STAT_ORDER.size():
-		var stat: String = STAT_ORDER[i]
-		var box := Rect2(Vector2(x + (i % 3) * (cell.x + 4), y + 6 + (i / 3) * (cell.y + 3)), cell)
-		_page.draw_rect(box, Color(UiStyle.SURFACE_RAISED, 0.7))
-		UiStyle.draw_text(_page, box.position + Vector2(4, 8.5), stat.to_upper(), 6, UiStyle.GOLD, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
-		UiStyle.draw_text(_page, box.position + Vector2(0, 8.5), str(stats.get(stat, 0)), 6, UiStyle.TEXT, cell.x - 4, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.SEMIBOLD)
+	UiStyle.draw_stat_profile(_page, Vector2(x, y + 7), width, stats)
 	# Affinities and the charm: one label column, one value column.
-	var rows_y := y + 44
+	var rows_y := y + 54
 	UiStyle.draw_divider(_page, Vector2(x, rows_y - 6), width, Color(UiStyle.GOLD, 0.25), false)
 	var affinity := _affinity(build)
 	var weak: Array = affinity.get("weak", [])

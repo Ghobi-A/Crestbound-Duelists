@@ -41,6 +41,8 @@ const FONT_PATH := "res://assets/ui/fonts/IBMPlexSans-%s.ttf"
 # titles and place names, EB Garamond for command lists. They pass through
 # the same `weight` argument as Plex so every draw helper can use them.
 const DISPLAY := "Display"
+const INTERFACE := "Interface"
+const INTERFACE_FACE := "res://assets/ui/fonts/display/BarlowSemiCondensed-SemiBold.ttf"
 const SERIF := "Serif"
 const SERIF_BOLD := "SerifBold"
 const DISPLAY_FACES := {
@@ -86,7 +88,10 @@ static func font(weight := REGULAR, spacing := 0) -> Font:
 	if _fonts.has(key):
 		return _fonts[key]
 	var face: Array = DISPLAY_FACES.get(weight, [])
-	var base: Font = load(face[0] if not face.is_empty() else FONT_PATH % weight)
+	var path: String = face[0] if not face.is_empty() else FONT_PATH % weight
+	if weight == INTERFACE:
+		path = INTERFACE_FACE
+	var base: Font = load(path)
 	if base == null:
 		base = ThemeDB.fallback_font
 	var result: Font = base
@@ -326,12 +331,57 @@ static func draw_glyph(canvas: CanvasItem, glyph: String, centre: Vector2, radiu
 				centre + Vector2(-r * 0.85, -r * 0.85)])
 			canvas.draw_polyline(s, colour, w)
 			canvas.draw_line(centre + Vector2(0, -r * 0.6), centre + Vector2(0, r * 0.6), colour, w * 0.8)
+		"health":
+			canvas.draw_polyline(PackedVector2Array([
+				centre + Vector2(0, r), centre + Vector2(-r, 0), centre + Vector2(-r, -r * 0.6),
+				centre + Vector2(-r * 0.45, -r), centre + Vector2(0, -r * 0.45), centre + Vector2(r * 0.45, -r),
+				centre + Vector2(r, -r * 0.6), centre + Vector2(r, 0), centre + Vector2(0, r)
+			]), colour, w)
+		"speed":
+			canvas.draw_polyline(PackedVector2Array([
+				centre + Vector2(r * 0.3, -r), centre + Vector2(-r * 0.8, 0.2),
+				centre + Vector2(r * 0.65, 0.2), centre + Vector2(-r * 0.3, r)
+			]), colour, w)
 		"objective":
 			# Crossed blades.
 			canvas.draw_line(centre + Vector2(-r, r), centre + Vector2(r, -r), colour, w)
 			canvas.draw_line(centre + Vector2(-r, -r), centre + Vector2(r, r), colour, w)
 		_:
 			draw_ornament(canvas, centre, r, colour)
+
+
+const STAT_COLUMNS := [
+	["hp", "Health", "health", Color("db838c")],
+	["def", "Defense", "brace", Color("82a9d7")],
+	["atk", "Attack", "attack", Color("e2aa70")],
+	["res", "Resistance", "slot_gambit", Color("b7a0eb")],
+	["mag", "Magic", "skill", Color("78c8c6")],
+	["spd", "Speed", "speed", Color("abd084")],
+]
+
+
+static func draw_stat_profile(canvas: CanvasItem, at: Vector2, width: float, stats: Dictionary) -> void:
+	## Each track uses the same per-stat maximum across all base classes.
+	var maxima := {}
+	for class_id in GameData.class_ids():
+		var base_stats: Dictionary = GameData.get_class_record(class_id).get("base_stats", {})
+		for stat in STAT_COLUMNS:
+			var key: String = stat[0]
+			maxima[key] = maxi(int(maxima.get(key, 1)), int(base_stats.get(key, 0)))
+
+	var cell_width := (width - 8.0) / 2.0
+	for i in STAT_COLUMNS.size():
+		var stat: Array = STAT_COLUMNS[i]
+		var key: String = stat[0]
+		var value := int(stats.get(key, 0))
+		var tone: Color = stat[3]
+		var label: String = stat[1] if width >= 130 else key.to_upper()
+		var origin := at + Vector2((i % 2) * (cell_width + 8.0), floorf(i / 2.0) * 13.0)
+		draw_glyph(canvas, stat[2], origin + Vector2(3, 4), 2.7, tone)
+		draw_text(canvas, origin + Vector2(10, 6), label, 7, TEXT, cell_width - 25, HORIZONTAL_ALIGNMENT_LEFT, INTERFACE)
+		draw_text(canvas, origin + Vector2(cell_width - 18, 6), str(value), 7, tone, 18, HORIZONTAL_ALIGNMENT_RIGHT, INTERFACE)
+		draw_bar(canvas, Rect2(origin + Vector2(10, 8), Vector2(cell_width - 10, 2.5)),
+			float(value) / float(maxima.get(key, 1)), tone, tone.lightened(0.24))
 
 
 static func wrap(text: String, width: float, size := FONT_SIZE, weight := REGULAR) -> PackedStringArray:

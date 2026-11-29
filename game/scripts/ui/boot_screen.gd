@@ -15,7 +15,6 @@ const QUICK_BATTLE_CLASS := "warrior"
 const CONTROLS_TEXT := "\tKEYBOARD\tCONTROLLER\nMOVE\tWASD / Arrow keys\tD-pad / left stick\nCONFIRM\tZ / Enter / Space\tA\nBACK\tX / Escape\tB\nObjective: speak to Warden Almyra, then investigate the Hollow Court."
 const TOUCH_CONTROLS_TEXT := "\tON-SCREEN BUTTONS\nMOVE\tD-pad, left\nCONFIRM\tA, right\nBACK, MENU\tB, right\nHold A to skip the opening."
 const CONTROLS_TABS := [52.0, 88.0]  # widths between stops, not positions
-const STAT_TABS := [20.0, 26.0, 20.0, 26.0, 20.0]
 
 enum Screen { MENU, CLASS_SELECT, CONTROLS, SETTINGS }
 
@@ -36,6 +35,8 @@ var _body_panel: UiPanel
 var _menu_rows: Array[Label] = []
 var _menu_band: UiDecor
 var _class_heading: Label
+var _class_profile: Control
+var _class_stats: Dictionary = {}
 var _class_prompt: Label
 var _settings: SettingsPanel
 
@@ -97,7 +98,7 @@ func _build_ui() -> void:
 	# selection band can sit behind exactly the highlighted row, matching
 	# the battle action menu's treatment.
 	for i in MENU_ROWS:
-		var row := _make_label(Vector2(0, MENU_TOP + i * MENU_PITCH), 6, UiStyle.TEXT, UiStyle.MEDIUM)
+		var row := _make_label(Vector2(0, MENU_TOP + i * MENU_PITCH), 7, UiStyle.TEXT, UiStyle.INTERFACE)
 		row.position.x = MENU_BAND.position.x + 5
 		row.size = Vector2(MENU_BAND.size.x - 6, MENU_BAND.size.y)
 		row.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -109,7 +110,13 @@ func _build_ui() -> void:
 	_error_label = _make_label(Vector2(0, 80), 6, PlaceholderPalette.TEXT_DANGER)
 
 	_class_prompt = UiStyle.make_label(self, Rect2(30, 63, 190, 10), "Choose your class", 7, UiStyle.TEXT_DIM, UiStyle.MEDIUM)
-	_class_heading = UiStyle.make_label(self, Rect2(30, 76, 190, 17), "", 12, UiStyle.GOLD_BRIGHT, UiStyle.SEMIBOLD)
+	_class_heading = UiStyle.make_label(self, Rect2(30, 72, 190, 18), "", 14, UiStyle.GOLD_BRIGHT, UiStyle.INTERFACE)
+	_class_profile = Control.new()
+	_class_profile.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_class_profile.draw.connect(func() -> void:
+		UiStyle.draw_stat_profile(_class_profile, Vector2(30, 109), 172, _class_stats))
+	add_child(_class_profile)
+
 	_settings = SettingsPanel.new()
 	_settings.position = Vector2(48, 64)
 	_settings.size = Vector2(224, 96)
@@ -152,6 +159,7 @@ func _refresh() -> void:
 	_position_menu_band()
 	_class_heading.visible = _screen == Screen.CLASS_SELECT
 	_class_prompt.visible = _class_heading.visible
+	_class_profile.visible = _class_heading.visible
 	_settings.visible = _screen == Screen.SETTINGS
 	_settings.queue_redraw()
 	if _screen != Screen.MENU:
@@ -199,17 +207,13 @@ func _refresh() -> void:
 			_detail_label.add_theme_font_size_override("font_size", 7)
 			_detail_label.add_theme_color_override("font_color", UiStyle.TEXT)
 			_class_heading.text = "‹  %s  ›" % record.get("name", class_id)
-			var stats: Dictionary = record.get("base_stats", {})
-			_detail_label.text = (
-				"%s\nHP\t%d\tATK\t%d\tDEF\t%d\nMAG\t%d\tRES\t%d\tSPD\t%d\nCrest\t%s"
-				% [
-					str(record.get("role", "")).replace("_", " ").capitalize(),
-					int(stats.get("hp", 0)), int(stats.get("atk", 0)), int(stats.get("def", 0)),
-					int(stats.get("mag", 0)), int(stats.get("res", 0)), int(stats.get("spd", 0)),
-					crest.get("name", "—"),
-				]
-			)
-			_detail_label.tab_stops = PackedFloat32Array(STAT_TABS)
+			_class_stats = record.get("base_stats", {})
+			_class_profile.queue_redraw()
+			_detail_label.text = "%s  /  %s" % [
+				str(record.get("role", "")).replace("_", " ").capitalize(),
+				crest.get("name", "—"),
+			]
+			_detail_label.tab_stops = PackedFloat32Array()
 			_hints.set_items([["move_h", "Class"], ["interact", "Begin"], ["cancel", "Back"]])
 			_update_preview(class_id)
 		Screen.SETTINGS:
