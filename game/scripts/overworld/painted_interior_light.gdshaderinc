@@ -29,10 +29,10 @@ float shafts(vec2 p, float time) {
 		vec2 rel = p - origin;
 		float along = dot(rel, dir);
 		float side = abs(dot(rel, across));
-		float beam = (1.0 - smoothstep(0.45, 1.1, side)) * smoothstep(-0.2, 0.6, along) * (1.0 - smoothstep(3.5, 8.0, along));
+		float beam = (1.0 - smoothstep(0.36, 0.94, side)) * smoothstep(-0.2, 0.6, along) * (1.0 - smoothstep(3.5, 8.0, along));
 		// Dust drifting through the light.
 		float motes = smoothstep(0.82, 0.95, texture(noise_tex, p / 1.2 + vec2(time * 0.02, -time * 0.035)).b);
-		total += beam * (1.0 + motes * 1.5);
+		total += beam * (1.0 + motes * 0.4);
 	}
 	return total;
 }
@@ -44,7 +44,7 @@ vec4 interior_light(vec2 p, float time, bool additive) {
 		float lit = clamp(ambient + pool * 0.45 + shaft * 0.35, 0.0, 1.0);
 		return vec4(mix(vec3(0.55, 0.52, 0.62), vec3(1.0), lit), 1.0);
 	}
-	vec3 candle = vec3(1.0, 0.66, 0.32) * pool * 0.22;
-	vec3 sun = vec3(1.0, 0.82, 0.5) * shaft * 0.26;
-	return vec4(candle + sun, 1.0);
+	vec3 candle = vec3(1.0, 0.66, 0.32) * pool * 0.13;
+	vec3 sun = vec3(1.0, 0.82, 0.5) * shaft * 0.13;
+	return vec4(min(candle + sun, vec3(0.22)), 1.0);
 }

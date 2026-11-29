@@ -1,8 +1,8 @@
 extends RefCounted
 class_name GraphicsSettings
 ## Graphics presets for the painted outdoor look. High: full lighting,
-## grading, tilt-shift, bloom and foreground depth. Medium: the same art
-## direction with cheaper grading (no blur or bloom). Low: painted terrain
+## grading and highlight bloom. Medium: the same art
+## direction with cheaper grading without bloom. Low: painted terrain
 ## and composition only. Web builds default to Medium; the choice persists
 ## in user://settings.cfg.
 
@@ -48,5 +48,5 @@ static func lighting() -> bool:
 	return preset() != LOW
 
 
-static func post_blur() -> bool:
+static func bloom() -> bool:
 	return preset() == HIGH
