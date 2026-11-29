@@ -164,7 +164,7 @@ func check_story_dialogue() -> void:
 	var liora: Node2D = box._stage._figures["liora"]
 	check(almyra.modulate.r > 0.95 and liora.modulate.r < 0.7 and almyra.get_index() > liora.get_index(), "Active speaker not emphasised")
 	check(box._tab.visible and box._tab_label.text == "WARDEN ALMYRA", "Nameplate missing for the speaker")
-	check(box._tab.position.x > 160.0, "Nameplate not on the speaker's side")
+	check(is_equal_approx(box._tab.get_rect().get_center().x, box._stage.figure_x("almyra")), "Nameplate not aligned with the speaking figure")
 	check(not box._portrait.visible, "Staged speaker also shown as a small portrait")
 	check(box._stage.get_index() < box._panel.get_index() and box._stage.get_index() < box._tab.get_index(), "Story figures drawn over the panel")
 	for holder in box._stage._figures.values():
