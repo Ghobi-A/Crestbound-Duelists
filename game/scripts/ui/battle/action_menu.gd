@@ -1,7 +1,7 @@
 extends Control
 class_name ActionMenu
 ## The per-Duelist action list: Basic / Signature / Gambit / Brace.
-## A banner shows the commanded Duelist's portrait; rows show cooldowns and
+## A heading names the commanded Duelist; rows show cooldowns and
 ## Hex blocks. BattleHud renders the focused entry's description. The
 ## controller drives cursor movement.
 
@@ -16,15 +16,12 @@ const ROW_PITCH := 8.5
 
 var entries: Array = []   # {label, kind, move, enabled, note, description}
 var cursor := 0
-var _banner: TextureRect
+var _heading := ""
 
 
 func _init() -> void:
 	size = Vector2(WIDTH, BANNER_HEIGHT + ROW_PITCH * 4 + 3)
 	custom_minimum_size = size
-	_banner = TextureRect.new()
-	_banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_banner)
 
 
 func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}) -> void:
@@ -74,22 +71,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 	cursor = 0
 	_ensure_valid_cursor(1)
 	size.y = BANNER_HEIGHT + ROW_PITCH * entries.size() + 3
-	# The banner crops the portrait to a strip through the eyes, as a
-	# reminder of who is being commanded.
-	CharacterPresentation.apply_portrait(_banner, unit.sprite_key())
-	_banner.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_banner.stretch_mode = TextureRect.STRETCH_SCALE
-	_banner.position = Vector2(WIDTH * 0.45, 1)
-	_banner.size = Vector2(WIDTH * 0.55 - 1, BANNER_HEIGHT - 1)
-	if _banner.texture is AtlasTexture:
-		var source := _banner.texture as AtlasTexture
-		var band := AtlasTexture.new()
-		band.atlas = source.atlas
-		var region := source.region
-		var band_height := region.size.x * _banner.size.y / _banner.size.x
-		band.region = Rect2(region.position.x, region.position.y + region.size.y * 0.36, region.size.x, band_height)
-		band.filter_clip = true
-		_banner.texture = band
+	_heading = unit.display_name
 	queue_redraw()
 
 
@@ -102,7 +84,7 @@ static func usable_items(inventory: Dictionary) -> Array:
 	return items
 
 
-func build_items(unit: BattleUnit, inventory: Dictionary) -> void:
+func build_items(_unit: BattleUnit, inventory: Dictionary) -> void:
 	## The bag: each battle-usable item, then Back.
 	entries = []
 	for item in usable_items(inventory):
@@ -112,6 +94,7 @@ func build_items(unit: BattleUnit, inventory: Dictionary) -> void:
 			"description": str(item.description),
 		})
 	entries.append({"label": "Back", "kind": "back", "move": {}, "enabled": true, "note": "", "description": "Return to commands."})
+	_heading = "Items"
 	cursor = 0
 	size.y = BANNER_HEIGHT + ROW_PITCH * entries.size() + 3
 	queue_redraw()
@@ -181,13 +164,14 @@ func current_entry() -> Dictionary:
 
 
 func _draw() -> void:
-	# Framed column: a portrait banner, then rows; the focused row is lit
+	# Framed column: a heading followed by commands; the focused row is lit
 	# gold with a pointer.
 	var frame := Rect2(Vector2.ZERO, size)
 	UiStyle.draw_glow_frame(self, frame, Color("c8d4ff"), 2.0, 0.12)
 	UiStyle.draw_panel(self, frame, UiStyle.NEUTRAL, false)
 	draw_rect(Rect2(1, 1, WIDTH - 2, BANNER_HEIGHT - 1), Color(0.05, 0.06, 0.1, 0.95))
 	draw_rect(Rect2(1, BANNER_HEIGHT, WIDTH - 2, UiStyle.HAIR), Color(UiStyle.GOLD, 0.5))
+	UiStyle.draw_text(self, Vector2(5, 7), _heading, 6, UiStyle.TEXT, WIDTH - 10, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
 	for i in entries.size():
 		var entry: Dictionary = entries[i]
 		var row := Rect2(4, BANNER_HEIGHT + 1.5 + i * ROW_PITCH, WIDTH - 7, ROW_PITCH - 1)

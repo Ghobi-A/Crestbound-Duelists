@@ -107,7 +107,7 @@ func _build_ui() -> void:
 	_hints = HintBar.create(self, Rect2(0, 162, 320, 12), [])
 	_error_label = _make_label(Vector2(0, 80), 6, PlaceholderPalette.TEXT_DANGER)
 
-	_class_heading = UiStyle.make_label(self, Rect2(30, 76, 190, 15), "", 11, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY)
+	_class_heading = UiStyle.make_label(self, Rect2(30, 76, 190, 15), "", 10, UiStyle.GOLD_BRIGHT, UiStyle.SEMIBOLD)
 	_settings = SettingsPanel.new()
 	_settings.position = Vector2(48, 64)
 	_settings.size = Vector2(224, 96)

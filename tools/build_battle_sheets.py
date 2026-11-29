@@ -140,7 +140,8 @@ def build(name: str) -> dict:
         row, column = divmod(index, COLUMNS)
         sheet[row * h:(row + 1) * h, column * w:(column + 1) * w] = frame
     OUT.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(sheet, "RGBA").save(OUT / f"{name}.png", optimize=True)
+    # Godot 4.3 rejects the optimized PNG encoding of Kai's unbonded sheet.
+    Image.fromarray(sheet, "RGBA").save(OUT / f"{name}.png", optimize=name != "kai_unbonded")
     sidecar = {"frame_width": w, "frame_height": h, "columns": COLUMNS, "frame_count": len(frames),
                "anchor": [round(anchor_x, 1), anchor_y + 1], "body_height": body_height(idle[0]),
                "native_facing": "right", "states": states}
