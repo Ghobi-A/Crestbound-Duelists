@@ -67,8 +67,9 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void
 	var pulse := create_tween().set_loops()
 	pulse.tween_property(hints, "modulate:a", 0.55, 0.8)
 	pulse.tween_property(hints, "modulate:a", 1.0, 0.8)
-	AudioRouter.play_music(key)
-	AudioRouter.play_sfx("battle", key)
+	AudioRouter.play_music(key, 0.2)
+	if not AudioRouter.has_cue("music", key):
+		AudioRouter.play_sfx("battle", key)
 
 
 func _line(parent: Control, text: String, y: float, height: float, size: int, colour: Color, weight: String, spacing: int) -> Label:

@@ -47,7 +47,7 @@ var _hints: HintBar
 func _ready() -> void:
 	# The background is drawn in _draw: a child would paint over it.
 	_hints = HintBar.create(self, Rect2(0, 166, 320, 12), [["interact", "Skip"]])
-	AudioRouter.play_music("main_theme")
+	AudioRouter.play_music("main_theme" if credits_only else "chapter_ending")
 	AudioRouter.stop_ambience()
 	if not credits_only:
 		SaveManager.save_game()
