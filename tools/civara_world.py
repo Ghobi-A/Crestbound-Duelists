@@ -1,7 +1,7 @@
-"""Civara, minimally (Chapter One); compiled by build_greymere_world.py.
+"""Civara civic district (Chapter One); compiled by build_greymere_world.py.
 
-Only what the chapter needs (docs/VERTICAL_SLICE_SPEC.md, beats 20-22):
-the forecourt where the north road arrives, and the Classification Hall,
+The north road arrives at the forecourt, which connects the Registry and the Provisioner
+and the Classification Hall,
 where Kai's Crest answers all six patterns, the player stabilises one, and
 an Avelan assessor of the same class tests it. Greymere is behind Kai now;
 there is no road back in this chapter.
@@ -10,6 +10,33 @@ there is no road back in this chapter.
 from build_greymere_world import entrance, npc, prop, rect, spawn
 
 CLASSES = ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
+
+
+def civic_interior(location_id, title, return_spawn, props, npcs, interactions):
+    grid = [["_" for _ in range(22)] for _ in range(14)]
+    rect(grid, 2, 1, 18, 12, "#")
+    rect(grid, 3, 3, 16, 9, "w")
+    rect(grid, 10, 11, 2, 1, ":")
+    exit_door = entrance(location_id, 10, 12, "civara_forecourt", "entrance")
+    exit_door.update(destination_spawn=return_spawn, verb="Leave")
+    return {
+        "id": location_id,
+        "name": title,
+        "subtitle": "Civara",
+        "scene": f"res://scenes/overworld/{location_id}.tscn",
+        "rows": ["".join(row) for row in grid],
+        "interior": True,
+        "music_id": "civara",
+        "ambience_id": "interior",
+        "painted_interior": {"style": "candlelit"},
+        "props": props,
+        "npcs": npcs,
+        "spawn_points": {"entrance": spawn(10, 10, (0, -1))},
+        "doors": [exit_door],
+        "interactions": interactions,
+        "lights": [{"tile": [5, 4], "color": "warm"}, {"tile": [16, 4], "color": "warm"}],
+        "recovery": {"location": "civara_hall", "spawn": "entrance"},
+    }
 
 
 def add_civara(locations):
@@ -22,6 +49,8 @@ def add_civara(locations):
     # One paved civic square under the Hall's arch, planted edges either side.
     rect(grid, 4, 7, 22, 13, ":")
     rect(grid, 13, 2, 5, 6, ":")
+    rect(grid, 4, 5, 9, 3, ":")
+    rect(grid, 18, 5, 8, 3, ":")
     forecourt = {
         "id": "civara_forecourt",
         "name": "CIVARA",
@@ -32,7 +61,7 @@ def add_civara(locations):
         "ambience_id": "civara",
         "interior": False,
         "painted": {"path_symbols": ":", "path_material": "cobble"},
-        "props": [prop("gate", 15, 6), prop("wall", 10, 6), prop("wall", 20, 6),
+        "props": [prop("gate", 15, 6), prop("study", 8, 6), prop("gell_shop", 22, 6),
                   prop("notice", 8, 9), prop("crates", 23, 12), prop("crates", 24, 14)]
         + [prop("lamp", x, y) for x, y in [(6, 8), (12, 8), (18, 8), (24, 8), (6, 17), (24, 17)]]
         + [prop("hedge", x, y) for x, y in [(5, 12), (5, 15), (25, 10)]]
@@ -42,8 +71,17 @@ def add_civara(locations):
             dict(npc("Warden Almyra", "elara", "almyra_civara", 18, 9, (-1, 0)), show_if=["!civara_assessment_won"]),
             npc("Stall Keeper", "townsfolk/farmhand_capped", "civara_stall", 22, 13, (-1, 0)),
         ],
-        "spawn_points": {"entrance": spawn(15, 18, (0, -1)), "hall_return": spawn(15, 8, (0, 1))},
-        "doors": [entrance("hall", 15, 6, "civara_hall", "hall_return")],
+        "spawn_points": {
+            "entrance": spawn(15, 18, (0, -1)),
+            "hall_return": spawn(15, 8, (0, 1)),
+            "registry_return": spawn(8, 7),
+            "provisioner_return": spawn(22, 7),
+        },
+        "doors": [
+            entrance("hall", 15, 6, "civara_hall", "hall_return"),
+            entrance("registry", 8, 6, "civara_registry", "registry_return"),
+            entrance("provisioner", 22, 6, "civara_provisioner", "provisioner_return"),
+        ],
         "exits": [],
         "interactions": [
             {"tile": [8, 9], "verb": "Read",
@@ -102,3 +140,23 @@ def add_civara(locations):
         ],
     }
     locations["civara_hall"] = hall
+
+    locations["civara_registry"] = civic_interior(
+        "civara_registry", "PUBLIC REGISTRY", "registry_return",
+        [prop("counter", 10, 5), prop("books", 5, 5), prop("books", 16, 5),
+         prop("desk", 5, 9), prop("table", 15, 9)],
+        [npc("Registry Clerk", "townsfolk/elder_woman", "civara_registry_clerk", 10, 7),
+         npc("Waiting Courier", "townsfolk/farmhand_capped", "civara_registry_courier", 15, 7, (-1, 0))],
+        [{"tile": [5, 9], "verb": "Read",
+          "text": "A custody form in triplicate. One copy for the Hall, one for the Warden, and one stamped DO NOT RELEASE."}],
+    )
+    locations["civara_provisioner"] = civic_interior(
+        "civara_provisioner", "PROVISIONER", "provisioner_return",
+        [prop("counter", 10, 5), prop("crates", 5, 5), prop("jars", 16, 5),
+         prop("table", 15, 9)],
+        [npc("Provisioner", "townsfolk/herbalist_woman", "civara_provisioner_keeper", 10, 7),
+         npc("Visiting Duelist", "townsfolk/guard_sword", "civara_provisioner_duelist", 15, 7, (-1, 0))],
+        [{"tile": [12, 5], "verb": "Browse", "kind": "shop", "shop_title": "CIVARA PROVISIONER"},
+         {"tile": [15, 9], "verb": "Inspect",
+          "text": "Padded cases for glass tonic bottles, with an extra slot for a signed travel permit."}],
+    )

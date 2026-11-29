@@ -11,6 +11,7 @@ const VISIBLE_ROWS := 4    # the list scrolls past this; the description sits be
 
 var active := false
 var shopping := false
+var _shop_title := ""
 var cursor := 0
 var target := 0
 var _panel: UiPanel
@@ -61,8 +62,9 @@ func _ready() -> void:
 	_hints = HintBar.create(_panel, Rect2(8, PANEL_RECT.size.y - 13, 206, 10), [])
 	visible = false
 
-func open(as_shop: bool) -> void:
+func open(as_shop: bool, shop_title := "GELL'S GOODS") -> void:
 	shopping = as_shop
+	_shop_title = shop_title
 	_items = ItemCatalog.all()
 	cursor = 0
 	target = 0
@@ -81,7 +83,7 @@ func close() -> void:
 	closed.emit()
 
 func _refresh() -> void:
-	_heading.text = "GELL'S GOODS" if shopping else "FIELD BAG"
+	_heading.text = _shop_title if shopping else "FIELD BAG"
 	_funds.text = "%d CROWNS" % GameState.crowns
 	# Scroll so the cursor's row is always in view.
 	_scroll = clampi(_scroll, cursor - VISIBLE_ROWS + 1, cursor)
