@@ -266,21 +266,21 @@ func _process(delta: float) -> void:
 
 
 func _place_tab(speaker: String) -> void:
-	## The nameplate tab sits over the speaker's side of the panel; narration
-	## has none.
+	## Center the nameplate below its figure, within the dialogue panel.
 	_tab.visible = not speaker.is_empty()
 	if speaker.is_empty():
 		return
 	var label := speaker.to_upper()
 	var width := clampf(UiStyle.text_width(label, 7, UiStyle.DISPLAY, 0.0) + 14.0, 40.0, 150.0)
-	_tab.size = Vector2(width, STORY_TAB_HEIGHT)
+	_tab.custom_minimum_size = Vector2(width, STORY_TAB_HEIGHT)
+	_tab.size = _tab.custom_minimum_size
 	_tab_label.size.x = width
 	_tab_label.text = label
 	_tab_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var x := _stage.figure_x(_speaker_key)
 	var left := STORY_PANEL_RECT.position.x + 6.0
 	var right := STORY_PANEL_RECT.end.x - 6.0 - width
-	var at := left if x < 0.0 or x < PresentationLayout.CANVAS.x / 2.0 else right
+	var at := left if x < 0.0 else clampf(x - width / 2.0, left, right)
 	_tab.position = Vector2(at, STORY_PANEL_RECT.position.y - STORY_TAB_HEIGHT + 2.0)
 	_tab.queue_redraw()
 
