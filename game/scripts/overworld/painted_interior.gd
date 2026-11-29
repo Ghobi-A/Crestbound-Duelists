@@ -163,9 +163,12 @@ func _dress_floor() -> void:
 			Vector2i(floor_rect.position.x, floor_rect.end.y - 2), Vector2i(floor_rect.end.x - 1, floor_rect.end.y - 2)]:
 		if occupied.has(cell) or occupied.has(cell + Vector2i.UP):
 			continue
-		var wall_x: int = cell.x - 1 if cell.x == floor_rect.position.x else cell.x + 1
-		var lean := 6.0 if wall_x < cell.x else -6.0
-		get_parent().add_child.call_deferred(_decor_sprite("plant", Vector2(wall_x * TILE + 8 + lean, cell.y * TILE + 14), 0))
+		# Keep the full plant within the floor boundary and clear of the wall.
+		var inset := 7.5 if cell.x == floor_rect.position.x else -7.5
+		var x := clampf(cell.x * TILE + TILE / 2.0 + inset,
+			floor_rect.position.x * TILE + WIDTHS["plant"] / 2.0,
+			floor_rect.end.x * TILE - WIDTHS["plant"] / 2.0)
+		get_parent().add_child.call_deferred(_decor_sprite("plant", Vector2(x, cell.y * TILE + 14), 0))
 
 
 func _decor(kind: String, foot: Vector2, z: int) -> void:
