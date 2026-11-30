@@ -216,6 +216,30 @@ Lionfall Verdict, Bulwark Protocol, Procession of Antlers and Prism
 Severance. Ash Seraph's and Mirror Fox's granted moves, and awakened
 Entity forms, are later work.
 
+## Presentation of guards, spells and telegraphs
+
+Presentation only; none of this changes a rule or a roll.
+
+- **Brace:** the Duelist plants (a dip into the feet), raises the guard (authored
+  `brace` frames where the sheet has them) and holds the last frame while
+  Brace lasts. A steel rim (`guard_rim.gdshader`) follows the silhouette:
+  it flashes on activation, holds faintly, flashes hard with `guard_clang`
+  when a blow lands on the guard, and clears on expiry, defeat or exit. The
+  old placeholder bar drawn beside the frame box (the "blue box") is gone
+  for authored art.
+- **Status rims:** one colour per state everywhere (card tag, rim, reticle).
+  Steel is Brace, red-orange is a wind-up, violet is Hex, and gold is Awake.
+- **Spells, in three beats** (`SpellFx`): motes gather at the caster's hand;
+  a release flash, then a projectile shaped by the school, a Hex sigil
+  closing on the target, or a ward rising around the caster; the authored
+  impact sheet on the contact frame. Signature and Gambit spells add the
+  gather and release cues.
+- **Telegraphs:** the caster burns with a red rim and every target gets a
+  pulsing reticle from the wind-up until the blow lands or is broken.
+- **Weight:** area Gambits ripple across their victims (55 ms apart), and a
+  decisive single hit (Gambit or knockout) gets a short push-in. Routine
+  hits get neither.
+
 ## Enemy AI
 
 Behaviour profiles in `combat_config.yaml ai_profiles` weight each

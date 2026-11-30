@@ -23,6 +23,7 @@ func _ready() -> void:
 	await check_battle_flow(false)
 	await check_battle_flow(true)
 	await check_battle_choreography()
+	await check_guard_and_spell_beats()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -455,3 +456,61 @@ func check_battle_choreography() -> void:
 			"Combatant drifted away from their formation mark")
 	scene.queue_free()
 	await get_tree().process_frame
+
+
+func check_guard_and_spell_beats() -> void:
+	## Regression for the Brace "blue box" (a placeholder draw_rect that
+	## authored sheets still drew beside the body) and for spell beats that
+	## left trails behind: Brace is a silhouette rim that lights, holds,
+	## flashes on a guarded hit and clears on expiry and on defeat; spell
+	## and telegraph nodes never outlive their beat.
+	seed_party()
+	GameState.pending_encounter = "greymere_spar_danfor"
+	var scene: Node = load("res://scenes/battle/party_battle.tscn").instantiate()
+	add_child(scene)
+	await get_tree().process_frame
+	while scene.dialogue.active: scene.dialogue._advance()
+	var presentation: BattlePresentation = scene.presentation
+	var hero: BattleUnit = scene.runtime.player_units[0]
+	var foe: BattleUnit = scene.runtime.enemy_units[0]
+	var guard: DuelistSprite = scene.sprites[hero]
+	check(guard.has_rim(), "Authored battle art must carry the silhouette rim material")
+	check(guard.has_frames("brace"), "Kai's sheet should carry the authored Brace pose")
+	var brace := {"kind": "brace", "actor": hero, "move": {}, "target": null}
+	await presentation.play_events(brace, scene.resolver.execute(brace))
+	await get_tree().create_timer(0.4).timeout
+	check(hero.is_braced() and guard.rim_kind() == "guard" and guard.rim_strength > 0.2, "Brace should hold a lit guard rim")
+	var nodes_before: int = scene.stage.get_child_count()
+	var strike := {"kind": "move", "actor": foe, "target": hero, "move": foe.moves[0]}
+	await presentation.play_events(strike, scene.resolver.execute(strike))
+	await get_tree().create_timer(0.5).timeout
+	check(guard.rim_kind() == "guard", "A guarded hit keeps the guard until Brace lapses")
+	hero.braced_rounds = 0
+	guard.refresh()
+	await get_tree().create_timer(0.35).timeout
+	check(guard.rim_kind() == "" and guard.rim_strength < 0.05, "The guard rim must clear when Brace expires")
+	check(guard._sprite_pivot.scale.is_equal_approx(Vector2.ONE), "The held crouch must release with Brace")
+	hero.brace()
+	guard.refresh()
+	await get_tree().create_timer(0.3).timeout
+	hero.hp = 0
+	guard.play("defeat")
+	await get_tree().create_timer(0.35).timeout
+	check(guard.rim_strength < 0.05, "Defeat must clear the guard rim")
+	hero.hp = hero.max_hp
+	# A spell's gather, release and projectile leave nothing behind.
+	var mage_move := {"id": "arcane_bolt", "name": "Arcane Bolt", "move_type": "magical", "slot": "signature",
+		"power": 10, "accuracy": 1.0, "target_rule": "enemy", "tags": [], "animation_key": "bolt"}
+	presentation._spell_beats(hero, guard, scene.sprites[foe], [foe] as Array[BattleUnit], mage_move, "signature", 0.3, false)
+	await get_tree().create_timer(1.2).timeout
+	check(scene.stage.get_child_count() <= nodes_before, "Spell beats must free every node they create")
+	# A telegraph's reticles last exactly as long as the threat.
+	foe.pending = {"move": foe.moves[0], "target": hero, "due_round": 99, "delayed": false}
+	presentation._mark_threats(foe)
+	check(presentation._threats.has(foe) and presentation._threats[foe].size() == 1, "A wind-up marks its target")
+	foe.pending = {}
+	presentation.sync_threats()
+	check(not presentation._threats.has(foe), "Released telegraphs clear their reticles")
+	scene.queue_free()
+	await get_tree().process_frame
+

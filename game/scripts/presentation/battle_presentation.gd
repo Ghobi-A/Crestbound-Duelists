@@ -20,6 +20,7 @@ var _shake_tween: Tween
 var _shot_tween: Tween
 var _framing: Node2D
 var _stage_shade: ColorRect
+var _threats: Dictionary = {}   # caster BattleUnit -> [reticle nodes] while a telegraph is pending
 
 
 func configure(stage_: Node2D, hud_: BattleHud, sprites_: Dictionary) -> void:
@@ -96,6 +97,7 @@ func play_events(action: Dictionary, events: Array) -> void:
 			_:
 				await play_extra_event(event)
 	for sprite in sprites.values(): sprite.refresh()
+	sync_threats()
 	if _framing.scale != Vector2.ONE or (_shot_tween != null and _shot_tween.is_running()):
 		_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
 		await _shot_tween.finished
@@ -111,11 +113,24 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 	var played_move_cue := false
 	if sprites.has(actor):
 		sprites[actor].hit_stop(hold)
+	var decisive := heavy or hits.any(func(hit: Dictionary) -> bool: return bool(hit.get("ko", false)))
+	if decisive and GraphicsSettings.lighting() and hits.size() == 1 and sprites.has(hits[0].target):
+		# A decisive blow gets a brief push-in on the victim; routine hits do not.
+		_frame_shot((sprites[hits[0].target] as DuelistSprite).home_position + Vector2(0, -24), 1.09, 0.12, 0.06)
+	var cascade := 0
 	for hit in hits:
 		var victim: BattleUnit = hit.target
+		if cascade > 0:
+			# Several victims (area Gambits): the hits ripple outward instead of
+			# landing as one indistinct frame.
+			await get_tree().create_timer(0.055).timeout
+		cascade += 1
 		var guarded := victim.is_braced()
 		if guarded:
-			AudioRouter.play_sfx("battle", "block")
+			# A blow that meets Brace: a sharp steel clang over the guard's thud,
+			# distinct from every clean-hit cue.
+			AudioRouter.play_sfx("battle", "guard_clang")
+			AudioRouter.play_sfx("battle", "block", -6.0)
 		elif has_move_cue:
 			if not played_move_cue:
 				AudioRouter.play_sfx("battle", impact_cue)
@@ -126,9 +141,13 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 			continue
 		var struck: DuelistSprite = sprites[victim]
 		if guarded:
+			struck.guard_contact()
 			_float(victim, "blocked", "")
-			vfx.play_effect("brace", struck.effect_origin(), "physical", "basic", "hit",
-				struck.position, victim.team == "player", struck.z_index)
+			# The guard catches the blow on the attacker's side of the body,
+			# clear of the face, and over the silhouette rim's flash.
+			var front := _reaction_offset(actor, victim, -7.0, 0.0)
+			vfx.play_effect("brace", struck.effect_origin() + front, "physical", "basic", "hit",
+				struck.position + front, victim.team == "player", struck.z_index)
 		else:
 			struck.contact_flash(hold)
 			if heavy and GraphicsSettings.lighting():
@@ -136,7 +155,7 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 				_ground_ring(struck.position, tint, 0.28, 23.0, struck.z_index - 1)
 		_float(victim, "damage", str(hit.amount))
 	var clean_hit := hits.any(func(hit: Dictionary) -> bool: return not hit.target.is_braced())
-	shake((3.1 if heavy else 1.1) if clean_hit else 0.7)
+	shake((3.1 if decisive else 1.1) if clean_hit else 0.7)
 	await get_tree().create_timer(hold).timeout
 	for hit in hits:
 		var victim: BattleUnit = hit.target
@@ -205,12 +224,12 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			_ground_ring(attacker.home_position, accent, contact, radius, attacker.z_index - 1)
 			if weight == "gambit":
 				_ground_ring(attacker.home_position, Color(accent.lightened(0.25)), contact, radius * 0.61, attacker.z_index - 1)
-			if defender != null and defender != attacker and str(move.get("animation_key", "")) == "bolt":
-				_cast_trail(attacker.effect_origin(), defender.effect_origin(), accent, contact)
-			elif area:
+			if area:
 				for victim in victims:
 					var marked: DuelistSprite = sprites[victim]
 					_ground_ring(marked.home_position, accent, contact, 15.0, marked.z_index - 1)
+	if attacker != null and impact_kind == "magic":
+		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	var own_sfx := str(move.get("sfx", ""))
 	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
 	if effect_delay <= contact:
@@ -315,26 +334,65 @@ func _ground_ring(at: Vector2, accent: Color, duration: float, radius: float, de
 	tween.chain().tween_callback(ring.queue_free)
 
 
-func _cast_trail(from: Vector2, to: Vector2, accent: Color, contact: float) -> void:
-	var trail := Line2D.new()
-	trail.width = 2.1
-	trail.default_color = Color(accent, 0.85)
-	trail.begin_cap_mode = Line2D.LINE_CAP_ROUND
-	trail.end_cap_mode = Line2D.LINE_CAP_ROUND
-	trail.z_index = 145
-	stage.add_child(trail)
-	var flight := minf(0.17, contact * 0.6)
-	var tween := trail.create_tween()
-	tween.tween_interval(contact - flight)
-	tween.tween_method(func(t: float) -> void:
-		var tail := maxf(0.0, t - 0.18)
-		trail.points = PackedVector2Array([
-			from.lerp(to, tail) + Vector2(0, -14.0 * sin(tail * PI)),
-			from.lerp(to, t) + Vector2(0, -14.0 * sin(t * PI)),
-		])
-	, 0.0, 1.0, flight)
-	tween.tween_property(trail, "modulate:a", 0.0, 0.07)
-	tween.tween_callback(trail.queue_free)
+func _spell_beats(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistSprite, victims: Array[BattleUnit],
+		move: Dictionary, weight: String, contact: float, area: bool) -> void:
+	## Magic reads in three beats around the caster's own wind-up: energy
+	## gathers at the hand, leaves it (a flash, then a projectile, a forming
+	## sigil or a rising ward), and lands on the contact frame with the
+	## authored impact sheet. Timers only; the strike's own timing is unchanged.
+	var school := SpellFx.school(actor, move)
+	var strong := weight != "basic"
+	var facing := 1.0 if actor.team == "player" else -1.0
+	var hand := attacker.effect_origin() + Vector2(facing * 7.0, 2.0)
+	var release_at := contact * 0.68
+	SpellFx.gather(stage, hand, school, release_at, strong)
+	if strong:
+		AudioRouter.play_sfx("battle", "spell_gather", -4.0)
+	if school == "ward":
+		SpellFx.ward(stage, attacker.home_position, contact + 0.2)
+		return
+	if school == "hex":
+		for victim in victims:
+			SpellFx.sigil(stage, (sprites[victim] as DuelistSprite).home_position, contact)
+	get_tree().create_timer(release_at).timeout.connect(func() -> void:
+		if not is_instance_valid(stage):
+			return
+		SpellFx.release(stage, hand, school)
+		if strong:
+			AudioRouter.play_sfx("battle", "spell_release", -3.0)
+		if school != "hex" and not area and defender != null and defender != attacker:
+			SpellFx.travel(stage, hand, defender.effect_origin(), school, contact - release_at)
+		elif area:
+			for victim in victims:
+				var struck: DuelistSprite = sprites[victim]
+				SpellFx.travel(stage, hand + Vector2(0, -6), struck.effect_origin(), school, contact - release_at))
+
+
+func sync_threats() -> void:
+	## Telegraph reticles last exactly as long as the threat: cleared once the
+	## caster releases, is staggered out of it, or falls.
+	for caster: BattleUnit in _threats.keys():
+		if caster.pending.is_empty() or not caster.is_alive():
+			for marker: Node in _threats[caster]:
+				if is_instance_valid(marker):
+					var fade := marker.create_tween()
+					fade.tween_property(marker, "modulate:a", 0.0, 0.15)
+					fade.tween_callback(marker.queue_free)
+			_threats.erase(caster)
+
+
+func _mark_threats(caster: BattleUnit) -> void:
+	if _threats.has(caster) or caster.pending.is_empty():
+		return
+	var marked: Array = []
+	var move: Dictionary = caster.pending.get("move", {})
+	var tint := Color("ff6a4a") if str(move.get("target_rule", "")) != "all_enemies" else Color("ff7ad9")
+	for unit: BattleUnit in sprites:
+		var aimed: bool = caster.pending.get("target") == unit or (str(move.get("target_rule", "")) == "all_enemies" and unit.team != caster.team)
+		if aimed and unit.is_alive():
+			var sprite: DuelistSprite = sprites[unit]
+			marked.append(SpellFx.threat_marker(stage, sprite.home_position, tint, sprite.z_index - 1))
+	_threats[caster] = marked
 
 
 func _start_impact_effects(victims: Array[BattleUnit], key: String, impact_kind: String, weight: String) -> void:
@@ -362,6 +420,8 @@ func play_extra_event(event: Dictionary) -> void:
 						if unit.team != caster.team and unit.is_alive() and str(event.get("move_name", "")) == "Requiem":
 							var marked: DuelistSprite = sprites[unit]
 							_ground_ring(marked.home_position, Color("d792ea"), 0.45, 14.0, marked.z_index - 1)
+			_mark_threats(caster)
+			if sprites.has(caster): sprites[caster].sync_status_rim()
 			AudioRouter.play_sfx("battle", "telegraph")
 			await get_tree().create_timer(0.35).timeout
 		"hold":
@@ -389,6 +449,11 @@ func play_extra_event(event: Dictionary) -> void:
 			_float(event.target, "status", "CURED")
 		"item_used":
 			AudioRouter.play_sfx("battle", "item")
+			if sprites.has(event.actor):
+				var user: DuelistSprite = sprites[event.actor]
+				user.play("item")
+				SpellFx.gather(stage, user.effect_origin() + Vector2(0, -4), "growth", 0.22, false)
+				await get_tree().create_timer(0.24).timeout
 		"dispel":
 			_float(event.target, "status", "DISPELLED")
 		"mirror":
@@ -403,6 +468,8 @@ func play_extra_event(event: Dictionary) -> void:
 			var banner := str(event.get("banner", ""))
 			hud.play_awakening_banner(banner if banner != "" else str(event.name).to_upper(), Color(0.86, 0.32, 0.3))
 			AudioRouter.play_sfx("battle", "phase")
+			if banner != "":
+				AudioRouter.play_sfx("battle", "boss_phase", -2.0)
 			shake(2.5)
 			await get_tree().create_timer(0.6).timeout
 		"summon":
@@ -417,6 +484,7 @@ func play_round_end(events: Array) -> void:
 	for event in events:
 		await play_extra_event(event)
 	for sprite in sprites.values(): sprite.refresh()
+	sync_threats()
 
 
 func _float(unit: BattleUnit, kind: String, value: String) -> void:
