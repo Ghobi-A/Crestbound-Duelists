@@ -117,7 +117,7 @@ def add_civara(locations):
         "interior": True,
         "music_id": "civara",
         "ambience_id": "interior",
-        "painted_interior": {"style": "candlelit"},
+        "painted_interior": {"style": "classification"},
         "props": [prop("counter", 10, 5), prop("books", 4, 5), prop("books", 17, 5), prop("table", 15, 9), prop("desk", 5, 9)],
         "npcs": [
             npc("Liora Sen", "mira", "liora_hall", 15, 7, (-1, 0)),

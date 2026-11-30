@@ -2,7 +2,11 @@ class_name BattleStage
 extends Node2D
 ## Scene staging owns backgrounds and combatant geometry, never battle resolution.
 
+var _court_floor := false
+
+
 func build_background(location: String) -> void:
+	_court_floor = location.begins_with("court_")
 	var outdoor: Dictionary = WorldCatalog.location(location).get("battle_background", {})
 	if not outdoor.is_empty():
 		var place: Dictionary = WorldCatalog.location(location)
@@ -45,6 +49,8 @@ func add_combatant(unit: BattleUnit, count: int, opponent_count: int = 3) -> Due
 	var sprite := DuelistSprite.new()
 	add_child(sprite)
 	var home := PresentationLayout.stage_position(unit.team, unit.slot_index, count, unit.position, opponent_count)
+	if _court_floor and unit.position != "front":
+		home.y = PresentationLayout.FRONT_Y - 3.0
 	sprite.configure(unit, home)
 	sprite.z_index = int(home.y)
 	return sprite

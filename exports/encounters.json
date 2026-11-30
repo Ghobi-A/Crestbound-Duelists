@@ -456,8 +456,8 @@
         "position": "front",
         "sprite_key": "riven_husk",
         "stat_scale": {
-          "atk": 1.1,
-          "hp": 1.1
+          "atk": 0.95,
+          "hp": 0.95
         }
       },
       {
@@ -480,8 +480,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.55,
-          "mag": 0.9
+          "hp": 0.8,
+          "mag": 0.8
         }
       }
     ],
@@ -791,8 +791,8 @@
         "position": "front",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.5,
-          "mag": 0.7
+          "hp": 0.39,
+          "mag": 0.48
         }
       },
       {
@@ -815,8 +815,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.35,
-          "mag": 0.55
+          "hp": 0.27,
+          "mag": 0.39
         }
       }
     ],

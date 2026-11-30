@@ -125,9 +125,13 @@ func _draw() -> void:
 		UiStyle.draw_text(self, Vector2(x, 19), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 	UiStyle.draw_text(self, Vector2(x, 19), health, value_size, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
 	var has_resonance := not unit.crest_record.is_empty()
-	var low := unit.hp_ratio() <= 0.25
-	UiStyle.draw_bar(self, Rect2(x, 20.5, column, 3.5 if wide else 2.5), unit.hp_ratio(),
-		UiStyle.HP_LOW if low else UiStyle.HP_FILL, UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
+	var bar := Rect2(x, 20.5, column, 3.5 if wide else 2.5)
+	if unit.hp_hidden:
+		draw_rect(bar, Color("313144"))
+	else:
+		var low := unit.hp_ratio() <= 0.25
+		UiStyle.draw_bar(self, bar, unit.hp_ratio(), UiStyle.HP_LOW if low else UiStyle.HP_FILL,
+			UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
 
 	if has_resonance:
 		var resonance := "%d%%" % unit.resonance

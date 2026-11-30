@@ -225,8 +225,8 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_wisp, position: front, stat_scale: {hp: 0.5, mag: 0.7}}
-      - {build: riven_wisp, stat_scale: {hp: 0.35, mag: 0.55}}
+      - {build: riven_wisp, position: front, stat_scale: {hp: 0.39, mag: 0.48}}
+      - {build: riven_wisp, stat_scale: {hp: 0.27, mag: 0.39}}
     music: court_battle
     retry: true
     rewards: {crowns: 8, items: {potion: 1}}
@@ -262,8 +262,8 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_husk, stat_scale: {hp: 1.1, atk: 1.1}}
-      - {build: riven_wisp}
+      - {build: riven_husk, stat_scale: {hp: 0.95, atk: 0.95}}
+      - {build: riven_wisp, stat_scale: {hp: 0.8, mag: 0.8}}
     music: court_battle
     retry: true
     rewards: {crowns: 10, items: {clearwater: 1}}

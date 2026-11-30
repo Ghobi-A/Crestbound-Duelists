@@ -82,7 +82,7 @@ func _draw() -> void:
 			draw_polyline(outline, Color(glow, 0.5 * pow(1.0 - i / 6.0, 2.0)), 0.6)
 	draw_colored_polygon(diamond.call(r), rim.darkened(0.25))
 	draw_colored_polygon(diamond.call(r - 0.9), Color(0.03, 0.04, 0.07))
-	if unit.team == "enemy" and unit.is_alive():
+	if unit.team == "enemy" and unit.is_alive() and not unit.hp_hidden:
 		var bar := Rect2(1.5, side + 1.0, side - 3.0, 1.6)
 		UiStyle.draw_bar(self, bar, unit.hp_ratio(), UiStyle.HP_FILL, UiStyle.HP_FILL_LIGHT)
 	if not unit.is_alive():

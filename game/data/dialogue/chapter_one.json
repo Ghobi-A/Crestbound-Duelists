@@ -1122,7 +1122,7 @@
   {
    "speaker": "",
    "lines": [
-    "You land hard on cold stone. Above, the breach is a ragged slice of dusk. Below, the stair goes on, lit by a gold that comes from nowhere."
+    "You land hard on cold stone. Above, the breach is a ragged slice of dusk. A gold-lit basin stands just east of the breach. You could rest there before going deeper."
    ],
    "staging": "scene"
   },
@@ -1192,7 +1192,7 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
-    "That's twice I owe Greymere something today. I hate owing."
+    "That's twice I owe Greymere something today. I hate owing. Hold still. Let me dress those wounds."
    ],
    "portrait": "elara",
    "staging": "scene"
@@ -1212,6 +1212,7 @@
    ],
    "portrait": "elara",
    "effects": {
+    "recover": true,
     "join": [
      "almyra"
     ]
@@ -1853,6 +1854,7 @@
  "civara_classification": [
   {
    "speaker": "Clerk",
+   "portrait": "townsfolk/elder_woman",
    "lines": [
     "Hand on the plate, please. Breathe normally. It will tell us which pattern your Crest settles into."
    ],
@@ -1867,6 +1869,7 @@
   },
   {
    "speaker": "Clerk",
+   "portrait": "townsfolk/elder_woman",
    "lines": [
     "...That's a fault. Again, please."
    ]
@@ -1960,12 +1963,12 @@
   {
    "speaker": "Assessor",
    "lines": [
-    "Then it can be assessed. Same pattern as yours, Greymere. Different habits. Show me what you'll do with it."
+    "Then it can be assessed. The sparring chamber is through the inner doors. Same pattern as yours, Greymere. Different habits."
    ],
    "portrait": "assessor",
    "choices": [
     {
-     "label": "Begin the assessment.",
+     "label": "Enter the sparring chamber.",
      "effects": {
       "battle": "civara_assessment_warrior"
      }
@@ -1993,12 +1996,12 @@
   {
    "speaker": "Assessor",
    "lines": [
-    "Then it can be assessed. Same pattern as yours, Greymere. Different habits. Show me what you'll do with it."
+    "Then it can be assessed. The sparring chamber is through the inner doors. Same pattern as yours, Greymere. Different habits."
    ],
    "portrait": "assessor",
    "choices": [
     {
-     "label": "Begin the assessment.",
+     "label": "Enter the sparring chamber.",
      "effects": {
       "battle": "civara_assessment_guardian"
      }
@@ -2026,12 +2029,12 @@
   {
    "speaker": "Assessor",
    "lines": [
-    "Then it can be assessed. Same pattern as yours, Greymere. Different habits. Show me what you'll do with it."
+    "Then it can be assessed. The sparring chamber is through the inner doors. Same pattern as yours, Greymere. Different habits."
    ],
    "portrait": "assessor",
    "choices": [
     {
-     "label": "Begin the assessment.",
+     "label": "Enter the sparring chamber.",
      "effects": {
       "battle": "civara_assessment_mage"
      }
@@ -2059,12 +2062,12 @@
   {
    "speaker": "Assessor",
    "lines": [
-    "Then it can be assessed. Same pattern as yours, Greymere. Different habits. Show me what you'll do with it."
+    "Then it can be assessed. The sparring chamber is through the inner doors. Same pattern as yours, Greymere. Different habits."
    ],
    "portrait": "assessor",
    "choices": [
     {
-     "label": "Begin the assessment.",
+     "label": "Enter the sparring chamber.",
      "effects": {
       "battle": "civara_assessment_sorcerer"
      }
@@ -2092,12 +2095,12 @@
   {
    "speaker": "Assessor",
    "lines": [
-    "Then it can be assessed. Same pattern as yours, Greymere. Different habits. Show me what you'll do with it."
+    "Then it can be assessed. The sparring chamber is through the inner doors. Same pattern as yours, Greymere. Different habits."
    ],
    "portrait": "assessor",
    "choices": [
     {
-     "label": "Begin the assessment.",
+     "label": "Enter the sparring chamber.",
      "effects": {
       "battle": "civara_assessment_assassin"
      }
@@ -2125,12 +2128,12 @@
   {
    "speaker": "Assessor",
    "lines": [
-    "Then it can be assessed. Same pattern as yours, Greymere. Different habits. Show me what you'll do with it."
+    "Then it can be assessed. The sparring chamber is through the inner doors. Same pattern as yours, Greymere. Different habits."
    ],
    "portrait": "assessor",
    "choices": [
     {
-     "label": "Begin the assessment.",
+     "label": "Enter the sparring chamber.",
      "effects": {
       "battle": "civara_assessment_neutral"
      }

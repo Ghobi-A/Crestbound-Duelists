@@ -852,7 +852,7 @@ func _draw_contact_shadow() -> void:
 	for i in 16:
 		var angle := TAU * float(i) / 16.0
 		points.append(Vector2(cos(angle) * half_w, feet_y + sin(angle) * half_h))
-	draw_colored_polygon(points, Color(0.04, 0.04, 0.08, 0.4))
+	draw_colored_polygon(points, Color(0.025, 0.025, 0.055, 0.62))
 
 
 func _draw_ring(radius_scale: float, color: Color) -> void:

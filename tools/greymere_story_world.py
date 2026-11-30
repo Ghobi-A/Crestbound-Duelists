@@ -134,7 +134,7 @@ def add_story(locations):
     route = locations["route_01"]
     # The unmarked grave in Greymaw's old clearing (The Rejected). Nothing
     # points here but the stranger's story; it is never in the journal.
-    route["props"].append(prop("rejected_grave", 6, 29))
+    route["props"].append(dict(prop("rejected_grave", 6, 29), disturbed_soil=True))
     route["spawn_points"]["rejected_grave"] = spawn(7, 29, (-1, 0))
     route.setdefault("triggers", []).append(
         {"id": "rejected_wake", "dialogue": "rejected_wake", "once": False, "show_if": ["rejected_woke"]})

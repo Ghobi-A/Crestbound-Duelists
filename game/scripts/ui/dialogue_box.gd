@@ -286,6 +286,8 @@ func _place_tab(speaker: String) -> void:
 	var x := _stage.figure_x(_speaker_key)
 	var left := STORY_PANEL_RECT.position.x + 6.0
 	var right := STORY_PANEL_RECT.end.x - 6.0 - width
+	if x < 0.0 and _portrait_frame.visible:
+		x = STORY_PANEL_RECT.position.x + _portrait.position.x + _portrait.size.x / 2.0
 	var at := left if x < 0.0 else clampf(x - width / 2.0, left, right)
 	_tab.position = Vector2(at, STORY_PANEL_RECT.position.y - STORY_TAB_HEIGHT + 2.0)
 	_tab.queue_redraw()

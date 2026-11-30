@@ -132,6 +132,10 @@ func _add_figure(record: Dictionary, x: float, faces_left: bool, height: float, 
 	var sidecar: Dictionary = VisualAsset.sidecar_for(path)
 	var sprite := Sprite2D.new()
 	sprite.texture = load(path)
+	if str(record.canonical_id) == "almyra":
+		var matte := ShaderMaterial.new()
+		matte.shader = preload("res://scripts/ui/portrait_despill.gdshader")
+		sprite.material = matte
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	sprite.region_enabled = true
 	sprite.region_filter_clip_enabled = true

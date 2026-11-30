@@ -10,8 +10,10 @@ const BATTLE_HEIGHT := 140
 const TOP_BAR_HEIGHT := 11
 const DECK_HEIGHT := 33
 const FOOTER_TOP := 173
-const PLAYER_CENTER_X := 78.0
-const ENEMY_CENTER_X := 242.0
+const PLAYER_CENTER_X := 58.0
+const ENEMY_CENTER_X := 151.0
+const BATTLE_LANE_SPLIT := 102.0
+const BATTLE_MENU_LEFT := 200.0
 const FRONT_Y := 128.0
 const BACK_Y := 114.0
 const DIALOGUE_RECT := Rect2(10, 130, 300, 44)
@@ -35,18 +37,9 @@ static func texture_box(node: TextureRect, rect: Rect2) -> void:
 
 static func stage_position(team: String, slot: int, count: int, row: String, opponent_count: int = 3) -> Vector2:
 	var center_x := PLAYER_CENTER_X if team == "player" else ENEMY_CENTER_X
-	# A duel closes the gap; smaller formations move inward without leaving
-	# the positions of existing full-party encounters behind.
 	if count == 1 and opponent_count == 1:
-		# Duel marks sit left of the command panel (x >= 206), so the foe is
-		# never drawn under the menu while the player chooses.
-		center_x = 92.0 if team == "player" else 184.0
-	elif count == 2 and opponent_count == 2:
-		center_x = 88.0 if team == "player" else 232.0
-	elif count == 1 and opponent_count == 3 and team == "enemy":
-		center_x = 230.0
-	# Each team has a bounded 124px span even for larger asymmetric encounters.
-	var spread := minf(42.0, 94.0 / maxf(1.0, float(count - 1)))
+		center_x = 82.0 if team == "player" else 169.0
+	var spread := minf(32.0, 62.0 / maxf(1.0, float(count - 1)))
 	var x := center_x + (slot - (count - 1) / 2.0) * spread
 	return Vector2(roundf(x), FRONT_Y if row == "front" else BACK_Y)
 

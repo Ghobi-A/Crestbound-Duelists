@@ -34,4 +34,13 @@ static func create(item: Dictionary) -> WorldProp:
 			roof.set_shader_parameter(key, float(data.roof[key]))
 		sprite.material = roof
 	if item.asset == "bridge": sprite.z_index = -9
+	if item.get("disturbed_soil", false):
+		var soil := Sprite2D.new()
+		soil.texture = preload("res://assets/environment/painted/dirt.png")
+		soil.material = ShaderMaterial.new()
+		soil.material.shader = preload("res://scripts/overworld/soil_edge.gdshader")
+		soil.scale = Vector2(32.0, 19.0) / soil.texture.get_size() / factor
+		soil.position.y = 2.0 / factor
+		soil.show_behind_parent = true
+		sprite.add_child(soil)
 	return sprite

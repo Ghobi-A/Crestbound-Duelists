@@ -90,8 +90,8 @@ def add_court(locations):
         props=[prop("route_rock", 4, 6), prop("route_rock", 7, 4), prop("route_stone", 3, 8),
                prop("route_stone", 11, 6), prop("route_rock", 12, 11), prop("route_stone", 18, 4),
                prop("route_rock", 20, 8), prop("route_stone", 25, 6), prop("route_rock", 8, 13),
-               prop("spring", 16, 7)],
-        lights=[{"tile": [4, 3], "color": "gold"}, {"tile": [16, 6], "color": "gold"},
+               prop("spring", 7, 4)],
+        lights=[{"tile": [4, 3], "color": "gold"}, {"tile": [7, 4], "color": "gold"}, {"tile": [18, 4], "color": "gold"},
                 {"tile": [26, 12], "color": "violet"}],
         npcs=[
             _riven("Riven Wisp", "riven_wisp", "court_stair_wisp", 10, 9, (0, 1)),
@@ -99,7 +99,8 @@ def add_court(locations):
         ],
         spawn_points={
             "entrance": spawn(4, 4, (0, 1)),
-            "shrine": spawn(16, 9, (0, -1)),
+            "shrine": spawn(7, 5, (0, -1)),
+            "stair_ledge": spawn(18, 5, (0, -1)),
             "gallery_return": spawn(26, 12, (-1, 0)),
         },
         exits=[
@@ -107,12 +108,12 @@ def add_court(locations):
             _exit([(27, 12), (27, 13)], (1, 0), "court_gallery", "entrance", "Descend"),
         ],
         interactions=[
-            {"tile": [16, 7], "verb": "Rest", "kind": "recovery", "spawn": "shrine",
+            {"tile": [7, 4], "verb": "Rest", "kind": "recovery", "spawn": "shrine",
              "text": "An old basin of still water. The air around it is calm, and so, for a moment, are you."},
             {"tile": [6, 9], "verb": "Look", "flag": "found_joey_lantern",
              "text": "A tin lantern on its side, still warm. There's a J scratched into the lid. Joey's."},
-            {"tile": [18, 4], "verb": "Look",
-             "text": "Bronze fittings, prised out of the wall years ago. Somebody has been coming down here a long time."},
+            {"tile": [18, 4], "verb": "Rest", "kind": "recovery", "spawn": "stair_ledge",
+             "text": "Water runs from a bronze fitting into a shallow basin. You clean your wounds before heading deeper."},
             {"tile": [25, 6], "verb": "Search", "kind": "chest", "flag": "court_stair_supplies",
              "item": "potion", "quantity": 1,
              "text": "A survey pack, dropped in a hurry. Avelan stamps on the straps."},

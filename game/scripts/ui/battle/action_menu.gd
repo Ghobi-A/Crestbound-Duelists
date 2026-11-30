@@ -186,7 +186,6 @@ func _refresh_layout() -> void:
 	_width = TOUCH_WIDTH if touch else WIDTH
 	_pitch = TOUCH_ROW_PITCH if touch else ROW_PITCH
 	_body_size = 7 if touch else 6
-	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 4.0
 	var detail_pitch := 6.0
 	var entry := current_entry()
 	_meta = entry.get("meta", {}) if entry.enabled else {}
@@ -195,10 +194,16 @@ func _refresh_layout() -> void:
 	var text := str(_meta.get("effects", "")) if not _meta.is_empty() else str(entry.description)
 	_details = UiStyle.wrap(text, _width - 14.0, 5) if text != "" else PackedStringArray()
 	var fixed := DETAIL_TOP + 9.0 + (7.0 + STAT_ROW if not _meta.is_empty() else 0.0)
-	var line_budget := maxi(1, floori((138.0 - position.y - footer_y - fixed - 3.0) / detail_pitch))
+	var available := 138.0 - position.y
+	if not entries.is_empty():
+		var max_pitch := (available - BANNER_HEIGHT - 7.0 - fixed - detail_pitch) / entries.size()
+		_pitch = minf(_pitch, maxf(8.0, max_pitch))
+	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 4.0
+	var line_budget := maxi(0, floori((available - footer_y - fixed - 3.0) / detail_pitch))
 	if _details.size() > line_budget:
 		_details.resize(line_budget)
-		_details[line_budget - 1] += "…"
+		if line_budget > 0:
+			_details[line_budget - 1] += "…"
 	size = Vector2(_width, footer_y + fixed + detail_pitch * _details.size() + 3.0)
 	queue_redraw()
 

@@ -38,7 +38,7 @@ func setup(location: Dictionary) -> void:
 func _ready() -> void:
 	var room := ShaderMaterial.new()
 	room.shader = ROOM
-	room.set_shader_parameter("floor_tex", load(DIRECTORY + ("cobble.png" if style == "court" else "wood_floor.png")))
+	room.set_shader_parameter("floor_tex", load(DIRECTORY + ("wood_floor.png" if style == "candlelit" else "cobble.png")))
 	room.set_shader_parameter("wall_tex", load(DIRECTORY + "stone_wall.png"))
 	room.set_shader_parameter("stone_tex", load(DIRECTORY + "cobble.png"))
 	room.set_shader_parameter("noise_tex", load(DIRECTORY + "noise.png"))
@@ -51,7 +51,8 @@ func _ready() -> void:
 		_build_water()
 	else:
 		_dress_back_wall()
-		_dress_floor()
+		if style == "candlelit":
+			_dress_floor()
 	if GraphicsSettings.lighting():
 		_build_light()
 
@@ -72,16 +73,27 @@ func _build_water() -> void:
 					continue
 				var cell := Rect2(Vector2(x, y) * TILE, Vector2.ONE * TILE)
 				var sample := Rect2(Vector2(x % 4, y % 4) * source_step, source_step)
-				water.draw_texture_rect_region(texture, cell, sample, Color(0.60, 0.78, 0.88))
-				if not _water_at(Vector2i(x, y - 1)):
-					water.draw_rect(Rect2(cell.position, Vector2(TILE, 2)), Color("243c50"))
-				if not _water_at(Vector2i(x, y + 1)):
-					water.draw_rect(Rect2(cell.position + Vector2(0, TILE - 1), Vector2(TILE, 1)), Color("567687"))
-				if not _water_at(Vector2i(x - 1, y)):
-					water.draw_rect(Rect2(cell.position, Vector2(1, TILE)), Color("3d5a70"))
-				if not _water_at(Vector2i(x + 1, y)):
-					water.draw_rect(Rect2(cell.position + Vector2(TILE - 1, 0), Vector2(1, TILE)), Color("3d5a70")))
+				water.draw_texture_rect_region(texture, cell, sample, Color(0.88, 1.0, 1.0))
+				water.draw_rect(cell, Color(0.14, 0.46, 0.56, 0.20))
+				for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+					if not _water_at(Vector2i(x, y) + direction):
+						_draw_water_edge(water, cell.get_center(), Vector2(direction), x + y)
+				if (x * 3 + y * 5) % 4 == 0:
+					var ripple := cell.position + Vector2(2 + (y % 3), 4 + (x % 7))
+					water.draw_line(ripple, ripple + Vector2(8, 0), Color(0.58, 0.83, 0.87, 0.35), 0.65)
+	)
 	add_child(water)
+
+
+func _draw_water_edge(water: Node2D, center: Vector2, outward: Vector2, seed: int) -> void:
+	var side := outward.orthogonal()
+	var edge := center + outward * 7.5
+	var points := PackedVector2Array()
+	for i in range(5):
+		var inset := float((i * 3 + seed) % 4) * 0.6 if i % 4 != 0 else 0.0
+		points.append(edge + side * (i * 4.0 - 8.0) - outward * inset)
+	water.draw_polyline(points, Color("2d5561"), 2.0)
+	water.draw_polyline(points, Color("83a9a7"), 0.65)
 
 
 func _water_at(tile: Vector2i) -> bool:
