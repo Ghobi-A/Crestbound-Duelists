@@ -22,6 +22,7 @@ func _ready() -> void:
 	await check_world_and_setup()
 	await check_battle_flow(false)
 	await check_battle_flow(true)
+	await check_battle_choreography()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -387,5 +388,57 @@ func check_battle_flow(force_defeat: bool) -> void:
 			await press(pad_event(JOY_BUTTON_DPAD_DOWN))
 			check(result._selection.position.y == second.position.y, "Defeat focus did not move to Give up")
 	Engine.time_scale = 1
+	scene.queue_free()
+	await get_tree().process_frame
+
+
+func check_battle_choreography() -> void:
+	seed_party()
+	GameState.pending_encounter = "court_sealed_choir"
+	var scene: Node = load("res://scenes/battle/party_battle.tscn").instantiate()
+	add_child(scene)
+	await get_tree().process_frame
+	var presentation: BattlePresentation = scene.presentation
+	var boss: BattleUnit = scene.runtime.enemy_units[0]
+	var hero: BattleUnit = scene.runtime.player_units[0]
+	var source: DuelistSprite = scene.sprites[hero]
+	var target: DuelistSprite = scene.sprites[boss]
+	var slash := GameData.get_move("power_slash")
+	var style := presentation._attack_style(hero, slash, "physical")
+	var motion := presentation._strike_motion(source, target, style, false)
+	check(style == "cleave" and (target.home_position - source.home_position - motion).length() < 30.0,
+		"Warrior strike must reach weapon distance before impact")
+	var pilot_moves := {
+		"warrior": "armor_break", "guardian": "shield_bash", "assassin": "lethal_edge",
+		"mage": "arcane_bolt", "sorcerer": "voidfire", "neutral": "wild_card",
+	}
+	for kit: String in pilot_moves:
+		var move_id: String = pilot_moves[kit]
+		var sheet := "res://assets/battle/cast/kai_%s.png" % kit
+		var state: Dictionary = VisualAsset.sidecar_for(sheet).get("states", {}).get(move_id, {})
+		check(not state.is_empty() and int(state.get("contact", -1)) < int(state.get("count", 0)),
+			"Missing contact pose for %s" % move_id)
+		check(AudioRouter.has_cue("battle", "impact_" + move_id), "Missing pilot cue for %s" % move_id)
+	check(source.attack_state_for("armor_break") == "armor_break", "Warrior move should select authored take")
+	check(source.attack_state_for("power_slash") == "attack", "Other moves should use the class attack")
+	var armor_break := GameData.get_move("armor_break")
+	var strike := {"kind": "move", "actor": hero, "target": boss, "move": armor_break}
+	await presentation.play_events(strike, scene.resolver.execute(strike))
+	var move := GameData.get_move("choir_requiem")
+	var action := {"kind": "windup", "actor": boss, "target": hero, "move": move}
+	await presentation.play_events(action, scene.resolver.execute(action))
+	action.kind = "move"
+	action.release = true
+	scene.runtime.round_number += 1
+	var events: Array = scene.resolver.execute(action)
+	var hits := events.filter(func(event: Dictionary) -> bool: return event.type == "damage")
+	check(hits.size() == scene.runtime.player_units.size(), "Requiem should resolve against the whole party")
+	await presentation.play_events(action, events)
+	await get_tree().create_timer(0.45).timeout
+	check((scene.stage.get_parent() as Node2D).transform.is_equal_approx(Transform2D.IDENTITY),
+		"Battle camera should restore neutral framing after Requiem")
+	for sprite: DuelistSprite in scene.sprites.values():
+		check(sprite.position.is_equal_approx(sprite.home_position),
+			"Combatant drifted away from their formation mark")
 	scene.queue_free()
 	await get_tree().process_frame

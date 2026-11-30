@@ -6,11 +6,8 @@ extends Node
 ## stages its sprite and HUD before the sequence continues.
 signal summoned(unit: BattleUnit)
 
-const ANTICIPATION := 0.10
-# Heavier moves wind up longer, so the strike reads as committed.
-const ANTICIPATION_HEAVY := 0.16
 # Hit-stop: attacker and victim freeze on contact before the reaction plays.
-const CONTACT_HOLD := 0.09
+const CONTACT_HOLD := 0.055
 const CONTACT_HOLD_HEAVY := 0.12
 const RECOVERY := 0.14
 
@@ -19,17 +16,28 @@ var hud: BattleHud
 var sprites: Dictionary
 var floats: CombatFloatLayer
 var vfx: BattleVfx
+var _shake_tween: Tween
+var _shot_tween: Tween
+var _framing: Node2D
+var _stage_shade: ColorRect
 
 
 func configure(stage_: Node2D, hud_: BattleHud, sprites_: Dictionary) -> void:
 	stage = stage_
+	_framing = stage.get_parent() as Node2D
+	_stage_shade = ColorRect.new()
+	_stage_shade.size = PresentationLayout.CANVAS
+	_stage_shade.color = Color(0.035, 0.028, 0.08, 0.0)
+	_stage_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_stage_shade.z_index = -10
+	stage.add_child(_stage_shade)
 	hud = hud_
 	sprites = sprites_
 	floats = CombatFloatLayer.new()
 	add_child(floats)
 	vfx = BattleVfx.new()
 	vfx.z_index = 110
-	add_child(vfx)
+	stage.add_child(vfx)
 
 
 func play_events(action: Dictionary, events: Array) -> void:
@@ -40,6 +48,7 @@ func play_events(action: Dictionary, events: Array) -> void:
 	var weight := "signature" if slot == "signature" else ("gambit" if slot == "gambit" else "basic")
 	var move_type := str(move.get("move_type", "physical"))
 	var impact_kind := "magic" if move_type == "magical" else "physical"
+	var played_damage := false
 	for event in events:
 		match event.type:
 			"action_start":
@@ -47,64 +56,111 @@ func play_events(action: Dictionary, events: Array) -> void:
 					continue
 				target = event.get("target", target)
 				hud.set_message("%s  ·  %s" % [actor.display_name, event.label])
-				await _play_strike(actor, target, move, impact_kind, weight, events)
+				if not events.any(func(entry: Dictionary) -> bool: return entry.type == "falter"):
+					await _play_strike(actor, target, move, impact_kind, weight, events)
 			"brace":
 				hud.set_message("%s braces" % actor.display_name)
 				if sprites.has(actor): sprites[actor].play("brace")
-				if sprites.has(actor): floats.show_float(actor, sprites[actor].effect_origin(), "blocked")
+				if sprites.has(actor): _float(actor, "blocked", "")
 				AudioRouter.play_sfx("battle", "brace")
 			"blocked":
-				if sprites.has(actor): floats.show_float(actor, sprites[actor].effect_origin(), "hex")
+				if sprites.has(actor): _float(actor, "hex", "")
 				AudioRouter.play_sfx("battle", "hex")
 			"miss":
-				if sprites.has(event.target): floats.show_float(event.target, sprites[event.target].effect_origin(), "miss")
+				if sprites.has(event.target):
+					var dodger: DuelistSprite = sprites[event.target]
+					dodger.play("dodge", _reaction_offset(actor, event.target, 8.0, -2.5))
+					_float(event.target, "miss", "")
 				AudioRouter.play_sfx("battle", "miss")
 			"intercept":
-				if sprites.has(event.protector): floats.show_float(event.protector, sprites[event.protector].effect_origin(), "blocked")
-			"damage", "counter":
-				var victim: BattleUnit = event.target
-				if victim.is_braced():
-					AudioRouter.play_sfx("battle", "block")
-				else:
-					AudioRouter.play_sfx("battle", "hit_heavy" if weight == "gambit" else "hit_" + impact_kind)
-				if sprites.has(victim):
-					if victim.is_braced():
-						floats.show_float(victim, sprites[victim].effect_origin(), "blocked")
-						var guard: DuelistSprite = sprites[victim]
-						await vfx.play_effect("brace", guard.effect_origin(), "physical", "basic", "hit",
-							guard.position, victim.team == "player", guard.z_index)
-					floats.show_float(victim, sprites[victim].effect_origin(), "damage", str(event.amount))
-				# Hit-stop: the attacker freezes mid-strike and the victim
-				# flashes white on the contact frame; the reaction plays after.
-				var hold := CONTACT_HOLD_HEAVY if weight == "gambit" else CONTACT_HOLD
-				if sprites.has(actor) and actor != victim:
-					sprites[actor].hit_stop(hold)
-				if sprites.has(victim):
-					sprites[victim].contact_flash(hold)
-				await get_tree().create_timer(hold).timeout
-				if sprites.has(victim):
-					sprites[victim].play("defeat" if event.ko else "hit")
-				if event.ko:
-					AudioRouter.play_sfx("battle", "ko")
-				if event.ko and sprites.has(victim):
-					floats.show_float(victim, sprites[victim].effect_origin(), "defeat")
-				shake(3.0 if weight == "gambit" else 1.25)
+				if sprites.has(event.protector): _float(event.protector, "blocked", "")
+			"damage":
+				if not played_damage:
+					var hits := events.filter(func(entry: Dictionary) -> bool: return entry.type == "damage")
+					await _play_contact(actor, hits, impact_kind, weight, actor.move_id_of(move))
+					played_damage = true
+			"counter":
+				await _play_contact(event.get("actor", target), [event], "physical", "basic")
 			"lifesteal":
-				if sprites.has(event.actor): floats.show_float(event.actor, sprites[event.actor].effect_origin(), "heal", str(event.amount))
+				if sprites.has(event.actor): _float(event.actor, "heal", str(event.amount))
 				AudioRouter.play_sfx("battle", "heal")
 			"stat_mod":
-				if sprites.has(event.target): floats.show_float(event.target, sprites[event.target].effect_origin(), "status", "%s%+d" % [str(event.stat).to_upper(), event.amount])
+				if sprites.has(event.target): _float(event.target, "status", "%s%+d" % [str(event.stat).to_upper(), event.amount])
 			"status":
-				if sprites.has(event.target): floats.show_float(event.target, sprites[event.target].effect_origin(), "hex" if event.status == "hexed" else "status", str(event.status).to_upper())
+				if sprites.has(event.target): _float(event.target, "hex" if event.status == "hexed" else "status", str(event.status).to_upper())
 			"crest":
 				var result: Dictionary = event.get("presentation_result", {})
 				if int(result.get("gained", 0)) >= 10 and sprites.has(event.unit):
-					floats.show_float(event.unit, sprites[event.unit].effect_origin(), "resonance", str(result.gained))
+					_float(event.unit, "resonance", str(result.gained))
 					AudioRouter.play_sfx("battle", "resonance_gain")
 			_:
 				await play_extra_event(event)
-		for sprite in sprites.values(): sprite.refresh()
-	await get_tree().create_timer(RECOVERY).timeout
+	for sprite in sprites.values(): sprite.refresh()
+	if _framing.scale != Vector2.ONE or (_shot_tween != null and _shot_tween.is_running()):
+		_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
+		await _shot_tween.finished
+	else:
+		await get_tree().create_timer(RECOVERY).timeout
+
+
+func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: String, move_id := "") -> void:
+	var heavy := weight == "gambit"
+	var hold := CONTACT_HOLD_HEAVY if heavy else CONTACT_HOLD
+	var impact_cue := "impact_" + move_id
+	var has_move_cue := move_id != "" and AudioRouter.has_cue("battle", impact_cue)
+	var played_move_cue := false
+	if sprites.has(actor):
+		sprites[actor].hit_stop(hold)
+	for hit in hits:
+		var victim: BattleUnit = hit.target
+		var guarded := victim.is_braced()
+		if guarded:
+			AudioRouter.play_sfx("battle", "block")
+		elif has_move_cue:
+			if not played_move_cue:
+				AudioRouter.play_sfx("battle", impact_cue)
+				played_move_cue = true
+		else:
+			AudioRouter.play_sfx("battle", "hit_heavy" if heavy else "hit_" + impact_kind)
+		if not sprites.has(victim):
+			continue
+		var struck: DuelistSprite = sprites[victim]
+		if guarded:
+			_float(victim, "blocked", "")
+			vfx.play_effect("brace", struck.effect_origin(), "physical", "basic", "hit",
+				struck.position, victim.team == "player", struck.z_index)
+		else:
+			struck.contact_flash(hold)
+			if heavy and GraphicsSettings.lighting():
+				var tint := palette_accent(actor) if actor != null else Color("e2bf78")
+				_ground_ring(struck.position, tint, 0.28, 23.0, struck.z_index - 1)
+		_float(victim, "damage", str(hit.amount))
+	var clean_hit := hits.any(func(hit: Dictionary) -> bool: return not hit.target.is_braced())
+	shake((3.1 if heavy else 1.1) if clean_hit else 0.7)
+	await get_tree().create_timer(hold).timeout
+	for hit in hits:
+		var victim: BattleUnit = hit.target
+		if hit.ko:
+			AudioRouter.play_sfx("battle", "ko")
+			_float(victim, "defeat", "")
+			if sprites.has(victim):
+				sprites[victim].play("defeat")
+		elif sprites.has(victim):
+			if victim.is_braced():
+				sprites[victim].play("guard_impact", _reaction_offset(actor, victim, 2.0, 0.0))
+			else:
+				var distance := 9.0 if heavy else (6.5 if weight == "signature" else 4.5)
+				sprites[victim].play("hit", _reaction_offset(actor, victim, distance, -2.0 if heavy else 0.0))
+
+
+func _reaction_offset(actor: BattleUnit, victim: BattleUnit, distance: float, lift: float) -> Vector2:
+	var side := -1.0 if victim.team == "player" else 1.0
+	if actor != victim and sprites.has(actor) and sprites.has(victim):
+		var source: DuelistSprite = sprites[actor]
+		var target: DuelistSprite = sprites[victim]
+		if not is_equal_approx(target.home_position.x, source.home_position.x):
+			side = signf(target.home_position.x - source.home_position.x)
+	return Vector2(side * distance, lift)
 
 
 func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impact_kind: String, weight: String, events: Array) -> void:
@@ -119,9 +175,22 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		victims.append(target)
 
 	var attacker: DuelistSprite = sprites.get(actor)
-	var contact := attacker.contact_time() if attacker != null else 0.0
-	if contact <= 0.0:
-		contact = ANTICIPATION if weight == "basic" else ANTICIPATION_HEAVY
+	var focus: BattleUnit = victims[0] if not victims.is_empty() else target
+	var defender: DuelistSprite = sprites.get(focus)
+	var style := _attack_style(actor, move, impact_kind)
+	var area := str(move.get("target_rule", "")) == "all_enemies"
+	var motion := Vector2.ZERO
+	if attacker != null:
+		motion = _strike_motion(attacker, defender, style, area)
+	var move_id := actor.move_id_of(move)
+	var contact := _contact_timing(attacker, style, weight, move_id) + clampf((absf(motion.x) - 72.0) * 0.0012, 0.0, 0.12)
+	if attacker != null and weight != "basic" and GraphicsSettings.lighting():
+		var point := attacker.home_position + Vector2(0, -22)
+		if defender != null and not area:
+			point = point.lerp(defender.home_position + Vector2(0, -22),
+				0.69 if impact_kind == "physical" else 0.35)
+		var zoom := 1.10 if area else (1.21 if weight == "gambit" else 1.12)
+		_frame_shot(point, zoom, 0.25 if weight == "gambit" else 0.13, minf(contact, 0.25))
 	var key := str(move.get("vfx_key", ""))
 	var effect_delay := BattleVfx.impact_delay(key) if not victims.is_empty() else 0.0
 	# Start the longer wind-up first so the sprite and effect reach contact together.
@@ -129,7 +198,19 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		_start_impact_effects(victims, key, impact_kind, weight)
 		await get_tree().create_timer(effect_delay - contact).timeout
 	if attacker != null:
-		attacker.play("attack")
+		attacker.play("attack", motion, contact, style, move_id)
+		if style in ["channel", "surge", "invoke"] and GraphicsSettings.lighting():
+			var accent := palette_accent(actor)
+			var radius := 11.0 if style == "channel" and weight != "gambit" else 18.0
+			_ground_ring(attacker.home_position, accent, contact, radius, attacker.z_index - 1)
+			if weight == "gambit":
+				_ground_ring(attacker.home_position, Color(accent.lightened(0.25)), contact, radius * 0.61, attacker.z_index - 1)
+			if defender != null and defender != attacker and str(move.get("animation_key", "")) == "bolt":
+				_cast_trail(attacker.effect_origin(), defender.effect_origin(), accent, contact)
+			elif area:
+				for victim in victims:
+					var marked: DuelistSprite = sprites[victim]
+					_ground_ring(marked.home_position, accent, contact, 15.0, marked.z_index - 1)
 	var own_sfx := str(move.get("sfx", ""))
 	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
 	if effect_delay <= contact:
@@ -140,6 +221,120 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			await get_tree().create_timer(effect_delay).timeout
 	else:
 		await get_tree().create_timer(contact).timeout
+
+
+func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> String:
+	var animation := str(move.get("animation_key", ""))
+	if str(move.get("target_rule", "")) == "self":
+		return "shield" if actor.class_id == "guardian" else "channel"
+	if impact_kind == "magic":
+		if actor.class_id == "mage":
+			return "surge" if animation in ["burst", "cast_heavy"] else "channel"
+		return "invoke" if actor.class_id == "sorcerer" or animation in ["burst", "curse", "cast_heavy"] else "channel"
+	if animation == "charge":
+		return "shield" if str(move.get("vfx_key", "")) == "shield_impact" else "rush"
+	if animation == "slam":
+		return "slam"
+	match actor.class_id:
+		"assassin":
+			return "dash"
+		"guardian":
+			return "shield"
+		"warrior":
+			return "cleave"
+		"neutral":
+			return "vault" if animation in ["charge", "strike", "heavy_slash", "flourish"] else "strike"
+	match animation:
+		"lunge", "stab":
+			return "dash"
+		"bash":
+			return "shield"
+		"heavy_slash":
+			return "cleave"
+		_:
+			return "strike"
+
+
+func _contact_timing(attacker: DuelistSprite, style: String, weight: String, move_id := "") -> float:
+	var authored := attacker.contact_time(move_id) if attacker != null else 0.0
+	var beats := 0.0 if weight == "basic" else (0.06 if weight == "signature" else 0.14)
+	var base := {
+		"strike": 0.24, "dash": 0.23, "cleave": 0.31, "shield": 0.29,
+		"vault": 0.32, "channel": 0.26, "invoke": 0.38,
+		"rush": 0.35, "slam": 0.37, "surge": 0.36,
+	}
+	return maxf(authored * 0.76, float(base[style])) + beats
+
+
+func _strike_motion(attacker: DuelistSprite, defender: DuelistSprite, style: String, area: bool) -> Vector2:
+	var sign := 1.0 if attacker.unit.team == "player" else -1.0
+	if style == "channel":
+		return Vector2(sign * 4, -4)
+	if style == "surge":
+		return Vector2(sign * 2, 0)
+	if style == "invoke":
+		return Vector2(sign * 3, -11)
+	if defender == null or defender == attacker:
+		return Vector2(0, 2)
+	if area:
+		return Vector2(sign * 13, 3)
+	var separation := defender.home_position - attacker.home_position
+	if absf(separation.x) > 1.0:
+		sign = signf(separation.x)
+	var standoff := 28.0 if style == "shield" else (18.0 if style == "dash" else 23.0)
+	var advance := maxf(0.0, absf(separation.x) - standoff)
+	var lane := separation.y * (advance / maxf(absf(separation.x), 1.0))
+	return Vector2(sign * advance, lane + (4.0 if style == "shield" else 0.0))
+
+
+func _frame_shot(point: Vector2, zoom: float, shade: float, duration: float) -> void:
+	if _shot_tween != null and _shot_tween.is_valid():
+		_shot_tween.kill()
+	var canvas := PresentationLayout.CANVAS
+	var offset := (canvas * 0.5 - point * zoom).clamp(canvas * (1.0 - zoom), Vector2.ZERO)
+	_shot_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_shot_tween.tween_property(_framing, "scale", Vector2.ONE * zoom, duration)
+	_shot_tween.tween_property(_framing, "position", offset, duration)
+	_shot_tween.tween_property(_stage_shade, "color:a", shade, duration)
+
+
+func _ground_ring(at: Vector2, accent: Color, duration: float, radius: float, depth: int) -> void:
+	var ring := Line2D.new()
+	ring.position = at
+	ring.z_index = depth
+	ring.width = 0.9
+	ring.default_color = Color(accent, 0.7)
+	for i in range(25):
+		var point := Vector2.from_angle(TAU * float(i) / 24.0) * radius
+		ring.add_point(point * Vector2(1.0, 0.31))
+	stage.add_child(ring)
+	ring.scale = Vector2.ONE * 0.45
+	var tween := ring.create_tween().set_parallel().set_trans(Tween.TRANS_QUAD)
+	tween.tween_property(ring, "scale", Vector2.ONE * 1.27, duration)
+	tween.tween_property(ring, "modulate:a", 0.0, duration).set_ease(Tween.EASE_IN)
+	tween.chain().tween_callback(ring.queue_free)
+
+
+func _cast_trail(from: Vector2, to: Vector2, accent: Color, contact: float) -> void:
+	var trail := Line2D.new()
+	trail.width = 2.1
+	trail.default_color = Color(accent, 0.85)
+	trail.begin_cap_mode = Line2D.LINE_CAP_ROUND
+	trail.end_cap_mode = Line2D.LINE_CAP_ROUND
+	trail.z_index = 145
+	stage.add_child(trail)
+	var flight := minf(0.17, contact * 0.6)
+	var tween := trail.create_tween()
+	tween.tween_interval(contact - flight)
+	tween.tween_method(func(t: float) -> void:
+		var tail := maxf(0.0, t - 0.18)
+		trail.points = PackedVector2Array([
+			from.lerp(to, tail) + Vector2(0, -14.0 * sin(tail * PI)),
+			from.lerp(to, t) + Vector2(0, -14.0 * sin(t * PI)),
+		])
+	, 0.0, 1.0, flight)
+	tween.tween_property(trail, "modulate:a", 0.0, 0.07)
+	tween.tween_callback(trail.queue_free)
 
 
 func _start_impact_effects(victims: Array[BattleUnit], key: String, impact_kind: String, weight: String) -> void:
@@ -157,7 +352,16 @@ func play_extra_event(event: Dictionary) -> void:
 			var caster: BattleUnit = event.actor
 			hud.set_message("%s is winding up %s!" % [caster.display_name, event.move_name])
 			_float(caster, "status", "WIND-UP")
-			if sprites.has(caster): sprites[caster].contact_flash(0.12)
+			if sprites.has(caster):
+				var source: DuelistSprite = sprites[caster]
+				source.play("charge")
+				if GraphicsSettings.lighting():
+					_frame_shot(source.home_position + Vector2(0, -32), 1.15, 0.23, 0.20)
+					_ground_ring(source.home_position, palette_accent(caster), 0.45, 24.0, source.z_index - 1)
+					for unit: BattleUnit in sprites:
+						if unit.team != caster.team and unit.is_alive() and str(event.get("move_name", "")) == "Requiem":
+							var marked: DuelistSprite = sprites[unit]
+							_ground_ring(marked.home_position, Color("d792ea"), 0.45, 14.0, marked.z_index - 1)
 			AudioRouter.play_sfx("battle", "telegraph")
 			await get_tree().create_timer(0.35).timeout
 		"hold":
@@ -217,7 +421,7 @@ func play_round_end(events: Array) -> void:
 
 func _float(unit: BattleUnit, kind: String, value: String) -> void:
 	if unit != null and sprites.has(unit):
-		floats.show_float(unit, sprites[unit].effect_origin(), kind, value)
+		floats.show_float(unit, stage.global_transform * sprites[unit].effect_origin(), kind, value)
 
 
 static func palette_accent(unit: BattleUnit) -> Color:
@@ -239,14 +443,13 @@ static func palette_accent(unit: BattleUnit) -> Color:
 
 
 func play_awakening(unit: BattleUnit, banner: String, accent: Color) -> void:
-	var dim := ColorRect.new()
-	dim.color = Color(0.03, 0.025, 0.06, 0.0)
-	dim.size = Vector2(320, 122)
-	dim.z_index = 105
-	add_child(dim)
-	var fade := create_tween()
-	fade.tween_property(dim, "color:a", 0.72, 0.12)
-	await fade.finished
+	var focus: DuelistSprite = sprites.get(unit)
+	if focus != null and GraphicsSettings.lighting():
+		_frame_shot(focus.home_position + Vector2(0, -28), 1.20, 0.35, 0.20)
+		_ground_ring(focus.home_position, accent, 0.45, 25.0, focus.z_index - 1)
+		await _shot_tween.finished
+	hud.play_awakening_banner(banner, accent)
+	AudioRouter.play_sfx("battle", "awakening")
 	if sprites.has(unit):
 		sprites[unit].play_entity_state("awaken")
 		sprites[unit].play("awaken")
@@ -256,18 +459,17 @@ func play_awakening(unit: BattleUnit, banner: String, accent: Color) -> void:
 			bearer.position, false, bearer.z_index)
 	else:
 		await vfx.play_effect(unit.crest_id, Vector2(160, 70), "magic", "signature", "awaken")
-	hud.play_awakening_banner(banner, accent)
-	AudioRouter.play_sfx("battle", "awakening")
 	shake(2.0)
-	await get_tree().create_timer(0.38).timeout
-	var restore := create_tween()
-	restore.tween_property(dim, "color:a", 0.0, 0.22)
-	await restore.finished
-	dim.queue_free()
+	await get_tree().create_timer(0.22).timeout
+	if focus != null and GraphicsSettings.lighting():
+		_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
+		await _shot_tween.finished
 
 
 func shake(strength: float) -> void:
-	var tween := create_tween()
-	tween.tween_property(stage, "position", Vector2(strength, 0), 0.035)
-	tween.tween_property(stage, "position", Vector2(-strength, 0), 0.045)
-	tween.tween_property(stage, "position", Vector2.ZERO, 0.055)
+	if _shake_tween != null and _shake_tween.is_valid():
+		_shake_tween.kill()
+	_shake_tween = create_tween()
+	_shake_tween.tween_property(stage, "position", Vector2(strength, -strength * 0.3), 0.03)
+	_shake_tween.tween_property(stage, "position", Vector2(-strength * 0.6, 0), 0.045)
+	_shake_tween.tween_property(stage, "position", Vector2.ZERO, 0.07)

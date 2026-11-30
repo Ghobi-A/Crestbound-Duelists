@@ -67,5 +67,5 @@ def test_runtime_lands_damage_on_the_effect_impact():
     assert 'victim.team == "player"' in presentation
     assert "_ground_light" in vfx and "BLEND_MODE_ADD" in vfx
     # Brace and awakenings stand on their unit like move effects.
-    assert 'play_effect("brace", guard.effect_origin()' in presentation
+    assert 'play_effect("brace", struck.effect_origin()' in presentation
     assert "bearer.position, false, bearer.z_index" in presentation
