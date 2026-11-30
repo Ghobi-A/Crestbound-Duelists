@@ -251,12 +251,12 @@ static func draw_gilded_band(canvas: CanvasItem, rect: Rect2, colour := GOLD_BRI
 
 static func draw_key_cap(canvas: CanvasItem, at: Vector2, key: String, label: String, colour := TEXT_DIM) -> float:
 	## A button prompt: a rounded key cap with its letter, then the action in
-	## serif. `at` is the cap's left/vertical centre; returns the width used.
+	## the interface face (functional text is never ornate). `at` is the cap's left/vertical centre; returns the width used.
 	var cap := Rect2(at + Vector2(0, -3.2), Vector2(6.4, 6.4))
 	canvas.draw_circle(cap.get_center(), 3.2, Color(0.92, 0.9, 0.84, 0.92))
 	draw_text(canvas, Vector2(cap.position.x + 1.7, at.y + 1.8), key, 5, Color(0.05, 0.06, 0.09), -1, HORIZONTAL_ALIGNMENT_LEFT, SEMIBOLD)
-	draw_text(canvas, Vector2(cap.end.x + 2.5, at.y + 2.0), label, 6, colour, -1, HORIZONTAL_ALIGNMENT_LEFT, SERIF)
-	return cap.size.x + 2.5 + text_width(label, 6, SERIF) + 7.0
+	draw_text(canvas, Vector2(cap.end.x + 2.5, at.y + 2.0), label, 6, colour, -1, HORIZONTAL_ALIGNMENT_LEFT, INTERFACE)
+	return cap.size.x + 2.5 + text_width(label, 6, INTERFACE) + 7.0
 
 
 static func draw_selection_band(canvas: CanvasItem, rect: Rect2, role := COMMAND) -> void:
@@ -342,6 +342,41 @@ static func draw_glyph(canvas: CanvasItem, glyph: String, centre: Vector2, radiu
 				centre + Vector2(r * 0.3, -r), centre + Vector2(-r * 0.8, 0.2),
 				centre + Vector2(r * 0.65, 0.2), centre + Vector2(-r * 0.3, r)
 			]), colour, w)
+		"accuracy":
+			# Crosshair: a ring with four ticks.
+			canvas.draw_arc(centre, r * 0.72, 0.0, TAU, 14, colour, w)
+			for i in 4:
+				var d := Vector2.from_angle(TAU * i / 4.0)
+				canvas.draw_line(centre + d * r * 0.35, centre + d * r * 1.05, colour, w)
+		"item":
+			# Flask: a narrow neck over a round body.
+			canvas.draw_arc(centre + Vector2(0, r * 0.3), r * 0.62, 0.0, TAU, 12, colour, w)
+			canvas.draw_line(centre + Vector2(-r * 0.22, -r * 0.3), centre + Vector2(-r * 0.22, -r), colour, w)
+			canvas.draw_line(centre + Vector2(r * 0.22, -r * 0.3), centre + Vector2(r * 0.22, -r), colour, w)
+			canvas.draw_line(centre + Vector2(-r * 0.4, -r), centre + Vector2(r * 0.4, -r), colour, w)
+		"awaken":
+			# A flame rising from a crest diamond.
+			canvas.draw_polyline(PackedVector2Array([
+				centre + Vector2(0, -r), centre + Vector2(r * 0.55, -r * 0.05), centre + Vector2(r * 0.35, r * 0.6),
+				centre + Vector2(0, r), centre + Vector2(-r * 0.35, r * 0.6), centre + Vector2(-r * 0.55, -r * 0.05),
+				centre + Vector2(0, -r)]), colour, w)
+			canvas.draw_line(centre + Vector2(0, r * 0.55), centre + Vector2(0, -r * 0.25), colour, w)
+		"flee":
+			# Running stride: two chevrons pointing away.
+			for k in 2:
+				var x := (float(k) - 0.5) * r * 0.9
+				canvas.draw_polyline(PackedVector2Array([centre + Vector2(x - r * 0.35, -r * 0.7),
+					centre + Vector2(x + r * 0.35, 0), centre + Vector2(x - r * 0.35, r * 0.7)]), colour, w)
+		"spell":
+			# Spell: a four-point spark with a small core.
+			for i in 4:
+				var d := Vector2.from_angle(TAU * i / 4.0)
+				canvas.draw_line(centre + d * r * 0.2, centre + d * r, colour, w)
+			canvas.draw_arc(centre, r * 0.4, 0.0, TAU, 10, colour, w)
+		"back":
+			canvas.draw_polyline(PackedVector2Array([centre + Vector2(r * 0.2, -r * 0.7), centre + Vector2(-r * 0.5, 0),
+				centre + Vector2(r * 0.2, r * 0.7)]), colour, w)
+			canvas.draw_line(centre + Vector2(-r * 0.5, 0), centre + Vector2(r * 0.9, 0), colour, w)
 		"objective":
 			# Crossed blades.
 			canvas.draw_line(centre + Vector2(-r, r), centre + Vector2(r, -r), colour, w)
@@ -361,13 +396,20 @@ const STAT_COLUMNS := [
 
 
 static func draw_stat_profile(canvas: CanvasItem, at: Vector2, width: float, stats: Dictionary) -> void:
-	## Each track uses the same per-stat maximum across all base classes.
+	## One shared scale, so bar lengths compare honestly: HP against the
+	## highest class HP, every combat stat against the highest combat stat of
+	## any class. Exact values are always printed beside the bar.
 	var maxima := {}
+	var combat_max := 1
 	for class_id in GameData.class_ids():
 		var base_stats: Dictionary = GameData.get_class_record(class_id).get("base_stats", {})
+		maxima["hp"] = maxi(int(maxima.get("hp", 1)), int(base_stats.get("hp", 0)))
 		for stat in STAT_COLUMNS:
-			var key: String = stat[0]
-			maxima[key] = maxi(int(maxima.get(key, 1)), int(base_stats.get(key, 0)))
+			if stat[0] != "hp":
+				combat_max = maxi(combat_max, int(base_stats.get(stat[0], 0)))
+	for stat in STAT_COLUMNS:
+		if stat[0] != "hp":
+			maxima[stat[0]] = combat_max
 
 	var cell_width := (width - 8.0) / 2.0
 	for i in STAT_COLUMNS.size():
@@ -381,7 +423,7 @@ static func draw_stat_profile(canvas: CanvasItem, at: Vector2, width: float, sta
 		draw_text(canvas, origin + Vector2(10, 6), label, 7, TEXT, cell_width - 25, HORIZONTAL_ALIGNMENT_LEFT, INTERFACE)
 		draw_text(canvas, origin + Vector2(cell_width - 18, 6), str(value), 7, tone, 18, HORIZONTAL_ALIGNMENT_RIGHT, INTERFACE)
 		draw_bar(canvas, Rect2(origin + Vector2(10, 8), Vector2(cell_width - 10, 2.5)),
-			float(value) / float(maxima.get(key, 1)), tone, tone.lightened(0.24))
+			clampf(float(value) / float(maxima.get(key, 1)), 0.0, 1.0), tone, tone.lightened(0.24))
 
 
 static func wrap(text: String, width: float, size := FONT_SIZE, weight := REGULAR) -> PackedStringArray:

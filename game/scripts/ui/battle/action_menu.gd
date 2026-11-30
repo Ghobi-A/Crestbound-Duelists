@@ -8,11 +8,13 @@ class_name ActionMenu
 var _refuse_shake: Tween
 var _rest_x := 0.0
 
-const WIDTH := 105.0
-const BANNER_HEIGHT := 9.0
-const ROW_PITCH := 9.0
-const TOUCH_WIDTH := 112.0
-const TOUCH_ROW_PITCH := 10.0
+const WIDTH := 108.0
+const BANNER_HEIGHT := 11.0
+const ROW_PITCH := 10.0
+const TOUCH_WIDTH := 114.0
+const TOUCH_ROW_PITCH := 11.0
+const DETAIL_TOP := 6.0      # divider to the selected command's title
+const STAT_ROW := 8.0
 
 var entries: Array = []   # {label, kind, move, enabled, note, description}
 var cursor := 0
@@ -21,6 +23,7 @@ var _width := WIDTH
 var _pitch := ROW_PITCH
 var _body_size := 6
 var _details := PackedStringArray()
+var _meta: Dictionary = {}   # the focused move's subtitle and stat row
 
 
 func _init() -> void:
@@ -37,6 +40,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 			"enabled": true,
 			"note": "",
 			"description": _describe_move(unit, move),
+			"meta": _move_meta(move),
 		}
 		var cooldown := unit.cooldown_of(move)
 		if cooldown > 0:
@@ -131,6 +135,45 @@ func _describe_move(unit: BattleUnit, move: Dictionary) -> String:
 	return "\n".join(parts)
 
 
+static func glyph_for(entry: Dictionary) -> String:
+	## One icon per kind of command, so rows read at a glance.
+	match str(entry.get("kind", "move")):
+		"brace": return "slot_brace"
+		"items", "item": return "item"
+		"awaken": return "awaken"
+		"flee": return "flee"
+		"back": return "back"
+	var move: Dictionary = entry.get("move", {})
+	match str(move.get("slot", "basic")):
+		"signature": return "slot_signature"
+		"gambit": return "objective"
+	return "spell" if str(move.get("move_type", "")) == "magical" else "slot_basic"
+
+
+static func _move_meta(move: Dictionary) -> Dictionary:
+	## The details block: slot, type and property on one line; power and
+	## accuracy as an icon row (speed when the move changes it); then effects.
+	var subtitle := [str(move.get("slot", "")).capitalize(), str(move.get("move_type", "")).capitalize()]
+	if str(move.get("property", "")) != "":
+		subtitle.append(str(move.get("property", "")).capitalize())
+	var stats := [["slot_signature", "Power %d" % int(move.get("power", 0))],
+		["accuracy", "%d%%" % roundi(float(move.get("accuracy", 1.0)) * 100)]]
+	if int(move.get("speed", 0)) != 0:
+		stats.append(["speed", "%+d" % int(move.get("speed", 0))])
+	var effects: Array[String] = []
+	for mod in move.get("target_stat_mods", []):
+		effects.append("Target %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
+	for mod in move.get("self_stat_mods", []):
+		effects.append("Self %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
+	for effect in move.get("status_effects", []):
+		effects.append(str(effect.get("status", "")).capitalize())
+	if bool(move.get("telegraph", false)):
+		effects.append("Winds up for a round")
+	if str(move.get("target_rule", "enemy")) == "all_enemies":
+		effects.append("Hits every enemy")
+	return {"subtitle": "  ·  ".join(subtitle), "stats": stats, "effects": "  ·  ".join(effects)}
+
+
 func move_cursor(delta: int) -> void:
 	# Unavailable commands can be focused, so the player can read why; only
 	# the opening position skips them (see build_for).
@@ -143,14 +186,20 @@ func _refresh_layout() -> void:
 	_width = TOUCH_WIDTH if touch else WIDTH
 	_pitch = TOUCH_ROW_PITCH if touch else ROW_PITCH
 	_body_size = 7 if touch else 6
-	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 5.0
-	var detail_pitch := _body_size + 1
-	_details = UiStyle.wrap(str(current_entry().description), _width - 14.0, _body_size)
-	var line_budget := maxi(1, floori((140.0 - position.y - footer_y - 13.0) / detail_pitch))
+	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 4.0
+	var detail_pitch := 6.0
+	var entry := current_entry()
+	_meta = entry.get("meta", {}) if entry.enabled else {}
+	# A usable move shows its stat row; anything else (or a move that can't be
+	# used right now) explains itself in words instead.
+	var text := str(_meta.get("effects", "")) if not _meta.is_empty() else str(entry.description)
+	_details = UiStyle.wrap(text, _width - 14.0, 5) if text != "" else PackedStringArray()
+	var fixed := DETAIL_TOP + 9.0 + (7.0 + STAT_ROW if not _meta.is_empty() else 0.0)
+	var line_budget := maxi(1, floori((138.0 - position.y - footer_y - fixed - 3.0) / detail_pitch))
 	if _details.size() > line_budget:
 		_details.resize(line_budget)
 		_details[line_budget - 1] += "…"
-	size = Vector2(_width, footer_y + 13.0 + detail_pitch * _details.size())
+	size = Vector2(_width, footer_y + fixed + detail_pitch * _details.size() + 3.0)
 	queue_redraw()
 
 
@@ -181,43 +230,54 @@ func current_entry() -> Dictionary:
 func _draw() -> void:
 	if entries.is_empty():
 		return
-	# Framed column: a heading followed by commands; the focused row is lit
-	# gold with a pointer.
+	# Framed column (the battle mockup): the commanded Duelist's name in the
+	# display face, one icon per command, a gilded band on the focus, then
+	# the focused command's details directly beneath the list.
 	var frame := Rect2(Vector2.ZERO, size)
-	UiStyle.draw_panel(self, frame, UiStyle.NEUTRAL, false)
-	draw_rect(Rect2(1, 1, _width - 2, BANNER_HEIGHT - 1), Color(0.05, 0.06, 0.1, 0.95))
-	draw_rect(Rect2(1, BANNER_HEIGHT, _width - 2, UiStyle.HAIR), Color(UiStyle.GOLD, 0.5))
-	UiStyle.draw_text(self, Vector2(5, 7), _heading, 6, UiStyle.TEXT, _width - 10, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+	UiStyle.draw_panel(self, frame, UiStyle.COMMAND, true)
+	draw_rect(Rect2(1, 1, _width - 2, BANNER_HEIGHT - 1), Color(0.05, 0.07, 0.12, 0.96))
+	draw_rect(Rect2(1, BANNER_HEIGHT, _width - 2, UiStyle.HAIR), Color(UiStyle.GOLD, 0.6))
+	UiStyle.draw_text(self, Vector2(6, 8.2), _heading, 7, UiStyle.TEXT, _width - 12, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
 	for i in entries.size():
 		var entry: Dictionary = entries[i]
-		var row := Rect2(4, BANNER_HEIGHT + 1.5 + i * _pitch, _width - 7, _pitch - 1)
+		var row := Rect2(4, BANNER_HEIGHT + 1.5 + i * _pitch, _width - 8, _pitch - 1.2)
 		if i == cursor and entry.enabled:
 			UiStyle.draw_selection_band(self, row)
+			UiStyle.draw_frame(self, row, Color(UiStyle.GOLD_BRIGHT, 0.75), UiStyle.HAIR)
 		elif i == cursor:
 			# Focused but unavailable: a muted frame, never the gold band.
 			draw_rect(row, Color(1, 1, 1, 0.04))
 			UiStyle.draw_frame(self, row, Color(UiStyle.TEXT_FAINT, 0.9))
 			UiStyle.draw_pointer(self, Vector2(row.position.x - 1.2, row.position.y + row.size.y / 2.0), UiStyle.TEXT_FAINT)
-		else:
-			draw_rect(Rect2(row.position.x, row.end.y + 0.4, row.size.x, UiStyle.HAIR), Color(1, 1, 1, 0.05))
+		elif i < entries.size() - 1:
+			draw_rect(Rect2(row.position.x + 3, row.end.y + 0.5, row.size.x - 6, UiStyle.HAIR), Color(1, 1, 1, 0.06))
 		var colour := UiStyle.TEXT if entry.enabled else UiStyle.TEXT_FAINT
 		if i == cursor and entry.enabled:
 			colour = UiStyle.GOLD_BRIGHT
-		var glyph := "slot_" + str(entry.move.get("slot", "basic"))
-		if entry.kind in ["brace", "flee"]:
-			glyph = "slot_brace" if entry.kind == "brace" else "objective"
-		UiStyle.draw_glyph(self, glyph, Vector2(row.position.x + 4.5, row.position.y + row.size.y / 2.0), 2.1,
-			UiStyle.GOLD if entry.enabled else UiStyle.TEXT_FAINT)
-		var text_x := row.position.x + 10.0
+		var icon_colour := (UiStyle.GOLD_BRIGHT if i == cursor else UiStyle.GOLD) if entry.enabled else UiStyle.TEXT_FAINT
+		UiStyle.draw_glyph(self, glyph_for(entry), Vector2(row.position.x + 5.5, row.position.y + row.size.y / 2.0), 2.4, icon_colour)
+		var text_x := row.position.x + 12.0
 		var note_width := 0.0
 		if entry.note != "":
 			note_width = UiStyle.text_width(entry.note, 5) + 2.0
-			UiStyle.draw_text(self, Vector2(text_x, row.position.y + 5.4), entry.note, 5, UiStyle.TEXT_DIM,
-				row.end.x - text_x - 1.5, HORIZONTAL_ALIGNMENT_RIGHT)
-		UiStyle.draw_text(self, Vector2(text_x, row.position.y + 5.9), str(entry.label), _body_size, colour,
-			row.end.x - text_x - 1.5 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
-	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 5.0
-	UiStyle.draw_divider(self, Vector2(5, footer_y), _width - 10, UiStyle.GOLD, false)
-	UiStyle.draw_text(self, Vector2(7, footer_y + 9), str(current_entry().label), _body_size, UiStyle.TEXT, _width - 14, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+			UiStyle.draw_text(self, Vector2(text_x, row.position.y + row.size.y / 2.0 + 1.8), entry.note, 5,
+				UiStyle.GOLD_BRIGHT if entry.note == "READY" else UiStyle.TEXT_DIM,
+				row.end.x - text_x - 2.0, HORIZONTAL_ALIGNMENT_RIGHT)
+		UiStyle.draw_text(self, Vector2(text_x, row.position.y + row.size.y / 2.0 + 2.2), str(entry.label), _body_size, colour,
+			row.end.x - text_x - 2.0 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 4.0
+	UiStyle.draw_divider(self, Vector2(6, footer_y), _width - 12, UiStyle.GOLD, true)
+	var y := footer_y + DETAIL_TOP + 3.0
+	UiStyle.draw_text(self, Vector2(7, y), str(current_entry().label), 7, UiStyle.GOLD_BRIGHT, _width - 14,
+		HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
+	if not _meta.is_empty():
+		y += 7.0
+		UiStyle.draw_text(self, Vector2(7, y), str(_meta.subtitle), 5, UiStyle.TEXT_DIM, _width - 14)
+		y += STAT_ROW
+		var x := 7.0
+		for stat in _meta.stats:
+			UiStyle.draw_glyph(self, str(stat[0]), Vector2(x + 2.2, y - 1.8), 2.1, UiStyle.GOLD)
+			UiStyle.draw_text(self, Vector2(x + 6.0, y), str(stat[1]), 6, UiStyle.TEXT, 40, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+			x += 6.0 + UiStyle.text_width(str(stat[1]), 6, UiStyle.INTERFACE) + 6.0
 	for i in _details.size():
-		UiStyle.draw_text(self, Vector2(7, footer_y + 10 + (i + 1) * (_body_size + 1)), _details[i], _body_size, UiStyle.TEXT_DIM, _width - 14)
+		UiStyle.draw_text(self, Vector2(7, y + 6.0 * (i + 1)), _details[i], 5, UiStyle.TEXT_DIM, _width - 14)
