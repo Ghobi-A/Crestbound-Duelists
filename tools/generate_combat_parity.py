@@ -18,6 +18,7 @@ Two fixtures:
     python tools/generate_combat_parity.py
 """
 
+import dataclasses
 import json
 import sys
 from pathlib import Path
@@ -39,11 +40,18 @@ def build_cases():
                 for braced in (False, True):
                     actor, target = create_unit(a), create_unit(b)
                     move = actor.moves[index]
+                    breaks = {"guard_break", "resistance_break"} & set(getattr(move, "tags", ()) or ())
+                    if braced and not breaks:
+                        # The party game's Brace scales the hit itself
+                        # (brace_damage_multiplier); the classic 1v1 lab keeps
+                        # its DEF x brace_multiplier, so derive these rows from
+                        # an unbraced hit at the scaled power.
+                        move = dataclasses.replace(move, power=move.power * float(config["brace_damage_multiplier"]))
                     bounds = []
                     for variance in (config["variance_low"], config["variance_high"]):
                         with patch("combat.random.uniform", return_value=variance):
                             bounds.append(
-                                calculate_damage(move, actor, target, braced)[0]
+                                calculate_damage(move, actor, target, False)[0]
                             )
                     cases.append(
                         {

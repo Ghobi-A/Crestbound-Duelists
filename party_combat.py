@@ -149,6 +149,9 @@ class Unit:
     staggered: bool = False
     braced_this_round: bool = False
     brace_streak: int = 0
+    riposte_eligible: bool = False   # this Brace can still earn a Riposte
+    brace_repeat: bool = False       # braced last round too: a weaker guard
+    riposte_rounds: int = 0          # >0: the next attack is a Riposte
     pending: dict | None = None       # telegraph: {move, target, due_round, delayed}
     phase_index: int = 0
     rotation: list = field(default_factory=list)
@@ -268,6 +271,10 @@ class Unit:
         self.hp = min(self.max_hp, self.hp + amount)
 
     def brace(self, extra_rounds: int = 0) -> None:
+        # A fresh guard can earn a Riposte; a repeat Brace (last round too)
+        # still protects but cannot.
+        self.riposte_eligible = self.brace_streak == 0
+        self.brace_repeat = self.brace_streak > 0
         self.braced_rounds = 1 + extra_rounds
         self.braced_this_round = True
 
@@ -282,6 +289,10 @@ class Unit:
         self.statuses = [s for s in self.statuses if s["turns"] > 0]
         if self.braced_rounds > 0:
             self.braced_rounds -= 1
+        if self.braced_rounds == 0:
+            self.riposte_eligible = False
+        if self.riposte_rounds > 0:
+            self.riposte_rounds -= 1
         if self.awakening_rounds_left > 0:
             self.awakening_rounds_left -= 1
             if self.awakening_effect().get("type") == "overgrowth":
@@ -567,11 +578,14 @@ class Battle:
         return "physical" if phys >= mag else "magical"
 
     def defence_value(self, defender: Unit, stat_name: str, ignore_brace: bool = False) -> float:
-        value = float(defender.stat(stat_name))
-        if defender.is_braced() and not ignore_brace:
-            multiplier = float(self.data.cfg("brace_multiplier")) + defender.brace_multiplier_bonus()
-            value = math.floor(value * multiplier)
-        return value
+        # Brace no longer raises a stat in the party game: it scales the hit
+        # itself (brace_damage_taken, applied in damage_base).
+        return float(defender.stat(stat_name))
+
+    def brace_damage_taken(self, defender: Unit) -> float:
+        """Fraction of a hit a braced unit takes (Azure's bonus guards deeper)."""
+        key = "brace_repeat_damage_multiplier" if defender.brace_repeat else "brace_damage_multiplier"
+        return max(0.1, float(self.data.cfg(key)) - defender.brace_multiplier_bonus())
 
     @staticmethod
     def move_breaks_brace(move: dict) -> bool:
@@ -599,6 +613,8 @@ class Battle:
 
     def damage_multipliers(self, attacker: Unit, defender: Unit, move: dict, previous_move_id: str) -> float:
         multiplier = attacker.damage_dealt_multiplier(defender) * defender.damage_taken_multiplier()
+        if attacker.riposte_rounds > 0:
+            multiplier += float(self.data.cfg("riposte_damage_bonus"))
         passive = attacker.passive()
         if passive.get("type", "") == "variety_bonus":
             move_id = Unit.move_id_of(move)
@@ -645,6 +661,8 @@ class Battle:
         def_value = self.defence_value(defender, "def" if resolved == "physical" else "res", ignore)
         ratio = 2.0 * atk / max(1.0, atk + def_value)
         base = float(move.get("power", 0)) * ratio * self.damage_multipliers(attacker, defender, move, previous_move_id)
+        if defender.is_braced() and not ignore:
+            base *= self.brace_damage_taken(defender)
         if release and defender.is_braced():
             base *= float(self.data.cfg("telegraph_brace_multiplier"))
         return base
@@ -831,6 +849,7 @@ class Battle:
 
         if self.dice.roll() >= self.accuracy_of(actor, move):
             events.append({"type": "miss", "actor": actor, "target": targets[0], "move_name": move.get("name", "?")})
+            self._spend_riposte(actor, move)
             self._aftermath(actor, move, events)
             return events
 
@@ -872,6 +891,7 @@ class Battle:
         for effect in move.get("status_effects", []):
             if effect.get("target", "enemy") == "self":
                 self._apply_status(actor, actor, effect, events)
+        self._spend_riposte(actor, move)
         self._aftermath(actor, move, events)
         return events
 
@@ -893,6 +913,12 @@ class Battle:
             unit.apply_stat_mod(mod["stat"], int(mod["amount"]), self.stat_mod_duration(int(effect.get("duration", 1))) + 1)
             events.append({"type": "stat_mod", "target": unit, "stat": mod["stat"], "amount": int(mod["amount"])})
 
+    @staticmethod
+    def _spend_riposte(actor: Unit, move: dict) -> None:
+        """A readied Riposte is spent by the next attack, hit or miss."""
+        if int(move.get("power", 0)) > 0:
+            actor.riposte_rounds = 0
+
     def _land_hit(self, actor: Unit, target: Unit, move: dict, previous_move_id: str, release: bool, events: list) -> None:
         was_debuffed = target.has_debuff()
         affinity = self.affinity_of(target, move)
@@ -909,6 +935,15 @@ class Battle:
             "affinity": affinity, "pierced": pierced,
         })
         self._resolve_survival(target, events)
+        guarded = was_braced and not pierced and not self.move_breaks_brace(move)
+        if guarded and target.is_alive() and target.riposte_eligible:
+            # The guard held: the next attack is a Riposte.
+            target.riposte_eligible = False
+            target.riposte_rounds = int(self.data.cfg("riposte_rounds"))
+            events.append({"type": "riposte", "unit": target})
+            gained = target.add_resonance_amount(int(self.data.cfg("riposte_resonance")))
+            if gained > 0:
+                events.append({"type": "resonance", "unit": target, "amount": gained, "source": "riposte"})
         events.append({"type": "crest", "unit": actor, "event": "hit_landed"})
         events.append({"type": "crest", "unit": target, "event": "damage_taken"})
         if move.get("slot", "") == "gambit":

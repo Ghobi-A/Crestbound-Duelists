@@ -488,6 +488,12 @@ func play_extra_event(event: Dictionary) -> void:
 			if sprites.has(event.unit): sprites[event.unit].contact_flash(0.2)
 			AudioRouter.play_sfx("battle", "phase")
 			await get_tree().create_timer(0.45).timeout
+		"riposte":
+			# The guard held: the next attack strikes back harder.
+			_float(event.unit, "resonance", "RIPOSTE")
+			if sprites.has(event.unit):
+				(sprites[event.unit] as DuelistSprite).guard_contact()
+			AudioRouter.play_sfx("battle", "resonance_ready")
 		"awakening_ready":
 			_float(event.unit, "resonance", "READY")
 			AudioRouter.play_sfx("battle", "resonance_ready")

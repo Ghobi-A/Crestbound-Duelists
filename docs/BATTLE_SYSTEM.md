@@ -53,7 +53,7 @@ target that fell mid-round retarget to a random living enemy.
 | **Basic** | Reliable, repeatable — 100% accuracy, no cooldown |
 | **Signature** | Class-defining tactical action — debuffs, buffs, Hex; cooldown |
 | **Gambit** | High-impact, higher-risk — more power, less accuracy; cooldown |
-| **Brace** | Defensive commitment: multiplies defence until your next turn; feeds some Crests' Resonance. Using it costs your offensive action — that trade-off is the point. |
+| **Brace** | Defensive commitment, resolved first: halves every hit you take that round (a telegraph lands at a quarter). A blow that lands on a fresh guard readies a **Riposte**: your next attack, within the next round, deals +25% and you gain 10 Resonance. Bracing two rounds running guards less (80% of the hit) and earns no Riposte. Costs your offensive action. |
 
 A configured cooldown of `1` means the move is **unavailable for the
 next decision round**. Cooldowns are stored with one extra internal tick
@@ -113,12 +113,16 @@ multipliers = Crest passives (+ Verdant variety, awakening bonuses)
             + Entity and charm bonuses
             × affinity (weak ×1.3, resist ×0.75)
             × Grave Stag (a hexed attacker deals −10% to its bearer's side)
-            × 0.5 for a telegraphed attack released into a Brace
+            + 0.25 while the attacker's Riposte is ready
+            × 0.5 for a braced target (0.8 on a repeat Brace; Azure guards deeper)
+            × 0.5 again for a telegraphed attack released into a Brace
 ```
 
-`u` is one draw from the battle's dice stream. Braced defence is
-multiplied by `brace_multiplier` (**1.15×**, plus any Azure bonus) unless
-the move breaks guard or a charm pierces it.
+`u` is one draw from the battle's dice stream. Brace scales the hit
+itself (`brace_damage_multiplier`, `brace_repeat_damage_multiplier`) unless
+the move breaks guard or a charm pierces it. The classic 1v1 lab
+(`combat.py`) keeps its older rule, defence × `brace_multiplier` (1.15×),
+so the committed duel analytics stay comparable.
 
 Hex blocks dedicated buff actions, strips active positive stat modifiers
 when applied, and suppresses positive stat changes while active. Negative
@@ -153,7 +157,7 @@ them event for event.
   once per battle, at Brace priority, lasting `duration` rounds
   including the round it is used.
 - **Telegraphs.** A move with `telegraph: true` winds up for a round
-  (shown on screen) and lands the next. Brace halves it, a weakness hit
+  (shown on screen) and lands the next. Brace cuts it to a quarter, a weakness hit
   delays it, and knocking out the caster cancels it.
 - **Objectives.** `eliminate`, `defeat_target` (enemies tagged `target`),
   `survive` (`turns_required`) and `protect` (losing a `protected` unit

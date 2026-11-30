@@ -1543,7 +1543,7 @@ moves:
     move_type: physical
     property: edge
     slot: basic
-    power: 18
+    power: 19
     accuracy: 0.95
     cooldown_turns: 0
     range: 1
@@ -1568,7 +1568,7 @@ moves:
     move_type: magical
     property: arcane
     slot: signature
-    power: 13
+    power: 14
     accuracy: 1.0
     cooldown_turns: 1
     range: 1
@@ -1592,7 +1592,7 @@ moves:
     move_type: magical
     property: edge
     slot: signature
-    power: 9
+    power: 10
     accuracy: 1.0
     cooldown_turns: 1
     range: 1
@@ -1616,7 +1616,7 @@ moves:
     move_type: magical
     property: arcane
     slot: gambit
-    power: 11
+    power: 12
     accuracy: 1.0
     cooldown_turns: 1
     range: 1
@@ -1641,7 +1641,7 @@ moves:
     move_type: physical
     property: impact
     slot: gambit
-    power: 27
+    power: 29
     accuracy: 0.95
     cooldown_turns: 1
     range: 1
@@ -1667,7 +1667,7 @@ moves:
     move_type: physical
     property: impact
     slot: signature
-    power: 10
+    power: 11
     accuracy: 1.0
     cooldown_turns: 1
     range: 1

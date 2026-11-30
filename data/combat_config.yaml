@@ -19,6 +19,20 @@ variance_high: 1.0
 # without stretching tank matchups beyond the target combat horizon.
 brace_multiplier: 1.15
 
+# Brace in the party game (party_combat.py and the Godot runtime; the 1v1
+# lab above keeps brace_multiplier). A braced Duelist takes this fraction of
+# every hit that round; a telegraph released into Brace is multiplied again
+# by telegraph_brace_multiplier (0.5 x 0.5 = a quarter). A hit that lands on
+# a fresh guard readies Riposte: the next attack (within the next round)
+# deals riposte_damage_bonus more and the guard gains riposte_resonance. A
+# A repeat Brace (two rounds running) guards less (brace_repeat_damage_multiplier)
+# and earns no Riposte, so turtling is never the best line.
+brace_damage_multiplier: 0.5
+brace_repeat_damage_multiplier: 0.8
+riposte_damage_bonus: 0.25
+riposte_resonance: 10
+riposte_rounds: 2
+
 # Hard cap on battle length; ties resolve by remaining HP.
 max_turns: 100
 

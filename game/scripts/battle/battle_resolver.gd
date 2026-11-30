@@ -88,11 +88,15 @@ func resolve_move_type(move: Dictionary, attacker: BattleUnit, defender: BattleU
 
 
 func defence_value(defender: BattleUnit, stat_name: String, ignore_brace: bool = false) -> float:
-	var value := float(defender.stat(stat_name))
-	if defender.is_braced() and not ignore_brace:
-		var multiplier: float = cfg("brace_multiplier") + defender.brace_multiplier_bonus()
-		value = floorf(value * multiplier)
-	return value
+	# Brace no longer raises a stat in the party game: it scales the hit
+	# itself (brace_damage_taken, applied in damage_base). Mirrors Python.
+	return float(defender.stat(stat_name))
+
+
+func brace_damage_taken(defender: BattleUnit) -> float:
+	## Fraction of a hit a braced unit takes (Azure's bonus guards deeper).
+	var key := "brace_repeat_damage_multiplier" if defender.brace_repeat else "brace_damage_multiplier"
+	return maxf(0.1, float(cfg(key)) - defender.brace_multiplier_bonus())
 
 
 func _move_breaks_brace(move: Dictionary) -> bool:
@@ -120,6 +124,8 @@ func affinity_of(defender: BattleUnit, move: Dictionary) -> String:
 
 func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, previous_move_id: String) -> float:
 	var multiplier := attacker.damage_dealt_multiplier(defender) * defender.damage_taken_multiplier()
+	if attacker.riposte_rounds > 0:
+		multiplier += float(cfg("riposte_damage_bonus"))
 	# Verdant passive: reward for not repeating the previous action.
 	var passive := attacker.passive()
 	if passive.get("type", "") == "variety_bonus":
@@ -174,6 +180,8 @@ func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, p
 	var def_value := defence_value(defender, "def" if resolved == "physical" else "res", ignore)
 	var ratio := 2.0 * atk / maxf(1.0, atk + def_value)
 	var base := float(move.get("power", 0)) * ratio * damage_multipliers(attacker, defender, move, previous_move_id)
+	if defender.is_braced() and not ignore:
+		base *= brace_damage_taken(defender)
 	if release and defender.is_braced():
 		base *= cfg("telegraph_brace_multiplier")
 	return base
@@ -351,6 +359,7 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 
 	if dice.roll() >= accuracy_of(actor, move):
 		events.append({"type": "miss", "actor": actor, "target": targets[0], "move_name": move.get("name", "?")})
+		_spend_riposte(actor, move)
 		_aftermath(actor, move, events)
 		return events
 
@@ -400,6 +409,7 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 	for effect in move.get("status_effects", []):
 		if str(effect.get("target", "enemy")) == "self":
 			_apply_status(actor, actor, effect, events)
+	_spend_riposte(actor, move)
 	_aftermath(actor, move, events)
 	return events
 
@@ -426,6 +436,11 @@ func _resolve_survival(unit: BattleUnit, events: Array) -> void:
 		unit.apply_stat_mod(str(mod.stat), int(mod.amount), runtime.stat_mod_duration(int(effect.get("duration", 1))) + 1)
 		events.append({"type": "stat_mod", "target": unit, "stat": mod.stat, "amount": int(mod.amount)})
 
+func _spend_riposte(actor: BattleUnit, move: Dictionary) -> void:
+	## A readied Riposte is spent by the next attack, hit or miss.
+	if int(move.get("power", 0)) > 0:
+		actor.riposte_rounds = 0
+
 
 func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous_move_id: String, release: bool, events: Array) -> void:
 	var was_debuffed := target.has_debuff()
@@ -443,6 +458,15 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		"affinity": affinity, "pierced": pierced,
 	})
 	_resolve_survival(target, events)
+	var guarded := was_braced and not pierced and not _move_breaks_brace(move)
+	if guarded and target.is_alive() and target.riposte_eligible:
+		# The guard held: the next attack is a Riposte. Mirrors Python.
+		target.riposte_eligible = false
+		target.riposte_rounds = int(cfg("riposte_rounds"))
+		events.append({"type": "riposte", "unit": target})
+		var gained := target.add_resonance_amount(int(cfg("riposte_resonance")))
+		if gained > 0:
+			events.append({"type": "resonance", "unit": target, "amount": gained, "source": "riposte"})
 	# Crest resonance events from a landed hit.
 	events.append({"type": "crest", "unit": actor, "event": "hit_landed"})
 	events.append({"type": "crest", "unit": target, "event": "damage_taken"})

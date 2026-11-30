@@ -61,6 +61,9 @@ var hit_this_round := false
 var staggered := false
 var braced_this_round := false
 var brace_streak := 0
+var riposte_eligible := false   # this Brace can still earn a Riposte
+var brace_repeat := false       # braced last round too: a weaker guard
+var riposte_rounds := 0         # >0: the next attack is a Riposte
 var pending: Dictionary = {}     # telegraph: {move, target, due_round, delayed}
 var brace_pierce_left := 0
 var passive_effects: Array = []   # [{passive, effect}]
@@ -315,6 +318,9 @@ func heal(amount: int) -> void:
 
 
 func brace(extra_rounds: int = 0) -> void:
+	# A fresh guard can earn a Riposte; a repeat Brace still protects but cannot.
+	riposte_eligible = brace_streak == 0
+	brace_repeat = brace_streak > 0
 	braced_rounds = 1 + extra_rounds
 	braced_this_round = true
 
@@ -332,6 +338,10 @@ func on_round_end() -> void:
 	statuses = statuses.filter(func(status): return status.turns > 0)
 	if braced_rounds > 0:
 		braced_rounds -= 1
+	if braced_rounds == 0:
+		riposte_eligible = false
+	if riposte_rounds > 0:
+		riposte_rounds -= 1
 	if awakening_rounds_left > 0:
 		awakening_rounds_left -= 1
 		if str(awakening_effect().get("type", "")) == "overgrowth":

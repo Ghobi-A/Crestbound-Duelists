@@ -16,8 +16,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        12,
-        15
+        6,
+        8
       ]
     },
     {
@@ -56,8 +56,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        19,
-        22
+        10,
+        12
       ]
     },
     {
@@ -76,8 +76,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        16,
-        19
+        8,
+        10
       ]
     },
     {
@@ -116,8 +116,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        25,
-        29
+        13,
+        15
       ]
     },
     {
@@ -136,8 +136,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -176,8 +176,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        27
+        12,
+        14
       ]
     },
     {
@@ -196,8 +196,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        12,
-        14
+        6,
+        8
       ]
     },
     {
@@ -236,8 +236,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        19,
-        22
+        10,
+        12
       ]
     },
     {
@@ -256,8 +256,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -296,8 +296,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        27
+        12,
+        14
       ]
     },
     {
@@ -316,8 +316,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -356,8 +356,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        28
+        12,
+        14
       ]
     },
     {
@@ -376,8 +376,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        17,
-        20
+        8,
+        10
       ]
     },
     {
@@ -416,8 +416,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        25,
-        30
+        13,
+        15
       ]
     },
     {
@@ -436,8 +436,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        13,
-        16
+        7,
+        8
       ]
     },
     {
@@ -476,8 +476,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        20,
-        24
+        11,
+        13
       ]
     },
     {
@@ -496,8 +496,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -536,8 +536,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        28
+        12,
+        14
       ]
     },
     {
@@ -556,8 +556,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        13,
-        16
+        7,
+        8
       ]
     },
     {
@@ -596,8 +596,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        20,
-        24
+        11,
+        13
       ]
     },
     {
@@ -616,8 +616,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -656,8 +656,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        27
+        12,
+        14
       ]
     },
     {
@@ -676,8 +676,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -716,8 +716,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        28
+        12,
+        14
       ]
     },
     {
@@ -736,8 +736,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        12,
-        15
+        6,
+        8
       ]
     },
     {
@@ -756,8 +756,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        10,
-        12
+        5,
+        6
       ]
     },
     {
@@ -776,8 +776,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        20,
-        23
+        10,
+        12
       ]
     },
     {
@@ -796,8 +796,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        16,
-        19
+        8,
+        10
       ]
     },
     {
@@ -816,8 +816,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        13,
-        16
+        7,
+        8
       ]
     },
     {
@@ -836,8 +836,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        26,
-        30
+        13,
+        16
       ]
     },
     {
@@ -856,8 +856,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -876,8 +876,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        12,
-        14
+        6,
+        7
       ]
     },
     {
@@ -896,8 +896,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        24,
-        28
+        12,
+        15
       ]
     },
     {
@@ -916,8 +916,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        12,
-        14
+        6,
+        8
       ]
     },
     {
@@ -936,8 +936,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        10,
-        12
+        5,
+        6
       ]
     },
     {
@@ -956,8 +956,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        19,
-        23
+        10,
+        12
       ]
     },
     {
@@ -976,8 +976,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -996,8 +996,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        12,
-        14
+        6,
+        7
       ]
     },
     {
@@ -1016,8 +1016,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        24,
-        28
+        12,
+        15
       ]
     },
     {
@@ -1036,8 +1036,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -1056,8 +1056,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        12,
-        15
+        6,
+        7
       ]
     },
     {
@@ -1076,8 +1076,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        24,
-        29
+        13,
+        15
       ]
     },
     {
@@ -1096,8 +1096,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        12,
-        14
+        6,
+        7
       ]
     },
     {
@@ -1116,8 +1116,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        10,
-        12
+        5,
+        6
       ]
     },
     {
@@ -1136,8 +1136,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        13,
-        15
+        7,
+        8
       ]
     },
     {
@@ -1156,8 +1156,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        12,
-        15
+        6,
+        8
       ]
     },
     {
@@ -1176,8 +1176,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        11,
-        13
+        5,
+        6
       ]
     },
     {
@@ -1196,8 +1196,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        18,
-        22
+        10,
+        11
       ]
     },
     {
@@ -1216,8 +1216,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        11,
-        13
+        6,
+        7
       ]
     },
     {
@@ -1236,8 +1236,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        10,
-        11
+        5,
+        6
       ]
     },
     {
@@ -1256,8 +1256,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        17,
-        20
+        9,
+        10
       ]
     },
     {
@@ -1276,8 +1276,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        9,
-        11
+        5,
+        6
       ]
     },
     {
@@ -1296,8 +1296,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        8,
-        9
+        4,
+        5
       ]
     },
     {
@@ -1316,8 +1316,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        13,
-        15
+        7,
+        8
       ]
     },
     {
@@ -1336,8 +1336,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        11,
-        13
+        6,
+        7
       ]
     },
     {
@@ -1356,8 +1356,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        10,
-        11
+        5,
+        6
       ]
     },
     {
@@ -1376,8 +1376,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        17,
-        20
+        9,
+        10
       ]
     },
     {
@@ -1396,8 +1396,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        11,
-        14
+        6,
+        7
       ]
     },
     {
@@ -1416,8 +1416,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        10,
-        12
+        5,
+        6
       ]
     },
     {
@@ -1436,8 +1436,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        17,
-        20
+        9,
+        11
       ]
     },
     {
@@ -1456,8 +1456,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        14,
-        17
+        7,
+        9
       ]
     },
     {
@@ -1476,8 +1476,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        12,
-        14
+        6,
+        7
       ]
     },
     {
@@ -1496,8 +1496,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        22,
-        26
+        11,
+        14
       ]
     },
     {
@@ -1516,8 +1516,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -1536,8 +1536,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        12,
-        14
+        6,
+        7
       ]
     },
     {
@@ -1556,8 +1556,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        27
+        12,
+        14
       ]
     },
     {
@@ -1576,8 +1576,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        14,
-        16
+        7,
+        8
       ]
     },
     {
@@ -1596,8 +1596,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        11,
-        13
+        6,
+        7
       ]
     },
     {
@@ -1616,8 +1616,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        21,
-        24
+        11,
+        13
       ]
     },
     {
@@ -1636,8 +1636,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        11,
-        13
+        6,
+        7
       ]
     },
     {
@@ -1656,8 +1656,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        9,
-        11
+        5,
+        5
       ]
     },
     {
@@ -1676,8 +1676,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        17,
-        20
+        9,
+        11
       ]
     },
     {
@@ -1696,8 +1696,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        14,
-        16
+        7,
+        8
       ]
     },
     {
@@ -1716,8 +1716,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        11,
-        13
+        6,
+        7
       ]
     },
     {
@@ -1736,8 +1736,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        21,
-        24
+        11,
+        13
       ]
     },
     {
@@ -1756,8 +1756,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        14,
-        16
+        7,
+        8
       ]
     },
     {
@@ -1776,8 +1776,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        11,
-        13
+        6,
+        7
       ]
     },
     {
@@ -1796,8 +1796,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        21,
-        25
+        11,
+        13
       ]
     },
     {
@@ -1816,8 +1816,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        16,
-        19
+        8,
+        10
       ]
     },
     {
@@ -1836,8 +1836,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        13,
-        16
+        7,
+        8
       ]
     },
     {
@@ -1856,8 +1856,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        25,
-        29
+        13,
+        15
       ]
     },
     {
@@ -1876,8 +1876,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        13,
-        16
+        7,
+        8
       ]
     },
     {
@@ -1896,8 +1896,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        11,
-        13
+        5,
+        6
       ]
     },
     {
@@ -1916,8 +1916,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        20,
-        24
+        10,
+        12
       ]
     },
     {
@@ -1936,8 +1936,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -1956,8 +1956,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        12,
-        15
+        6,
+        7
       ]
     },
     {
@@ -1974,110 +1974,110 @@
       "actor": "sorcerer",
       "target": "assassin",
       "move": 2,
-      "braced": true,
-      "bounds": [
-        23,
-        27
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "guardian",
-      "move": 0,
-      "braced": false,
-      "bounds": [
-        14,
-        17
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "guardian",
-      "move": 0,
-      "braced": true,
-      "bounds": [
-        13,
-        16
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "guardian",
-      "move": 1,
-      "braced": false,
-      "bounds": [
-        11,
-        13
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "guardian",
-      "move": 1,
-      "braced": true,
-      "bounds": [
-        11,
-        13
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "guardian",
-      "move": 2,
-      "braced": false,
-      "bounds": [
-        21,
-        25
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "guardian",
-      "move": 2,
-      "braced": true,
-      "bounds": [
-        20,
-        24
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "neutral",
-      "move": 0,
-      "braced": false,
-      "bounds": [
-        16,
-        19
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "neutral",
-      "move": 0,
-      "braced": true,
-      "bounds": [
-        15,
-        18
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "neutral",
-      "move": 1,
-      "braced": false,
-      "bounds": [
-        13,
-        15
-      ]
-    },
-    {
-      "actor": "sorcerer",
-      "target": "neutral",
-      "move": 1,
       "braced": true,
       "bounds": [
         12,
         14
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "guardian",
+      "move": 0,
+      "braced": false,
+      "bounds": [
+        14,
+        17
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "guardian",
+      "move": 0,
+      "braced": true,
+      "bounds": [
+        7,
+        8
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "guardian",
+      "move": 1,
+      "braced": false,
+      "bounds": [
+        11,
+        13
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "guardian",
+      "move": 1,
+      "braced": true,
+      "bounds": [
+        5,
+        6
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "guardian",
+      "move": 2,
+      "braced": false,
+      "bounds": [
+        21,
+        25
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "guardian",
+      "move": 2,
+      "braced": true,
+      "bounds": [
+        10,
+        12
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "neutral",
+      "move": 0,
+      "braced": false,
+      "bounds": [
+        16,
+        19
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "neutral",
+      "move": 0,
+      "braced": true,
+      "bounds": [
+        8,
+        9
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "neutral",
+      "move": 1,
+      "braced": false,
+      "bounds": [
+        13,
+        15
+      ]
+    },
+    {
+      "actor": "sorcerer",
+      "target": "neutral",
+      "move": 1,
+      "braced": true,
+      "bounds": [
+        6,
+        7
       ]
     },
     {
@@ -2096,8 +2096,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        27
+        12,
+        14
       ]
     },
     {
@@ -2116,8 +2116,8 @@
       "move": 0,
       "braced": true,
       "bounds": [
-        15,
-        18
+        8,
+        9
       ]
     },
     {
@@ -2136,8 +2136,8 @@
       "move": 1,
       "braced": true,
       "bounds": [
-        12,
-        15
+        6,
+        7
       ]
     },
     {
@@ -2156,8 +2156,8 @@
       "move": 2,
       "braced": true,
       "bounds": [
-        23,
-        27
+        12,
+        14
       ]
     }
   ],

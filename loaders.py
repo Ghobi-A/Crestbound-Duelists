@@ -143,6 +143,11 @@ _PARTY_NUMBER_KEYS = (
     "weakness_multiplier",
     "resist_multiplier",
     "telegraph_brace_multiplier",
+    "brace_damage_multiplier",
+    "brace_repeat_damage_multiplier",
+    "riposte_damage_bonus",
+    "riposte_resonance",
+    "riposte_rounds",
 )
 _PARTY_MAPPING_KEYS = ("generic_resonance", "statuses", "ai_profiles")
 

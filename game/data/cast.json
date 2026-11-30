@@ -110,9 +110,9 @@
     "position": "front",
     "sprite_key": "greymaw",
     "stat_scale": {
-      "atk": 1.0,
+      "atk": 1.04,
       "def": 1.05,
-      "hp": 2.0
+      "hp": 2.3
     }
   },
   "hale": {
@@ -415,8 +415,8 @@
     "position": "front",
     "sprite_key": "sealed_choir",
     "stat_scale": {
-      "hp": 4.4,
-      "mag": 1.65,
+      "hp": 5.4,
+      "mag": 1.8,
       "res": 1.1
     }
   },
@@ -538,7 +538,7 @@
     "stat_scale": {
       "atk": 0.95,
       "def": 1.15,
-      "hp": 2.8,
+      "hp": 3.2,
       "mag": 1.2,
       "res": 1.1,
       "spd": 0.8

@@ -51,6 +51,7 @@ func status_tag() -> String:
 	if not unit.pending.is_empty(): return "WIND-UP"  # a telegraph lands next round: Brace
 	if unit.has_status("hexed"): return "HEX"
 	if unit.is_braced(): return "BRACE"
+	if unit.riposte_rounds > 0: return "RIPOSTE"   # the next attack hits harder
 	if acted_marker: return "READY"
 	return ""
 
@@ -80,7 +81,7 @@ static func tag_colour_for(tag: String) -> Color:
 		"WIND-UP": return Color("ff7a5a")
 		"BRACE": return Color("9fd0ff")
 		"HEX": return Color("c68cff")
-		"AWAKE": return UiStyle.GOLD_BRIGHT
+		"AWAKE", "RIPOSTE": return UiStyle.GOLD_BRIGHT
 	return UiStyle.GOLD
 
 

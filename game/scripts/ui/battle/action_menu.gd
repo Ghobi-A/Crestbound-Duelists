@@ -64,7 +64,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 		})
 	entries.append({
 		"label": "Brace", "kind": "brace", "move": {}, "enabled": true, "note": "",
-		"description": "Defensive stance\nGuards this round and feeds some Crests.",
+		"description": "Halves hits this round; a telegraph lands at a quarter. A blocked hit readies Riposte: next attack +25%, +10 Resonance. Back-to-back Braces guard less.",
 	})
 	# Items: one entry that opens the bag (see build_items).
 	var usable := usable_items(inventory)
