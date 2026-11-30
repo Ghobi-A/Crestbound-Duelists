@@ -102,6 +102,8 @@ func _draw() -> void:
 	var column := size.x - x - 3.0
 	var wide := size.x >= 90
 	var name := card_name(unit.display_name)
+	if name == "SEALED CHOIR" and column < UiStyle.text_width(name, 5, UiStyle.SEMIBOLD):
+		name = "CHOIR"
 	var tag := status_tag()
 	var name_width := column
 	if wide and tag != "":
@@ -143,7 +145,8 @@ func _draw() -> void:
 		var tag_colour := UiStyle.TEXT_FAINT if not alive else tag_colour_for(tag)
 		var tag_x := portrait.position.x if has_resonance and show_portrait else x
 		var tag_width := portrait.size.x if has_resonance and show_portrait else column
-		UiStyle.draw_text(self, Vector2(tag_x, 29), tag, 5, tag_colour, tag_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+		var compact_tag := "AWK" if tag == "AWAKE" and UiStyle.text_width(tag, 5, UiStyle.MEDIUM) > tag_width else tag
+		UiStyle.draw_text(self, Vector2(tag_x, 29), compact_tag, 5, tag_colour, tag_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 
 	var details: Array[String] = [unit.display_name, "HP " + unit.hp_text(" / "), "Resonance %d" % unit.resonance]
 	for status in unit.statuses: details.append(str(status.name))

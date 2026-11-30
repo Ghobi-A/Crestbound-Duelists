@@ -330,6 +330,9 @@ func _menu_input(event: InputEvent) -> void:
 				hud.action_menu.refuse()
 			return
 		pending_move = entry.move
+		if pending_move.get("target_rule", "enemy") == "self":
+			_commit_action({"actor": unit, "kind": "move", "move": pending_move, "target": unit})
+			return
 		if target_selector.open(unit, runtime):
 			state = State.SELECT_TARGET
 			_refresh_target_info()
@@ -455,6 +458,16 @@ func _on_summoned(unit: BattleUnit) -> void:
 	for existing in runtime.all_units():
 		if not sprites.has(existing):
 			sprites[existing] = (stage as BattleStage).add_combatant(existing, runtime.enemy_units.size(), runtime.player_units.size())
+	if runtime.encounter.get("id", "") == "court_sealed_choir":
+		# Re-stage the larger boss and plant its add downstage, in front of it.
+		var boss: DuelistSprite = sprites[runtime.enemy_units[0]]
+		var add: DuelistSprite = sprites[unit]
+		boss.home_position = Vector2(136, 125)
+		add.home_position = Vector2(179, 130)
+		boss.position = boss.home_position
+		add.position = add.home_position
+		boss.z_index = int(boss.home_position.y)
+		add.z_index = int(add.home_position.y)
 	hud.build_turn_rail(runtime.all_units())
 	hud.refresh_rows()
 

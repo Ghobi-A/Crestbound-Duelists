@@ -56,10 +56,11 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 	# is always visible; enabled only when the Crest is ready.
 	if not unit.crest_record.is_empty() and not unit.awakened:
 		var ready := unit.awakening_ready()
+		var rejected := unit.has_status("rejected")
 		entries.append({
 			"label": "Awaken", "kind": "awaken", "move": {}, "enabled": ready,
-			"note": "READY" if ready else "%d%%" % unit.resonance,
-			"description": CrestRuntime.ready_hint(unit) if ready else CrestRuntime.progress_text(unit),
+			"note": "REJECTED" if rejected else ("READY" if ready else "%d%%" % unit.resonance),
+			"description": "Rejected blocks Awakening until it wears off." if rejected else (CrestRuntime.ready_hint(unit) if ready else CrestRuntime.progress_text(unit)),
 		})
 	entries.append({
 		"label": "Brace", "kind": "brace", "move": {}, "enabled": true, "note": "",
