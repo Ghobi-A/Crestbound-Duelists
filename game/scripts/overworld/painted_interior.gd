@@ -2,7 +2,7 @@ extends Node2D
 class_name PaintedInterior
 ## Painted interior room (locations with a "painted_interior" block): the
 ## room shader, back-wall decor (windows, banners, candle sconces), a rug,
-## potted plants and candle/window lighting. Presentation only; collision
+## and candle/window lighting. Presentation only; collision
 ## still reads the map rows and the authored furniture props.
 
 const DIRECTORY := "res://assets/environment/painted/"
@@ -11,7 +11,7 @@ const PASSES := [preload("res://scripts/overworld/painted_interior_shade.gdshade
 const TILE := 16
 const WALL_ROWS := 2
 # Display widths (logical px) of decor, scaled from their source art.
-const WIDTHS := {"window": 20.0, "banner": 11.0, "sconce": 9.0, "plant": 15.0}
+const WIDTHS := {"window": 20.0, "banner": 11.0, "sconce": 9.0}
 
 var rows: Array = []
 var props: Array = []
@@ -100,9 +100,7 @@ func _wall_columns_in_use() -> Dictionary:
 		var footprint := WorldCatalog.footprint(item)
 		if footprint.position.y > floor_rect.position.y + 2:
 			continue
-		var width := float(WorldCatalog.asset(str(item.asset)).width) / TILE
-		var centre := float(WorldCatalog.tile(item.tile).x) + 0.5
-		for x in range(floor(centre - width / 2.0 - 0.2), ceil(centre + width / 2.0 + 0.2)):
+		for x in range(footprint.position.x, footprint.end.x):
 			used[x] = true
 	return used
 
@@ -123,8 +121,6 @@ func _dress_back_wall() -> void:
 			x += maxi(1, free_run)
 			continue
 		var kind: String = kinds[turn % kinds.size()]
-		if kind == "window" and free_run < 2:
-			kind = "banner"
 		var centre := (x + (1.0 if kind == "window" else 0.5)) * TILE
 		match kind:
 			"window":
@@ -151,24 +147,6 @@ func _dress_floor() -> void:
 	rug.z_as_relative = false
 	rug.z_index = -18
 	add_child(rug)
-	# Potted plants stand on the side walls' blocked tiles, leaning into the
-	# room, beside any floor tile that furniture does not already use.
-	var occupied := {}
-	for item in props:
-		var footprint := WorldCatalog.footprint(item)
-		for y in range(footprint.position.y, footprint.end.y):
-			for xx in range(footprint.position.x, footprint.end.x):
-				occupied[Vector2i(xx, y)] = true
-	for cell in [Vector2i(floor_rect.position.x, floor_rect.position.y + 1), Vector2i(floor_rect.end.x - 1, floor_rect.position.y + 1),
-			Vector2i(floor_rect.position.x, floor_rect.end.y - 2), Vector2i(floor_rect.end.x - 1, floor_rect.end.y - 2)]:
-		if occupied.has(cell) or occupied.has(cell + Vector2i.UP):
-			continue
-		# Keep the full plant within the floor boundary and clear of the wall.
-		var inset := 2.0 if cell.x == floor_rect.position.x else -2.0
-		var x := clampf(cell.x * TILE + TILE / 2.0 + inset,
-			floor_rect.position.x * TILE + WIDTHS["plant"] / 2.0,
-			floor_rect.end.x * TILE - WIDTHS["plant"] / 2.0)
-		get_parent().add_child.call_deferred(_decor_sprite("plant", Vector2(x, cell.y * TILE + 14), 0))
 
 
 func _decor(kind: String, foot: Vector2, z: int) -> void:

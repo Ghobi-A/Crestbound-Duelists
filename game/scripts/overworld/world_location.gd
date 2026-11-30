@@ -122,9 +122,10 @@ func _build_world() -> void:
 		if not WorldCatalog.present(item): continue
 		_interactions[WorldCatalog.tile(item.tile)] = item
 	for exit in definition.get("exits", []):
-		if not WorldCatalog.present(exit): continue
 		for edge in exit.tiles:
 			_exits[WorldCatalog.tile(edge)] = exit
+		if definition.get("painted_interior", {}).get("style", "") == "court":
+			_add_court_exit_marker(exit)
 	if definition.has("painted_interior"):
 		return
 	var atmosphere := WorldAtmosphere.new()
@@ -230,12 +231,49 @@ func _process(_delta: float) -> void:
 	_hud.visible = not (_dialogue.active or _menu_open)
 	_hud.show_context(context_verb())
 
+func _add_court_exit_marker(exit: Dictionary) -> void:
+	var marker := Node2D.new()
+	marker.z_index = -10
+	var center := Vector2.ZERO
+	for tile in exit.tiles:
+		center += Vector2(WorldCatalog.tile(tile) * TILE) + Vector2.ONE * (TILE * 0.5)
+	center /= exit.tiles.size()
+	var direction := Vector2(WorldCatalog.tile(exit.direction))
+	marker.position = center - direction * 2.0
+	var destination := WorldCatalog.location(str(exit.destination_location))
+	var destination_name := str(destination.get("hud_name", destination.name)).trim_prefix("THE ")
+	marker.draw.connect(func():
+		var plate := Rect2(-40, -11, 80, 22)
+		UiStyle.draw_panel(marker, plate, UiStyle.NEUTRAL, false)
+		var arrow := Vector2(direction.x * 33, 0)
+		marker.draw_colored_polygon(PackedVector2Array([
+			arrow + Vector2(4 * direction.x, 0),
+			arrow + Vector2(-direction.x, -3),
+			arrow + Vector2(-direction.x, 3),
+		]), UiStyle.GOLD_BRIGHT)
+		var text_x := -28.0 if direction.x < 0 else -38.0
+		UiStyle.draw_text(marker, Vector2(text_x, -1), str(exit.verb), 7, UiStyle.GOLD_BRIGHT,
+			66.0, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SEMIBOLD)
+		UiStyle.draw_text(marker, Vector2(text_x, 6), destination_name, 5, UiStyle.TEXT,
+			66.0, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM)
+	)
+	marker.visible = WorldCatalog.present(exit)
+	add_child(marker)
+
+
+func _exit_at(from: Vector2i, direction: Vector2i) -> Dictionary:
+	var exit: Dictionary = _exits.get(from, {})
+	if exit.is_empty() or WorldCatalog.tile(exit.direction) != direction or not WorldCatalog.present(exit):
+		return {}
+	return exit
+
+
 func try_exit(from: Vector2i, direction: Vector2i) -> bool:
 	## Walking outward off a road mouth travels; anything else is a wall.
-	if not _exits.has(from) or WorldCatalog.tile(_exits[from].direction) != direction: return false
-	if movement_blocked(): return false
+	var exit := _exit_at(from, direction)
+	if exit.is_empty() or movement_blocked(): return false
 	_remember_position()
-	if WorldCatalog.travel(_exits[from]):
+	if WorldCatalog.travel(exit):
 		_player.movement_locked = true
 		AudioRouter.play_sfx("world", "travel")
 		return true
@@ -243,8 +281,9 @@ func try_exit(from: Vector2i, direction: Vector2i) -> bool:
 
 func context_verb() -> String:
 	if _player.is_moving() or _menu_open or _dialogue.active or _trade.active or _engagement_busy: return ""
-	if _exits.has(_player.tile) and WorldCatalog.tile(_exits[_player.tile].direction) == _player.facing:
-		return str(_exits[_player.tile].get("verb", "Travel"))
+	var exit := _exit_at(_player.tile, _player.facing)
+	if not exit.is_empty():
+		return str(exit.get("verb", "Travel"))
 	var target := _player.tile + _player.facing
 	if _npc_tiles.has(target): return "Talk"
 	if _doors.has(target): return "Inspect" if _doors[target].locked else str(_doors[target].verb)
@@ -280,6 +319,9 @@ func _on_menu_save() -> void:
 	_pause.set_status("Saved." if saved else "Save failed.")
 
 func _try_interact() -> void:
+	if try_exit(_player.tile, _player.facing):
+		get_viewport().set_input_as_handled()
+		return
 	var target := _player.tile + _player.facing
 	if _npc_tiles.has(target) or _doors.has(target) or _interactions.has(target):
 		_player.reach()

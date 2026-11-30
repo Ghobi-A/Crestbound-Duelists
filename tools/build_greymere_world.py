@@ -83,7 +83,7 @@ def compile_world():
            inspect={(5,8):"Dried herbs hang above clean bottles. Everything is within easy reach."},
            lights=[(5,4),(15,8)]),
       dict(id="inn",name="GREYMERE INN",subtitle="Warmth along the road",return_spawn="inn_return",walls=full,
-           props=[prop("hearth",5,4),prop("counter",14,6),prop("jars",16,4),prop("table",5,9),prop("table",14,10),prop("crates",17,10),prop("table",8,5)],
+           props=[prop("hearth",5,4),prop("counter",14,6),prop("jars",18,4),prop("table",5,9),prop("table",14,10),prop("crates",17,10),prop("table",8,5)],
            npcs=[npc("Goodwife Senna","townsfolk/elder_woman","senna_flavor",12,4),npc("Joey","townsfolk/farmboy","toby_flavor",7,10),npc("Old Ferris","townsfolk/torch_bearer","ferris_flavor",18,8,(-1,0))],
            inspect={(14,6):"The timber smells of smoke and spilled ale. Someone has set out fresh mugs."},
            lights=[(5,4),(15,8)]),
@@ -93,7 +93,7 @@ def compile_world():
            inspect={(8,8):"Old maps lie beneath fresh notes. Several passages have been carefully covered."},
            lights=[(5,4),(15,8)]),
       dict(id="gell_shop",name="GELL'S SHOP",subtitle="Goods from everywhere, says Gell",return_spawn="gell_return",walls=full,
-           props=[prop("counter",9,6),prop("books",4,5),prop("books",16,5),prop("jars",15,9),prop("crates",4,10),prop("crates",17,10),prop("chest",6,10)],
+           props=[prop("counter",9,6),prop("books",4,5),prop("books",16,5),prop("jars",15,9),prop("crates",4,10),prop("crates",18,10),prop("chest",6,10)],
            npcs=[npc("Gell","townsfolk/farmhand_capped","pell_flavor",11,5)],
            inspect={(9,6):"Gell's ledger lies open beside a stack of Civara broadsheets he insists are recent.",
                     (15,9):"Lamp oil, salt, needles and thread, each priced in Gell's careful hand.",
@@ -107,21 +107,32 @@ def compile_world():
                     (6,4):"The fire is banked low. Joey's ma keeps a pot on it whatever the hour."},
            lights=[(6,3),(12,7)]),
       dict(id="kai_house",name="KAI'S HOUSE",subtitle="Home",return_spawn="kai_return",walls=(4,14),
-           props=[prop("hearth",7,4),prop("bed",15,5),prop("table",10,7),prop("chest",15,9),prop("books",6,9),prop("workbench",13,10)],
+           props=[prop("hearth",7,4),prop("bed",15,5),prop("table",10,7),prop("chest",15,9),prop("books",6,9),prop("workbench",12,10)],
            npcs=[],
            inspect={(15,5):"Your bed. Made this morning, mostly.",
                     (15,9):"Work gloves, a spare shirt and the rope from yesterday's job.",
                     (10,7):"Bread, a knife and a note in Lena's hand: EAT SOMETHING.",
-                    (13,10):"Tools for tomorrow's work, laid out the way you like them."},
+                    (12,10):"Tools for tomorrow's work, laid out the way you like them."},
            lights=[(7,3),(12,7)])]
+    assets = json.loads((ROOT / "game/assets/environment/environment.json").read_text())["assets"]
     for room in definitions:
         id=room["id"]
         left,inner=room["walls"]
         grid=[["_" for _ in range(22)] for _ in range(14)]
         rect(grid,left,1,inner,12,"#");rect(grid,left+1,3,inner-2,9,"w")
         rect(grid,10,11,2,1,":")
-        rooms[id]=dict(id=id,name=room["name"],subtitle=room["subtitle"],scene=f"res://scenes/overworld/{id}.tscn",rows=["".join(r) for r in grid],interior=True,music_id="greymere",ambience_id="interior",props=room["props"],npcs=room["npcs"],spawn_points={"entrance":spawn(10,10,(0,-1))},
-          doors=[dict(building_id=id,tile=[10,12],destination_location="greymere",destination_scene="res://scenes/overworld/greymere.tscn",destination_spawn=room["return_spawn"],return_spawn="entrance",locked=False,locked_dialogue_id="locked_door",transition_type="fade",verb="Leave")],
+        furniture = [dict(item, align_to_footprint=True) for item in room["props"]]
+        occupied = set()
+        for item in furniture:
+            x, y = item["tile"]
+            dx, dy, w, h = assets[item["asset"]]["collision"]
+            occupied.update((px, py) for px in range(x + dx, x + dx + w)
+                            for py in range(y + dy, y + dy + h))
+        for x in (left + 1, left + inner - 2):
+            if not occupied.intersection(((x, 10), (x, 11))):
+                furniture.append(prop("interior_plant", x, 11))
+        rooms[id]=dict(id=id,name=room["name"],subtitle=room["subtitle"],scene=f"res://scenes/overworld/{id}.tscn",rows=["".join(r) for r in grid],interior=True,music_id="greymere",ambience_id="interior",props=furniture,npcs=room["npcs"],spawn_points={"entrance":spawn(10,10,(0,-1))},
+          doors=[dict(building_id=id,tile=[x,12],destination_location="greymere",destination_scene="res://scenes/overworld/greymere.tscn",destination_spawn=room["return_spawn"],return_spawn="entrance",locked=False,locked_dialogue_id="locked_door",transition_type="fade",verb="Leave") for x in (10, 11)],
           interactions=[dict(tile=list(tile),verb="Browse" if id == "gell_shop" and tile == (9,6) else "Inspect",text=text,
                              **({"kind":"shop"} if id == "gell_shop" and tile == (9,6) else {})) for tile,text in room["inspect"].items()],
           lights=[dict(tile=list(tile),color="warm") for tile in room["lights"]],

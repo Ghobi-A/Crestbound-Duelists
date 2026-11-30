@@ -27,6 +27,7 @@ func check(ok: bool, message: String) -> void:
 func _ready() -> void:
 	await get_tree().process_frame
 	await check_real_arrival()
+	await check_stair_exits()
 	dialogue = DialogueBox.new()
 	add_child(dialogue)
 	dialogue.load_file("res://data/dialogue/greymere.json")
@@ -101,6 +102,52 @@ func check_closed_south_road() -> void:
 	check(steps > 0 and steps <= 32, "Kai's house to the square is a short walk (%d steps)" % steps)
 	town.queue_free()
 	await get_tree().process_frame
+
+
+func check_stair_exits() -> void:
+	Engine.time_scale = 10
+	GameState.advance_stage("incident")
+	for passage in WorldCatalog.location("court_stair").exits:
+		check(StoryDirector.travel({"location": "court_stair"}), "The stair can be entered")
+		var stair := await wait_for_world("court_stair")
+		if stair == null:
+			break
+		var edge := WorldCatalog.tile(passage.tiles[0])
+		var direction := WorldCatalog.tile(passage.direction)
+		stair._player.tile = edge
+		stair._player.facing = direction
+		check(stair.context_verb() == passage.verb, "The stair shows the outward passage interaction")
+		if direction == Vector2i.LEFT:
+			press(stair, "interact")
+		else:
+			check(stair.try_exit(edge, direction), "Walking east activates the lower passage")
+		var destination := await wait_for_world(str(passage.destination_location))
+		if destination == null:
+			break
+		var spawn: Dictionary = destination.definition.spawn_points[passage.destination_spawn]
+		check(destination._player.tile == WorldCatalog.tile(spawn.tile), "The passage places Kai at its arrival tile")
+	Engine.time_scale = 1
+	var current := get_tree().current_scene
+	if current is WorldLocation:
+		get_tree().current_scene = null
+		current.queue_free()
+		await get_tree().process_frame
+
+
+func wait_for_world(id: String) -> WorldLocation:
+	for _frame in 600:
+		await get_tree().process_frame
+		var world := get_tree().current_scene as WorldLocation
+		if world == null or world.location_id != id or SceneTransition._busy:
+			continue
+		var lines := 0
+		while world._dialogue.active and lines < 20:
+			world._dialogue.complete_reveal()
+			world._dialogue.confirm()
+			lines += 1
+		return world
+	check(false, "Travel did not arrive in " + id)
+	return null
 
 
 func press(node: Node, action: String) -> void:

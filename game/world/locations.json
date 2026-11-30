@@ -1323,41 +1323,54 @@
           "tile": [
             5,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "jars",
           "tile": [
             15,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "workbench",
           "tile": [
             5,
             8
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "bed",
           "tile": [
             16,
             8
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "chest",
           "tile": [
             17,
             10
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             9,
             8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            4,
+            11
           ]
         }
       ],
@@ -1393,6 +1406,21 @@
           "building_id": "lena_house",
           "tile": [
             10,
+            12
+          ],
+          "destination_location": "greymere",
+          "destination_scene": "res://scenes/overworld/greymere.tscn",
+          "destination_spawn": "lena_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "lena_house",
+          "tile": [
+            11,
             12
           ],
           "destination_location": "greymere",
@@ -1465,48 +1493,69 @@
           "tile": [
             5,
             4
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "counter",
           "tile": [
             14,
             6
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "jars",
           "tile": [
-            16,
+            18,
             4
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             5,
             9
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             14,
             10
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "crates",
           "tile": [
             17,
             10
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             8,
             5
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            2,
+            11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            19,
+            11
           ]
         }
       ],
@@ -1584,6 +1633,21 @@
           "locked_dialogue_id": "locked_door",
           "transition_type": "fade",
           "verb": "Leave"
+        },
+        {
+          "building_id": "inn",
+          "tile": [
+            11,
+            12
+          ],
+          "destination_location": "greymere",
+          "destination_scene": "res://scenes/overworld/greymere.tscn",
+          "destination_spawn": "inn_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
         }
       ],
       "interactions": [
@@ -1646,48 +1710,69 @@
           "tile": [
             5,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "books",
           "tile": [
             10,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "books",
           "tile": [
             15,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "desk",
           "tile": [
             8,
             8
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "bed",
           "tile": [
             17,
             8
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "chest",
           "tile": [
             4,
             11
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "jars",
           "tile": [
             15,
             10
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            2,
+            11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            19,
+            11
           ]
         }
       ],
@@ -1723,6 +1808,21 @@
           "building_id": "silas_study",
           "tile": [
             10,
+            12
+          ],
+          "destination_location": "greymere",
+          "destination_scene": "res://scenes/overworld/greymere.tscn",
+          "destination_spawn": "silas_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "silas_study",
+          "tile": [
+            11,
             12
           ],
           "destination_location": "greymere",
@@ -1795,48 +1895,69 @@
           "tile": [
             9,
             6
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "books",
           "tile": [
             4,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "books",
           "tile": [
             16,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "jars",
           "tile": [
             15,
             9
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "crates",
           "tile": [
             4,
             10
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "crates",
           "tile": [
-            17,
+            18,
             10
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "chest",
           "tile": [
             6,
             10
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            2,
+            11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            19,
+            11
           ]
         }
       ],
@@ -1872,6 +1993,21 @@
           "building_id": "gell_shop",
           "tile": [
             10,
+            12
+          ],
+          "destination_location": "greymere",
+          "destination_scene": "res://scenes/overworld/greymere.tscn",
+          "destination_spawn": "gell_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "gell_shop",
+          "tile": [
+            11,
             12
           ],
           "destination_location": "greymere",
@@ -1974,48 +2110,62 @@
           "tile": [
             6,
             4
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "bed",
           "tile": [
             13,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "bed",
           "tile": [
             16,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             10,
             8
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "chest",
           "tile": [
             5,
             10
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "crates",
           "tile": [
             16,
             10
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "jars",
           "tile": [
             6,
             8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            17,
+            11
           ]
         }
       ],
@@ -2037,6 +2187,21 @@
           "building_id": "joey_home",
           "tile": [
             10,
+            12
+          ],
+          "destination_location": "greymere",
+          "destination_scene": "res://scenes/overworld/greymere.tscn",
+          "destination_spawn": "joey_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "joey_home",
+          "tile": [
+            11,
             12
           ],
           "destination_location": "greymere",
@@ -2125,41 +2290,61 @@
           "tile": [
             7,
             4
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "bed",
           "tile": [
             15,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             10,
             7
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "chest",
           "tile": [
             15,
             9
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "books",
           "tile": [
             6,
             9
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "workbench",
           "tile": [
-            13,
+            12,
             10
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            5,
+            11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            16,
+            11
           ]
         }
       ],
@@ -2201,6 +2386,21 @@
           "locked_dialogue_id": "locked_door",
           "transition_type": "fade",
           "verb": "Leave"
+        },
+        {
+          "building_id": "kai_house",
+          "tile": [
+            11,
+            12
+          ],
+          "destination_location": "greymere",
+          "destination_scene": "res://scenes/overworld/greymere.tscn",
+          "destination_spawn": "kai_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
         }
       ],
       "interactions": [
@@ -2223,7 +2423,7 @@
         },
         {
           "tile": [
-            13,
+            12,
             10
           ],
           "verb": "Inspect",

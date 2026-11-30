@@ -58,6 +58,16 @@ CONTACT = {
     "greymaw": 4, "riven_wisp": 3, "riven_husk": 4, "riven_anchor": 3, "sealed_choir": 3,
     "the_rejected": 5,
 }
+# Reviewed move-specific takes. Each tuple lists frame indices and the
+# zero-based contact position within that sequence.
+MOVE_TAKES = {
+    "kai_warrior": ("armor_break", (0, 2, 3, 4, 5, 6, 0), 5),
+    "kai_guardian": ("shield_bash", (0, 2, 3, 4, 3, 2, 0), 3),
+    "kai_assassin": ("lethal_edge", (0, 2, 3, 4, 6, 3, 0), 4),
+    "kai_mage": ("arcane_bolt", (0, 1, 2, 3, 2, 0), 3),
+    "kai_sorcerer": ("voidfire", (0, 1, 2, 3, 4, 5, 6, 0), 5),
+    "kai_neutral": ("wild_card", (0, 2, 3, 4, 5, 6, 0), 5),
+}
 # Vertical slice cast (docs/VERTICAL_SLICE_SPEC.md): display name, side,
 # aliases, and a battle size relative to a standing Duelist (beasts and
 # Riven constructs are not person-sized).
@@ -135,6 +145,14 @@ def build(name: str) -> dict:
         if state == "attack":
             states[state]["contact"] = CONTACT.get(name, len(sequence) // 2)
         frames += [_shift(frame, dx, dy) for frame in sequence]
+    if name in MOVE_TAKES:
+        move, indices, contact = MOVE_TAKES[name]
+        take = ROOT / "tools/combat_pilot/animations" / move
+        states[move] = {"start": len(frames), "count": len(indices),
+                        "fps": 14, "loop": False, "contact": contact}
+        for index in indices:
+            with Image.open(take / f"frame_{index:02}.png") as image:
+                frames.append(np.asarray(image.convert("RGBA")))
     h, w = frames[0].shape[:2]
     rows = -(-len(frames) // COLUMNS)
     sheet = np.zeros((rows * h, COLUMNS * w, 4), np.uint8)

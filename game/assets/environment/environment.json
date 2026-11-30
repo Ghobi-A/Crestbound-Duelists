@@ -260,6 +260,26 @@
         1
       ]
     },
+    "interior_plant": {
+      "sheet": "res://assets/environment/painted/plant.png",
+      "region": [
+        0,
+        0,
+        64,
+        96
+      ],
+      "anchor": [
+        32,
+        94
+      ],
+      "width": 14,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
     "hearth": {
       "sheet": "res://assets/environment/furniture.png",
       "region": [

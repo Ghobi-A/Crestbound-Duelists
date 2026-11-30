@@ -37,7 +37,7 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 | `hollow_court` | the three Hollow Court rooms (`music_id`) | no music; the `court` ambience carries the rooms |
 | `court_battle` | the Wisp, Husk, Protect-Joey and anchor fights | `battle` |
 | `greymaw_boss` | Old Greymaw's den | `battle` |
-| `choir_boss` | the Sealed Choir | `battle` |
+| `choir_boss` | the Sealed Choir | Implemented |
 | `incident` | the collapse at dusk (StoryDirector `music` effect in `danfor_cordon`) | silence under the scene |
 | `civara` | the forecourt and the Classification Hall | `main_theme` |
 | `chapter_ending` | the ending cinematic and the credits | `main_theme` |
@@ -59,7 +59,7 @@ that loops cleanly and sits under dialogue.
 **`greymaw_boss`: the optional wolf boss, loops, about 2:15.**
 > Folk-orchestral boss battle against an ancient giant wolf in a forest hollow at dusk. Pounding low drums like a heartbeat, snarling cellos and basses, a mournful fiddle and whistle carrying a village-legend melody, horn calls that feel like a howl, and a rising choir at the climax. Wild and primal, earthy rather than magical. 132 BPM, A minor, seamless loop.
 
-**`choir_boss`: the climax, loops, about 2:30.**
+**`choir_boss`: the Sealed Choir theme.** The supplied recording loops and runs 3:48.
 > Epic choral orchestral final-boss music for the opening chapter of a fantasy RPG: an ancient containment rite turned hostile, a ring of singing stone statues. Massive wordless choir in Latin-like syllables, pipe organ, full brass, relentless string ostinato and war drums. A bell tolls on the downbeats, and there is a fragile solo-soprano bridge before the final surge. Grand, sacred and threatening. 140 BPM, C minor, seamless loop.
 
 **`incident`: under the collapse scene, about 1:00, no loop needed.**

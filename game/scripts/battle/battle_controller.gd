@@ -57,8 +57,10 @@ func _ready() -> void:
 	runtime = EncounterRuntime.start(GameState.pending_encounter, GameData, GameState)
 	GameState.snapshot_for_retry()
 	resolver = BattleResolver.new(runtime, GameData)
+	var framing := Node2D.new()
+	add_child(framing)
 	stage = BattleStage.new()
-	add_child(stage)
+	framing.add_child(stage)
 	_stage_background()
 	_stage_units()
 	_build_hud()
@@ -129,7 +131,6 @@ func stage_position(unit: BattleUnit) -> Vector2:
 func _build_hud() -> void:
 	hud = BattleHud.new()
 	add_child(hud)
-	hud.build_rows(runtime.player_units)
 	hud.build_turn_rail(runtime.all_units())
 
 

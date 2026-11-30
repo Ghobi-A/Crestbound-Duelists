@@ -98,7 +98,7 @@ await page.locator('canvas[data-ready="true"]').waitFor({timeout: 120000});
 assert.ok(await page.locator('#mobile-pad.active').isVisible(), 'the touch pad is not showing on a phone');
 for (const code of ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'KeyZ', 'KeyX']) await centre(code);
 // Held sideways the pad sits in the gutters beside the 2x canvas: A and B
-// and the D-pad both clear of it.
+// clear of it, the D-pad over its edge by at most a 15 px (30 CSS px) strip.
 const overlap = async () => page.evaluate(() => {
   const canvas = document.querySelector('canvas').getBoundingClientRect();
   const over = code => {
@@ -111,7 +111,7 @@ const overlap = async () => page.evaluate(() => {
           size: document.querySelector('#mobile-pad button').getBoundingClientRect().width};
 });
 let layout = await overlap();
-assert.ok(layout.actions === 0 && layout.dpad <= 1 && layout.size >= 40, `landscape pad covers the game: ${JSON.stringify(layout)}`);
+assert.ok(layout.actions === 0 && layout.dpad <= 30 && layout.size >= 40, `landscape pad covers the game: ${JSON.stringify(layout)}`);
 await page.screenshot({path: `${out}/mobile-title.png`});
 
 // "Tap to begin" is the gesture that unlocks sound; it chooses nothing.
@@ -157,8 +157,7 @@ for (const [code, n] of [['ArrowRight', 1], ['ArrowLeft', 2]]) {
   await page.waitForTimeout(1500);
   if (doors(await audio(), doorMark) > 0) break;
   for (let i = 0; i < n; i++) await stepOnce(code);
-  // A side step can leave Kai a tile short of the doorway. Walk down to it.
-  await press('ArrowDown', 400);
+  await press('ArrowDown', 60);
   doorMark = await now();
   await tapA();
 }

@@ -139,7 +139,21 @@ func _ready() -> void:
 			else:
 				check(world._dialogue.active, "furniture inspection")
 				while world._dialogue.active: world._dialogue._advance()
-		var exit_tile := WorldCatalog.tile(world.definition.doors[0].tile)
+		var plants := 0
+		for child in world.get_children():
+			if child is WorldProp:
+				var item: Dictionary = child.get_meta("definition", {})
+				var footprint := WorldCatalog.footprint(item)
+				if item.get("align_to_footprint", false):
+					var center_x := float(footprint.position.x * 2 + footprint.size.x) * 8.0
+					check(is_equal_approx(child.position.x, center_x), "furniture aligns to its footprint: " + building)
+				if item.get("asset") == "interior_plant":
+					plants += 1
+					check(not world.is_walkable(footprint.position), "plant blocks its visible tile: " + building)
+		check(plants > 0, "authored plants present: " + building)
+		await approach(Vector2i(10, 12))
+		check(world.context_verb() == "Leave", "left half of interior door: " + building)
+		var exit_tile := Vector2i(11, 12)
 		await approach(exit_tile)
 		check(world.context_verb() == "Leave", "contextual exit")
 		interact()

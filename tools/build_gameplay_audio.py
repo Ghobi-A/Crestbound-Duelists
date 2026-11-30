@@ -187,5 +187,16 @@ def main() -> None:
             encode(level(sound, cue["level"]), outputs_for(cue)[0])
 
 
+def build_combat_pilot() -> None:
+    """Build the move-specific hits, trimming their lead-in to contact."""
+    starts = {"armor_break": 0.0, "shield_bash": 0.0, "arcane_bolt": 0.0,
+              "lethal_edge": 0.15, "voidfire": 0.0, "wild_card": 0.30}
+    for move, start in starts.items():
+        source = ROOT / "tools/combat_pilot/audio" / f"{move}.mp3"
+        hit = trim(decode(source, 1)[round(start * RATE):], pad=0.002)
+        encode(level(fade(hit, 0.003, 0.06), -16.0), SFX_OUT / "battle" / f"impact_{move}.ogg")
+
+
 if __name__ == "__main__":
     main()
+    build_combat_pilot()
