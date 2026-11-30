@@ -259,6 +259,28 @@ Presentation only; none of this changes a rule or a roll.
   decisive single hit (Gambit or knockout) gets a short push-in. Routine
   hits get neither.
 
+## Resonance Arts and Awaken
+
+Resonance is a gauge you spend, in the spirit of an ATB meter:
+
+- **Arts.** Every Crest bearer carries its class's Art (`art_move` in
+  `classes.yaml`; moves with `slot: art` and `resonance_cost: 40`). Choose to
+  spend the gauge on an Art as it fills, or save it to Awaken.
+  - **Warrior, Undercut Sweep:** a low sweep that breaks guard and Exposes.
+  - **Sorcerer, Black Lightning:** dark lightning from above that Hexes.
+  - **Mage, Fireball:** leaves the target Scorched.
+  - **Assassin, Siphon Edge:** heals for half the damage.
+  - **Neutral, Wayfarer's Bow:** makes Kai Evasive (attacks on him hit at 75% accuracy).
+  - **Guardian, Aegis Rebuke:** Deflecting (takes 60% of each hit and returns 40%).
+- **Awaken** needs 40 Resonance (50 for the Unsettled Crest) plus an easier
+  Crest condition. It spends the whole gauge. While it lasts, Arts are free and
+  use their `awakened` override (more power, longer effects, Black Lightning
+  strikes every foe), on top of the Crest's own awakening effect. Once it
+  ends, the gauge refills for Arts. Awaken stays once per battle.
+
+The Crest is now stabilised in the Radial Chamber, before the Sealed Choir.
+Civara's plate confirms the pattern already held.
+
 ## Enemy AI
 
 Behaviour profiles in `combat_config.yaml ai_profiles` weight each

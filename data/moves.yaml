@@ -1684,3 +1684,164 @@ moves:
     vfx_key: focus_aura
     sfx: rejected_hum
     ai_tags: [damage, buff]
+
+  # ── Resonance Arts: one per class, bought with 30 Resonance (free while
+  # Awakened, which also applies each Art's `awakened` override). Both
+  # battle runtimes read these; see docs/BATTLE_SYSTEM.md "Resonance Arts". ──
+
+  - id: undercut_sweep
+    name: Undercut Sweep
+    class_id: warrior
+    move_type: physical
+    property: edge
+    slot: art
+    power: 24
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    resonance_cost: 40
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: exposed, duration: 1, target: enemy}]
+    terrain_effects: []
+    tags: [art, guard_break]
+    animation_key: heavy_slash
+    vfx_key: cripple_slash
+    sfx: heavy_physical
+    ai_tags: [damage, debuff]
+    awakened: {power: 30, status_effects: [{status: exposed, duration: 2, target: enemy}]}
+
+  - id: black_lightning
+    name: Black Lightning
+    class_id: sorcerer
+    move_type: magical
+    property: arcane
+    slot: art
+    power: 26
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    resonance_cost: 40
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: hexed, duration: 2, target: enemy}]
+    terrain_effects: []
+    tags: [art, hex]
+    animation_key: cast_heavy
+    vfx_key: voidfire_pillar
+    sfx: spell_release
+    ai_tags: [damage, debuff]
+    awakened: {target_rule: all_enemies, power: 24}
+
+  - id: fireball
+    name: Fireball
+    class_id: mage
+    move_type: magical
+    property: arcane
+    slot: art
+    power: 30
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    resonance_cost: 40
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: scorched, duration: 2, value: 5, target: enemy}]
+    terrain_effects: []
+    tags: [art]
+    animation_key: bolt
+    vfx_key: flame_burst
+    sfx: spell_release
+    ai_tags: [damage]
+    awakened: {power: 36, status_effects: [{status: scorched, duration: 3, value: 6, target: enemy}]}
+
+  - id: siphon_edge
+    name: Siphon Edge
+    class_id: assassin
+    move_type: physical
+    property: edge
+    slot: art
+    power: 22
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    resonance_cost: 40
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [art, drain]
+    animation_key: lunge
+    vfx_key: lethal_gleam
+    sfx: physical
+    ai_tags: [damage]
+    awakened: {power: 26, lifesteal: 0.9}
+    lifesteal: 0.5
+
+  - id: wayfarers_bow
+    name: Wayfarer's Bow
+    class_id: neutral
+    move_type: physical
+    property: edge
+    slot: art
+    power: 20
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 2
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    resonance_cost: 40
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: evasive, duration: 3, target: self}]
+    terrain_effects: []
+    tags: [art, ranged]
+    animation_key: bolt
+    vfx_key: quick_flash
+    sfx: physical
+    ai_tags: [damage, buff]
+    awakened: {power: 24, status_effects: [{status: evasive, duration: 4, target: self}]}
+
+  - id: aegis_rebuke
+    name: Aegis Rebuke
+    class_id: guardian
+    move_type: magical
+    property: impact
+    slot: art
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: self
+    resource_cost: 0
+    resonance_cost: 40
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: deflecting, duration: 2, target: self}]
+    terrain_effects: []
+    tags: [art, buff, defensive]
+    animation_key: guard_up
+    vfx_key: fortify_glow
+    sfx: brace
+    ai_tags: [buff]
+    awakened: {status_effects: [{status: deflecting, duration: 3, target: self}]}

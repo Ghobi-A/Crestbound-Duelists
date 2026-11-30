@@ -75,6 +75,9 @@
   "brace_damage_multiplier": 0.5,
   "brace_multiplier": 1.15,
   "brace_repeat_damage_multiplier": 0.8,
+  "deflect_damage_taken": 0.6,
+  "deflect_reflect": 0.4,
+  "evasive_accuracy": 0.75,
   "generic_resonance": {
     "telegraph_braced": 8,
     "weakness_hit": 10
@@ -94,6 +97,14 @@
     "bleed": {
       "kind": "dot",
       "name": "Bleeding"
+    },
+    "deflecting": {
+      "kind": "mark",
+      "name": "Deflecting"
+    },
+    "evasive": {
+      "kind": "mark",
+      "name": "Evasive"
     },
     "exposed": {
       "kind": "mark",

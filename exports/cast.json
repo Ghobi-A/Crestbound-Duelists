@@ -415,7 +415,7 @@
     "position": "front",
     "sprite_key": "sealed_choir",
     "stat_scale": {
-      "hp": 5.4,
+      "hp": 5.8,
       "mag": 1.8,
       "res": 1.1
     }
@@ -538,7 +538,7 @@
     "stat_scale": {
       "atk": 0.95,
       "def": 1.15,
-      "hp": 3.2,
+      "hp": 3.4,
       "mag": 1.2,
       "res": 1.1,
       "spd": 0.8

@@ -66,6 +66,9 @@ const RIM_GUARD := Color(0.62, 0.82, 1.0, 0.95)
 const RIM_AWAKE := Color(1.0, 0.84, 0.42, 0.9)
 const RIM_HEX := Color(0.74, 0.48, 1.0, 0.75)
 const RIM_THREAT := Color(1.0, 0.42, 0.3, 0.9)
+const RIM_EVASIVE := Color(0.55, 1.0, 0.68, 0.8)
+const RIM_DEFLECT := Color(0.6, 0.85, 1.0, 1.0)
+var _aura_clock := 0.0   # awakened units shed rising motes (bounded, presentation only)
 var _rim: ShaderMaterial
 var _rim_tween: Tween
 var _rim_kind := ""        # the steady rim now shown: "", "guard", "awake", "hex"
@@ -201,6 +204,24 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	return true
 
 
+func _shed_aura_mote() -> void:
+	## One rising spark of the Crest's light; frees itself.
+	var mote := Polygon2D.new()
+	var r := randf_range(0.8, 1.5)
+	mote.polygon = PackedVector2Array([Vector2(0, -r * 1.6), Vector2(r, 0), Vector2(0, r * 1.6), Vector2(-r, 0)])
+	mote.color = Color(RIM_AWAKE, 0.9)
+	var material := CanvasItemMaterial.new()
+	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+	mote.material = material
+	mote.position = Vector2(randf_range(-9.0, 9.0), randf_range(-26.0, -4.0))
+	mote.z_index = 2
+	add_child(mote)
+	var tween := mote.create_tween()
+	tween.tween_property(mote, "position:y", mote.position.y - 14.0, 0.7).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(mote, "modulate:a", 0.0, 0.7)
+	tween.tween_callback(mote.queue_free)
+
+
 func _attach_rim() -> void:
 	_rim = ShaderMaterial.new()
 	_rim.shader = load("res://scripts/battle/guard_rim.gdshader")
@@ -247,10 +268,14 @@ func sync_status_rim() -> void:
 			kind = "threat"   # a telegraph is coiled: the caster burns until release
 		elif unit.is_braced():
 			kind = "guard"
+		elif unit.has_status("deflecting"):
+			kind = "deflect"
 		elif unit.awakened and unit.awakening_rounds_left > 0:
 			kind = "awake"
 		elif unit.has_status("hexed"):
 			kind = "hex"
+		elif unit.has_status("evasive"):
+			kind = "evasive"
 	if kind == _rim_kind:
 		return
 	var was := _rim_kind
@@ -260,6 +285,8 @@ func sync_status_rim() -> void:
 		"guard": _tween_rim(0.4, RIM_GUARD, 0.18, 1.1 if was != "guard" else -1.0)
 		"awake": _tween_rim(0.4, RIM_AWAKE, 0.25, 1.0)
 		"hex": _tween_rim(0.28, RIM_HEX, 0.25)
+		"deflect": _tween_rim(0.5, RIM_DEFLECT, 0.2, 1.2)
+		"evasive": _tween_rim(0.3, RIM_EVASIVE, 0.25, 0.8)
 		_: _tween_rim(0.0, RIM_GUARD if was == "guard" else (RIM_AWAKE if was == "awake" else RIM_HEX), 0.22)
 
 
@@ -379,6 +406,11 @@ func _setup_entity() -> void:
 
 
 func _process(delta: float) -> void:
+	if _rim_kind == "awake" and GraphicsSettings.lighting() and is_inside_tree():
+		_aura_clock += delta
+		if _aura_clock >= 0.22:
+			_aura_clock = 0.0
+			_shed_aura_mote()
 	if _entity_sprite != null:
 		_entity_clock += delta
 		var entity_step := 1.0 / _entity_fps
@@ -793,6 +825,21 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 			load_pose = Vector2(-facing * 3.0, 1.0)
 			waypoint = motion * 0.52 + Vector2(0, -3)
 			follow = Vector2(-facing * 3.0, 0)
+		"sweep":
+			# Undercut Sweep: drop low, skim in under the guard, rise out of it.
+			anticipation = 0.30
+			load_pose = Vector2(-facing * 6.0, 6.0)
+			waypoint = motion * 0.78 + Vector2(0, 6)
+			follow = Vector2(facing * 8.0, 5)
+			recovery = 0.30
+		"loose":
+			# Wayfarer's Bow: no approach; a step back to draw, a hold, the shot.
+			anticipation = 0.55
+			load_pose = Vector2(-facing * 5.0, 1.0)
+			waypoint = Vector2(-facing * 6.0, 0)
+			motion = Vector2(-facing * 4.0, 0)
+			follow = Vector2(-facing * 2.0, 0)
+			recovery = 0.22
 		"invoke":
 			anticipation = 0.48
 			load_pose = Vector2(-facing * 2.0, -3)

@@ -53,6 +53,13 @@ OPTIONAL_STATES = {
     "brace": (0, 14, False, False),
     "awaken": (0, 12, False, False),
 }
+# Resonance Art takes (PixelLab, reviewed): the class's Art plays its own
+# frames; contact lands at this fraction of the take.
+ART_TAKES = {
+    "kai_warrior": "undercut_sweep", "kai_sorcerer": "black_lightning", "kai_mage": "fireball",
+    "kai_assassin": "siphon_edge", "kai_neutral": "wayfarers_bow", "kai_guardian": "aegis_rebuke",
+}
+ART_CONTACT = {"wayfarers_bow": 0.85, "aegis_rebuke": 0.8, "black_lightning": 0.65}   # default 0.6
 # The attack frame where the blow or spell lands, picked by eye from the
 # reviewed frames (index within the attack state). The presentation lands
 # damage, hit-stop and the lunge on it rather than during the wind-up.
@@ -159,6 +166,14 @@ def build(name: str) -> dict:
         fx, fy = feet(sequence[0])
         dx, dy = round(anchor_x - fx), anchor_y - fy
         states[state] = {"start": len(frames), "count": len(sequence), "fps": fps, "loop": loop}
+        frames += [_shift(frame, dx, dy) for frame in sequence]
+    art = ART_TAKES.get(name)
+    if art and sorted(folder.glob(f"{art}_*.png")):
+        sequence = _frames(folder, art)
+        fx, fy = feet(sequence[0])
+        dx, dy = round(anchor_x - fx), anchor_y - fy
+        states[art] = {"start": len(frames), "count": len(sequence), "fps": 14, "loop": False,
+                       "contact": round((len(sequence) - 1) * ART_CONTACT.get(art, 0.6))}
         frames += [_shift(frame, dx, dy) for frame in sequence]
     if name in MOVE_TAKES:
         move, indices, contact = MOVE_TAKES[name]

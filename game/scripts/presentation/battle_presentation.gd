@@ -171,7 +171,10 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 				sprites[victim].play("guard_impact", _reaction_offset(actor, victim, 2.0, 0.0))
 			else:
 				var distance := 9.0 if heavy else (6.5 if weight == "signature" else 4.5)
-				sprites[victim].play("hit", _reaction_offset(actor, victim, distance, -2.0 if heavy else 0.0))
+				var lift := -2.0 if heavy else 0.0
+				if move_id == "undercut_sweep":
+					lift = -10.0   # swept off their feet
+				sprites[victim].play("hit", _reaction_offset(actor, victim, distance, lift))
 
 
 func _reaction_offset(actor: BattleUnit, victim: BattleUnit, distance: float, lift: float) -> Vector2:
@@ -239,7 +242,9 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 				for victim in victims:
 					var marked: DuelistSprite = sprites[victim]
 					_ground_ring(marked.home_position, accent, contact, 15.0, marked.z_index - 1)
-	if attacker != null and impact_kind == "magic":
+	if attacker != null and str(move.get("slot", "")) == "art":
+		_art_flourish(actor, attacker, defender, victims, move, contact)
+	elif attacker != null and impact_kind == "magic":
 		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	var own_sfx := str(move.get("sfx", ""))
 	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
@@ -254,6 +259,13 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 
 
 func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> String:
+	match str(move.get("id", "")):
+		"undercut_sweep": return "sweep"
+		"black_lightning": return "invoke"
+		"fireball": return "surge"
+		"siphon_edge": return "dash"
+		"wayfarers_bow": return "loose"
+		"aegis_rebuke": return "shield"
 	var animation := str(move.get("animation_key", ""))
 	if str(move.get("target_rule", "")) == "self":
 		return "shield" if actor.class_id == "guardian" else "channel"
@@ -411,6 +423,61 @@ func _spell_beats(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistS
 				SpellFx.travel(stage, hand + Vector2(0, -6), struck.effect_origin(), school, contact - release_at))
 
 
+func _art_flourish(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistSprite, victims: Array[BattleUnit],
+		move: Dictionary, contact: float) -> void:
+	## Resonance Arts get their own staging on top of the class motion: a
+	## name banner, then one signature effect each. Timers only.
+	hud.play_awakening_banner(str(move.get("name", "")), palette_accent(actor))
+	var facing := 1.0 if actor.team == "player" else -1.0
+	var hand := attacker.effect_origin() + Vector2(facing * 7.0, 2.0)
+	var art := str(move.get("id", ""))
+	match art:
+		"black_lightning":
+			# The staff twists through the wind-up, then the sky answers.
+			if attacker._sprite_pivot != null:
+				var twist := attacker.create_tween()
+				twist.tween_property(attacker._sprite_pivot, "rotation", deg_to_rad(-14.0 * facing), contact * 0.4)
+				twist.tween_property(attacker._sprite_pivot, "rotation", deg_to_rad(10.0 * facing), contact * 0.35)
+				twist.tween_property(attacker._sprite_pivot, "rotation", 0.0, 0.2)
+			SpellFx.gather(stage, hand + Vector2(0, -8), "void", contact * 0.7, true)
+			for victim in victims:
+				var struck: DuelistSprite = sprites[victim]
+				get_tree().create_timer(maxf(0.0, contact - 0.06)).timeout.connect(func() -> void:
+					if is_instance_valid(stage): SpellFx.lightning(stage, struck.effect_origin(), struck.home_position))
+			get_tree().create_timer(contact).timeout.connect(func() -> void: shake(3.2))
+		"fireball":
+			SpellFx.gather(stage, hand, "fire", contact * 0.65, true)
+			if defender != null:
+				get_tree().create_timer(contact * 0.65).timeout.connect(func() -> void:
+					if is_instance_valid(stage):
+						SpellFx.release(stage, hand, "fire")
+						SpellFx.travel(stage, hand, defender.effect_origin(), "fire", contact * 0.35, 2.2))
+				get_tree().create_timer(contact).timeout.connect(func() -> void:
+					if is_instance_valid(stage):
+						_ground_ring(defender.home_position, SpellFx.FIRE, 0.4, 22.0, defender.z_index - 1)
+						shake(2.6))
+		"siphon_edge":
+			for victim in victims:
+				var struck: DuelistSprite = sprites[victim]
+				get_tree().create_timer(contact + 0.08).timeout.connect(func() -> void:
+					if is_instance_valid(stage):
+						SpellFx.travel(stage, struck.effect_origin(), attacker.effect_origin(), "drain", 0.32, 1.0))
+		"wayfarers_bow":
+			if defender != null:
+				get_tree().create_timer(contact * 0.82).timeout.connect(func() -> void:
+					if is_instance_valid(stage):
+						SpellFx.travel(stage, hand + Vector2(facing * 3.0, -4.0), defender.effect_origin(), "arrow", contact * 0.18 + 0.04, 1.0))
+		"aegis_rebuke":
+			SpellFx.ward(stage, attacker.home_position, contact + 0.35)
+			get_tree().create_timer(contact * 0.5).timeout.connect(func() -> void:
+				if is_instance_valid(stage): SpellFx.ward(stage, attacker.home_position + Vector2(0, -4), contact * 0.6))
+		"undercut_sweep":
+			if defender != null:
+				get_tree().create_timer(contact).timeout.connect(func() -> void:
+					if is_instance_valid(stage):
+						_ground_ring(defender.home_position, palette_accent(actor), 0.25, 18.0, defender.z_index - 1))
+
+
 func sync_threats() -> void:
 	## Telegraph reticles last exactly as long as the threat: cleared once the
 	## caster releases, is staggered out of it, or falls.
@@ -488,6 +555,9 @@ func play_extra_event(event: Dictionary) -> void:
 			if sprites.has(event.unit): sprites[event.unit].contact_flash(0.2)
 			AudioRouter.play_sfx("battle", "phase")
 			await get_tree().create_timer(0.45).timeout
+		"resonance_spent":
+			# A Resonance Art drew on the gauge.
+			_float(event.unit, "resonance", "-%d" % int(event.get("amount", 0)))
 		"riposte":
 			# The guard held: the next attack strikes back harder.
 			_float(event.unit, "resonance", "RIPOSTE")
@@ -592,7 +662,11 @@ func play_awakening(unit: BattleUnit, banner: String, accent: Color) -> void:
 			bearer.position, false, bearer.z_index)
 	else:
 		await vfx.play_effect(unit.crest_id, Vector2(160, 70), "magic", "signature", "awaken")
-	shake(2.0)
+	if sprites.has(unit):
+		var bearer_fx: DuelistSprite = sprites[unit]
+		SpellFx.burst(stage, bearer_fx.effect_origin(), accent.lightened(0.2))
+		_ground_ring(bearer_fx.home_position, accent, 0.5, 36.0, bearer_fx.z_index - 1)
+	shake(2.8)
 	await get_tree().create_timer(0.22).timeout
 	if focus != null and GraphicsSettings.lighting():
 		_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)

@@ -1382,6 +1382,58 @@
    "portrait": "hale"
   },
   {
+   "speaker": "",
+   "lines": [
+    "The light on your hand flickers through six colours, too fast to hold. Crimson. Azure. Ember. Eclipse. Glass. Verdant.",
+    "The Choir's song climbs. It won't wait for you to understand it."
+   ]
+  },
+  {
+   "speaker": "Specialist Hale",
+   "portrait": "hale",
+   "lines": [
+    "It's looking for a shape. Give it one, Kai. Any one. Hold it!"
+   ],
+   "choices": [
+    {
+     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "effects": {
+      "class": "warrior"
+     }
+    },
+    {
+     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "effects": {
+      "class": "guardian"
+     }
+    },
+    {
+     "label": "Ember: Projection. Channel it outward.",
+     "effects": {
+      "class": "mage"
+     }
+    },
+    {
+     "label": "Eclipse: Manipulation. Change the rules.",
+     "effects": {
+      "class": "sorcerer"
+     }
+    },
+    {
+     "label": "Glass: Precision. Speed and openings.",
+     "effects": {
+      "class": "assassin"
+     }
+    },
+    {
+     "label": "Verdant: Adaptation. Stay flexible.",
+     "effects": {
+      "class": "neutral"
+     }
+    }
+   ]
+  },
+  {
    "speaker": "Warden Almyra",
    "lines": [
     "Joey, behind the plinth. Hale, with me. Kai...",
@@ -1888,11 +1940,109 @@
    "portrait": "mira"
   },
   {
+   "speaker": "Liora Sen",
+   "portrait": "mira",
+   "show_if": [
+    "class_stabilised"
+   ],
+   "lines": [
+    "Look closer. Five of them flicker. One doesn't. It's been holding that one since before you walked in.",
+    "Whatever you did beneath the hill, it took. The plate is only catching up."
+   ]
+  },
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "show_if": [
+    "class_stabilised"
+   ],
+   "lines": [
+    "Then let the Registry write down what the Court already decided."
+   ],
+   "choices": [
+    {
+     "label": "Hold the pattern.",
+     "show_if": [
+      "class_warrior"
+     ],
+     "next": "civara_chosen_warrior",
+     "effects": {
+      "flags": [
+       "civara_classified"
+      ]
+     }
+    },
+    {
+     "label": "Hold the pattern.",
+     "show_if": [
+      "class_guardian"
+     ],
+     "next": "civara_chosen_guardian",
+     "effects": {
+      "flags": [
+       "civara_classified"
+      ]
+     }
+    },
+    {
+     "label": "Hold the pattern.",
+     "show_if": [
+      "class_mage"
+     ],
+     "next": "civara_chosen_mage",
+     "effects": {
+      "flags": [
+       "civara_classified"
+      ]
+     }
+    },
+    {
+     "label": "Hold the pattern.",
+     "show_if": [
+      "class_sorcerer"
+     ],
+     "next": "civara_chosen_sorcerer",
+     "effects": {
+      "flags": [
+       "civara_classified"
+      ]
+     }
+    },
+    {
+     "label": "Hold the pattern.",
+     "show_if": [
+      "class_assassin"
+     ],
+     "next": "civara_chosen_assassin",
+     "effects": {
+      "flags": [
+       "civara_classified"
+      ]
+     }
+    },
+    {
+     "label": "Hold the pattern.",
+     "show_if": [
+      "class_neutral"
+     ],
+     "next": "civara_chosen_neutral",
+     "effects": {
+      "flags": [
+       "civara_classified"
+      ]
+     }
+    }
+   ]
+  },
+  {
    "speaker": "Warden Almyra",
    "lines": [
     "It answers everything because nothing has told it what it is yet. Kai. You can tell it."
    ],
-   "portrait": "elara"
+   "portrait": "elara",
+   "show_if": [
+    "!class_stabilised"
+   ]
   },
   {
    "speaker": "Liora Sen",
@@ -1905,44 +2055,65 @@
      "label": "Crimson: Pressure. Advance, break, overpower.",
      "next": "civara_chosen_warrior",
      "effects": {
-      "class": "warrior"
+      "class": "warrior",
+      "flags": [
+       "civara_classified"
+      ]
      }
     },
     {
      "label": "Azure: Endurance. Hold, protect, withstand.",
      "next": "civara_chosen_guardian",
      "effects": {
-      "class": "guardian"
+      "class": "guardian",
+      "flags": [
+       "civara_classified"
+      ]
      }
     },
     {
      "label": "Ember: Projection. Channel it outward.",
      "next": "civara_chosen_mage",
      "effects": {
-      "class": "mage"
+      "class": "mage",
+      "flags": [
+       "civara_classified"
+      ]
      }
     },
     {
      "label": "Eclipse: Manipulation. Change the rules.",
      "next": "civara_chosen_sorcerer",
      "effects": {
-      "class": "sorcerer"
+      "class": "sorcerer",
+      "flags": [
+       "civara_classified"
+      ]
      }
     },
     {
      "label": "Glass: Precision. Speed and openings.",
      "next": "civara_chosen_assassin",
      "effects": {
-      "class": "assassin"
+      "class": "assassin",
+      "flags": [
+       "civara_classified"
+      ]
      }
     },
     {
      "label": "Verdant: Adaptation. Stay flexible.",
      "next": "civara_chosen_neutral",
      "effects": {
-      "class": "neutral"
+      "class": "neutral",
+      "flags": [
+       "civara_classified"
+      ]
      }
     }
+   ],
+   "show_if": [
+    "!class_stabilised"
    ]
   }
  ],
@@ -2458,13 +2629,22 @@
  "travel_to_civara": [
   {
    "speaker": "",
-   "lines": ["The north road leads back to Civara."],
+   "lines": [
+    "The north road leads back to Civara."
+   ],
    "choices": [
     {
      "label": "Travel to Civara.",
-     "effects": {"travel": {"location": "civara_forecourt", "spawn": "entrance"}}
+     "effects": {
+      "travel": {
+       "location": "civara_forecourt",
+       "spawn": "entrance"
+      }
+     }
     },
-    {"label": "Stay in Greymere."}
+    {
+     "label": "Stay in Greymere."
+    }
    ]
   }
  ],

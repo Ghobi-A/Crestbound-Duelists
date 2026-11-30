@@ -51,6 +51,13 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 			entry.enabled = false
 			entry.note = "HEXED"
 			entry.description = "Blocked by Hex.\nUsable again once the Hex fades."
+		elif int(move.get("resonance_cost", 0)) > 0:
+			# Resonance Art: bought from the gauge, free while Awakened.
+			var cost := unit.resonance_cost_of(move)
+			entry.note = "FREE" if cost == 0 else "%d RS" % cost
+			if unit.resonance < cost:
+				entry.enabled = false
+				entry.description = "Resonance Art: needs %d Resonance (you have %d).\n%s" % [cost, unit.resonance, entry.description]
 		entries.append(entry)
 	# Awaken: listed for every Crest-bearer until used, so the meter's goal
 	# is always visible; enabled only when the Crest is ready.
@@ -146,6 +153,7 @@ static func glyph_for(entry: Dictionary) -> String:
 		"back": return "back"
 	var move: Dictionary = entry.get("move", {})
 	match str(move.get("slot", "basic")):
+		"art": return "awaken"
 		"signature": return "slot_signature"
 		"gambit": return "objective"
 	return "spell" if str(move.get("move_type", "")) == "magical" else "slot_basic"
@@ -161,6 +169,8 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 		["accuracy", "%d%%" % roundi(float(move.get("accuracy", 1.0)) * 100)]]
 	if int(move.get("speed", 0)) != 0:
 		stats.append(["speed", "%+d" % int(move.get("speed", 0))])
+	if int(move.get("resonance_cost", 0)) > 0:
+		stats.append(["skill", "%d RS" % int(move.get("resonance_cost", 0))])
 	var effects: Array[String] = []
 	for mod in move.get("target_stat_mods", []):
 		effects.append("Target %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
@@ -172,6 +182,10 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 		effects.append("Winds up for a round")
 	if str(move.get("target_rule", "enemy")) == "all_enemies":
 		effects.append("Hits every enemy")
+	if float(move.get("lifesteal", 0.0)) > 0.0:
+		effects.append("Heals you for %d%% of the damage" % roundi(float(move.lifesteal) * 100))
+	if move.has("awakened"):
+		effects.append("Stronger and free while Awakened")
 	return {"subtitle": "  ·  ".join(subtitle), "stats": stats, "effects": "  ·  ".join(effects)}
 
 

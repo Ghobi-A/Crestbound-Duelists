@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 46,
+  "frame_count": 55,
   "anchor": [
     123.5,
     216
@@ -47,8 +47,15 @@
       "fps": 12,
       "loop": false
     },
-    "armor_break": {
+    "undercut_sweep": {
       "start": 39,
+      "count": 9,
+      "fps": 14,
+      "loop": false,
+      "contact": 5
+    },
+    "armor_break": {
+      "start": 48,
       "count": 7,
       "fps": 14,
       "loop": false,

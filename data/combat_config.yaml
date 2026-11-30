@@ -33,6 +33,14 @@ riposte_damage_bonus: 0.25
 riposte_resonance: 10
 riposte_rounds: 2
 
+# Resonance Arts (moves with slot: art and resonance_cost). Evasive (Wayfarer's
+# Bow) scales the accuracy of attacks aimed at its bearer; Deflecting (Aegis
+# Rebuke) scales the hits its bearer takes and returns part of each to the
+# attacker. A move's `lifesteal` heals the attacker by that share of the damage.
+evasive_accuracy: 0.75
+deflect_damage_taken: 0.6
+deflect_reflect: 0.4
+
 # Hard cap on battle length; ties resolve by remaining HP.
 max_turns: 100
 
@@ -74,6 +82,8 @@ statuses:
   bleed: {kind: dot, name: Bleeding}
   scorched: {kind: dot, name: Scorched}
   exposed: {kind: mark, name: Exposed}
+  evasive: {kind: mark, name: Evasive}
+  deflecting: {kind: mark, name: Deflecting}
   severed: {kind: control, name: Severed}
   rejected: {kind: control, name: Rejected}
 

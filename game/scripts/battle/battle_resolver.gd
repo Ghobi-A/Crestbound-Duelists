@@ -182,6 +182,8 @@ func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, p
 	var base := float(move.get("power", 0)) * ratio * damage_multipliers(attacker, defender, move, previous_move_id)
 	if defender.is_braced() and not ignore:
 		base *= brace_damage_taken(defender)
+	if defender.has_status("deflecting"):
+		base *= float(cfg("deflect_damage_taken"))
 	if release and defender.is_braced():
 		base *= cfg("telegraph_brace_multiplier")
 	return base
@@ -326,7 +328,8 @@ func _targets_for(actor: BattleUnit, action: Dictionary, events: Array) -> Array
 
 
 func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
-	var move: Dictionary = action.move
+	var move: Dictionary = actor.effective_move(action.move)
+	action = action.merged({"move": move}, true)   # targeting sees an awakened Art's reach
 	var events: Array = []
 	var previous_move_id := actor.last_move_id
 	var release := bool(action.get("release", false))
@@ -348,6 +351,10 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 
 	actor.note_move_used(move)
 	events.append({"type": "action_start", "actor": actor, "target": targets[0], "label": move.get("name", "?")})
+	var cost := actor.resonance_cost_of(move)
+	if cost > 0:
+		actor.resonance = maxi(0, actor.resonance - cost)
+		events.append({"type": "resonance_spent", "unit": actor, "amount": cost})
 	if actor.hp_ratio() < cfg("low_hp_threshold"):
 		events.append({"type": "crest", "unit": actor, "event": "low_hp_action"})
 	if previous_move_id != "" and previous_move_id != actor.move_id_of(move):
@@ -357,7 +364,10 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 	if int(move.get("resonance_bonus", 0)) > 0:
 		events.append({"type": "resonance", "unit": actor, "amount": actor.add_resonance_amount(int(move.resonance_bonus)), "source": "move"})
 
-	if dice.roll() >= accuracy_of(actor, move):
+	var accuracy := accuracy_of(actor, move)
+	if str(move.get("target_rule", "enemy")) == "enemy" and (targets[0] as BattleUnit).has_status("evasive"):
+		accuracy *= float(cfg("evasive_accuracy"))
+	if dice.roll() >= accuracy:
 		events.append({"type": "miss", "actor": actor, "target": targets[0], "move_name": move.get("name", "?")})
 		_spend_riposte(actor, move)
 		_aftermath(actor, move, events)
@@ -458,6 +468,15 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		"affinity": affinity, "pierced": pierced,
 	})
 	_resolve_survival(target, events)
+	var drained := int(damage * float(move.get("lifesteal", 0.0)))
+	if drained > 0 and actor.is_alive():
+		actor.heal(drained)
+		events.append({"type": "lifesteal", "actor": actor, "amount": drained})
+	if target.is_alive() and target.has_status("deflecting") and target != actor:
+		var deflected := maxi(1, floori(damage * float(cfg("deflect_reflect"))))
+		actor.take_damage(deflected)
+		events.append({"type": "counter", "actor": target, "target": actor, "amount": deflected, "ko": not actor.is_alive()})
+		_resolve_survival(actor, events)
 	var guarded := was_braced and not pierced and not _move_breaks_brace(move)
 	if guarded and target.is_alive() and target.riposte_eligible:
 		# The guard held: the next attack is a Riposte. Mirrors Python.

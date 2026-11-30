@@ -10,8 +10,8 @@
       ]
     },
     "awakening_condition": {
-      "count": 3,
-      "min_resonance": 50,
+      "count": 2,
+      "min_resonance": 40,
       "type": "hits_taken"
     },
     "awakening_effect": {
@@ -59,8 +59,8 @@
       ]
     },
     "awakening_condition": {
-      "min_resonance": 50,
-      "threshold": 0.5,
+      "min_resonance": 40,
+      "threshold": 0.7,
       "type": "hp_below"
     },
     "awakening_effect": {
@@ -109,8 +109,8 @@
       ]
     },
     "awakening_condition": {
-      "count": 3,
-      "min_resonance": 60,
+      "count": 2,
+      "min_resonance": 40,
       "type": "statuses_applied"
     },
     "awakening_effect": {
@@ -156,8 +156,8 @@
       ]
     },
     "awakening_condition": {
-      "count": 3,
-      "min_resonance": 60,
+      "count": 2,
+      "min_resonance": 40,
       "type": "debuffs_applied"
     },
     "awakening_effect": {
@@ -204,8 +204,8 @@
       ]
     },
     "awakening_condition": {
-      "count": 2,
-      "min_resonance": 60,
+      "count": 1,
+      "min_resonance": 40,
       "type": "gambits_landed"
     },
     "awakening_effect": {
@@ -249,7 +249,7 @@
       "weak": []
     },
     "awakening_condition": {
-      "min_resonance": 70,
+      "min_resonance": 50,
       "type": "none"
     },
     "awakening_effect": {
@@ -299,8 +299,8 @@
       "weak": []
     },
     "awakening_condition": {
-      "count": 3,
-      "min_resonance": 60,
+      "count": 2,
+      "min_resonance": 40,
       "type": "unique_moves_used"
     },
     "awakening_effect": {

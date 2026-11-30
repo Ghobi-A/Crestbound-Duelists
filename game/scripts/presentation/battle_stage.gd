@@ -69,6 +69,11 @@ func combatant_home(unit: BattleUnit, count: int, opponent_count: int) -> Vector
 		return Vector2(185.0, 117.0)
 	if _court_floor and unit.position != "front":
 		home.y = PresentationLayout.FRONT_Y - 3.0
+	if _court_floor and unit.team == "enemy" and unit.sprite_key() != "sealed_choir":
+		# The Court painting's dais sits at the arena centre; foes stand on the
+		# floor in front of its steps rather than perched on them. The Choir
+		# is the dais's own guardian and keeps its place on it.
+		home.y += 7.0
 	return home
 
 

@@ -41,8 +41,8 @@ crests:
       damage_taken: 5
     awakening_condition:
       type: hp_below
-      threshold: 0.5
-      min_resonance: 50
+      threshold: 0.7
+      min_resonance: 40
     awakening_effect:
       type: empowered_gambit  # next Gambit gains power and lifesteal
       power_bonus: 0.25
@@ -71,8 +71,8 @@ crests:
       ally_protected: 12
     awakening_condition:
       type: hits_taken
-      count: 3
-      min_resonance: 50
+      count: 2
+      min_resonance: 40
     awakening_effect:
       type: counter_stance    # temporary defensive/counter power spike
       counter_damage: 0.3     # reflect 30% of damage taken
@@ -100,8 +100,8 @@ crests:
       hit_hexed_target: 8
     awakening_condition:
       type: statuses_applied
-      count: 3
-      min_resonance: 60
+      count: 2
+      min_resonance: 40
     awakening_effect:
       type: hex_saturation    # Hex also raises the target's cooldowns
       cooldown_penalty: 1
@@ -128,8 +128,8 @@ crests:
       hit_debuffed_target: 8
     awakening_condition:
       type: debuffs_applied
-      count: 3
-      min_resonance: 60
+      count: 2
+      min_resonance: 40
     awakening_effect:
       type: scorched_ground   # hits leave the target Scorched (no tiles)
       dot_damage: 4           # per round while Scorched
@@ -158,8 +158,8 @@ crests:
       hit_landed: 5
     awakening_condition:
       type: gambits_landed
-      count: 2
-      min_resonance: 60
+      count: 1
+      min_resonance: 40
     awakening_effect:
       type: perfect_edge      # brief guaranteed accuracy and crit pressure
       accuracy_override: 1.0
@@ -187,8 +187,8 @@ crests:
       braced: 5
     awakening_condition:
       type: unique_moves_used
-      count: 3
-      min_resonance: 60
+      count: 2
+      min_resonance: 40
     awakening_effect:
       type: overgrowth        # quicker, with a stat bloom that rotates each round
       initiative_bonus: 15
@@ -225,7 +225,7 @@ crests:
       gambit_used: 6
     awakening_condition:
       type: none
-      min_resonance: 70
+      min_resonance: 50
     awakening_effect:
       type: resonance_surge   # raw power, the next hit Exposes, and it hurts
       power_bonus: 0.2

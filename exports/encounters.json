@@ -732,7 +732,7 @@
         "position": "front",
         "sprite_key": "sealed_choir",
         "stat_scale": {
-          "hp": 5.4,
+          "hp": 5.8,
           "mag": 1.8,
           "res": 1.1
         }
@@ -1136,6 +1136,7 @@
     "id": "joey_wager",
     "intro_dialogue": "",
     "location": "greymere",
+    "music": "danfor_spar",
     "name": "Joey's Wager",
     "objective": "defeat_all",
     "player_party": [
@@ -1179,6 +1180,7 @@
     "id": "route01_challenger",
     "intro_dialogue": "",
     "location": "route_01",
+    "music": "danfor_spar",
     "name": "Wandering Challenger",
     "objective": "defeat_all",
     "player_party": [
@@ -1225,6 +1227,7 @@
     "id": "route01_roadside",
     "intro_dialogue": "",
     "location": "route_01",
+    "music": "danfor_spar",
     "name": "Roadside Toughs",
     "objective": "defeat_all",
     "player_party": [
@@ -1267,6 +1270,7 @@
     "id": "route01_rowan",
     "intro_dialogue": "",
     "location": "route_01",
+    "music": "danfor_spar",
     "name": "Apprentice Rowan",
     "objective": "defeat_all",
     "player_party": [
@@ -1309,6 +1313,7 @@
     "id": "route01_squire",
     "intro_dialogue": "",
     "location": "route_01",
+    "music": "danfor_spar",
     "name": "Travelling Squire",
     "objective": "defeat_all",
     "player_party": [
@@ -1476,7 +1481,7 @@
         "stat_scale": {
           "atk": 0.95,
           "def": 1.15,
-          "hp": 3.2,
+          "hp": 3.4,
           "mag": 1.2,
           "res": 1.1,
           "spd": 0.8

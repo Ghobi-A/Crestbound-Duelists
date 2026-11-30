@@ -144,7 +144,7 @@ cast:
     name: The Sealed Choir
     class_id: neutral
     # Re-tuned for Brace's half-damage guard (Requiem braced lands at a quarter).
-    stat_scale: {hp: 5.4, mag: 1.8, res: 1.1}
+    stat_scale: {hp: 5.8, mag: 1.8, res: 1.1}
     position: front
     sprite_key: sealed_choir
     phases:
@@ -188,7 +188,7 @@ cast:
     name: The Rejected
     class_id: neutral
     # Re-tuned for Brace's half-damage guard (its telegraphs brace to a quarter).
-    stat_scale: {hp: 3.2, atk: 0.95, def: 1.15, mag: 1.2, res: 1.1, spd: 0.8}
+    stat_scale: {hp: 3.4, atk: 0.95, def: 1.15, mag: 1.2, res: 1.1, spd: 0.8}
     position: front
     sprite_key: the_rejected
     tags: [boss, hidden]

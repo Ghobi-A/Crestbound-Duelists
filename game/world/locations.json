@@ -5042,7 +5042,7 @@
           "dialogue": "civara_classification",
           "once": false,
           "show_if": [
-            "!class_stabilised"
+            "!civara_classified"
           ]
         },
         {
@@ -5050,7 +5050,7 @@
           "dialogue": "civara_assess_retry",
           "once": false,
           "show_if": [
-            "class_stabilised",
+            "civara_classified",
             "!civara_assessment_won"
           ]
         },

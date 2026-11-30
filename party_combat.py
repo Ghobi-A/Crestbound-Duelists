@@ -216,7 +216,21 @@ class Unit:
         return bool(move.get("is_buff_move", False)) and self.has_status("hexed")
 
     def is_move_available(self, move: dict) -> bool:
-        return self.cooldown_of(move) <= 0 and not self.is_move_blocked_by_hex(move)
+        return (self.cooldown_of(move) <= 0 and not self.is_move_blocked_by_hex(move)
+                and self.resonance >= self.resonance_cost_of(move))
+
+    def awakening_active(self) -> bool:
+        return self.awakened and self.awakening_rounds_left > 0
+
+    def resonance_cost_of(self, move: dict) -> int:
+        """A Resonance Art's price; free while Awakened."""
+        return 0 if self.awakening_active() else int(move.get("resonance_cost", 0))
+
+    def effective_move(self, move: dict) -> dict:
+        """A move as it resolves now: an Art's `awakened` override applies while Awakened."""
+        if self.awakening_active() and move.get("awakened"):
+            return {**move, **move["awakened"]}
+        return move
 
     def note_move_used(self, move: dict) -> None:
         move_id = self.move_id_of(move)
@@ -380,6 +394,9 @@ class Unit:
         return self.awakening_condition_met()
 
     def awaken(self) -> None:
+        # Awakening spends the whole gauge; it refills for Arts once the
+        # awakening ends (Awaken itself stays once per battle).
+        self.resonance = 0
         self.awakened = True
         self.awakening_rounds_left = int(self.awakening_effect().get("duration", 0))
         self.bloom_index = 0
@@ -392,7 +409,7 @@ class Unit:
         return self.awakening_effect().get("type", "") == effect_type
 
     def add_resonance_amount(self, amount: int) -> int:
-        if not self.crest or self.awakened or amount <= 0 or self.has_status("severed"):
+        if not self.crest or self.awakening_active() or amount <= 0 or self.has_status("severed"):
             return 0
         before = self.resonance
         self.resonance = max(0, min(100, self.resonance + amount))
@@ -418,6 +435,10 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
     move_ids = list(build.get("move_ids") or class_record.get("move_ids", []))
     if not build.get("move_ids") and entity.get("granted_move") in data.moves:
         move_ids.append(entity["granted_move"])
+    # A Crest bearer always carries its class's Resonance Art.
+    art = str(class_record.get("art_move", "") or "")
+    if crest and art in data.moves and art not in move_ids:
+        move_ids.append(art)
     affinity = copy.deepcopy(build.get("affinity") or crest.get("affinity_profile") or {"weak": [], "resist": []})
     for effect in [e for e in equipment.get("effects", []) if e.get("type") == "affinity"]:
         for key in ("weak", "resist"):
@@ -663,6 +684,8 @@ class Battle:
         base = float(move.get("power", 0)) * ratio * self.damage_multipliers(attacker, defender, move, previous_move_id)
         if defender.is_braced() and not ignore:
             base *= self.brace_damage_taken(defender)
+        if defender.has_status("deflecting"):
+            base *= float(self.data.cfg("deflect_damage_taken"))
         if release and defender.is_braced():
             base *= float(self.data.cfg("telegraph_brace_multiplier"))
         return base
@@ -816,7 +839,8 @@ class Battle:
         return [target]
 
     def _execute_move(self, actor: Unit, action: dict) -> list:
-        move = action["move"]
+        move = actor.effective_move(action["move"])
+        action = dict(action, move=move)   # targeting sees an awakened Art's reach
         events: list = []
         previous_move_id = actor.last_move_id
         release = bool(action.get("release", False))
@@ -838,6 +862,10 @@ class Battle:
 
         actor.note_move_used(move)
         events.append({"type": "action_start", "actor": actor, "target": targets[0], "label": move.get("name", "?")})
+        cost = actor.resonance_cost_of(move)
+        if cost > 0:
+            actor.resonance = max(0, actor.resonance - cost)
+            events.append({"type": "resonance_spent", "unit": actor, "amount": cost})
         if actor.hp_ratio() < float(self.data.cfg("low_hp_threshold")):
             events.append({"type": "crest", "unit": actor, "event": "low_hp_action"})
         if previous_move_id != "" and previous_move_id != Unit.move_id_of(move):
@@ -847,7 +875,10 @@ class Battle:
         if int(move.get("resonance_bonus", 0)) > 0:
             events.append({"type": "resonance", "unit": actor, "amount": actor.add_resonance_amount(int(move["resonance_bonus"])), "source": "move"})
 
-        if self.dice.roll() >= self.accuracy_of(actor, move):
+        accuracy = self.accuracy_of(actor, move)
+        if move.get("target_rule", "enemy") == "enemy" and targets[0].has_status("evasive"):
+            accuracy *= float(self.data.cfg("evasive_accuracy"))
+        if self.dice.roll() >= accuracy:
             events.append({"type": "miss", "actor": actor, "target": targets[0], "move_name": move.get("name", "?")})
             self._spend_riposte(actor, move)
             self._aftermath(actor, move, events)
@@ -935,6 +966,15 @@ class Battle:
             "affinity": affinity, "pierced": pierced,
         })
         self._resolve_survival(target, events)
+        steal = int(damage * float(move.get("lifesteal", 0.0)))
+        if steal > 0 and actor.is_alive():
+            actor.heal(steal)
+            events.append({"type": "lifesteal", "actor": actor, "amount": steal})
+        if target.is_alive() and target.has_status("deflecting") and target is not actor:
+            reflected = max(1, math.floor(damage * float(self.data.cfg("deflect_reflect"))))
+            actor.take_damage(reflected)
+            events.append({"type": "counter", "actor": target, "target": actor, "amount": reflected, "ko": not actor.is_alive()})
+            self._resolve_survival(actor, events)
         guarded = was_braced and not pierced and not self.move_breaks_brace(move)
         if guarded and target.is_alive() and target.riposte_eligible:
             # The guard held: the next attack is a Riposte.

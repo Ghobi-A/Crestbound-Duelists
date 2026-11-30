@@ -106,6 +106,10 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 		var granted := str(unit.entity_record.get("granted_move", ""))
 		if granted != "" and game_data.has_move(granted):
 			move_ids.append(granted)
+	# A Crest bearer always carries its class's Resonance Art. Mirrors Python.
+	var art := str(unit.class_record.get("art_move", ""))
+	if not unit.crest_record.is_empty() and art != "" and game_data.has_move(art) and not move_ids.has(art):
+		move_ids.append(art)
 	unit.moves = []
 	for move_id in move_ids:
 		unit.moves.append(game_data.get_move(str(move_id)).duplicate(true))
@@ -237,7 +241,23 @@ func cooldown_of(move: Dictionary) -> int:
 
 
 func is_move_available(move: Dictionary) -> bool:
-	return cooldown_of(move) <= 0 and not is_move_blocked_by_hex(move)
+	return cooldown_of(move) <= 0 and not is_move_blocked_by_hex(move) and resonance >= resonance_cost_of(move)
+
+
+func awakening_active() -> bool:
+	return awakened and awakening_rounds_left > 0
+
+
+func resonance_cost_of(move: Dictionary) -> int:
+	## A Resonance Art's price; free while Awakened.
+	return 0 if awakening_active() else int(move.get("resonance_cost", 0))
+
+
+func effective_move(move: Dictionary) -> Dictionary:
+	## A move as it resolves now: an Art's `awakened` override applies while Awakened.
+	if awakening_active() and move.has("awakened") and not (move.awakened as Dictionary).is_empty():
+		return move.merged(move.awakened, true)
+	return move
 
 
 func is_move_blocked_by_hex(move: Dictionary) -> bool:
@@ -420,7 +440,7 @@ func entity_passive_type() -> String:
 func add_resonance_amount(amount: int) -> int:
 	## Adds Resonance if this unit bears a Crest that has not yet awakened.
 	## Returns the amount actually gained.
-	if crest_record.is_empty() or awakened or amount <= 0 or has_status("severed"):
+	if crest_record.is_empty() or awakening_active() or amount <= 0 or has_status("severed"):
 		return 0
 	var before := resonance
 	resonance = clampi(resonance + amount, 0, 100)
@@ -460,6 +480,9 @@ func awakening_ready() -> bool:
 
 
 func awaken() -> void:
+	# Awakening spends the whole gauge; it refills for Arts once the
+	# awakening ends (Awaken itself stays once per battle).
+	resonance = 0
 	awakened = true
 	awakening_rounds_left = int(awakening_effect().get("duration", 0))
 	bloom_index = 0

@@ -1,4 +1,51 @@
 {
+  "aegis_rebuke": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "buff"
+    ],
+    "animation_key": "guard_up",
+    "area_shape": "single",
+    "awakened": {
+      "status_effects": [
+        {
+          "duration": 3,
+          "status": "deflecting",
+          "target": "self"
+        }
+      ]
+    },
+    "class_id": "guardian",
+    "cooldown_turns": 1,
+    "id": "aegis_rebuke",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Aegis Rebuke",
+    "power": 0,
+    "property": "impact",
+    "range": 1,
+    "resonance_cost": 40,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "brace",
+    "slot": "art",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "deflecting",
+        "target": "self"
+      }
+    ],
+    "tags": [
+      "art",
+      "buff",
+      "defensive"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "fortify_glow"
+  },
   "anchor_pulse": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -196,6 +243,48 @@
     ],
     "terrain_effects": [],
     "vfx_key": "mind_shards"
+  },
+  "black_lightning": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "awakened": {
+      "power": 24,
+      "target_rule": "all_enemies"
+    },
+    "class_id": "sorcerer",
+    "cooldown_turns": 1,
+    "id": "black_lightning",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Black Lightning",
+    "power": 26,
+    "property": "arcane",
+    "range": 1,
+    "resonance_cost": 40,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "spell_release",
+    "slot": "art",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "hexed",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "art",
+      "hex"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "voidfire_pillar"
   },
   "bulwark_protocol": {
     "accuracy": 1.0,
@@ -519,6 +608,54 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "quick_flash"
+  },
+  "fireball": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "bolt",
+    "area_shape": "single",
+    "awakened": {
+      "power": 36,
+      "status_effects": [
+        {
+          "duration": 3,
+          "status": "scorched",
+          "target": "enemy",
+          "value": 6
+        }
+      ]
+    },
+    "class_id": "mage",
+    "cooldown_turns": 1,
+    "id": "fireball",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Fireball",
+    "power": 30,
+    "property": "arcane",
+    "range": 1,
+    "resonance_cost": 40,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "spell_release",
+    "slot": "art",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "scorched",
+        "target": "enemy",
+        "value": 5
+      }
+    ],
+    "tags": [
+      "art"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "flame_burst"
   },
   "flame": {
     "accuracy": 1.0,
@@ -1846,6 +1983,42 @@
     "terrain_effects": [],
     "vfx_key": "shield_impact"
   },
+  "siphon_edge": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "lunge",
+    "area_shape": "single",
+    "awakened": {
+      "lifesteal": 0.9,
+      "power": 26
+    },
+    "class_id": "assassin",
+    "cooldown_turns": 1,
+    "id": "siphon_edge",
+    "is_buff_move": false,
+    "lifesteal": 0.5,
+    "move_type": "physical",
+    "name": "Siphon Edge",
+    "power": 22,
+    "property": "edge",
+    "range": 1,
+    "resonance_cost": 40,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "physical",
+    "slot": "art",
+    "status_effects": [],
+    "tags": [
+      "art",
+      "drain"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "lethal_gleam"
+  },
   "smoke_step": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -2104,6 +2277,54 @@
     "terrain_effects": [],
     "vfx_key": "wild_shimmer"
   },
+  "undercut_sweep": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "awakened": {
+      "power": 30,
+      "status_effects": [
+        {
+          "duration": 2,
+          "status": "exposed",
+          "target": "enemy"
+        }
+      ]
+    },
+    "class_id": "warrior",
+    "cooldown_turns": 1,
+    "id": "undercut_sweep",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Undercut Sweep",
+    "power": 24,
+    "property": "edge",
+    "range": 1,
+    "resonance_cost": 40,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "heavy_physical",
+    "slot": "art",
+    "status_effects": [
+      {
+        "duration": 1,
+        "status": "exposed",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "art",
+      "guard_break"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "cripple_slash"
+  },
   "voidfire": {
     "accuracy": 0.75,
     "ai_tags": [
@@ -2138,6 +2359,54 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "voidfire_pillar"
+  },
+  "wayfarers_bow": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "buff"
+    ],
+    "animation_key": "bolt",
+    "area_shape": "single",
+    "awakened": {
+      "power": 24,
+      "status_effects": [
+        {
+          "duration": 4,
+          "status": "evasive",
+          "target": "self"
+        }
+      ]
+    },
+    "class_id": "neutral",
+    "cooldown_turns": 1,
+    "id": "wayfarers_bow",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Wayfarer's Bow",
+    "power": 20,
+    "property": "edge",
+    "range": 2,
+    "resonance_cost": 40,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "physical",
+    "slot": "art",
+    "status_effects": [
+      {
+        "duration": 3,
+        "status": "evasive",
+        "target": "self"
+      }
+    ],
+    "tags": [
+      "art",
+      "ranged"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
   },
   "wild_card": {
     "accuracy": 0.75,

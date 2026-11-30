@@ -1,5 +1,6 @@
 {
   "assassin": {
+    "art_move": "siphon_edge",
     "base_stats": {
       "atk": 70,
       "def": 46,
@@ -29,6 +30,7 @@
     ]
   },
   "guardian": {
+    "art_move": "aegis_rebuke",
     "base_stats": {
       "atk": 44,
       "def": 70,
@@ -58,6 +60,7 @@
     ]
   },
   "mage": {
+    "art_move": "fireball",
     "base_stats": {
       "atk": 30,
       "def": 38,
@@ -87,6 +90,7 @@
     ]
   },
   "neutral": {
+    "art_move": "wayfarers_bow",
     "base_stats": {
       "atk": 56,
       "def": 46,
@@ -116,6 +120,7 @@
     ]
   },
   "sorcerer": {
+    "art_move": "black_lightning",
     "base_stats": {
       "atk": 32,
       "def": 44,
@@ -146,6 +151,7 @@
     ]
   },
   "warrior": {
+    "art_move": "undercut_sweep",
     "base_stats": {
       "atk": 70,
       "def": 68,

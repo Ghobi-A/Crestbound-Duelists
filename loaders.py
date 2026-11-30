@@ -42,6 +42,7 @@ _MOVE_SLOTS = {
     "basic": MoveSlot.BASIC,
     "signature": MoveSlot.SIGNATURE,
     "gambit": MoveSlot.GAMBIT,
+    "art": MoveSlot.ART,
 }
 _CLASS_BY_ID = {c.value.lower(): c for c in ClassName}
 # Move owners that are not one of the six classes (Combat System 3.0).
@@ -148,6 +149,9 @@ _PARTY_NUMBER_KEYS = (
     "riposte_damage_bonus",
     "riposte_resonance",
     "riposte_rounds",
+    "evasive_accuracy",
+    "deflect_damage_taken",
+    "deflect_reflect",
 )
 _PARTY_MAPPING_KEYS = ("generic_resonance", "statuses", "ai_profiles")
 
@@ -224,6 +228,17 @@ def _moves() -> dict[str, dict]:
             raise DataValidationError(
                 f"{where}: slot must be one of {sorted(_MOVE_SLOTS)}."
             )
+        cost = record.get("resonance_cost", 0)
+        if not isinstance(cost, int) or not 0 <= cost <= 100:
+            raise DataValidationError(f"{where}: resonance_cost must be an integer in [0, 100].")
+        steal = record.get("lifesteal", 0)
+        if not isinstance(steal, (int, float)) or not 0 <= steal <= 1:
+            raise DataValidationError(f"{where}: lifesteal must be a fraction in [0, 1].")
+        awakened = record.get("awakened", {})
+        if not isinstance(awakened, dict) or not set(awakened) <= {"power", "status_effects", "target_rule", "lifesteal"}:
+            raise DataValidationError(f"{where}: awakened may override power, status_effects, target_rule or lifesteal.")
+        if record["slot"] == "art" and cost <= 0:
+            raise DataValidationError(f"{where}: an art-slot move needs a resonance_cost.")
         if not isinstance(record["power"], int) or record["power"] < 0:
             raise DataValidationError(f"{where}: power must be a non-negative integer.")
         if not isinstance(record["accuracy"], (int, float)) or not 0 < record["accuracy"] <= 1:
@@ -360,6 +375,9 @@ def _classes() -> dict[str, dict]:
         for move_id in move_ids:
             if moves[move_id]["class_id"] != class_id:
                 raise DataValidationError(f"{where}: default move '{move_id}' belongs to another class.")
+        art = record.get("art_move")
+        if art is not None and (art not in moves or moves[art]["slot"] != "art" or moves[art]["class_id"] != class_id):
+            raise DataValidationError(f"{where}: art_move '{art}' must be an art-slot move of the class.")
     if set(records) != set(_CLASS_BY_ID):
         missing = set(_CLASS_BY_ID) - set(records)
         raise DataValidationError(

@@ -27,6 +27,7 @@ class MoveSlot(Enum):
     BASIC = auto()
     SIGNATURE = auto()
     GAMBIT = auto()
+    ART = auto()      # Resonance Art (party game only; never in a classic loadout)
 
 
 class ClassName(Enum):

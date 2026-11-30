@@ -48,7 +48,13 @@ def kai_builds(encounter_id: str) -> dict[str, dict]:
     """Kai at this point in the chapter: {label: build}."""
     cast = loaders.load_cast()
     if encounter_id == "court_sealed_choir":
-        return {"unsettled": {k: v for k, v in cast["kai_unsettled"].items() if k != "id"}}
+        # The Crest is stabilised in the Radial Chamber, just before the Choir.
+        classes = loaders.load_classes()
+        return {
+            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "front",
+                "move_ids": classes[c]["move_ids"]}
+            for c in CLASSES
+        }
     if encounter_id == "the_rejected":
         # Hidden superboss: found after the Court, before or after Civara.
         classes = loaders.load_classes()

@@ -379,7 +379,9 @@ func run_chapter() -> void:
 	check(FileAccess.file_exists("res://data/cinematics/bond_memory.json"), "bond memory timeline exists")
 	check(GameState.has_flag("kai_bonded") and GameState.member("kai").cast == "kai_unsettled", "Kai bonds: the Unsettled Crest")
 	check(not npc("court_chamber", "The Sealed Choir").is_empty() and npc("court_chamber", "Riven Anchor").is_empty(), "the Choir rises where the anchor stood")
-	expect_battle(play_arrival("court_chamber", "chamber_choir"), "court_sealed_choir")
+	# The Crest is held in one pattern before the Choir (Ember = Mage, choice 2).
+	expect_battle(play_arrival("court_chamber", "chamber_choir", [2, 0]), "court_sealed_choir")
+	check(GameState.player_class_id == "mage" and GameState.has_flag("class_stabilised"), "the Crest is stabilised before the Choir")
 	win("court_sealed_choir")
 	var after: Dictionary = GameData.get_encounter("court_sealed_choir").return
 	check(after.location == "greymere" and WorldCatalog.location("greymere").spawn_points.has(str(after.spawn)), "the climax returns to Greymere")
@@ -392,7 +394,7 @@ func run_chapter() -> void:
 	# Civara.
 	play_arrival("civara_forecourt", "civara_arrive")
 	check(GameState.has_flag("arrived_civara") and GameState.checkpoint.get("location", "") == "civara_forecourt", "Civara checkpoint")
-	expect_battle(play_arrival("civara_hall", "civara_classification", [2, 0]), "civara_assessment_mage")
+	expect_battle(play_arrival("civara_hall", "civara_classification", [0, 0]), "civara_assessment_mage")
 	check(GameState.player_class_id == "mage" and GameState.member("kai").sprite_key == "aren/mage", "Kai stabilises the chosen class")
 	check(GameState.has_flag("class_mage"), "class flag for the assessor")
 	check(arrive("civara_hall") == "civara_assess_retry", "a lost assessment can be taken again")

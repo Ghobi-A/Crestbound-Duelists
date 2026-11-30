@@ -95,6 +95,8 @@ encounters:
     pre_battle_positioning: false
     objective: defeat_all
     battlefield_effect: {}
+    # Greymere's own battle theme (Blades of the Apprentice), not the generic track.
+    music: danfor_spar
     enemy_party:
       - {name: Apprentice Rowan, class_id: neutral, crest_id: "", entity_id: "", position: front, sprite_key: route01_rowan, ai_profile: legacy, stat_scale: {hp: 0.8, atk: 0.85, mag: 0.85}, affinity: {weak: [impact], resist: []}}
     rewards: {crowns: 12}
@@ -111,6 +113,8 @@ encounters:
     pre_battle_positioning: false
     objective: defeat_all
     battlefield_effect: {}
+    # Greymere's own battle theme (Blades of the Apprentice), not the generic track.
+    music: danfor_spar
     enemy_party:
       - {name: Travelling Squire, class_id: guardian, crest_id: "", entity_id: "", position: front, sprite_key: route01_squire, ai_profile: defensive, stat_scale: {hp: 0.8, atk: 1.0}, affinity: {weak: [edge], resist: [impact]}}
     rewards: {crowns: 14, items: {potion: 1}}
@@ -127,6 +131,8 @@ encounters:
     pre_battle_positioning: false
     objective: defeat_all
     battlefield_effect: {}
+    # Greymere's own battle theme (Blades of the Apprentice), not the generic track.
+    music: danfor_spar
     enemy_party:
       - {name: Wandering Challenger, class_id: warrior, crest_id: "", entity_id: "", position: front, sprite_key: route01_challenger, ai_profile: aggressive, stat_scale: {hp: 0.8, atk: 0.75}, affinity: {weak: [impact], resist: [edge]}}
     rewards: {crowns: 16}
@@ -143,6 +149,8 @@ encounters:
     pre_battle_positioning: false
     objective: defeat_all
     battlefield_effect: {}
+    # Greymere's own battle theme (Blades of the Apprentice), not the generic track.
+    music: danfor_spar
     enemy_party:
       - {build: roadside_tough, name: Roadside Tough}
       - {build: roadside_tough, name: Roadside Lookout, position: back, class_id: neutral, ai_profile: disruptive, stat_scale: {hp: 0.3, atk: 0.42, mag: 0.42}}
@@ -346,6 +354,8 @@ encounters:
     pre_battle_positioning: false
     objective: defeat_all
     battlefield_effect: {}
+    # Greymere's own battle theme (Blades of the Apprentice), not the generic track.
+    music: danfor_spar
     enemy_party:
       - {name: Wandering Challenger, class_id: warrior, crest_id: "", entity_id: "", position: front, sprite_key: route01_challenger, ai_profile: opportunistic, stat_scale: {hp: 0.85, atk: 0.8}, affinity: {weak: [impact], resist: [edge]}}
     retry: true

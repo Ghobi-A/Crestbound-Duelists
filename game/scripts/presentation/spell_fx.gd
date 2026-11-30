@@ -22,6 +22,8 @@ const RIVEN := Color("b27cff")
 const SPARK := Color("ffd36b")
 const HEX := Color("c46bff")
 const WARD := Color("9fd4ff")
+const DRAIN := Color("ff5468")
+const ARROW := Color("f1e4c4")
 
 
 static func school(actor: BattleUnit, move: Dictionary) -> String:
@@ -54,6 +56,8 @@ static func colour(school_: String) -> Color:
 		"riven": return RIVEN
 		"hex": return HEX
 		"ward": return WARD
+		"drain": return DRAIN
+		"arrow": return ARROW
 	return SPARK
 
 
@@ -139,14 +143,16 @@ static func release(parent: Node, at: Vector2, school_: String) -> void:
 	tween.tween_callback(flash.queue_free)
 
 
-static func travel(parent: Node, from: Vector2, to: Vector2, school_: String, flight: float) -> void:
+static func travel(parent: Node, from: Vector2, to: Vector2, school_: String, flight: float, size := 1.0) -> void:
 	## Beat 2b: the projectile. Arc height, speed and silhouette carry the school.
 	var tint := colour(school_)
-	var arc: float = {"fire": 16.0, "growth": 10.0, "spark": 8.0, "riven": 6.0}.get(school_, 0.0)
+	var arc: float = {"fire": 16.0, "growth": 10.0, "spark": 8.0, "riven": 6.0, "drain": 6.0}.get(school_, 0.0)
 	var head := Polygon2D.new()
 	match school_:
 		"void", "lance":
 			head.polygon = PackedVector2Array([Vector2(7, 0), Vector2(0, 2), Vector2(-5, 0), Vector2(0, -2)])
+		"arrow":
+			head.polygon = PackedVector2Array([Vector2(6, 0), Vector2(1, 1.6), Vector2(-7, 0.4), Vector2(-7, -0.4), Vector2(1, -1.6)])
 		"shard":
 			head.polygon = PackedVector2Array([Vector2(5, 0), Vector2(-2, 2.5), Vector2(-1, 0), Vector2(-2, -2.5)])
 		_:
@@ -155,11 +161,12 @@ static func travel(parent: Node, from: Vector2, to: Vector2, school_: String, fl
 				ring.append(Vector2(cos(TAU * i / 8.0), sin(TAU * i / 8.0)) * 2.6)
 			head.polygon = ring
 	head.color = tint.lightened(0.35)
+	head.scale = Vector2.ONE * size
 	head.z_index = 147
 	_additive(head)
 	parent.add_child(head)
 	var trail := Line2D.new()
-	trail.width = 2.6 if school_ in ["fire", "void"] else 1.8
+	trail.width = (2.6 if school_ in ["fire", "void"] else (1.0 if school_ == "arrow" else 1.8)) * size
 	trail.width_curve = Curve.new()
 	trail.width_curve.add_point(Vector2(0, 0))
 	trail.width_curve.add_point(Vector2(1, 1))
@@ -268,3 +275,46 @@ static func threat_marker(parent: Node, feet: Vector2, tint: Color, z: int) -> N
 	pulse.tween_property(marker, "scale", Vector2(1.12, 1.12), 0.45).set_trans(Tween.TRANS_SINE)
 	pulse.tween_property(marker, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_SINE)
 	return marker
+
+
+static func lightning(parent: Node, at: Vector2, feet: Vector2) -> void:
+	## Black Lightning: a jagged dark bolt from above the frame onto the
+	## target, a white core, a brief floor flash. Bounded: three nodes.
+	var points := PackedVector2Array()
+	var top := Vector2(at.x + randf_range(-10.0, 10.0), -12.0)
+	var steps := 7
+	for i in steps + 1:
+		var t := float(i) / float(steps)
+		var p := top.lerp(at, t)
+		if i > 0 and i < steps:
+			p.x += randf_range(-6.0, 6.0)
+		points.append(p)
+	for layer in 2:
+		var bolt := Line2D.new()
+		bolt.points = points
+		bolt.width = 4.0 if layer == 0 else 1.4
+		bolt.default_color = Color(VOID, 0.9) if layer == 0 else Color(1, 1, 1, 0.95)
+		bolt.z_index = 149 + layer
+		_additive(bolt)
+		parent.add_child(bolt)
+		var tween := bolt.create_tween()
+		tween.tween_interval(0.06)
+		tween.tween_property(bolt, "modulate:a", 0.0, 0.22)
+		tween.tween_callback(bolt.queue_free)
+	var flash := _glow(parent, feet + Vector2(0, -2), VOID.lightened(0.2), 14.0, 139)
+	var fade := flash.create_tween()
+	fade.tween_property(flash, "modulate:a", 0.0, 0.3)
+	fade.tween_callback(flash.queue_free)
+
+
+static func burst(parent: Node, at: Vector2, tint: Color) -> void:
+	## Awaken: a ring of motes thrown outward from the bearer. Bounded by budget().
+	var count := budget() + 4
+	for i in count:
+		var angle := TAU * float(i) / float(count)
+		var mote := _mote(parent, at, Color(tint, 0.95), 1.8, 150)
+		var tween := mote.create_tween()
+		tween.tween_property(mote, "position", at + Vector2(cos(angle), sin(angle) * 0.6) * 30.0, 0.42).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+		tween.parallel().tween_property(mote, "color:a", 0.0, 0.42)
+		tween.tween_callback(mote.queue_free)
+

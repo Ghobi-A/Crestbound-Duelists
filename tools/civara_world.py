@@ -141,9 +141,9 @@ def add_civara(locations):
         "battle_backdrop_tint": "#b6bece",
         "triggers": [
             {"id": "civara_classification", "dialogue": "civara_classification", "once": False,
-             "show_if": ["!class_stabilised"]},
+             "show_if": ["!civara_classified"]},
             {"id": "civara_assess_retry", "dialogue": "civara_assess_retry", "once": False,
-             "show_if": ["class_stabilised", "!civara_assessment_won"]},
+             "show_if": ["civara_classified", "!civara_assessment_won"]},
             {"id": "civara_after", "dialogue": "civara_after", "show_if": ["civara_assessment_won"]},
         ],
     }

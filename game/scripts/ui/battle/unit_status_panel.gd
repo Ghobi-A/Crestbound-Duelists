@@ -52,6 +52,8 @@ func status_tag() -> String:
 	if unit.has_status("hexed"): return "HEX"
 	if unit.is_braced(): return "BRACE"
 	if unit.riposte_rounds > 0: return "RIPOSTE"   # the next attack hits harder
+	if unit.has_status("deflecting"): return "DEFLECT"
+	if unit.has_status("evasive"): return "EVADE"
 	if acted_marker: return "READY"
 	return ""
 
@@ -79,7 +81,8 @@ static func tag_colour_for(tag: String) -> Color:
 	## Each state keeps one colour everywhere it appears (tag, rim, reticle).
 	match tag:
 		"WIND-UP": return Color("ff7a5a")
-		"BRACE": return Color("9fd0ff")
+		"BRACE", "DEFLECT": return Color("9fd0ff")
+		"EVADE": return Color("8cffad")
 		"HEX": return Color("c68cff")
 		"AWAKE", "RIPOSTE": return UiStyle.GOLD_BRIGHT
 	return UiStyle.GOLD
