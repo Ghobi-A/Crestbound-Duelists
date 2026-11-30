@@ -1036,6 +1036,7 @@
     "id": "greymere_spar_danfor",
     "intro_dialogue": "",
     "location": "greymere",
+    "music": "danfor_spar",
     "name": "Sparring with Danfor",
     "objective": "defeat_all",
     "player_party": [

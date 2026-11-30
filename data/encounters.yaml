@@ -179,6 +179,7 @@ encounters:
   # ── Greymere: Danfor's sparring lesson (the tutorial) ─────────────
   - id: greymere_spar_danfor
     name: Sparring with Danfor
+    music: danfor_spar
     location: greymere
     player_slots: 1
     player_party: [kai]

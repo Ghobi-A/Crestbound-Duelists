@@ -28,6 +28,7 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 | `greymere` | `music/greymere.ogg` | 1:27 | Greymere and its homes | yes |
 | `greymere_route` | `music/greymere_route.ogg` | 1:24 | Route 01 | yes |
 | `battle` | `music/battle.ogg` | 2:39 | standard battles and the Sealed Choir fallback | yes |
+| `danfor_spar` | `music/danfor_spar.ogg` | 1:29 | Danfor’s tutorial spar, “Blades of the Apprentice” | yes |
 | `hollow_court` | `music/hollow_court.ogg` | 3:10 | Hollow Court exploration | yes |
 | `court_battle` | `music/court_battle.ogg` | 3:02 | Riven fights in the Hollow Court | yes |
 | `greymaw_boss` | `music/greymaw_boss.ogg` | 3:25 | Old Greymaw | yes |
