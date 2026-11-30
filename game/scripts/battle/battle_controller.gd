@@ -549,8 +549,6 @@ func _try_flee() -> void:
 	state = State.RESULT
 	hud.hide_menu()
 	hud.hide_info()
-	# Carry damage and spent supplies into the field.
-	GameState.store_battle_results(runtime.player_units, runtime.inventory)
 	SceneTransition.change_scene(GameState.finish_world_battle("fled"), "travel")
 
 

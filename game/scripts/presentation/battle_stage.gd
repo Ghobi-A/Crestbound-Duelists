@@ -24,7 +24,7 @@ func build_background(location: String) -> void:
 			add_child(prop)
 		return
 	# A room can name its painted backdrop (the Hollow Court rooms share the
-	# Court's painting; the Classification Hall uses the opening's hall plate).
+	# Court's painting; the Classification Hall has its own assessment floor).
 	var backdrop := str(WorldCatalog.location(location).get("battle_backdrop", ""))
 	var path := backdrop if backdrop != "" else ("res://assets/rework/hollow_court.png" if location == "hollow_court" else "res://assets/battle/backgrounds/%s.png" % location)
 	if not ResourceLoader.exists(path):

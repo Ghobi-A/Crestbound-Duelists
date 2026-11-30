@@ -3,8 +3,7 @@
 The north road arrives at the forecourt, which connects the Registry and the Provisioner
 and the Classification Hall,
 where Kai's Crest answers all six patterns, the player stabilises one, and
-an Avelan assessor of the same class tests it. Greymere is behind Kai now;
-there is no road back in this chapter.
+an Avelan assessor of the same class tests it. The southern road leads back to Greymere.
 """
 
 from build_greymere_world import entrance, npc, prop, rect, spawn
@@ -49,6 +48,7 @@ def add_civara(locations):
     # One paved civic square under the Hall's arch, planted edges either side.
     rect(grid, 4, 7, 22, 13, ":")
     rect(grid, 13, 2, 5, 6, ":")
+    rect(grid, 14, 19, 3, 3, ":")
     rect(grid, 4, 5, 9, 3, ":")
     rect(grid, 18, 5, 8, 3, ":")
     forecourt = {
@@ -82,7 +82,15 @@ def add_civara(locations):
             entrance("registry", 8, 6, "civara_registry", "registry_return"),
             entrance("provisioner", 22, 6, "civara_provisioner", "provisioner_return"),
         ],
-        "exits": [],
+        "exits": [{
+            "tiles": [[x, 21] for x in range(14, 17)],
+            "direction": [0, 1],
+            "destination_location": "greymere",
+            "destination_spawn": "civara_road",
+            "transition_type": "fade",
+            "verb": "Return",
+            "marker": True,
+        }],
         "interactions": [
             {"tile": [8, 9], "verb": "Read",
              "text": "CLASSIFICATION HALL. Registrants report to the clerk. Resonance testing in order of arrival. No Crest demonstrations in the forecourt."},
@@ -129,8 +137,8 @@ def add_civara(locations):
         "lights": [{"tile": [5, 4], "color": "warm"}, {"tile": [15, 8], "color": "warm"}],
         "recovery": {"location": "civara_hall", "spawn": "entrance"},
         # The assessment is fought in the Hall itself (the opening's hall plate).
-        "battle_backdrop": "res://assets/cinematics/opening/s2_hall.png",
-        "battle_backdrop_tint": "#7d8296",
+        "battle_backdrop": "res://assets/battle/backgrounds/civara_hall.webp",
+        "battle_backdrop_tint": "#b6bece",
         "triggers": [
             {"id": "civara_classification", "dialogue": "civara_classification", "once": False,
              "show_if": ["!class_stabilised"]},

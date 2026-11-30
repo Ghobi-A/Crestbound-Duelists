@@ -50,6 +50,7 @@ var _music: AudioStreamPlayer          # the player currently carrying the music
 var _music_spare: AudioStreamPlayer    # the other one, for crossfades
 var _music_cue := ""
 var _music_fade: Tween
+var _victory_tail: Tween
 var _music_stopping := false
 var _duck_db := 0.0
 var _resume := {}                      # {cue, position} saved when a battle starts
@@ -219,6 +220,14 @@ func play_music(cue: String, fade_seconds := CROSSFADE) -> void:
 		_resume = {}
 	_music.volume_db = -40.0 if fade_seconds > 0.0 else _duck_db
 	_music.play(start_at)
+	if resolved == "victory":
+		var tail_seconds := 1.5
+		var tail_start := maxf(fade_seconds, _music.stream.get_length() - start_at - tail_seconds)
+		_victory_tail = create_tween()
+		_victory_tail.tween_interval(tail_start)
+		_victory_tail.tween_callback(func() -> void:
+			_victory_tail = null
+			stop_music(tail_seconds))
 	if fade_seconds <= 0.0:
 		previous.stop()
 		return
@@ -288,6 +297,9 @@ func stop_music(fade_seconds := 0.4) -> void:
 
 
 func _cancel_music_fade() -> void:
+	if _victory_tail != null:
+		_victory_tail.kill()
+		_victory_tail = null
 	if _music_fade != null:
 		_music_fade.kill()
 	_music_stopping = false

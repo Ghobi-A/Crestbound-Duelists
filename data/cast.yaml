@@ -59,7 +59,7 @@ cast:
   - id: joey
     name: Joey
     class_id: ""
-    stats: {hp: 74, atk: 30, def: 38, mag: 20, res: 34, spd: 44}
+    stats: {hp: 110, atk: 30, def: 38, mag: 20, res: 34, spd: 44}
     position: back
     tags: [protected]
     sprite_key: joey

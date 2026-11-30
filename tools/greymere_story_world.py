@@ -78,6 +78,7 @@ def add_story(locations):
         {"tile": [17, 5], "verb": "Look", "show_if": ["stage>=morning", "stage<cordon"],
          "text": "The north arch. Past it, the ridge path climbs to the old ruins. Nobody goes up there, which is mostly why Joey does."},
         {"tile": [17, 5], "verb": "Descend", "show_if": ["stage>=incident", "stage<aftermath"], "dialogue": "court_descend"},
+        {"tile": [17, 5], "verb": "Travel", "show_if": ["stage>=civara"], "dialogue": "travel_to_civara"},
         {"tile": [22, 24], "verb": "Drink", "show_if": ["stage>=abnormal", "stage<aftermath"],
          "text": "The spring water tastes of iron this week. Everyone has noticed. Nobody has said so to Silas."},
     ]
@@ -141,9 +142,12 @@ def add_story(locations):
     route["rare_encounter"] = {"encounter": "the_rejected", "probability": 0.01,
                                "show_if": ["stage>=aftermath", "!rejected_defeated"]}
     route["interactions"] += [
+        {"tile": [12, 21], "verb": "Follow Tracks",
+         "show_if": ["stage>=aftermath", "heard_grave_legend", "!rejected_defeated"],
+         "text": "The old tracks turn west through a gap in the hedge, then head south. The stranger said the grave was just north of the ruined camp."},
         {"tile": [6, 29], "verb": "Look", "show_if": ["stage<aftermath"],
          "text": "A low mound of earth with no stone and no name. Wildflowers grow all around it, but not on it."},
-        {"tile": [6, 29], "verb": "Look", "show_if": ["stage>=aftermath", "!rejected_defeated"], "dialogue": "rejected_grave"},
+        {"tile": [6, 29], "verb": "Inspect Grave", "show_if": ["stage>=aftermath", "!rejected_defeated"], "dialogue": "rejected_grave"},
         {"tile": [6, 29], "verb": "Look", "show_if": ["rejected_defeated"],
          "text": "The grave lies open and empty. Whatever was kept here is not coming back."},
     ]

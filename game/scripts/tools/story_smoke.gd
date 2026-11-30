@@ -28,6 +28,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await check_real_arrival()
 	await check_stair_exits()
+	await check_civara_road()
 	dialogue = DialogueBox.new()
 	add_child(dialogue)
 	dialogue.load_file("res://data/dialogue/greymere.json")
@@ -126,6 +127,35 @@ func check_stair_exits() -> void:
 			break
 		var spawn: Dictionary = destination.definition.spawn_points[passage.destination_spawn]
 		check(destination._player.tile == WorldCatalog.tile(spawn.tile), "The passage places Kai at its arrival tile")
+	Engine.time_scale = 1
+	var current := get_tree().current_scene
+	if current is WorldLocation:
+		get_tree().current_scene = null
+		current.queue_free()
+		await get_tree().process_frame
+
+
+func check_civara_road() -> void:
+	Engine.time_scale = 10
+	GameState.advance_stage("civara")
+	check(StoryDirector.travel({"location": "civara_forecourt"}), "Travel to the forecourt")
+	var civara := await wait_for_world("civara_forecourt")
+	if civara != null:
+		civara._player.tile = Vector2i(15, 21)
+		civara._player.facing = Vector2i.DOWN
+		check(civara.is_walkable(civara._player.tile) and civara.context_verb() == "Return", "The south road is walkable and marked")
+		press(civara, "interact")
+		var greymere := await wait_for_world("greymere")
+		if greymere != null:
+			check(greymere._player.tile == Vector2i(17, 8), "The south road returns Kai to Greymere's north arch")
+			greymere._player.tile = Vector2i(17, 6)
+			greymere._player.facing = Vector2i.UP
+			check(greymere.context_verb() == "Travel", "The north arch offers travel back to Civara")
+			press(greymere, "interact")
+			greymere._dialogue.complete_reveal()
+			greymere._dialogue.confirm()
+			greymere._dialogue.choose(0)
+			check(await wait_for_world("civara_forecourt") != null, "The return trip uses the same story save")
 	Engine.time_scale = 1
 	var current := get_tree().current_scene
 	if current is WorldLocation:

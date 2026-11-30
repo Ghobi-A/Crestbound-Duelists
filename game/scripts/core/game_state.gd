@@ -700,6 +700,8 @@ func finish_world_battle(outcome: String) -> String:
 	encounter_state.cooldown = int(context.get("grace", 8))
 	world_encounters[location_id] = encounter_state
 	if outcome == "victory" and str(context.victory_flag) != "": set_flag(str(context.victory_flag))
+	if outcome == "fled":
+		restore_retry_snapshot()
 	if outcome == "defeat":
 		# A lost roadside bout retreats home, with a usable party and no win flag.
 		for entry in party: entry.erase("current_hp")

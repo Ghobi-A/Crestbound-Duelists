@@ -74,7 +74,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 			"description": "Use a consumable.\nActs early in the round, like Brace.",
 		})
 	if allow_flee:
-		entries.append({"label": "Flee", "kind": "flee", "move": {}, "enabled": true, "note": "", "description": "Withdraw safely.\nKeep damage. No victory or rewards."})
+		entries.append({"label": "Flee", "kind": "flee", "move": {}, "enabled": true, "note": "", "description": "Withdraw safely.\nRestore pre-battle HP and items."})
 	cursor = 0
 	_ensure_valid_cursor(1)
 	_heading = unit.display_name

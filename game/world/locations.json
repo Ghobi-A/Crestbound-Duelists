@@ -814,6 +814,17 @@
         },
         {
           "tile": [
+            17,
+            5
+          ],
+          "verb": "Travel",
+          "show_if": [
+            "stage>=civara"
+          ],
+          "dialogue": "travel_to_civara"
+        },
+        {
+          "tile": [
             22,
             24
           ],
@@ -3318,6 +3329,19 @@
         },
         {
           "tile": [
+            12,
+            21
+          ],
+          "verb": "Follow Tracks",
+          "show_if": [
+            "stage>=aftermath",
+            "heard_grave_legend",
+            "!rejected_defeated"
+          ],
+          "text": "The old tracks turn west through a gap in the hedge, then head south. The stranger said the grave was just north of the ruined camp."
+        },
+        {
+          "tile": [
             6,
             29
           ],
@@ -3332,7 +3356,7 @@
             6,
             29
           ],
-          "verb": "Look",
+          "verb": "Inspect Grave",
           "show_if": [
             "stage>=aftermath",
             "!rejected_defeated"
@@ -3500,7 +3524,7 @@
       },
       "return_grace_steps": 6,
       "hud_name": "THE COLLAPSED STAIR",
-      "battle_backdrop": "res://assets/rework/hollow_court.png",
+      "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
       "props": [
         {
           "asset": "route_rock",
@@ -3810,7 +3834,7 @@
       },
       "return_grace_steps": 6,
       "hud_name": "THE DROWNED GALLERY",
-      "battle_backdrop": "res://assets/rework/hollow_court.png",
+      "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
       "props": [
         {
           "asset": "route_stone",
@@ -4101,7 +4125,7 @@
       },
       "return_grace_steps": 6,
       "hud_name": "THE RADIAL CHAMBER",
-      "battle_backdrop": "res://assets/rework/hollow_court.png",
+      "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
       "props": [
         {
           "asset": "route_stone",
@@ -4396,8 +4420,8 @@
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
-        "##############################",
-        "##############################"
+        "##############:::#############",
+        "##############:::#############"
       ],
       "music_id": "civara",
       "ambience_id": "civara",
@@ -4674,7 +4698,33 @@
           "verb": "Enter"
         }
       ],
-      "exits": [],
+      "exits": [
+        {
+          "tiles": [
+            [
+              14,
+              21
+            ],
+            [
+              15,
+              21
+            ],
+            [
+              16,
+              21
+            ]
+          ],
+          "direction": [
+            0,
+            1
+          ],
+          "destination_location": "greymere",
+          "destination_spawn": "civara_road",
+          "transition_type": "fade",
+          "verb": "Return",
+          "marker": true
+        }
+      ],
       "interactions": [
         {
           "tile": [
@@ -4949,8 +4999,8 @@
         "location": "civara_hall",
         "spawn": "entrance"
       },
-      "battle_backdrop": "res://assets/cinematics/opening/s2_hall.png",
-      "battle_backdrop_tint": "#7d8296",
+      "battle_backdrop": "res://assets/battle/backgrounds/civara_hall.webp",
+      "battle_backdrop_tint": "#b6bece",
       "triggers": [
         {
           "id": "civara_classification",

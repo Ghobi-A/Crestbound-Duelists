@@ -21,9 +21,9 @@ var door_rect := Rect2i()
 var windows: Array[float] = []
 var sconces: Array[Vector2] = []
 ## "candlelit" (Greymere homes) or "court": the Hollow Court's cold
-## underground stone, no furnishings, still black water on "~" tiles.
+## underground stone with still water on "~" tiles.
 var style := "candlelit"
-const COURT_TINT := Color(0.56, 0.6, 0.78)
+const COURT_TINT := Color(0.50, 0.58, 0.73)
 
 
 func setup(location: Dictionary) -> void:
@@ -57,20 +57,35 @@ func _ready() -> void:
 
 
 func _build_water() -> void:
-	## Still black water over the "~" tiles, with a faint cold sheen.
+	## Keep the causeway and ledges readable, with a continuous painted pool
+	## and a cold highlight where water meets walkable stone.
 	var water := Node2D.new()
 	water.z_as_relative = false
 	water.z_index = -17
-	var texture: Texture2D = load(DIRECTORY + "water.png")
-	water.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var texture: Texture2D = preload("res://assets/environment/painted/water.png")
+	var source_step := texture.get_size() / 4.0
+	water.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	water.draw.connect(func() -> void:
 		for y in rows.size():
 			for x in str(rows[y]).length():
-				if str(rows[y])[x] == "~":
-					var cell := Rect2(Vector2(x, y) * TILE, Vector2.ONE * TILE)
-					water.draw_texture_rect(texture, cell, true, Color(0.16, 0.2, 0.3, 1.0))
-					water.draw_rect(cell, Color(0.02, 0.03, 0.06, 0.55)))
+				if not _water_at(Vector2i(x, y)):
+					continue
+				var cell := Rect2(Vector2(x, y) * TILE, Vector2.ONE * TILE)
+				var sample := Rect2(Vector2(x % 4, y % 4) * source_step, source_step)
+				water.draw_texture_rect_region(texture, cell, sample, Color(0.60, 0.78, 0.88))
+				if not _water_at(Vector2i(x, y - 1)):
+					water.draw_rect(Rect2(cell.position, Vector2(TILE, 2)), Color("243c50"))
+				if not _water_at(Vector2i(x, y + 1)):
+					water.draw_rect(Rect2(cell.position + Vector2(0, TILE - 1), Vector2(TILE, 1)), Color("567687"))
+				if not _water_at(Vector2i(x - 1, y)):
+					water.draw_rect(Rect2(cell.position, Vector2(1, TILE)), Color("3d5a70"))
+				if not _water_at(Vector2i(x + 1, y)):
+					water.draw_rect(Rect2(cell.position + Vector2(TILE - 1, 0), Vector2(1, TILE)), Color("3d5a70")))
 	add_child(water)
+
+
+func _water_at(tile: Vector2i) -> bool:
+	return tile.y >= 0 and tile.y < rows.size() and tile.x >= 0 and tile.x < str(rows[tile.y]).length() and str(rows[tile.y])[tile.x] == "~"
 
 
 func _draw() -> void:

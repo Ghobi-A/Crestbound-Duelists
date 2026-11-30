@@ -73,7 +73,7 @@ def _base(id, name, subtitle, grid, **extra):
         "return_grace_steps": 6,
         "hud_name": name,
         # Battles down here are fought in front of the Court's painting.
-        "battle_backdrop": "res://assets/rework/hollow_court.png",
+        "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
     }
     location.update(extra)
     return location

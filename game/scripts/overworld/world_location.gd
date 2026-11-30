@@ -124,8 +124,8 @@ func _build_world() -> void:
 	for exit in definition.get("exits", []):
 		for edge in exit.tiles:
 			_exits[WorldCatalog.tile(edge)] = exit
-		if definition.get("painted_interior", {}).get("style", "") == "court":
-			_add_court_exit_marker(exit)
+		if exit.get("marker", false) or definition.get("painted_interior", {}).get("style", "") == "court":
+			_add_exit_marker(exit)
 	if definition.has("painted_interior"):
 		return
 	var atmosphere := WorldAtmosphere.new()
@@ -231,7 +231,7 @@ func _process(_delta: float) -> void:
 	_hud.visible = not (_dialogue.active or _menu_open)
 	_hud.show_context(context_verb())
 
-func _add_court_exit_marker(exit: Dictionary) -> void:
+func _add_exit_marker(exit: Dictionary) -> void:
 	var marker := Node2D.new()
 	marker.z_index = -10
 	var center := Vector2.ZERO
@@ -239,22 +239,24 @@ func _add_court_exit_marker(exit: Dictionary) -> void:
 		center += Vector2(WorldCatalog.tile(tile) * TILE) + Vector2.ONE * (TILE * 0.5)
 	center /= exit.tiles.size()
 	var direction := Vector2(WorldCatalog.tile(exit.direction))
-	marker.position = center - direction * 2.0
+	marker.position = center - direction * (TILE if direction.y != 0.0 else 2.0)
 	var destination := WorldCatalog.location(str(exit.destination_location))
 	var destination_name := str(destination.get("hud_name", destination.name)).trim_prefix("THE ")
 	marker.draw.connect(func():
 		var plate := Rect2(-40, -11, 80, 22)
 		UiStyle.draw_panel(marker, plate, UiStyle.NEUTRAL, false)
-		var arrow := Vector2(direction.x * 33, 0)
+		var arrow := Vector2(direction.x * 33.0, direction.y * 8.0)
+		var side := direction.orthogonal() * 3.0
 		marker.draw_colored_polygon(PackedVector2Array([
-			arrow + Vector2(4 * direction.x, 0),
-			arrow + Vector2(-direction.x, -3),
-			arrow + Vector2(-direction.x, 3),
+			arrow + direction * 4.0,
+			arrow - direction + side,
+			arrow - direction - side,
 		]), UiStyle.GOLD_BRIGHT)
-		var text_x := -28.0 if direction.x < 0 else -38.0
-		UiStyle.draw_text(marker, Vector2(text_x, -1), str(exit.verb), 7, UiStyle.GOLD_BRIGHT,
+		var text_x := -33.0 + (-5.0 * direction.x)
+		var text_y := -3.0 if direction.y > 0.0 else -1.0
+		UiStyle.draw_text(marker, Vector2(text_x, text_y), str(exit.verb), 7, UiStyle.GOLD_BRIGHT,
 			66.0, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SEMIBOLD)
-		UiStyle.draw_text(marker, Vector2(text_x, 6), destination_name, 5, UiStyle.TEXT,
+		UiStyle.draw_text(marker, Vector2(text_x, text_y + 7.0), destination_name, 5, UiStyle.TEXT,
 			66.0, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM)
 	)
 	marker.visible = WorldCatalog.present(exit)

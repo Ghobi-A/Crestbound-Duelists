@@ -2452,6 +2452,19 @@
    }
   }
  ],
+ "travel_to_civara": [
+  {
+   "speaker": "",
+   "lines": ["The north road leads back to Civara."],
+   "choices": [
+    {
+     "label": "Travel to Civara.",
+     "effects": {"travel": {"location": "civara_forecourt", "spawn": "entrance"}}
+    },
+    {"label": "Stay in Greymere."}
+   ]
+  }
+ ],
  "stranger_talk": [
   {
    "speaker": "Hooded Stranger",
@@ -2478,7 +2491,7 @@
    "speaker": "Hooded Stranger",
    "portrait": "townsfolk/hooded_stranger",
    "lines": [
-    "My grandfather told me about a man they buried beyond the old ridge. Out past the south road, where the old wolf used to den.",
+    "Take the south road out of Greymere. Once you see the paw prints, follow the hedge west, then down into the old wolf’s clearing. The unmarked grave is just north of the ruined camp.",
     "Said the earth wouldn't keep him."
    ],
    "show_if": [

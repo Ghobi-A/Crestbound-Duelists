@@ -188,10 +188,12 @@ func _ready() -> void:
 	check(GameState.begin_world_battle("route01_roadside"), "ambient battle starts")
 	var return_scene := GameState.finish_world_battle("defeat")
 	check(return_scene.ends_with("greymere.tscn") and GameState.world_battle.is_empty(), "defeat recovers home without lock")
-	# Flee uses the live command menu and authoritative runtime, retaining damage.
+	# Flee uses the live command menu and authoritative runtime, restoring pre-battle HP and supplies.
 	GameState.location_id = "route_01"
 	GameState.current_scene = "res://scenes/overworld/route_01.tscn"
 	GameState.player_tile = Vector2i(11,18)
+	GameState.party[0].current_hp = 40
+	GameState.inventory["potion"] = 3
 	check(GameState.begin_world_battle("route01_squire", "route01_squire_defeated"), "begin flee test")
 	SceneTransition.change_scene("res://scenes/ui/party_setup.tscn")
 	await settled()
@@ -208,13 +210,14 @@ func _ready() -> void:
 	check(not GameState.world_battle.is_empty() and not retreat.runtime.fled, "cannot flee during resolution")
 	retreat.state = retreat.State.SELECT_MENU
 	retreat.runtime.player_units[0].hp = 7
+	retreat.runtime.inventory["potion"] = 2
 	retreat.hud.action_menu.cursor = retreat.hud.action_menu.entries.size() - 1
 	retreat._unhandled_input(confirm)
 	check(retreat.runtime.fled and not retreat.runtime.flee(), "withdrawal resolves only once")
 	await settled()
 	check(world.location_id == "route_01" and GameState.world_battle.is_empty(), "flee returns to field")
 	check(not GameState.has_flag("route01_squire_defeated"), "flee never awards victory")
-	check(GameState.party[0].current_hp == 7, "flee retains damage")
+	check(GameState.party[0].current_hp == 40 and GameState.inventory.get("potion") == 3, "flee restores pre-battle HP and supplies")
 	check(int(world._encounter_state.cooldown) > 0, "flee grants rematch grace")
 	# Unexpected scene return also clears transient encounter state.
 	check(GameState.begin_world_battle("route01_roadside"), "begin interrupted setup")
