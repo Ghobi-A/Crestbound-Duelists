@@ -9,7 +9,7 @@ Public API:
     load_classes() / load_moves() / load_combat_config()
     load_crests() / load_entities() / load_terrain()
     load_battle_objectives() / load_characters() / load_locations()
-    load_items() / load_equipment() / load_cast() / load_quests()
+    load_items() / load_starting_inventory() / load_equipment() / load_cast() / load_quests()
     create_unit_from_data(class_id, name=None)
 
 All loaders cache parsed data. Functions returning raw records hand out
@@ -767,6 +767,19 @@ def _items() -> dict[str, dict]:
 def load_items() -> dict[str, dict]:
     """Return all consumable item records keyed by id (deep copy)."""
     return copy.deepcopy(_items())
+
+
+def load_starting_inventory() -> dict[str, int]:
+    """Items Kai carries at the start of a new story: {item id: count}."""
+    raw = _read_yaml("items.yaml")
+    inventory = raw.get("starting_inventory", {}) if isinstance(raw, dict) else {}
+    if not isinstance(inventory, dict):
+        raise DataValidationError("items.yaml: starting_inventory must map item ids to counts.")
+    items = _items()
+    for item_id, count in inventory.items():
+        if item_id not in items or not isinstance(count, int) or count < 1:
+            raise DataValidationError(f"items.yaml: starting_inventory '{item_id}' must be a known item with a positive count.")
+    return dict(inventory)
 
 
 @lru_cache(maxsize=1)

@@ -10,7 +10,7 @@ const DATA_DIR := "res://data"
 const REQUIRED_DATASETS: Array[String] = [
 	"classes", "moves", "combat_config", "crests", "entities",
 	"terrain", "battle_objectives", "encounters", "items", "equipment",
-	"cast", "quests",
+	"starting_inventory", "cast", "quests",
 ]
 const OPTIONAL_DATASETS: Array[String] = ["characters", "locations", "manifest"]
 
@@ -107,6 +107,12 @@ func has_move(move_id: String) -> bool:
 
 func get_item(item_id: String) -> Dictionary:
 	return _get_record("items", item_id)
+
+
+func starting_inventory() -> Dictionary:
+	## Items a new story begins with (data/items.yaml starting_inventory).
+	var inventory: Variant = datasets.get("starting_inventory", {})
+	return (inventory as Dictionary).duplicate() if inventory is Dictionary else {}
 
 
 func get_equipment(equipment_id: String) -> Dictionary:

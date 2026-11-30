@@ -4,6 +4,10 @@
 # applies through the Item command in battle (party_combat.py and the
 # Godot runtime). Prices are in crowns.
 
+# What Kai carries when a new story begins (GameState.start_story).
+starting_inventory:
+  potion: 3
+
 items:
   - id: potion
     name: Potion
