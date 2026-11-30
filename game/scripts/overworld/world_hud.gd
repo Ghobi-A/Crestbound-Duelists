@@ -2,14 +2,25 @@ extends CanvasLayer
 class_name WorldHud
 ## Exploration HUD: a location plate top-left, a context prompt bottom-right
 ## and the pause menu. Both plates dissolve into the scene instead of
-## boxing it in, so the authored town stays the focus.
+## boxing it in, so the authored town stays the focus. Quest updates
+## (GameState.quest_updated) show briefly under the location plate.
 var location_label: Label
-var prompt: Label
+var prompt: HintBar
 var menu: UiPanel
 var _scrim: ColorRect
 var menu_status: Label
 var _menu_rows: Array[Label] = []
 var _menu_band: UiDecor
+var _notice: UiPanel
+var _notice_label: Label
+var _notice_tween: Tween
+var _pending_notices: Array[String] = []
+var _notice_showing := false
+const NOTICE_SECONDS := 2.6
+const NOTICE_WIDTH := 180.0
+const NOTICE_PADDING := 6.0
+const NOTICE_FONT_SIZE := 6
+const NOTICE_LINE_GAP := 1
 const MENU_SIZE := Vector2(150, 110)
 const MENU_PADDING := 10.0
 const HUD_HEIGHT := 12.0
@@ -20,6 +31,8 @@ const GRAPHICS_ROW := 3
 
 func _ready() -> void:
 	layer = 5
+	# After WorldLocation (priority 10) has shown or hidden the HUD this frame.
+	process_priority = 20
 	var canvas := PresentationLayout.CANVAS
 	add_child(UiDecor.create("fade_left", Rect2(0, 0, 150, HUD_HEIGHT)))
 	var plate := Control.new()
@@ -28,9 +41,15 @@ func _ready() -> void:
 	var mark := UiDecor.create("rule", Rect2(3, HUD_HEIGHT / 2.0 - 2, 6, 4))
 	plate.add_child(mark)
 	location_label = UiStyle.make_label(plate, Rect2(12, 1.8, 136, 9), "", 6, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY, 1)
+	_notice = UiPanel.create(Vector2(6, HUD_HEIGHT + 3), Vector2(NOTICE_WIDTH, 20), UiStyle.NEUTRAL, false)
+	_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_notice.modulate.a = 0.0
+	add_child(_notice)
+	_notice_label = UiStyle.make_label(_notice, Rect2(NOTICE_PADDING, NOTICE_PADDING, NOTICE_WIDTH - 2 * NOTICE_PADDING, 8), "", NOTICE_FONT_SIZE, UiStyle.TEXT, UiStyle.MEDIUM)
+	_notice_label.add_theme_constant_override("line_spacing", NOTICE_LINE_GAP)
+	GameState.quest_updated.connect(_on_quest_updated)
 	add_child(UiDecor.create("fade_right", Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 150, HUD_HEIGHT)))
-	prompt = UiStyle.make_label(self, Rect2(canvas.x - 146, canvas.y - HUD_HEIGHT + 3, 140, 7), "", 5, UiStyle.TEXT_DIM, UiStyle.REGULAR, 1)
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	prompt = HintBar.create(self, Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 144, HUD_HEIGHT), [["cancel", "Menu"]], HORIZONTAL_ALIGNMENT_RIGHT)
 	_scrim = ColorRect.new()
 	_scrim.color = Color(0.02, 0.03, 0.06, 0.62)
 	_scrim.size = canvas
@@ -49,12 +68,14 @@ func _ready() -> void:
 		_menu_rows.append(row)
 	menu_status = UiStyle.make_label(menu, Rect2(MENU_PADDING, 80, MENU_SIZE.x - 2 * MENU_PADDING, 8), "", 5, UiStyle.TEXT_DIM)
 	menu_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var hints := UiStyle.make_label(menu, Rect2(MENU_PADDING, 96, MENU_SIZE.x - 2 * MENU_PADDING, 8), "Z SELECT   ·   ESC RETURN", 5, UiStyle.TEXT_FAINT, UiStyle.REGULAR, 1)
-	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	HintBar.create(menu, Rect2(MENU_PADDING, 95, MENU_SIZE.x - 2 * MENU_PADDING, 10), [["interact", "Select"], ["cancel", "Return"]])
 	menu.visible = false
 
 func show_context(verb: String) -> void:
-	prompt.text = ("Z " + verb + "   ·   ESC MENU" if verb != "" else "ESC MENU").to_upper()
+	# The action you can take right now leads, lit; the menu stays behind it.
+	prompt.colour = UiStyle.TEXT if verb != "" else UiStyle.TEXT_DIM
+	prompt.set_items([["interact", verb], ["cancel", "Menu"]] if verb != "" else [["cancel", "Menu"]])
+	prompt.queue_redraw()
 
 func show_menu(cursor: int, status: String) -> void:
 	_scrim.visible = true
@@ -70,3 +91,32 @@ func show_menu(cursor: int, status: String) -> void:
 func hide_menu() -> void:
 	menu.visible = false
 	_scrim.visible = false
+
+
+func _on_quest_updated(_quest_id: String, text: String) -> void:
+	# Most quest flags are set mid-conversation, while the HUD is hidden:
+	# hold each line until the HUD is back, so it is seen and heard.
+	_pending_notices.append(text)
+
+
+func _process(_delta: float) -> void:
+	if _notice_showing or _pending_notices.is_empty() or not visible:
+		return
+	_show_notice(_pending_notices.pop_front())
+
+
+func _show_notice(text: String) -> void:
+	## A journal entry changed: a line under the location plate, then gone.
+	_notice_showing = true
+	var lines := UiStyle.wrap(text, NOTICE_WIDTH - 2 * NOTICE_PADDING, NOTICE_FONT_SIZE, UiStyle.MEDIUM)
+	var line_height := ceilf(UiStyle.font(UiStyle.MEDIUM).get_height(NOTICE_FONT_SIZE))
+	_notice_label.text = "\n".join(lines)
+	_notice_label.size.y = lines.size() * line_height + (lines.size() - 1) * NOTICE_LINE_GAP
+	_notice.size.y = _notice_label.size.y + 2 * NOTICE_PADDING
+	_notice.queue_redraw()
+	_notice.modulate.a = 1.0
+	AudioRouter.play_sfx("ui", "quest")
+	_notice_tween = create_tween()
+	_notice_tween.tween_interval(NOTICE_SECONDS)
+	_notice_tween.tween_property(_notice, "modulate:a", 0.0, 0.5)
+	_notice_tween.tween_callback(func() -> void: _notice_showing = false)

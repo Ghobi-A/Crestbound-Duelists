@@ -15,11 +15,14 @@ func _ready() -> void:
 	check(GameData.load_ok, "GameData failed")
 	await check_classes()
 	await check_dialogue()
+	await check_story_dialogue()
+	await check_command_feedback()
 	await check_formations()
 	await check_enemy_hud()
 	await check_world_and_setup()
 	await check_battle_flow(false)
 	await check_battle_flow(true)
+	await check_battle_choreography()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -93,6 +96,145 @@ func check_dialogue() -> void:
 		advances += 1
 	check(not box.active and advances > 2, "Dialogue did not finish after all pages")
 	box.queue_free()
+	await get_tree().process_frame
+
+
+func press(event: InputEvent) -> void:
+	## A real press and release through Input, as the player makes it.
+	event.pressed = true
+	Input.parse_input_event(event)
+	await get_tree().process_frame
+	var release := event.duplicate()
+	release.pressed = false
+	Input.parse_input_event(release)
+	await get_tree().process_frame
+
+
+func key_event(code: Key) -> InputEventKey:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	return event
+
+
+func pad_event(button: JoyButton) -> InputEventJoypadButton:
+	var event := InputEventJoypadButton.new()
+	event.button_index = button
+	return event
+
+
+func check_story_dialogue() -> void:
+	## Staged story scenes: the reveal, Confirm completing it before advancing,
+	## keyboard and controller parity, staging, missing art and long lines.
+	seed_party()
+	var box := DialogueBox.new()
+	add_child(box)
+	await get_tree().process_frame
+	box.load_file("res://data/dialogue/greymere.json")
+	box.play("court_entrance")
+	await get_tree().process_frame
+	check(box.staged and box._stage.visible, "Story key did not stage")
+	check(box._stage.has_figure("elara") and box._stage.has_figure("mira"), "Story cast missing from stage")
+	check(box._stage.has_figure(StoryStage.player_key()), "Kai missing from story stage")
+	check(box._stage.figure_x(StoryStage.player_key()) < 160.0 and box._stage.figure_x("elara") > 160.0, "Story eyelines not opposed")
+	check(box.revealing and box._text_label.visible_characters < box._text_label.get_total_character_count(), "Line did not reveal gradually")
+	check(not box._advance_hint.visible, "Continue cue shown before the line finished")
+	# Confirm (Z) completes the reveal and stays on the line.
+	var at := [box._entry_index, box._line_index, box._page_index]
+	await press(key_event(KEY_Z))
+	check(not box.revealing and box._text_label.visible_characters == -1, "Confirm did not complete the reveal")
+	check([box._entry_index, box._line_index, box._page_index] == at, "First confirm skipped the line")
+	check(box._advance_hint.visible, "Continue cue missing after reveal")
+	# The next press advances; a controller A press behaves the same.
+	await press(pad_event(JOY_BUTTON_A))
+	check([box._entry_index, box._line_index, box._page_index] != at and box.revealing, "Second confirm did not advance")
+	await press(pad_event(JOY_BUTTON_A))
+	check(not box.revealing, "Controller confirm did not complete the reveal")
+	# The reveal finishes on its own too.
+	await press(key_event(KEY_Z))
+	for i in 400:
+		if not box.revealing: break
+		await get_tree().process_frame
+	check(not box.revealing, "Reveal never finished on its own")
+	# Walk to Almyra's line: she is lit and forward, the others sink.
+	var guard := 0
+	while box.active and str(box._entries[box._entry_index].get("portrait", "")) != "elara" and guard < 50:
+		box.confirm()
+		guard += 1
+	await get_tree().create_timer(0.3).timeout
+	var almyra: Node2D = box._stage._figures["almyra"]
+	var liora: Node2D = box._stage._figures["liora"]
+	check(almyra.modulate.r > 0.95 and liora.modulate.r < 0.7 and almyra.get_index() > liora.get_index(), "Active speaker not emphasised")
+	check(box._tab.visible and box._tab_label.text == "WARDEN ALMYRA", "Nameplate missing for the speaker")
+	check(is_equal_approx(box._tab.get_rect().get_center().x, box._stage.figure_x("almyra")), "Nameplate not aligned with the speaking figure")
+	check(not box._portrait.visible, "Staged speaker also shown as a small portrait")
+	check(box._stage.get_index() < box._panel.get_index() and box._stage.get_index() < box._tab.get_index(), "Story figures drawn over the panel")
+	for holder in box._stage._figures.values():
+		check((holder as Node2D).z_index == 0 and not (holder as Node2D).z_as_relative == false, "Story figure escapes the layer order")
+	guard = 0
+	while box.active and guard < 200:
+		box.confirm()
+		guard += 1
+	check(not box.active and not box._stage.visible and not box._tab.visible, "Story scene did not close cleanly")
+	# Incidental chat keeps the compact box.
+	box.play("toby_flavor")
+	await get_tree().process_frame
+	check(not box.staged and not box._stage.visible and box._panel.size == PresentationLayout.DIALOGUE_RECT.size, "Incidental dialogue was staged")
+	while box.active:
+		box.confirm()
+	# A staged scene with a speaker who has no large art, and a long line.
+	var long_line := "The seal on the Hollow Court was laid by hands older than any banner in Greymere, and it has held. ".repeat(6)
+	box._dialogue_data["staged_test"] = [{"staging": "scene", "speaker": "Joey", "portrait": "townsfolk/farmboy", "lines": [long_line]}]
+	box.play("staged_test")
+	await get_tree().process_frame
+	check(box.staged and not box._stage.has_figure("townsfolk/farmboy"), "Speaker without art got a figure")
+	check(box._portrait.visible, "Speaker without large art lost their portrait")
+	check(box._pages.size() > 1, "Long staged line not paginated")
+	var font: Font = box._text_label.get_theme_font("font")
+	var rows := 0
+	for page in box._pages:
+		rows = maxi(rows, page.split("\n").size())
+	var line_height := font.get_height(DialogueBox.STORY_FONT_SIZE) + PresentationLayout.DIALOGUE_LINE_GAP
+	check(rows * line_height <= DialogueBox.STORY_TEXT_RECT.size.y + PresentationLayout.DIALOGUE_LINE_GAP, "Staged page overflows the panel")
+	var reconstructed := " ".join(box._pages).replace("\n", " ").strip_edges()
+	check(reconstructed == long_line.strip_edges(), "Staged pagination lost words")
+	while box.active:
+		box.confirm()
+	box.queue_free()
+	await get_tree().process_frame
+
+
+func check_command_feedback() -> void:
+	## Unavailable battle commands can be focused, say why, and refuse.
+	seed_party()
+	var unit := BattleUnit.create(GameState.party[0], "player", GameData)
+	var resting: Dictionary = unit.moves[1]
+	unit.cooldowns[unit.move_id_of(resting)] = 2
+	var menu := ActionMenu.new()
+	add_child(menu)
+	menu.build_for(unit)
+	check(menu.current_entry().enabled, "Command menu opened on an unavailable move")
+	var guard := 0
+	while menu.current_entry().move != resting and guard < 10:
+		menu.move_cursor(1)
+		guard += 1
+	check(menu.current_entry().move == resting and not menu.current_entry().enabled, "Cursor cannot focus an unavailable move")
+	check("ready in 2 rounds" in str(menu.current_entry().description), "Unavailable move gives no reason")
+	var rest := menu.position.x
+	menu.refuse()
+	menu.refuse()
+	await get_tree().create_timer(0.3).timeout
+	check(is_equal_approx(menu.position.x, rest), "Refusal shake left the menu displaced")
+	menu.queue_free()
+	# Hint caps follow the device the player last used.
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_B
+	await press(pad)
+	check(InputDevice.cap("interact") == "A" and InputDevice.cap("cancel") == "B", "Hints did not switch to controller")
+	await press(key_event(KEY_X))
+	check(InputDevice.cap("interact") == "Z" and InputDevice.cap("cancel") == "X", "Hints did not switch back to keys")
+	var bar := HintBar.create(self, Rect2(0, 0, 320, 12), [["move_v", "Choose"], ["interact", "Confirm"], ["cancel", "Back"]])
+	check(bar.content_width() > 40.0 and bar.content_width() < 320.0, "Hint bar does not fit the canvas")
+	bar.queue_free()
 	await get_tree().process_frame
 
 
@@ -173,8 +315,26 @@ func check_world_and_setup() -> void:
 		check(world._player._sprite._sprite.region_rect.size == Vector2(world._player._sprite.frame_width, world._player._sprite.frame_height), "Overworld crop invalid")
 	world._play_dialogue("kassian_flavor")
 	check(world._camera.offset.y > 0, "Dialogue camera safe area not applied")
+	# A quest update during a conversation waits for the HUD, then shows and chimes.
+	GameState.quest_updated.emit("smoke_quest", "Smoke quest updated")
+	await get_tree().process_frame
+	check(world._hud._notice.modulate.a < 0.1, "Quest notice shown behind the dialogue")
 	while world._dialogue.active: world._dialogue._advance()
 	check(world._camera.offset == Vector2.ZERO, "Dialogue camera not restored")
+	for i in 3: await get_tree().process_frame
+	check(world._hud._notice.modulate.a > 0.9 and world._hud._notice_label.text == "Smoke quest updated", "Quest notice not shown after the dialogue")
+	var notice_label: Label = world._hud._notice_label
+	var font_height := notice_label.get_theme_font("font").get_height(notice_label.get_theme_font_size("font_size"))
+	check(notice_label.size.y >= font_height, "Quest notice text has no room to draw")
+	# Creature moves play their own sounds (moves.yaml sfx); each must load.
+	var named := 0
+	for move in GameData.datasets.get("moves", {}).values():
+		if str(move.get("sfx", "")) == "":
+			continue
+		named += 1
+		var paths := AudioRouter.variants("battle", str(move.sfx))
+		check(not paths.is_empty() and load(str(paths[0])) is AudioStream, "No sound for %s (%s)" % [move.id, move.sfx])
+	check(named >= 16, "Creature moves lost their sounds")
 	world.queue_free()
 	await get_tree().process_frame
 	var setup: Node = load("res://scenes/ui/party_setup.tscn").instantiate()
@@ -218,6 +378,67 @@ func check_battle_flow(force_defeat: bool) -> void:
 	print("BATTLE_SMOKE_RESULT: force_defeat=%s victory=%s defeat=%s" % [force_defeat, scene.runtime.victory(), scene.runtime.defeat()])
 	check(scene.runtime.defeat() if force_defeat else scene.runtime.victory(), "Unexpected battle result")
 	check(scene.result_presentation != null, "Result presentation missing")
+	if force_defeat and scene.result_presentation != null:
+		var result: ResultPresentation = scene.result_presentation
+		check(result._choice_labels.size() == 2, "Defeat retry choices missing")
+		if result._choice_labels.size() == 2:
+			var first := result._choice_labels[0].get_rect()
+			var second := result._choice_labels[1].get_rect()
+			check(first.end.y < second.position.y, "Defeat retry choices overlap")
+			await press(pad_event(JOY_BUTTON_DPAD_DOWN))
+			check(result._selection.position.y == second.position.y, "Defeat focus did not move to Give up")
 	Engine.time_scale = 1
+	scene.queue_free()
+	await get_tree().process_frame
+
+
+func check_battle_choreography() -> void:
+	seed_party()
+	GameState.pending_encounter = "court_sealed_choir"
+	var scene: Node = load("res://scenes/battle/party_battle.tscn").instantiate()
+	add_child(scene)
+	await get_tree().process_frame
+	var presentation: BattlePresentation = scene.presentation
+	var boss: BattleUnit = scene.runtime.enemy_units[0]
+	var hero: BattleUnit = scene.runtime.player_units[0]
+	var source: DuelistSprite = scene.sprites[hero]
+	var target: DuelistSprite = scene.sprites[boss]
+	var slash := GameData.get_move("power_slash")
+	var style := presentation._attack_style(hero, slash, "physical")
+	var motion := presentation._strike_motion(source, target, style, false)
+	check(style == "cleave" and (target.home_position - source.home_position - motion).length() < 30.0,
+		"Warrior strike must reach weapon distance before impact")
+	var pilot_moves := {
+		"warrior": "armor_break", "guardian": "shield_bash", "assassin": "lethal_edge",
+		"mage": "arcane_bolt", "sorcerer": "voidfire", "neutral": "wild_card",
+	}
+	for kit: String in pilot_moves:
+		var move_id: String = pilot_moves[kit]
+		var sheet := "res://assets/battle/cast/kai_%s.png" % kit
+		var state: Dictionary = VisualAsset.sidecar_for(sheet).get("states", {}).get(move_id, {})
+		check(not state.is_empty() and int(state.get("contact", -1)) < int(state.get("count", 0)),
+			"Missing contact pose for %s" % move_id)
+		check(AudioRouter.has_cue("battle", "impact_" + move_id), "Missing pilot cue for %s" % move_id)
+	check(source.attack_state_for("armor_break") == "armor_break", "Warrior move should select authored take")
+	check(source.attack_state_for("power_slash") == "attack", "Other moves should use the class attack")
+	var armor_break := GameData.get_move("armor_break")
+	var strike := {"kind": "move", "actor": hero, "target": boss, "move": armor_break}
+	await presentation.play_events(strike, scene.resolver.execute(strike))
+	var move := GameData.get_move("choir_requiem")
+	var action := {"kind": "windup", "actor": boss, "target": hero, "move": move}
+	await presentation.play_events(action, scene.resolver.execute(action))
+	action.kind = "move"
+	action.release = true
+	scene.runtime.round_number += 1
+	var events: Array = scene.resolver.execute(action)
+	var hits := events.filter(func(event: Dictionary) -> bool: return event.type == "damage")
+	check(hits.size() == scene.runtime.player_units.size(), "Requiem should resolve against the whole party")
+	await presentation.play_events(action, events)
+	await get_tree().create_timer(0.45).timeout
+	check((scene.stage.get_parent() as Node2D).transform.is_equal_approx(Transform2D.IDENTITY),
+		"Battle camera should restore neutral framing after Requiem")
+	for sprite: DuelistSprite in scene.sprites.values():
+		check(sprite.position.is_equal_approx(sprite.home_position),
+			"Combatant drifted away from their formation mark")
 	scene.queue_free()
 	await get_tree().process_frame

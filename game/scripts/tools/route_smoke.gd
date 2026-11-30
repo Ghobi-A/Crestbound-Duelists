@@ -19,18 +19,25 @@ func close_dialogue() -> void:
 func _ready() -> void:
 	get_tree().current_scene = null
 	GameState.start_new_game("neutral")
+	# Route 01 fights are 1v1 and skip positioning in the data; this smoke
+	# drives the cancel path through party setup, so it asks for setup here.
+	for id in ["route01_rowan", "route01_squire", "route01_challenger", "route01_roadside"]:
+		var authored: Dictionary = GameData.get_encounter(id)
+		check(not bool(authored.get("pre_battle_positioning", true)) and int(authored.player_slots) == 1, "Kai fights alone: " + id)
+		authored["pre_battle_positioning"] = true
 	GameState.set_flag("overworld_onboarding_seen")
 	GameState.set_flag("battle_onboarding_seen")
 	Engine.time_scale = 15
 	SceneTransition.change_scene("res://scenes/overworld/greymere.tscn")
 	await settled()
-	var exit: Dictionary = world.definition.doors.filter(func(d): return d.destination_location == "route_01")[0]
+	var exit: Dictionary = world.definition.exits.filter(func(d): return d.destination_location == "route_01")[0]
 	check(WorldCatalog.travel(exit), "travel out of town")
 	await settled()
 	check(world.location_id == "route_01" and world._player.tile == Vector2i(5,18), "safe route arrival")
+	check(int(world._encounter_state.cooldown) >= int(world.definition.arrival_grace_steps), "arrival grace applied on a real road exit")
 	check(world.is_walkable(world._player.tile), "route spawn walkable")
 	check(not world.is_walkable(Vector2i(8,22)) and not world.is_walkable(Vector2i(21,15)), "fences and rocks have collision")
-	check(WorldCatalog.travel(world.definition.doors[0]), "return to town")
+	check(WorldCatalog.travel(world.definition.exits[0]), "return to town")
 	await settled()
 	check(world.location_id == "greymere" and world._player.tile == Vector2i(17,29), "safe town return")
 	WorldCatalog.travel(exit)
@@ -140,7 +147,7 @@ func _ready() -> void:
 		if battle.state in [battle.State.SELECT_MENU,battle.State.SELECT_TARGET,battle.State.PREVIEW]: battle._unhandled_input(confirm)
 		await get_tree().process_frame
 	check(battle.runtime.victory(), "actual battle resolves player victory")
-	battle._after_result(true)
+	battle._after_result("continue", true)
 	await settled()
 	check(world.location_id == "route_01", "victory returns to route")
 	check(GameState.has_flag("route01_rowan_defeated"), "confirmed victory marks trainer")
@@ -157,7 +164,7 @@ func _ready() -> void:
 	await settled()
 	check(world._player.tile == GameState.player_tile and world._player.facing == GameState.player_facing, "saved position/facing restored")
 	check(int(world._encounter_state.cooldown) == saved_cooldown and str(world._encounter_state.get("rng_state", "")) == saved_rng, "cooldown and RNG state persist")
-	WorldCatalog.travel(world.definition.doors[0])
+	WorldCatalog.travel(world.definition.exits[0])
 	await settled()
 	WorldCatalog.travel(exit)
 	await settled()

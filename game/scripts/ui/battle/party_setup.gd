@@ -18,7 +18,7 @@ var _cursor := 0
 var _title_label: Label
 var _rows_label: Label
 var _detail_label: Label
-var _hint_label: Label
+var _hints: HintBar
 var _portrait: TextureRect
 var _figure: TextureRect
 var _identity_label: Label
@@ -73,8 +73,7 @@ func _build_ui() -> void:
 	_detail_label.add_theme_constant_override("line_spacing", 1)
 	# Instructions sit on the screen's footer rule rather than in a box.
 	add_child(UiDecor.create("rule", Rect2(20, FOOTER_TOP + 2, 280, 4), UiStyle.NEUTRAL))
-	_hint_label = UiStyle.make_label(self, Rect2(8, FOOTER_TOP + 8, 304, 8), "UP/DOWN SELECT   ·   LEFT/RIGHT ROW   ·   Z CONFIRM   ·   X BACK", UiStyle.FONT_SIZE, UiStyle.TEXT_FAINT)
-	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hints = HintBar.create(self, Rect2(8, FOOTER_TOP + 6, 304, 12), [["move_v", "Select"], ["move_h", "Row"], ["interact", "Confirm"], ["cancel", "Back"]])
 	_portrait = TextureRect.new()
 	PresentationLayout.texture_box(_portrait, Rect2(192, 33, 34, 40))
 	add_child(_portrait)
@@ -117,8 +116,8 @@ func _refresh() -> void:
 		var details: Array[String] = []
 		_identity_label.text = "%s\n%s" % [str(class_record.get("name", "?")).to_upper(), str(crest.get("name", "No Crest"))]
 		details.append("BOND: %s" % str(entity.get("name", "None")))
-		var full_hp := int(class_record.get("base_stats", {}).get("hp", 1))
-		details.append("HP: %d/%d" % [int(build.get("current_hp", full_hp)), full_hp])
+		var full_hp := GameState.member_max_hp(build)
+		details.append("HP: %d/%d" % [GameState.member_hp(build), full_hp])
 		details.append("")
 		# Two lines is the whole budget left in this box at native font
 		# size: 70px holds six 9px lines at the theme's 3px spacing, and
@@ -224,6 +223,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("cancel"):
 		AudioRouter.play_sfx("ui", "cancel")
 		var destination := GameState.finish_world_battle("cancel") if not GameState.world_battle.is_empty() else OVERWORLD_SCENE
+		if GameState.mode == "quick":
+			destination = "res://scenes/ui/quick_battle.tscn"  # Quick Battle never enters the story
 		SceneTransition.change_scene(destination)
 		return
 	_refresh()

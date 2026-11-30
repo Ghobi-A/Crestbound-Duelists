@@ -6,7 +6,7 @@ extends RefCounted
 ## exploration HUD, dialogue, party setup, battle HUD and results read as
 ## one designed system. The look is "moonlit ledger": deep navy glass
 ## panels, gold hairline frames with small star-cross ornaments, a
-## letter-spaced monospace face (IBM Plex Mono, OFL) for values and body
+## sans-serif face (IBM Plex Sans, OFL) for values and body
 ## copy, and serif display faces (Cinzel, EB Garamond; OFL) for titles and
 ## commands. All are vector faces, crisp at every integer output scale.
 ##
@@ -25,7 +25,7 @@ const NEUTRAL := "neutral"
 const HAIR := 0.5
 const CORNER_LENGTH := 4
 
-# Body copy size. Plex Mono is a vector face, so the old bitmap-font
+# Body copy size. Plex Sans is a vector face, so the old bitmap-font
 # floor of 8px no longer applies; 5px is 10 physical px at 640x360 and
 # 20-30px at 720p-1080p. Nothing smaller than MIN_FONT_SIZE is allowed.
 const FONT_SIZE := 5
@@ -36,11 +36,13 @@ const TITLE_SIZE := 7
 const REGULAR := "Regular"
 const MEDIUM := "Medium"
 const SEMIBOLD := "SemiBold"
-const FONT_PATH := "res://assets/ui/fonts/IBMPlexMono-%s.ttf"
+const FONT_PATH := "res://assets/ui/fonts/IBMPlexSans-%s.ttf"
 # Display faces (OFL, variable weight): Cinzel's inscriptional capitals for
 # titles and place names, EB Garamond for command lists. They pass through
 # the same `weight` argument as Plex so every draw helper can use them.
 const DISPLAY := "Display"
+const INTERFACE := "Interface"
+const INTERFACE_FACE := "res://assets/ui/fonts/display/BarlowSemiCondensed-SemiBold.ttf"
 const SERIF := "Serif"
 const SERIF_BOLD := "SerifBold"
 const DISPLAY_FACES := {
@@ -80,13 +82,16 @@ static func accent_color(role: String) -> Color:
 
 
 static func font(weight := REGULAR, spacing := 0) -> Font:
-	## Plex Mono in a weight. `spacing` (whole font px) is only for Labels;
+	## Plex Sans in a weight. `spacing` (whole font px) is only for Labels;
 	## drawn text uses fractional tracking in draw_text instead.
 	var key := "%s/%d" % [weight, spacing]
 	if _fonts.has(key):
 		return _fonts[key]
 	var face: Array = DISPLAY_FACES.get(weight, [])
-	var base: Font = load(face[0] if not face.is_empty() else FONT_PATH % weight)
+	var path: String = face[0] if not face.is_empty() else FONT_PATH % weight
+	if weight == INTERFACE:
+		path = INTERFACE_FACE
+	var base: Font = load(path)
 	if base == null:
 		base = ThemeDB.fallback_font
 	var result: Font = base
@@ -173,18 +178,14 @@ static func draw_frame(canvas: CanvasItem, rect: Rect2, colour: Color, width := 
 
 
 static func draw_panel(canvas: CanvasItem, rect: Rect2, role := NEUTRAL, ornate := true) -> void:
-	## Navy glass with a gold (or role) hairline, a faint inner frame and,
-	## when ornate, small bracket marks at each corner.
+	## Quiet surfaces keep the field art visible and reserve gold for focus.
 	var accent := accent_color(role)
-	canvas.draw_rect(rect, SURFACE_OUTER)
-	canvas.draw_rect(rect.grow(-1.5), SURFACE_INNER)
-	# Soft top light: the panel reads as raised glass rather than a flat box.
-	canvas.draw_rect(Rect2(rect.position + Vector2(1.5, 1.5), Vector2(rect.size.x - 3, 2)), Color(1, 1, 1, 0.025))
-	draw_frame(canvas, rect, accent.darkened(0.35))
-	draw_frame(canvas, rect.grow(-1.5), Color(accent, 0.16))
+	canvas.draw_rect(Rect2(rect.position + Vector2(0, 1), rect.size), Color(0, 0, 0, 0.3))
+	canvas.draw_rect(rect, SURFACE_INNER)
+	draw_frame(canvas, rect, Color(accent, 0.55 if ornate else 0.32))
+	canvas.draw_rect(Rect2(rect.position, Vector2(rect.size.x, HAIR)), Color(accent, 0.82 if ornate else 0.42))
 	if ornate:
-		draw_corner_marks(canvas, rect, accent)
-
+		draw_corner_marks(canvas, rect, Color(accent, 0.75))
 
 static func draw_corner_marks(canvas: CanvasItem, rect: Rect2, colour: Color) -> void:
 	## Short brackets at each corner, drawn just inside the frame.
@@ -259,13 +260,11 @@ static func draw_key_cap(canvas: CanvasItem, at: Vector2, key: String, label: St
 
 
 static func draw_selection_band(canvas: CanvasItem, rect: Rect2, role := COMMAND) -> void:
-	## The selected list row: a warm raised fill inside a bright hairline
-	## frame, with a solid pointer to its left so a still frame reads.
+	## An accent edge and a tinted surface mark keyboard and pad focus.
 	var accent := accent_color(role)
-	canvas.draw_rect(rect, Color(accent, 0.13))
-	draw_frame(canvas, rect, accent.lightened(0.15))
+	canvas.draw_rect(rect, Color(accent, 0.16))
+	canvas.draw_rect(Rect2(rect.position, Vector2(1, rect.size.y)), accent.lightened(0.18))
 	draw_pointer(canvas, Vector2(rect.position.x - 1.2, rect.position.y + rect.size.y / 2.0), accent.lightened(0.2))
-
 
 static func draw_pointer(canvas: CanvasItem, tip: Vector2, colour := GOLD_BRIGHT, size := 2.4) -> void:
 	## Right-pointing triangle whose tip sits at `tip`.
@@ -332,12 +331,57 @@ static func draw_glyph(canvas: CanvasItem, glyph: String, centre: Vector2, radiu
 				centre + Vector2(-r * 0.85, -r * 0.85)])
 			canvas.draw_polyline(s, colour, w)
 			canvas.draw_line(centre + Vector2(0, -r * 0.6), centre + Vector2(0, r * 0.6), colour, w * 0.8)
+		"health":
+			canvas.draw_polyline(PackedVector2Array([
+				centre + Vector2(0, r), centre + Vector2(-r, 0), centre + Vector2(-r, -r * 0.6),
+				centre + Vector2(-r * 0.45, -r), centre + Vector2(0, -r * 0.45), centre + Vector2(r * 0.45, -r),
+				centre + Vector2(r, -r * 0.6), centre + Vector2(r, 0), centre + Vector2(0, r)
+			]), colour, w)
+		"speed":
+			canvas.draw_polyline(PackedVector2Array([
+				centre + Vector2(r * 0.3, -r), centre + Vector2(-r * 0.8, 0.2),
+				centre + Vector2(r * 0.65, 0.2), centre + Vector2(-r * 0.3, r)
+			]), colour, w)
 		"objective":
 			# Crossed blades.
 			canvas.draw_line(centre + Vector2(-r, r), centre + Vector2(r, -r), colour, w)
 			canvas.draw_line(centre + Vector2(-r, -r), centre + Vector2(r, r), colour, w)
 		_:
 			draw_ornament(canvas, centre, r, colour)
+
+
+const STAT_COLUMNS := [
+	["hp", "Health", "health", Color("db838c")],
+	["def", "Defense", "brace", Color("82a9d7")],
+	["atk", "Attack", "attack", Color("e2aa70")],
+	["res", "Resistance", "slot_gambit", Color("b7a0eb")],
+	["mag", "Magic", "skill", Color("78c8c6")],
+	["spd", "Speed", "speed", Color("abd084")],
+]
+
+
+static func draw_stat_profile(canvas: CanvasItem, at: Vector2, width: float, stats: Dictionary) -> void:
+	## Each track uses the same per-stat maximum across all base classes.
+	var maxima := {}
+	for class_id in GameData.class_ids():
+		var base_stats: Dictionary = GameData.get_class_record(class_id).get("base_stats", {})
+		for stat in STAT_COLUMNS:
+			var key: String = stat[0]
+			maxima[key] = maxi(int(maxima.get(key, 1)), int(base_stats.get(key, 0)))
+
+	var cell_width := (width - 8.0) / 2.0
+	for i in STAT_COLUMNS.size():
+		var stat: Array = STAT_COLUMNS[i]
+		var key: String = stat[0]
+		var value := int(stats.get(key, 0))
+		var tone: Color = stat[3]
+		var label: String = stat[1] if width >= 130 else key.to_upper()
+		var origin := at + Vector2((i % 2) * (cell_width + 8.0), floorf(i / 2.0) * 13.0)
+		draw_glyph(canvas, stat[2], origin + Vector2(3, 4), 2.7, tone)
+		draw_text(canvas, origin + Vector2(10, 6), label, 7, TEXT, cell_width - 25, HORIZONTAL_ALIGNMENT_LEFT, INTERFACE)
+		draw_text(canvas, origin + Vector2(cell_width - 18, 6), str(value), 7, tone, 18, HORIZONTAL_ALIGNMENT_RIGHT, INTERFACE)
+		draw_bar(canvas, Rect2(origin + Vector2(10, 8), Vector2(cell_width - 10, 2.5)),
+			float(value) / float(maxima.get(key, 1)), tone, tone.lightened(0.24))
 
 
 static func wrap(text: String, width: float, size := FONT_SIZE, weight := REGULAR) -> PackedStringArray:

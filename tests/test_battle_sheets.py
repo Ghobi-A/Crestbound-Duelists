@@ -45,10 +45,18 @@ def test_sheets_rebuild_identically():
 def test_every_state_fits_its_sheet_and_frames_are_not_empty():
     for name in ANIMATED:
         sidecar, image = _sheet(name)
-        assert set(sidecar["states"]) == set(builder.STATES)
+        expected = set(builder.STATES)
+        if name in builder.MOVE_TAKES:
+            expected.add(builder.MOVE_TAKES[name][0])
+        assert set(sidecar["states"]) == expected
         capacity = (image.shape[0] // sidecar["frame_height"]) * sidecar["columns"]
         for state, info in sidecar["states"].items():
-            assert info["count"] >= 4 and info["start"] + info["count"] <= min(capacity, sidecar["frame_count"]), (name, state)
+            # Story-only figures (and Joey, who never attacks) hold their idle
+            # pose for the states they have no frames for.
+            held = state in builder.STATES and not list((builder.SOURCES / name).glob(f"{state}_*.png"))
+            assert not held or name in builder.NEW_RECORDS, (name, state)
+            assert info["count"] >= (1 if held else 4), (name, state)
+            assert info["start"] + info["count"] <= min(capacity, sidecar["frame_count"]), (name, state)
             for index in range(info["start"], info["start"] + info["count"]):
                 assert (_frame(sidecar, image, index)[:, :, 3] >= 128).sum() > 500, (name, state, index)
         # WebGL-safe texture size.
@@ -71,14 +79,15 @@ def test_idle_loop_does_not_bob_or_slide():
 def test_runtime_prefers_animated_sheets_and_keeps_tweens_secondary():
     source = (ROOT / "game/scripts/battle/duelist_sprite.gd").read_text()
     assert "if _setup_animated_sprite(record):" in source
-    assert 'not has_frames("attack")' in source and 'not has_frames("defeat")' in source
+    assert 'has_frames(_attack_state)' in source and 'not has_frames("defeat")' in source
 
 
 def test_attacks_name_a_contact_frame_and_reactions_return_to_their_pose():
     for name in ANIMATED:
         sidecar, image = _sheet(name)
-        attack = sidecar["states"]["attack"]
-        assert 0 <= attack["contact"] < attack["count"], name
+        for state in sidecar["states"].values():
+            if "contact" in state:
+                assert 0 <= state["contact"] < state["count"], name
         # Ping-pong states end (or wrap) on their first frame, so they never pop.
         hit = sidecar["states"]["hit"]
         first = _frame(sidecar, image, hit["start"])
@@ -88,4 +97,6 @@ def test_attacks_name_a_contact_frame_and_reactions_return_to_their_pose():
 
 def test_presentation_lands_damage_on_the_contact_frame():
     source = (ROOT / "game/scripts/presentation/battle_presentation.gd").read_text()
-    assert "sprites[actor].contact_time()" in source
+    assert "attacker.contact_time(move_id)" in source
+    assert "create_timer(effect_delay - contact)" in source
+    assert "create_timer(contact - effect_delay)" in source

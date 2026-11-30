@@ -6,20 +6,27 @@ from build_greymere_world import npc, prop, rect, spawn
 def add_route(locations):
     town = locations["greymere"]
     town["spawn_points"]["route_return"] = spawn(17, 29, (0, -1))
-    town["doors"].append(
+    # Edge exits: walking outward off any tile of a road mouth travels, so
+    # the whole visible width of the road works and no facing or button is
+    # needed. Arrival spawns sit two tiles inside, so nobody bounces back.
+    # A signpost at the town's south mouth marks the way out.
+    town["props"].append(prop("route_sign", 20, 30))
+    town["interactions"].append(
+        {"tile": [20, 30], "verb": "Read", "text": "South road: the Greymere Outskirts, and the training grounds beyond."}
+    )
+    town["exits"] = [
         {
             "building_id": "outskirts",
-            "tile": [17, 31],
+            "tiles": [[16, 31], [17, 31], [18, 31]],
+            "direction": [0, 1],
             "destination_location": "route_01",
             "destination_scene": "res://scenes/overworld/route_01.tscn",
             "destination_spawn": "greymere",
             "return_spawn": "route_return",
-            "locked": False,
-            "locked_dialogue_id": "",
             "transition_type": "fade",
             "verb": "Travel",
         }
-    )
+    ]
     grid = [["#" for _ in range(60)] for _ in range(35)]
     # Connected, authored clearings define the route; forest is solid ground collision.
     for clearing in [
@@ -34,6 +41,11 @@ def add_route(locations):
         (25, 2, 15, 7),
     ]:
         rect(grid, *clearing, ".")
+    # Old Greymaw's den: a narrow game trail off the western clearing, easy
+    # to walk past, opens into a hollow under the ridge (Chapter One canon).
+    rect(grid, 3, 23, 2, 3, ",")
+    rect(grid, 3, 26, 12, 5, ".")
+    rect(grid, 5, 27, 6, 2, ",")
     rect(grid, 0, 0, 60, 2, "#")
     rect(grid, 0, 33, 60, 2, "#")
     rect(grid, 0, 0, 2, 35, "#")
@@ -76,6 +88,11 @@ def add_route(locations):
         prop("crates", 46, 27),
         prop("route_rock", 21, 15),
         prop("route_fence", 8, 22),
+        # The den: torn hedges at the trail mouth, a ransacked camp.
+        prop("hedge", 6, 25),
+        prop("route_rock", 13, 26),
+        prop("crates", 12, 29),
+        prop("route_chest_open", 5, 30),
     ]
     props += [
         prop("route_oak", x, y)
@@ -87,8 +104,6 @@ def add_route(locations):
             (41, 7),
             (48, 7),
             (57, 6),
-            (4, 28),
-            (10, 30),
             (17, 30),
             (22, 30),
             (30, 31),
@@ -143,6 +158,17 @@ def add_route(locations):
             after="A fine match. The road beyond the north gate is closed for now.",
         ),
     ]
+    greymaw = dict(
+        npc("Old Greymaw", "greymaw", "", 10, 28, (-1, 0)),
+        id="greymaw_den",
+        encounter="greymaw_den",
+        sight=3,
+        intro="A low growl rolls out of the hollow. Old Greymaw rises — bigger than the stories, its eyes catching a strange gold light.",
+        after="The den is quiet now.",
+        # Gone once beaten; out of reach once the cordon closes the chapter's
+        # ridge country (docs/VERTICAL_SLICE_SPEC.md, progression gates).
+        show_if=["!greymaw_den_defeated", "stage<incident"],
+    )
     route = {
         "id": "route_01",
         "name": "Greymere Outskirts — Route 01",
@@ -150,6 +176,7 @@ def add_route(locations):
         "scene": "res://scenes/overworld/route_01.tscn",
         "rows": ["".join(r) for r in grid],
         "music_id": "greymere_route",
+        "ambience_id": "route",
         # Organic shader terrain, sun lighting and grading (WorldLocation).
         "painted": {"path_symbols": ",", "path_material": "dirt"},
         "interior": False,
@@ -160,21 +187,22 @@ def add_route(locations):
             "entrance": spawn(5, 18, (1, 0)),
             "far_end": spawn(54, 9, (0, 1)),
         },
-        "doors": [
+        "doors": [],
+        "exits": [
             {
                 "building_id": "greymere_road",
-                "tile": [3, 18],
+                "tiles": [[3, 17], [3, 18], [3, 19]],
+                "direction": [-1, 0],
                 "destination_location": "greymere",
                 "destination_scene": town["scene"],
                 "destination_spawn": "route_return",
                 "return_spawn": "greymere",
-                "locked": False,
-                "locked_dialogue_id": "",
                 "transition_type": "fade",
                 "verb": "Travel",
             }
         ],
         "npcs": trainers
+        + [greymaw]
         + [
             dict(
                 npc("Roadside Traveller", "townsfolk/elder_woman", "", 29, 25, (0, -1)),
@@ -200,12 +228,44 @@ def add_route(locations):
                 "verb": "Read",
                 "text": "North road closed. The next region will open in a future chapter.",
             },
+            # Foreshadowing on the main road, then the trail itself.
+            {
+                "tile": [12, 21],
+                "verb": "Look",
+                "text": "Paw prints the size of a dinner plate, pressed deep into the mud. They head south, off the road.",
+                "flag": "greymaw_tracks_found",
+            },
+            {
+                "tile": [4, 22],
+                "verb": "Look",
+                "text": "Claw marks score the bank. Something heavy has been using this gap in the hedge.",
+                "flag": "greymaw_tracks_found",
+            },
+            {
+                "tile": [5, 30],
+                "verb": "Search",
+                "kind": "chest",
+                "flag": "greymaw_camp_searched",
+                "item": "hi_potion",
+                "quantity": 1,
+                "text": "A traveller's camp, torn apart. The bedroll is shredded and the food sack is gone. A Hi-Potion survived, wedged under the chest.",
+            },
+            {
+                "tile": [10, 28],
+                "verb": "Look",
+                "text": "Old Greymaw's hollow. Grey fur snagged on every root, and the ground still warm. The ridge hums faintly underfoot.",
+                "show_if": ["greymaw_den_defeated"],
+            },
         ],
         "encounter_zones": [
             {
                 "symbol": "g",
-                "probability": 0.12,
-                "cooldown_steps": 8,
+                # Measured with scenes/tools encounter_probe.gd (50 seeded runs
+                # through tall grass): the old 12% / 8-step cooldown fought
+                # every ~14 grass steps (2 s); this gives a median of 36
+                # steps (5 s) and never fewer than 24.
+                "probability": 0.06,
+                "cooldown_steps": 24,
                 "encounters": ["route01_roadside"],
             }
         ],
@@ -224,12 +284,14 @@ def add_route(locations):
     route["rows"] = ["".join(row) for row in grid]
     route["blocked_symbols"] = ["#", "~", "_", "|", "r"]
     route["hud_name"] = "GREYMERE OUTSKIRTS"
-    route["arrival_grace_steps"] = 6
+    # Breathing room on every arrival and after every fight; the road itself
+    # never crosses tall grass, so it is always the low-risk way through.
+    route["arrival_grace_steps"] = 16
     route["encounter_message"] = (
         "A roadside raider emerges from the tall grass. Prepare your party!"
     )
     route["recovery"] = {"location": "greymere", "spawn": "route_return"}
-    route["return_grace_steps"] = 8
+    route["return_grace_steps"] = 24
     route["battle_background"] = {
         "rows": ["." * 20] * 4 + ["," * 20] * 5,
         "props": [prop("route_oak", x, 2) for x in [1, 5, 10, 15, 19]],

@@ -26,6 +26,7 @@ var _has_sheet := false
 var _frame_w := 24
 var _frame_h := 32
 var _states: Dictionary = {}
+var _attack_state := "attack"
 var _anchor := Vector2(12, 22)   # feet, in frame pixels; see docs/AUTHORED_ART_PIPELINE.md
 var _atlas_rect := Rect2()
 var _display_scale := 1.0
@@ -38,6 +39,7 @@ var _feet_y := 6.0
 var _state := "idle"
 var _frame := 0
 var _frame_clock := 0.0
+var _frame_rate_scale := 1.0
 var _holding := false   # a non-looping animation finished; hold last frame
 var _play_serial := 0   # bumped by play(); a hit-stop never overrides a newer state
 var _columns := 0       # frame grid width; 0 = a single row
@@ -165,6 +167,8 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_anchor = Vector2(sidecar.anchor[0], sidecar.anchor[1])
 	var manifest := CharacterPresentation.manifest()
 	_display_scale = float(manifest.get("battle_body_display", 39)) / maxf(1.0, float(sidecar.body_height))
+	# Beasts and Riven constructs are drawn at their own size, not a person's.
+	_display_scale *= float(sidecar.get("size", 1.0))
 	_sprite = Sprite2D.new()
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -189,12 +193,17 @@ func has_frames(state: String) -> bool:
 	return _states.has(state) and int(_states[state].get("count", 1)) > 1
 
 
-func contact_time() -> float:
+func attack_state_for(move_id: String) -> String:
+	return move_id if move_id not in ["", "idle", "hit", "defeat"] and has_frames(move_id) else "attack"
+
+
+func contact_time(move_id := "") -> float:
 	## Seconds from the start of "attack" to the frame where the blow lands
 	## (0 for art without authored attack frames).
-	if not has_frames("attack"):
+	var state := attack_state_for(move_id)
+	if not has_frames(state):
 		return 0.0
-	var attack: Dictionary = _states["attack"]
+	var attack: Dictionary = _states[state]
 	return float(attack.get("contact", 0)) / maxf(1.0, float(attack.get("fps", 12)))
 
 
@@ -296,14 +305,15 @@ func _setup_entity() -> void:
 func _process(delta: float) -> void:
 	if _entity_sprite != null:
 		_entity_clock += delta
-		if _entity_clock >= 1.0 / _entity_fps:
-			_entity_clock = 0.0
-			_entity_frame = (_entity_frame + 1) % _entity_frame_count
+		var entity_step := 1.0 / _entity_fps
+		if _entity_clock >= entity_step:
+			var elapsed_frames := floori(_entity_clock / entity_step)
+			_entity_clock = fmod(_entity_clock, entity_step)
 			var frame_width := _entity_sprite.region_rect.size.x
 			var state: Dictionary = _entity_states.get(_entity_state, _entity_states.get("idle", {}))
 			var start := int(state.get("start", 0))
 			var count := maxi(1, int(state.get("count", _entity_frame_count)))
-			_entity_frame = (_entity_frame + 1) % count
+			_entity_frame = (_entity_frame + elapsed_frames) % count
 			_entity_sprite.region_rect.position.x = (start + _entity_frame) * frame_width
 
 	if not _has_sheet or _holding:
@@ -311,14 +321,15 @@ func _process(delta: float) -> void:
 	var state: Dictionary = _effective_state(_state)
 	if state.is_empty():
 		return
-	_frame_clock += delta
-	if _frame_clock < 1.0 / float(state.get("fps", 4)):
+	_frame_clock += delta * _frame_rate_scale
+	var frame_step := 1.0 / maxf(1.0, float(state.get("fps", 4)))
+	if _frame_clock < frame_step:
 		return
-	_frame_clock = 0.0
-	_frame += 1
+	_frame += floori(_frame_clock / frame_step)
+	_frame_clock = fmod(_frame_clock, frame_step)
 	if _frame >= int(state.get("count", 1)):
 		if bool(state.get("loop", false)):
-			_frame = 0
+			_frame %= int(state.get("count", 1))
 		else:
 			_frame = int(state.get("count", 1)) - 1
 			if _state == "defeat":
@@ -327,6 +338,7 @@ func _process(delta: float) -> void:
 			else:
 				var finished := _state
 				_state = "idle"
+				_frame_rate_scale = 1.0
 				_frame = 0
 				animation_finished.emit(finished)
 	_apply_frame()
@@ -351,6 +363,8 @@ func _effective_state(name: String) -> Dictionary:
 	## sheet, say) falls back to "idle" for the rest, per
 	## docs/AUTHORED_ART_PIPELINE.md, rather than freezing on whatever
 	## frame happened to be on screen or erroring out.
+	if name == "attack" and _states.has(_attack_state):
+		return _states[_attack_state]
 	if _states.has(name):
 		return _states[name]
 	return _states.get("idle", {})
@@ -459,15 +473,18 @@ func contact_flash(duration: float) -> void:
 		_sprite.self_modulate = Color.WHITE
 
 
-func play(state: String) -> void:
+func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "") -> void:
+	_attack_state = attack_state_for(move_id) if state == "attack" else "attack"
 	_play_serial += 1
 	_state = state
 	_frame = 0
 	_frame_clock = 0.0
+	var authored_contact := contact_time(_attack_state) if state == "attack" else 0.0
+	_frame_rate_scale = authored_contact / contact if authored_contact > 0.0 and contact > 0.0 else 1.0
 	_holding = false
-	if _tween != null and _tween.is_running():
+	if _tween != null and _tween.is_valid():
 		_tween.kill()
-	if _pivot_tween != null and _pivot_tween.is_running():
+	if _pivot_tween != null and _pivot_tween.is_valid():
 		_pivot_tween.kill()
 	# A leftover highlight bob must never fight a combat animation's own
 	# position/modulate tween.
@@ -480,6 +497,7 @@ func play(state: String) -> void:
 		# previous state left it at (brace's held crouch, in particular,
 		# would otherwise leak into the next unrelated animation).
 		if _sprite_pivot != null:
+			_sprite_pivot.z_index = 0
 			_sprite_pivot.scale = Vector2.ONE
 			_sprite_pivot.rotation = 0.0
 		# Single-frame art has no attack/hit/defeat pose of its own, so
@@ -492,40 +510,12 @@ func play(state: String) -> void:
 		var lean := 1.0 if unit.team == "player" else -1.0   # attacks lean toward the enemy side
 		match state:
 			"attack":
-				# Step toward the opposing side (teams face each other left/right).
-				var toward := Vector2(6, 0) if unit.team == "player" else Vector2(-6, 0)
-				_tween = create_tween()
-				# Authored strikes wind up in place and arrive on their
-				# contact frame; single-frame art lunges straight away.
-				var lead := maxf(0.0, contact_time() - 0.1)
-				if lead > 0.0:
-					_tween.tween_interval(lead)
-				_tween.tween_property(self, "position", home_position + toward, 0.1)
-				_tween.tween_property(self, "position", home_position, 0.15)
-				if _sprite_pivot != null and not has_frames("attack"):
-					_pivot_tween = create_tween()
-					# Anticipation crouch, then a forward stretch on the
-					# strike, then settle — a squash/stretch beat standing
-					# in for real windup/release frames.
-					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(0.88, 1.12), 0.06)
-					_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(-6.0 * lean), 0.06)
-					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.18, 0.85), 0.07)
-					_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(10.0 * lean), 0.07)
-					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, 0.12)
-					_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", 0.0, 0.12)
+				_animate_attack(motion, contact, style)
 			"hit":
-				# A small flinch: rocked back and squashed on the impact
-				# frame, then eased back to neutral — the shadow/rings
-				# stay put since only the pivot (and briefly `self`, for
-				# the knockback) moves, not the whole draw. `.parallel()`
-				# ties to whichever tweener was added immediately before
-				# it, so each position step is interleaved right after
-				# its matching modulate step rather than appended at the
-				# end, where it would sync to the wrong half of the flash.
-				var knockback := Vector2(-3, 0) if unit.team == "player" else Vector2(3, 0)
+				var knockback := motion if motion != Vector2.ZERO else Vector2(-3.0 * lean, 0)
 				_tween = create_tween()
 				_tween.tween_property(self, "modulate", Color(1, 0.55, 0.55), 0.07)
-				_tween.parallel().tween_property(self, "position", home_position + knockback, 0.06)
+				_tween.parallel().tween_property(self, "position", home_position + knockback, 0.06).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 				_tween.tween_property(self, "modulate", Color.WHITE, 0.15)
 				_tween.parallel().tween_property(self, "position", home_position, 0.16)
 				if _sprite_pivot != null and not has_frames("hit"):
@@ -534,6 +524,8 @@ func play(state: String) -> void:
 					_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(-10.0 * lean), 0.05)
 					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, 0.17)
 					_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", 0.0, 0.17)
+			"dodge", "guard_impact":
+				_animate_evade_or_guard(motion, state == "guard_impact")
 			"defeat":
 				_tween = create_tween()
 				_tween.tween_property(self, "modulate", Color(0.6, 0.55, 0.6), 0.4)
@@ -554,6 +546,10 @@ func play(state: String) -> void:
 					# and _effective_state() keeps this frame looping
 					# (falling back to "idle") for as long as it does.
 					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(0.92, 0.94), 0.12)
+			"charge":
+				_tween = create_tween().set_trans(Tween.TRANS_SINE)
+				_tween.tween_property(self, "position", home_position + Vector2(-4.0 * lean, -5.0), 0.18)
+				_tween.tween_property(self, "position", home_position, 0.16)
 			"awaken":
 				var lift := Vector2(0, -3)
 				_tween = create_tween()
@@ -567,11 +563,11 @@ func play(state: String) -> void:
 	# Placeholder path (no sheet available for this build).
 	match state:
 		"attack":
-			var toward := Vector2(6, 0) if unit.team == "player" else Vector2(-6, 0)
-			_tween = create_tween()
-			_tween.tween_property(self, "position", home_position + toward, 0.08)
-			_tween.tween_property(self, "position", home_position, 0.12)
+			_animate_attack(motion, contact, style)
 			_tween.tween_callback(_emit_done.bind("attack"))
+		"dodge", "guard_impact":
+			_animate_evade_or_guard(motion, state == "guard_impact")
+			_tween.tween_callback(_emit_done.bind(state))
 		"hit":
 			_tween = create_tween()
 			_tween.tween_property(self, "modulate", Color(1, 0.4, 0.4), 0.06)
@@ -585,6 +581,130 @@ func play(state: String) -> void:
 			refresh()
 			_emit_done.call_deferred(state)
 	queue_redraw()
+
+
+func _animate_attack(motion: Vector2, contact: float, style: String) -> void:
+	if motion == Vector2.ZERO and contact <= 0.0:
+		motion = Vector2(6 if unit.team == "player" else -6, 0)
+	var windup := contact if contact > 0.0 else maxf(contact_time(), 0.10)
+	var facing := 1.0 if unit.team == "player" else -1.0
+	var anticipation := 0.31
+	var load_pose := Vector2(-facing * 5.0, 1.0)
+	var waypoint := motion * 0.73
+	var follow := Vector2(facing * 3.0, 0)
+	var recovery := 0.24
+	match style:
+		"rush":
+			anticipation = 0.22
+			load_pose = Vector2(-facing * 10.0, 4)
+			waypoint = motion * 0.51 + Vector2(0, 2)
+			follow = Vector2(facing * 7, 2)
+			recovery = 0.36
+		"slam":
+			anticipation = 0.36
+			load_pose = Vector2(-facing * 6.0, 3)
+			waypoint = motion * 0.83 + Vector2(0, -13)
+			follow = Vector2(0, 4)
+			recovery = 0.35
+		"surge":
+			anticipation = 0.46
+			load_pose = Vector2(-facing * 2.0, 2)
+			waypoint = Vector2(-facing * 3.0, -5)
+			follow = Vector2(-facing * 5.0, 2)
+			recovery = 0.31
+		"cleave":
+			load_pose = Vector2(-facing * 9.0, 3)
+			waypoint += Vector2(0, -4)
+			follow = Vector2(facing * 5.0, 3)
+			recovery = 0.32
+		"shield":
+			anticipation = 0.41
+			load_pose = Vector2(-facing * 4.0, 4)
+			waypoint.y += 2.0
+			follow = Vector2(-facing * 4, 1)
+			recovery = 0.30
+		"dash":
+			anticipation = 0.20
+			load_pose = Vector2(-facing * 3.0, 3)
+			waypoint += Vector2(0, -9)
+			follow = Vector2(facing * 9, -3)
+			recovery = 0.20
+		"vault":
+			load_pose = Vector2(-facing * 4.0, 4)
+			waypoint = motion * 0.62 + Vector2(0, -19)
+			follow = Vector2(-facing * 5, -5)
+			recovery = 0.31
+		"channel":
+			anticipation = 0.45
+			load_pose = Vector2(-facing * 3.0, 1.0)
+			waypoint = motion * 0.52 + Vector2(0, -3)
+			follow = Vector2(-facing * 3.0, 0)
+		"invoke":
+			anticipation = 0.48
+			load_pose = Vector2(-facing * 2.0, -3)
+			waypoint = motion * 0.52 + Vector2(0, -10)
+			follow = Vector2(-facing * 2.0, -2)
+			recovery = 0.34
+	var load_time := windup * anticipation
+	var approach := windup * (1.0 - anticipation) * 0.64
+	var release := windup - load_time - approach
+	_tween = create_tween().set_trans(Tween.TRANS_QUAD)
+	if _sprite_pivot != null and absf(motion.x) > 22.0:
+		_tween.tween_callback(_raise_attack_pose)
+	_tween.tween_property(self, "position", home_position + load_pose, load_time).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "position", home_position + waypoint, approach).set_ease(Tween.EASE_IN)
+	if style == "dash" and GraphicsSettings.lighting():
+		_tween.parallel().tween_callback(_trail_echo).set_delay(approach * 0.45)
+	_tween.tween_property(self, "position", home_position + motion, release).set_ease(Tween.EASE_OUT)
+	if style == "dash" and GraphicsSettings.lighting():
+		_tween.parallel().tween_callback(_trail_echo).set_delay(release * 0.45)
+	_tween.tween_property(self, "position", home_position + motion + follow, 0.055).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "position", home_position, recovery).set_ease(Tween.EASE_IN_OUT)
+	if _sprite_pivot != null:
+		_tween.tween_callback(_restore_pose_depth)
+	if _sprite_pivot == null or has_frames(_attack_state):
+		return
+	# Preserve authored silhouettes, with a matching body accent for static art.
+	_pivot_tween = create_tween().set_trans(Tween.TRANS_QUAD)
+	_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.07, 0.91), load_time)
+	_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(-8.0 * facing), load_time)
+	_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(0.94, 1.06), approach + release)
+	_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(12.0 * facing), approach + release)
+	_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, recovery)
+	_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", 0.0, recovery)
+
+
+func _raise_attack_pose() -> void:
+	# Advance in front of formation allies while leaving their UI anchored.
+	_sprite_pivot.z_index = 18
+
+
+func _restore_pose_depth() -> void:
+	_sprite_pivot.z_index = 0
+
+
+func _trail_echo() -> void:
+	if _sprite == null:
+		return
+	var echo := _sprite.duplicate(0) as Sprite2D
+	var pose := _sprite.global_transform
+	get_parent().add_child(echo)
+	echo.global_transform = pose
+	echo.z_index = z_index - 1
+	echo.modulate = Color(0.58, 0.67, 1.0, 0.27)
+	var fade := echo.create_tween()
+	fade.tween_property(echo, "modulate:a", 0.0, 0.14)
+	fade.tween_callback(echo.queue_free)
+
+
+func _animate_evade_or_guard(motion: Vector2, guarded: bool) -> void:
+	_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(self, "position", home_position + motion, 0.055)
+	_tween.tween_property(self, "position", home_position, 0.18)
+	if guarded and _sprite_pivot != null:
+		_pivot_tween = create_tween()
+		_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.03, 0.89), 0.055)
+		_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(0.92, 0.94), 0.13)
 
 
 func _emit_done(state: String) -> void:

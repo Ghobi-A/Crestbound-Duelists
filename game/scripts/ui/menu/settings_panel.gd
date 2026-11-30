@@ -1,0 +1,66 @@
+extends Control
+class_name SettingsPanel
+## Volume per bus and the graphics preset, shared by the title screen and
+## the field menu. Up/Down picks a row, Left/Right (or Confirm) changes it;
+## every change persists at once (AudioSettings, GraphicsSettings).
+
+const ROWS := [["Master", "Master volume"], ["Music", "Music"], ["Ambience", "Ambience"], ["SFX", "Effects"], ["Voice", "Voices"], ["graphics", "Graphics"]]
+const PITCH := 15.0
+
+var row := 0
+var active := false   # draws the selection only while the player is in it
+var note := ""
+
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
+func handle(event: InputEvent) -> bool:
+	## Applies one input; returns true when it was used.
+	var vertical := int(event.is_action_pressed("move_down")) - int(event.is_action_pressed("move_up"))
+	var horizontal := int(event.is_action_pressed("move_right")) - int(event.is_action_pressed("move_left"))
+	if vertical != 0:
+		row = wrapi(row + vertical, 0, ROWS.size())
+		AudioRouter.play_sfx("ui", "move", -6.0)
+	elif horizontal != 0 or event.is_action_pressed("interact"):
+		change(str(ROWS[row][0]), horizontal if horizontal != 0 else 1)
+	else:
+		return false
+	queue_redraw()
+	return true
+
+
+func change(key: String, direction: int) -> void:
+	if key == "graphics":
+		GraphicsSettings.cycle()
+		note = "Graphics apply on entering an area."
+	else:
+		AudioSettings.step(key, direction)
+		note = ""
+	AudioRouter.play_sfx("ui", "move", -2.0)
+
+
+func _draw() -> void:
+	for i in ROWS.size():
+		var key := str(ROWS[i][0])
+		var band := Rect2(2, i * PITCH, size.x - 4, PITCH - 2)
+		var selected := active and i == row
+		var value_end := band.end.x - 6.0
+		var track_x := band.position.x + band.size.x * 0.48
+		if selected:
+			UiStyle.draw_selection_band(self, band)
+		UiStyle.draw_text(self, band.position + Vector2(5, 9), str(ROWS[i][1]), 7,
+			UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+		if key == "graphics":
+			UiStyle.draw_text(self, Vector2(value_end - 58, band.position.y + 9), GraphicsSettings.preset().capitalize(), 7,
+				UiStyle.TEXT, 58, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+		else:
+			var level := AudioSettings.level(key)
+			UiStyle.draw_bar(self, Rect2(track_x, band.position.y + 4, value_end - track_x - 17, 4),
+				float(level) / AudioSettings.MAX_LEVEL, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
+			UiStyle.draw_text(self, Vector2(value_end - 14, band.position.y + 9), str(level), 7, UiStyle.TEXT, 14,
+				HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+	if note != "":
+		UiStyle.draw_text(self, Vector2(6, ROWS.size() * PITCH + 8), note, 6, UiStyle.GOLD, size.x - 12,
+			HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
