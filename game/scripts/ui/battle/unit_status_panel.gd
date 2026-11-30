@@ -65,7 +65,7 @@ func _draw() -> void:
 
 	# HP: label left, value right, gauge beneath.
 	UiStyle.draw_text(self, Vector2(x, 16), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
-	var health := "%d/%d" % [unit.hp, unit.max_hp]
+	var health := unit.hp_text()
 	var value_x := x + UiStyle.text_width("HP", 6, UiStyle.MEDIUM) + 2.0
 	var value_width := size.x - value_x - 2.5
 	var value_size := 6 if UiStyle.text_width(health, 6) <= value_width else 5
@@ -82,7 +82,7 @@ func _draw() -> void:
 	if tag != "":
 		var tag_colour := UiStyle.TEXT_FAINT if not alive else (UiStyle.RS_FILL_LIGHT if tag in ["AWAKE", "HEX"] else UiStyle.GOLD)
 		UiStyle.draw_text(self, Vector2(PORTRAIT.position.x, 29.6), tag, 5, tag_colour, PORTRAIT.size.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM)
-	var details: Array[String] = [unit.display_name, "HP %d / %d" % [unit.hp, unit.max_hp], "Resonance %d" % unit.resonance]
+	var details: Array[String] = [unit.display_name, "HP " + unit.hp_text(" / "), "Resonance %d" % unit.resonance]
 	for status in unit.statuses: details.append(str(status.name))
 	for modifier in unit.stat_mods: details.append("%s %+d" % [modifier.stat, modifier.amount])
 	tooltip_text = "\n".join(details)

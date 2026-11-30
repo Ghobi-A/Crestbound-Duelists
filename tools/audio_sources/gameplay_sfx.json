@@ -389,6 +389,27 @@
       "level": -26.0,
       "duration": 0.5,
       "prompt": "a tiny soft rising magical shimmer tick, a brief bright crystalline sparkle, very short, no music"
+    },
+    {
+      "id": "battle/rejected_grasp",
+      "kind": "oneshot",
+      "level": -21.0,
+      "duration": 1.2,
+      "prompt": "a slow heavy grasp, cold dead fingers closing on cloth and bone, wet earth and a low thud, gothic horror, close and dry, no music, no voices"
+    },
+    {
+      "id": "battle/rejected_crack",
+      "kind": "oneshot",
+      "level": -21.0,
+      "duration": 1.0,
+      "prompt": "a sharp unnatural bone crack and snap, a twisted body contorting, brittle and dry, horror, no music, no voices"
+    },
+    {
+      "id": "battle/rejected_hum",
+      "kind": "oneshot",
+      "level": -22.0,
+      "duration": 1.5,
+      "prompt": "a distorted low resonant hum that stutters and cuts out like a broken recording, unsettling, dark ambience swell, no music, no voices"
     }
   ]
 }

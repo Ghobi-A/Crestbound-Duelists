@@ -28,6 +28,7 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 | `greymere` | `music/greymere.ogg` | 1:27 | Greymere and its homes | yes |
 | `greymere_route` | `music/greymere_route.ogg` | 1:24 | Route 01 | yes |
 | `battle` | `music/battle.ogg` | 2:39 | every battle; fallback for the boss, Court and result cues | yes |
+| `rejected_boss` | `music/rejected_boss.ogg` | 3:24 | the hidden encounter only (gothic horror; no Greymere, main or Crest motif). Supplied by the project owner ("Badness"), loudness-normalised to −18 LUFS | yes |
 
 ## Missing, with their integration points
 

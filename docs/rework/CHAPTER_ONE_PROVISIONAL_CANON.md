@@ -172,3 +172,47 @@ protective custody, or Duelist classification.
   - The old child-like line "Ma says I'm too young to go near the
     Court" is retired.
   - He still lives with his mother.
+
+## The Rejected (hidden encounter)
+
+Status: provisional canon for Chapter One, decided by the project owner on
+2026-11-30. It does not change the protected documents. The encounter is
+deliberately absent from the quest log, the journal and every hint system:
+players are meant to find it and talk about it.
+
+- **What it is:** the remnant of an unsuccessful Crest bonding from long
+  before the modern Duelist classifications. Buried in an unmarked grave
+  beyond the old ridge, where Old Greymaw later made its den. It looks dead;
+  something keeps it moving anyway.
+- **Why now:** the disturbance beneath the Hollow Court woke it. It can be
+  met only after the Court is sealed (story stage `aftermath`).
+- **Recognition:** it recognises Kai for two reasons at once. He was
+  accepted where it was refused, and it seems to know the Crest on his hand.
+  Chapter One explains neither.
+- **Deliberately unknown:** who it was; which Crest rejected it; whether it
+  is still human; whether it existed in Eidros's lifetime (it belongs to
+  that era, with no confirmed personal link); why it has lasted; whether its
+  survival is the rejection itself or something worse.
+- **The hooded stranger** is an ordinary Greymere resident who knows a
+  story most people have forgotten. Before the Court he says only "...".
+  Afterwards he tells Kai about the man "the earth wouldn't keep", and once
+  it is over he notices only that "the hill feels quiet". He is never
+  supernatural and never knows what Kai did.
+- **Finding it:** the grave in the den clearing (deterministic), or, very
+  rarely (1% of rolled wild encounters on Route 01), in place of a wild
+  encounter, with no sting and no announcement.
+- **The fight:** Kai alone. The Crest lends him Defy Rejection for this
+  fight, once. Phases: The Buried, The Rejection and Forsaken. The foe
+  survives one lethal blow (Unnatural Persistence). Its HP is never shown.
+- **Defeat:** the normal defeat card, then Kai wakes beside the grave with
+  nothing lost and no memory of getting there. It can be fought again.
+- **Victory:** the music stops. For the first time it speaks: "...You were
+  accepted." Then, looking at the Crest on Kai's hand: "Why?" Nothing is
+  left of it. Kai keeps the forbidden passive **Defy Rejection**. The grave
+  is empty, the rare encounter never returns, and the stranger has one last
+  line. Only a new save brings it back.
+- **Presentation:** grayscale, with intentional glitches (skipped and
+  dropped frames, HUD jitter) that never touch game or save data. Its theme
+  is the only gothic-horror piece in the Chapter One soundtrack, with no
+  Greymere, main or Crest motif.
+

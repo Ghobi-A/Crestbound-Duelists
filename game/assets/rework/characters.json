@@ -1056,6 +1056,45 @@
         85
       ],
       "battle_sheet": "res://assets/battle/cast/silas.png"
+    },
+    "the_rejected": {
+      "display_name": "The Rejected",
+      "aliases": [],
+      "battle_side": "enemy",
+      "atlas": "res://assets/battle/cast/the_rejected.png",
+      "colour_key": "alpha",
+      "battle_rect": [
+        0,
+        0,
+        256,
+        224
+      ],
+      "foot_anchor": [
+        103.4,
+        223
+      ],
+      "battle_body_height": 216,
+      "portrait_rect": [
+        95,
+        4,
+        91,
+        91
+      ],
+      "overworld": {
+        "atlas": "res://assets/overworld/figures/the_rejected.png",
+        "frame_size": [
+          256,
+          224
+        ],
+        "row": 0,
+        "foot_anchor": [
+          108,
+          223
+        ],
+        "body_height": 200,
+        "display_height": 30
+      },
+      "battle_sheet": "res://assets/battle/cast/the_rejected.png"
     }
   },
   "overworld_body_heights": {

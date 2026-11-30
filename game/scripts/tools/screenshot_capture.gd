@@ -95,6 +95,7 @@ const STORY_SHOTS := {
 	"story_court_chamber": {"location": "court_chamber", "spawn": "entrance", "stage": "incident"},
 	"story_aftermath": {"location": "greymere", "spawn": "aftermath", "stage": "incident", "flags": ["court_sealed_choir_won", "kai_bonded"], "profile": "kai_unsettled"},
 	"story_civara": {"location": "civara_forecourt", "spawn": "entrance", "stage": "civara"},
+	"story_rejected_grave": {"location": "route_01", "tile": [7, 29], "stage": "aftermath", "facing": [-1, 0], "profile": "kai_unsettled"},
 	"story_classification": {"location": "civara_hall", "spawn": "entrance", "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
 }
 # Chapter One battles as the story fights them (round-1 command menu).
@@ -104,6 +105,7 @@ const STORY_BATTLES := {
 	"battle_protect_joey": {"encounter": "court_protect_joey"},
 	"battle_choir": {"encounter": "court_sealed_choir", "profile": "kai_unsettled"},
 	"battle_assessment": {"encounter": "civara_assessment_mage", "class": "mage"},
+	"battle_rejected": {"encounter": "the_rejected", "profile": "kai_unsettled", "stage": "aftermath"},
 }
 const LOGICAL := Vector2i(320, 180)
 

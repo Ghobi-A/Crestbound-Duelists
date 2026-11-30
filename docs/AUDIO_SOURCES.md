@@ -82,6 +82,7 @@ music's loudest 100 ms sits near −15 dBFS.
 | `battle/beast_snarl`, `beast_claw`, `beast_roar`, `beast_howl` | Old Greymaw's moves (Lunge and Feint, Rend and Frenzied Rend, Pounce, Howl) |
 | `battle/riven_hum`, `riven_slam`, `riven_pulse` | The Riven Wisp, Husk and Anchor's moves |
 | `battle/choir_toll`, `choir_chant`, `choir_shatter` | The Sealed Choir's Toll, Dirge and Requiem, and Collapse |
+| `battle/rejected_grasp`, `rejected_crack`, `rejected_hum` | The Rejected's moves (generated with ElevenLabs on 2026-11-30, from the prompts in the cue list) |
 | `battle/resonance_gain` | A Resonance gain big enough to show a number (5 or more) |
 | `ui/quest` | A quest starting, moving on or completing; the line shows under the location plate once any conversation has closed |
 

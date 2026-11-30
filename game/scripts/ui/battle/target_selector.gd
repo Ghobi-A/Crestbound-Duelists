@@ -40,7 +40,7 @@ func estimate_text(attacker: BattleUnit, move: Dictionary, resolver: BattleResol
 	var lines: Array[String] = []
 	# The violet panel already reads as target info; the name gets the whole line.
 	lines.append(target.display_name)
-	lines.append("%s  HP %d/%d" % [target.class_record.get("name", ""), target.hp, target.max_hp])
+	lines.append("%s  HP %s" % [target.class_record.get("name", ""), target.hp_text()])
 	lines.append("Damage %d–%d  ·  Hit %d%%" % [estimate.x, estimate.y, roundi(accuracy * 100)])
 	var extras: Array[String] = []
 	for mod in move.get("target_stat_mods", []):
