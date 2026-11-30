@@ -38,6 +38,9 @@ ACTIONS = {"brace"}
 # Effects are authored at twice the logical density: a 39 px battle body was
 # 78 px in the VFX Creator, so one effect pixel is half a logical pixel.
 SCALE = 0.5
+# Brace's guard emblem shows on a hit against a held guard, beside the
+# body (BattlePresentation): drawn smaller so it never hides the face.
+SCALE_OVERRIDES = {"brace": 0.38}
 LAYERS = ("front", "behind")
 
 
@@ -103,7 +106,7 @@ def build(key: str, crests: set[str] | None = None) -> dict:
     Image.fromarray(strips["front"], "RGBA").save(out / f"{key}.png", optimize=True)
     sidecar = {
         "frame_width": w, "frame_height": h, "frame_count": count, "fps": fps, "loop": False,
-        "anchor": [-left, -top], "anchor_to": "feet", "scale": SCALE,
+        "anchor": [-left, -top], "anchor_to": "feet", "scale": SCALE_OVERRIDES.get(key, SCALE),
         "impact": round(impact / fps, 3),
         "glow": _glow(np.concatenate([s[:, impact * w:(impact + 1) * w] for s in strips.values()], axis=1)),
     }
