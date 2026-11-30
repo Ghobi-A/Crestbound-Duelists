@@ -21,6 +21,7 @@ var _detail_label: Label
 var _hints: HintBar
 var _portrait: TextureRect
 var _figure: TextureRect
+var _formation_label: Label
 var _identity_label: Label
 var _roster: Control
 const CARD_HEIGHT := 31.0
@@ -83,6 +84,8 @@ func _build_ui() -> void:
 	_figure = TextureRect.new()
 	PresentationLayout.texture_box(_figure, Rect2(252, 76, 56, 76))
 	add_child(_figure)
+	_formation_label = UiStyle.make_label(self, Rect2(192, 137, 114, 12), "", 7, UiStyle.TEXT, UiStyle.MEDIUM)
+	_formation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_identity_label.add_theme_constant_override("line_spacing", 2)
 
 
@@ -119,21 +122,17 @@ func _refresh() -> void:
 		var full_hp := GameState.member_max_hp(build)
 		details.append("HP: %d/%d" % [GameState.member_hp(build), full_hp])
 		details.append("")
-		# Two lines is the whole budget left in this box at native font
-		# size: 70px holds six 9px lines at the theme's 3px spacing, and
-		# class/crest/entity/spacer already take four. So describe only
-		# the row this duelist is actually in — LEFT/RIGHT swaps it and
-		# the copy follows, which is the feedback that matters here.
-		# Explaining both rows at once clipped the second one silently.
-		if str(build.get("position", "front")) == "front":
-			details.append("FRONT ROW: hits hard, more exposed.")
-		else:
-			details.append("BACK ROW: safer, but weaker melee.")
+		var front := str(build.get("position", "front")) == "front"
+		details.append("More exposed to attacks." if front else "Safer, with weaker melee.")
+		_formation_label.modulate = UiStyle.GOLD_BRIGHT if front else PlaceholderPalette.SPECTRAL_VIOLET
+		_formation_label.text = "BACK        [FRONT]" if front else "[BACK]        FRONT"
+		_formation_label.visible = true
 		_detail_label.text = "\n".join(details)
 		CharacterPresentation.apply_portrait(_portrait, str(build.get("sprite_key", "")))
 		_show_figure(str(build.get("sprite_key", "")))
 	else:
 		_figure.visible = false
+		_formation_label.visible = false
 		var details: Array[String] = []
 		if not battlefield.is_empty():
 			details.append(battlefield.get("name", ""))
@@ -173,14 +172,14 @@ func _refresh_roster() -> void:
 		PresentationLayout.texture_box(portrait, Rect2(3.75, 3.75, 20.5, 23.5))
 		card.add_child(portrait)
 		CharacterPresentation.apply_portrait(portrait, str(build.get("sprite_key", "")))
-		var name_label := UiStyle.make_label(card, Rect2(30, 5, 128, 8), str(build.get("name", "?")).to_upper(), 6,
+		var name_label := UiStyle.make_label(card, Rect2(30, 5, 93, 8), str(build.get("name", "?")).to_upper(), 6,
 			UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, UiStyle.MEDIUM)
 		name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		var active := i < _slots
 		var row := str(build.get("position", "front")).to_upper()
 		UiStyle.make_label(card, Rect2(30, 17, 60, 7), "ACTIVE" if active else "RESERVE", UiStyle.FONT_SIZE,
 			UiStyle.TEXT_DIM if active else UiStyle.TEXT_FAINT)
-		var row_label := UiStyle.make_label(card, Rect2(96, 17, 60, 7), row + " ROW", UiStyle.FONT_SIZE,
+		var row_label := UiStyle.make_label(card, Rect2(113, 5, 43, 8), row + " ROW", UiStyle.FONT_SIZE,
 			UiStyle.GOLD if row == "FRONT" else PlaceholderPalette.SPECTRAL_VIOLET, UiStyle.MEDIUM)
 		row_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var begin_selected := _cursor == GameState.party.size()

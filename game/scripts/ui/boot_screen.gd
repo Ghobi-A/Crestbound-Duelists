@@ -12,7 +12,7 @@ const BOOT_SCENE := "res://scenes/boot/boot.tscn"
 const QUICK_BATTLE_CLASS := "warrior"
 
 # Columns are tab stops (CONTROLS_TABS), so they line up in a proportional face.
-const CONTROLS_TEXT := "\tKEYBOARD\tCONTROLLER\nMOVE\tWASD / Arrow keys\tD-pad / left stick\nCONFIRM\tZ / Enter / Space\tA\nBACK\tX / Escape\tB\nObjective: speak to Warden Almyra, then investigate the Hollow Court."
+const CONTROLS_TEXT := "\tKEYBOARD\tCONTROLLER\nMOVE\tWASD / Arrow keys\tD-pad / left stick\nCONFIRM\tZ / Enter / Space\tA\nBACK\tX / Escape\tB\nCurrent objectives are listed in the field menu’s Journal."
 const TOUCH_CONTROLS_TEXT := "\tON-SCREEN BUTTONS\nMOVE\tD-pad, left\nCONFIRM\tA, right\nBACK, MENU\tB, right\nHold A to skip the opening."
 const CONTROLS_TABS := [52.0, 88.0]  # widths between stops, not positions
 

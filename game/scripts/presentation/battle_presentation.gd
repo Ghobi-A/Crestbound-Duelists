@@ -146,8 +146,10 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 			# The guard catches the blow on the attacker's side of the body,
 			# clear of the face, and over the silhouette rim's flash.
 			var front := _reaction_offset(actor, victim, -7.0, 0.0)
-			vfx.play_effect("brace", struck.effect_origin() + front, "physical", "basic", "hit",
-				struck.position + front, victim.team == "player", struck.z_index)
+			var facing := signf(front.x)
+			if facing == 0.0:
+				facing = 1.0 if victim.team == "player" else -1.0
+			_guard_sparks(struck.effect_origin() + front, facing, struck.z_index + 2)
 		else:
 			struck.contact_flash(hold)
 			if heavy and GraphicsSettings.lighting():
@@ -201,6 +203,8 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 	var motion := Vector2.ZERO
 	if attacker != null:
 		motion = _strike_motion(attacker, defender, style, area)
+		if style == "fracture" and impact_kind == "magic":
+			motion = Vector2(0, -7)
 	var move_id := actor.move_id_of(move)
 	var contact := _contact_timing(attacker, style, weight, move_id) + clampf((absf(motion.x) - 72.0) * 0.0012, 0.0, 0.12)
 	if attacker != null and weight != "basic" and GraphicsSettings.lighting():
@@ -208,16 +212,23 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		if defender != null and not area:
 			point = point.lerp(defender.home_position + Vector2(0, -22),
 				0.69 if impact_kind == "physical" else 0.35)
-		var zoom := 1.10 if area else (1.21 if weight == "gambit" else 1.12)
+		var zoom := 1.04 if area else (1.17 if weight == "gambit" else 1.08)
 		_frame_shot(point, zoom, 0.25 if weight == "gambit" else 0.13, minf(contact, 0.25))
 	var key := str(move.get("vfx_key", ""))
 	var effect_delay := BattleVfx.impact_delay(key) if not victims.is_empty() else 0.0
+	for event in events:
+		if str(event.type) == "intercept" and sprites.has(event.protector) and sprites.has(event.original_target):
+			var protector: DuelistSprite = sprites[event.protector]
+			var original: DuelistSprite = sprites[event.original_target]
+			var step := (original.home_position - protector.home_position).limit_length(12.0)
+			protector.play("intercept", step, maxf(contact, effect_delay))
+			await get_tree().create_timer(0.13).timeout
 	# Start the longer wind-up first so the sprite and effect reach contact together.
 	if effect_delay > contact:
 		_start_impact_effects(victims, key, impact_kind, weight)
 		await get_tree().create_timer(effect_delay - contact).timeout
 	if attacker != null:
-		attacker.play("attack", motion, contact, style, move_id)
+		attacker.play("attack", motion, contact, style, move_id, weight == "gambit")
 		if style in ["channel", "surge", "invoke"] and GraphicsSettings.lighting():
 			var accent := palette_accent(actor)
 			var radius := 11.0 if style == "channel" and weight != "gambit" else 18.0
@@ -246,6 +257,9 @@ func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> 
 	var animation := str(move.get("animation_key", ""))
 	if str(move.get("target_rule", "")) == "self":
 		return "shield" if actor.class_id == "guardian" else "channel"
+	var boss_style := _boss_style(actor)
+	if boss_style != "":
+		return boss_style
 	if impact_kind == "magic":
 		if actor.class_id == "mage":
 			return "surge" if animation in ["burst", "cast_heavy"] else "channel"
@@ -274,6 +288,14 @@ func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> 
 			return "strike"
 
 
+func _boss_style(unit: BattleUnit) -> String:
+	match unit.sprite_key():
+		"greymaw": return "pounce"
+		"sealed_choir": return "requiem"
+		"the_rejected": return "fracture"
+	return ""
+
+
 func _contact_timing(attacker: DuelistSprite, style: String, weight: String, move_id := "") -> float:
 	var authored := attacker.contact_time(move_id) if attacker != null else 0.0
 	var beats := 0.0 if weight == "basic" else (0.06 if weight == "signature" else 0.14)
@@ -281,6 +303,7 @@ func _contact_timing(attacker: DuelistSprite, style: String, weight: String, mov
 		"strike": 0.24, "dash": 0.23, "cleave": 0.31, "shield": 0.29,
 		"vault": 0.32, "channel": 0.26, "invoke": 0.38,
 		"rush": 0.35, "slam": 0.37, "surge": 0.36,
+		"pounce": 0.37, "requiem": 0.48, "fracture": 0.43,
 	}
 	return maxf(authored * 0.76, float(base[style])) + beats
 
@@ -293,6 +316,8 @@ func _strike_motion(attacker: DuelistSprite, defender: DuelistSprite, style: Str
 		return Vector2(sign * 2, 0)
 	if style == "invoke":
 		return Vector2(sign * 3, -11)
+	if style == "requiem":
+		return Vector2(0, -8)
 	if defender == null or defender == attacker:
 		return Vector2(0, 2)
 	if area:
@@ -334,6 +359,24 @@ func _ground_ring(at: Vector2, accent: Color, duration: float, radius: float, de
 	tween.chain().tween_callback(ring.queue_free)
 
 
+func _guard_sparks(at: Vector2, facing: float, depth: int) -> void:
+	var sparks := Node2D.new()
+	sparks.position = at
+	sparks.z_index = depth
+	stage.add_child(sparks)
+	for i in range(-2, 3):
+		var ray := Line2D.new()
+		var direction := Vector2(facing, float(i) * 0.45).normalized()
+		ray.points = PackedVector2Array([direction * 2, direction * (7 - abs(i))])
+		ray.width = 0.8
+		ray.default_color = Color("f5e2a7")
+		sparks.add_child(ray)
+	var tween := sparks.create_tween().set_parallel()
+	tween.tween_property(sparks, "scale", Vector2.ONE * 1.55, 0.13)
+	tween.tween_property(sparks, "modulate:a", 0.0, 0.13)
+	tween.chain().tween_callback(sparks.queue_free)
+
+
 func _spell_beats(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistSprite, victims: Array[BattleUnit],
 		move: Dictionary, weight: String, contact: float, area: bool) -> void:
 	## Magic reads in three beats around the caster's own wind-up: energy
@@ -344,14 +387,14 @@ func _spell_beats(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistS
 	var strong := weight != "basic"
 	var facing := 1.0 if actor.team == "player" else -1.0
 	var hand := attacker.effect_origin() + Vector2(facing * 7.0, 2.0)
-	var release_at := contact * 0.68
+	var release_at := contact * (0.78 if actor.class_id == "sorcerer" else 0.62)
 	SpellFx.gather(stage, hand, school, release_at, strong)
 	if strong:
 		AudioRouter.play_sfx("battle", "spell_gather", -4.0)
 	if school == "ward":
 		SpellFx.ward(stage, attacker.home_position, contact + 0.2)
 		return
-	if school == "hex":
+	if school == "hex" or area:
 		for victim in victims:
 			SpellFx.sigil(stage, (sprites[victim] as DuelistSprite).home_position, contact)
 	get_tree().create_timer(release_at).timeout.connect(func() -> void:
@@ -412,7 +455,7 @@ func play_extra_event(event: Dictionary) -> void:
 			_float(caster, "status", "WIND-UP")
 			if sprites.has(caster):
 				var source: DuelistSprite = sprites[caster]
-				source.play("charge")
+				source.play("charge", Vector2.ZERO, 0.0, _boss_style(caster))
 				if GraphicsSettings.lighting():
 					_frame_shot(source.home_position + Vector2(0, -32), 1.15, 0.23, 0.20)
 					_ground_ring(source.home_position, palette_accent(caster), 0.45, 24.0, source.z_index - 1)
@@ -429,9 +472,13 @@ func play_extra_event(event: Dictionary) -> void:
 		"falter":
 			hud.set_message("%s's attack falters!" % event.actor.display_name)
 			_float(event.actor, "status", "FALTER")
+			if sprites.has(event.actor):
+				sprites[event.actor].play("hit", Vector2(0, 3))
 		"stagger":
 			_float(event.target, "status", "STAGGER" if not bool(event.get("delayed", false)) else "STAGGER · DELAYED")
 			AudioRouter.play_sfx("battle", "stagger")
+			if sprites.has(event.target) and event.target.is_alive():
+				sprites[event.target].play("hit", Vector2(0, 3))
 		"awaken":
 			await play_awakening(event.actor, CrestRuntime.awakening_banner_text(event.actor), palette_accent(event.actor))
 		"survive_lethal":
@@ -472,6 +519,11 @@ func play_extra_event(event: Dictionary) -> void:
 				if bool(event.get("ko", false)): sprites[event.target].play("defeat")
 			await get_tree().create_timer(0.18).timeout
 		"phase":
+			var unit: BattleUnit = event.unit
+			if sprites.has(unit):
+				var boss: DuelistSprite = sprites[unit]
+				boss.play("phase", Vector2.ZERO, 0.0, _boss_style(unit))
+				_ground_ring(boss.home_position, palette_accent(unit), 0.55, 29.0, boss.z_index - 1)
 			var banner := str(event.get("banner", ""))
 			hud.play_awakening_banner(banner if banner != "" else str(event.name).to_upper(), Color(0.86, 0.32, 0.3))
 			AudioRouter.play_sfx("battle", "phase")

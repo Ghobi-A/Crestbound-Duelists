@@ -396,20 +396,14 @@ const STAT_COLUMNS := [
 
 
 static func draw_stat_profile(canvas: CanvasItem, at: Vector2, width: float, stats: Dictionary) -> void:
-	## One shared scale, so bar lengths compare honestly: HP against the
-	## highest class HP, every combat stat against the highest combat stat of
-	## any class. Exact values are always printed beside the bar.
+	## Each stat uses the same scale across all classes. Exact values
+	## remain visible beside the bars.
 	var maxima := {}
-	var combat_max := 1
 	for class_id in GameData.class_ids():
 		var base_stats: Dictionary = GameData.get_class_record(class_id).get("base_stats", {})
-		maxima["hp"] = maxi(int(maxima.get("hp", 1)), int(base_stats.get("hp", 0)))
 		for stat in STAT_COLUMNS:
-			if stat[0] != "hp":
-				combat_max = maxi(combat_max, int(base_stats.get(stat[0], 0)))
-	for stat in STAT_COLUMNS:
-		if stat[0] != "hp":
-			maxima[stat[0]] = combat_max
+			var key: String = stat[0]
+			maxima[key] = maxi(int(maxima.get(key, 1)), int(base_stats.get(key, 0)))
 
 	var cell_width := (width - 8.0) / 2.0
 	for i in STAT_COLUMNS.size():

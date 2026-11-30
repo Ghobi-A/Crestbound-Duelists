@@ -12,7 +12,7 @@ signal save_requested
 signal title_requested
 
 const TABS := ["Party", "Status", "Abilities", "Crests", "Entities", "Inventory", "Journal", "Settings", "Save", "Title"]
-const ENTERABLE := ["Abilities", "Inventory", "Settings", "Save", "Title"]
+const ENTERABLE := ["Abilities", "Inventory", "Journal", "Settings", "Save", "Title"]
 const CONTENT := Rect2(86, 20, 226, 136)
 const TAB_TOP := 22.0
 const TAB_PITCH := 12.5
@@ -120,8 +120,12 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 				row = wrapi(row + vertical, 0, maxi(1, items.size()))
 				AudioRouter.play_sfx("ui", "move", -6.0)
 			elif confirm and not items.is_empty():
-				status_text = GameState.use_item(str(items[row].id), clampi(member_index, 0, GameState.party.size() - 1))
+				status_text = GameState.use_item(str(items[clampi(row, 0, items.size() - 1)].id), clampi(member_index, 0, GameState.party.size() - 1))
 				AudioRouter.play_sfx("battle", "item", -6.0)
+		"Journal":
+			if vertical != 0:
+				row = clampi(row + vertical, 0, maxi(0, _journal_entries().size() - 1))
+				AudioRouter.play_sfx("ui", "move", -6.0)
 		"Settings":
 			pass  # SettingsPanel takes the input (_unhandled_input)
 		"Save":
@@ -204,7 +208,9 @@ func _affinity(build: Dictionary) -> Dictionary:
 
 func _refresh() -> void:
 	var hints: Array = [["move_v", "Tab"], ["cancel", "Close"]]
-	if in_content:
+	if in_content and current_tab() == "Journal":
+		hints = [["move_v", "Quest"], ["cancel", "Back"]]
+	elif in_content:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
 		hints = [["move_v", "Tab"], ["interact", "Open"], ["cancel", "Close"]]
@@ -318,7 +324,9 @@ func _draw_crests() -> void:
 		_text(Vector2(x, CONTENT.position.y + 28), "No Crest. Greymere has never had much use for them.", 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
 		return
 	var crest := GameData.get_crest(crest_id)
-	_text(Vector2(x, CONTENT.position.y + 28), str(crest.get("name", crest_id)), 8, UiStyle.GOLD_BRIGHT, -1, UiStyle.SERIF_BOLD)
+	UiStyle.draw_selection_band(_page, Rect2(x - 3, CONTENT.position.y + 19, CONTENT.size.x - 10, 14))
+	UiStyle.draw_glyph(_page, "slot_gambit", Vector2(x + 4, CONTENT.position.y + 26), 3.0, UiStyle.GOLD)
+	_text(Vector2(x + 13, CONTENT.position.y + 29), str(crest.get("name", crest_id)), 8, UiStyle.GOLD_BRIGHT, -1, UiStyle.INTERFACE)
 	var lines := UiStyle.font(UiStyle.REGULAR).get_multiline_string_size(str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6)
 	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 40), str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 4, UiStyle.TEXT)
 	var gains: Dictionary = crest.get("resonance_gain", {})
@@ -338,9 +346,12 @@ func _draw_entities() -> void:
 	var entity_id := str(build.get("entity_id", ""))
 	if entity_id == "":
 		_text(Vector2(x, CONTENT.position.y + 28), "No Bonded Entity.", 7, UiStyle.TEXT_DIM)
+		_text(Vector2(x, CONTENT.position.y + 41), "A bonded Entity can grant an additional move.", 7, UiStyle.TEXT_DIM)
 		return
 	var entity := GameData.get_entity(entity_id)
-	_text(Vector2(x, CONTENT.position.y + 28), str(entity.get("name", entity_id)), 8, UiStyle.GOLD_BRIGHT, -1, UiStyle.SERIF_BOLD)
+	UiStyle.draw_selection_band(_page, Rect2(x - 3, CONTENT.position.y + 19, CONTENT.size.x - 10, 14))
+	UiStyle.draw_glyph(_page, "skill", Vector2(x + 4, CONTENT.position.y + 26), 3.0, UiStyle.GOLD)
+	_text(Vector2(x + 13, CONTENT.position.y + 29), str(entity.get("name", entity_id)), 8, UiStyle.GOLD_BRIGHT, -1, UiStyle.INTERFACE)
 	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 40), str(entity.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 4, UiStyle.TEXT)
 	var granted := str(entity.get("granted_move", ""))
 	if granted != "" and GameData.has_move(granted):
@@ -354,39 +365,75 @@ func _draw_inventory() -> void:
 	var x := CONTENT.position.x + 8
 	if items.is_empty():
 		_text(Vector2(x, CONTENT.position.y + 28), "Nothing in the bag.", 7, UiStyle.TEXT_DIM)
-	for i in items.size():
-		var band := Rect2(x - 3, CONTENT.position.y + 19 + i * 13, CONTENT.size.x - 10, 12)
-		if in_content and i == row:
+	var selected := clampi(row if in_content else 0, 0, maxi(0, items.size() - 1))
+	var first := clampi(selected - 2, 0, maxi(0, items.size() - 5))
+	for i in range(first, mini(first + 5, items.size())):
+		var band := Rect2(x - 3, CONTENT.position.y + 19 + (i - first) * 13, CONTENT.size.x - 10, 12)
+		if i == selected:
 			UiStyle.draw_selection_band(_page, band)
-		_text(band.position + Vector2(5, 8.5), "%s  ×%d" % [items[i].name, items[i].count], 7, UiStyle.GOLD_BRIGHT if in_content and i == row else UiStyle.TEXT)
-	if in_content and not items.is_empty():
-		_text(Vector2(x, CONTENT.end.y - 16), str(items[row].text), 6, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
+		_text(band.position + Vector2(5, 8.5), "%s  ×%d" % [items[i].name, items[i].count], 7,
+			UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT)
+	if not items.is_empty():
+		var lines := UiStyle.wrap(str(items[selected].text), CONTENT.size.x - 16, 7)
+		for i in mini(3, lines.size()):
+			_text(Vector2(x, CONTENT.position.y + 91 + 9 * i), lines[i], 7, UiStyle.TEXT_DIM)
 	var charms: Array = GameState.equipment_owned
 	if not charms.is_empty():
 		var names: Array = charms.map(func(c): return str(GameData.get_equipment(str(c)).get("name", c)))
-		_text(Vector2(x, CONTENT.end.y - 26), "Charms: " + ", ".join(names), 6, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
+		_text(Vector2(x, CONTENT.end.y - 6), "Charms: " + ", ".join(names), 6, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
 
 
-func _draw_journal() -> void:
-	_heading("Journal")
-	var y := CONTENT.position.y + 26
+func _journal_entries() -> Array[Dictionary]:
+	var current: Array[Dictionary] = []
+	var completed: Array[Dictionary] = []
 	var quests: Array = GameData.datasets.get("quests", {}).values()
 	for kind in ["main", "side"]:
 		for quest in quests:
-			if str(quest.get("kind", "")) != kind or y > CONTENT.end.y - 10:
+			if str(quest.get("kind", "")) != kind:
 				continue
 			var state := GameState.quest_state(quest)
 			if state == "hidden":
 				continue
-			var label := ("" if kind == "main" else "Side: ") + str(quest.name) + ("  (done)" if state == "complete" else "")
-			_text(Vector2(CONTENT.position.x + 8, y), label, 7, UiStyle.TEXT_DIM if state == "complete" else UiStyle.TEXT)
-			if state != "complete":
-				for step in quest.get("steps", []):
-					if not GameState.has_flag(str(step.flag)):
-						_text(Vector2(CONTENT.position.x + 18, y + 8), str(step.text), 6, UiStyle.GOLD, CONTENT.size.x - 26, UiStyle.MEDIUM)
-						y += 8
-						break
-			y += 12
+			var entry := {"name": str(quest.name), "category": "Main story" if kind == "main" else "Side quest", "detail": "Completed", "complete": state == "complete"}
+			if state == "complete":
+				completed.append(entry)
+				continue
+			for step in quest.get("steps", []):
+				if not GameState.has_flag(str(step.flag)):
+					entry.detail = str(step.text)
+					break
+			current.append(entry)
+	current.append_array(completed)
+	return current
+
+
+func _draw_journal() -> void:
+	_heading("Journal")
+	var entries := _journal_entries()
+	var x := CONTENT.position.x + 8
+	if entries.is_empty():
+		_text(Vector2(x, CONTENT.position.y + 28), "No quests to show.", 7, UiStyle.TEXT_DIM)
+		return
+	var selected := clampi(row if in_content else 0, 0, entries.size() - 1)
+	var first := clampi(selected - 2, 0, maxi(0, entries.size() - 5))
+	for i in range(first, mini(first + 5, entries.size())):
+		var entry := entries[i]
+		var y := CONTENT.position.y + 23 + (i - first) * 14
+		if i == selected:
+			UiStyle.draw_selection_band(_page, Rect2(x - 3, y - 8, CONTENT.size.x - 10, 12))
+		var colour := UiStyle.TEXT_DIM if entry.complete else UiStyle.TEXT
+		_text(Vector2(x, y), entry.name, 7, UiStyle.GOLD_BRIGHT if i == selected else colour, CONTENT.size.x - 48, UiStyle.MEDIUM)
+		UiStyle.draw_text(_page, Vector2(x, y), entry.category, 5, colour,
+			CONTENT.size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
+	var detail := str(entries[selected].detail)
+	var lines := UiStyle.wrap(detail, CONTENT.size.x - 16, 7)
+	var detail_y := CONTENT.position.y + 27 + mini(entries.size(), 5) * 14
+	for i in mini(4, lines.size()):
+		var line := lines[i]
+		_text(Vector2(x, detail_y + i * 9), line, 7, UiStyle.TEXT, CONTENT.size.x - 16)
+	if entries.size() > 5:
+		UiStyle.draw_text(_page, Vector2(x, CONTENT.end.y - 7), "%d / %d" % [selected + 1, entries.size()],
+			6, UiStyle.TEXT_DIM, CONTENT.size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT)
 
 
 func _draw_settings() -> void:

@@ -111,6 +111,8 @@ func _build_world() -> void:
 				_blocked[Vector2i(x,y)] = true
 	if definition.has("painted"):
 		PaintedDressing.build(self, definition.rows, _blocked)
+		if location_id == "route_01":
+			_add_greymaw_tracks()
 	for door in definition.doors:
 		var tile := WorldCatalog.tile(door.tile)
 		if not WorldCatalog.present(door):
@@ -126,6 +128,7 @@ func _build_world() -> void:
 			_exits[WorldCatalog.tile(edge)] = exit
 		if exit.get("marker", false) or definition.get("painted_interior", {}).get("style", "") == "court":
 			_add_exit_marker(exit)
+			_add_exit_threshold(exit)
 	if definition.has("painted_interior"):
 		return
 	var atmosphere := WorldAtmosphere.new()
@@ -230,6 +233,55 @@ func _process(_delta: float) -> void:
 	_camera.position = _camera_follow.round()
 	_hud.visible = not (_dialogue.active or _menu_open)
 	_hud.show_context(context_verb())
+
+func _add_greymaw_tracks() -> void:
+	var tracks := Node2D.new()
+	tracks.z_index = -16
+	tracks.draw.connect(func() -> void:
+		for item in definition.interactions:
+			if str(item.get("flag", "")) != "greymaw_tracks_found":
+				continue
+			var center := (Vector2(WorldCatalog.tile(item.tile)) + Vector2(0.5, 0.5)) * TILE
+			for stamp in 3:
+				var at := center + Vector2(-stamp * 4.1, stamp * 5.2 - 5.0)
+				tracks.draw_circle(at, 2.2, Color("392921"), true, -1.0, true)
+				for toe in 3:
+					var point := at + Vector2(-3.0 + 1.7 * toe, 2.1 + 0.6 * (toe % 2))
+					tracks.draw_circle(point, 0.75, Color("2c2119"), true, -1.0, true)
+	)
+	add_child(tracks)
+
+
+func _add_exit_threshold(exit: Dictionary) -> void:
+	if not WorldCatalog.present(exit) or exit.tiles.is_empty():
+		return
+	var threshold := Node2D.new()
+	threshold.z_index = -15
+	var direction := Vector2(WorldCatalog.tile(exit.direction))
+	for tile in exit.tiles:
+		threshold.position += (Vector2(WorldCatalog.tile(tile)) + Vector2(0.5, 0.5)) * TILE
+	threshold.position /= exit.tiles.size()
+	threshold.rotation = Vector2.UP.angle_to(direction)
+	var width := float(exit.tiles.size() * TILE)
+	threshold.draw.connect(func() -> void:
+		threshold.draw_rect(Rect2(-width / 2.0, -8, width, 23), Color(0.07, 0.09, 0.11, 0.85))
+		for step in 4:
+			var y := -8.0 + step * 5.5
+			var stone := Color("59606a").lightened(0.05 * step)
+			threshold.draw_rect(Rect2(-width / 2.0 + 3, y, width - 6, 5), stone)
+			threshold.draw_line(Vector2(-width / 2.0 + 3, y + 4), Vector2(width / 2.0 - 3, y + 4), Color("a39980"), 0.7)
+		for side in [-1, 1]:
+			var edge: float = side * (width / 2.0 - 2)
+			threshold.draw_line(Vector2(edge, -8), Vector2(edge, 15), Color("b99c65"), 1.5)
+			threshold.draw_circle(Vector2(edge, 13), 1.8, Color("ffd589"), true, -1.0, true)
+		if location_id == "civara_forecourt":
+			for i in range(3):
+				var y := 28.0 + i * 12.0
+				threshold.draw_polyline(PackedVector2Array([Vector2(-6, y + 5), Vector2(0, y), Vector2(6, y + 5)]),
+					Color("ad986f"), 1.2, true)
+	)
+	add_child(threshold)
+
 
 func _add_exit_marker(exit: Dictionary) -> void:
 	var marker := Node2D.new()

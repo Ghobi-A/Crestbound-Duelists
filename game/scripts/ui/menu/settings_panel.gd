@@ -50,6 +50,7 @@ func _draw() -> void:
 		var track_x := band.position.x + band.size.x * 0.48
 		if selected:
 			UiStyle.draw_selection_band(self, band)
+			UiStyle.draw_frame(self, band, UiStyle.GOLD)
 		UiStyle.draw_text(self, band.position + Vector2(5, 9), str(ROWS[i][1]), 7,
 			UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 		if key == "graphics":

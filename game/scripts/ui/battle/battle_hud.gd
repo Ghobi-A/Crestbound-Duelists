@@ -8,7 +8,7 @@ const CARD_AREA := Rect2(8, 0, 304, 31)
 const CARD_GAP := 3.0
 const TEAM_GAP := 8.0
 const MENU_TOP := 25.0
-const INFO_RECT := Rect2(202, -31, 112, 29)
+const INFO_RECT := Rect2(220, -109, 94, 42)
 const RAIL := Rect2(6, 3, 222, 26)
 
 var action_menu: ActionMenu
@@ -19,6 +19,7 @@ var _message_label: Label
 var _message_plate: ColorRect
 var _info_label: Label
 var _info_panel: UiPanel
+var _info_reveal: Tween
 var _rows: Dictionary = {}   # BattleUnit -> UnitStatusPanel
 var _tokens: Dictionary = {} # BattleUnit -> TurnToken
 var _turn_order: Array = []  # BattleUnit, projected initiative
@@ -67,8 +68,8 @@ func _ready() -> void:
 	_info_panel = UiPanel.create(INFO_RECT.position, INFO_RECT.size, UiStyle.TARGET)
 	_info_panel.visible = false
 	bottom.add_child(_info_panel)
-	_info_label = UiStyle.make_label(_info_panel, Rect2(5, 2, INFO_RECT.size.x - 10, INFO_RECT.size.y - 3), "", 5, UiStyle.TEXT)
-	_info_label.add_theme_constant_override("line_spacing", -1)
+	_info_label = UiStyle.make_label(_info_panel, Rect2(5, 2, INFO_RECT.size.x - 10, INFO_RECT.size.y - 3), "", 7, UiStyle.TEXT, UiStyle.MEDIUM)
+	_info_label.add_theme_constant_override("line_spacing", 0)
 	_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	round_preview = RoundPreview.new()
@@ -187,6 +188,7 @@ func refresh_rows() -> void:
 
 func _refresh_card_highlights() -> void:
 	for unit in _rows:
+		_rows[unit].targeted = unit == _target
 		_rows[unit].highlighted = unit == _acting or unit == _target
 		_rows[unit].refresh()
 
@@ -266,12 +268,16 @@ func show_info(text: String) -> void:
 	action_menu.visible = false
 	_info_panel.set_role(UiStyle.TARGET)
 	_info_label.text = text
+	if _info_panel.visible:
+		return
 	_info_panel.visible = true
+	if is_instance_valid(_info_reveal):
+		_info_reveal.kill()
 	_info_panel.modulate.a = 0.0
 	_info_panel.position.y = INFO_RECT.position.y + 2
-	var reveal := create_tween().set_parallel()
-	reveal.tween_property(_info_panel, "position:y", INFO_RECT.position.y, 0.12).set_ease(Tween.EASE_OUT)
-	reveal.tween_property(_info_panel, "modulate:a", 1.0, 0.12)
+	_info_reveal = create_tween().set_parallel()
+	_info_reveal.tween_property(_info_panel, "position:y", INFO_RECT.position.y, 0.12).set_ease(Tween.EASE_OUT)
+	_info_reveal.tween_property(_info_panel, "modulate:a", 1.0, 0.12)
 
 
 func hide_info() -> void:

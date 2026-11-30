@@ -13,6 +13,17 @@ const WALL_ROWS := 2
 # Display widths (logical px) of decor, scaled from their source art.
 const WIDTHS := {"window": 20.0, "banner": 11.0, "sconce": 9.0}
 
+const RUGS := {
+	"kai_house": [Vector2(0.51, 0.48), 0.41, Color("9fb2e3")],
+	"lena_house": [Vector2(0.31, 0.56), 0.28, Color("d5ad9d")],
+	"joey_home": [Vector2(0.51, 0.60), 0.32, Color("ceb58b")],
+	"inn": [Vector2(0.49, 0.55), 0.48, Color("d2888c")],
+	"gell_shop": [Vector2(0.42, 0.34), 0.30, Color("b6c599")],
+	"silas_study": [Vector2(0.40, 0.48), 0.37, Color("a898c6")],
+	"civara_registry": [Vector2(0.50, 0.44), 0.38, Color("a4cbd8")],
+	"civara_provisioner": [Vector2(0.50, 0.37), 0.24, Color("d1b79d")],
+}
+var location_id := ""
 var rows: Array = []
 var props: Array = []
 var lights: Array = []
@@ -27,6 +38,7 @@ const COURT_TINT := Color(0.50, 0.58, 0.73)
 
 
 func setup(location: Dictionary) -> void:
+	location_id = str(location.id)
 	rows = location.rows
 	props = location.props
 	lights = location.lights
@@ -49,6 +61,8 @@ func _ready() -> void:
 	if style == "court":
 		modulate = COURT_TINT
 		_build_water()
+		if location_id == "court_chamber":
+			_build_chamber_inlay()
 	else:
 		_dress_back_wall()
 		if style == "candlelit":
@@ -88,10 +102,20 @@ func _build_water() -> void:
 func _draw_water_edge(water: Node2D, center: Vector2, outward: Vector2, seed: int) -> void:
 	var side := outward.orthogonal()
 	var edge := center + outward * 7.5
+	# Stone coping sits inside the non-walkable water cell. Keep the
+	# entire silhouette off the adjacent walkable bank.
+	for block in range(2):
+		var start := edge + side * (-8.0 + float(block) * 8.0)
+		var depth := 2.4 + float((seed + block * 3) % 4) * 0.65
+		var slab := PackedVector2Array([start, start + side * 7.6,
+			start + side * 7.0 - outward * depth, start + side * 0.8 - outward * (depth + 0.8)])
+		water.draw_colored_polygon(slab, Color("4a5357") if block == 0 else Color("586163"))
+		water.draw_line(slab[0], slab[1], Color("818a84"), 0.7)
+		water.draw_line(slab[2], slab[3], Color("222f3d"), 0.8)
 	var points := PackedVector2Array()
 	for i in range(5):
 		var inset := float((i * 3 + seed) % 4) * 0.6 if i % 4 != 0 else 0.0
-		points.append(edge + side * (i * 4.0 - 8.0) - outward * inset)
+		points.append(edge + side * (i * 4.0 - 8.0) - outward * (5.0 + inset))
 	water.draw_polyline(points, Color("2d5561"), 2.0)
 	water.draw_polyline(points, Color("83a9a7"), 0.65)
 
@@ -168,12 +192,34 @@ func _dress_floor() -> void:
 	var rug := Sprite2D.new()
 	rug.texture = rug_tex
 	rug.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var width := minf(floor_rect.size.x * 0.42, 7.0) * TILE
+	var layout: Array = RUGS.get(location_id, [Vector2(0.5, 0.55), 0.42, Color.WHITE])
+	var width := minf(floor_rect.size.x * float(layout[1]), 8.5) * TILE
 	rug.scale = Vector2.ONE * width / rug_tex.get_width()
-	rug.position = (Vector2(floor_rect.position) + Vector2(floor_rect.size) * Vector2(0.5, 0.55)) * TILE
+	rug.position = (Vector2(floor_rect.position) + Vector2(floor_rect.size) * Vector2(layout[0])) * TILE
+	rug.modulate = layout[2]
 	rug.z_as_relative = false
 	rug.z_index = -18
 	add_child(rug)
+
+
+func _build_chamber_inlay() -> void:
+	var mosaic := Node2D.new()
+	mosaic.position = (Vector2(floor_rect.position) + Vector2(floor_rect.size) * Vector2(0.53, 0.58)) * TILE
+	mosaic.z_as_relative = false
+	mosaic.z_index = -18
+	mosaic.draw.connect(func() -> void:
+		var bronze := Color(0.84, 0.68, 0.42, 0.86)
+		var patina := Color(0.10, 0.20, 0.25, 0.28)
+		mosaic.draw_circle(Vector2.ZERO, 35.0, patina, true, -1.0, true)
+		for radius in [14.0, 28.0, 35.0]:
+			mosaic.draw_arc(Vector2.ZERO, radius, 0.0, TAU, 48, bronze, 1.15, true)
+		for i in 8:
+			var ray := Vector2.from_angle(TAU * i / 8.0)
+			var tangent := ray.orthogonal()
+			mosaic.draw_colored_polygon(PackedVector2Array([ray * 13, ray * 31,
+				ray * 22 + tangent * 3, ray * 18, ray * 22 - tangent * 3]), bronze)
+	)
+	add_child(mosaic)
 
 
 func _decor(kind: String, foot: Vector2, z: int) -> void:

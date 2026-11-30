@@ -573,7 +573,7 @@ func contact_flash(duration: float) -> void:
 		_sprite.self_modulate = Color.WHITE
 
 
-func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "") -> void:
+func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false) -> void:
 	_attack_state = attack_state_for(move_id) if state == "attack" else "attack"
 	_play_serial += 1
 	_state = state
@@ -617,7 +617,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 		var lean := 1.0 if unit.team == "player" else -1.0   # attacks lean toward the enemy side
 		match state:
 			"attack":
-				_animate_attack(motion, contact, style)
+				_animate_attack(motion, contact, style, heavy)
 			"hit":
 				var knockback := motion if motion != Vector2.ZERO else Vector2(-3.0 * lean, 0)
 				_tween = create_tween()
@@ -670,14 +670,24 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 				_tween_rim(0.0, Color(0.55, 0.95, 0.6, 0.9), 0.3, 0.9)
 				_rim_kind = ""
 				get_tree().create_timer(0.32).timeout.connect(sync_status_rim)
-			"charge":
-				_tween = create_tween().set_trans(Tween.TRANS_SINE)
-				_tween.tween_property(self, "position", home_position + Vector2(-4.0 * lean, -5.0), 0.18)
-				_tween.tween_property(self, "position", home_position, 0.16)
+			"charge", "phase":
+				_animate_boss_tell(style, lean, state == "phase")
+			"intercept":
+				_tween = create_tween().set_trans(Tween.TRANS_QUAD)
+				_tween.tween_property(self, "position", home_position + motion, 0.13).set_ease(Tween.EASE_OUT)
+				_tween.tween_interval(maxf(0.12, contact))
+				_tween.tween_property(self, "position", home_position, 0.18)
+				if _sprite_pivot != null:
+					_pivot_tween = create_tween()
+					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.10, 0.88), 0.13)
+					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, maxf(0.12, contact) + 0.18)
 			"awaken":
 				_tween_rim(0.4, RIM_AWAKE, 0.45, 1.3)
 				_rim_kind = "awake"
-				var lift := Vector2(0, -3)
+				var lifts := {"warrior": Vector2(0, -5), "guardian": Vector2(0, 1),
+					"assassin": Vector2(-6 * lean, -4), "mage": Vector2(0, -8),
+					"sorcerer": Vector2(0, -12)}
+				var lift: Vector2 = lifts.get(unit.class_id, Vector2(0, -3))
 				_tween = create_tween()
 				_tween.tween_property(self, "position", home_position + lift, 0.12)
 				_tween.tween_property(self, "position", home_position, 0.18)
@@ -689,7 +699,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 	# Placeholder path (no sheet available for this build).
 	match state:
 		"attack":
-			_animate_attack(motion, contact, style)
+			_animate_attack(motion, contact, style, heavy)
 			_tween.tween_callback(_emit_done.bind("attack"))
 		"dodge", "guard_impact":
 			_animate_evade_or_guard(motion, state == "guard_impact")
@@ -709,7 +719,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 	queue_redraw()
 
 
-func _animate_attack(motion: Vector2, contact: float, style: String) -> void:
+func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool) -> void:
 	if motion == Vector2.ZERO and contact <= 0.0:
 		motion = Vector2(6 if unit.team == "player" else -6, 0)
 	var windup := contact if contact > 0.0 else maxf(contact_time(), 0.10)
@@ -726,6 +736,24 @@ func _animate_attack(motion: Vector2, contact: float, style: String) -> void:
 			waypoint = motion * 0.51 + Vector2(0, 2)
 			follow = Vector2(facing * 7, 2)
 			recovery = 0.36
+		"pounce":
+			anticipation = 0.53
+			load_pose = Vector2(-facing * 7.0, 5)
+			waypoint = motion * 0.66 + Vector2(0, -24)
+			follow = Vector2(facing * 6, 5)
+			recovery = 0.38
+		"requiem":
+			anticipation = 0.57
+			load_pose = Vector2(0, -9)
+			waypoint = Vector2(0, -16)
+			follow = Vector2(0, 6)
+			recovery = 0.38
+		"fracture":
+			anticipation = 0.56
+			load_pose = Vector2(-facing * 7.0, 0)
+			waypoint = motion * 0.29 + Vector2(0, -8)
+			follow = Vector2(facing * 5, 3)
+			recovery = 0.34
 		"slam":
 			anticipation = 0.36
 			load_pose = Vector2(-facing * 6.0, 3)
@@ -771,6 +799,10 @@ func _animate_attack(motion: Vector2, contact: float, style: String) -> void:
 			waypoint = motion * 0.52 + Vector2(0, -10)
 			follow = Vector2(-facing * 2.0, -2)
 			recovery = 0.34
+	if heavy:
+		load_pose *= 1.42
+		follow *= 1.45
+		recovery += 0.07
 	var load_time := windup * anticipation
 	var approach := windup * (1.0 - anticipation) * 0.64
 	var release := windup - load_time - approach
@@ -788,16 +820,62 @@ func _animate_attack(motion: Vector2, contact: float, style: String) -> void:
 	_tween.tween_property(self, "position", home_position, recovery).set_ease(Tween.EASE_IN_OUT)
 	if _sprite_pivot != null:
 		_tween.tween_callback(_restore_pose_depth)
-	if _sprite_pivot == null or has_frames(_attack_state):
+	if _sprite_pivot == null:
 		return
-	# Preserve authored silhouettes, with a matching body accent for static art.
+	var profiles := {
+		"cleave": [Vector2(1.08, 0.89), -13.0, Vector2(1.12, 0.98), 15.0, 10.0],
+		"shield": [Vector2(1.12, 0.85), -5.0, Vector2(1.15, 0.92), 8.0, -10.0],
+		"dash": [Vector2(1.17, 0.81), -10.0, Vector2(1.16, 0.89), 20.0, 12.0],
+		"channel": [Vector2(0.96, 1.045), -5.0, Vector2(1.05, 1.02), 7.0, -4.0],
+		"surge": [Vector2(0.90, 0.94), -6.0, Vector2(1.14, 1.07), 9.0, -7.0],
+		"invoke": [Vector2(0.91, 1.09), -9.0, Vector2(1.13, 1.06), 6.0, 11.0],
+		"pounce": [Vector2(1.19, 0.73), -6.0, Vector2(1.18, 0.91), 12.0, 9.0],
+		"requiem": [Vector2(0.93, 1.08), -2.0, Vector2(1.15, 1.10), 4.0, -4.0],
+		"fracture": [Vector2(0.94, 1.08), -12.0, Vector2(1.16, 0.93), 17.0, -10.0],
+	}
+	var profile: Array = profiles.get(style, [Vector2(1.07, 0.91), -8.0, Vector2(0.94, 1.06), 12.0, 5.0])
+	# Existing pose frames still lead. Heavier attacks exaggerate the body
+	# silhouette, and static sheets use the full range of motion.
+	var intensity := 1.0 if heavy or not has_frames(_attack_state) else 0.57
 	_pivot_tween = create_tween().set_trans(Tween.TRANS_QUAD)
-	_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.07, 0.91), load_time)
-	_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(-8.0 * facing), load_time)
-	_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(0.94, 1.06), approach + release)
-	_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(12.0 * facing), approach + release)
-	_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, recovery)
-	_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", 0.0, recovery)
+	_queue_body_pose(Vector2.ONE.lerp(profile[0], intensity), profile[1] * facing * intensity, load_time)
+	_queue_body_pose(Vector2.ONE.lerp(profile[2], intensity), profile[3] * facing * intensity, approach + release)
+	_queue_body_pose(Vector2(1.04, 0.96), profile[4] * facing * intensity, 0.055)
+	_queue_body_pose(Vector2.ONE, 0.0, recovery)
+
+
+func _queue_body_pose(stretch: Vector2, angle: float, duration: float) -> void:
+	_pivot_tween.tween_property(_sprite_pivot, "scale", stretch, duration)
+	_pivot_tween.parallel().tween_property(_sprite_pivot, "rotation", deg_to_rad(angle), duration)
+
+
+func _animate_boss_tell(style: String, facing: float, phase: bool) -> void:
+	var offset := Vector2(-4 * facing, -5)
+	var stretch := Vector2(0.96, 1.06)
+	var angle := -5.0
+	match style:
+		"pounce":
+			offset = Vector2(-7 * facing, 4)
+			stretch = Vector2(1.20, 0.76)
+			angle = -9.0
+		"requiem":
+			offset = Vector2(0, -13)
+			stretch = Vector2(1.05, 1.13)
+			angle = 0.0
+		"fracture":
+			offset = Vector2(-6 * facing, -4)
+			stretch = Vector2(0.87, 1.13)
+			angle = 15.0
+	var hold := 0.25 if phase else 0.15
+	_tween = create_tween().set_trans(Tween.TRANS_SINE)
+	_tween.tween_property(self, "position", home_position + offset, 0.16)
+	_tween.tween_interval(hold)
+	_tween.tween_property(self, "position", home_position, 0.18)
+	if _sprite_pivot != null:
+		_pivot_tween = create_tween().set_trans(Tween.TRANS_SINE)
+		_queue_body_pose(stretch, angle * facing, 0.16)
+		_pivot_tween.tween_interval(hold)
+		_queue_body_pose(Vector2.ONE, 0.0, 0.18)
 
 
 func _raise_attack_pose() -> void:

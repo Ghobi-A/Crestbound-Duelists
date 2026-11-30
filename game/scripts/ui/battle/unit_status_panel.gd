@@ -10,6 +10,9 @@ var acted_marker := false
 var _portrait: TextureRect
 
 
+var targeted := false
+
+
 func _init() -> void:
 	custom_minimum_size = ROW_SIZE
 	size = ROW_SIZE
@@ -89,8 +92,9 @@ func _draw() -> void:
 	var accent := ENEMY_ACCENT if enemy else UiStyle.GOLD_BRIGHT
 	UiStyle.draw_panel(self, card, UiStyle.NEUTRAL, true)
 	if highlighted:
-		UiStyle.draw_glow_frame(self, card.grow(-0.5), accent, 2.0, 0.5)
-		UiStyle.draw_frame(self, card, accent)
+		var outline := PlaceholderPalette.SPECTRAL_VIOLET if targeted else accent
+		UiStyle.draw_glow_frame(self, card.grow(-0.5), outline, 2.0, 0.5)
+		UiStyle.draw_frame(self, card, outline)
 	var portrait := _portrait_frame()
 	var show_portrait := size.x >= 44
 	if show_portrait:
@@ -102,8 +106,13 @@ func _draw() -> void:
 	var column := size.x - x - 3.0
 	var wide := size.x >= 90
 	var name := card_name(unit.display_name)
-	if name == "SEALED CHOIR" and column < UiStyle.text_width(name, 5, UiStyle.SEMIBOLD):
-		name = "CHOIR"
+	if not wide:
+		name = {
+			"LIORA SEN": "LIORA", "RIVEN-TOUCHED RAIDER": "RAIDER",
+			"HEXBOUND ADEPT": "ADEPT", "UNBOUND MERCENARY": "MERC",
+			"SEALED CHOIR": "CHOIR", "AVELAN ASSESSOR": "ASSESSOR",
+			"RIVEN WISP": "WISP", "RIVEN HUSK": "HUSK", "RIVEN ANCHOR": "ANCHOR",
+		}.get(name, name)
 	var tag := status_tag()
 	var name_width := column
 	if wide and tag != "":
