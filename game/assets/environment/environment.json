@@ -695,6 +695,27 @@
         1
       ],
       "nearest": true
+    },
+    "rejected_grave": {
+      "sheet": "res://assets/route01/rejected_grave.png",
+      "region": [
+        0,
+        0,
+        254,
+        150
+      ],
+      "anchor": [
+        127,
+        105
+      ],
+      "width": 22,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "nearest": true
     }
   }
 }

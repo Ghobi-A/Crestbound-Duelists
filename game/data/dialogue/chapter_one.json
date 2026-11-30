@@ -1782,6 +1782,50 @@
    ]
   }
  ],
+ "civara_registry_clerk": [
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "The Hall can record what your Crest does. If somebody asks to keep you overnight, that's a different form."
+   ],
+   "show_if": [
+    "!civara_assessment_won"
+   ]
+  },
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "Your assessment is filed. The requests to see it are already in the next tray."
+   ],
+   "show_if": [
+    "civara_assessment_won"
+   ]
+  }
+ ],
+ "civara_registry_courier": [
+  {
+   "speaker": "Waiting Courier",
+   "lines": [
+    "I brought the same sealed letter to three desks. Every one of them said it belonged to the other two."
+   ]
+  }
+ ],
+ "civara_provisioner_keeper": [
+  {
+   "speaker": "Provisioner",
+   "lines": [
+    "Tonics are on the counter. If the Warden's office is paying, I'll need a signature before you touch a bottle."
+   ]
+  }
+ ],
+ "civara_provisioner_duelist": [
+  {
+   "speaker": "Visiting Duelist",
+   "lines": [
+    "At home I show my Crest to cross a checkpoint. Here they asked for my name, my lodging, and who was paying for both."
+   ]
+  }
+ ],
  "liora_hall": [
   {
    "speaker": "Liora Sen",
@@ -2405,6 +2449,107 @@
     ],
     "cinematic": "chapter_one_ending",
     "scene": "res://scenes/ui/end_of_demo.tscn"
+   }
+  }
+ ],
+ "stranger_talk": [
+  {
+   "speaker": "Hooded Stranger",
+   "portrait": "townsfolk/hooded_stranger",
+   "lines": [
+    "..."
+   ],
+   "show_if": [
+    "stage<aftermath"
+   ]
+  },
+  {
+   "speaker": "Hooded Stranger",
+   "portrait": "townsfolk/hooded_stranger",
+   "lines": [
+    "You went beneath the hill, didn't you?"
+   ],
+   "show_if": [
+    "stage>=aftermath",
+    "!rejected_defeated"
+   ]
+  },
+  {
+   "speaker": "Hooded Stranger",
+   "portrait": "townsfolk/hooded_stranger",
+   "lines": [
+    "My grandfather told me about a man they buried beyond the old ridge. Out past the south road, where the old wolf used to den.",
+    "Said the earth wouldn't keep him."
+   ],
+   "show_if": [
+    "stage>=aftermath",
+    "!rejected_defeated"
+   ]
+  },
+  {
+   "speaker": "Hooded Stranger",
+   "portrait": "townsfolk/hooded_stranger",
+   "lines": [
+    "I thought it was just a story. Until last night.",
+    "If you find the grave... leave it alone."
+   ],
+   "effects": {
+    "flags": [
+     "heard_grave_legend"
+    ]
+   },
+   "show_if": [
+    "stage>=aftermath",
+    "!rejected_defeated"
+   ]
+  },
+  {
+   "speaker": "Hooded Stranger",
+   "portrait": "townsfolk/hooded_stranger",
+   "lines": [
+    "Strange. For the first time in years, the hill feels quiet."
+   ],
+   "show_if": [
+    "rejected_defeated"
+   ]
+  }
+ ],
+ "rejected_grave": [
+  {
+   "speaker": "",
+   "lines": [
+    "The mound has been disturbed. The soil is turned outward, as if something dug its way up rather than down."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "It is very quiet here. Even the wind has stopped."
+   ],
+   "choices": [
+    {
+     "label": "Kneel by the grave.",
+     "effects": {
+      "battle": "the_rejected"
+     }
+    },
+    {
+     "label": "Leave it alone."
+    }
+   ]
+  }
+ ],
+ "rejected_wake": [
+  {
+   "speaker": "",
+   "lines": [
+    "You wake in the dirt beside the unmarked grave. Your things are where you left them.",
+    "You do not remember how you got here."
+   ],
+   "effects": {
+    "clear_flags": [
+     "rejected_woke"
+    ]
    }
   }
  ]

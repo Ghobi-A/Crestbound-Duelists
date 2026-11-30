@@ -11,6 +11,7 @@ const VISIBLE_ROWS := 4    # the list scrolls past this; the description sits be
 
 var active := false
 var shopping := false
+var _shop_title := ""
 var cursor := 0
 var target := 0
 var _panel: UiPanel
@@ -61,8 +62,9 @@ func _ready() -> void:
 	_hints = HintBar.create(_panel, Rect2(8, PANEL_RECT.size.y - 13, 206, 10), [])
 	visible = false
 
-func open(as_shop: bool) -> void:
+func open(as_shop: bool, shop_title := "GELL'S GOODS") -> void:
 	shopping = as_shop
+	_shop_title = shop_title
 	_items = ItemCatalog.all()
 	cursor = 0
 	target = 0
@@ -73,15 +75,18 @@ func open(as_shop: bool) -> void:
 		else [["move_v", "Choose"], ["move_h", "Duelist"], ["interact", "Use"], ["cancel", "Leave"]])
 	active = true
 	visible = true
+	AudioRouter.play_sfx("ui", "shop_open" if shopping else "confirm")
 	_refresh()
 
 func close() -> void:
+	if active:
+		AudioRouter.play_sfx("ui", "shop_close" if shopping else "cancel")
 	active = false
 	visible = false
 	closed.emit()
 
 func _refresh() -> void:
-	_heading.text = "GELL'S GOODS" if shopping else "FIELD BAG"
+	_heading.text = _shop_title if shopping else "FIELD BAG"
 	_funds.text = "%d CROWNS" % GameState.crowns
 	# Scroll so the cursor's row is always in view.
 	_scroll = clampi(_scroll, cursor - VISIBLE_ROWS + 1, cursor)
@@ -116,14 +121,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("cancel"):
 		close()
 	elif event.is_action_pressed("move_up"):
+		AudioRouter.play_sfx("ui", "move")
 		cursor = wrapi(cursor - 1, 0, maxi(1, _items.size()))
 	elif event.is_action_pressed("move_down"):
+		AudioRouter.play_sfx("ui", "move")
 		cursor = wrapi(cursor + 1, 0, maxi(1, _items.size()))
 	elif not shopping and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")):
+		AudioRouter.play_sfx("ui", "move")
 		target = wrapi(target + (-1 if event.is_action_pressed("move_left") else 1), 0, maxi(1, GameState.party.size()))
 	elif event.is_action_pressed("interact") and not _items.is_empty():
 		var id := str(_items[cursor].id)
+		var before := int(GameState.inventory.get(id, 0))
 		_message.text = GameState.purchase_item(id) if shopping else GameState.use_item(id, target)
+		var after := int(GameState.inventory.get(id, 0))
+		if before == after:
+			AudioRouter.play_sfx("ui", "denied")
+		elif shopping:
+			AudioRouter.play_sfx("ui", "shop_buy")
+		else:
+			AudioRouter.play_sfx("battle", "item")
 		SaveManager.save_game()
 	_refresh()
 	get_viewport().set_input_as_handled()

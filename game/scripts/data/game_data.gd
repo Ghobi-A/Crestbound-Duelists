@@ -10,7 +10,7 @@ const DATA_DIR := "res://data"
 const REQUIRED_DATASETS: Array[String] = [
 	"classes", "moves", "combat_config", "crests", "entities",
 	"terrain", "battle_objectives", "encounters", "items", "equipment",
-	"starting_inventory", "cast", "quests",
+	"passives", "starting_inventory", "cast", "quests",
 ]
 const OPTIONAL_DATASETS: Array[String] = ["characters", "locations", "manifest"]
 
@@ -117,6 +117,10 @@ func starting_inventory() -> Dictionary:
 
 func get_equipment(equipment_id: String) -> Dictionary:
 	return _get_record("equipment", equipment_id)
+
+
+func get_passive(passive_id: String) -> Dictionary:
+	return _get_record("passives", passive_id)
 
 
 func class_ids() -> Array:

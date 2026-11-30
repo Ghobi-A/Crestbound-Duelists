@@ -1,0 +1,38 @@
+{
+  "defy_rejection": {
+    "category": "forbidden",
+    "description": "Once per battle, survive an otherwise fatal hit with 1 HP, and Crest Resonance surges. \"A will that persists beyond the right to exist.\"",
+    "effects": [
+      {
+        "charges": 1,
+        "duration": 2,
+        "resonance": 30,
+        "stat_mods": [
+          {
+            "amount": 8,
+            "stat": "atk"
+          },
+          {
+            "amount": 8,
+            "stat": "mag"
+          }
+        ],
+        "type": "survive_lethal"
+      }
+    ],
+    "id": "defy_rejection",
+    "name": "Defy Rejection"
+  },
+  "unnatural_persistence": {
+    "category": "enemy",
+    "description": "Something refuses to let it fall. It survives one lethal blow.",
+    "effects": [
+      {
+        "charges": 1,
+        "type": "survive_lethal"
+      }
+    ],
+    "id": "unnatural_persistence",
+    "name": "Unnatural Persistence"
+  }
+}

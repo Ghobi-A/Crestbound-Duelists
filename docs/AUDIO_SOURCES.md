@@ -10,6 +10,7 @@ any cue can be replaced by dropping in a new `.ogg` with the same name.
 | Source | Used for | Rights position |
 |---|---|---|
 | **Suno** (made by the project owner) | `music/opening_theme.ogg` (cut from "The Veiled Accord") | Suno grants ownership and commercial use of songs made while subscribed to a paid plan. Songs made on the free plan are for non-commercial use only. **Confirm the plan each track was made on before a commercial release.** |
+| **Suno** (tracks supplied by the project owner) | Eight Chapter One cues listed in [Music manifest](MUSIC_MANIFEST.md) | Supplied MP3s converted to Ogg Vorbis. Four exploration/battle tracks use a baked loop crossfade. |
 | **Project owner** (supplied tracks) | `music/main_theme.ogg`, `music/battle.ogg`, `music/greymere.ogg`, `music/greymere_route.ogg` | Added to the repository by the owner. The same Suno terms apply if they were made there. |
 | **ElevenLabs** text to speech (voice "Dmitri", model `eleven_multilingual_v2`), generated on the project owner's account | `voice/opening/vo_01.ogg` … `vo_08.ogg` | ElevenLabs allows commercial use of output generated on a paid plan. Free-plan output is non-commercial and needs attribution. **Confirm the account's plan before a commercial release.** |
 | **ElevenLabs** sound effects, generated on the project owner's account | Everything under `sfx/` and `ambience/` | Same terms as ElevenLabs text to speech, above. |
@@ -82,6 +83,7 @@ music's loudest 100 ms sits near −15 dBFS.
 | `battle/beast_snarl`, `beast_claw`, `beast_roar`, `beast_howl` | Old Greymaw's moves (Lunge and Feint, Rend and Frenzied Rend, Pounce, Howl) |
 | `battle/riven_hum`, `riven_slam`, `riven_pulse` | The Riven Wisp, Husk and Anchor's moves |
 | `battle/choir_toll`, `choir_chant`, `choir_shatter` | The Sealed Choir's Toll, Dirge and Requiem, and Collapse |
+| `battle/rejected_grasp`, `rejected_crack`, `rejected_hum` | The Rejected's moves (generated with ElevenLabs on 2026-11-30, from the prompts in the cue list) |
 | `battle/guard_clang` | A blow landing on Brace, layered over `block`: sharper than any clean-hit cue |
 | `battle/spell_gather`, `spell_release` | A Signature or Gambit spell's gather and release beats (BattlePresentation `_spell_beats`) |
 | `battle/boss_phase` | A boss phase change with a banner (the Choir fracturing and collapsing, Greymaw enraging) |

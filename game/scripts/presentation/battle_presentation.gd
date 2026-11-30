@@ -434,6 +434,13 @@ func play_extra_event(event: Dictionary) -> void:
 			AudioRouter.play_sfx("battle", "stagger")
 		"awaken":
 			await play_awakening(event.actor, CrestRuntime.awakening_banner_text(event.actor), palette_accent(event.actor))
+		"survive_lethal":
+			# Defy Rejection / Unnatural Persistence: a knockout that did not take.
+			hud.set_message("%s refuses to fall. (%s)" % [event.unit.display_name, str(event.get("name", ""))])
+			_float(event.unit, "status", "1 HP")
+			if sprites.has(event.unit): sprites[event.unit].contact_flash(0.2)
+			AudioRouter.play_sfx("battle", "phase")
+			await get_tree().create_timer(0.45).timeout
 		"awakening_ready":
 			_float(event.unit, "resonance", "READY")
 			AudioRouter.play_sfx("battle", "resonance_ready")

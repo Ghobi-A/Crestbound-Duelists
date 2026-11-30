@@ -63,6 +63,7 @@ CONTACT = {
     "route01_rowan": 7, "route01_squire": 3, "route01_challenger": 7,
     "kai_unbonded": 4, "danfor": 5, "hale": 2, "assessor": 5,
     "greymaw": 4, "riven_wisp": 3, "riven_husk": 4, "riven_anchor": 3, "sealed_choir": 3,
+    "the_rejected": 5,
 }
 # Reviewed move-specific takes. Each tuple lists frame indices and the
 # zero-based contact position within that sequence.
@@ -91,6 +92,7 @@ NEW_RECORDS = {
     "riven_husk": {"display_name": "Riven Husk", "battle_side": "enemy", "size": 1.15, "overworld": 26},
     "riven_anchor": {"display_name": "Riven Anchor", "battle_side": "enemy", "size": 1.2, "overworld": 28},
     "sealed_choir": {"display_name": "The Sealed Choir", "battle_side": "enemy", "size": 1.6, "overworld": 46},
+    "the_rejected": {"display_name": "The Rejected", "battle_side": "enemy", "size": 1.15, "overworld": 30},
 }
 # Map sprites for figures without an authored overworld sheet: the idle
 # battle pose. People are drawn at the shared overworld height (like every

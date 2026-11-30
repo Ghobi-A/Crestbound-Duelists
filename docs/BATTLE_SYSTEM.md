@@ -216,6 +216,21 @@ Lionfall Verdict, Bulwark Protocol, Procession of Antlers and Prism
 Severance. Ash Seraph's and Mirror Fox's granted moves, and awakened
 Entity forms, are later work.
 
+## Passives
+
+`data/passives.yaml` holds always-on abilities. A build lists them under
+`passives`; a story reward can grant one (`rewards.passives`, kept on Kai);
+an encounter can lend one to every player unit for that fight only
+(`player_passives`). Both runtimes implement the one effect type so far:
+
+- `survive_lethal {charges, resonance?, stat_mods?, duration?}`: a hit that
+  would knock the bearer out leaves it at 1 HP instead, at most `charges`
+  times per battle. It then logs a `survive_lethal` event and gains the
+  Resonance and stat mods. Damage over time is not a hit and is not saved.
+
+Two control statuses come with it (`combat_config.yaml`): **Severed** (no
+Resonance gain) and **Rejected** (Awaken unavailable).
+
 ## Presentation of guards, spells and telegraphs
 
 Presentation only; none of this changes a rule or a roll.

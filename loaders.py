@@ -9,7 +9,7 @@ Public API:
     load_classes() / load_moves() / load_combat_config()
     load_crests() / load_entities() / load_terrain()
     load_battle_objectives() / load_characters() / load_locations()
-    load_items() / load_starting_inventory() / load_equipment() / load_cast() / load_quests()
+    load_items() / load_starting_inventory() / load_equipment() / load_passives() / load_cast() / load_quests()
     create_unit_from_data(class_id, name=None)
 
 All loaders cache parsed data. Functions returning raw records hand out
@@ -651,9 +651,23 @@ def _encounters() -> dict[str, dict]:
         after = record.get("return", {})
         if not isinstance(after, dict) or not isinstance(after.get("flags", []), list):
             raise DataValidationError(f"{where}: return needs location/spawn strings and a flags list.")
-        for key in ("retry",):
+        for key in ("retry", "hidden", "hide_hp", "silent_result"):
             if not isinstance(record.get(key, True), bool):
                 raise DataValidationError(f"{where}: {key} must be true or false.")
+        elsewhere = record.get("defeat_return")
+        if elsewhere is not None and (
+            not isinstance(elsewhere, dict)
+            or not isinstance(elsewhere.get("location"), str)
+            or not isinstance(elsewhere.get("spawn"), str)
+            or not isinstance(elsewhere.get("flags", []), list)
+        ):
+            raise DataValidationError(f"{where}: defeat_return needs location/spawn strings and a flags list.")
+        granted = record.get("player_passives", [])
+        if not isinstance(granted, list) or any(p not in _passives() for p in granted):
+            raise DataValidationError(f"{where}: player_passives must list known passive ids.")
+        for key in ("dialogue_file", "epilogue_dialogue"):
+            if not isinstance(record.get(key, ""), str):
+                raise DataValidationError(f"{where}: {key} must be a string.")
     return records
 
 
@@ -672,6 +686,9 @@ def validate_reward(where: str, reward: Any) -> None:
     for move_id in reward.get("unlocks", []):
         if move_id not in _moves():
             raise DataValidationError(f"{where}: reward unlock '{move_id}' is unknown.")
+    for passive_id in reward.get("passives", []):
+        if passive_id not in _passives():
+            raise DataValidationError(f"{where}: reward passive '{passive_id}' is unknown.")
     if not isinstance(reward.get("flags", []), list) or not isinstance(reward.get("once", True), bool):
         raise DataValidationError(f"{where}: reward flags must be a list and once a boolean.")
 
@@ -712,6 +729,9 @@ def validate_build(where: str, build: dict) -> None:
     equipment = build.get("equipment", "")
     if equipment and equipment not in _equipment():
         raise DataValidationError(f"{where}: unknown equipment '{equipment}'.")
+    passives = build.get("passives", [])
+    if not isinstance(passives, list) or any(p not in _passives() for p in passives):
+        raise DataValidationError(f"{where}: passives must be a list of known passive ids.")
     phases = build.get("phases", [])
     if not isinstance(phases, list):
         raise DataValidationError(f"{where}: phases must be a list.")
@@ -802,6 +822,32 @@ def _equipment() -> dict[str, dict]:
 def load_equipment() -> dict[str, dict]:
     """Return all equipment (charm) records keyed by id (deep copy)."""
     return copy.deepcopy(_equipment())
+
+
+_PASSIVE_EFFECTS = ("survive_lethal",)
+
+
+@lru_cache(maxsize=1)
+def _passives() -> dict[str, dict]:
+    records = _load_records("passives.yaml", "passives", ("name", "description", "effects"))
+    for passive_id, record in records.items():
+        where = f"passives.yaml '{passive_id}'"
+        if not isinstance(record["effects"], list) or not record["effects"]:
+            raise DataValidationError(f"{where}: effects must be a non-empty list.")
+        for effect in record["effects"]:
+            if not isinstance(effect, dict) or effect.get("type") not in _PASSIVE_EFFECTS:
+                raise DataValidationError(f"{where}: effect type must be one of {_PASSIVE_EFFECTS}.")
+            if not isinstance(effect.get("charges"), int) or effect["charges"] < 1:
+                raise DataValidationError(f"{where}: survive_lethal needs a positive integer 'charges'.")
+            for mod in effect.get("stat_mods", []):
+                if mod.get("stat") not in STAT_KEYS or not isinstance(mod.get("amount"), int):
+                    raise DataValidationError(f"{where}: stat_mods need a stat from {STAT_KEYS} and an integer amount.")
+    return records
+
+
+def load_passives() -> dict[str, dict]:
+    """Return all passive ability records keyed by id (deep copy)."""
+    return copy.deepcopy(_passives())
 
 
 # ── Cast (named builds) ──────────────────────────────────────────────

@@ -180,3 +180,43 @@ cast:
         rotation:
           - {pick: [choir_collapse, choir_toll]}
           - {move: choir_requiem}
+
+  # ── Hidden: The Rejected (never named in the quest log) ───────────
+  - id: the_rejected
+    name: The Rejected
+    class_id: neutral
+    stat_scale: {hp: 2.8, atk: 0.95, def: 1.15, mag: 1.2, res: 1.1, spd: 0.8}
+    position: front
+    sprite_key: the_rejected
+    tags: [boss, hidden]
+    passives: [unnatural_persistence]
+    phases:
+      - name: The Buried
+        move_ids: [rejected_dead_grasp, rejected_residual, rejected_false_stillness]
+        ai_profile: boss
+        affinity: {weak: [edge], resist: [impact]}
+        rotation:
+          - {move: rejected_dead_grasp}
+          - {move: rejected_residual}
+          - {move: rejected_false_stillness}
+      - name: The Rejection
+        trigger: {type: hp_below, threshold: 0.55}
+        banner: IT REJECTS YOU
+        move_ids: [rejected_severance, rejected_rejection, rejected_residual, rejected_dead_grasp, rejected_false_stillness]
+        entry_move: rejected_severance
+        affinity: {weak: [arcane], resist: [edge]}
+        rotation:
+          - {pick: [rejected_residual, rejected_dead_grasp]}
+          - {move: rejected_rejection}
+          - {pick: [rejected_severance, rejected_dead_grasp]}
+          - {move: rejected_false_stillness}
+      - name: Forsaken
+        trigger: {type: hp_below, threshold: 0.2}
+        banner: IT WILL NOT STAY DEAD
+        move_ids: [rejected_forsaken_will, rejected_dead_grasp, rejected_residual, rejected_false_stillness]
+        entry_move: rejected_forsaken_will
+        affinity: {weak: [impact], resist: []}
+        rotation:
+          - {pick: [rejected_dead_grasp, rejected_residual]}
+          - {move: rejected_false_stillness}
+

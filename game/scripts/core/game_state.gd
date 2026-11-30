@@ -239,6 +239,11 @@ func member_build(entry: Dictionary) -> Dictionary:
 		build["move_ids"] = loadout.duplicate()
 	if str(entry.get("equipment", "")) != "":
 		build["equipment"] = str(entry.equipment)
+	var passives: Array = build.get("passives", []).duplicate()
+	for passive_id in entry.get("passives", []):
+		if not passives.has(passive_id): passives.append(passive_id)
+	if not passives.is_empty():
+		build["passives"] = passives
 	return build
 
 
@@ -449,6 +454,14 @@ func apply_rewards(reward: Dictionary) -> Array:
 		if not equipment_owned.has(charm_id):
 			equipment_owned.append(charm_id)
 			lines.append("Charm: %s" % str(GameData.get_equipment(str(charm_id)).get("name", charm_id)))
+	for passive_id in reward.get("passives", []):
+		var kai := member("kai")
+		if not kai.is_empty() and not kai.get("passives", []).has(passive_id):
+			var owned: Array = kai.get("passives", []).duplicate()
+			owned.append(passive_id)
+			kai["passives"] = owned
+			var passive := GameData.get_passive(str(passive_id))
+			lines.append("%s: %s" % [str(passive.get("category", "ability")).capitalize(), str(passive.get("name", passive_id))])
 	for move_id in reward.get("unlocks", []):
 		if unlock_move("kai", str(move_id)):
 			lines.append("New move: %s" % str(GameData.get_move(str(move_id)).get("name", move_id)))
@@ -667,6 +680,7 @@ func begin_world_battle(encounter_id: String, victory_flag: String = "") -> bool
 		"tile": player_tile,
 		"facing": player_facing,
 		"victory_flag": victory_flag,
+		"encounter": encounter_id,
 	}
 	pending_encounter = encounter_id
 	location_spawn = ""
@@ -691,6 +705,13 @@ func finish_world_battle(outcome: String) -> String:
 		for entry in party: entry.erase("current_hp")
 		location_id = str(context.recovery.location)
 		location_spawn = str(context.recovery.spawn)
+		# Some foes leave you somewhere else entirely (encounter `defeat_return`).
+		var elsewhere: Dictionary = GameData.get_encounter(str(context.get("encounter", ""))).get("defeat_return", {})
+		if not elsewhere.is_empty():
+			location_id = str(elsewhere.location)
+			location_spawn = str(elsewhere.spawn)
+			for flag_name in elsewhere.get("flags", []):
+				set_flag(str(flag_name))
 		current_scene = str(WorldCatalog.location(location_id).scene)
 	SaveManager.save_game()
 	return current_scene

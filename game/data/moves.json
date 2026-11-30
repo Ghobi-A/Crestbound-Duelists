@@ -1508,6 +1508,217 @@
     "terrain_effects": [],
     "vfx_key": "dust_trail"
   },
+  "rejected_dead_grasp": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 0,
+    "id": "rejected_dead_grasp",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Dead Grasp",
+    "power": 18,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_grasp",
+    "slot": "basic",
+    "speed": -10,
+    "status_effects": [],
+    "tags": [
+      "rejected"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "dust_trail"
+  },
+  "rejected_false_stillness": {
+    "accuracy": 0.95,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "charge",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rejected_false_stillness",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "False Stillness",
+    "power": 27,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_crack",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "rejected",
+      "telegraph"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "lethal_gleam"
+  },
+  "rejected_forsaken_will": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "buff"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rejected_forsaken_will",
+    "is_buff_move": true,
+    "move_type": "physical",
+    "name": "Forsaken Will",
+    "power": 10,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [
+      {
+        "amount": 10,
+        "stat": "atk"
+      },
+      {
+        "amount": 10,
+        "stat": "mag"
+      }
+    ],
+    "sfx": "rejected_hum",
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "rejected",
+      "buff"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "focus_aura"
+  },
+  "rejected_rejection": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "cast",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rejected_rejection",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Rejection",
+    "power": 11,
+    "property": "arcane",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_hum",
+    "slot": "gambit",
+    "status_effects": [
+      {
+        "duration": 1,
+        "status": "rejected",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "rejected",
+      "telegraph"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "hex_sigil"
+  },
+  "rejected_residual": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "cast",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rejected_residual",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Residual Resonance",
+    "power": 13,
+    "property": "arcane",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_hum",
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "rejected"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "hex_sigil"
+  },
+  "rejected_severance": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rejected_severance",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Severance",
+    "power": 9,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_crack",
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "severed",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "rejected",
+      "debuff"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "cripple_slash"
+  },
   "shadow_lash": {
     "accuracy": 1.0,
     "ai_tags": [

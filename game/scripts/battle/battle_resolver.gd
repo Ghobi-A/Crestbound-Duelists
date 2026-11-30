@@ -404,6 +404,29 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 	return events
 
 
+func _resolve_survival(unit: BattleUnit, events: Array) -> void:
+	## After a hit: a survive_lethal passive that just fired announces itself
+	## and applies its surge (Resonance, then stat mods). Mirrors Python.
+	if not unit.survived_pending:
+		return
+	unit.survived_pending = false
+	var entry: Dictionary = {}
+	for candidate in unit.passive_effects:
+		if str(candidate.effect.get("type", "")) == "survive_lethal":
+			entry = candidate
+			break
+	if entry.is_empty():
+		return
+	var effect: Dictionary = entry.effect
+	events.append({"type": "survive_lethal", "unit": unit, "name": entry.passive})
+	var amount := int(effect.get("resonance", 0))
+	if amount > 0:
+		events.append({"type": "resonance", "unit": unit, "amount": unit.add_resonance_amount(amount), "source": "passive"})
+	for mod in effect.get("stat_mods", []):
+		unit.apply_stat_mod(str(mod.stat), int(mod.amount), runtime.stat_mod_duration(int(effect.get("duration", 1))) + 1)
+		events.append({"type": "stat_mod", "target": unit, "stat": mod.stat, "amount": int(mod.amount)})
+
+
 func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous_move_id: String, release: bool, events: Array) -> void:
 	var was_debuffed := target.has_debuff()
 	var affinity := affinity_of(target, move)
@@ -419,6 +442,7 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		"move_name": move.get("name", "?"), "ko": not target.is_alive(),
 		"affinity": affinity, "pierced": pierced,
 	})
+	_resolve_survival(target, events)
 	# Crest resonance events from a landed hit.
 	events.append({"type": "crest", "unit": actor, "event": "hit_landed"})
 	events.append({"type": "crest", "unit": target, "event": "damage_taken"})
@@ -465,6 +489,7 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		var reflected := maxi(1, floori(damage * float(target.awakening_effect().get("counter_damage", 0.0))))
 		actor.take_damage(reflected)
 		events.append({"type": "counter", "actor": target, "target": actor, "amount": reflected, "ko": not actor.is_alive()})
+		_resolve_survival(actor, events)
 	# Ember awakening: hits leave the target Scorched.
 	if target.is_alive() and actor.awakening_effect_active("scorched_ground"):
 		target.apply_status("scorched", int(effect.get("dot_duration", 3)), int(effect.get("dot_damage", 0)))

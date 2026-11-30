@@ -21,7 +21,8 @@ var _choice_labels: Array[Label] = []
 var _selection: UiDecor
 
 
-func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void:
+func show_result(victory: bool, rewards: Array = [], can_retry := false, silent := false) -> void:
+	## `silent`: no result music or sting (encounters with `silent_result`).
 	layer = 20
 	_active = true
 	var shade := ColorRect.new()
@@ -78,8 +79,12 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false) -> void
 	enter.tween_property(shade, "modulate:a", 1.0, 0.18)
 	enter.tween_property(banner, "modulate:a", 1.0, 0.22)
 	enter.tween_property(banner, "position:y", origin.y, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	AudioRouter.play_music(key)
-	AudioRouter.play_sfx("battle", key)
+	if silent:
+		AudioRouter.stop_music(0.05)
+	else:
+		AudioRouter.play_music(key, 0.2)
+		if not AudioRouter.has_cue("music", key):
+			AudioRouter.play_sfx("battle", key)
 
 
 func _label(parent: Control, box: Rect2, text: String, font_size: int, colour: Color, weight: String, alignment := HORIZONTAL_ALIGNMENT_CENTER) -> Label:

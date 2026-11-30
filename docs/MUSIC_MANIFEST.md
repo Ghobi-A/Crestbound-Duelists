@@ -23,27 +23,24 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 
 | Cue | File | Length | Plays | Loops |
 |---|---|---|---|---|
-| `main_theme` | `music/main_theme.ogg` | 1:52 | title, Quick Battle, credits; Civara's fallback; the ending's fallback | yes |
+| `main_theme` | `music/main_theme.ogg` | 1:52 | title, Quick Battle, title-screen credits | yes |
 | `opening_theme` | `music/opening_theme.ogg` | 1:41 | *The Last Accord* | no (cinematic) |
 | `greymere` | `music/greymere.ogg` | 1:27 | Greymere and its homes | yes |
 | `greymere_route` | `music/greymere_route.ogg` | 1:24 | Route 01 | yes |
-| `battle` | `music/battle.ogg` | 2:39 | every battle; fallback for the boss, Court and result cues | yes |
+| `battle` | `music/battle.ogg` | 2:39 | standard battles and the Sealed Choir fallback | yes |
+| `hollow_court` | `music/hollow_court.ogg` | 3:10 | Hollow Court exploration | yes |
+| `court_battle` | `music/court_battle.ogg` | 3:02 | Riven fights in the Hollow Court | yes |
+| `greymaw_boss` | `music/greymaw_boss.ogg` | 3:25 | Old Greymaw | yes |
+| `incident` | `music/incident.ogg` | 1:15 | Greymere's collapse | no |
+| `civara` | `music/civara.ogg` | 3:22 | Civara forecourt and Classification Hall | yes |
+| `chapter_ending` | `music/chapter_ending.ogg` | 3:45 | Chapter One ending cinematic and story credits | no |
+| `victory` | `music/victory.ogg` | 0:12 | victory banner | no |
+| `defeat` | `music/defeat.ogg` | 0:12 | defeat banner | no |
 
-## Missing, with their integration points
+| `choir_boss` | `music/choir_boss.ogg` | 3:48 | The Sealed Choir | yes |
+| `rejected_boss` | `music/rejected_boss.ogg` | 3:24 | The Rejected | yes |
 
-| Cue | Where it plays | Until it exists |
-|---|---|---|
-| `hollow_court` | the three Hollow Court rooms (`music_id`) | no music; the `court` ambience carries the rooms |
-| `court_battle` | the Wisp, Husk, Protect-Joey and anchor fights | `battle` |
-| `greymaw_boss` | Old Greymaw's den | `battle` |
-| `choir_boss` | the Sealed Choir | Implemented |
-| `incident` | the collapse at dusk (StoryDirector `music` effect in `danfor_cordon`) | silence under the scene |
-| `civara` | the forecourt and the Classification Hall | `main_theme` |
-| `chapter_ending` | the ending cinematic and the credits | `main_theme` |
-| `victory` | the victory banner | the battle track carries on |
-| `defeat` | the defeat banner | the battle track carries on |
-
-## Suno prompts for the missing tracks
+## Suno cue briefs
 
 Written to sit beside the delivered score (orchestral fantasy, restrained,
 Celtic and choral colour). Each prompt is a starting point: keep the take
@@ -58,7 +55,7 @@ that loops cleanly and sits under dialogue.
 **`greymaw_boss`: the optional wolf boss, loops, about 2:15.**
 > Folk-orchestral boss battle against an ancient giant wolf in a forest hollow at dusk. Pounding low drums like a heartbeat, snarling cellos and basses, a mournful fiddle and whistle carrying a village-legend melody, horn calls that feel like a howl, and a rising choir at the climax. Wild and primal, earthy rather than magical. 132 BPM, A minor, seamless loop.
 
-**`choir_boss`: the Sealed Choir theme.** The supplied recording loops and runs 3:48.
+**`choir_boss`: the climax, loops, about 2:30.**
 > Epic choral orchestral final-boss music for the opening chapter of a fantasy RPG: an ancient containment rite turned hostile, a ring of singing stone statues. Massive wordless choir in Latin-like syllables, pipe organ, full brass, relentless string ostinato and war drums. A bell tolls on the downbeats, and there is a fragile solo-soprano bridge before the final surge. Grand, sacred and threatening. 140 BPM, C minor, seamless loop.
 
 **`incident`: under the collapse scene, about 1:00, no loop needed.**

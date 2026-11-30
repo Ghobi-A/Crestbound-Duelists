@@ -58,10 +58,13 @@ def add_story(locations):
         _story_npc("Joey", "townsfolk/farmboy", "joey_aftermath", 14, 14, (1, 0), ["stage>=aftermath"]),
         _story_npc("Warden Almyra", "elara", "almyra_aftermath", 18, 10, (0, 1), ["stage>=aftermath"]),
     ]
-    # Old Ferris keeps the lamps and the stories.
+    # Old Ferris keeps the lamps and the stories. The hooded stranger keeps
+    # one story to himself until the Court is sealed (The Rejected).
     for resident in town["npcs"]:
         if resident["name"] == "Old Ferris":
             resident["dialogue"] = "ferris_talk"
+        if resident["name"] == "Hooded Stranger":
+            resident["dialogue"] = "stranger_talk"
     town["props"] += [
         # The cordon: Avelan survey stakes and crates across the arch.
         dict(prop("crates", 14, 8), show_if=["stage>=cordon", "stage<aftermath"]),
@@ -128,6 +131,22 @@ def add_story(locations):
     ]
 
     route = locations["route_01"]
+    # The unmarked grave in Greymaw's old clearing (The Rejected). Nothing
+    # points here but the stranger's story; it is never in the journal.
+    route["props"].append(prop("rejected_grave", 6, 29))
+    route["spawn_points"]["rejected_grave"] = spawn(7, 29, (-1, 0))
+    route.setdefault("triggers", []).append(
+        {"id": "rejected_wake", "dialogue": "rejected_wake", "once": False, "show_if": ["rejected_woke"]})
+    # Very rarely, once the Court is sealed, a wild encounter is not one.
+    route["rare_encounter"] = {"encounter": "the_rejected", "probability": 0.01,
+                               "show_if": ["stage>=aftermath", "!rejected_defeated"]}
+    route["interactions"] += [
+        {"tile": [6, 29], "verb": "Look", "show_if": ["stage<aftermath"],
+         "text": "A low mound of earth with no stone and no name. Wildflowers grow all around it, but not on it."},
+        {"tile": [6, 29], "verb": "Look", "show_if": ["stage>=aftermath", "!rejected_defeated"], "dialogue": "rejected_grave"},
+        {"tile": [6, 29], "verb": "Look", "show_if": ["rejected_defeated"],
+         "text": "The grave lies open and empty. Whatever was kept here is not coming back."},
+    ]
     route["interactions"] += [
         {"tile": [27, 7], "verb": "Gather", "flag": "herbs_gathered", "show_if": ["lena_herbs_asked", "!herbs_gathered"],
          "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."},

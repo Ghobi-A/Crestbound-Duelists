@@ -63,6 +63,10 @@ var braced_this_round := false
 var brace_streak := 0
 var pending: Dictionary = {}     # telegraph: {move, target, due_round, delayed}
 var brace_pierce_left := 0
+var passive_effects: Array = []   # [{passive, effect}]
+var survive_left := 0
+var survived_pending := false
+var hp_hidden := false   # presentation: the HUD shows ??? (encounter `hide_hp`)
 
 
 static func create(build: Dictionary, team_: String, game_data: Node, slot := 0) -> BattleUnit:
@@ -117,6 +121,12 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 			unit.affinity[key] = unit.affinity[key].filter(func(p): return not effect.get("remove_" + key, []).has(p))
 	unit.ai_profile = str(build.get("ai_profile", "legacy"))
 	unit.phases = build.get("phases", []).duplicate(true)
+	for passive_id in build.get("passives", []):
+		var passive: Dictionary = game_data.get_passive(str(passive_id))
+		for effect in passive.get("effects", []):
+			unit.passive_effects.append({"passive": passive.get("name", passive_id), "effect": effect})
+			if str(effect.get("type", "")) == "survive_lethal":
+				unit.survive_left += int(effect.get("charges", 1))
 	unit.max_hp = int(unit.base_stats.get("hp", 1))
 	if team_ == "player" and build.has("current_hp"):
 		unit.hp = clampi(int(build.get("current_hp")), 1, unit.max_hp)
@@ -279,8 +289,18 @@ func remove_statuses(names: Array) -> Array:
 	return removed
 
 
+func hp_text(separator := "/") -> String:
+	## HP as the HUD shows it.
+	return "???" if hp_hidden else "%d%s%d" % [hp, separator, max_hp]
+
+
 func take_damage(amount: int) -> void:
 	hp = maxi(0, hp - amount)
+	if hp == 0 and survive_left > 0:
+		# survive_lethal: a knockout hit leaves 1 HP instead.
+		hp = 1
+		survive_left -= 1
+		survived_pending = true
 	hits_taken += 1
 	hit_this_round = true
 
@@ -390,7 +410,7 @@ func entity_passive_type() -> String:
 func add_resonance_amount(amount: int) -> int:
 	## Adds Resonance if this unit bears a Crest that has not yet awakened.
 	## Returns the amount actually gained.
-	if crest_record.is_empty() or awakened or amount <= 0:
+	if crest_record.is_empty() or awakened or amount <= 0 or has_status("severed"):
 		return 0
 	var before := resonance
 	resonance = clampi(resonance + amount, 0, 100)
@@ -421,7 +441,7 @@ func awakening_condition_met() -> bool:
 func awakening_ready() -> bool:
 	## True when the Awaken command is available: once per battle, with the
 	## meter at the Crest's minimum and its condition met.
-	if awakened or crest_record.is_empty() or not is_alive():
+	if awakened or crest_record.is_empty() or not is_alive() or has_status("rejected"):
 		return false
 	var condition: Dictionary = crest_record.get("awakening_condition", {})
 	if resonance < int(condition.get("min_resonance", 0)):

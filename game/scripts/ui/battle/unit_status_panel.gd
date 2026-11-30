@@ -117,7 +117,7 @@ func _draw() -> void:
 		accent if alive else ink, name_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
 	draw_line(Vector2(x, 11), Vector2(size.x - 3, 11), Color(accent, 0.3), 0.5)
 
-	var health := "%d / %d" % [unit.hp, unit.max_hp] if wide else "%d/%d" % [unit.hp, unit.max_hp]
+	var health := unit.hp_text(" / ") if wide else unit.hp_text()
 	var value_size := 8 if wide else 6
 	while value_size > 4 and UiStyle.text_width(health, value_size) > column:
 		value_size -= 1   # narrow cards (3v3) shrink the value rather than cut it
@@ -141,7 +141,7 @@ func _draw() -> void:
 		var tag_width := portrait.size.x if has_resonance and show_portrait else column
 		UiStyle.draw_text(self, Vector2(tag_x, 29), tag, 5, tag_colour, tag_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 
-	var details: Array[String] = [unit.display_name, "HP %d / %d" % [unit.hp, unit.max_hp], "Resonance %d" % unit.resonance]
+	var details: Array[String] = [unit.display_name, "HP " + unit.hp_text(" / "), "Resonance %d" % unit.resonance]
 	for status in unit.statuses: details.append(str(status.name))
 	for modifier in unit.stat_mods: details.append("%s %+d" % [modifier.stat, modifier.amount])
 	tooltip_text = "\n".join(details)

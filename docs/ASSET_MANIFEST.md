@@ -18,7 +18,7 @@ for production cohesion), P2 (finish). Stable IDs/paths must not be renamed casu
 | `hexbound-adept-battle` | Hexbound Adept | `game/assets/enemies/hexbound_adept/battle.png` | 40×48 horizontal + sidecar | same, plus hex-cast anticipation | authored-local; idle only | P0 |
 | `unbound-mercenary-battle` | Unbound Mercenary | `game/assets/enemies/unbound_mercenary/battle.png` | 44×48 horizontal + sidecar | idle, attack, signature, gambit, hit, brace, defeat | authored-local; idle only | P0 |
 | `townsfolk-<key>-ow` | Nine named/flavour NPCs | `game/assets/characters/townsfolk/<key>/overworld.png` | 16–24×30 + sidecar | down idle; side/up optional | authored-local static | P2 |
-
+| `the-rejected-battle` | The Rejected (hidden superboss) | `game/assets/battle/cast/the_rejected.png` + `.json`, sources `tools/battle_sources/the_rejected/` | 256×224 frames via `build_battle_sheets.py` | idle, attack, hit, defeat | PixelLab (create_image_pro from the project owner's two grayscale references, animate_image), reviewed 2026-11-30 | P2 |
 | `battle-brace-awaken-poses` | Brace (plant, raise the guard, hold) and Awaken (rise into the Crest's surge) | `tools/battle_sources/<key>/{brace,awaken}_NN.png`, built into `game/assets/battle/cast/<key>.png` by `build_battle_sheets.py` (`OPTIONAL_STATES`) | 256×224 frames, feet-aligned to idle | Brace: Kai (Unbonded and all six classes), Almyra, Hale, Danfor. Awaken: the Kai sheets, Almyra, Hale | PixelLab `animate_image` from each sheet's idle frame, 2026-11-30. Reviewed: each Brace take drops its final frame (a white flash artefact); Warrior, Guardian and Assassin Awaken drop a washed-out ghost frame; the aura is hue-shifted to the Crest (Crimson red, Azure blue, Verdant green, Eclipse violet for Hale) | P1 |
 
 Townsfolk keys: `elder_woman`, `farmboy`, `farmhand_capped`, `guard_spear`,
@@ -52,6 +52,7 @@ Townsfolk keys: `elder_woman`, `farmboy`, `farmhand_capped`, `guard_spear`,
 | `greymere-props` | Non-focal town dressing | `game/assets/tiles/greymere_props.png` | manifest-driven atlas | roof/foliage/fence/barrel/lamp props | support | P2 |
 | `greymere-court-arch` | Navigation/story landmark | `game/assets/landmarks/greymere_court_arch.png` | 64×64 + sidecar anchor | sealed, open, cleared glow | missing (atlas stand-in) | P0 |
 | `hollow-court-node` | Battle/story focal landmark | `game/assets/landmarks/hollow_court_node.png` | 64×64 horizontal + sidecar | dormant pulse, responding, awakened | missing (background stand-in) | P0 |
+| `rejected-grave` | The unmarked grave, Route 01's old den clearing | `game/assets/route01/rejected_grave.png` (`rejected_grave` in `environment.json`) | 254×150, drawn 22 px wide | one state | PixelLab create_image_pro, 2026-11-30 | P2 |
 | `greymere-lighting` | Atmosphere support | `game/assets/tiles/{glow,vignette}.png` | 48×48 and 320×180 | static modulation | support | P2 |
 
 ## VFX, UI and audio
