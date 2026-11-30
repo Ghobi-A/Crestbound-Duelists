@@ -4381,8 +4381,8 @@
         "##...........:::::..........##",
         "##...........:::::..........##",
         "##...........:::::..........##",
-        "##...........:::::..........##",
-        "##...........:::::..........##",
+        "##..::::::::::::::::::::::..##",
+        "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
@@ -4415,16 +4415,16 @@
           ]
         },
         {
-          "asset": "wall",
+          "asset": "study",
           "tile": [
-            10,
+            8,
             6
           ]
         },
         {
-          "asset": "wall",
+          "asset": "gell_shop",
           "tile": [
-            20,
+            22,
             6
           ]
         },
@@ -4605,6 +4605,26 @@
             0,
             1
           ]
+        },
+        "registry_return": {
+          "tile": [
+            8,
+            7
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        "provisioner_return": {
+          "tile": [
+            22,
+            7
+          ],
+          "facing": [
+            0,
+            1
+          ]
         }
       },
       "doors": [
@@ -4618,6 +4638,36 @@
           "destination_scene": "res://scenes/overworld/civara_hall.tscn",
           "destination_spawn": "entrance",
           "return_spawn": "hall_return",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Enter"
+        },
+        {
+          "building_id": "registry",
+          "tile": [
+            8,
+            6
+          ],
+          "destination_location": "civara_registry",
+          "destination_scene": "res://scenes/overworld/civara_registry.tscn",
+          "destination_spawn": "entrance",
+          "return_spawn": "registry_return",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Enter"
+        },
+        {
+          "building_id": "provisioner",
+          "tile": [
+            22,
+            6
+          ],
+          "destination_location": "civara_provisioner",
+          "destination_scene": "res://scenes/overworld/civara_provisioner.tscn",
+          "destination_spawn": "entrance",
+          "return_spawn": "provisioner_return",
           "locked": false,
           "locked_dialogue_id": "locked_door",
           "transition_type": "fade",
@@ -4927,6 +4977,312 @@
           ]
         }
       ]
+    },
+    "civara_registry": {
+      "id": "civara_registry",
+      "name": "PUBLIC REGISTRY",
+      "subtitle": "Civara",
+      "scene": "res://scenes/overworld/civara_registry.tscn",
+      "rows": [
+        "______________________",
+        "__##################__",
+        "__##################__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwww::wwwwwww#__",
+        "__##################__",
+        "______________________"
+      ],
+      "interior": true,
+      "music_id": "civara",
+      "ambience_id": "interior",
+      "painted_interior": {
+        "style": "candlelit"
+      },
+      "props": [
+        {
+          "asset": "counter",
+          "tile": [
+            10,
+            5
+          ]
+        },
+        {
+          "asset": "books",
+          "tile": [
+            5,
+            5
+          ]
+        },
+        {
+          "asset": "books",
+          "tile": [
+            16,
+            5
+          ]
+        },
+        {
+          "asset": "desk",
+          "tile": [
+            5,
+            9
+          ]
+        },
+        {
+          "asset": "table",
+          "tile": [
+            15,
+            9
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Registry Clerk",
+          "sprite_key": "townsfolk/elder_woman",
+          "dialogue": "civara_registry_clerk",
+          "tile": [
+            10,
+            7
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "Waiting Courier",
+          "sprite_key": "townsfolk/farmhand_capped",
+          "dialogue": "civara_registry_courier",
+          "tile": [
+            15,
+            7
+          ],
+          "facing": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "spawn_points": {
+        "entrance": {
+          "tile": [
+            10,
+            10
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        }
+      },
+      "doors": [
+        {
+          "building_id": "civara_registry",
+          "tile": [
+            10,
+            12
+          ],
+          "destination_location": "civara_forecourt",
+          "destination_scene": "res://scenes/overworld/civara_forecourt.tscn",
+          "destination_spawn": "registry_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        }
+      ],
+      "interactions": [
+        {
+          "tile": [
+            5,
+            9
+          ],
+          "verb": "Read",
+          "text": "A custody form in triplicate. One copy for the Hall, one for the Warden, and one stamped DO NOT RELEASE."
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            5,
+            4
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            16,
+            4
+          ],
+          "color": "warm"
+        }
+      ],
+      "recovery": {
+        "location": "civara_hall",
+        "spawn": "entrance"
+      }
+    },
+    "civara_provisioner": {
+      "id": "civara_provisioner",
+      "name": "PROVISIONER",
+      "subtitle": "Civara",
+      "scene": "res://scenes/overworld/civara_provisioner.tscn",
+      "rows": [
+        "______________________",
+        "__##################__",
+        "__##################__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwwwwwwwwwwww#__",
+        "__#wwwwwww::wwwwwww#__",
+        "__##################__",
+        "______________________"
+      ],
+      "interior": true,
+      "music_id": "civara",
+      "ambience_id": "interior",
+      "painted_interior": {
+        "style": "candlelit"
+      },
+      "props": [
+        {
+          "asset": "counter",
+          "tile": [
+            10,
+            5
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            5,
+            5
+          ]
+        },
+        {
+          "asset": "jars",
+          "tile": [
+            16,
+            5
+          ]
+        },
+        {
+          "asset": "table",
+          "tile": [
+            15,
+            9
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Provisioner",
+          "sprite_key": "townsfolk/herbalist_woman",
+          "dialogue": "civara_provisioner_keeper",
+          "tile": [
+            10,
+            7
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "Visiting Duelist",
+          "sprite_key": "townsfolk/guard_sword",
+          "dialogue": "civara_provisioner_duelist",
+          "tile": [
+            15,
+            7
+          ],
+          "facing": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "spawn_points": {
+        "entrance": {
+          "tile": [
+            10,
+            10
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        }
+      },
+      "doors": [
+        {
+          "building_id": "civara_provisioner",
+          "tile": [
+            10,
+            12
+          ],
+          "destination_location": "civara_forecourt",
+          "destination_scene": "res://scenes/overworld/civara_forecourt.tscn",
+          "destination_spawn": "provisioner_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        }
+      ],
+      "interactions": [
+        {
+          "tile": [
+            12,
+            5
+          ],
+          "verb": "Browse",
+          "kind": "shop",
+          "shop_title": "CIVARA PROVISIONER"
+        },
+        {
+          "tile": [
+            15,
+            9
+          ],
+          "verb": "Inspect",
+          "text": "Padded cases for glass tonic bottles, with an extra slot for a signed travel permit."
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            5,
+            4
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            16,
+            4
+          ],
+          "color": "warm"
+        }
+      ],
+      "recovery": {
+        "location": "civara_hall",
+        "spawn": "entrance"
+      }
     }
   }
 }

@@ -1782,6 +1782,50 @@
    ]
   }
  ],
+ "civara_registry_clerk": [
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "The Hall can record what your Crest does. If somebody asks to keep you overnight, that's a different form."
+   ],
+   "show_if": [
+    "!civara_assessment_won"
+   ]
+  },
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "Your assessment is filed. The requests to see it are already in the next tray."
+   ],
+   "show_if": [
+    "civara_assessment_won"
+   ]
+  }
+ ],
+ "civara_registry_courier": [
+  {
+   "speaker": "Waiting Courier",
+   "lines": [
+    "I brought the same sealed letter to three desks. Every one of them said it belonged to the other two."
+   ]
+  }
+ ],
+ "civara_provisioner_keeper": [
+  {
+   "speaker": "Provisioner",
+   "lines": [
+    "Tonics are on the counter. If the Warden's office is paying, I'll need a signature before you touch a bottle."
+   ]
+  }
+ ],
+ "civara_provisioner_duelist": [
+  {
+   "speaker": "Visiting Duelist",
+   "lines": [
+    "At home I show my Crest to cross a checkpoint. Here they asked for my name, my lodging, and who was paying for both."
+   ]
+  }
+ ],
  "liora_hall": [
   {
    "speaker": "Liora Sen",

@@ -361,7 +361,7 @@ func _try_interact() -> void:
 						add_child(WorldProp.create(item))
 						child.queue_free()
 		elif interaction.get("kind", "") == "shop":
-			_trade.open(true)
+			_trade.open(true, str(interaction.get("shop_title", "GELL'S GOODS")))
 		elif interaction.get("kind", "") == "recovery":
 			# A recovery point: the party rests, and play resumes here.
 			GameState.recover_party()
