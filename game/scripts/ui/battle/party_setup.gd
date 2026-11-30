@@ -211,7 +211,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		AudioRouter.play_sfx("ui", "confirm")
 		if _cursor == GameState.party.size():
 			SaveManager.save_game()
-			SceneTransition.change_scene(BATTLE_SCENE, "spectral")
+			SceneTransition.change_scene(BATTLE_SCENE, "rejected" if GameState.pending_encounter == "the_rejected" else "spectral")
 			return
 		elif _cursor > 0:
 			# Swap upward to reorder which members fill the active slots.

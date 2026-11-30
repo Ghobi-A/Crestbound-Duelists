@@ -1,0 +1,108 @@
+extends RefCounted
+## Objective destinations use map coordinates, never change quest flags,
+## and are only revealed for the current step of a started quest.
+
+const DESTINATIONS := {
+	"main_greymere_day": {
+		"goats": ["greymere", 15, 20], "spar": ["greymere", 20, 26],
+		"gell": ["gell_shop", 11, 5], "lena": ["lena_house", 6, 10], "silas": ["silas_study", 10, 9],
+	},
+	"main_inspection": {"arrival": ["greymere", 17, 15], "cordon": ["greymere", 17, 5]},
+	"main_hollow_court": {
+		"stair": ["court_stair", 23, 11], "almyra": ["court_gallery", 27, 12],
+		"joey": ["court_chamber", 19, 7], "seal": ["court_chamber", 12, 4], "choir": ["court_chamber", 12, 4],
+	},
+	"main_classification": {
+		"civara": ["civara_hall", 15, 7], "stabilise": ["civara_hall", 15, 7],
+		"assessment": ["civara_hall", 6, 6],
+	},
+	"side_gell_crates": {"deliver": ["gell_shop", 11, 5]},
+	"side_grey_wolf": {"tracks": ["route_01", 12, 21], "den": ["route_01", 10, 28]},
+	"side_joey_wager": {"first": ["route_01", 41, 24], "rematch": ["greymere", 15, 20]},
+	"side_lena_herbs": {"gather": ["greymere", 27, 7], "deliver": ["lena_house", 6, 10]},
+}
+
+const TERRAIN := {
+	".": Color("304a40"), "g": Color("40644b"), ":": Color("7e7771"),
+	"^": Color("9a8a72"), "~": Color("294b65"), "w": Color("795c49"),
+	"#": Color("242e3c"),
+}
+
+
+static func objective(quest: Dictionary) -> Dictionary:
+	for step: Dictionary in quest.get("steps", []):
+		if not GameState.has_flag(str(step.flag)):
+			return step
+	return {}
+
+
+static func destination(quest: Dictionary) -> Array:
+	var step := objective(quest)
+	return DESTINATIONS.get(str(quest.get("id", "")), {}).get(str(step.get("id", "")), [])
+
+
+static func local_waypoint(goal: Array) -> Vector2i:
+	# Follow currently open passages. A special story transition may have
+	# no physical exit, so fall back to known route hints at the town gate.
+	var origin := GameState.location_id
+	if goal.is_empty():
+		return Vector2i(-1, -1)
+	if goal[0] == origin:
+		return Vector2i(goal[1], goal[2])
+	var queue: Array[Dictionary] = [{"id": origin, "first": Vector2i(-1, -1)}]
+	var seen := {origin: true}
+	while not queue.is_empty():
+		var node := queue.pop_front() as Dictionary
+		var location := WorldCatalog.location(str(node.id))
+		var passages: Array = location.get("doors", []) + location.get("exits", [])
+		if node.id == "greymere":
+			passages.append({"destination_location": "court_stair", "tile": [17, 5],
+				"show_if": ["stage>=incident", "stage<aftermath"]})
+			passages.append({"destination_location": "civara_forecourt", "tile": [17, 5],
+				"show_if": ["stage>=civara"]})
+		for passage: Dictionary in passages:
+			var next := str(passage.destination_location)
+			if seen.has(next) or passage.get("locked", false) or not WorldCatalog.present(passage):
+				continue
+			var first: Vector2i = node.first
+			if node.id == origin:
+				first = WorldCatalog.tile(passage.tile if passage.has("tile") else passage.tiles[0])
+			if next == goal[0]:
+				return first
+			seen[next] = true
+			queue.append({"id": next, "first": first})
+	return Vector2i(-1, -1)
+
+
+static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, player: Vector2i, target: Vector2i) -> void:
+	var rows: Array = location.get("rows", [])
+	if rows.is_empty():
+		return
+	var scale := minf(rect.size.x / str(rows[0]).length(), rect.size.y / rows.size())
+	var size := Vector2(str(rows[0]).length(), rows.size()) * scale
+	var origin := rect.get_center() - size * 0.5
+	canvas.draw_rect(rect, Color("121923"))
+	for y in rows.size():
+		var line := str(rows[y])
+		for x in line.length():
+			if line[x] != "_":
+				canvas.draw_rect(Rect2(origin + Vector2(x, y) * scale, Vector2.ONE * scale),
+					TERRAIN.get(line[x], Color("556453")))
+	for prop: Dictionary in location.get("props", []):
+		if not WorldCatalog.present(prop):
+			continue
+		var footprint := WorldCatalog.footprint(prop)
+		if footprint.has_area():
+			canvas.draw_rect(Rect2(origin + Vector2(footprint.position) * scale, Vector2(footprint.size) * scale), Color("263040"))
+	for passage: Dictionary in location.get("doors", []) + location.get("exits", []):
+		if passage.get("locked", false) or not WorldCatalog.present(passage):
+			continue
+		var cell := WorldCatalog.tile(passage.tile if passage.has("tile") else passage.tiles[0])
+		canvas.draw_circle(origin + (Vector2(cell) + Vector2(0.5, 0.5)) * scale, 1.4, Color("a2bac8"))
+	if target.x >= 0:
+		var point := origin + (Vector2(target) + Vector2(0.5, 0.5)) * scale
+		UiStyle.draw_glyph(canvas, "slot_gambit", point, 4.5, UiStyle.GOLD_BRIGHT)
+	if player.x >= 0:
+		var point := origin + (Vector2(player) + Vector2(0.5, 0.5)) * scale
+		canvas.draw_circle(point, 3.1, Color("102231"), true, -1.0, true)
+		canvas.draw_circle(point, 1.9, Color("83e4ff"), true, -1.0, true)

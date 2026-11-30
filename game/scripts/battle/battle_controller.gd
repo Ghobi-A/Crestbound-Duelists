@@ -50,6 +50,7 @@ var stage: Node2D                 # background + unit sprites (shakeable)
 var onboarding: OnboardingPanel
 var presentation: BattlePresentation
 var result_presentation: ResultPresentation
+var _rejected_revealed := false
 var _epilogue_played := false   # an encounter's `epilogue_dialogue` runs once, before the result
 
 
@@ -62,6 +63,8 @@ func _ready() -> void:
 	stage = BattleStage.new()
 	framing.add_child(stage)
 	_stage_background()
+	if GameState.pending_encounter == "the_rejected":
+		(stage as BattleStage).distort_background()
 	_stage_units()
 	_build_hud()
 	presentation = BattlePresentation.new()
@@ -104,6 +107,16 @@ func _on_onboarding_dismissed() -> void:
 
 
 func _start_intro() -> void:
+	if GameState.pending_encounter == "the_rejected" and not _rejected_revealed:
+		_rejected_revealed = true
+		hud.visible = false
+		var reveal := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+		for unit: BattleUnit in runtime.enemy_units:
+			var foe: DuelistSprite = sprites[unit]
+			foe.modulate.a = 0.0
+			reveal.tween_property(foe, "modulate:a", 1.0, 0.66).set_delay(0.20)
+		await reveal.finished
+		hud.visible = true
 	var intro_key: String = runtime.encounter.get("intro_dialogue", "")
 	if intro_key != "" and dialogue.has_key(intro_key):
 		dialogue.play(intro_key)
@@ -125,7 +138,7 @@ func _stage_units() -> void:
 func stage_position(unit: BattleUnit) -> Vector2:
 	var count := runtime.player_units.size() if unit.team == "player" else runtime.enemy_units.size()
 	var opposing := runtime.enemy_units.size() if unit.team == "player" else runtime.player_units.size()
-	return PresentationLayout.stage_position(unit.team, unit.slot_index, count, unit.position, opposing)
+	return (stage as BattleStage).combatant_home(unit, count, opposing)
 
 
 func _build_hud() -> void:

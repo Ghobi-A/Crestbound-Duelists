@@ -364,6 +364,7 @@ func open_menu() -> void:
 
 func _on_menu_closed() -> void:
 	_menu_open = false
+	_hud.refresh_objective()
 
 
 func _on_menu_save() -> void:

@@ -56,6 +56,7 @@ var pending_encounter := "hollow_court_battle"
 var current_scene := "res://scenes/overworld/greymere.tscn"
 var player_tile := Vector2i(11, 9)
 var flags: Dictionary = {}  # e.g. {"hollow_court_cleared": true}
+var tracked_quest_id := ""
 var location_id := "greymere"
 var location_spawn := "approach"
 # Transient: the location a door or road exit just left, so the next
@@ -87,6 +88,7 @@ func _reset() -> void:
 	crowns = STARTING_CROWNS
 	inventory = {}
 	equipment_owned = []
+	tracked_quest_id = ""
 	quests_rewarded = []
 	checkpoint = {}
 	last_rewards = []
@@ -617,6 +619,7 @@ func to_save_dict() -> Dictionary:
 		"crowns": crowns,
 		"inventory": inventory,
 		"equipment_owned": equipment_owned,
+		"tracked_quest_id": tracked_quest_id,
 		"quests_rewarded": quests_rewarded,
 		"checkpoint": checkpoint,
 		"world_encounters": world_encounters,
@@ -663,6 +666,7 @@ func from_save_dict(data: Dictionary) -> void:
 	for item_id in inventory.keys():
 		inventory[item_id] = int(inventory[item_id])
 	equipment_owned = data.get("equipment_owned", []) if data.get("equipment_owned", []) is Array else []
+	tracked_quest_id = str(data.get("tracked_quest_id", ""))
 	quests_rewarded = data.get("quests_rewarded", []) if data.get("quests_rewarded", []) is Array else []
 	checkpoint = data.get("checkpoint", {}) if data.get("checkpoint", {}) is Dictionary else {}
 

@@ -2,6 +2,7 @@ class_name BattleStage
 extends Node2D
 ## Scene staging owns backgrounds and combatant geometry, never battle resolution.
 
+const REJECTED_DISTORTION := preload("res://scripts/presentation/rejected_distortion.gdshader")
 var _court_floor := false
 
 
@@ -45,12 +46,36 @@ func build_background(location: String) -> void:
 	add_child(background)
 
 
+func distort_background() -> void:
+	# Capture the painted floor and props before rendering the fighters.
+	var copy := BackBufferCopy.new()
+	copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT
+	copy.z_index = -18
+	add_child(copy)
+	var grade := ColorRect.new()
+	grade.size = PresentationLayout.CANVAS
+	grade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	grade.z_index = -17
+	var shader := ShaderMaterial.new()
+	shader.shader = REJECTED_DISTORTION
+	shader.set_shader_parameter("strength", 1.0)
+	grade.material = shader
+	add_child(grade)
+
+
+func combatant_home(unit: BattleUnit, count: int, opponent_count: int) -> Vector2:
+	var home := PresentationLayout.stage_position(unit.team, unit.slot_index, count, unit.position, opponent_count)
+	if unit.sprite_key() == "the_rejected":
+		return Vector2(185.0, 117.0)
+	if _court_floor and unit.position != "front":
+		home.y = PresentationLayout.FRONT_Y - 3.0
+	return home
+
+
 func add_combatant(unit: BattleUnit, count: int, opponent_count: int = 3) -> DuelistSprite:
 	var sprite := DuelistSprite.new()
 	add_child(sprite)
-	var home := PresentationLayout.stage_position(unit.team, unit.slot_index, count, unit.position, opponent_count)
-	if _court_floor and unit.position != "front":
-		home.y = PresentationLayout.FRONT_Y - 3.0
+	var home := combatant_home(unit, count, opponent_count)
 	sprite.configure(unit, home)
 	sprite.z_index = int(home.y)
 	return sprite

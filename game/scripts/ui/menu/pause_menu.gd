@@ -11,8 +11,10 @@ signal closed
 signal save_requested
 signal title_requested
 
-const TABS := ["Party", "Status", "Abilities", "Crests", "Entities", "Inventory", "Journal", "Settings", "Save", "Title"]
-const ENTERABLE := ["Abilities", "Inventory", "Journal", "Settings", "Save", "Title"]
+const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
+const FILTERS := ["Main", "Side", "Completed"]
+const TABS := ["Party", "Status", "Abilities", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
+const ENTERABLE := ["Abilities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
 const CONTENT := Rect2(86, 20, 226, 136)
 const TAB_TOP := 22.0
 const TAB_PITCH := 12.5
@@ -22,6 +24,8 @@ var in_content := false
 var row := 0
 var member_index := 0
 var status_text := ""
+var journal_filter := 0
+var show_destination := false
 var _page: Control
 var _hints: HintBar
 var _settings: SettingsPanel
@@ -45,6 +49,7 @@ func _ready() -> void:
 
 func open() -> void:
 	visible = true
+	show_destination = false
 	in_content = false
 	row = 0
 	status_text = ""
@@ -122,8 +127,19 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 			elif confirm and not items.is_empty():
 				status_text = GameState.use_item(str(items[clampi(row, 0, items.size() - 1)].id), clampi(member_index, 0, GameState.party.size() - 1))
 				AudioRouter.play_sfx("battle", "item", -6.0)
+		"Map":
+			if horizontal != 0 or confirm:
+				show_destination = not show_destination
 		"Journal":
-			if vertical != 0:
+			if horizontal != 0:
+				journal_filter = wrapi(journal_filter + horizontal, 0, FILTERS.size())
+				row = 0
+			elif confirm:
+				var quests := _journal_entries()
+				if not quests.is_empty() and journal_filter != 2:
+					var id := str(quests[clampi(row, 0, quests.size() - 1)].id)
+					GameState.tracked_quest_id = "" if GameState.tracked_quest_id == id else id
+			elif vertical != 0:
 				row = clampi(row + vertical, 0, maxi(0, _journal_entries().size() - 1))
 				AudioRouter.play_sfx("ui", "move", -6.0)
 		"Settings":
@@ -209,7 +225,11 @@ func _affinity(build: Dictionary) -> Dictionary:
 func _refresh() -> void:
 	var hints: Array = [["move_v", "Tab"], ["cancel", "Close"]]
 	if in_content and current_tab() == "Journal":
-		hints = [["move_v", "Quest"], ["cancel", "Back"]]
+		hints = [["move_h", "Filter"], ["move_v", "Quest"], ["interact", "Track"], ["cancel", "Back"]]
+		if journal_filter == 2:
+			hints.remove_at(2)
+	elif in_content and current_tab() == "Map":
+		hints = [["move_h", "Area / Objective"], ["cancel", "Back"]]
 	elif in_content:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
@@ -229,14 +249,14 @@ func _text(at: Vector2, text: String, size := 7, colour := UiStyle.TEXT, width :
 
 func _draw_page() -> void:
 	_page.draw_rect(Rect2(Vector2.ZERO, PresentationLayout.CANVAS), Color(0.03, 0.035, 0.05, 0.9))
-	UiStyle.draw_text(_page, Vector2(10, 13), "MENU", 7, UiStyle.GOLD_BRIGHT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 1.5)
+	UiStyle.draw_text(_page, Vector2(10, 13), "FIELD MENU", 8, UiStyle.GOLD_BRIGHT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 1.5)
 	UiStyle.draw_text(_page, Vector2(0, 13), "%d crowns" % GameState.crowns, 6, UiStyle.GOLD, 310, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
 	UiStyle.draw_panel(_page, Rect2(6, 18, 76, 140), UiStyle.COMMAND, false)
 	for i in TABS.size():
 		var band := Rect2(10, TAB_TOP + i * TAB_PITCH, 68, TAB_PITCH - 1.5)
 		if i == tab:
 			UiStyle.draw_selection_band(_page, band, UiStyle.COMMAND)
-		_text(band.position + Vector2(5, 8), TABS[i], 7, UiStyle.GOLD_BRIGHT if i == tab else UiStyle.TEXT, -1, UiStyle.INTERFACE)
+		_text(band.position + Vector2(5, 8), TABS[i], 8, UiStyle.GOLD_BRIGHT if i == tab else UiStyle.TEXT, -1, UiStyle.INTERFACE)
 	UiStyle.draw_panel(_page, CONTENT, UiStyle.NEUTRAL, false)
 	call("_draw_" + current_tab().to_lower())
 	if status_text != "":
@@ -262,9 +282,11 @@ func _draw_party() -> void:
 		var build := GameState.member_build(entry)
 		var hp := GameState.member_hp(entry)
 		var hp_max := GameState.member_max_hp(entry)
-		_text(Vector2(CONTENT.position.x + 8, y), str(build.get("name", entry.id)), 8, UiStyle.TEXT, -1, UiStyle.SERIF_BOLD)
-		_text(Vector2(CONTENT.position.x + 8, y + 9), "%s  ·  %s  ·  %s row" % [_role(build), _crest_name(build), str(build.get("position", "front"))], 6, UiStyle.TEXT_DIM)
-		UiStyle.draw_bar(_page, Rect2(CONTENT.position.x + 140, y - 6, 76, 5), float(hp) / maxf(1.0, hp_max), UiStyle.HP_FILL, UiStyle.HP_FILL_LIGHT)
+		var card := Rect2(CONTENT.position.x + 6, y - 8, CONTENT.size.x - 12, 22)
+		UiStyle.draw_panel(_page, card, UiStyle.NEUTRAL, false)
+		_text(Vector2(CONTENT.position.x + 10, y + 1), str(build.get("name", entry.id)), 9, UiStyle.GOLD_BRIGHT, 120, UiStyle.INTERFACE)
+		_text(Vector2(CONTENT.position.x + 10, y + 10), "%s  ·  %s  ·  %s row" % [_role(build), _crest_name(build), str(build.get("position", "front"))], 6, UiStyle.TEXT_DIM)
+		UiStyle.draw_bar(_page, Rect2(CONTENT.position.x + 140, y - 3, 69, 4), float(hp) / maxf(1.0, hp_max), UiStyle.HP_FILL, UiStyle.HP_FILL_LIGHT)
 		_text(Vector2(CONTENT.position.x + 140, y + 7), "HP %d / %d" % [hp, hp_max], 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
 		y += 26
 
@@ -384,56 +406,90 @@ func _draw_inventory() -> void:
 
 
 func _journal_entries() -> Array[Dictionary]:
-	var current: Array[Dictionary] = []
-	var completed: Array[Dictionary] = []
-	var quests: Array = GameData.datasets.get("quests", {}).values()
-	for kind in ["main", "side"]:
-		for quest in quests:
-			if str(quest.get("kind", "")) != kind:
-				continue
-			var state := GameState.quest_state(quest)
-			if state == "hidden":
-				continue
-			var entry := {"name": str(quest.name), "category": "Main story" if kind == "main" else "Side quest", "detail": "Completed", "complete": state == "complete"}
-			if state == "complete":
-				completed.append(entry)
-				continue
-			for step in quest.get("steps", []):
-				if not GameState.has_flag(str(step.flag)):
-					entry.detail = str(step.text)
-					break
-			current.append(entry)
-	current.append_array(completed)
-	return current
+	var entries: Array[Dictionary] = []
+	for quest: Dictionary in GameData.datasets.get("quests", {}).values():
+		var state := GameState.quest_state(quest)
+		if journal_filter == 2 and state == "complete":
+			entries.append(quest)
+		elif state == "active" and ((journal_filter == 0 and quest.kind == "main") or (journal_filter == 1 and quest.kind == "side")):
+			entries.append(quest)
+	return entries
+
+
+func _map_quest() -> Dictionary:
+	var main_quest := {}
+	for quest: Dictionary in GameData.datasets.get("quests", {}).values():
+		if GameState.quest_state(quest) != "active":
+			continue
+		if quest.id == GameState.tracked_quest_id:
+			return quest
+		if quest.kind == "main" and main_quest.is_empty():
+			main_quest = quest
+	return main_quest
 
 
 func _draw_journal() -> void:
-	_heading("Journal")
+	_heading("Quest Journal")
+	var x := CONTENT.position.x + 7
+	for i in FILTERS.size():
+		var chip := Rect2(x + i * 70, CONTENT.position.y + 18, 65, 14)
+		if i == journal_filter:
+			UiStyle.draw_selection_band(_page, chip)
+		UiStyle.draw_text(_page, chip.position + Vector2(0, 10), FILTERS[i], 8,
+			UiStyle.GOLD_BRIGHT if i == journal_filter else UiStyle.TEXT_DIM, chip.size.x,
+			HORIZONTAL_ALIGNMENT_CENTER, UiStyle.INTERFACE)
 	var entries := _journal_entries()
-	var x := CONTENT.position.x + 8
 	if entries.is_empty():
-		_text(Vector2(x, CONTENT.position.y + 28), "No quests to show.", 7, UiStyle.TEXT_DIM)
+		_text(Vector2(x + 3, CONTENT.position.y + 49),
+			["No active main quests.", "No active side quests.", "No completed quests yet."][journal_filter], 8, UiStyle.TEXT_DIM)
 		return
-	var selected := clampi(row if in_content else 0, 0, entries.size() - 1)
-	var first := clampi(selected - 2, 0, maxi(0, entries.size() - 5))
-	for i in range(first, mini(first + 5, entries.size())):
-		var entry := entries[i]
-		var y := CONTENT.position.y + 23 + (i - first) * 14
+	var selected := clampi(row, 0, entries.size() - 1)
+	var start := clampi(selected - 2, 0, maxi(0, entries.size() - 6))
+	for i in range(start, mini(start + 6, entries.size())):
+		var quest := entries[i]
+		var y := CONTENT.position.y + 37 + (i - start) * 14
 		if i == selected:
-			UiStyle.draw_selection_band(_page, Rect2(x - 3, y - 8, CONTENT.size.x - 10, 12))
-		var colour := UiStyle.TEXT_DIM if entry.complete else UiStyle.TEXT
-		_text(Vector2(x, y), entry.name, 7, UiStyle.GOLD_BRIGHT if i == selected else colour, CONTENT.size.x - 48, UiStyle.MEDIUM)
-		UiStyle.draw_text(_page, Vector2(x, y), entry.category, 5, colour,
-			CONTENT.size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
-	var detail := str(entries[selected].detail)
-	var lines := UiStyle.wrap(detail, CONTENT.size.x - 16, 7)
-	var detail_y := CONTENT.position.y + 27 + mini(entries.size(), 5) * 14
-	for i in mini(4, lines.size()):
-		var line := lines[i]
-		_text(Vector2(x, detail_y + i * 9), line, 7, UiStyle.TEXT, CONTENT.size.x - 16)
-	if entries.size() > 5:
-		UiStyle.draw_text(_page, Vector2(x, CONTENT.end.y - 7), "%d / %d" % [selected + 1, entries.size()],
-			6, UiStyle.TEXT_DIM, CONTENT.size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT)
+			UiStyle.draw_selection_band(_page, Rect2(x, y, 92, 13))
+		var title := str(quest.name)
+		if quest.id == GameState.tracked_quest_id:
+			title = "◆ " + title
+		_text(Vector2(x + 3, y + 9), title, 7, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
+	var quest := entries[selected]
+	var detail_x := x + 100.0
+	var y := CONTENT.position.y + 46
+	var steps: Array = quest.steps
+	_text(Vector2(detail_x, y), "%d / %d objectives" % [GameState.quest_steps_done(quest), steps.size()], 8, UiStyle.GOLD_BRIGHT, 110, UiStyle.INTERFACE)
+	UiStyle.draw_bar(_page, Rect2(detail_x, y + 4, 108, 3),
+		float(GameState.quest_steps_done(quest)) / maxf(1.0, steps.size()), UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
+	y += 20
+	var detail := str(QuestMap.objective(quest).get("text", quest.get("summary", "")))
+	for line in UiStyle.wrap(detail, 107, 8, UiStyle.MEDIUM):
+		_text(Vector2(detail_x, y), line, 8, UiStyle.TEXT, 110, UiStyle.MEDIUM)
+		y += 10
+	var goal := QuestMap.destination(quest)
+	if not goal.is_empty():
+		_text(Vector2(detail_x, y + 3), str(WorldCatalog.location(goal[0]).get("name", "")),
+			6, UiStyle.GOLD, 109, UiStyle.MEDIUM)
+
+
+func _draw_map() -> void:
+	var quest := _map_quest()
+	var goal := QuestMap.destination(quest)
+	var id := GameState.location_id
+	if show_destination and not goal.is_empty():
+		id = str(goal[0])
+	var location := WorldCatalog.location(id)
+	_heading("Map  ·  %s" % str(location.get("name", id)))
+	var local := id == GameState.location_id
+	var target := QuestMap.local_waypoint(goal) if local else Vector2i(goal[1], goal[2])
+	var chart := Rect2(CONTENT.position + Vector2(6, 18), Vector2(CONTENT.size.x - 12, 89))
+	QuestMap.draw_map(_page, chart, location, GameState.player_tile if local else Vector2i(-1, -1), target)
+	var caption := "You  ·  Exits" if local else "Objective area"
+	if target.x >= 0:
+		caption += "  ·  Gold marker: %s" % ("Next exit" if local and goal[0] != id else "Objective")
+	_text(CONTENT.position + Vector2(7, 118), caption, 6, UiStyle.TEXT_DIM)
+	var detail := str(QuestMap.objective(quest).get("text", "No active objective"))
+	_text(CONTENT.position + Vector2(7, 129), detail, 7, UiStyle.TEXT, CONTENT.size.x - 14, UiStyle.MEDIUM)
 
 
 func _draw_settings() -> void:

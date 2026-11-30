@@ -20,6 +20,7 @@ func _ready() -> void:
 	await check_formations()
 	await check_enemy_hud()
 	await check_world_and_setup()
+	await check_quest_tracking()
 	await check_battle_flow(false)
 	await check_battle_flow(true)
 	await check_battle_choreography()
@@ -404,6 +405,47 @@ func check_battle_flow(force_defeat: bool) -> void:
 			check(result._selection.position.y == second.position.y, "Defeat focus did not move to Give up")
 	Engine.time_scale = 1
 	scene.queue_free()
+	await get_tree().process_frame
+
+
+func check_quest_tracking() -> void:
+	var map_logic := preload("res://scripts/ui/menu/quest_map.gd")
+	GameState.start_story()
+	var menu := PauseMenu.new()
+	add_child(menu)
+	menu.open()
+	menu.select_tab("Journal")
+	menu.in_content = true
+	menu._content_input(0, 0, true)
+	var quest: Dictionary = menu._map_quest()
+	check(quest.get("id") == "main_greymere_day" and GameState.tracked_quest_id == quest.get("id"),
+		"Journal should track the selected main quest")
+	check(map_logic.local_waypoint(map_logic.destination(quest)) == Vector2i(10, 12),
+		"Map should mark the door from Kai's house to Greymere")
+	GameState.set_flag("goats_rounded")
+	check(map_logic.destination(quest) == ["greymere", 20, 26],
+		"Tracked destination should follow the next incomplete objective")
+	var saved := GameState.to_save_dict().duplicate(true)
+	GameState.start_story()
+	GameState.from_save_dict(saved)
+	check(GameState.tracked_quest_id == quest.id, "Quest tracking should survive a save round trip")
+	var side: Dictionary = GameData.datasets.quests.side_lena_herbs
+	GameState.set_flag(str(side.start_flag))
+	menu._content_input(0, 1, false)
+	check(menu._journal_entries().any(func(entry: Dictionary) -> bool: return entry.id == side.id),
+		"Side filter should reveal an accepted side quest")
+	for step: Dictionary in side.steps:
+		GameState.set_flag(str(step.flag))
+	menu._content_input(0, 1, false)
+	check(menu._journal_entries().any(func(entry: Dictionary) -> bool: return entry.id == side.id),
+		"Completed side quests should move to the Completed filter")
+	menu.select_tab("Map")
+	menu.in_content = true
+	menu._content_input(0, 1, false)
+	check(menu.show_destination, "Map should switch to the objective area")
+	menu._refresh()
+	await get_tree().process_frame
+	menu.queue_free()
 	await get_tree().process_frame
 
 

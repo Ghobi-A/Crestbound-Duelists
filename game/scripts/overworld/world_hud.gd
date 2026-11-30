@@ -4,7 +4,10 @@ class_name WorldHud
 ## and the pause menu. Both plates dissolve into the scene instead of
 ## boxing it in, so the authored town stays the focus. Quest updates
 ## (GameState.quest_updated) show briefly under the location plate.
+const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 var location_label: Label
+var _objective: Label
+var _objective_plate: UiPanel
 var prompt: HintBar
 var menu: UiPanel
 var _scrim: ColorRect
@@ -41,6 +44,12 @@ func _ready() -> void:
 	var mark := UiDecor.create("rule", Rect2(3, HUD_HEIGHT / 2.0 - 2, 6, 4))
 	plate.add_child(mark)
 	location_label = UiStyle.make_label(plate, Rect2(12, 1.8, 136, 9), "", 6, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY, 1)
+	_objective_plate = UiPanel.create(Vector2(6, HUD_HEIGHT + 3), Vector2(186, 14), UiStyle.NEUTRAL, false)
+	_objective_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_objective_plate)
+	_objective = UiStyle.make_label(_objective_plate, Rect2(5, 1, 176, 12), "", 7, UiStyle.GOLD_BRIGHT, UiStyle.MEDIUM)
+	_objective.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_objective_plate.visible = false
 	_notice = UiPanel.create(Vector2(6, HUD_HEIGHT + 3), Vector2(NOTICE_WIDTH, 20), UiStyle.NEUTRAL, false)
 	_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_notice.modulate.a = 0.0
@@ -48,6 +57,7 @@ func _ready() -> void:
 	_notice_label = UiStyle.make_label(_notice, Rect2(NOTICE_PADDING, NOTICE_PADDING, NOTICE_WIDTH - 2 * NOTICE_PADDING, 8), "", NOTICE_FONT_SIZE, UiStyle.TEXT, UiStyle.MEDIUM)
 	_notice_label.add_theme_constant_override("line_spacing", NOTICE_LINE_GAP)
 	GameState.quest_updated.connect(_on_quest_updated)
+	refresh_objective()
 	add_child(UiDecor.create("fade_right", Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 150, HUD_HEIGHT)))
 	prompt = HintBar.create(self, Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 144, HUD_HEIGHT), [["cancel", "Menu"]], HORIZONTAL_ALIGNMENT_RIGHT)
 	_scrim = ColorRect.new()
@@ -97,6 +107,15 @@ func _on_quest_updated(_quest_id: String, text: String) -> void:
 	# Most quest flags are set mid-conversation, while the HUD is hidden:
 	# hold each line until the HUD is back, so it is seen and heard.
 	_pending_notices.append(text)
+	refresh_objective()
+
+
+func refresh_objective() -> void:
+	var quest: Dictionary = GameData.datasets.get("quests", {}).get(GameState.tracked_quest_id, {})
+	_objective_plate.visible = not quest.is_empty() and GameState.quest_state(quest) == "active"
+	if _objective_plate.visible:
+		_objective.text = "◆  " + str(QuestMap.objective(quest).get("text", ""))
+	_notice.position.y = HUD_HEIGHT + (19 if _objective_plate.visible else 3)
 
 
 func _process(_delta: float) -> void:
