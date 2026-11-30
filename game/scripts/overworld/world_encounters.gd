@@ -23,3 +23,14 @@ static func roll_step(symbol: String, zones: Array, state: Dictionary, rng: Rand
 		state.cooldown = int(zone.cooldown_steps)
 		return str(pool[rng.randi_range(0, pool.size()-1)])
 	return ""
+
+
+static func rare_swap(encounter: String, rare: Dictionary, rng: RandomNumberGenerator) -> String:
+	## A rolled wild encounter is, very rarely, something else entirely
+	## (a location's `rare_encounter`: {encounter, probability, show_if}).
+	## Draws from the same saved stream, only when an encounter was rolled.
+	if encounter == "" or rare.is_empty() or not WorldCatalog.present(rare):
+		return encounter
+	if rng.randf() < float(rare.get("probability", 0.0)):
+		return str(rare.encounter)
+	return encounter

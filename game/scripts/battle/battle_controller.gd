@@ -50,6 +50,7 @@ var stage: Node2D                 # background + unit sprites (shakeable)
 var onboarding: OnboardingPanel
 var presentation: BattlePresentation
 var result_presentation: ResultPresentation
+var _epilogue_played := false   # an encounter's `epilogue_dialogue` runs once, before the result
 
 
 func _ready() -> void:
@@ -65,6 +66,11 @@ func _ready() -> void:
 	add_child(presentation)
 	presentation.configure(stage, hud, sprites)
 	presentation.summoned.connect(_on_summoned)
+	if bool(runtime.encounter.get("hidden", false)):
+		var foes: Array = []
+		for unit in sprites:
+			if unit.team == "enemy": foes.append(sprites[unit])
+		AnomalyGlitch.attach(self, foes, hud)
 	# Bosses name their own theme; one not delivered yet plays its fallback
 	# (AudioRouter.MUSIC_FALLBACK). The map's track resumes afterwards.
 	AudioRouter.remember_music()
@@ -130,7 +136,7 @@ func _build_hud() -> void:
 func _build_dialogue() -> void:
 	dialogue = DialogueBox.new()
 	var location: String = runtime.encounter.get("location", "")
-	var dialogue_path := "res://data/dialogue/%s.json" % location
+	var dialogue_path := "res://data/dialogue/%s.json" % str(runtime.encounter.get("dialogue_file", location))
 	if FileAccess.file_exists(dialogue_path):
 		dialogue.load_file(dialogue_path)
 	dialogue.dialogue_finished.connect(_on_dialogue_finished)
@@ -140,6 +146,8 @@ func _build_dialogue() -> void:
 func _on_dialogue_finished(key: String) -> void:
 	if key == runtime.encounter.get("intro_dialogue", "__none__"):
 		_start_selection()
+	elif key == runtime.encounter.get("epilogue_dialogue", "__none__"):
+		_finish(true)
 	elif key == runtime.encounter.get("victory_dialogue", "__none__"):
 		_leave_after_victory()
 	elif key == runtime.encounter.get("defeat_dialogue", "__none__"):
@@ -468,6 +476,17 @@ func _finish(player_won: bool) -> void:
 	state = State.RESULT
 	hud.hide_menu()
 	hud.hide_info()
+	var epilogue := str(runtime.encounter.get("epilogue_dialogue", ""))
+	if player_won and epilogue != "" and not _epilogue_played and dialogue.has_key(epilogue):
+		# The fallen foe has the last word: music cut to silence, then it fades away.
+		_epilogue_played = true
+		AudioRouter.stop_music(0.05)
+		hud.set_phase("")
+		for unit in sprites:
+			if unit.team == "enemy":
+				create_tween().tween_property(sprites[unit], "modulate:a", 0.0, 2.4).set_delay(0.8)
+		dialogue.play(epilogue)
+		return
 	hud.set_phase("VICTORY" if player_won else "DEFEAT")
 	hud.set_message("")
 	var rewards: Array = []
@@ -480,7 +499,7 @@ func _finish(player_won: bool) -> void:
 	result_presentation = ResultPresentation.new()
 	add_child(result_presentation)
 	result_presentation.chose.connect(_after_result.bind(player_won))
-	result_presentation.show_result(player_won, rewards, can_retry)
+	result_presentation.show_result(player_won, rewards, can_retry, bool(runtime.encounter.get("silent_result", false)))
 
 
 func _after_result(choice: String, player_won: bool) -> void:

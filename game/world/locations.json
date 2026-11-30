@@ -919,7 +919,7 @@
         {
           "name": "Hooded Stranger",
           "sprite_key": "townsfolk/hooded_stranger",
-          "dialogue": "stranger_flavor",
+          "dialogue": "stranger_talk",
           "tile": [
             6,
             27
@@ -2873,6 +2873,13 @@
             48,
             28
           ]
+        },
+        {
+          "asset": "rejected_grave",
+          "tile": [
+            6,
+            29
+          ]
         }
       ],
       "lights": [],
@@ -2905,6 +2912,16 @@
           "facing": [
             0,
             1
+          ]
+        },
+        "rejected_grave": {
+          "tile": [
+            7,
+            29
+          ],
+          "facing": [
+            -1,
+            0
           ]
         }
       },
@@ -3101,6 +3118,40 @@
         },
         {
           "tile": [
+            6,
+            29
+          ],
+          "verb": "Look",
+          "show_if": [
+            "stage<aftermath"
+          ],
+          "text": "A low mound of earth with no stone and no name. Wildflowers grow all around it, but not on it."
+        },
+        {
+          "tile": [
+            6,
+            29
+          ],
+          "verb": "Look",
+          "show_if": [
+            "stage>=aftermath",
+            "!rejected_defeated"
+          ],
+          "dialogue": "rejected_grave"
+        },
+        {
+          "tile": [
+            6,
+            29
+          ],
+          "verb": "Look",
+          "show_if": [
+            "rejected_defeated"
+          ],
+          "text": "The grave lies open and empty. Whatever was kept here is not coming back."
+        },
+        {
+          "tile": [
             27,
             7
           ],
@@ -3186,6 +3237,24 @@
               2
             ]
           }
+        ]
+      },
+      "triggers": [
+        {
+          "id": "rejected_wake",
+          "dialogue": "rejected_wake",
+          "once": false,
+          "show_if": [
+            "rejected_woke"
+          ]
+        }
+      ],
+      "rare_encounter": {
+        "encounter": "the_rejected",
+        "probability": 0.01,
+        "show_if": [
+          "stage>=aftermath",
+          "!rejected_defeated"
         ]
       }
     },

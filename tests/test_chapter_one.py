@@ -50,6 +50,7 @@ def _set_flags() -> set[str]:
         flags.add(encounter_id + "_won")
         flags |= set((encounter.get("rewards") or {}).get("flags", []))
         flags |= set((encounter.get("return") or {}).get("flags", []))
+        flags |= set((encounter.get("defeat_return") or {}).get("flags", []))
     for location in LOCATIONS.values():
         for resident in location.get("npcs", []):
             if "encounter" in resident:

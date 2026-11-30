@@ -382,7 +382,8 @@ func _on_dialogue_finished(_key: String) -> void:
 		if GameState.begin_world_battle(encounter, _pending_victory_flag):
 			_player.movement_locked = true
 			SaveManager.save_game()
-			SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "spectral")
+			var hidden := bool(GameData.get_encounter(encounter).get("hidden", false))
+			SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "defeat" if hidden else "spectral")
 		_engagement_busy = false
 
 func _remember_position() -> void:
@@ -404,9 +405,16 @@ func _on_player_stepped(tile: Vector2i) -> void:
 				_engage_trainer(trainer, true)
 				return
 	var encounter := WorldEncounters.roll_step(tile_char(tile), definition.get("encounter_zones", []), _encounter_state, _encounter_rng)
+	encounter = WorldEncounters.rare_swap(encounter, definition.get("rare_encounter", {}), _encounter_rng)
 	_encounter_state.rng_state = str(_encounter_rng.state)
 	GameState.world_encounters[location_id] = _encounter_state
-	if encounter != "":
+	if encounter != "" and bool(GameData.get_encounter(encounter).get("hidden", false)):
+		# No sting and no announcement: the world simply goes dark.
+		_pending_world_encounter = encounter
+		_pending_victory_flag = ""
+		_engagement_busy = true
+		AudioRouter.stop_music(2.0)
+	elif encounter != "":
 		_pending_world_encounter = encounter
 		_pending_victory_flag = ""
 		_engagement_busy = true

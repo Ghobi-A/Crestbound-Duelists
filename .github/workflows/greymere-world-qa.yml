@@ -53,6 +53,8 @@ jobs:
           grep -q 'STORY_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/story.log"
           timeout 60s "$GODOT" --headless --path game res://scenes/tools/progression_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/world-qa/progression.log"
           grep -q 'PROGRESSION_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/progression.log"
+          timeout 60s "$GODOT" --headless --path game res://scenes/tools/rejected_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/world-qa/rejected.log"
+          grep -q 'REJECTED_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/rejected.log"
       - name: Export and exercise browser build
         run: |
           curl -fsSL https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.zip"
