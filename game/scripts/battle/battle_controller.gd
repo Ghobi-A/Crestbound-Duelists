@@ -125,7 +125,6 @@ func stage_position(unit: BattleUnit) -> Vector2:
 func _build_hud() -> void:
 	hud = BattleHud.new()
 	add_child(hud)
-	hud.build_rows(runtime.player_units)
 	hud.build_turn_rail(runtime.all_units())
 
 

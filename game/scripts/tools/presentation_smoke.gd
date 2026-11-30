@@ -283,7 +283,6 @@ func check_enemy_hud() -> void:
 			var enemy := BattleUnit.create(builds[i], "enemy", GameData)
 			enemy.slot_index = i
 			enemies.append(enemy)
-		hud.build_rows(players)
 		hud.build_turn_rail(players + enemies)
 		check(hud._tokens.size() == players.size() + enemies.size(), "Turn rail count %s" % str(sizes))
 		hud.highlight_unit(players[0])
@@ -300,6 +299,20 @@ func check_enemy_hud() -> void:
 		hud.refresh_rows()
 		hud.highlight_enemy(enemies[0])
 		check(hud._tokens[enemies[0]].selected, "Selected enemy token")
+		check(hud._rows[enemies[0]].highlighted and hud._rows[players[0]].highlighted,
+			"Target and acting ally are both identified on the deck")
+		var card_end := 0.0
+		for unit in players + enemies:
+			var card: UnitStatusPanel = hud._rows[unit]
+			check(card.unit == unit, "HP card must read authoritative unit")
+			check(card.position.x >= card_end and card.position.x + card.size.x <= BattleHud.CARD_AREA.size.x,
+				"HP cards fit inside the deck for %s" % str(sizes))
+			card_end = card.position.x + card.size.x
+		var existing_row: UnitStatusPanel = hud._rows[enemies[0]]
+		var summon := BattleUnit.create(builds[0], "enemy", GameData)
+		hud.build_turn_rail(players + enemies + [summon])
+		check(hud._rows.has(summon) and hud._rows[enemies[0]] == existing_row,
+			"Summons enter the deck without replacing existing cards")
 		hud.queue_free()
 		await get_tree().process_frame
 

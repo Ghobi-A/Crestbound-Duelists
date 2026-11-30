@@ -2,15 +2,14 @@ extends CanvasLayer
 class_name BattleHud
 ## Battle UI composition over a full-bleed battlefield: a turn-order rail
 ## of portrait diamonds (top left), the encounter title box and command
-## list (top right), a caption for resolution messages, and floating party
-## cards built for 1–3 units. The target estimate appears above the deck.
+## list (top right), a resolution caption, and a bottom deck for both teams.
 
-const CARD_AREA := Rect2(40, 0, 240, 31)
+const CARD_AREA := Rect2(8, 0, 304, 31)
+const CARD_GAP := 3.0
+const TEAM_GAP := 8.0
 const MENU_TOP := 25.0
 const INFO_RECT := Rect2(202, -31, 112, 29)
-const TOUCH_CARD_AREA := Rect2(6, 0, 308, 31)
 const RAIL := Rect2(6, 3, 222, 26)
-const CONTROLS := ""
 
 var action_menu: ActionMenu
 var round_preview: RoundPreview
@@ -19,13 +18,13 @@ var _chrome: BattleChrome
 var _message_label: Label
 var _message_plate: ColorRect
 var _info_label: Label
-var _card_area := CARD_AREA
 var _info_panel: UiPanel
 var _rows: Dictionary = {}   # BattleUnit -> UnitStatusPanel
 var _tokens: Dictionary = {} # BattleUnit -> TurnToken
 var _turn_order: Array = []  # BattleUnit, projected initiative
 var _acting: BattleUnit
-var _rows_container: HBoxContainer
+var _deck: Control
+var _target: BattleUnit
 var _flash_rect: ColorRect
 var _banner_label: Label
 var _subphase := ""
@@ -33,8 +32,6 @@ var _subphase := ""
 
 func _ready() -> void:
 	layer = 5
-	if InputDevice.touch_pad():
-		_card_area = TOUCH_CARD_AREA
 	_chrome = BattleChrome.new()
 	add_child(_chrome)
 
@@ -56,10 +53,10 @@ func _ready() -> void:
 	bottom.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bottom)
 
-	_rows_container = HBoxContainer.new()
-	_rows_container.position = _card_area.position
-	_rows_container.add_theme_constant_override("separation", 3)
-	bottom.add_child(_rows_container)
+	_deck = Control.new()
+	_deck.position = CARD_AREA.position
+	_deck.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bottom.add_child(_deck)
 
 	action_menu = ActionMenu.new()
 	action_menu.position.y = MENU_TOP
@@ -90,27 +87,51 @@ func _ready() -> void:
 	_refresh_footer()
 
 
-func build_rows(player_units: Array) -> void:
-	var count := maxi(1, player_units.size())
-	# A duel gets one substantial centered card; full parties divide the
-	# same bounded area without reserving blank slots for absent members.
-	var card_width := minf(130.0, (_card_area.size.x - 3.0 * (count - 1)) / count)
-	_rows_container.position.x = _card_area.position.x + (_card_area.size.x - card_width * count - 3.0 * (count - 1)) / 2.0
-	for unit in player_units:
-		var row := UnitStatusPanel.new()
-		row.custom_minimum_size = Vector2(card_width, _card_area.size.y)
-		row.size = row.custom_minimum_size
-		_rows_container.add_child(row)
-		row.bind(unit)
-		_rows[unit] = row
+func _layout_cards(units: Array) -> void:
+	var allies := units.filter(func(unit): return unit.team == "player")
+	var enemies := units.filter(func(unit): return unit.team != "player")
+	var ordered := allies + enemies
+	for unit in _rows.keys():
+		if not ordered.has(unit):
+			_rows[unit].queue_free()
+			_rows.erase(unit)
+	if ordered.is_empty():
+		return
+
+	var team_spacing := TEAM_GAP - CARD_GAP if not allies.is_empty() and not enemies.is_empty() else 0.0
+	var spacing := CARD_GAP * (ordered.size() - 1) + team_spacing
+	var width := minf(137.0, floorf((CARD_AREA.size.x - spacing) / ordered.size()))
+	var x := floorf((CARD_AREA.size.x - width * ordered.size() - spacing) / 2.0)
+	for i in ordered.size():
+		var unit: BattleUnit = ordered[i]
+		if i == allies.size():
+			x += team_spacing
+		var row: UnitStatusPanel = _rows.get(unit)
+		if row == null:
+			row = UnitStatusPanel.new()
+			_deck.add_child(row)
+			row.bind(unit)
+			_rows[unit] = row
+		row.position.x = x
+		row.custom_minimum_size = Vector2.ZERO
+		row.size = Vector2(width, CARD_AREA.size.y)
+		row.refresh()
+		x += width + CARD_GAP
 
 
 func build_turn_rail(units: Array) -> void:
+	for unit in _tokens.keys():
+		if not units.has(unit):
+			_tokens[unit].queue_free()
+			_tokens.erase(unit)
 	for unit in units:
+		if _tokens.has(unit):
+			continue
 		var token := TurnToken.new()
 		add_child(token)
 		token.bind(unit)
 		_tokens[unit] = token
+	_layout_cards(units)
 	set_turn_order(units)
 
 
@@ -150,6 +171,8 @@ func _layout_rail() -> void:
 
 
 func highlight_enemy(unit: BattleUnit) -> void:
+	_target = unit
+	_refresh_card_highlights()
 	for token_unit in _tokens:
 		_tokens[token_unit].selected = token_unit == unit
 		_tokens[token_unit].refresh()
@@ -162,12 +185,16 @@ func refresh_rows() -> void:
 		token.refresh()
 
 
+func _refresh_card_highlights() -> void:
+	for unit in _rows:
+		_rows[unit].highlighted = unit == _acting or unit == _target
+		_rows[unit].refresh()
+
+
 func highlight_unit(unit: BattleUnit) -> void:
-	for row_unit in _rows:
-		_rows[row_unit].highlighted = row_unit == unit
-		_rows[row_unit].refresh()
 	# The commanded Duelist leads the rail in a large diamond.
 	_acting = unit
+	_refresh_card_highlights()
 	for token_unit in _tokens:
 		_tokens[token_unit].acting = token_unit == unit
 	if not _tokens.is_empty():

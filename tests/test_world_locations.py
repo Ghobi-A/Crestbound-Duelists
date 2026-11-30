@@ -82,3 +82,16 @@ def test_reused_building_exteriors_are_declared_placeholders():
         assert key in used, f"{key} is declared but never placed"
     signatures = [(a["placeholder"]["reuses"], a.get("flip_h", False), a["roof"]["hue_shift"]) for a in variants.values()]
     assert len(set(signatures)) == len(signatures), "two variants would look identical"
+
+
+def test_court_passages_can_be_reached_from_every_room_spawn():
+    for room in ("court_stair", "court_gallery", "court_chamber"):
+        location = LOCATIONS[room]
+        cells = walkable(location)
+        for spawn in location["spawn_points"].values():
+            seen = reachable(tuple(spawn["tile"]), cells)
+            for passage in location["exits"]:
+                assert {tuple(tile) for tile in passage["tiles"]} <= seen
+                destination = LOCATIONS[passage["destination_location"]]
+                assert passage["destination_spawn"] in destination["spawn_points"]
+                assert (ROOT / "game" / destination["scene"].removeprefix("res://")).is_file()
