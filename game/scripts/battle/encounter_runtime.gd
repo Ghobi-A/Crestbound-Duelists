@@ -53,10 +53,20 @@ func configure_objective(game_data: Node) -> void:
 func build_units(player_builds: Array, enemy_builds: Array, game_data: Node) -> void:
 	player_units = []
 	enemy_units = []
+	# Encounter `player_passives`: granted to every player unit for this fight only.
+	var granted: Array = encounter.get("player_passives", [])
 	for i in player_builds.size():
-		player_units.append(BattleUnit.create(player_builds[i], "player", game_data, i))
+		var build: Dictionary = player_builds[i]
+		if not granted.is_empty():
+			build = build.duplicate(true)
+			var passives: Array = build.get("passives", []).duplicate()
+			for passive_id in granted:
+				if not passives.has(passive_id): passives.append(passive_id)
+			build["passives"] = passives
+		player_units.append(BattleUnit.create(build, "player", game_data, i))
 	for i in enemy_builds.size():
 		enemy_units.append(BattleUnit.create(enemy_builds[i], "enemy", game_data, i))
+		enemy_units[-1].hp_hidden = bool(encounter.get("hide_hp", false))
 
 
 func all_units() -> Array:

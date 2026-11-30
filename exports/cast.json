@@ -419,5 +419,133 @@
       "mag": 1.65,
       "res": 1.1
     }
+  },
+  "the_rejected": {
+    "class_id": "neutral",
+    "id": "the_rejected",
+    "name": "The Rejected",
+    "passives": [
+      "unnatural_persistence"
+    ],
+    "phases": [
+      {
+        "affinity": {
+          "resist": [
+            "impact"
+          ],
+          "weak": [
+            "edge"
+          ]
+        },
+        "ai_profile": "boss",
+        "move_ids": [
+          "rejected_dead_grasp",
+          "rejected_residual",
+          "rejected_false_stillness"
+        ],
+        "name": "The Buried",
+        "rotation": [
+          {
+            "move": "rejected_dead_grasp"
+          },
+          {
+            "move": "rejected_residual"
+          },
+          {
+            "move": "rejected_false_stillness"
+          }
+        ]
+      },
+      {
+        "affinity": {
+          "resist": [
+            "edge"
+          ],
+          "weak": [
+            "arcane"
+          ]
+        },
+        "banner": "IT REJECTS YOU",
+        "entry_move": "rejected_severance",
+        "move_ids": [
+          "rejected_severance",
+          "rejected_rejection",
+          "rejected_residual",
+          "rejected_dead_grasp",
+          "rejected_false_stillness"
+        ],
+        "name": "The Rejection",
+        "rotation": [
+          {
+            "pick": [
+              "rejected_residual",
+              "rejected_dead_grasp"
+            ]
+          },
+          {
+            "move": "rejected_rejection"
+          },
+          {
+            "pick": [
+              "rejected_severance",
+              "rejected_dead_grasp"
+            ]
+          },
+          {
+            "move": "rejected_false_stillness"
+          }
+        ],
+        "trigger": {
+          "threshold": 0.55,
+          "type": "hp_below"
+        }
+      },
+      {
+        "affinity": {
+          "resist": [],
+          "weak": [
+            "impact"
+          ]
+        },
+        "banner": "IT WILL NOT STAY DEAD",
+        "entry_move": "rejected_forsaken_will",
+        "move_ids": [
+          "rejected_forsaken_will",
+          "rejected_dead_grasp",
+          "rejected_residual",
+          "rejected_false_stillness"
+        ],
+        "name": "Forsaken",
+        "rotation": [
+          {
+            "pick": [
+              "rejected_dead_grasp",
+              "rejected_residual"
+            ]
+          },
+          {
+            "move": "rejected_false_stillness"
+          }
+        ],
+        "trigger": {
+          "threshold": 0.2,
+          "type": "hp_below"
+        }
+      }
+    ],
+    "position": "front",
+    "sprite_key": "the_rejected",
+    "stat_scale": {
+      "atk": 0.95,
+      "def": 1.15,
+      "hp": 2.8,
+      "mag": 1.2,
+      "res": 1.1,
+      "spd": 0.8
+    },
+    "tags": [
+      "boss",
+      "hidden"
+    ]
   }
 }

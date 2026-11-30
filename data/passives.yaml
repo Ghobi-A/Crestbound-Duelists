@@ -1,0 +1,30 @@
+# Crestbound Duelists — passive abilities (single source of truth).
+#
+# A passive is always on: it is not a move and takes no slot. Builds list
+# passive ids (cast.yaml `passives`), and the story grants them as rewards.
+# Effects are typed records read by both battle runtimes:
+#   survive_lethal  {charges, resonance?, stat_mods?: [{stat, amount}], duration?}
+#                   a hit that would knock the bearer out leaves it at 1 HP
+#                   instead, at most `charges` times per battle; then it gains
+#                   `resonance` and the stat mods for `duration` rounds.
+
+passives:
+  - id: defy_rejection
+    name: Defy Rejection
+    category: forbidden
+    description: >-
+      Once per battle, survive an otherwise fatal hit with 1 HP, and Crest
+      Resonance surges. "A will that persists beyond the right to exist."
+    effects:
+      - type: survive_lethal
+        charges: 1
+        resonance: 30
+        stat_mods: [{stat: atk, amount: 8}, {stat: mag, amount: 8}]
+        duration: 2
+
+  - id: unnatural_persistence
+    name: Unnatural Persistence
+    category: enemy
+    description: Something refuses to let it fall. It survives one lethal blow.
+    effects:
+      - {type: survive_lethal, charges: 1}

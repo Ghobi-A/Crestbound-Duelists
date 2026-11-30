@@ -12874,6 +12874,2333 @@
     [
      {
       "kind": "move",
+      "move": "power_slash",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "power_slash",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "power_slash",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "awaken"
+     }
+    ],
+    [
+     {
+      "item_id": "hi_potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "armor_break",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "armor_break",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "armor_break",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "reckless_charge",
+      "target": "e0"
+     }
+    ]
+   ],
+   "dice": [
+    14507694,
+    5126913,
+    15739717,
+    12973771,
+    4633222,
+    628588,
+    4896943,
+    13494857,
+    13543157,
+    5323118,
+    11205472,
+    4905199,
+    14909236,
+    13774788,
+    9855661,
+    3327888,
+    6226954,
+    5221870,
+    8730287,
+    12655833,
+    5864882,
+    5260030,
+    9710786,
+    2994577,
+    5262510,
+    4144029,
+    853069,
+    4824745,
+    10212431,
+    2051099,
+    12535340,
+    3359646,
+    1811133,
+    13473191,
+    1989149,
+    8129797,
+    8664060,
+    5123862,
+    2829326,
+    7638176,
+    15763416,
+    202557,
+    10780150,
+    11175504,
+    11377151,
+    2939643,
+    12611173,
+    14231440,
+    14010903,
+    11772354,
+    9587825,
+    14152996,
+    16499024,
+    15957509,
+    1242855,
+    12103923,
+    4984842,
+    3233806,
+    3482842,
+    6749183,
+    8158456,
+    11920111,
+    16580522,
+    7609806,
+    8264516,
+    6873295,
+    6828884,
+    15114340,
+    16400717,
+    2376761,
+    8878104,
+    5732209,
+    11077810,
+    10053541,
+    9379177,
+    15570936,
+    15884852,
+    3438353,
+    14051324,
+    15558927,
+    4246967,
+    4560919,
+    16767145,
+    3351540,
+    2204182,
+    5026920,
+    14360367,
+    8470409,
+    4003937,
+    5877555,
+    5484925,
+    10150795,
+    7785723,
+    1176235,
+    8456298,
+    15046814,
+    15651810,
+    7544883,
+    9409598,
+    10279048,
+    1341314,
+    627823,
+    13316050,
+    14409522,
+    12543331,
+    2541021,
+    11520894,
+    1489263,
+    1444328,
+    10982785,
+    5136754,
+    13060506,
+    735778,
+    14762768,
+    10158208,
+    10681857,
+    5575882,
+    1753032,
+    6176596,
+    12736671,
+    5291135,
+    14920001,
+    11895167,
+    4719983,
+    7765027,
+    15080346,
+    13490860,
+    15523976,
+    16757620,
+    1221508,
+    13111885,
+    70388,
+    16014861,
+    13781386,
+    14322340,
+    8640547,
+    11967468
+   ],
+   "encounter": {
+    "battlefield_effect": {},
+    "enemy_party": [
+     {
+      "class_id": "neutral",
+      "name": "The Rejected",
+      "passives": [
+       "unnatural_persistence"
+      ],
+      "phases": [
+       {
+        "affinity": {
+         "resist": [
+          "impact"
+         ],
+         "weak": [
+          "edge"
+         ]
+        },
+        "ai_profile": "boss",
+        "move_ids": [
+         "rejected_dead_grasp",
+         "rejected_residual",
+         "rejected_false_stillness"
+        ],
+        "name": "The Buried",
+        "rotation": [
+         {
+          "move": "rejected_dead_grasp"
+         },
+         {
+          "move": "rejected_residual"
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ]
+       },
+       {
+        "affinity": {
+         "resist": [
+          "edge"
+         ],
+         "weak": [
+          "arcane"
+         ]
+        },
+        "banner": "IT REJECTS YOU",
+        "entry_move": "rejected_severance",
+        "move_ids": [
+         "rejected_severance",
+         "rejected_rejection",
+         "rejected_residual",
+         "rejected_dead_grasp",
+         "rejected_false_stillness"
+        ],
+        "name": "The Rejection",
+        "rotation": [
+         {
+          "pick": [
+           "rejected_residual",
+           "rejected_dead_grasp"
+          ]
+         },
+         {
+          "move": "rejected_rejection"
+         },
+         {
+          "pick": [
+           "rejected_severance",
+           "rejected_dead_grasp"
+          ]
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ],
+        "trigger": {
+         "threshold": 0.55,
+         "type": "hp_below"
+        }
+       },
+       {
+        "affinity": {
+         "resist": [],
+         "weak": [
+          "impact"
+         ]
+        },
+        "banner": "IT WILL NOT STAY DEAD",
+        "entry_move": "rejected_forsaken_will",
+        "move_ids": [
+         "rejected_forsaken_will",
+         "rejected_dead_grasp",
+         "rejected_residual",
+         "rejected_false_stillness"
+        ],
+        "name": "Forsaken",
+        "rotation": [
+         {
+          "pick": [
+           "rejected_dead_grasp",
+           "rejected_residual"
+          ]
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ],
+        "trigger": {
+         "threshold": 0.2,
+         "type": "hp_below"
+        }
+       }
+      ],
+      "position": "front",
+      "sprite_key": "the_rejected",
+      "stat_scale": {
+       "atk": 0.95,
+       "def": 1.15,
+       "hp": 2.8,
+       "mag": 1.2,
+       "res": 1.1,
+       "spd": 0.8
+      },
+      "tags": [
+       "boss",
+       "hidden"
+      ]
+     }
+    ],
+    "name": "the_rejected_0",
+    "objective": "defeat_all",
+    "objective_params": {},
+    "player_passives": [
+     "defy_rejection"
+    ]
+   },
+   "id": "the_rejected_0",
+   "inventory": {
+    "clearwater": 1,
+    "hi_potion": 1,
+    "potion": 3
+   },
+   "log": [
+    "type=action_start|actor=p0|target=e0|label=Power Slash",
+    "type=damage|actor=p0|target=e0|amount=21|ko=0|affinity=weak|pierced=0|move_name=Power Slash",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=damage|actor=e0|target=p0|amount=10|ko=0|affinity=resist|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=action_start|actor=p0|target=e0|label=Power Slash",
+    "type=damage|actor=p0|target=e0|amount=21|ko=0|affinity=weak|pierced=0|move_name=Power Slash",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=action_start|actor=p0|target=e0|label=Power Slash",
+    "type=damage|actor=p0|target=e0|amount=22|ko=0|affinity=weak|pierced=0|move_name=Power Slash",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=10|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=8",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=10",
+    "type=damage|actor=p0|target=e0|amount=31|ko=0|affinity=weak|pierced=0|move_name=Reckless Charge",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=10|ko=0|affinity=resist|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=awakening_ready|unit=p0",
+    "type=action_start|actor=p0|label=Awaken",
+    "type=awaken|actor=p0|effect=empowered_gambit",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=18|ko=0|affinity=weak|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=action_start|actor=p0|target=p0|label=Hi-Potion",
+    "type=heal|target=p0|amount=55",
+    "type=item_used|actor=p0|item_id=hi_potion",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=9|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=34|ko=0|affinity=weak|pierced=0|move_name=Reckless Charge",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=phase|unit=e0|name=The Rejection",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=11|ko=0|affinity=resist|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Armor Break",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=14|ko=0|affinity=|pierced=0|move_name=Armor Break",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=stat_mod|target=e0|amount=-8|stat=def",
+    "type=action_start|actor=e0|target=p0|label=Severance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=8|ko=0|affinity=resist|pierced=0|move_name=Severance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=status|target=p0|status=severed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=28|ko=0|affinity=|pierced=0|move_name=Reckless Charge",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=action_start|actor=p0|target=e0|label=Armor Break",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=18|ko=0|affinity=|pierced=0|move_name=Armor Break",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
+    "type=stat_mod|target=e0|amount=-8|stat=def",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=windup|actor=e0|target=p0|move_name=Rejection",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=8|ko=0|affinity=weak|pierced=0|move_name=Rejection",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=status|target=p0|status=rejected",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=Severance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=8|ko=0|affinity=resist|pierced=0|move_name=Severance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=status|target=p0|status=severed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=miss|actor=p0|target=e0|move_name=Reckless Charge",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=10|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=37|ko=0|affinity=weak|pierced=0|move_name=Reckless Charge",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=phase|unit=e0|name=Forsaken",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=Forsaken Will",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=8|ko=0|affinity=|pierced=0|move_name=Forsaken Will",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=stat_mod|target=e0|amount=10|stat=atk",
+    "type=stat_mod|target=e0|amount=10|stat=mag",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=36|ko=0|affinity=weak|pierced=0|move_name=Reckless Charge",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=11|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=miss|actor=p0|target=e0|move_name=Reckless Charge",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=action_start|actor=p0|target=e0|label=Armor Break",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=21|ko=0|affinity=weak|pierced=0|move_name=Armor Break",
+    "type=survive_lethal|unit=e0|name=Unnatural Persistence",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=e0|amount=-8|stat=def",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=10|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=survive_lethal|unit=p0|name=Defy Rejection",
+    "type=resonance|unit=p0|amount=0|source=passive",
+    "type=stat_mod|target=p0|amount=8|stat=atk",
+    "type=stat_mod|target=p0|amount=8|stat=mag",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Reckless Charge",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=43|ko=1|affinity=weak|pierced=0|move_name=Reckless Charge",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def"
+   ],
+   "outcome": "victory",
+   "players": [
+    {
+     "class_id": "warrior",
+     "crest_id": "crimson_crest",
+     "entity_id": "",
+     "name": "Kai",
+     "position": "front"
+    }
+   ],
+   "rounds": 25
+  },
+  {
+   "commands": [
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "arcane_bolt",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "arcane_bolt",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "item_id": "hi_potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "arcane_bolt",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "arcane_bolt",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "arcane_bolt",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ]
+   ],
+   "dice": [
+    16506681,
+    12631201,
+    15619277,
+    15999488,
+    3542403,
+    8275513,
+    5379522,
+    1949214,
+    8203864,
+    5436863,
+    9231301,
+    12826374,
+    5998382,
+    2045548,
+    5570120,
+    7001422,
+    6105306,
+    7116394,
+    5833470,
+    7974350,
+    10011793,
+    7522536,
+    3835966,
+    16719074,
+    6024583,
+    8758010,
+    13542603,
+    6662933,
+    7877072,
+    9730576,
+    6174063,
+    9840808,
+    11477563,
+    5658758,
+    260378,
+    16555499,
+    15925579,
+    16578637,
+    127108,
+    16078284,
+    12106329,
+    16194665,
+    8154389,
+    9855022,
+    15989354,
+    8282416,
+    15208087,
+    7149968,
+    6237167,
+    9778425,
+    12799478,
+    2402434,
+    10100011,
+    7777791,
+    2741881,
+    5613187,
+    8329011,
+    13405199,
+    13574223,
+    107053,
+    10800699,
+    12457919,
+    3388692,
+    860650,
+    5527489,
+    595005,
+    14839458,
+    12728118,
+    8409828,
+    9097410,
+    8449686,
+    1679326,
+    15275571,
+    11091976,
+    14607380,
+    7961570,
+    5055143,
+    10177650,
+    8311324,
+    15758104,
+    13245122,
+    6013212,
+    14609962,
+    5502567,
+    1537899,
+    12557427,
+    9227404,
+    632287,
+    10837387,
+    14298831,
+    1637167,
+    8965242,
+    1141627,
+    9885716,
+    10799020,
+    2250048,
+    1892011,
+    7767579,
+    15611403,
+    12230284,
+    11714418,
+    12886699,
+    4601577,
+    12074470,
+    2285280,
+    3909058,
+    12349081,
+    2571980,
+    7155432,
+    3927416,
+    15590926,
+    6400230,
+    8756087,
+    6689058,
+    10930020,
+    8340732,
+    10728124,
+    5127737,
+    6166466,
+    537954,
+    1178127,
+    2156019,
+    12607701,
+    4487686,
+    9618639,
+    3214947,
+    1747505,
+    13071254,
+    13598508,
+    5159306,
+    11759262,
+    13860592,
+    5318460,
+    11488559
+   ],
+   "encounter": {
+    "battlefield_effect": {},
+    "enemy_party": [
+     {
+      "class_id": "neutral",
+      "name": "The Rejected",
+      "passives": [
+       "unnatural_persistence"
+      ],
+      "phases": [
+       {
+        "affinity": {
+         "resist": [
+          "impact"
+         ],
+         "weak": [
+          "edge"
+         ]
+        },
+        "ai_profile": "boss",
+        "move_ids": [
+         "rejected_dead_grasp",
+         "rejected_residual",
+         "rejected_false_stillness"
+        ],
+        "name": "The Buried",
+        "rotation": [
+         {
+          "move": "rejected_dead_grasp"
+         },
+         {
+          "move": "rejected_residual"
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ]
+       },
+       {
+        "affinity": {
+         "resist": [
+          "edge"
+         ],
+         "weak": [
+          "arcane"
+         ]
+        },
+        "banner": "IT REJECTS YOU",
+        "entry_move": "rejected_severance",
+        "move_ids": [
+         "rejected_severance",
+         "rejected_rejection",
+         "rejected_residual",
+         "rejected_dead_grasp",
+         "rejected_false_stillness"
+        ],
+        "name": "The Rejection",
+        "rotation": [
+         {
+          "pick": [
+           "rejected_residual",
+           "rejected_dead_grasp"
+          ]
+         },
+         {
+          "move": "rejected_rejection"
+         },
+         {
+          "pick": [
+           "rejected_severance",
+           "rejected_dead_grasp"
+          ]
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ],
+        "trigger": {
+         "threshold": 0.55,
+         "type": "hp_below"
+        }
+       },
+       {
+        "affinity": {
+         "resist": [],
+         "weak": [
+          "impact"
+         ]
+        },
+        "banner": "IT WILL NOT STAY DEAD",
+        "entry_move": "rejected_forsaken_will",
+        "move_ids": [
+         "rejected_forsaken_will",
+         "rejected_dead_grasp",
+         "rejected_residual",
+         "rejected_false_stillness"
+        ],
+        "name": "Forsaken",
+        "rotation": [
+         {
+          "pick": [
+           "rejected_dead_grasp",
+           "rejected_residual"
+          ]
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ],
+        "trigger": {
+         "threshold": 0.2,
+         "type": "hp_below"
+        }
+       }
+      ],
+      "position": "front",
+      "sprite_key": "the_rejected",
+      "stat_scale": {
+       "atk": 0.95,
+       "def": 1.15,
+       "hp": 2.8,
+       "mag": 1.2,
+       "res": 1.1,
+       "spd": 0.8
+      },
+      "tags": [
+       "boss",
+       "hidden"
+      ]
+     }
+    ],
+    "name": "the_rejected_1",
+    "objective": "defeat_all",
+    "objective_params": {},
+    "player_passives": [
+     "defy_rejection"
+    ]
+   },
+   "id": "the_rejected_1",
+   "inventory": {
+    "clearwater": 1,
+    "hi_potion": 1,
+    "potion": 3
+   },
+   "log": [
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=miss|actor=p0|target=e0|move_name=Overload",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=6|ko=0|affinity=resist|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Arcane Bolt",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=16|ko=0|affinity=|pierced=0|move_name=Arcane Bolt",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=25|ko=0|affinity=|pierced=0|move_name=Overload",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=13|ko=0|affinity=weak|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=8",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Overload",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Arcane Bolt",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=16|ko=0|affinity=|pierced=0|move_name=Arcane Bolt",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=7|ko=0|affinity=resist|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=miss|actor=p0|target=e0|move_name=Overload",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=13|ko=0|affinity=weak|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=8",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=p0|label=Hi-Potion",
+    "type=heal|target=p0|amount=55",
+    "type=item_used|actor=p0|item_id=hi_potion",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=25|ko=0|affinity=|pierced=0|move_name=Overload",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=6|ko=0|affinity=resist|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Arcane Bolt",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=17|ko=0|affinity=|pierced=0|move_name=Arcane Bolt",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=phase|unit=e0|name=The Rejection",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=13|ko=0|affinity=weak|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=8",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=34|ko=0|affinity=weak|pierced=0|move_name=Overload",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Severance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=6|ko=0|affinity=|pierced=0|move_name=Severance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=status|target=p0|status=severed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Arcane Bolt",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=22|ko=0|affinity=weak|pierced=0|move_name=Arcane Bolt",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=15|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=windup|actor=e0|target=p0|move_name=Rejection",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=2|ko=0|affinity=resist|pierced=0|move_name=Rejection",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=p0|status=rejected",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=31|ko=0|affinity=weak|pierced=0|move_name=Overload",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|target=e0|label=Arcane Bolt",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Arcane Bolt",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=1",
+    "type=phase|unit=e0|name=Forsaken",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=26|ko=0|affinity=|pierced=0|move_name=Overload",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=0",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|label=\u2026",
+    "type=hold|actor=e0",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=12|ko=0|affinity=weak|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=Forsaken Will",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=10|ko=0|affinity=weak|pierced=0|move_name=Forsaken Will",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=stat_mod|target=e0|amount=10|stat=atk",
+    "type=stat_mod|target=e0|amount=10|stat=mag",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=25|ko=0|affinity=|pierced=0|move_name=Overload",
+    "type=survive_lethal|unit=e0|name=Unnatural Persistence",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=0",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=15|ko=0|affinity=weak|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Overload",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=34|ko=1|affinity=weak|pierced=0|move_name=Overload",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=0",
+    "type=stat_mod|target=p0|amount=-4|stat=res"
+   ],
+   "outcome": "victory",
+   "players": [
+    {
+     "class_id": "mage",
+     "crest_id": "ember_crest",
+     "entity_id": "",
+     "name": "Kai",
+     "position": "back"
+    }
+   ],
+   "rounds": 25
+  },
+  {
+   "commands": [
+    [
+     {
+      "kind": "move",
+      "move": "kai_strike",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "kai_strike",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "kai_strike",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "awaken"
+     }
+    ],
+    [
+     {
+      "item_id": "hi_potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "kai_strike",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overflow",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "kai_strike",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overflow",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overflow",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overflow",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "crest_flare",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "overflow",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "crest_flare",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "shoulder_check",
+      "target": "e0"
+     }
+    ]
+   ],
+   "dice": [
+    14076006,
+    6486266,
+    9513083,
+    5830799,
+    4320174,
+    2062442,
+    13425174,
+    11936779,
+    564636,
+    8476936,
+    11089024,
+    4137089,
+    11761566,
+    14536138,
+    9562774,
+    4856288,
+    3494804,
+    8533544,
+    4070718,
+    172432,
+    4545918,
+    7016919,
+    4269301,
+    16732079,
+    6838908,
+    14094885,
+    5023601,
+    11019455,
+    7007338,
+    13118750,
+    1969093,
+    171886,
+    10948474,
+    11624571,
+    6591686,
+    4631078,
+    10108487,
+    14611849,
+    8950751,
+    13372805,
+    14385512,
+    1346379,
+    9563106,
+    9418612,
+    16416588,
+    13595442,
+    15909869,
+    14590143,
+    8977189,
+    6548569,
+    1417451,
+    1041429,
+    7378439,
+    16339782,
+    13971846,
+    7699534,
+    2664707,
+    9374596,
+    6152515,
+    15897126,
+    9323170,
+    14498061,
+    13630683,
+    8178399,
+    10579507,
+    9004549,
+    8797957,
+    10279542,
+    14610040,
+    8985572,
+    505398,
+    10995611,
+    13629589,
+    12064971,
+    317573,
+    6771054,
+    3186241,
+    12301765,
+    13998997,
+    11472448,
+    3435739,
+    11625238,
+    2811269,
+    16391579,
+    8591446,
+    15218165,
+    12092356,
+    13137367,
+    15209338,
+    8778493,
+    7572257,
+    10998694,
+    5590608,
+    7027205,
+    10903295,
+    1826484,
+    12013939,
+    2675709,
+    1700554,
+    10991919,
+    8612313,
+    7643042,
+    9602492,
+    2976988,
+    7413708,
+    10125225,
+    11310038,
+    4677804,
+    11376946,
+    3738346,
+    4288529,
+    8815795,
+    1961011,
+    9620540,
+    11362686,
+    7067952,
+    7350011,
+    6875626,
+    14863813,
+    13580201,
+    7066717,
+    12639033,
+    14845197,
+    4434251,
+    9183102,
+    13061200,
+    8392037,
+    13703405,
+    3993094
+   ],
+   "encounter": {
+    "battlefield_effect": {},
+    "enemy_party": [
+     {
+      "class_id": "neutral",
+      "name": "The Rejected",
+      "passives": [
+       "unnatural_persistence"
+      ],
+      "phases": [
+       {
+        "affinity": {
+         "resist": [
+          "impact"
+         ],
+         "weak": [
+          "edge"
+         ]
+        },
+        "ai_profile": "boss",
+        "move_ids": [
+         "rejected_dead_grasp",
+         "rejected_residual",
+         "rejected_false_stillness"
+        ],
+        "name": "The Buried",
+        "rotation": [
+         {
+          "move": "rejected_dead_grasp"
+         },
+         {
+          "move": "rejected_residual"
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ]
+       },
+       {
+        "affinity": {
+         "resist": [
+          "edge"
+         ],
+         "weak": [
+          "arcane"
+         ]
+        },
+        "banner": "IT REJECTS YOU",
+        "entry_move": "rejected_severance",
+        "move_ids": [
+         "rejected_severance",
+         "rejected_rejection",
+         "rejected_residual",
+         "rejected_dead_grasp",
+         "rejected_false_stillness"
+        ],
+        "name": "The Rejection",
+        "rotation": [
+         {
+          "pick": [
+           "rejected_residual",
+           "rejected_dead_grasp"
+          ]
+         },
+         {
+          "move": "rejected_rejection"
+         },
+         {
+          "pick": [
+           "rejected_severance",
+           "rejected_dead_grasp"
+          ]
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ],
+        "trigger": {
+         "threshold": 0.55,
+         "type": "hp_below"
+        }
+       },
+       {
+        "affinity": {
+         "resist": [],
+         "weak": [
+          "impact"
+         ]
+        },
+        "banner": "IT WILL NOT STAY DEAD",
+        "entry_move": "rejected_forsaken_will",
+        "move_ids": [
+         "rejected_forsaken_will",
+         "rejected_dead_grasp",
+         "rejected_residual",
+         "rejected_false_stillness"
+        ],
+        "name": "Forsaken",
+        "rotation": [
+         {
+          "pick": [
+           "rejected_dead_grasp",
+           "rejected_residual"
+          ]
+         },
+         {
+          "move": "rejected_false_stillness"
+         }
+        ],
+        "trigger": {
+         "threshold": 0.2,
+         "type": "hp_below"
+        }
+       }
+      ],
+      "position": "front",
+      "sprite_key": "the_rejected",
+      "stat_scale": {
+       "atk": 0.95,
+       "def": 1.15,
+       "hp": 2.8,
+       "mag": 1.2,
+       "res": 1.1,
+       "spd": 0.8
+      },
+      "tags": [
+       "boss",
+       "hidden"
+      ]
+     }
+    ],
+    "name": "the_rejected_2",
+    "objective": "defeat_all",
+    "objective_params": {},
+    "player_passives": [
+     "defy_rejection"
+    ]
+   },
+   "id": "the_rejected_2",
+   "inventory": {
+    "clearwater": 1,
+    "hi_potion": 1,
+    "potion": 3
+   },
+   "log": [
+    "type=action_start|actor=p0|target=e0|label=Strike",
+    "type=damage|actor=p0|target=e0|amount=18|ko=0|affinity=weak|pierced=0|move_name=Strike",
+    "type=crest|unit=p0|event=hit_landed|gained=6",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=damage|actor=e0|target=p0|amount=17|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=action_start|actor=p0|target=e0|label=Strike",
+    "type=damage|actor=p0|target=e0|amount=18|ko=0|affinity=weak|pierced=0|move_name=Strike",
+    "type=crest|unit=p0|event=hit_landed|gained=6",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Strike",
+    "type=damage|actor=p0|target=e0|amount=18|ko=0|affinity=weak|pierced=0|move_name=Strike",
+    "type=crest|unit=p0|event=hit_landed|gained=6",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=6",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=11|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=8",
+    "type=status|target=e0|status=exposed",
+    "type=awakening_ready|unit=p0",
+    "type=action_start|actor=p0|label=Awaken",
+    "type=awaken|actor=p0|effect=resonance_surge",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=17|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=recoil|target=p0|amount=4",
+    "type=action_start|actor=p0|target=p0|label=Hi-Potion",
+    "type=heal|target=p0|amount=55",
+    "type=item_used|actor=p0|item_id=hi_potion",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=recoil|target=p0|amount=4",
+    "type=action_start|actor=p0|target=e0|label=Strike",
+    "type=damage|actor=p0|target=e0|amount=24|ko=0|affinity=weak|pierced=0|move_name=Strike",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=recoil|target=p0|amount=4",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=11|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=miss|actor=p0|target=e0|move_name=Overflow",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=18|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Strike",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Strike",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=12|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=phase|unit=e0|name=The Rejection",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=18|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=Severance",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=10|ko=0|affinity=|pierced=0|move_name=Severance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=status|target=p0|status=severed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=18|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=miss|actor=p0|target=e0|move_name=Overflow",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=windup|actor=e0|target=p0|move_name=Rejection",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=5|ko=0|affinity=|pierced=0|move_name=Rejection",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=p0|status=rejected",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Severance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=9|ko=0|affinity=|pierced=0|move_name=Severance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=status|target=p0|status=severed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Crest Flare",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=resonance|unit=p0|amount=0|source=move",
+    "type=damage|actor=p0|target=e0|amount=18|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=windup|actor=e0|target=p0|move_name=False Stillness",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=False Stillness",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=12|ko=0|affinity=|pierced=0|move_name=False Stillness",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=32|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Residual Resonance",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=13|ko=0|affinity=|pierced=0|move_name=Residual Resonance",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Crest Flare",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=resonance|unit=p0|amount=0|source=move",
+    "type=damage|actor=p0|target=e0|amount=17|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=phase|unit=e0|name=Forsaken",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=windup|actor=e0|target=p0|move_name=Rejection",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=0",
+    "type=action_start|actor=e0|target=p0|label=Rejection",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=6|ko=0|affinity=|pierced=0|move_name=Rejection",
+    "type=survive_lethal|unit=p0|name=Defy Rejection",
+    "type=resonance|unit=p0|amount=0|source=passive",
+    "type=stat_mod|target=p0|amount=8|stat=atk",
+    "type=stat_mod|target=p0|amount=8|stat=mag",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=status|target=p0|status=rejected",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Shoulder Check",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=16|ko=0|affinity=weak|pierced=0|move_name=Shoulder Check",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=e0|amount=-6|stat=def",
+    "type=action_start|actor=e0|target=p0|label=Forsaken Will",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=9|ko=1|affinity=|pierced=0|move_name=Forsaken Will",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=stat_mod|target=e0|amount=10|stat=atk",
+    "type=stat_mod|target=e0|amount=10|stat=mag"
+   ],
+   "outcome": "defeat",
+   "players": [
+    {
+     "class_id": "",
+     "crest_id": "unsettled_crest",
+     "move_ids": [
+      "kai_strike",
+      "crest_flare",
+      "overflow",
+      "shoulder_check"
+     ],
+     "name": "Kai",
+     "position": "front",
+     "sprite_key": "kai_unbonded",
+     "stats": {
+      "atk": 60,
+      "def": 50,
+      "hp": 96,
+      "mag": 56,
+      "res": 48,
+      "spd": 54
+     }
+    }
+   ],
+   "rounds": 24
+  },
+  {
+   "commands": [
+    [
+     {
+      "kind": "move",
       "move": "reckless_charge",
       "target": "e1"
      },

@@ -1534,3 +1534,153 @@ moves:
     vfx_key: shield_impact
     ai_tags: [damage]
     telegraph: true
+
+  # ── Enemies: The Rejected (hidden superboss; docs/rework/CHAPTER_ONE_PROVISIONAL_CANON.md) ──
+
+  - id: rejected_dead_grasp
+    name: Dead Grasp
+    class_id: enemy
+    move_type: physical
+    property: edge
+    slot: basic
+    power: 18
+    accuracy: 0.95
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [rejected]
+    animation_key: heavy_slash
+    vfx_key: dust_trail
+    sfx: rejected_grasp
+    ai_tags: [damage]
+    speed: -10
+
+  - id: rejected_residual
+    name: Residual Resonance
+    class_id: enemy
+    move_type: magical
+    property: arcane
+    slot: signature
+    power: 13
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [rejected]
+    animation_key: cast
+    vfx_key: hex_sigil
+    sfx: rejected_hum
+    ai_tags: [damage]
+
+  - id: rejected_severance
+    name: Severance
+    class_id: enemy
+    move_type: magical
+    property: edge
+    slot: signature
+    power: 9
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: severed, duration: 2, target: enemy}]
+    terrain_effects: []
+    tags: [rejected, debuff]
+    animation_key: slash
+    vfx_key: cripple_slash
+    sfx: rejected_crack
+    ai_tags: [damage, debuff]
+
+  - id: rejected_rejection
+    name: Rejection
+    class_id: enemy
+    move_type: magical
+    property: arcane
+    slot: gambit
+    power: 11
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: rejected, duration: 1, target: enemy}]
+    terrain_effects: []
+    tags: [rejected, telegraph]
+    animation_key: cast
+    vfx_key: hex_sigil
+    sfx: rejected_hum
+    ai_tags: [damage, debuff]
+    telegraph: true
+
+  - id: rejected_false_stillness
+    name: False Stillness
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: gambit
+    power: 27
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [rejected, telegraph]
+    animation_key: charge
+    vfx_key: lethal_gleam
+    sfx: rejected_crack
+    ai_tags: [damage]
+    telegraph: true
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: rejected_forsaken_will
+    name: Forsaken Will
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 10
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: [{stat: atk, amount: 10}, {stat: mag, amount: 10}]
+    is_buff_move: true
+    status_effects: []
+    terrain_effects: []
+    tags: [rejected, buff]
+    animation_key: heavy_slash
+    vfx_key: focus_aura
+    sfx: rejected_hum
+    ai_tags: [damage, buff]

@@ -455,3 +455,32 @@ encounters:
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
+
+  # ── Hidden: The Rejected (not in the quest log; see CHAPTER_ONE_PROVISIONAL_CANON.md) ──
+  # Reached through the unmarked grave on Route 01 or, rarely, in place of a
+  # wild encounter once the Hollow Court is sealed (WorldLocation).
+  - id: the_rejected
+    name: ???
+    location: route_01
+    dialogue_file: the_rejected
+    player_slots: 1
+    player_party: [kai]
+    # The Crest will not let Kai fall here, once: a taste of the reward.
+    player_passives: [defy_rejection]
+    enemy_slots: 1
+    pre_battle_positioning: false
+    objective: defeat_all
+    battlefield_effect: {}
+    enemy_party:
+      - {build: the_rejected}
+    music: rejected_boss
+    hidden: true
+    hide_hp: true
+    silent_result: true
+    retry: false
+    defeat_return: {location: route_01, spawn: rejected_grave, flags: [rejected_woke]}
+    rewards: {passives: [defy_rejection], flags: [rejected_defeated]}
+    intro_dialogue: ""
+    epilogue_dialogue: rejected_last_words
+    victory_dialogue: ""
+    defeat_dialogue: ""

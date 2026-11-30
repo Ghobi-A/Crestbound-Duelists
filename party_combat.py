@@ -52,6 +52,7 @@ class GameData:
     objectives: dict
     items: dict = field(default_factory=dict)
     equipment: dict = field(default_factory=dict)
+    passives: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls) -> GameData:
@@ -64,6 +65,7 @@ class GameData:
             objectives=loaders.load_battle_objectives(),
             items=loaders.load_items(),
             equipment=loaders.load_equipment(),
+            passives=loaders.load_passives(),
         )
 
     def cfg(self, key: str) -> Any:
@@ -154,6 +156,9 @@ class Unit:
     forced_move: str = ""
     surge_expose_ready: bool = False
     brace_pierce_left: int = 0
+    passive_effects: list = field(default_factory=list)   # [{passive, effect}]
+    survive_left: int = 0
+    survived_pending: bool = False
 
     # ── reference ───────────────────────────────────────────────
     @property
@@ -247,6 +252,11 @@ class Unit:
 
     def take_damage(self, amount: int) -> None:
         self.hp = max(0, self.hp - amount)
+        if self.hp == 0 and self.survive_left > 0:
+            # survive_lethal: a knockout hit leaves 1 HP instead.
+            self.hp = 1
+            self.survive_left -= 1
+            self.survived_pending = True
         self.hits_taken += 1
         self.hit_this_round = True
 
@@ -351,7 +361,7 @@ class Unit:
         return kind == "none"
 
     def awakening_ready(self) -> bool:
-        if self.awakened or not self.crest or not self.is_alive():
+        if self.awakened or not self.crest or not self.is_alive() or self.has_status("rejected"):
             return False
         condition = self.crest.get("awakening_condition", {}) or {}
         if self.resonance < int(condition.get("min_resonance", 0)):
@@ -371,7 +381,7 @@ class Unit:
         return self.awakening_effect().get("type", "") == effect_type
 
     def add_resonance_amount(self, amount: int) -> int:
-        if not self.crest or self.awakened or amount <= 0:
+        if not self.crest or self.awakened or amount <= 0 or self.has_status("severed"):
             return 0
         before = self.resonance
         self.resonance = max(0, min(100, self.resonance + amount))
@@ -421,6 +431,12 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
         phases=copy.deepcopy(build.get("phases", [])),
         sprite_key=str(build.get("sprite_key", "")),
     )
+    for passive_id in build.get("passives", []) or []:
+        passive = data.passives.get(str(passive_id), {})
+        for effect in passive.get("effects", []):
+            unit.passive_effects.append({"passive": passive.get("name", passive_id), "effect": effect})
+            if effect.get("type") == "survive_lethal":
+                unit.survive_left += int(effect.get("charges", 1))
     unit.max_hp = int(base.get("hp", 1))
     current = build.get("current_hp")
     unit.hp = max(1, min(unit.max_hp, int(current))) if (team == "player" and current is not None) else unit.max_hp
@@ -467,6 +483,13 @@ class Battle:
         self.dice = dice
         self.inventory = dict(inventory or {})
         self.round_number = 1
+        # Encounter `player_passives`: granted to every player unit for this fight only.
+        granted = list(encounter.get("player_passives", []) or [])
+        player_builds = [
+            dict(b, passives=list(b.get("passives", []) or []) + [p for p in granted if p not in (b.get("passives", []) or [])])
+            if granted else b
+            for b in player_builds
+        ]
         self.player_units = [create_unit(b, "player", i, data) for i, b in enumerate(player_builds)]
         self.enemy_units = [create_unit(b, "enemy", i, data) for i, b in enumerate(encounter.get("enemy_party", []))]
         objective = data.objectives.get(encounter.get("objective", "defeat_all"), {})
@@ -852,6 +875,24 @@ class Battle:
         self._aftermath(actor, move, events)
         return events
 
+    def _resolve_survival(self, unit: Unit, events: list) -> None:
+        """After a hit: a survive_lethal passive that just fired announces
+        itself and applies its surge (Resonance, then stat mods)."""
+        if not unit.survived_pending:
+            return
+        unit.survived_pending = False
+        entry = next((e for e in unit.passive_effects if e["effect"].get("type") == "survive_lethal"), None)
+        if entry is None:
+            return
+        effect = entry["effect"]
+        events.append({"type": "survive_lethal", "unit": unit, "name": entry["passive"]})
+        amount = int(effect.get("resonance", 0))
+        if amount > 0:
+            events.append({"type": "resonance", "unit": unit, "amount": unit.add_resonance_amount(amount), "source": "passive"})
+        for mod in effect.get("stat_mods", []):
+            unit.apply_stat_mod(mod["stat"], int(mod["amount"]), self.stat_mod_duration(int(effect.get("duration", 1))) + 1)
+            events.append({"type": "stat_mod", "target": unit, "stat": mod["stat"], "amount": int(mod["amount"])})
+
     def _land_hit(self, actor: Unit, target: Unit, move: dict, previous_move_id: str, release: bool, events: list) -> None:
         was_debuffed = target.has_debuff()
         affinity = self.affinity_of(target, move)
@@ -867,6 +908,7 @@ class Battle:
             "move_name": move.get("name", "?"), "ko": not target.is_alive(),
             "affinity": affinity, "pierced": pierced,
         })
+        self._resolve_survival(target, events)
         events.append({"type": "crest", "unit": actor, "event": "hit_landed"})
         events.append({"type": "crest", "unit": target, "event": "damage_taken"})
         if move.get("slot", "") == "gambit":
@@ -904,6 +946,7 @@ class Battle:
             reflected = max(1, math.floor(damage * float(target.awakening_effect().get("counter_damage", 0.0))))
             actor.take_damage(reflected)
             events.append({"type": "counter", "actor": target, "target": actor, "amount": reflected, "ko": not actor.is_alive()})
+            self._resolve_survival(actor, events)
         if target.is_alive() and actor.awakening_effect_active("scorched_ground"):
             target.apply_status("scorched", int(effect.get("dot_duration", 3)), int(effect.get("dot_damage", 0)))
             events.append({"type": "status", "target": target, "status": "scorched"})

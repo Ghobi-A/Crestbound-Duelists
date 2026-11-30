@@ -60,6 +60,8 @@ statuses:
   bleed: {kind: dot, name: Bleeding}
   scorched: {kind: dot, name: Scorched}
   exposed: {kind: mark, name: Exposed}
+  severed: {kind: control, name: Severed}
+  rejected: {kind: control, name: Rejected}
 
 # Enemy decision profiles: weights on each candidate (move, target).
 #   damage            × expected damage (mid roll × accuracy)

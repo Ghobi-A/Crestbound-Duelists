@@ -40,6 +40,7 @@ SLICE_PREFIXES = ("route01_", "greymaw", "greymere_", "court_", "civara_", "joey
 BOSS_SUPPLIES = {
     "greymaw_den": {"potion": 2},
     "court_sealed_choir": {"potion": 3, "clearwater": 1},
+    "the_rejected": {"potion": 3, "hi_potion": 1, "clearwater": 1},
 }
 
 
@@ -48,6 +49,16 @@ def kai_builds(encounter_id: str) -> dict[str, dict]:
     cast = loaders.load_cast()
     if encounter_id == "court_sealed_choir":
         return {"unsettled": {k: v for k, v in cast["kai_unsettled"].items() if k != "id"}}
+    if encounter_id == "the_rejected":
+        # Hidden superboss: found after the Court, before or after Civara.
+        classes = loaders.load_classes()
+        builds = {"unsettled": {k: v for k, v in cast["kai_unsettled"].items() if k != "id"}}
+        builds.update({
+            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "front",
+                "move_ids": classes[c]["move_ids"]}
+            for c in CLASSES
+        })
+        return builds
     if encounter_id.startswith("civara_"):
         # Kai stabilised the assessor's class, with its default kit.
         classes = loaders.load_classes()
@@ -146,10 +157,11 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
     for encounter_id in args.encounters or slice_encounters():
-        print(f"== {encounter_id}")
-        for key, row in simulate(encounter_id, args.sims, args.seed).items():
-            print(f"  {key:22s} win {row['win_rate']:.0%}  rounds {row['rounds_median']:>4}  "
-                  f"hp {row['hp_left_median']:.2f}  top {row['top_action']} {row['top_action_share']:.0%}")
+        for supplies in [{}] + ([BOSS_SUPPLIES[encounter_id]] if encounter_id in BOSS_SUPPLIES else []):
+            print(f"== {encounter_id}" + (f"  (supplies {supplies})" if supplies else ""))
+            for key, row in simulate(encounter_id, args.sims, args.seed, supplies).items():
+                print(f"  {key:22s} win {row['win_rate']:.0%}  rounds {row['rounds_median']:>4}  "
+                      f"hp {row['hp_left_median']:.2f}  top {row['top_action']} {row['top_action_share']:.0%}")
 
 
 if __name__ == "__main__":

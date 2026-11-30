@@ -1345,6 +1345,177 @@
     "pre_battle_positioning": false,
     "victory_dialogue": ""
   },
+  "the_rejected": {
+    "battlefield_effect": {},
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "rejected_woke"
+      ],
+      "location": "route_01",
+      "spawn": "rejected_grave"
+    },
+    "dialogue_file": "the_rejected",
+    "enemy_party": [
+      {
+        "build": "the_rejected",
+        "class_id": "neutral",
+        "name": "The Rejected",
+        "passives": [
+          "unnatural_persistence"
+        ],
+        "phases": [
+          {
+            "affinity": {
+              "resist": [
+                "impact"
+              ],
+              "weak": [
+                "edge"
+              ]
+            },
+            "ai_profile": "boss",
+            "move_ids": [
+              "rejected_dead_grasp",
+              "rejected_residual",
+              "rejected_false_stillness"
+            ],
+            "name": "The Buried",
+            "rotation": [
+              {
+                "move": "rejected_dead_grasp"
+              },
+              {
+                "move": "rejected_residual"
+              },
+              {
+                "move": "rejected_false_stillness"
+              }
+            ]
+          },
+          {
+            "affinity": {
+              "resist": [
+                "edge"
+              ],
+              "weak": [
+                "arcane"
+              ]
+            },
+            "banner": "IT REJECTS YOU",
+            "entry_move": "rejected_severance",
+            "move_ids": [
+              "rejected_severance",
+              "rejected_rejection",
+              "rejected_residual",
+              "rejected_dead_grasp",
+              "rejected_false_stillness"
+            ],
+            "name": "The Rejection",
+            "rotation": [
+              {
+                "pick": [
+                  "rejected_residual",
+                  "rejected_dead_grasp"
+                ]
+              },
+              {
+                "move": "rejected_rejection"
+              },
+              {
+                "pick": [
+                  "rejected_severance",
+                  "rejected_dead_grasp"
+                ]
+              },
+              {
+                "move": "rejected_false_stillness"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.55,
+              "type": "hp_below"
+            }
+          },
+          {
+            "affinity": {
+              "resist": [],
+              "weak": [
+                "impact"
+              ]
+            },
+            "banner": "IT WILL NOT STAY DEAD",
+            "entry_move": "rejected_forsaken_will",
+            "move_ids": [
+              "rejected_forsaken_will",
+              "rejected_dead_grasp",
+              "rejected_residual",
+              "rejected_false_stillness"
+            ],
+            "name": "Forsaken",
+            "rotation": [
+              {
+                "pick": [
+                  "rejected_dead_grasp",
+                  "rejected_residual"
+                ]
+              },
+              {
+                "move": "rejected_false_stillness"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.2,
+              "type": "hp_below"
+            }
+          }
+        ],
+        "position": "front",
+        "sprite_key": "the_rejected",
+        "stat_scale": {
+          "atk": 0.95,
+          "def": 1.15,
+          "hp": 2.8,
+          "mag": 1.2,
+          "res": 1.1,
+          "spd": 0.8
+        },
+        "tags": [
+          "boss",
+          "hidden"
+        ]
+      }
+    ],
+    "enemy_slots": 1,
+    "epilogue_dialogue": "rejected_last_words",
+    "hidden": true,
+    "hide_hp": true,
+    "id": "the_rejected",
+    "intro_dialogue": "",
+    "location": "route_01",
+    "music": "rejected_boss",
+    "name": "???",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_passives": [
+      "defy_rejection"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "retry": false,
+    "rewards": {
+      "flags": [
+        "rejected_defeated"
+      ],
+      "passives": [
+        "defy_rejection"
+      ]
+    },
+    "silent_result": true,
+    "victory_dialogue": ""
+  },
   "veyrhold_pair_trial": {
     "battlefield_effect": {},
     "defeat_dialogue": "",

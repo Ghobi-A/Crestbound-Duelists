@@ -98,9 +98,17 @@
       "kind": "control",
       "name": "Hexed"
     },
+    "rejected": {
+      "kind": "control",
+      "name": "Rejected"
+    },
     "scorched": {
       "kind": "dot",
       "name": "Scorched"
+    },
+    "severed": {
+      "kind": "control",
+      "name": "Severed"
     }
   },
   "telegraph_brace_multiplier": 0.5,

@@ -160,6 +160,12 @@ def scenario_specs():
     specs.append({"id": "danfor_spar", "seed": 1503, "players": [c("kai_unbonded")], "enemies": [c("danfor")]})
     specs.append({"id": "roadside_ambush", "seed": 1504, "players": [c("kai_unbonded")],
                   "enemies": [c("roadside_tough"), c("roadside_tough", name="Roadside Tough II")], "inventory": {"potion": 1}})
+    # The Rejected: Severance, Rejection, Unnatural Persistence and a
+    # fight-only Defy Rejection on Kai.
+    for seed, kai in enumerate([_duelist("Kai", "warrior"), _duelist("Kai", "mage"), c("kai_unsettled")]):
+        specs.append({"id": f"the_rejected_{seed}", "seed": 1700 + seed, "players": [kai],
+                      "enemies": [c("the_rejected")], "player_passives": ["defy_rejection"],
+                      "inventory": {"potion": 3, "hi_potion": 1, "clearwater": 1}})
     import loaders as _l
     court = _l.load_encounters()["hollow_court_battle"]
     for seed in range(2):
@@ -175,6 +181,8 @@ def record_scenario(spec):
     encounter = {"name": spec["id"], "objective": spec.get("objective", "defeat_all"),
                  "objective_params": spec.get("objective_params", {}),
                  "battlefield_effect": spec.get("battlefield_effect", {}), "enemy_party": spec["enemies"]}
+    if spec.get("player_passives"):
+        encounter["player_passives"] = spec["player_passives"]
     dice = pc.Dice(spec["seed"])
     battle = pc.Battle(encounter, spec["players"], data, dice, spec.get("inventory", {}))
     commands, log = [], []
