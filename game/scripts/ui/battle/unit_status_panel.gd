@@ -27,7 +27,8 @@ func bind(unit_: BattleUnit) -> void:
 
 
 func _portrait_frame() -> Rect2:
-	return Rect2(2, 2, 23 if size.x >= 90 else 16, 22)
+	# Duel-width cards carry a near-square portrait, as in the battle mockup.
+	return Rect2(2, 2, 26, 27) if size.x >= 90 else Rect2(2, 2, 16, 22)
 
 
 func refresh() -> void:
@@ -51,6 +52,35 @@ func status_tag() -> String:
 	return ""
 
 
+static func card_name(display_name: String) -> String:
+	## Ranks and articles stay in dialogue; a card shows the name itself
+	## ("Specialist Hale" -> HALE, "The Sealed Choir" -> SEALED CHOIR).
+	var name := display_name
+	for prefix in ["Warden ", "Specialist ", "Elder ", "The "]:
+		name = name.trim_prefix(prefix)
+	return name.to_upper()
+
+
+static func fit_text(text: String, size: int, weight: String, width: float) -> String:
+	## Shortens with an ellipsis only when even the smallest size overflows.
+	if UiStyle.text_width(text, size, weight) <= width:
+		return text
+	var cut := text
+	while cut.length() > 1 and UiStyle.text_width(cut + "…", size, weight) > width:
+		cut = cut.substr(0, cut.length() - 1)
+	return cut.strip_edges() + "…"
+
+
+static func tag_colour_for(tag: String) -> Color:
+	## Each state keeps one colour everywhere it appears (tag, rim, reticle).
+	match tag:
+		"WIND-UP": return Color("ff7a5a")
+		"BRACE": return Color("9fd0ff")
+		"HEX": return Color("c68cff")
+		"AWAKE": return UiStyle.GOLD_BRIGHT
+	return UiStyle.GOLD
+
+
 func _draw() -> void:
 	if unit == null:
 		return
@@ -71,13 +101,26 @@ func _draw() -> void:
 	var x := portrait.end.x + 3.0 if show_portrait else 3.0
 	var column := size.x - x - 3.0
 	var wide := size.x >= 90
-	var name := unit.display_name.trim_prefix("Warden ").to_upper()
-	UiStyle.draw_text(self, Vector2(x, 9), name, 8 if wide else 6,
-		accent if alive else ink, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
+	var name := card_name(unit.display_name)
+	var tag := status_tag()
+	var name_width := column
+	if wide and tag != "":
+		# Wide cards: the state sits on the name row, clear of the portrait.
+		var tag_w := UiStyle.text_width(tag, 5, UiStyle.MEDIUM)
+		name_width = column - tag_w - 4.0
+		UiStyle.draw_text(self, Vector2(x, 8.5), tag, 5, UiStyle.TEXT_FAINT if not alive else tag_colour_for(tag),
+			column, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
+	var name_size := 8 if wide else 6
+	while name_size > 5 and UiStyle.text_width(name, name_size, UiStyle.SEMIBOLD) > name_width:
+		name_size -= 1
+	UiStyle.draw_text(self, Vector2(x, 9), fit_text(name, name_size, UiStyle.SEMIBOLD, name_width), name_size,
+		accent if alive else ink, name_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
 	draw_line(Vector2(x, 11), Vector2(size.x - 3, 11), Color(accent, 0.3), 0.5)
 
 	var health := unit.hp_text(" / ") if wide else unit.hp_text()
 	var value_size := 8 if wide else 6
+	while value_size > 4 and UiStyle.text_width(health, value_size) > column:
+		value_size -= 1   # narrow cards (3v3) shrink the value rather than cut it
 	if UiStyle.text_width(health, value_size) + 10 <= column:
 		UiStyle.draw_text(self, Vector2(x, 19), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 	UiStyle.draw_text(self, Vector2(x, 19), health, value_size, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
@@ -86,15 +129,14 @@ func _draw() -> void:
 	UiStyle.draw_bar(self, Rect2(x, 20.5, column, 3.5 if wide else 2.5), unit.hp_ratio(),
 		UiStyle.HP_LOW if low else UiStyle.HP_FILL, UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
 
-	var tag := status_tag()
 	if has_resonance:
 		var resonance := "%d%%" % unit.resonance
 		if column >= 32:
 			UiStyle.draw_text(self, Vector2(x, 28), "Resonance" if wide else "RS", 5, UiStyle.TEXT_DIM, column)
 		UiStyle.draw_text(self, Vector2(x, 28), resonance, 5, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
 		UiStyle.draw_bar(self, Rect2(x, 29, column, 1.5), unit.resonance / 100.0, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
-	if tag != "":
-		var tag_colour := UiStyle.TEXT_FAINT if not alive else (UiStyle.RS_FILL_LIGHT if tag in ["AWAKE", "HEX"] else UiStyle.GOLD)
+	if tag != "" and not wide:
+		var tag_colour := UiStyle.TEXT_FAINT if not alive else tag_colour_for(tag)
 		var tag_x := portrait.position.x if has_resonance and show_portrait else x
 		var tag_width := portrait.size.x if has_resonance and show_portrait else column
 		UiStyle.draw_text(self, Vector2(tag_x, 29), tag, 5, tag_colour, tag_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)

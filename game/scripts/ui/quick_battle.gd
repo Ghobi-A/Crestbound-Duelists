@@ -74,7 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, PresentationLayout.CANVAS), Color(0.035, 0.04, 0.055))
 	UiStyle.draw_text(self, Vector2(0, 22), "QUICK BATTLE", 12, UiStyle.GOLD_BRIGHT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.DISPLAY, 2.0)
-	UiStyle.draw_text(self, Vector2(0, 34), "Any class, any Entity. Never touches your story save.", 6, UiStyle.TEXT_DIM, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
+	UiStyle.draw_text(self, Vector2(0, 34), "Any class, any Entity. Never touches your story save.", 6, UiStyle.TEXT_DIM, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.REGULAR)
 	UiStyle.draw_panel(self, Rect2(30, 42, 260, 118), UiStyle.NEUTRAL, false)
 	var class_record := GameData.get_class_record(CLASSES[class_index])
 	var crest := GameData.get_crest(str(GameState.DEFAULT_CREST_BY_CLASS.get(CLASSES[class_index], "")))
@@ -98,4 +98,4 @@ func _draw() -> void:
 	var detail := str(CHALLENGES[challenge_index][2])
 	if entity_id != "":
 		detail += ".  " + str(GameData.get_entity(entity_id).get("description", ""))
-	draw_multiline_string(UiStyle.font(UiStyle.SERIF), Vector2(42, 142), detail, HORIZONTAL_ALIGNMENT_LEFT, 236, 6, 2, UiStyle.TEXT_DIM)
+	draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(42, 142), detail, HORIZONTAL_ALIGNMENT_LEFT, 236, 6, 2, UiStyle.TEXT_DIM)

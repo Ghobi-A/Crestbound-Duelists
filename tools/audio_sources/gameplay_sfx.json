@@ -410,6 +410,34 @@
       "level": -22.0,
       "duration": 1.5,
       "prompt": "a distorted low resonant hum that stutters and cuts out like a broken recording, unsettling, dark ambience swell, no music, no voices"
+    },
+    {
+      "id": "battle/guard_clang",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 0.8,
+      "prompt": "a sharp bright metallic clang of a sword striking a raised steel shield, hard transient with a short ringing tail, close and dry, no music, no voices"
+    },
+    {
+      "id": "battle/spell_gather",
+      "kind": "oneshot",
+      "level": -24.0,
+      "duration": 0.9,
+      "prompt": "magical energy gathering into a hand, a soft rising shimmering whoosh that builds tension, airy and sparkling, no music, no voices"
+    },
+    {
+      "id": "battle/spell_release",
+      "kind": "oneshot",
+      "level": -21.0,
+      "duration": 0.9,
+      "prompt": "a powerful burst of magic released from a hand, a bright zap with a deep swelling whoomp, short, no music, no voices"
+    },
+    {
+      "id": "battle/boss_phase",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 2.2,
+      "prompt": "an ominous deep boss transformation swell, a low choir-like rumble rising into a cracking stone impact and reverberant boom, dark fantasy, no words, no music"
     }
   ]
 }

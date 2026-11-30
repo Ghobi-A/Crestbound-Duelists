@@ -60,6 +60,19 @@ var _highlight_tween: Tween
 var _ring_bob := 0.0
 var _confirm_flash_t := 0.0
 var _confirm_tween: Tween
+# Silhouette rim (guard_rim.gdshader): Brace's steel guard, Awaken's gold
+# surge, Hex's violet taint. One material per sprite; presentation only.
+const RIM_GUARD := Color(0.62, 0.82, 1.0, 0.95)
+const RIM_AWAKE := Color(1.0, 0.84, 0.42, 0.9)
+const RIM_HEX := Color(0.74, 0.48, 1.0, 0.75)
+const RIM_THREAT := Color(1.0, 0.42, 0.3, 0.9)
+var _rim: ShaderMaterial
+var _rim_tween: Tween
+var _rim_kind := ""        # the steady rim now shown: "", "guard", "awake", "hex"
+var rim_strength := 0.0:
+	set(value):
+		rim_strength = value
+		if _rim != null: _rim.set_shader_parameter("rim_strength", value)
 
 
 static func sheet_path_for(key: String) -> String:
@@ -178,6 +191,7 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite.flip_h = PresentationLayout.needs_flip(str(sidecar.get("native_facing", "right")), unit.team)
 	_sprite.scale = Vector2.ONE * _display_scale
 	_sprite.position = -PresentationLayout.mirrored_anchor(_anchor, _frame_w, _sprite.flip_h) * _display_scale
+	_attach_rim()
 	_sprite_pivot = Node2D.new()
 	add_child(_sprite_pivot)
 	_sprite_pivot.add_child(_sprite)
@@ -185,6 +199,68 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_has_sheet = true
 	_apply_frame()
 	return true
+
+
+func _attach_rim() -> void:
+	_rim = ShaderMaterial.new()
+	_rim.shader = load("res://scripts/battle/guard_rim.gdshader")
+	# About one layout pixel of rim, whatever the sheet's resolution.
+	_rim.set_shader_parameter("rim_texels", clampf(1.1 / maxf(0.01, _display_scale), 1.0, 12.0))
+	_rim.set_shader_parameter("rim_strength", 0.0)
+	_sprite.material = _rim
+
+
+func has_rim() -> bool:
+	return _rim != null
+
+
+func rim_kind() -> String:
+	return _rim_kind
+
+
+func _tween_rim(target: float, color: Color, seconds: float, peak := -1.0) -> void:
+	## Fades the rim to `target` (optionally flashing to `peak` first).
+	if _rim == null:
+		return
+	if _rim_tween != null and _rim_tween.is_valid():
+		_rim_tween.kill()
+	_rim.set_shader_parameter("rim_color", color)
+	_rim_tween = create_tween()
+	if peak >= 0.0:
+		_rim_tween.tween_property(self, "rim_strength", peak, 0.06).set_ease(Tween.EASE_OUT)
+	_rim_tween.tween_property(self, "rim_strength", target, seconds).set_trans(Tween.TRANS_SINE)
+
+
+func guard_contact() -> void:
+	## A blow lands on Brace: a hard bright flash along the silhouette.
+	_tween_rim(0.45 if _rim_kind == "guard" else 0.0, RIM_GUARD, 0.22, 1.35)
+
+
+func sync_status_rim() -> void:
+	## The steady rim follows the unit's state: Brace first, then Awaken,
+	## then Hex. Cleared on defeat and whenever the state lapses.
+	if _rim == null or unit == null:
+		return
+	var kind := ""
+	if unit.is_alive():
+		if not unit.pending.is_empty():
+			kind = "threat"   # a telegraph is coiled: the caster burns until release
+		elif unit.is_braced():
+			kind = "guard"
+		elif unit.awakened and unit.awakening_rounds_left > 0:
+			kind = "awake"
+		elif unit.has_status("hexed"):
+			kind = "hex"
+	if kind == _rim_kind:
+		return
+	var was := _rim_kind
+	_rim_kind = kind
+	match kind:
+		"threat": _tween_rim(0.38, RIM_THREAT, 0.2, 1.1)
+		"guard": _tween_rim(0.4, RIM_GUARD, 0.18, 1.1 if was != "guard" else -1.0)
+		"awake": _tween_rim(0.4, RIM_AWAKE, 0.25, 1.0)
+		"hex": _tween_rim(0.28, RIM_HEX, 0.25)
+		_: _tween_rim(0.0, RIM_GUARD if was == "guard" else (RIM_AWAKE if was == "awake" else RIM_HEX), 0.22)
 
 
 func has_frames(state: String) -> bool:
@@ -335,6 +411,9 @@ func _process(delta: float) -> void:
 			if _state == "defeat":
 				_holding = true  # stay collapsed
 				animation_finished.emit("defeat")
+			elif _state == "brace" and unit != null and unit.is_braced():
+				_holding = true  # hold the raised guard for as long as Brace lasts
+				animation_finished.emit("brace")
 			else:
 				var finished := _state
 				_state = "idle"
@@ -356,6 +435,9 @@ func _apply_frame() -> void:
 		_sprite.region_rect = Rect2((index % _columns) * _frame_w, (index / _columns) * _frame_h, _frame_w, _frame_h)
 	else:
 		_sprite.region_rect = Rect2(index * _frame_w, 0, _frame_w, _frame_h)
+	if _rim != null:
+		var r := _sprite.region_rect
+		_rim.set_shader_parameter("region", Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
 
 
 func _effective_state(name: String) -> Dictionary:
@@ -372,7 +454,25 @@ func _effective_state(name: String) -> Dictionary:
 
 func refresh() -> void:
 	visible = unit == null or unit.is_alive() or _state == "defeat"
+	if _state == "brace" and unit != null and not unit.is_braced():
+		_release_brace()
+	sync_status_rim()
 	queue_redraw()
+
+
+func _release_brace() -> void:
+	## Brace has lapsed (round end, a new action, defeat): drop the guard and
+	## stand back up from the held crouch.
+	_state = "idle" if unit == null or unit.is_alive() else _state
+	_holding = false
+	_frame = 0
+	_frame_clock = 0.0
+	if _sprite_pivot != null:
+		if _pivot_tween != null and _pivot_tween.is_valid():
+			_pivot_tween.kill()
+		_pivot_tween = create_tween()
+		_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, 0.16).set_trans(Tween.TRANS_SINE)
+	_apply_frame()
 
 
 func effect_origin() -> Vector2:
@@ -491,6 +591,13 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 	if is_instance_valid(_highlight_tween):
 		_highlight_tween.kill()
 		_ring_bob = 0.0
+	if state == "guard_impact" and has_frames("brace") and unit != null and unit.is_braced():
+		# A blow on a held guard keeps the raised-guard pose on screen.
+		_state = "brace"
+		_frame = int(_states.brace.get("count", 1)) - 1
+		_holding = true
+	if state == "defeat":
+		sync_status_rim()   # whatever was lit goes dark with the unit
 	if _has_sheet:
 		_apply_frame()
 		# Every state starts from a clean pivot transform, whatever the
@@ -539,18 +646,37 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 					_pivot_tween.tween_property(_sprite_pivot, "rotation", deg_to_rad(78.0 * lean), 0.4)
 					_pivot_tween.parallel().tween_property(_sprite_pivot, "scale", Vector2(0.88, 0.82), 0.4)
 			"brace":
+				# Plant, then raise the guard: a short dip into the feet, a
+				# set back toward the own side, then a held stance until
+				# Brace lapses (refresh() releases it). Authored brace
+				# frames carry the raised weapon; tweens only add weight.
+				var back := Vector2(-2.5 * lean, 0.0)
+				_tween = create_tween().set_trans(Tween.TRANS_QUAD)
+				_tween.tween_property(self, "position", home_position + Vector2(0, 2.0), 0.07).set_ease(Tween.EASE_OUT)
+				_tween.tween_property(self, "position", home_position + back, 0.12).set_ease(Tween.EASE_OUT)
+				_tween.tween_property(self, "position", home_position, 0.2).set_ease(Tween.EASE_IN_OUT)
 				if _sprite_pivot != null:
 					_pivot_tween = create_tween()
-					# A held crouch, not a spring-back bounce: brace is a
-					# stance that persists until the unit's next action,
-					# and _effective_state() keeps this frame looping
-					# (falling back to "idle") for as long as it does.
-					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(0.92, 0.94), 0.12)
+					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.06, 0.88), 0.07)
+					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(0.96, 0.97) if has_frames("brace") else Vector2(0.93, 0.95), 0.14)
+				_rim_kind = ""   # re-arm the steady rim with its confirming flash
+				get_tree().create_timer(0.16).timeout.connect(sync_status_rim)
+			"item":
+				# A quick lift of the item, then back into stance; a green
+				# rim pulse says the item took.
+				_tween = create_tween().set_trans(Tween.TRANS_SINE)
+				_tween.tween_property(self, "position", home_position + Vector2(0, -3), 0.1)
+				_tween.tween_property(self, "position", home_position, 0.14)
+				_tween_rim(0.0, Color(0.55, 0.95, 0.6, 0.9), 0.3, 0.9)
+				_rim_kind = ""
+				get_tree().create_timer(0.32).timeout.connect(sync_status_rim)
 			"charge":
 				_tween = create_tween().set_trans(Tween.TRANS_SINE)
 				_tween.tween_property(self, "position", home_position + Vector2(-4.0 * lean, -5.0), 0.18)
 				_tween.tween_property(self, "position", home_position, 0.16)
 			"awaken":
+				_tween_rim(0.4, RIM_AWAKE, 0.45, 1.3)
+				_rim_kind = "awake"
 				var lift := Vector2(0, -3)
 				_tween = create_tween()
 				_tween.tween_property(self, "position", home_position + lift, 0.12)
@@ -779,6 +905,8 @@ func _draw() -> void:
 		else Vector2(-_frame_w / 2.0, -10 - _frame_h / 2.0)
 	)
 	var body_size := Vector2(_frame_w, _frame_h) * _display_scale
+	if _rim != null:
+		return  # authored art shows these states as silhouette rims instead
 	if unit.awakened and unit.awakening_rounds_left > 0:
 		draw_rect(Rect2(body_top_left - Vector2(1, 1), body_size + Vector2(2, 2)),
 			Color(1.0, 0.85, 0.3, 0.85), false, 1.0)

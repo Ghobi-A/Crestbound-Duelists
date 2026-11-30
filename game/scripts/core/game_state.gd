@@ -108,6 +108,8 @@ func start_story() -> void:
 	pending_encounter = ""
 	party = [new_member("kai", "kai_unbonded")]
 	party[0]["unlocked_moves"] = cast_build("kai_unbonded").get("move_ids", []).duplicate()
+	for item_id in GameData.starting_inventory():
+		inventory[item_id] = int(GameData.starting_inventory()[item_id])
 	# Danfor keeps the south road shut until the morning's lesson.
 	set_flag("south_road_closed")
 

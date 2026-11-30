@@ -39,6 +39,8 @@ func _init() -> void:
 func open(actions: Array) -> void:
 	planned = actions
 	cursor = 0
+	# Sized to the plan: a duel's single action is not lost in an empty box.
+	size = Vector2(PANEL_SIZE.x, panel_height(planned.size()))
 	visible = true
 	_update_portraits()
 	queue_redraw()
@@ -59,6 +61,10 @@ func _update_portraits() -> void:
 			slot.visible = false
 
 
+static func panel_height(rows: int) -> float:
+	return minf(PANEL_SIZE.y, FIRST_ROW + clampi(rows, 1, MAX_ROWS) * ROW_PITCH + 18.0)
+
+
 func close() -> void:
 	visible = false
 
@@ -75,7 +81,7 @@ func confirmed() -> bool:
 func _draw() -> void:
 	# Violet framing: this screen reviews who each action affects, the
 	# same "review/target" role violet plays on the battlefield ring.
-	UiStyle.draw_panel(self, Rect2(Vector2.ZERO, PANEL_SIZE), UiStyle.TARGET)
+	UiStyle.draw_panel(self, Rect2(Vector2.ZERO, size), UiStyle.TARGET)
 	UiStyle.draw_text(self, Vector2(0, 9.5), "ROUND PLAN", 6, UiStyle.GOLD_BRIGHT, PANEL_SIZE.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM, 1.2)
 	UiStyle.draw_divider(self, Vector2(10, 13), PANEL_SIZE.x - 20, PlaceholderPalette.SPECTRAL_VIOLET)
 	var text_width := PANEL_SIZE.x - TEXT_X - 9
@@ -100,7 +106,7 @@ func _draw() -> void:
 			UiStyle.draw_pointer(self, Vector2(TEXT_X + 3.5, top + 9.8), PlaceholderPalette.SPECTRAL_VIOLET, 1.8)
 			UiStyle.draw_text(self, Vector2(TEXT_X + 6, top + 11.6), action.target.display_name, 5, UiStyle.TEXT_DIM, text_width - 6)
 	# Two framed buttons; the focused one takes the selection style.
-	var buttons := [Rect2(18, PANEL_SIZE.y - 13, 84, 8), Rect2(116, PANEL_SIZE.y - 13, 50, 8)]
+	var buttons := [Rect2(18, size.y - 13, 84, 8), Rect2(116, size.y - 13, 50, 8)]
 	var labels := ["CONFIRM ROUND", "BACK"]
 	for b in 2:
 		var rect: Rect2 = buttons[b]

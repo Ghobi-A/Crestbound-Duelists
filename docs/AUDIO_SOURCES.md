@@ -83,6 +83,9 @@ music's loudest 100 ms sits near −15 dBFS.
 | `battle/riven_hum`, `riven_slam`, `riven_pulse` | The Riven Wisp, Husk and Anchor's moves |
 | `battle/choir_toll`, `choir_chant`, `choir_shatter` | The Sealed Choir's Toll, Dirge and Requiem, and Collapse |
 | `battle/rejected_grasp`, `rejected_crack`, `rejected_hum` | The Rejected's moves (generated with ElevenLabs on 2026-11-30, from the prompts in the cue list) |
+| `battle/guard_clang` | A blow landing on Brace, layered over `block`: sharper than any clean-hit cue |
+| `battle/spell_gather`, `spell_release` | A Signature or Gambit spell's gather and release beats (BattlePresentation `_spell_beats`) |
+| `battle/boss_phase` | A boss phase change with a banner (the Choir fracturing and collapsing, Greymaw enraging) |
 | `battle/resonance_gain` | A Resonance gain big enough to show a number (5 or more) |
 | `ui/quest` | A quest starting, moving on or completing; the line shows under the location plate once any conversation has closed |
 
@@ -90,7 +93,7 @@ A move names its own sound with an optional `sfx` key in `data/moves.yaml`,
 which plays as the move starts in place of the generic swing. It is
 presentation data and changes nothing in combat. The creature and Resonance
 cues were generated with ElevenLabs on 2026-11-27, from the prompts in the
-cue list.
+cue list; the guard, spell and boss-phase cues on 2026-11-30.
 
 ## The opening movie
 

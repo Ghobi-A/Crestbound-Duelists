@@ -46,6 +46,13 @@ STATES = {
     "hit": (1, 12, False, True),
     "defeat": (1, 9, False, False),
 }
+# Optional states, built when their source frames exist (PixelLab poses
+# reviewed for this pass): Brace plants and raises the guard, then holds its
+# last frame while Brace lasts; Awaken rises into the Crest's surge.
+OPTIONAL_STATES = {
+    "brace": (0, 14, False, False),
+    "awaken": (0, 12, False, False),
+}
 # The attack frame where the blow or spell lands, picked by eye from the
 # reviewed frames (index within the attack state). The presentation lands
 # damage, hit-stop and the lunge on it rather than during the wind-up.
@@ -144,6 +151,14 @@ def build(name: str) -> dict:
         states[state] = {"start": len(frames), "count": len(sequence), "fps": fps, "loop": loop}
         if state == "attack":
             states[state]["contact"] = CONTACT.get(name, len(sequence) // 2)
+        frames += [_shift(frame, dx, dy) for frame in sequence]
+    for state, (first, fps, loop, ping_pong) in OPTIONAL_STATES.items():
+        if not sorted(folder.glob(f"{state}_*.png")):
+            continue
+        sequence = _frames(folder, state)[first:]
+        fx, fy = feet(sequence[0])
+        dx, dy = round(anchor_x - fx), anchor_y - fy
+        states[state] = {"start": len(frames), "count": len(sequence), "fps": fps, "loop": loop}
         frames += [_shift(frame, dx, dy) for frame in sequence]
     if name in MOVE_TAKES:
         move, indices, contact = MOVE_TAKES[name]

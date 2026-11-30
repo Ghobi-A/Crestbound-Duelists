@@ -48,6 +48,9 @@ def test_every_state_fits_its_sheet_and_frames_are_not_empty():
         expected = set(builder.STATES)
         if name in builder.MOVE_TAKES:
             expected.add(builder.MOVE_TAKES[name][0])
+        # Optional poses (Brace, Awaken) are built exactly when their sources exist.
+        expected |= {state for state in builder.OPTIONAL_STATES
+                     if list((builder.SOURCES / name).glob(f"{state}_*.png"))}
         assert set(sidecar["states"]) == expected
         capacity = (image.shape[0] // sidecar["frame_height"]) * sidecar["columns"]
         for state, info in sidecar["states"].items():

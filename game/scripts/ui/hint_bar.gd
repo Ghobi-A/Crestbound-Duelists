@@ -37,7 +37,7 @@ func set_items(hint_items: Array) -> void:
 
 static func item_width(action: String, label: String) -> float:
 	var caps := 2.0 if action in ["move_v", "move_h"] else 1.0
-	return CAP * caps + (caps - 1.0) + 2.5 + UiStyle.text_width(label, 6, UiStyle.SERIF) + GAP
+	return CAP * caps + (caps - 1.0) + 2.5 + UiStyle.text_width(label, 6, UiStyle.INTERFACE) + GAP
 
 
 func content_width() -> float:
@@ -66,8 +66,8 @@ func _draw() -> void:
 			_draw_direction_cap(Vector2(x, y), direction)
 			x += CAP + 1.0
 		x -= 1.0
-		UiStyle.draw_text(self, Vector2(x + 2.5, y + 2.0), label, 6, colour, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
-		x += 2.5 + UiStyle.text_width(label, 6, UiStyle.SERIF) + GAP
+		UiStyle.draw_text(self, Vector2(x + 2.5, y + 2.0), label, 6, colour, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+		x += 2.5 + UiStyle.text_width(label, 6, UiStyle.INTERFACE) + GAP
 
 
 func _draw_direction_cap(at: Vector2, direction: Vector2) -> void:

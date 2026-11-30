@@ -30,6 +30,8 @@ func check_story_roster() -> void:
 	GameState.start_story()
 	check(GameState.mode == "story" and GameState.story_stage == "morning", "story starts in the morning")
 	check(GameState.party.size() == 1 and GameState.party[0].id == "kai", "story starts with Kai alone")
+	check(GameState.inventory.keys() == GameData.starting_inventory().keys() and int(GameState.inventory.get("potion", 0)) == 3,
+		"a new story starts with the data's supplies (3 Potions)")
 	var build := GameState.member_build(GameState.member("kai"))
 	check(build.get("move_ids", []) == ["kai_strike", "shoulder_check", "wild_swing"], "Kai starts Unbonded")
 	# HP comes from data/cast.yaml (kai_unbonded's explicit stats), never a copy here.
@@ -53,7 +55,8 @@ func check_loadouts_and_charms() -> void:
 	check(not GameState.set_loadout("kai", ["steady_footing"]), "locked moves cannot be equipped")
 	var lines := GameState.apply_rewards({"unlocks": ["steady_footing"], "equipment": ["greymaw_fang"], "crowns": 5, "items": {"potion": 2}})
 	check(lines.size() == 4, "reward lines for each kind: %s" % str(lines))
-	check(GameState.crowns == GameState.STARTING_CROWNS + 5 and int(GameState.inventory.potion) == 2, "crowns and items granted")
+	var start_potions := int(GameData.starting_inventory().get("potion", 0))
+	check(GameState.crowns == GameState.STARTING_CROWNS + 5 and int(GameState.inventory.potion) == start_potions + 2, "crowns and items granted")
 	check(GameState.set_loadout("kai", ["kai_strike", "shoulder_check", "wild_swing", "steady_footing"]), "four-move loadout with the Flex slot")
 	check(not GameState.set_loadout("kai", ["kai_strike", "shoulder_check", "wild_swing", "steady_footing", "kai_strike"]), "no more than four moves")
 	check(GameState.equip("kai", "greymaw_fang"), "owned charm equips")

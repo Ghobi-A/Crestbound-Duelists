@@ -217,7 +217,7 @@ func _refresh() -> void:
 	_page.queue_redraw()
 
 
-func _text(at: Vector2, text: String, size := 7, colour := UiStyle.TEXT, width := -1.0, weight := UiStyle.SERIF) -> void:
+func _text(at: Vector2, text: String, size := 7, colour := UiStyle.TEXT, width := -1.0, weight := UiStyle.REGULAR) -> void:
 	UiStyle.draw_text(_page, at, text, size, colour, width, HORIZONTAL_ALIGNMENT_LEFT, weight)
 
 
@@ -319,15 +319,15 @@ func _draw_crests() -> void:
 		return
 	var crest := GameData.get_crest(crest_id)
 	_text(Vector2(x, CONTENT.position.y + 28), str(crest.get("name", crest_id)), 8, UiStyle.GOLD_BRIGHT, -1, UiStyle.SERIF_BOLD)
-	var lines := UiStyle.font(UiStyle.SERIF).get_multiline_string_size(str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 7)
-	_page.draw_multiline_string(UiStyle.font(UiStyle.SERIF), Vector2(x, CONTENT.position.y + 40), str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 7, 4, UiStyle.TEXT)
+	var lines := UiStyle.font(UiStyle.REGULAR).get_multiline_string_size(str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6)
+	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 40), str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 4, UiStyle.TEXT)
 	var gains: Dictionary = crest.get("resonance_gain", {})
 	var y := CONTENT.position.y + 46 + lines.y
 	_text(Vector2(x, y), "Resonance from", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
 	var parts: Array = []
 	for event in gains:
 		parts.append("%s +%d" % [str(event).replace("_", " "), int(gains[event])])
-	_page.draw_multiline_string(UiStyle.font(UiStyle.SERIF), Vector2(x, y + 9), ",  ".join(parts), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 3, UiStyle.TEXT_DIM)
+	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, y + 9), ",  ".join(parts), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 3, UiStyle.TEXT_DIM)
 
 
 func _draw_entities() -> void:
@@ -341,7 +341,7 @@ func _draw_entities() -> void:
 		return
 	var entity := GameData.get_entity(entity_id)
 	_text(Vector2(x, CONTENT.position.y + 28), str(entity.get("name", entity_id)), 8, UiStyle.GOLD_BRIGHT, -1, UiStyle.SERIF_BOLD)
-	_page.draw_multiline_string(UiStyle.font(UiStyle.SERIF), Vector2(x, CONTENT.position.y + 40), str(entity.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 7, 4, UiStyle.TEXT)
+	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 40), str(entity.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 4, UiStyle.TEXT)
 	var granted := str(entity.get("granted_move", ""))
 	if granted != "" and GameData.has_move(granted):
 		_text(Vector2(x, CONTENT.end.y - 24), "Grants", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)

@@ -38,7 +38,9 @@ static func stage_position(team: String, slot: int, count: int, row: String, opp
 	# A duel closes the gap; smaller formations move inward without leaving
 	# the positions of existing full-party encounters behind.
 	if count == 1 and opponent_count == 1:
-		center_x = 110.0 if team == "player" else 210.0
+		# Duel marks sit left of the command panel (x >= 206), so the foe is
+		# never drawn under the menu while the player chooses.
+		center_x = 92.0 if team == "player" else 184.0
 	elif count == 2 and opponent_count == 2:
 		center_x = 88.0 if team == "player" else 232.0
 	elif count == 1 and opponent_count == 3 and team == "enemy":
