@@ -18,7 +18,10 @@ static func create(item: Dictionary) -> WorldProp:
 	sprite.offset = -Vector2(float(data.anchor[0]),float(data.anchor[1]))
 	var factor := float(data.width) / float(data.region[2])
 	sprite.scale = Vector2.ONE * factor
-	sprite.position = Vector2(WorldCatalog.tile(item.tile) * 16) + Vector2(8,8)
+	sprite.position = Vector2(WorldCatalog.tile(item.tile) * 16) + Vector2(8, 8)
+	if item.get("align_to_footprint", false):
+		var footprint := WorldCatalog.footprint(item)
+		sprite.position.x = float(footprint.position.x * 2 + footprint.size.x) * 8.0
 	# Painted 1254px source: filtered minification keeps it clean at 2x-6x output.
 	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST if data.get("nearest", false) else CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	# Variants reuse another building's art until authored art exists: they
