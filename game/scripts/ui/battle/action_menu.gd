@@ -32,7 +32,7 @@ func _init() -> void:
 
 func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}) -> void:
 	entries = []
-	for move in unit.moves:
+	for move in unit.command_moves():
 		var entry := {
 			"label": move.get("name", "?"),
 			"kind": "move",
@@ -120,6 +120,8 @@ func _describe_move(unit: BattleUnit, move: Dictionary) -> String:
 	if int(move.get("speed", 0)) != 0:
 		stat_line += "  ·  Speed %+d" % int(move.get("speed", 0))
 	var effects: Array[String] = []
+	if move.has("description"):
+		effects.append(str(move.description))
 	for mod in move.get("target_stat_mods", []):
 		effects.append("Target %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
 	for mod in move.get("self_stat_mods", []):
@@ -162,6 +164,8 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 	if int(move.get("speed", 0)) != 0:
 		stats.append(["speed", "%+d" % int(move.get("speed", 0))])
 	var effects: Array[String] = []
+	if move.has("description"):
+		effects.append(str(move.description))
 	for mod in move.get("target_stat_mods", []):
 		effects.append("Target %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
 	for mod in move.get("self_stat_mods", []):

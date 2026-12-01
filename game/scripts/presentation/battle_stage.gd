@@ -59,6 +59,7 @@ func distort_background() -> void:
 	var shader := ShaderMaterial.new()
 	shader.shader = REJECTED_DISTORTION
 	shader.set_shader_parameter("strength", 1.0)
+	shader.set_shader_parameter("motion_scale", 1.0 if GraphicsSettings.lighting() else 0.0)
 	grade.material = shader
 	add_child(grade)
 

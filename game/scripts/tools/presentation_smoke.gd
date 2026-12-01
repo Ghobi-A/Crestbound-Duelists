@@ -24,6 +24,7 @@ func _ready() -> void:
 	await check_battle_flow(false)
 	await check_battle_flow(true)
 	await check_battle_choreography()
+	await check_story_awakening()
 	await check_guard_and_spell_beats()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
@@ -499,6 +500,57 @@ func check_battle_choreography() -> void:
 			"Combatant drifted away from their formation mark")
 	scene.queue_free()
 	await get_tree().process_frame
+
+
+func check_story_awakening() -> void:
+	for class_id in ["warrior", "guardian", "mage", "sorcerer", "neutral", "assassin"]:
+		GameState.start_story()
+		GameState.set_flag("battle_onboarding_seen")
+		GameState.stabilise_class(class_id)
+		GameState.pending_encounter = "court_sealed_choir"
+		var scene = load("res://scenes/battle/party_battle.tscn").instantiate()
+		add_child(scene)
+		await get_tree().process_frame
+		var kai: BattleUnit = scene.runtime.player_units[0]
+		var enemy: BattleUnit = scene.runtime.enemy_units[0]
+		var resolver: BattleResolver = scene.resolver
+		var move := kai.awakened_technique()
+		check(kai.awakening_ready() and not kai.command_moves().has(move), "Choir starts with Awakening ready: " + class_id)
+		resolver.execute({"kind": "awaken", "actor": kai})
+		check(kai.command_moves().has(move), "Awakening changes the command kit: " + class_id)
+		resolver.dice = BattleDice.replay([0, 0, 0, 0])
+		kai.hp -= 30
+		var hp := kai.hp
+		var enemy_hp := enemy.hp
+		var action := {"kind": "move", "actor": kai, "target": enemy, "move": move}
+		var events := resolver.execute(action)
+		await scene.presentation.play_events(action, events)
+		match class_id:
+			"guardian":
+				check(kai.mirror_rounds == 3, "Mirror Shield grants mitigation")
+				var strike: Dictionary = GameData.get_move("power_slash")
+				var reduced := resolver.damage_base(enemy, kai, strike)
+				kai.mirror_rounds = 0
+				check(reduced < resolver.damage_base(enemy, kai, strike), "Mirror Shield reduces forecast damage")
+				kai.mirror_rounds = 3
+				# The shield only reflects a hit that reaches its bearer.
+				for ally: BattleUnit in scene.runtime.player_units:
+					ally.entity_record = {}
+				resolver.dice = BattleDice.replay([0, 0, 0, 0])
+				var retaliation := resolver.execute({"kind": "move", "actor": enemy, "target": kai, "move": strike})
+				check(retaliation.any(func(event: Dictionary) -> bool: return event.type == "counter"), "Mirror Shield reflects a landed hit")
+			"mage":
+				check(kai.hp > hp and enemy.hp < enemy_hp, "Ember Renewal heals and damages")
+			"neutral":
+				check(kai.evasion_rounds == 4 and resolver.accuracy_of(enemy, enemy.moves[0], kai) < resolver.accuracy_of(enemy, enemy.moves[0]),
+					"Ghost Arrow reduces enemy hit probability")
+			_:
+				check(enemy.hp < enemy_hp, "Awakened technique deals damage: " + class_id)
+		for round_index in 10:
+			kai.on_round_end()
+		check(not kai.command_moves().has(move), "Temporary technique expires: " + class_id)
+		scene.queue_free()
+		await get_tree().process_frame
 
 
 func check_guard_and_spell_beats() -> void:

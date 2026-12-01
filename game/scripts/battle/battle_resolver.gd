@@ -176,7 +176,7 @@ func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, p
 	var base := float(move.get("power", 0)) * ratio * damage_multipliers(attacker, defender, move, previous_move_id)
 	if release and defender.is_braced():
 		base *= cfg("telegraph_brace_multiplier")
-	return base
+	return base * (0.72 if defender.mirror_rounds > 0 else 1.0)
 
 
 func damage_range(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, previous_move_id: String = "") -> Vector2i:
@@ -192,11 +192,11 @@ func roll_damage(base: float) -> int:
 	return maxi(1, floori(base * (low + (high - low) * dice.roll())))
 
 
-func accuracy_of(attacker: BattleUnit, move: Dictionary) -> float:
+func accuracy_of(attacker: BattleUnit, move: Dictionary, defender: BattleUnit = null) -> float:
 	var accuracy := float(move.get("accuracy", 1.0))
 	if attacker.awakening_effect_active("perfect_edge"):
 		accuracy = maxf(accuracy, float(attacker.awakening_effect().get("accuracy_override", 1.0)))
-	return accuracy
+	return accuracy * 0.75 if defender != null and defender != attacker and defender.evasion_rounds > 0 else accuracy
 
 
 # ── Enemy decisions ──────────────────────────────────────────────────
@@ -349,7 +349,7 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 	if int(move.get("resonance_bonus", 0)) > 0:
 		events.append({"type": "resonance", "unit": actor, "amount": actor.add_resonance_amount(int(move.resonance_bonus)), "source": "move"})
 
-	if dice.roll() >= accuracy_of(actor, move):
+	if dice.roll() >= accuracy_of(actor, move, targets[0] if targets.size() == 1 else null):
 		events.append({"type": "miss", "actor": actor, "target": targets[0], "move_name": move.get("name", "?")})
 		_aftermath(actor, move, events)
 		return events
@@ -362,6 +362,9 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 	for candidate in targets:
 		var target: BattleUnit = candidate
 		if not target.is_alive():
+			continue
+		if targets.size() > 1 and target.evasion_rounds > 0 and dice.roll() < 0.25:
+			events.append({"type": "miss", "actor": actor, "target": target, "move_name": move.get("name", "?")})
 			continue
 		if single:
 			target = _apply_interception(actor, target, events)
@@ -386,6 +389,14 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 			if str(effect.get("target", "enemy")) != "enemy" or target.team == actor.team:
 				continue
 			_apply_status(actor, target, effect, events)
+
+	match str(move.get("id", "")):
+		"awakened_guardian":
+			actor.mirror_rounds = 3
+			events.append({"type": "status", "target": actor, "status": "Mirror Shield"})
+		"awakened_neutral":
+			actor.evasion_rounds = 4
+			events.append({"type": "status", "target": actor, "status": "Evasion"})
 
 	# Dedicated buff moves are blocked before execution. Trade-off actions
 	# such as Focus Shift still resolve under Hex, but only their negative
@@ -484,9 +495,14 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		if steal > 0:
 			actor.heal(steal)
 			events.append({"type": "lifesteal", "actor": actor, "amount": steal})
-	# Azure awakening: counter stance reflects part of the damage.
-	if target.is_alive() and target.awakening_effect_active("counter_stance"):
-		var reflected := maxi(1, floori(damage * float(target.awakening_effect().get("counter_damage", 0.0))))
+	var leech := mini(maxi(0, actor.max_hp - actor.hp), floori(damage * float(move.get("lifesteal", 0.0))))
+	if leech > 0:
+		actor.heal(leech)
+		events.append({"type": "lifesteal", "actor": actor, "amount": leech})
+	# An active Mirror Shield takes precedence over Azure counter stance.
+	if target.is_alive() and (target.mirror_rounds > 0 or target.awakening_effect_active("counter_stance")):
+		var ratio := 0.25 if target.mirror_rounds > 0 else float(target.awakening_effect().get("counter_damage", 0.0))
+		var reflected := maxi(1, floori(damage * ratio))
 		actor.take_damage(reflected)
 		events.append({"type": "counter", "actor": target, "target": actor, "amount": reflected, "ko": not actor.is_alive()})
 		_resolve_survival(actor, events)

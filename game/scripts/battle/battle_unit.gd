@@ -44,6 +44,10 @@ var braced_rounds := 0           # >0 means BRACED
 
 # Resonance / awakening state.
 var resonance := 0               # 0-100 visible meter
+const AwakenedKit := preload("res://scripts/battle/awakened_kit.gd")
+var evasion_rounds := 0
+var mirror_rounds := 0
+var story_awakening := false
 var awakened := false
 var awakening_rounds_left := 0
 var awakening_announced := false
@@ -225,6 +229,28 @@ func has_debuff() -> bool:
 
 # ── Moves / cooldowns ────────────────────────────────────────────────
 
+func awakened_technique() -> Dictionary:
+	return AwakenedKit.for_class(class_id) if story_awakening else {}
+
+
+func command_moves() -> Array:
+	var technique := awakened_technique()
+	if technique.is_empty() or awakening_rounds_left <= 0:
+		return moves
+	var commands := moves.duplicate()
+	for i in commands.size():
+		if commands[i].get("slot") == "gambit":
+			commands[i] = technique
+			return commands
+	commands.append(technique)
+	return commands
+
+
+func awakening_requirement() -> int:
+	var normal := int(crest_record.get("awakening_condition", {}).get("min_resonance", 0))
+	return mini(normal, 35) if story_awakening else normal
+
+
 func move_id_of(move: Dictionary) -> String:
 	return move.get("id", move.get("name", ""))
 
@@ -322,6 +348,8 @@ func brace(extra_rounds: int = 0) -> void:
 # ── Round lifecycle ──────────────────────────────────────────────────
 
 func on_round_end() -> void:
+	evasion_rounds = maxi(0, evasion_rounds - 1)
+	mirror_rounds = maxi(0, mirror_rounds - 1)
 	for move_id in cooldowns.keys():
 		cooldowns[move_id] = maxi(0, int(cooldowns[move_id]) - 1)
 	for mod in stat_mods:
@@ -443,15 +471,16 @@ func awakening_ready() -> bool:
 	## meter at the Crest's minimum and its condition met.
 	if awakened or crest_record.is_empty() or not is_alive() or has_status("rejected"):
 		return false
-	var condition: Dictionary = crest_record.get("awakening_condition", {})
-	if resonance < int(condition.get("min_resonance", 0)):
+	if resonance < awakening_requirement():
 		return false
-	return awakening_condition_met()
+	return story_awakening or awakening_condition_met()
 
 
 func awaken() -> void:
 	awakened = true
 	awakening_rounds_left = int(awakening_effect().get("duration", 0))
+	if story_awakening:
+		awakening_rounds_left = maxi(4, awakening_rounds_left + 1)
 	bloom_index = 0
 	if str(awakening_effect().get("type", "")) == "resonance_surge":
 		surge_expose_ready = true

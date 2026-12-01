@@ -105,6 +105,15 @@ func check_saves() -> void:
 	GameState.start_quick_battle("warrior")
 	check(not SaveManager.save_game(), "Quick Battle does not save")
 	check(FileAccess.get_file_as_string(SaveManager.SAVE_PATH) == file_before, "story save untouched by Quick Battle")
+	GameState.start_story()
+	GameState.crowns = 333
+	check(SaveManager.save_game(), "second save rotates the backup")
+	var corrupt := FileAccess.open(SaveManager.SAVE_PATH, FileAccess.WRITE)
+	corrupt.store_string("{incomplete")
+	corrupt.close()
+	check(SaveManager.backup_needed() and SaveManager.load_game(), "corrupt primary recovers the backup")
+	check(GameState.has_flag("goats_rounded") and GameState.crowns != 333, "backup restores the prior snapshot")
+	check(SaveManager.save_game() and not SaveManager.backup_needed(), "recovered run can save again")
 	# A v2 save from the class-first prototype restarts the chapter, keeping coin.
 	var legacy := {"save_version": 2, "state": {"player_class_id": "mage", "crowns": 140, "inventory": {"potion": 3},
 		"party": [{"name": "Kai", "class_id": "mage"}], "flags": {"hollow_court_cleared": true}}}

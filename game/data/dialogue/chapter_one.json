@@ -1383,6 +1383,60 @@
   },
   {
    "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Six patterns are reaching for you. Choose the one you can hold."
+   ],
+   "show_if": [
+    "!class_stabilised"
+   ],
+   "choices": [
+    {
+     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "next": "choir_ready",
+     "effects": {
+      "class": "warrior"
+     }
+    },
+    {
+     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "next": "choir_ready",
+     "effects": {
+      "class": "guardian"
+     }
+    },
+    {
+     "label": "Ember: Projection. Channel it outward.",
+     "next": "choir_ready",
+     "effects": {
+      "class": "mage"
+     }
+    },
+    {
+     "label": "Eclipse: Manipulation. Change the rules.",
+     "next": "choir_ready",
+     "effects": {
+      "class": "sorcerer"
+     }
+    },
+    {
+     "label": "Glass: Precision. Speed and openings.",
+     "next": "choir_ready",
+     "effects": {
+      "class": "assassin"
+     }
+    },
+    {
+     "label": "Verdant: Adaptation. Stay flexible.",
+     "next": "choir_ready",
+     "effects": {
+      "class": "neutral"
+     }
+    }
+   ]
+  },
+  {
+   "speaker": "Warden Almyra",
    "lines": [
     "Joey, behind the plinth. Hale, with me. Kai...",
     "...whatever that is on your hand, use it."
@@ -1398,6 +1452,9 @@
     {
      "label": "Wait."
     }
+   ],
+   "show_if": [
+    "class_stabilised"
    ]
   }
  ],
@@ -2458,13 +2515,22 @@
  "travel_to_civara": [
   {
    "speaker": "",
-   "lines": ["The north road leads back to Civara."],
+   "lines": [
+    "The north road leads back to Civara."
+   ],
    "choices": [
     {
      "label": "Travel to Civara.",
-     "effects": {"travel": {"location": "civara_forecourt", "spawn": "entrance"}}
+     "effects": {
+      "travel": {
+       "location": "civara_forecourt",
+       "spawn": "entrance"
+      }
+     }
     },
-    {"label": "Stay in Greymere."}
+    {
+     "label": "Stay in Greymere."
+    }
    ]
   }
  ],
@@ -2567,6 +2633,27 @@
      "rejected_woke"
     ]
    }
+  }
+ ],
+ "choir_ready": [
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Joey, behind the plinth. Hale, with me. Kai...",
+    "...whatever that is on your hand, use it."
+   ],
+   "portrait": "elara",
+   "choices": [
+    {
+     "label": "Face the Choir.",
+     "effects": {
+      "battle": "court_sealed_choir"
+     }
+    },
+    {
+     "label": "Wait."
+    }
+   ]
   }
  ]
 }

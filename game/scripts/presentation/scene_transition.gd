@@ -44,6 +44,7 @@ func change_scene(path: String, style := "fade") -> void:
 	if style == "rejected":
 		_distortion.show()
 		_transition_grade.set_shader_parameter("strength", 0.0)
+		_transition_grade.set_shader_parameter("motion_scale", 1.0 if GraphicsSettings.lighting() else 0.0)
 		close.tween_property(_transition_grade, "shader_parameter/strength", 1.0, 0.60).set_trans(Tween.TRANS_SINE)
 		close.parallel().tween_property(_veil, "color:a", 1.0, 0.32).set_delay(0.44)
 	else:

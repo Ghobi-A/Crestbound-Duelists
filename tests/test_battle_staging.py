@@ -92,12 +92,13 @@ def test_front_row_is_closer_to_camera_than_back_row_for_both_teams() -> None:
     assert front_y > back_y, "Front row must render closer to the camera than back row."
 
 
-def test_team_formations_are_on_opposite_halves_of_the_arena() -> None:
+def test_team_formations_flank_the_combat_lane_split() -> None:
     source = LAYOUT_GD.read_text(encoding="utf-8")
     player_x = _float_const(source, "PLAYER_CENTER_X")
     enemy_x = _float_const(source, "ENEMY_CENTER_X")
-    arena_width = 320.0
-    assert player_x < arena_width / 2 < enemy_x, (
+    lane_split = _float_const(source, "BATTLE_LANE_SPLIT")
+    command_panel_x = _float_const(source, "BATTLE_MENU_LEFT")
+    assert player_x < lane_split < enemy_x < command_panel_x, (
         "Player and enemy formation centres must sit on opposite halves "
-        "of the arena so the two sides read as opposing at a glance."
+        "of the playable lane so the two sides read as opposing at a glance."
     )
