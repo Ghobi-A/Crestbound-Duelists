@@ -379,9 +379,18 @@ func run_chapter() -> void:
 	check(FileAccess.file_exists("res://data/cinematics/bond_memory.json"), "bond memory timeline exists")
 	check(GameState.has_flag("kai_bonded") and GameState.member("kai").cast == "kai_unsettled", "Kai bonds: the Unsettled Crest")
 	check(not npc("court_chamber", "The Sealed Choir").is_empty() and npc("court_chamber", "Riven Anchor").is_empty(), "the Choir rises where the anchor stood")
-	# The Crest is held in one pattern before the Choir (Ember = Mage, choice 2).
+	var before_choice := GameState.to_save_dict().duplicate(true)
+	var classes := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
+	for i in classes.size():
+		GameState.from_save_dict(before_choice.duplicate(true))
+		expect_battle(play_arrival("court_chamber", "chamber_choir", [i, 0]), "court_sealed_choir")
+		check(GameState.player_class_id == classes[i], "the Choir uses the chosen Crest: " + classes[i])
+		var selected := GameState.to_save_dict().duplicate(true)
+		GameState.from_save_dict(selected)
+		expect_battle(play_arrival("court_chamber", "chamber_choir", [0]), "court_sealed_choir")
+		check(GameState.player_class_id == classes[i], "reloading before the Choir preserves the Crest")
+	GameState.from_save_dict(before_choice.duplicate(true))
 	expect_battle(play_arrival("court_chamber", "chamber_choir", [2, 0]), "court_sealed_choir")
-	check(GameState.player_class_id == "mage" and GameState.has_flag("class_stabilised"), "the Crest is stabilised before the Choir")
 	win("court_sealed_choir")
 	var after: Dictionary = GameData.get_encounter("court_sealed_choir").return
 	check(after.location == "greymere" and WorldCatalog.location("greymere").spawn_points.has(str(after.spawn)), "the climax returns to Greymere")
@@ -391,6 +400,11 @@ func run_chapter() -> void:
 	check(GameState.has_flag("custody_choice_made"), "Kai chooses classification")
 	check(next.get("travel", {}).get("location", "") == "civara_forecourt", "the north road leads to Civara")
 	check(npc("greymere", "Warden Almyra").get("dialogue", "") == "almyra_aftermath", "Greymere is in its aftermath")
+	# A save made past the Choir in an older build can still choose at Civara.
+	var modern := GameState.to_save_dict().duplicate(true)
+	GameState.set_flag("class_stabilised", false)
+	expect_battle(talk("civara_classification", [2, 0]), "civara_assessment_mage")
+	GameState.from_save_dict(modern)
 	# Civara.
 	play_arrival("civara_forecourt", "civara_arrive")
 	check(GameState.has_flag("arrived_civara") and GameState.checkpoint.get("location", "") == "civara_forecourt", "Civara checkpoint")

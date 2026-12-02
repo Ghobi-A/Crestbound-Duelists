@@ -27,6 +27,8 @@ const ARROW := Color("f1e4c4")
 
 
 static func school(actor: BattleUnit, move: Dictionary) -> String:
+	if move.get("animation_key") == "ember_orb":
+		return "fire"
 	var tags: Array = move.get("tags", [])
 	for effect in move.get("status_effects", []):
 		if str(effect.get("status", "")) == "hexed":
@@ -158,7 +160,7 @@ static func travel(parent: Node, from: Vector2, to: Vector2, school_: String, fl
 		_:
 			var ring := PackedVector2Array()
 			for i in 8:
-				ring.append(Vector2(cos(TAU * i / 8.0), sin(TAU * i / 8.0)) * 2.6)
+				ring.append(Vector2(cos(TAU * i / 8.0), sin(TAU * i / 8.0)) * (4.0 if school_ == "fire" else 2.6))
 			head.polygon = ring
 	head.color = tint.lightened(0.35)
 	head.scale = Vector2.ONE * size

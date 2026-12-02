@@ -129,6 +129,8 @@ def add_court(locations):
     rect(grid, 15, 7, 2, 3, "w")  # a causeway over the still water
     gallery = _base(
         "court_gallery", "THE DROWNED GALLERY", "Still water, older than the town", grid,
+        battle_backdrop="res://assets/rework/hollow_court.png",
+        battle_backdrop_tint="#8aabb9",
         props=[prop("route_stone", 6, 4), prop("route_stone", 9, 5), prop("route_rock", 23, 4),
                prop("route_stone", 27, 5), prop("route_rock", 6, 12), prop("route_stone", 12, 13),
                prop("route_rock", 21, 12)],

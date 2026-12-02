@@ -232,6 +232,15 @@ func has_debuff() -> bool:
 
 # ── Moves / cooldowns ────────────────────────────────────────────────
 
+func command_moves() -> Array:
+	## The commands offered this turn (a Resonance Art is one of the moves).
+	return moves
+
+
+func awakening_requirement() -> int:
+	return int(crest_record.get("awakening_condition", {}).get("min_resonance", 0))
+
+
 func move_id_of(move: Dictionary) -> String:
 	return move.get("id", move.get("name", ""))
 
@@ -473,8 +482,7 @@ func awakening_ready() -> bool:
 	## meter at the Crest's minimum and its condition met.
 	if awakened or crest_record.is_empty() or not is_alive() or has_status("rejected"):
 		return false
-	var condition: Dictionary = crest_record.get("awakening_condition", {})
-	if resonance < int(condition.get("min_resonance", 0)):
+	if resonance < awakening_requirement():
 		return false
 	return awakening_condition_met()
 

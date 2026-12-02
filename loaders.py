@@ -685,6 +685,9 @@ def _encounters() -> dict[str, dict]:
             or not isinstance(elsewhere.get("flags", []), list)
         ):
             raise DataValidationError(f"{where}: defeat_return needs location/spawn strings and a flags list.")
+        start = record.get("start_resonance", 0)
+        if not isinstance(start, int) or not 0 <= start <= 100:
+            raise DataValidationError(f"{where}: start_resonance must be an integer in [0, 100].")
         granted = record.get("player_passives", [])
         if not isinstance(granted, list) or any(p not in _passives() for p in granted):
             raise DataValidationError(f"{where}: player_passives must list known passive ids.")

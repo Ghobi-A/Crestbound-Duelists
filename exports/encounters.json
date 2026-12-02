@@ -765,6 +765,7 @@
         "choir_defeated"
       ]
     },
+    "start_resonance": 40,
     "victory_dialogue": ""
   },
   "court_stair_pair": {

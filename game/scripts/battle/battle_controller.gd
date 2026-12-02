@@ -71,7 +71,7 @@ func _ready() -> void:
 	add_child(presentation)
 	presentation.configure(stage, hud, sprites)
 	presentation.summoned.connect(_on_summoned)
-	if bool(runtime.encounter.get("hidden", false)):
+	if bool(runtime.encounter.get("hidden", false)) and GraphicsSettings.lighting():
 		var foes: Array = []
 		for unit in sprites:
 			if unit.team == "enemy": foes.append(sprites[unit])
@@ -79,7 +79,9 @@ func _ready() -> void:
 	# Bosses name their own theme; one not delivered yet plays its fallback
 	# (AudioRouter.MUSIC_FALLBACK). The map's track resumes afterwards.
 	AudioRouter.remember_music()
-	AudioRouter.play_music(str(runtime.encounter.get("music", "battle")), 0.5)
+	var location := str(runtime.encounter.get("location", ""))
+	var default_music := "danfor_spar" if location in ["greymere", "route_01"] else "battle"
+	AudioRouter.play_music(str(runtime.encounter.get("music", default_music)), 0.5)
 	AudioRouter.stop_ambience()
 	_build_dialogue()
 	_build_onboarding()

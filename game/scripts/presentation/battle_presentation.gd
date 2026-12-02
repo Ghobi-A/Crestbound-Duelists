@@ -202,6 +202,7 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 	var focus: BattleUnit = victims[0] if not victims.is_empty() else target
 	var defender: DuelistSprite = sprites.get(focus)
 	var style := _attack_style(actor, move, impact_kind)
+	var technique := str(move.get("animation_key", ""))
 	var area := str(move.get("target_rule", "")) == "all_enemies"
 	var motion := Vector2.ZERO
 	if attacker != null:
@@ -267,6 +268,12 @@ func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> 
 		"wayfarers_bow": return "loose"
 		"aegis_rebuke": return "shield"
 	var animation := str(move.get("animation_key", ""))
+	match animation:
+		"low_sweep": return "sweep"
+		"dark_lightning": return "storm"
+		"bow_shot": return "bow"
+		"mirror_ward": return "shield"
+		"ember_orb": return "surge"
 	if str(move.get("target_rule", "")) == "self":
 		return "shield" if actor.class_id == "guardian" else "channel"
 	var boss_style := _boss_style(actor)
@@ -316,12 +323,17 @@ func _contact_timing(attacker: DuelistSprite, style: String, weight: String, mov
 		"vault": 0.32, "channel": 0.26, "invoke": 0.38,
 		"rush": 0.35, "slam": 0.37, "surge": 0.36,
 		"pounce": 0.37, "requiem": 0.48, "fracture": 0.43,
+		"sweep": 0.33, "bow": 0.39, "storm": 0.50, "loose": 0.39,
 	}
-	return maxf(authored * 0.76, float(base[style])) + beats
+	return maxf(authored * 0.76, float(base.get(style, 0.26))) + beats
 
 
 func _strike_motion(attacker: DuelistSprite, defender: DuelistSprite, style: String, area: bool) -> Vector2:
 	var sign := 1.0 if attacker.unit.team == "player" else -1.0
+	if style == "bow":
+		return Vector2(sign * -3, -1)
+	if style == "storm":
+		return Vector2(0, -9)
 	if style == "channel":
 		return Vector2(sign * 4, -4)
 	if style == "surge":
@@ -341,6 +353,72 @@ func _strike_motion(attacker: DuelistSprite, defender: DuelistSprite, style: Str
 	var advance := maxf(0.0, absf(separation.x) - standoff)
 	var lane := separation.y * (advance / maxf(absf(separation.x), 1.0))
 	return Vector2(sign * advance, lane + (4.0 if style == "shield" else 0.0))
+
+
+func _technique_fx(technique: String, source: DuelistSprite, target: DuelistSprite, contact: float, landed: bool) -> void:
+	var facing := 1.0 if source.unit.team == "player" else -1.0
+	match technique:
+		"bow_shot":
+			var bow := Line2D.new()
+			bow.points = PackedVector2Array([Vector2(0, -8), Vector2(4 * facing, -5),
+				Vector2(6 * facing, 0), Vector2(4 * facing, 5), Vector2(0, 8), Vector2(-3 * facing, 0), Vector2(0, -8)])
+			bow.width = 1.25
+			bow.default_color = Color("b9ed9f")
+			bow.position = source.effect_origin() - source.position + Vector2(facing * 12, 3)
+			bow.z_index = 8
+			source.add_child(bow)
+			await get_tree().create_timer(contact * 0.64).timeout
+			if not is_instance_valid(source):
+				return
+			if is_instance_valid(target):
+				var end := target.effect_origin() if landed else target.effect_origin() + Vector2(20 * facing, -14)
+				SpellFx.travel(stage, source.position + bow.position, end, "lance", contact * 0.36)
+			bow.queue_free()
+		"dark_lightning":
+			var staff := Line2D.new()
+			staff.points = PackedVector2Array([Vector2(-2, 13), Vector2.ZERO, Vector2(2, -13)])
+			staff.default_color = Color("a482cd")
+			staff.width = 1.7
+			staff.position = source.effect_origin() - source.position + Vector2(facing * 10, 3)
+			staff.z_index = 8
+			source.add_child(staff)
+			var spin := staff.create_tween().set_trans(Tween.TRANS_CUBIC)
+			spin.tween_property(staff, "rotation", facing * TAU, contact)
+			spin.tween_callback(staff.queue_free)
+			SpellFx.gather(stage, source.effect_origin(), "void", contact, true)
+			await get_tree().create_timer(contact).timeout
+			if not is_instance_valid(target) or not landed:
+				return
+			var impact := target.effect_origin()
+			var points := PackedVector2Array([impact + Vector2(-16, -82), impact + Vector2(2, -65),
+				impact + Vector2(-11, -49), impact + Vector2(8, -36), impact + Vector2(-5, -18), impact])
+			_technique_trace(points, Color("241147"), 8.5, 0.34)
+			_technique_trace(points, Color("b375ff"), 2.4, 0.24)
+			_technique_trace(PackedVector2Array([points[2], impact + Vector2(15, -52),
+				impact + Vector2(8, -44), impact + Vector2(24, -33)]), Color("7b43ca"), 1.7, 0.26)
+			shake(3.3)
+		"low_sweep":
+			await get_tree().create_timer(contact).timeout
+			if not is_instance_valid(target):
+				return
+			var points := PackedVector2Array()
+			for i in 11:
+				var angle := lerpf(0.15, PI - 0.15, float(i) / 10.0)
+				points.append(target.home_position + Vector2(cos(angle) * 17.0 * facing, sin(angle) * 5.0 - 4.0))
+			_technique_trace(points, Color("ff9a70"), 2.3, 0.25)
+
+
+func _technique_trace(points: PackedVector2Array, colour: Color, width: float, duration: float) -> void:
+	var trace := Line2D.new()
+	trace.points = points
+	trace.default_color = colour
+	trace.width = width
+	trace.antialiased = true
+	trace.z_index = 120
+	stage.add_child(trace)
+	var fade := trace.create_tween()
+	fade.tween_property(trace, "modulate:a", 0.0, duration)
+	fade.tween_callback(trace.queue_free)
 
 
 func _frame_shot(point: Vector2, zoom: float, shade: float, duration: float) -> void:

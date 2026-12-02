@@ -1765,7 +1765,7 @@ moves:
     vfx_key: flame_burst
     sfx: spell_release
     ai_tags: [damage]
-    awakened: {power: 36, status_effects: [{status: scorched, duration: 3, value: 6, target: enemy}]}
+    awakened: {power: 36, lifesteal: 0.4, status_effects: [{status: scorched, duration: 3, value: 6, target: enemy}]}
 
   - id: siphon_edge
     name: Siphon Edge

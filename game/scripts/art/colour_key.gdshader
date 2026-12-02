@@ -25,23 +25,10 @@ float key_background(vec3 texel) {
 	return smoothstep(0.18, 0.45, texel.g - max(texel.r, texel.b));
 }
 
-// Premultiplied, keyed source texel. texelFetch ignores the node's filter,
-// so the key is applied before any averaging and never leaves a fringe.
-vec4 keyed_texel(sampler2D source, ivec2 point, ivec2 size) {
-	vec4 texel = texelFetch(source, clamp(point, ivec2(0), size - ivec2(1)), 0);
+// Despill only beside keyed background. Premultiply before averaging.
+vec4 keyed_texel(vec4 texel, float edge) {
 	if (use_colour_key) {
 		float key = key_background(texel.rgb);
-		float edge = 0.0;
-		// Despill only beside keyed background: legitimate violet cloth inside
-		// the silhouette keeps its colour. Do this before premultiplied filtering.
-		for (int axis = 0; axis < 4; axis++) {
-			ivec2 delta = ivec2(1, 0);
-			if (axis == 1) { delta = ivec2(-1, 0); }
-			if (axis == 2) { delta = ivec2(0, 1); }
-			if (axis == 3) { delta = ivec2(0, -1); }
-			vec4 neighbour = texelFetch(source, clamp(point + delta, ivec2(0), size - ivec2(1)), 0);
-			edge = max(edge, max(key_background(neighbour.rgb), 1.0 - neighbour.a));
-		}
 		texel.a *= 1.0 - key;
 		if (magenta_key) {
 			float spill = max(0.0, min(texel.r, texel.b) - texel.g);
@@ -72,7 +59,21 @@ void fragment() {
 				break;
 			}
 			vec2 offset = ((vec2(float(i), float(j)) + 0.5) / float(taps) - 0.5) * footprint;
-			sum += keyed_texel(TEXTURE, ivec2(floor(texel_uv + offset)), size);
+			ivec2 point = ivec2(floor(texel_uv + offset));
+			ivec2 last = size - ivec2(1);
+			vec4 texel = texelFetch(TEXTURE, clamp(point, ivec2(0), last), 0);
+			float edge = 0.0;
+			if (use_colour_key) {
+				for (int axis = 0; axis < 4; axis++) {
+					ivec2 delta = ivec2(1, 0);
+					if (axis == 1) { delta = ivec2(-1, 0); }
+					if (axis == 2) { delta = ivec2(0, 1); }
+					if (axis == 3) { delta = ivec2(0, -1); }
+					vec4 neighbour = texelFetch(TEXTURE, clamp(point + delta, ivec2(0), last), 0);
+					edge = max(edge, max(key_background(neighbour.rgb), 1.0 - neighbour.a));
+				}
+			}
+			sum += keyed_texel(texel, edge);
 		}
 	}
 	sum /= float(taps * taps);

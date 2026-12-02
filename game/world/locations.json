@@ -3869,7 +3869,8 @@
       },
       "return_grace_steps": 6,
       "hud_name": "THE DROWNED GALLERY",
-      "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
+      "battle_backdrop": "res://assets/rework/hollow_court.png",
+      "battle_backdrop_tint": "#8aabb9",
       "props": [
         {
           "asset": "route_stone",

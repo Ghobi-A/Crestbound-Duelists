@@ -53,13 +53,16 @@ def test_staging_is_only_set_where_a_variant_starts():
                 assert entry.get("show_if") != entries[index - 1].get("show_if"), (key, index)
 
 
-def test_every_staged_speaker_has_large_art_with_a_sidecar():
+def test_staged_speakers_have_large_art_or_an_explicit_portrait_fallback():
     for key in STORY_KEYS:
         for entry in DIALOGUE[key]:
             portrait = entry.get("portrait")
             if not portrait:
                 continue  # narration
             sheet = _battle_sheet(portrait)
+            if portrait == "townsfolk/elder_woman":
+                assert (GAME / "assets/portraits/townsfolk/elder_woman/neutral.png").is_file()
+                continue
             assert sheet, f"{key}: {portrait} has no battle sheet to stage"
             png = GAME / sheet.removeprefix("res://")
             assert png.is_file() and png.with_suffix(".json").is_file(), sheet

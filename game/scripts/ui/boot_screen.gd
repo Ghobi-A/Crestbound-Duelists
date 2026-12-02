@@ -60,7 +60,7 @@ func _ready() -> void:
 	_class_list = GameData.class_ids()
 	_menu_options = ["New Game"]
 	if SaveManager.has_compatible_save():
-		_menu_options.append("Continue")
+		_menu_options.append("Recover Save" if SaveManager.backup_needed() else "Continue")
 	_menu_options += ["Quick Battle", "Settings", "Credits", "Watch Opening", "Controls"]
 	_refresh()
 
@@ -296,7 +296,7 @@ func _menu_input() -> void:
 				EndOfDemoScreen.credits_only = true
 				SceneTransition.change_scene(CREDITS_SCENE)
 				return
-			"Continue":
+			"Continue", "Recover Save":
 				if SaveManager.load_game():
 					SceneTransition.change_scene(GameState.current_scene)
 					return

@@ -523,6 +523,10 @@ class Battle:
             for b in player_builds
         ]
         self.player_units = [create_unit(b, "player", i, data) for i, b in enumerate(player_builds)]
+        # Encounter start_resonance: the gauge a story beat hands the party.
+        for unit in self.player_units:
+            if unit.crest:
+                unit.resonance = max(unit.resonance, int(encounter.get("start_resonance", 0) or 0))
         self.enemy_units = [create_unit(b, "enemy", i, data) for i, b in enumerate(encounter.get("enemy_party", []))]
         objective = data.objectives.get(encounter.get("objective", "defeat_all"), {})
         self.objective_type = str(objective.get("objective_type", "eliminate"))

@@ -64,6 +64,9 @@ func build_units(player_builds: Array, enemy_builds: Array, game_data: Node) -> 
 				if not passives.has(passive_id): passives.append(passive_id)
 			build["passives"] = passives
 		player_units.append(BattleUnit.create(build, "player", game_data, i))
+		# Encounter start_resonance: the gauge a story beat hands the party. Mirrors Python.
+		if not player_units[-1].crest_record.is_empty():
+			player_units[-1].resonance = maxi(player_units[-1].resonance, int(encounter.get("start_resonance", 0)))
 	for i in enemy_builds.size():
 		enemy_units.append(BattleUnit.create(enemy_builds[i], "enemy", game_data, i))
 		enemy_units[-1].hp_hidden = bool(encounter.get("hide_hp", false))

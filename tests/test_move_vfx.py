@@ -66,6 +66,6 @@ def test_runtime_lands_damage_on_the_effect_impact():
     assert "BattleVfx.impact_delay(key)" in presentation
     assert 'victim.team == "player"' in presentation
     assert "_ground_light" in vfx and "BLEND_MODE_ADD" in vfx
-    # Brace and awakenings stand on their unit like move effects.
-    assert 'play_effect("brace", struck.effect_origin()' in presentation
+    # Guard sparks originate at the actual shield contact, and Awakening at the bearer.
+    assert '_guard_sparks(struck.effect_origin()' in presentation
     assert "bearer.position, false, bearer.z_index" in presentation

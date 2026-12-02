@@ -35,7 +35,7 @@ static func ready_hint(unit: BattleUnit) -> String:
 static func progress_text(unit: BattleUnit) -> String:
 	## Why Awaken is not available yet: the meter and the Crest's condition.
 	var condition: Dictionary = unit.crest_record.get("awakening_condition", {})
-	var need := int(condition.get("min_resonance", 0))
+	var need := unit.awakening_requirement()
 	var count := int(condition.get("count", 0))
 	var clause := ""
 	match str(condition.get("type", "")):

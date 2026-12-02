@@ -24,6 +24,7 @@ func _ready() -> void:
 	await check_battle_flow(false)
 	await check_battle_flow(true)
 	await check_battle_choreography()
+	await check_story_awakening()
 	await check_guard_and_spell_beats()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
@@ -499,6 +500,52 @@ func check_battle_choreography() -> void:
 			"Combatant drifted away from their formation mark")
 	scene.queue_free()
 	await get_tree().process_frame
+
+
+func check_story_awakening() -> void:
+	## The Crest is chosen before the Choir: Kai enters it with the gauge
+	## charged (encounter start_resonance), carries his class's Resonance Art,
+	## Awakens to make it free, and each Art does its job in the real scene.
+	for class_id in ["warrior", "guardian", "mage", "sorcerer", "neutral", "assassin"]:
+		GameState.start_story()
+		GameState.set_flag("battle_onboarding_seen")
+		GameState.stabilise_class(class_id)
+		GameState.pending_encounter = "court_sealed_choir"
+		var scene = load("res://scenes/battle/party_battle.tscn").instantiate()
+		add_child(scene)
+		await get_tree().process_frame
+		var kai: BattleUnit = scene.runtime.player_units[0]
+		var enemy: BattleUnit = scene.runtime.enemy_units[0]
+		var resolver: BattleResolver = scene.resolver
+		var art: Dictionary = {}
+		for move in kai.moves:
+			if str(move.get("slot", "")) == "art": art = move
+		check(not art.is_empty() and str(art.id) == str(GameData.get_class_record(class_id).art_move), "Kai carries his class's Resonance Art: " + class_id)
+		check(kai.resonance >= kai.awakening_requirement() and kai.is_move_available(art), "The Choir starts with the gauge charged: " + class_id)
+		kai.awaken()   # each Crest's own condition is met mid-fight; force it here
+		check(kai.awakening_active() and kai.is_move_available(art), "Awakening makes the Art free: " + class_id)
+		resolver.dice = BattleDice.replay([0, 0, 0, 0])
+		kai.hp -= 30
+		var hp := kai.hp
+		var enemy_hp := enemy.hp
+		var action := {"kind": "move", "actor": kai, "target": enemy, "move": art}
+		var events := resolver.execute(action)
+		await scene.presentation.play_events(action, events)
+		match class_id:
+			"guardian":
+				check(kai.has_status("deflecting"), "Aegis Rebuke deflects")
+				var strike: Dictionary = GameData.get_move("power_slash")
+				var reduced := resolver.damage_base(enemy, kai, strike)
+				kai.statuses = kai.statuses.filter(func(s): return s.name != "deflecting")
+				check(reduced < resolver.damage_base(enemy, kai, strike), "Deflecting reduces forecast damage")
+			"mage", "assassin":
+				check(kai.hp > hp and enemy.hp < enemy_hp, "The Art heals and damages: " + class_id)
+			"neutral":
+				check(kai.has_status("evasive"), "Wayfarer's Bow makes Kai Evasive")
+			_:
+				check(enemy.hp < enemy_hp, "The Art deals damage: " + class_id)
+		scene.queue_free()
+		await get_tree().process_frame
 
 
 func check_guard_and_spell_beats() -> void:

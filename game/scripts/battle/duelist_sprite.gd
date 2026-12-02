@@ -768,6 +768,17 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 			waypoint = motion * 0.51 + Vector2(0, 2)
 			follow = Vector2(facing * 7, 2)
 			recovery = 0.36
+		"bow":
+			anticipation = 0.52
+			load_pose = Vector2(-facing * 7.0, 2)
+			waypoint = Vector2(-facing * 5.0, 0)
+			follow = Vector2(-facing * 2.0, 0)
+		"storm":
+			anticipation = 0.48
+			load_pose = Vector2(-facing * 3.0, 1)
+			waypoint = Vector2(facing * 2.0, -13)
+			follow = Vector2(0, 4)
+			recovery = 0.34
 		"pounce":
 			anticipation = 0.53
 			load_pose = Vector2(-facing * 7.0, 5)
@@ -870,6 +881,9 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 	if _sprite_pivot == null:
 		return
 	var profiles := {
+		"sweep": [Vector2(1.13, 0.77), -17.0, Vector2(1.16, 0.82), 22.0, 15.0],
+		"bow": [Vector2(0.94, 1.05), -12.0, Vector2(1.08, 0.96), 4.0, -6.0],
+		"storm": [Vector2(0.92, 1.05), -27.0, Vector2(1.09, 1.09), 28.0, 8.0],
 		"cleave": [Vector2(1.08, 0.89), -13.0, Vector2(1.12, 0.98), 15.0, 10.0],
 		"shield": [Vector2(1.12, 0.85), -5.0, Vector2(1.15, 0.92), 8.0, -10.0],
 		"dash": [Vector2(1.17, 0.81), -10.0, Vector2(1.16, 0.89), 20.0, 12.0],

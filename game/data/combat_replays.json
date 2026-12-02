@@ -3124,6 +3124,20 @@
       "move": "mind_pierce",
       "target": "e0"
      }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "fireball",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "mind_pierce",
+      "target": "e0"
+     }
     ]
    ],
    "dice": [
@@ -3188,7 +3202,19 @@
     1843694,
     13283472,
     1540063,
-    14169589
+    14169589,
+    10075798,
+    5548834,
+    1021329,
+    14947239,
+    16155750,
+    16550454,
+    16001936,
+    2925196,
+    7876323,
+    677896,
+    15429519,
+    16131253
    ],
    "encounter": {
     "battlefield_effect": {},
@@ -3268,6 +3294,7 @@
     "type=action_start|actor=p0|target=e0|label=Fireball",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=damage|actor=p0|target=e0|amount=30|ko=0|affinity=|pierced=0|move_name=Fireball",
+    "type=lifesteal|actor=p0|amount=12",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p0|event=magical_hit|gained=0",
@@ -3303,7 +3330,6 @@
     "type=stagger|target=p0|delayed=0",
     "type=dot|target=e0|amount=6|ko=0|status=scorched",
     "type=action_start|actor=p0|target=e0|label=Binding Glyph",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=damage|actor=p0|target=e0|amount=12|ko=0|affinity=|pierced=0|move_name=Binding Glyph",
     "type=crest|unit=p0|event=hit_landed|gained=0",
@@ -3384,10 +3410,47 @@
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
     "type=crest|unit=e0|event=gambit_used|gained=0",
-    "type=damage|actor=e0|target=p0|amount=13|ko=1|affinity=weak|pierced=0|move_name=Avalanche",
+    "type=damage|actor=e0|target=p0|amount=13|ko=0|affinity=weak|pierced=0|move_name=Avalanche",
     "type=crest|unit=e0|event=hit_landed|gained=0",
     "type=crest|unit=p0|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=dot|target=e0|amount=5|ko=0|status=scorched",
+    "type=action_start|actor=p0|target=e0|label=Fireball",
+    "type=resonance_spent|unit=p0|amount=40",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=27|ko=0|affinity=|pierced=0|move_name=Fireball",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=8",
+    "type=status|target=e0|status=scorched",
+    "type=crest|unit=p0|event=status_applied|gained=0",
+    "type=action_start|actor=e0|target=p0|label=Shield Bash",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=9|ko=0|affinity=weak|pierced=0|move_name=Shield Bash",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=dot|target=e0|amount=5|ko=0|status=scorched",
+    "type=action_start|actor=p0|target=e0|label=Mind Pierce",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=14|ko=0|affinity=|pierced=0|move_name=Mind Pierce",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=8",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=8",
+    "type=stat_mod|target=e0|amount=-8|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Shield Bash",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=damage|actor=e0|target=p0|amount=9|ko=1|affinity=weak|pierced=0|move_name=Shield Bash",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
     "type=dot|target=e0|amount=5|ko=0|status=scorched"
    ],
    "outcome": "defeat",
@@ -3404,7 +3467,7 @@
      "position": "back"
     }
    ],
-   "rounds": 11
+   "rounds": 13
   },
   {
    "commands": [

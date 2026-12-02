@@ -36,7 +36,7 @@ func estimate_text(attacker: BattleUnit, move: Dictionary, resolver: BattleResol
 	if target == null:
 		return ""
 	var estimate := resolver.damage_range(attacker, target, move, attacker.last_move_id)
-	var accuracy := resolver.accuracy_of(attacker, move)
+	var accuracy := resolver.accuracy_of(attacker, move, target)
 	var lines: Array[String] = []
 	# The violet panel already reads as target info; the name gets the whole line.
 	lines.append(target.display_name)

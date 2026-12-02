@@ -202,11 +202,11 @@ func roll_damage(base: float) -> int:
 	return maxi(1, floori(base * (low + (high - low) * dice.roll())))
 
 
-func accuracy_of(attacker: BattleUnit, move: Dictionary) -> float:
+func accuracy_of(attacker: BattleUnit, move: Dictionary, defender: BattleUnit = null) -> float:
 	var accuracy := float(move.get("accuracy", 1.0))
 	if attacker.awakening_effect_active("perfect_edge"):
 		accuracy = maxf(accuracy, float(attacker.awakening_effect().get("accuracy_override", 1.0)))
-	return accuracy
+	return accuracy   # Evasive (a status) is applied where the roll is made, as in Python
 
 
 # ── Enemy decisions ──────────────────────────────────────────────────

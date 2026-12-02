@@ -617,6 +617,7 @@
     "animation_key": "bolt",
     "area_shape": "single",
     "awakened": {
+      "lifesteal": 0.4,
       "power": 36,
       "status_effects": [
         {

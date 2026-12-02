@@ -334,6 +334,8 @@ encounters:
       after_round: 0
       multiplier: 1.25
       tags: [ruin]
+    # The bond has just happened: Kai enters with the gauge charged to Awaken.
+    start_resonance: 40
     enemy_party:
       - {build: sealed_choir}
     music: choir_boss
