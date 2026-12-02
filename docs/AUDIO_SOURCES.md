@@ -84,6 +84,8 @@ music's loudest 100 ms sits near −15 dBFS.
 | `battle/riven_hum`, `riven_slam`, `riven_pulse` | The Riven Wisp, Husk and Anchor's moves |
 | `battle/choir_toll`, `choir_chant`, `choir_shatter` | The Sealed Choir's Toll, Dirge and Requiem, and Collapse |
 | `battle/rejected_grasp`, `rejected_crack`, `rejected_hum` | The Rejected's moves (generated with ElevenLabs on 2026-11-30, from the prompts in the cue list) |
+| `battle/art_sweep`, `art_lightning`, `art_fireball`, `art_siphon`, `art_bow`, `art_aegis` | The six Resonance Arts (Undercut Sweep, Black Lightning, Fireball, Siphon Edge, Wayfarer's Bow, Aegis Rebuke), generated with ElevenLabs on 2026-12-02 from the prompts in the cue list |
+| (reused) `beast_howl`, `choir_chant`, `rejected_hum` | The boss Arts Old Blood, Final Verse and Unmaking reuse their boss's existing cue |
 | `battle/guard_clang` | A blow landing on Brace, layered over `block`: sharper than any clean-hit cue |
 | `battle/spell_gather`, `spell_release` | A Signature or Gambit spell's gather and release beats (BattlePresentation `_spell_beats`) |
 | `battle/boss_phase` | A boss phase change with a banner (the Choir fracturing and collapsing, Greymaw enraging) |

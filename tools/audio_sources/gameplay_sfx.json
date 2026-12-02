@@ -480,6 +480,48 @@
       "level": -23,
       "duration": 0.7,
       "prompt": "One muted low medieval war drum tap with a quiet short brass ring behind it, calm focused next-round signal for a tactical fantasy duel, dry and restrained, no speech or music"
+    },
+    {
+      "id": "battle/art_sweep",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 1.0,
+      "prompt": "a heavy low sword sweep cutting through air at ankle height, a deep whoosh then a scrape of steel across stone, fantasy combat, close and dry, no music, no voices"
+    },
+    {
+      "id": "battle/art_lightning",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 1.4,
+      "prompt": "a dark crackling lightning strike, a sharp electric snap and a deep thunder crack, purple storm magic, fantasy, no music, no voices"
+    },
+    {
+      "id": "battle/art_fireball",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 1.4,
+      "prompt": "a fireball spell, a quick roaring whoosh of flame flying forward then a punchy fiery explosion impact, fantasy magic, no music, no voices"
+    },
+    {
+      "id": "battle/art_siphon",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 1.2,
+      "prompt": "a dagger slash followed by a soft eerie draining whoosh, life energy being pulled back into the attacker, dark fantasy magic, no music, no voices"
+    },
+    {
+      "id": "battle/art_bow",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 1.0,
+      "prompt": "a bowstring drawn taut with a wooden creak then released, an arrow whistling fast through the air, fantasy archery, close and dry, no music, no voices"
+    },
+    {
+      "id": "battle/art_aegis",
+      "kind": "oneshot",
+      "level": -20.0,
+      "duration": 1.2,
+      "prompt": "a heavy metal shield slamming forward with a ringing clang, then a shimmering magical ward hum and glassy runes chiming, fantasy, no music, no voices"
     }
   ]
 }
