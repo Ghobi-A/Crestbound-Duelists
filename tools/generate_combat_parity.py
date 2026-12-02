@@ -159,8 +159,8 @@ def scenario_specs():
                       "players": [c("kai_unsettled"), c("almyra"), c("hale")], "enemies": [c("sealed_choir")],
                       "inventory": {"potion": 2, "resonance_tonic": 1, "smelling_salts": 1}})
     specs.append({"id": "protect_joey", "seed": 1500, "players": [c("kai_unsettled"), c("joey")],
-                  "enemies": [c("riven_wisp"), c("riven_wisp", name="Riven Wisp II")],
-                  "objective": "survive_assault", "objective_params": {"turns_required": 4}, "inventory": {"potion": 1}})
+                  "enemies": [c("riven_wisp"), c("riven_wisp", name="Riven Wisp II"), c("riven_wisp", name="Riven Wisp III")],
+                  "objective": "survive_assault", "objective_params": {"turns_required": 5}, "inventory": {"potion": 1}})
     specs.append({"id": "riven_anchor", "seed": 1501, "players": [c("kai_unsettled")],
                   "enemies": [c("riven_anchor"), c("riven_wisp")], "objective": "defeat_target"})
     specs.append({"id": "gallery_pair", "seed": 1502, "players": [c("kai_unsettled"), c("almyra")],

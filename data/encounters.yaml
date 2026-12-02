@@ -284,14 +284,15 @@ encounters:
     location: court_chamber
     player_slots: 2
     player_party: [kai, joey]
-    enemy_slots: 2
+    enemy_slots: 3
     pre_battle_positioning: false
     objective: survive_assault
-    objective_params: {turns_required: 4}
+    objective_params: {turns_required: 5}
     battlefield_effect: {}
     enemy_party:
       - {build: riven_wisp, position: front}
-      - {build: riven_wisp, stat_scale: {hp: 0.5, mag: 0.8}}
+      - {build: riven_wisp}
+      - {build: riven_wisp}
     music: court_battle
     retry: true
     rewards: {}

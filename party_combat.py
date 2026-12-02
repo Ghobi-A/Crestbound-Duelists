@@ -157,6 +157,8 @@ class Unit:
     rotation: list = field(default_factory=list)
     rotation_index: int = 0
     forced_move: str = ""
+    # A Crestless boss's own gauge: Resonance per event (hit_landed, damage_taken ...).
+    resonance_gain: dict = field(default_factory=dict)
     surge_expose_ready: bool = False
     brace_pierce_left: int = 0
     passive_effects: list = field(default_factory=list)   # [{passive, effect}]
@@ -409,7 +411,7 @@ class Unit:
         return self.awakening_effect().get("type", "") == effect_type
 
     def add_resonance_amount(self, amount: int) -> int:
-        if not self.crest or self.awakening_active() or amount <= 0 or self.has_status("severed"):
+        if not (self.crest or self.resonance_gain) or self.awakening_active() or amount <= 0 or self.has_status("severed"):
             return 0
         before = self.resonance
         self.resonance = max(0, min(100, self.resonance + amount))
@@ -462,6 +464,7 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
         ai_profile=str(build.get("ai_profile", "legacy")),
         phases=copy.deepcopy(build.get("phases", [])),
         sprite_key=str(build.get("sprite_key", "")),
+        resonance_gain=dict(build.get("resonance_gain") or {}) if not crest else {},
     )
     for passive_id in build.get("passives", []) or []:
         passive = data.passives.get(str(passive_id), {})
@@ -1081,10 +1084,13 @@ class Battle:
 
     # ── resonance and phases ────────────────────────────────────
     def _gain_for(self, unit: Unit, event: str) -> int:
-        gains = unit.crest.get("resonance_gain", {})
-        amount = gains.get(event)
-        if amount is None:
-            amount = self.data.cfg("generic_resonance").get(event)
+        if not unit.crest:
+            # A Crestless gauge fills only on the events its build names.
+            amount = unit.resonance_gain.get(event)
+        else:
+            amount = unit.crest.get("resonance_gain", {}).get(event)
+            if amount is None:
+                amount = self.data.cfg("generic_resonance").get(event)
         if amount is None:
             return 0
         bonus = 0
@@ -1201,7 +1207,12 @@ def choose_action(unit: Unit, battle: Battle) -> dict:
         return {"actor": unit, "kind": "awaken", "move": {}, "target": None}
 
     candidates = [m for m in unit.moves if unit.is_move_available(m)]
-    if unit.forced_move:
+    # A Crestless boss spends a full gauge at once: an affordable Resonance Art
+    # pre-empts the rotation (which does not advance) but never an entry move.
+    arts = [m for m in candidates if int(m.get("resonance_cost", 0)) > 0] if unit.resonance_gain else []
+    if arts and not unit.forced_move:
+        candidates = arts
+    elif unit.forced_move:
         forced = [m for m in candidates if Unit.move_id_of(m) == unit.forced_move]
         unit.forced_move = ""
         if forced:

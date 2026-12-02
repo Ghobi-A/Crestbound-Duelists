@@ -2,14 +2,16 @@
   "aegis_rebuke": {
     "accuracy": 1.0,
     "ai_tags": [
+      "damage",
       "buff"
     ],
     "animation_key": "guard_up",
     "area_shape": "single",
     "awakened": {
+      "power": 24,
       "status_effects": [
         {
-          "duration": 3,
+          "duration": 2,
           "status": "deflecting",
           "target": "self"
         }
@@ -21,27 +23,26 @@
     "is_buff_move": false,
     "move_type": "magical",
     "name": "Aegis Rebuke",
-    "power": 0,
+    "power": 18,
     "property": "impact",
     "range": 1,
     "resonance_cost": 40,
     "resource_cost": 0,
     "self_stat_mods": [],
-    "sfx": "brace",
+    "sfx": "art_aegis",
     "slot": "art",
     "status_effects": [
       {
-        "duration": 2,
+        "duration": 1,
         "status": "deflecting",
         "target": "self"
       }
     ],
     "tags": [
       "art",
-      "buff",
       "defensive"
     ],
-    "target_rule": "self",
+    "target_rule": "enemy",
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "fortify_glow"
@@ -253,7 +254,8 @@
     "animation_key": "cast_heavy",
     "area_shape": "single",
     "awakened": {
-      "power": 24,
+      "lifesteal": 0.6,
+      "power": 28,
       "target_rule": "all_enemies"
     },
     "class_id": "sorcerer",
@@ -268,7 +270,7 @@
     "resonance_cost": 40,
     "resource_cost": 0,
     "self_stat_mods": [],
-    "sfx": "spell_release",
+    "sfx": "art_lightning",
     "slot": "art",
     "status_effects": [
       {
@@ -388,6 +390,37 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "hex_sigil"
+  },
+  "choir_final_verse": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "burst",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "choir_final_verse",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Final Verse",
+    "power": 16,
+    "property": "arcane",
+    "range": 2,
+    "resonance_cost": 80,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "choir_chant",
+    "slot": "art",
+    "status_effects": [],
+    "tags": [
+      "riven",
+      "art"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "voidfire_pillar"
   },
   "choir_requiem": {
     "accuracy": 1.0,
@@ -640,7 +673,7 @@
     "resonance_cost": 40,
     "resource_cost": 0,
     "self_stat_mods": [],
-    "sfx": "spell_release",
+    "sfx": "art_fireball",
     "slot": "art",
     "status_effects": [
       {
@@ -907,6 +940,46 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "slash_arc"
+  },
+  "greymaw_old_blood": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "buff"
+    ],
+    "animation_key": "buff",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "greymaw_old_blood",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Old Blood",
+    "power": 0,
+    "property": "impact",
+    "range": 1,
+    "resonance_cost": 60,
+    "resource_cost": 0,
+    "self_stat_mods": [
+      {
+        "amount": 6,
+        "stat": "atk"
+      },
+      {
+        "amount": 4,
+        "stat": "spd"
+      }
+    ],
+    "sfx": "beast_howl",
+    "slot": "art",
+    "status_effects": [],
+    "tags": [
+      "beast",
+      "art"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "focus_aura"
   },
   "greymaw_pounce": {
     "accuracy": 0.9,
@@ -1857,6 +1930,43 @@
     "terrain_effects": [],
     "vfx_key": "cripple_slash"
   },
+  "rejected_unmaking": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "burst",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rejected_unmaking",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Unmaking",
+    "power": 22,
+    "property": "arcane",
+    "range": 2,
+    "resonance_cost": 100,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_hum",
+    "slot": "art",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "severed",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "rejected",
+      "art"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "voidfire_pillar"
+  },
   "shadow_lash": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -1993,7 +2103,7 @@
     "area_shape": "single",
     "awakened": {
       "lifesteal": 0.9,
-      "power": 26
+      "power": 32
     },
     "class_id": "assassin",
     "cooldown_turns": 1,
@@ -2002,13 +2112,13 @@
     "lifesteal": 0.5,
     "move_type": "physical",
     "name": "Siphon Edge",
-    "power": 22,
+    "power": 28,
     "property": "edge",
     "range": 1,
     "resonance_cost": 40,
     "resource_cost": 0,
     "self_stat_mods": [],
-    "sfx": "physical",
+    "sfx": "art_siphon",
     "slot": "art",
     "status_effects": [],
     "tags": [
@@ -2287,7 +2397,7 @@
     "animation_key": "heavy_slash",
     "area_shape": "single",
     "awakened": {
-      "power": 30,
+      "power": 38,
       "status_effects": [
         {
           "duration": 2,
@@ -2302,13 +2412,13 @@
     "is_buff_move": false,
     "move_type": "physical",
     "name": "Undercut Sweep",
-    "power": 24,
+    "power": 32,
     "property": "edge",
     "range": 1,
     "resonance_cost": 40,
     "resource_cost": 0,
     "self_stat_mods": [],
-    "sfx": "heavy_physical",
+    "sfx": "art_sweep",
     "slot": "art",
     "status_effects": [
       {
@@ -2391,7 +2501,7 @@
     "resonance_cost": 40,
     "resource_cost": 0,
     "self_stat_mods": [],
-    "sfx": "physical",
+    "sfx": "art_bow",
     "slot": "art",
     "status_effects": [
       {

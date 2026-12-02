@@ -755,6 +755,14 @@ def validate_build(where: str, build: dict) -> None:
     equipment = build.get("equipment", "")
     if equipment and equipment not in _equipment():
         raise DataValidationError(f"{where}: unknown equipment '{equipment}'.")
+    gauge = build.get("resonance_gain")
+    if gauge is not None:
+        if build.get("crest_id"):
+            raise DataValidationError(f"{where}: resonance_gain is for Crestless builds; a Crest sets its own gains.")
+        if not isinstance(gauge, dict) or not gauge or any(
+            e not in RESONANCE_EVENTS or not isinstance(v, int) or v <= 0 for e, v in gauge.items()
+        ):
+            raise DataValidationError(f"{where}: resonance_gain maps Resonance events {RESONANCE_EVENTS} to positive integers.")
     passives = build.get("passives", [])
     if not isinstance(passives, list) or any(p not in _passives() for p in passives):
         raise DataValidationError(f"{where}: passives must be a list of known passive ids.")

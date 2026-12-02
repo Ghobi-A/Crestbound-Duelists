@@ -245,6 +245,9 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 					_ground_ring(marked.home_position, accent, contact, 15.0, marked.z_index - 1)
 	if attacker != null and str(move.get("slot", "")) == "art":
 		_art_flourish(actor, attacker, defender, victims, move, contact)
+		# A boss Art keeps its own spell staging under the banner.
+		if str(move.get("class_id", "")) == "enemy" and impact_kind == "magic":
+			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	elif attacker != null and impact_kind == "magic":
 		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	var own_sfx := str(move.get("sfx", ""))
@@ -549,6 +552,9 @@ func _art_flourish(actor: BattleUnit, attacker: DuelistSprite, defender: Duelist
 			SpellFx.ward(stage, attacker.home_position, contact + 0.35)
 			get_tree().create_timer(contact * 0.5).timeout.connect(func() -> void:
 				if is_instance_valid(stage): SpellFx.ward(stage, attacker.home_position + Vector2(0, -4), contact * 0.6))
+			if defender != null:
+				get_tree().create_timer(contact).timeout.connect(func() -> void:
+					if is_instance_valid(stage): SpellFx.burst(stage, defender.effect_origin(), palette_accent(actor)))
 		"undercut_sweep":
 			if defender != null:
 				get_tree().create_timer(contact).timeout.connect(func() -> void:

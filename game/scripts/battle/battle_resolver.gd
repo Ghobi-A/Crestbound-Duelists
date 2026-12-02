@@ -602,10 +602,14 @@ func _apply_interception(actor: BattleUnit, target: BattleUnit, events: Array) -
 # ── Resonance and phases ─────────────────────────────────────────────
 
 func _gain_for(unit: BattleUnit, event_name: String) -> int:
-	var gains: Dictionary = unit.crest_record.get("resonance_gain", {})
-	var amount: Variant = gains.get(event_name, null)
-	if amount == null:
-		amount = game_data.config_dict("generic_resonance").get(event_name, null)
+	var amount: Variant = null
+	if unit.crest_record.is_empty():
+		# A Crestless gauge fills only on the events its build names.
+		amount = unit.resonance_gain.get(event_name, null)
+	else:
+		amount = (unit.crest_record.get("resonance_gain", {}) as Dictionary).get(event_name, null)
+		if amount == null:
+			amount = game_data.config_dict("generic_resonance").get(event_name, null)
 	if amount == null:
 		return 0
 	var bonus := 0

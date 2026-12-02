@@ -33,6 +33,8 @@ var phase_index := 0
 var rotation: Array = []
 var rotation_index := 0
 var forced_move := ""
+## A Crestless boss's own gauge: Resonance per event (hit_landed, damage_taken ...).
+var resonance_gain: Dictionary = {}
 
 var max_hp := 1
 var hp := 1
@@ -88,6 +90,8 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 	unit.class_record = game_data.get_class_record(unit.class_id) if unit.class_id != "" else {}
 	if unit.crest_id != "":
 		unit.crest_record = game_data.get_crest(unit.crest_id)
+	if unit.crest_record.is_empty() and build.get("resonance_gain", {}) is Dictionary:
+		unit.resonance_gain = (build.get("resonance_gain", {}) as Dictionary).duplicate()
 	if unit.entity_id != "":
 		unit.entity_record = game_data.get_entity(unit.entity_id)
 	if unit.equipment_id != "":
@@ -449,7 +453,7 @@ func entity_passive_type() -> String:
 func add_resonance_amount(amount: int) -> int:
 	## Adds Resonance if this unit bears a Crest that has not yet awakened.
 	## Returns the amount actually gained.
-	if crest_record.is_empty() or awakening_active() or amount <= 0 or has_status("severed"):
+	if (crest_record.is_empty() and resonance_gain.is_empty()) or awakening_active() or amount <= 0 or has_status("severed"):
 		return 0
 	var before := resonance
 	resonance = clampi(resonance + amount, 0, 100)

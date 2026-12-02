@@ -87,7 +87,8 @@
           "greymaw_frenzy",
           "greymaw_rend",
           "greymaw_pounce",
-          "greymaw_howl"
+          "greymaw_howl",
+          "greymaw_old_blood"
         ],
         "name": "Enraged",
         "rotation": [
@@ -108,9 +109,13 @@
       }
     ],
     "position": "front",
+    "resonance_gain": {
+      "damage_taken": 10,
+      "hit_landed": 12
+    },
     "sprite_key": "greymaw",
     "stat_scale": {
-      "atk": 1.04,
+      "atk": 1.08,
       "def": 1.05,
       "hp": 2.3
     }
@@ -392,7 +397,8 @@
         "move_ids": [
           "choir_toll",
           "choir_collapse",
-          "choir_requiem"
+          "choir_requiem",
+          "choir_final_verse"
         ],
         "name": "Collapse",
         "rotation": [
@@ -413,9 +419,13 @@
       }
     ],
     "position": "front",
+    "resonance_gain": {
+      "damage_taken": 5,
+      "hit_landed": 6
+    },
     "sprite_key": "sealed_choir",
     "stat_scale": {
-      "hp": 5.8,
+      "hp": 6.0,
       "mag": 1.8,
       "res": 1.1
     }
@@ -441,7 +451,8 @@
         "move_ids": [
           "rejected_dead_grasp",
           "rejected_residual",
-          "rejected_false_stillness"
+          "rejected_false_stillness",
+          "rejected_unmaking"
         ],
         "name": "The Buried",
         "rotation": [
@@ -472,7 +483,8 @@
           "rejected_rejection",
           "rejected_residual",
           "rejected_dead_grasp",
-          "rejected_false_stillness"
+          "rejected_false_stillness",
+          "rejected_unmaking"
         ],
         "name": "The Rejection",
         "rotation": [
@@ -513,7 +525,8 @@
           "rejected_forsaken_will",
           "rejected_dead_grasp",
           "rejected_residual",
-          "rejected_false_stillness"
+          "rejected_false_stillness",
+          "rejected_unmaking"
         ],
         "name": "Forsaken",
         "rotation": [
@@ -534,11 +547,15 @@
       }
     ],
     "position": "front",
+    "resonance_gain": {
+      "damage_taken": 5,
+      "hit_landed": 6
+    },
     "sprite_key": "the_rejected",
     "stat_scale": {
       "atk": 0.95,
       "def": 1.15,
-      "hp": 3.4,
+      "hp": 3.2,
       "mag": 1.2,
       "res": 1.1,
       "spd": 0.8

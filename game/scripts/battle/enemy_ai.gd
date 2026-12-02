@@ -23,7 +23,14 @@ static func choose_action(unit: BattleUnit, resolver: BattleResolver, runtime: E
 		return {"actor": unit, "kind": "awaken", "move": {}, "target": null}
 
 	var candidates: Array = unit.moves.filter(func(m): return unit.is_move_available(m))
-	if unit.forced_move != "":
+	# A Crestless boss spends a full gauge at once: an affordable Resonance Art
+	# pre-empts the rotation (which does not advance) but never an entry move.
+	var arts: Array = []
+	if not unit.resonance_gain.is_empty():
+		arts = candidates.filter(func(m): return int(m.get("resonance_cost", 0)) > 0)
+	if not arts.is_empty() and unit.forced_move == "":
+		candidates = arts
+	elif unit.forced_move != "":
 		var wanted := unit.forced_move
 		var forced := candidates.filter(func(m): return unit.move_id_of(m) == wanted)
 		unit.forced_move = ""

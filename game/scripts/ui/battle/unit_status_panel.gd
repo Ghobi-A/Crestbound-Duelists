@@ -139,7 +139,7 @@ func _draw() -> void:
 	if UiStyle.text_width(health, value_size) + 10 <= column:
 		UiStyle.draw_text(self, Vector2(x, 19), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 	UiStyle.draw_text(self, Vector2(x, 19), health, value_size, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
-	var has_resonance := not unit.crest_record.is_empty()
+	var has_resonance := not unit.crest_record.is_empty() or not unit.resonance_gain.is_empty()
 	var bar := Rect2(x, 20.5, column, 3.5 if wide else 2.5)
 	if unit.hp_hidden:
 		draw_rect(bar, Color("313144"))

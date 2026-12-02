@@ -85,10 +85,13 @@ cast:
   - id: greymaw
     name: Old Greymaw
     class_id: assassin
-    # Re-tuned for Brace's half-damage guard (Pounce braced lands at a quarter).
-    stat_scale: {hp: 2.3, atk: 1.04, def: 1.05}
+    # Re-tuned for Brace's half-damage guard (Pounce braced lands at a quarter)
+    # and for the turn Old Blood spends on its buff.
+    stat_scale: {hp: 2.3, atk: 1.08, def: 1.05}
     position: front
     sprite_key: greymaw
+    # Crestless gauge: Old Blood answers once it is full (Enraged only).
+    resonance_gain: {hit_landed: 12, damage_taken: 10}
     phases:
       - name: Stalking
         move_ids: [greymaw_lunge, greymaw_feint, greymaw_rend, greymaw_pounce]
@@ -101,7 +104,7 @@ cast:
       - name: Enraged
         trigger: {type: hp_below, threshold: 0.4}
         banner: OLD GREYMAW IS ENRAGED
-        move_ids: [greymaw_frenzy, greymaw_rend, greymaw_pounce, greymaw_howl]
+        move_ids: [greymaw_frenzy, greymaw_rend, greymaw_pounce, greymaw_howl, greymaw_old_blood]
         entry_move: greymaw_howl
         affinity: {weak: [edge], resist: [impact]}
         rotation:
@@ -144,9 +147,11 @@ cast:
     name: The Sealed Choir
     class_id: neutral
     # Re-tuned for Brace's half-damage guard (Requiem braced lands at a quarter).
-    stat_scale: {hp: 5.8, mag: 1.8, res: 1.1}
+    stat_scale: {hp: 6.0, mag: 1.8, res: 1.1}
     position: front
     sprite_key: sealed_choir
+    # Crestless gauge: the Final Verse answers once it is full (Collapse only).
+    resonance_gain: {hit_landed: 6, damage_taken: 5}
     phases:
       - name: Ward
         move_ids: [choir_toll, choir_dirge, choir_requiem]
@@ -176,7 +181,7 @@ cast:
       - name: Collapse
         trigger: {type: hp_below, threshold: 0.33}
         banner: THE SEAL IS COLLAPSING
-        move_ids: [choir_toll, choir_collapse, choir_requiem]
+        move_ids: [choir_toll, choir_collapse, choir_requiem, choir_final_verse]
         entry_statuses: [{status: exposed, duration: 1}]
         affinity: {weak: [arcane, edge, impact], resist: []}
         rotation:
@@ -188,14 +193,16 @@ cast:
     name: The Rejected
     class_id: neutral
     # Re-tuned for Brace's half-damage guard (its telegraphs brace to a quarter).
-    stat_scale: {hp: 3.4, atk: 0.95, def: 1.15, mag: 1.2, res: 1.1, spd: 0.8}
+    stat_scale: {hp: 3.2, atk: 0.95, def: 1.15, mag: 1.2, res: 1.1, spd: 0.8}
     position: front
     sprite_key: the_rejected
     tags: [boss, hidden]
+    # Crestless gauge: Unmaking answers whenever it is full, in every phase.
+    resonance_gain: {hit_landed: 6, damage_taken: 5}
     passives: [unnatural_persistence]
     phases:
       - name: The Buried
-        move_ids: [rejected_dead_grasp, rejected_residual, rejected_false_stillness]
+        move_ids: [rejected_dead_grasp, rejected_residual, rejected_false_stillness, rejected_unmaking]
         ai_profile: boss
         affinity: {weak: [edge], resist: [impact]}
         rotation:
@@ -205,7 +212,7 @@ cast:
       - name: The Rejection
         trigger: {type: hp_below, threshold: 0.55}
         banner: IT REJECTS YOU
-        move_ids: [rejected_severance, rejected_rejection, rejected_residual, rejected_dead_grasp, rejected_false_stillness]
+        move_ids: [rejected_severance, rejected_rejection, rejected_residual, rejected_dead_grasp, rejected_false_stillness, rejected_unmaking]
         entry_move: rejected_severance
         affinity: {weak: [arcane], resist: [edge]}
         rotation:
@@ -216,7 +223,7 @@ cast:
       - name: Forsaken
         trigger: {type: hp_below, threshold: 0.2}
         banner: IT WILL NOT STAY DEAD
-        move_ids: [rejected_forsaken_will, rejected_dead_grasp, rejected_residual, rejected_false_stillness]
+        move_ids: [rejected_forsaken_will, rejected_dead_grasp, rejected_residual, rejected_false_stillness, rejected_unmaking]
         entry_move: rejected_forsaken_will
         affinity: {weak: [impact], resist: []}
         rotation:
