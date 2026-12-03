@@ -38,6 +38,13 @@ riposte_rounds: 2
 # Rebuke) scales the hits its bearer takes and returns part of each to the
 # attacker. A move's `lifesteal` heals the attacker by that share of the damage.
 evasive_accuracy: 0.75
+
+# Awaken rides on a turn instead of costing one: the Crest awakens, then the
+# chosen action resolves awakened. While Awakened every hit deals
+# awaken_power_bonus more. A Crest bearer holding a full gauge (100) is
+# Resonant: every hit deals resonant_power_bonus more until the gauge is spent.
+awaken_power_bonus: 0.2
+resonant_power_bonus: 0.1
 deflect_damage_taken: 0.6
 deflect_reflect: 0.4
 

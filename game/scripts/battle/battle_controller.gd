@@ -44,6 +44,7 @@ var selection_order: Array = []   # living player units, selection sequence
 var selection_index := 0
 var planned_actions: Array = []
 var pending_move: Dictionary = {}
+var awaken_armed := false   # the unit being commanded Awakens with its action
 var pending_item := ""          # item chosen from the bag, awaiting a target
 var menu_mode := "commands"     # "commands" | "items"
 var stage: Node2D                 # background + unit sprites (shakeable)
@@ -184,6 +185,7 @@ func _start_selection() -> void:
 	selection_order = runtime.living("player")
 	selection_index = 0
 	planned_actions = []
+	awaken_armed = false
 	for unit in runtime.player_units:
 		hud.mark_planned(unit, false)
 	hud.set_phase("ROUND %d — choose actions" % runtime.round_number)
@@ -204,6 +206,7 @@ func _open_menu_for_current() -> void:
 	hud.highlight_unit(unit)
 	menu_mode = "commands"
 	pending_item = ""
+	hud.action_menu.awaken_armed = awaken_armed
 	hud.show_menu(unit, runtime.can_flee(), available_inventory())
 	if sprites.has(unit):
 		sprites[unit].set_highlighted("selected")
@@ -251,6 +254,9 @@ func _apply_target_dim() -> void:
 
 
 func _commit_action(action: Dictionary) -> void:
+	if awaken_armed:
+		action["awaken"] = true
+		awaken_armed = false
 	planned_actions.append(action)
 	hud.mark_planned(action.actor, true)
 	hud.hide_menu()
@@ -279,6 +285,7 @@ func _reopen_last_selection() -> void:
 		return
 	var last: Dictionary = planned_actions.pop_back()
 	hud.mark_planned(last.actor, false)
+	awaken_armed = bool(last.get("awaken", false))
 	selection_index = maxi(0, selection_index - 1)
 	_open_menu_for_current()
 
@@ -328,7 +335,11 @@ func _menu_input(event: InputEvent) -> void:
 			_commit_action({"actor": unit, "kind": "brace", "move": {}, "target": null})
 			return
 		if entry.kind == "awaken":
-			_commit_action({"actor": unit, "kind": "awaken", "move": {}, "target": null})
+			# Awaken is free: arm it, then the unit still picks its action.
+			awaken_armed = not awaken_armed
+			var keep := hud.action_menu.cursor
+			_open_menu_for_current()
+			hud.action_menu.move_cursor(keep - hud.action_menu.cursor)
 			return
 		if entry.kind == "items":
 			menu_mode = "items"

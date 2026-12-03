@@ -134,6 +134,10 @@ func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictio
 			multiplier += float(passive.get("amount", 0.0))
 	# Awakening effects.
 	var effect := attacker.awakening_effect()
+	if attacker.awakening_active():
+		multiplier += float(cfg("awaken_power_bonus"))
+	elif attacker.resonant():
+		multiplier += float(cfg("resonant_power_bonus"))
 	if move.get("slot", "") == "gambit" and attacker.awakening_effect_active("empowered_gambit"):
 		multiplier += float(effect.get("power_bonus", 0.0))
 	if attacker.awakening_effect_active("perfect_edge"):
@@ -224,20 +228,21 @@ func execute(action: Dictionary) -> Array:
 	var actor: BattleUnit = action.actor
 	if not actor.is_alive():
 		return []
-	var events: Array = []
+	# Awaken rides on the action: the Crest awakens, then the action resolves.
+	var events: Array = _execute_awaken(actor) if bool(action.get("awaken", false)) and str(action.kind) != "awaken" else []
 	match str(action.kind):
 		"brace":
-			events = _execute_brace(actor)
+			events += _execute_brace(actor)
 		"item":
-			events = _execute_item(actor, action)
+			events += _execute_item(actor, action)
 		"awaken":
-			events = _execute_awaken(actor)
+			events += _execute_awaken(actor)
 		"hold":
-			events = [{"type": "action_start", "actor": actor, "label": "…"}, {"type": "hold", "actor": actor}]
+			events += [{"type": "action_start", "actor": actor, "label": "…"}, {"type": "hold", "actor": actor}]
 		"windup":
-			events = _execute_windup(actor, action)
+			events += _execute_windup(actor, action)
 		_:
-			events = _execute_move(actor, action)
+			events += _execute_move(actor, action)
 	_process_crest_events(events)
 	_check_phases(events)
 	return events

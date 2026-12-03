@@ -378,7 +378,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: warrior, crest_id: crimson_crest, entity_id: iron_tortoise, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.9, atk: 0.85, mag: 0.85}, move_ids: [hilt_strike, rallying_roar, sundering_blow, bulwark_protocol]}
+      - {name: Avelan Assessor, class_id: warrior, crest_id: crimson_crest, entity_id: iron_tortoise, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.85, atk: 0.8, mag: 0.85}, move_ids: [hilt_strike, rallying_roar, sundering_blow, bulwark_protocol]}
     retry: true
     rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -395,7 +395,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.82, atk: 0.8, mag: 0.8}, move_ids: [guard_strike, shield_toss, earthbreaker, prism_severance]}
+      - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.9, atk: 0.85, mag: 0.85}, move_ids: [guard_strike, shield_toss, earthbreaker, prism_severance]}
     retry: true
     rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -429,7 +429,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: sorcerer, crest_id: eclipse_crest, entity_id: storm_lion, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.66, atk: 0.7, mag: 0.62}, move_ids: [shadow_lash, withering_curse, null_burst, lionfall_verdict]}
+      - {name: Avelan Assessor, class_id: sorcerer, crest_id: eclipse_crest, entity_id: storm_lion, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.72, atk: 0.72, mag: 0.66}, move_ids: [shadow_lash, withering_curse, null_burst, lionfall_verdict]}
     retry: true
     rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -463,7 +463,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: neutral, crest_id: verdant_crest, entity_id: ash_seraph, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.88, atk: 0.85, mag: 0.85}, move_ids: [steady_palm, mirror_stance, turning_point]}
+      - {name: Avelan Assessor, class_id: neutral, crest_id: verdant_crest, entity_id: ash_seraph, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.8, atk: 0.78, mag: 0.78}, move_ids: [steady_palm, mirror_stance, turning_point]}
     retry: true
     rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""

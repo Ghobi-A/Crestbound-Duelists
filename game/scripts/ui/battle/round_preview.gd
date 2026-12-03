@@ -101,6 +101,8 @@ func _draw() -> void:
 				move_name = "Awaken"
 			"item":
 				move_name = str(GameData.get_item(str(action.get("item_id", ""))).get("name", "Item"))
+		if bool(action.get("awaken", false)):
+			move_name = "Awaken + " + move_name
 		UiStyle.draw_text(self, Vector2(TEXT_X, top + 5.2), move_name, 5, UiStyle.GOLD_BRIGHT, text_width, HORIZONTAL_ALIGNMENT_RIGHT)
 		if not ["brace", "awaken"].has(str(action.kind)) and action.target != null:
 			UiStyle.draw_pointer(self, Vector2(TEXT_X + 3.5, top + 9.8), PlaceholderPalette.SPECTRAL_VIOLET, 1.8)

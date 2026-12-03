@@ -221,6 +221,10 @@ class Unit:
         return (self.cooldown_of(move) <= 0 and not self.is_move_blocked_by_hex(move)
                 and self.resonance >= self.resonance_cost_of(move))
 
+    def resonant(self) -> bool:
+        """A Crest bearer holding a full gauge: every hit lands harder."""
+        return bool(self.crest) and self.resonance >= 100
+
     def awakening_active(self) -> bool:
         return self.awakened and self.awakening_rounds_left > 0
 
@@ -649,6 +653,10 @@ class Battle:
             if previous_move_id != "" and previous_move_id != move_id:
                 multiplier += float(passive.get("amount", 0.0))
         effect = attacker.awakening_effect()
+        if attacker.awakening_active():
+            multiplier += float(self.data.cfg("awaken_power_bonus"))
+        elif attacker.resonant():
+            multiplier += float(self.data.cfg("resonant_power_bonus"))
         if move.get("slot", "") == "gambit" and attacker.awakening_effect_active("empowered_gambit"):
             multiplier += float(effect.get("power_bonus", 0.0))
         if attacker.awakening_effect_active("perfect_edge"):
@@ -751,18 +759,20 @@ class Battle:
         if not actor.is_alive():
             return []
         kind = action["kind"]
+        # Awaken rides on the action: the Crest awakens, then the action resolves.
+        events = self._execute_awaken(actor) if action.get("awaken") and kind != "awaken" else []
         if kind == "brace":
-            events = self._execute_brace(actor)
+            events += self._execute_brace(actor)
         elif kind == "item":
-            events = self._execute_item(actor, action)
+            events += self._execute_item(actor, action)
         elif kind == "awaken":
-            events = self._execute_awaken(actor)
+            events += self._execute_awaken(actor)
         elif kind == "hold":
-            events = [{"type": "action_start", "actor": actor, "label": "…"}, {"type": "hold", "actor": actor}]
+            events += [{"type": "action_start", "actor": actor, "label": "…"}, {"type": "hold", "actor": actor}]
         elif kind == "windup":
-            events = self._execute_windup(actor, action)
+            events += self._execute_windup(actor, action)
         else:
-            events = self._execute_move(actor, action)
+            events += self._execute_move(actor, action)
         self._process_crest_events(events)
         self._check_phases(events)
         return events
@@ -1198,13 +1208,18 @@ def _score(unit: Unit, move: dict, target: Unit, battle: Battle, profile: dict) 
 
 def choose_action(unit: Unit, battle: Battle) -> dict:
     """One enemy's action for this round. Mirrors EnemyAI.choose_action."""
+    action = _choose_enemy_action(unit, battle)
+    if unit.awakening_ready() and int(_profile(battle, unit.ai_profile).get("awaken", 1)) > 0:
+        action["awaken"] = True
+    return action
+
+
+def _choose_enemy_action(unit: Unit, battle: Battle) -> dict:
     if unit.pending is not None:
         if unit.pending["due_round"] <= battle.round_number:
             return {"actor": unit, "kind": "move", "move": unit.pending["move"], "target": unit.pending["target"], "release": True}
         return {"actor": unit, "kind": "hold", "move": {}, "target": None}
     profile = _profile(battle, unit.ai_profile)
-    if unit.awakening_ready() and int(profile.get("awaken", 1)) > 0:
-        return {"actor": unit, "kind": "awaken", "move": {}, "target": None}
 
     candidates = [m for m in unit.moves if unit.is_move_available(m)]
     # A Crestless boss spends a full gauge at once: an affordable Resonance Art
@@ -1367,10 +1382,15 @@ def greedy_policy(unit: Unit, battle: Battle) -> dict:
 def tactical_policy(unit: Unit, battle: Battle) -> dict:
     """A competent player: awaken when ready, Brace into telegraphs, heal
     when low, play weaknesses, finish wounded foes, set up when safe."""
+    action = _tactical_action(unit, battle)
+    if unit.awakening_ready():
+        action["awaken"] = True
+    return action
+
+
+def _tactical_action(unit: Unit, battle: Battle) -> dict:
     enemies = battle.living(Battle.opposing(unit.team))
     allies = battle.living(unit.team)
-    if unit.awakening_ready():
-        return _action(unit, "awaken")
     if threatened_by_telegraph(unit, battle):
         return _action(unit, "brace")
     fallen = [a for a in battle.player_units if not a.is_alive() and "protected" not in a.tags] if unit.team == "player" else []
@@ -1435,9 +1455,10 @@ def random_policy_factory(seed: int) -> PlayerPolicy:
             else:
                 for target in battle.living(Battle.opposing(unit.team)):
                     options.append(_action(unit, "move", move, target))
-        if unit.awakening_ready():
-            options.append(_action(unit, "awaken"))
-        return options[rng.randrange(len(options))]
+        action = options[rng.randrange(len(options))]
+        if unit.awakening_ready() and rng.random() < 0.5:
+            action["awaken"] = True
+        return action
 
     return policy
 
@@ -1451,6 +1472,8 @@ def command_of(action: dict) -> dict:
         command["target"] = action["target"].ref
     if action.get("item_id"):
         command["item_id"] = action["item_id"]
+    if action.get("awaken"):
+        command["awaken"] = True
     return command
 
 
@@ -1463,7 +1486,8 @@ def action_of(command: dict, unit: Unit, battle: Battle) -> dict:
         return None
     move = next((m for m in unit.moves if Unit.move_id_of(m) == command.get("move")), {}) if command.get("move") else {}
     return _action(unit, command["kind"], move, find(command["target"]) if command.get("target") else None,
-                   **({"item_id": command["item_id"]} if command.get("item_id") else {}))
+                   **({"item_id": command["item_id"]} if command.get("item_id") else {}),
+                   **({"awaken": True} if command.get("awaken") else {}))
 
 
 def setup_policy(unit: Unit, battle: Battle) -> dict:
@@ -1472,7 +1496,7 @@ def setup_policy(unit: Unit, battle: Battle) -> dict:
     if not any(m["amount"] > 0 for m in unit.stat_mods) and not unit.has_status("hexed"):
         for move in unit.moves:
             if move.get("target_rule") == "self" and unit.is_move_available(move):
-                return _action(unit, "move", move, unit)
+                return _action(unit, "move", move, unit, **({"awaken": True} if unit.awakening_ready() else {}))
     return tactical_policy(unit, battle)
 
 

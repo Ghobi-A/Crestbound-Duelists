@@ -425,8 +425,8 @@
     },
     "sprite_key": "sealed_choir",
     "stat_scale": {
-      "hp": 6.0,
-      "mag": 1.8,
+      "hp": 7.4,
+      "mag": 2.1,
       "res": 1.1
     }
   },
@@ -553,9 +553,9 @@
     },
     "sprite_key": "the_rejected",
     "stat_scale": {
-      "atk": 0.95,
+      "atk": 1.05,
       "def": 1.15,
-      "hp": 3.2,
+      "hp": 3.85,
       "mag": 1.2,
       "res": 1.1,
       "spd": 0.8

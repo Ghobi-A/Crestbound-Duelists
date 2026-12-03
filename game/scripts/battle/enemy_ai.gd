@@ -14,13 +14,18 @@ static func profile(unit: BattleUnit, game_data: Node) -> Dictionary:
 
 
 static func choose_action(unit: BattleUnit, resolver: BattleResolver, runtime: EncounterRuntime) -> Dictionary:
+	var action := _choose(unit, resolver, runtime)
+	if unit.awakening_ready() and int(profile(unit, resolver.game_data).get("awaken", 1)) > 0:
+		action["awaken"] = true
+	return action
+
+
+static func _choose(unit: BattleUnit, resolver: BattleResolver, runtime: EncounterRuntime) -> Dictionary:
 	if not unit.pending.is_empty():
 		if int(unit.pending.due_round) <= runtime.round_number:
 			return {"actor": unit, "kind": "move", "move": unit.pending.move, "target": unit.pending.target, "release": true}
 		return {"actor": unit, "kind": "hold", "move": {}, "target": null}
 	var weights := profile(unit, resolver.game_data)
-	if unit.awakening_ready() and int(weights.get("awaken", 1)) > 0:
-		return {"actor": unit, "kind": "awaken", "move": {}, "target": null}
 
 	var candidates: Array = unit.moves.filter(func(m): return unit.is_move_available(m))
 	# A Crestless boss spends a full gauge at once: an affordable Resonance Art

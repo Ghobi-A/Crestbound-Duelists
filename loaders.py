@@ -9,7 +9,7 @@ Public API:
     load_classes() / load_moves() / load_combat_config()
     load_crests() / load_entities() / load_terrain()
     load_battle_objectives() / load_characters() / load_locations()
-    load_items() / load_starting_inventory() / load_equipment() / load_passives() / load_cast() / load_quests()
+    load_items() / load_starting_inventory() / load_quick_battle_inventory() / load_equipment() / load_passives() / load_cast() / load_quests()
     create_unit_from_data(class_id, name=None)
 
 All loaders cache parsed data. Functions returning raw records hand out
@@ -152,6 +152,8 @@ _PARTY_NUMBER_KEYS = (
     "evasive_accuracy",
     "deflect_damage_taken",
     "deflect_reflect",
+    "awaken_power_bonus",
+    "resonant_power_bonus",
 )
 _PARTY_MAPPING_KEYS = ("generic_resonance", "statuses", "ai_profiles")
 
@@ -827,14 +829,23 @@ def load_items() -> dict[str, dict]:
 
 def load_starting_inventory() -> dict[str, int]:
     """Items Kai carries at the start of a new story: {item id: count}."""
+    return _inventory_section("starting_inventory")
+
+
+def load_quick_battle_inventory() -> dict[str, int]:
+    """Items every Quick Battle starts with: {item id: count}."""
+    return _inventory_section("quick_battle_inventory")
+
+
+def _inventory_section(key: str) -> dict[str, int]:
     raw = _read_yaml("items.yaml")
-    inventory = raw.get("starting_inventory", {}) if isinstance(raw, dict) else {}
+    inventory = raw.get(key, {}) if isinstance(raw, dict) else {}
     if not isinstance(inventory, dict):
-        raise DataValidationError("items.yaml: starting_inventory must map item ids to counts.")
+        raise DataValidationError(f"items.yaml: {key} must map item ids to counts.")
     items = _items()
     for item_id, count in inventory.items():
         if item_id not in items or not isinstance(count, int) or count < 1:
-            raise DataValidationError(f"items.yaml: starting_inventory '{item_id}' must be a known item with a positive count.")
+            raise DataValidationError(f"items.yaml: {key} '{item_id}' must be a known item with a positive count.")
     return dict(inventory)
 
 

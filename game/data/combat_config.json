@@ -71,6 +71,7 @@
       "target_protected": 5
     }
   },
+  "awaken_power_bonus": 0.2,
   "back_row_melee_multiplier": 0.75,
   "brace_damage_multiplier": 0.5,
   "brace_multiplier": 1.15,
@@ -88,6 +89,7 @@
   "melee_range": 1,
   "priority_bonus": 10000,
   "resist_multiplier": 0.75,
+  "resonant_power_bonus": 0.1,
   "riposte_damage_bonus": 0.25,
   "riposte_resonance": 10,
   "riposte_rounds": 2,

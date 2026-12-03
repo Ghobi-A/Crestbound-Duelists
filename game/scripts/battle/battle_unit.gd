@@ -257,6 +257,11 @@ func is_move_available(move: Dictionary) -> bool:
 	return cooldown_of(move) <= 0 and not is_move_blocked_by_hex(move) and resonance >= resonance_cost_of(move)
 
 
+func resonant() -> bool:
+	## A Crest bearer holding a full gauge: every hit lands harder.
+	return not crest_record.is_empty() and resonance >= 100
+
+
 func awakening_active() -> bool:
 	return awakened and awakening_rounds_left > 0
 

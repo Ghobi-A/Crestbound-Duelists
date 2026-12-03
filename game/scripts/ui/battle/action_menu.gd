@@ -16,6 +16,7 @@ const TOUCH_ROW_PITCH := 11.0
 const DETAIL_TOP := 6.0      # divider to the selected command's title
 const STAT_ROW := 8.0
 
+var awaken_armed := false   # Awaken rides on this unit's chosen action
 var entries: Array = []   # {label, kind, move, enabled, note, description}
 var cursor := 0
 var _heading := ""
@@ -66,8 +67,10 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 		var rejected := unit.has_status("rejected")
 		entries.append({
 			"label": "Awaken", "kind": "awaken", "move": {}, "enabled": ready,
-			"note": "REJECTED" if rejected else ("READY" if ready else "%d%%" % unit.resonance),
-			"description": "Rejected blocks Awakening until it wears off." if rejected else (CrestRuntime.ready_hint(unit) if ready else CrestRuntime.progress_text(unit)),
+			"note": "REJECTED" if rejected else ("ON" if awaken_armed and ready else ("READY" if ready else "%d%%" % unit.resonance)),
+			"description": "Rejected blocks Awakening until it wears off." if rejected else (
+				"Awakening with this turn's action: now choose a move. Press again to cancel." if awaken_armed and ready else (
+				"Free action: Awaken, then still choose this turn's move. Awakened, every hit is stronger." if ready else CrestRuntime.progress_text(unit))),
 		})
 	entries.append({
 		"label": "Brace", "kind": "brace", "move": {}, "enabled": true, "note": "",

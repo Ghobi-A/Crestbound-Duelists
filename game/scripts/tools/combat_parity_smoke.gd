@@ -63,6 +63,8 @@ func action_of(command: Dictionary, unit: BattleUnit, runtime: EncounterRuntime)
 	var action := {"actor": unit, "kind": str(command.kind), "move": move, "target": target}
 	if command.has("item_id"):
 		action["item_id"] = str(command.item_id)
+	if bool(command.get("awaken", false)):
+		action["awaken"] = true
 	return action
 
 
