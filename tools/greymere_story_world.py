@@ -42,6 +42,7 @@ def add_story(locations):
         "props": [prop("tree", x, 2) for x in [1, 6, 14, 19]] + [prop("lamp", 10, 3)],
     }
     town["spawn_points"]["civara_road"] = spawn(17, 8, (0, 1))
+    town["spawn_points"]["fountain"] = spawn(22, 25, (0, -1))
     # The south road stays shut until Danfor's lesson (flag set by start_story).
     for exit in town["exits"]:
         exit["show_if"] = ["!south_road_closed"]
@@ -79,8 +80,17 @@ def add_story(locations):
          "text": "The north arch. Past it, the ridge path climbs to the old ruins. Nobody goes up there, which is mostly why Joey does."},
         {"tile": [17, 5], "verb": "Descend", "show_if": ["stage>=incident", "stage<aftermath"], "dialogue": "court_descend"},
         {"tile": [17, 5], "verb": "Travel", "show_if": ["stage>=civara"], "dialogue": "travel_to_civara"},
-        {"tile": [22, 24], "verb": "Drink", "show_if": ["stage>=abnormal", "stage<aftermath"],
-         "text": "The spring water tastes of iron this week. Everyone has noticed. Nobody has said so to Silas."},
+        # The town spring is a rest point at every stage (it heals, saves and
+        # becomes the checkpoint); the iron taste is its line that week.
+        {"tile": [22, 24], "verb": "Rest", "kind": "recovery", "spawn": "fountain",
+         "show_if": STORY + ["stage<abnormal"],
+         "text": "You sit on the spring's lip and drink. Cold, clean, and the ache goes out of you."},
+        {"tile": [22, 24], "verb": "Rest", "kind": "recovery", "spawn": "fountain",
+         "show_if": ["stage>=abnormal", "stage<aftermath"],
+         "text": "The spring water tastes of iron this week. Everyone has noticed. Nobody has said so to Silas. It still does you good."},
+        {"tile": [22, 24], "verb": "Rest", "kind": "recovery", "spawn": "fountain",
+         "show_if": ["stage>=aftermath"],
+         "text": "The spring runs clear again. You drink, and rest a while."},
     ]
     town["triggers"] = [
         {"id": "after_spar", "dialogue": "after_spar", "show_if": ["greymere_spar_danfor_won"]},

@@ -56,6 +56,12 @@ var _epilogue_played := false   # an encounter's `epilogue_dialogue` runs once, 
 
 func _ready() -> void:
 	runtime = EncounterRuntime.start(GameState.pending_encounter, GameData, GameState)
+	if GameState.debug_full_resonance:
+		# Playtest debug menu: the party opens with a full gauge (this battle only).
+		GameState.debug_full_resonance = false
+		for unit in runtime.player_units:
+			if not unit.crest_record.is_empty():
+				unit.resonance = 100
 	GameState.snapshot_for_retry()
 	resolver = BattleResolver.new(runtime, GameData)
 	var framing := Node2D.new()

@@ -698,7 +698,7 @@ def _encounters() -> dict[str, dict]:
 
 
 def validate_reward(where: str, reward: Any) -> None:
-    """Rewards: {crowns, items: {id: count}, equipment: [ids], unlocks: [move ids], flags, once}."""
+    """Rewards: {crowns, items: {id: count}, equipment: [ids], unlocks: [move ids], flags, once, recover}."""
     if not isinstance(reward, dict):
         raise DataValidationError(f"{where}: rewards must be a mapping.")
     if not isinstance(reward.get("crowns", 0), int) or reward.get("crowns", 0) < 0:
@@ -715,6 +715,8 @@ def validate_reward(where: str, reward: Any) -> None:
     for passive_id in reward.get("passives", []):
         if passive_id not in _passives():
             raise DataValidationError(f"{where}: reward passive '{passive_id}' is unknown.")
+    if not isinstance(reward.get("recover", False), bool):
+        raise DataValidationError(f"{where}: reward recover must be a boolean (a full party recovery on victory).")
     if not isinstance(reward.get("flags", []), list) or not isinstance(reward.get("once", True), bool):
         raise DataValidationError(f"{where}: reward flags must be a list and once a boolean.")
 

@@ -650,6 +650,16 @@
             0,
             1
           ]
+        },
+        "fountain": {
+          "tile": [
+            22,
+            25
+          ],
+          "facing": [
+            0,
+            -1
+          ]
         }
       },
       "doors": [
@@ -828,12 +838,41 @@
             22,
             24
           ],
-          "verb": "Drink",
+          "verb": "Rest",
+          "kind": "recovery",
+          "spawn": "fountain",
+          "show_if": [
+            "stage>=morning",
+            "stage<abnormal"
+          ],
+          "text": "You sit on the spring's lip and drink. Cold, clean, and the ache goes out of you."
+        },
+        {
+          "tile": [
+            22,
+            24
+          ],
+          "verb": "Rest",
+          "kind": "recovery",
+          "spawn": "fountain",
           "show_if": [
             "stage>=abnormal",
             "stage<aftermath"
           ],
-          "text": "The spring water tastes of iron this week. Everyone has noticed. Nobody has said so to Silas."
+          "text": "The spring water tastes of iron this week. Everyone has noticed. Nobody has said so to Silas. It still does you good."
+        },
+        {
+          "tile": [
+            22,
+            24
+          ],
+          "verb": "Rest",
+          "kind": "recovery",
+          "spawn": "fountain",
+          "show_if": [
+            "stage>=aftermath"
+          ],
+          "text": "The spring runs clear again. You drink, and rest a while."
         }
       ],
       "npcs": [

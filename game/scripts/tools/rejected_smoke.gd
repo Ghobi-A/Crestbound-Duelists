@@ -87,7 +87,7 @@ func check_defeat() -> void:
 func check_victory() -> void:
 	var lines := GameState.grant_encounter_rewards(GameData.get_encounter("the_rejected"))
 	check(GameState.member("kai").get("passives", []).has("defy_rejection"), "victory grants Defy Rejection")
-	check(lines.size() == 1 and str(lines[0]).contains("Defy Rejection"), "the reward line names the forbidden ability: %s" % str(lines))
+	check(lines.any(func(l): return str(l).contains("Defy Rejection")) and lines.has("Party fully restored"), "the reward lines name the forbidden ability and the rest: %s" % str(lines))
 	check(GameState.member_build(GameState.member("kai")).get("passives", []).has("defy_rejection"), "it reaches every later battle")
 	check(not WorldCatalog.present(_route().get("rare_encounter", {})), "the swap is gone for good")
 	check(_grave("open and empty"), "the grave is empty")

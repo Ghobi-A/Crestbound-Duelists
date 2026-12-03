@@ -83,7 +83,8 @@
       "crowns": 30,
       "flags": [
         "civara_assessment_won"
-      ]
+      ],
+      "recover": true
     },
     "victory_dialogue": ""
   },
@@ -128,7 +129,8 @@
       "crowns": 30,
       "flags": [
         "civara_assessment_won"
-      ]
+      ],
+      "recover": true
     },
     "victory_dialogue": ""
   },
@@ -173,7 +175,8 @@
       "crowns": 30,
       "flags": [
         "civara_assessment_won"
-      ]
+      ],
+      "recover": true
     },
     "victory_dialogue": ""
   },
@@ -217,7 +220,8 @@
       "crowns": 30,
       "flags": [
         "civara_assessment_won"
-      ]
+      ],
+      "recover": true
     },
     "victory_dialogue": ""
   },
@@ -262,7 +266,8 @@
       "crowns": 30,
       "flags": [
         "civara_assessment_won"
-      ]
+      ],
+      "recover": true
     },
     "victory_dialogue": ""
   },
@@ -307,7 +312,8 @@
       "crowns": 30,
       "flags": [
         "civara_assessment_won"
-      ]
+      ],
+      "recover": true
     },
     "victory_dialogue": ""
   },
@@ -792,7 +798,8 @@
     "rewards": {
       "flags": [
         "choir_defeated"
-      ]
+      ],
+      "recover": true
     },
     "start_resonance": 40,
     "victory_dialogue": ""
@@ -1042,7 +1049,8 @@
       ],
       "flags": [
         "greymaw_den_won"
-      ]
+      ],
+      "recover": true
     },
     "victory_dialogue": ""
   },
@@ -1559,7 +1567,8 @@
       ],
       "passives": [
         "defy_rejection"
-      ]
+      ],
+      "recover": true
     },
     "silent_result": true,
     "victory_dialogue": ""

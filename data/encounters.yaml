@@ -179,7 +179,7 @@ encounters:
       - {build: greymaw}
     music: greymaw_boss
     retry: true
-    rewards: {crowns: 40, equipment: [greymaw_fang], flags: [greymaw_den_won]}
+    rewards: {crowns: 40, equipment: [greymaw_fang], flags: [greymaw_den_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -341,7 +341,7 @@ encounters:
       - {build: sealed_choir}
     music: choir_boss
     retry: true
-    rewards: {flags: [choir_defeated]}
+    rewards: {flags: [choir_defeated], recover: true}
     return: {location: greymere, spawn: aftermath, flags: [hollow_court_cleared]}
     intro_dialogue: ""
     victory_dialogue: ""
@@ -380,7 +380,7 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: warrior, crest_id: crimson_crest, entity_id: iron_tortoise, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.9, atk: 0.85, mag: 0.85}, move_ids: [hilt_strike, rallying_roar, sundering_blow, bulwark_protocol]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won]}
+    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -397,7 +397,7 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.82, atk: 0.8, mag: 0.8}, move_ids: [guard_strike, shield_toss, earthbreaker, prism_severance]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won]}
+    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -414,7 +414,7 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: mage, crest_id: ember_crest, entity_id: grave_stag, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.68, atk: 0.7, mag: 0.66}, move_ids: [stone_lance, binding_glyph, starfall, procession_of_antlers]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won]}
+    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -431,7 +431,7 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: sorcerer, crest_id: eclipse_crest, entity_id: storm_lion, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.66, atk: 0.7, mag: 0.62}, move_ids: [shadow_lash, withering_curse, null_burst, lionfall_verdict]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won]}
+    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -448,7 +448,7 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: assassin, crest_id: glass_crest, entity_id: mirror_fox, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.8, atk: 0.8, mag: 0.8}, move_ids: [feint_cut, smoke_step, throat_strike]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won]}
+    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -465,7 +465,7 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: neutral, crest_id: verdant_crest, entity_id: ash_seraph, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.88, atk: 0.85, mag: 0.85}, move_ids: [steady_palm, mirror_stance, turning_point]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won]}
+    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -493,7 +493,7 @@ encounters:
     silent_result: true
     retry: false
     defeat_return: {location: route_01, spawn: rejected_grave, flags: [rejected_woke]}
-    rewards: {passives: [defy_rejection], flags: [rejected_defeated]}
+    rewards: {passives: [defy_rejection], flags: [rejected_defeated], recover: true}
     intro_dialogue: ""
     epilogue_dialogue: rejected_last_words
     victory_dialogue: ""

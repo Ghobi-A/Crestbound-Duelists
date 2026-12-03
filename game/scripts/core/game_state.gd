@@ -327,9 +327,34 @@ func set_kai_profile(cast_id: String) -> void:
 			kai.unlocked_moves.append(move_id)
 
 
+var debug_full_resonance := false   # debug menu: the next battle opens with a full gauge
+
+
+static func debug_enabled() -> bool:
+	## The playtest debug menu: a debug build, or the web build opened with
+	## ?debug=1. Never shown on the plain public link.
+	if OS.is_debug_build() and not OS.has_feature("web"):
+		return true
+	if OS.has_feature("web"):
+		return str(JavaScriptBridge.eval("new URLSearchParams(window.location.search).get('debug') === '1' ? 'yes' : 'no'", true)) == "yes"
+	return false
+
+
+func debug_set_class(class_id: String) -> void:
+	## Debug only: Kai takes another class's kit and Crest without touching
+	## story flags (Civara's classification still happens as written).
+	_apply_class(class_id)
+
+
 func stabilise_class(class_id: String) -> void:
 	## Civara: Kai deliberately stabilises one resonance pattern. His class
 	## becomes his build identity; its default kit is equipped.
+	_apply_class(class_id)
+	set_flag("class_" + class_id)
+	set_flag("class_stabilised")
+
+
+func _apply_class(class_id: String) -> void:
 	player_class_id = class_id
 	player_crest_id = DEFAULT_CREST_BY_CLASS.get(class_id, "")
 	var kai := member("kai")
@@ -341,8 +366,6 @@ func stabilise_class(class_id: String) -> void:
 	kai["loadout"] = GameData.get_class_record(class_id).get("move_ids", []).duplicate()
 	kai["unlocked_moves"] = GameData.get_class_record(class_id).get("move_ids", []).duplicate()
 	kai.erase("current_hp")
-	set_flag("class_" + class_id)
-	set_flag("class_stabilised")
 
 
 func unlock_move(member_id: String, move_id: String) -> bool:
@@ -445,6 +468,10 @@ func apply_rewards(reward: Dictionary) -> Array:
 	## Grants crowns, items, charms, move unlocks and flags. Returns the
 	## lines shown to the player.
 	var lines: Array = []
+	if bool(reward.get("recover", false)):
+		# A big fight ends with the party restored (data: rewards.recover).
+		recover_party()
+		lines.append("Party fully restored")
 	if int(reward.get("crowns", 0)) > 0:
 		crowns += int(reward.crowns)
 		lines.append("%d crowns" % int(reward.crowns))
