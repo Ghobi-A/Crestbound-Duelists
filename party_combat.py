@@ -984,7 +984,8 @@ class Battle:
         })
         self._resolve_survival(target, events)
         steal = int(damage * float(move.get("lifesteal", 0.0)))
-        if steal > 0 and actor.is_alive():
+        opening = was_debuffed or target.has_status("exposed")
+        if steal > 0 and actor.is_alive() and (opening or not move.get("lifesteal_requires_opening", False)):
             actor.heal(steal)
             events.append({"type": "lifesteal", "actor": actor, "amount": steal})
         if target.is_alive() and target.has_status("deflecting") and target is not actor:

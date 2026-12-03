@@ -2110,6 +2110,7 @@
     "id": "siphon_edge",
     "is_buff_move": false,
     "lifesteal": 0.5,
+    "lifesteal_requires_opening": true,
     "move_type": "physical",
     "name": "Siphon Edge",
     "power": 28,

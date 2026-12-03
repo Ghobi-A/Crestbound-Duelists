@@ -4415,27 +4415,6 @@
       "move": "cripple",
       "target": "e0"
      }
-    ],
-    [
-     {
-      "kind": "move",
-      "move": "lethal_edge",
-      "target": "e0"
-     }
-    ],
-    [
-     {
-      "kind": "move",
-      "move": "quick_strike",
-      "target": "e0"
-     }
-    ],
-    [
-     {
-      "kind": "move",
-      "move": "lethal_edge",
-      "target": "e0"
-     }
     ]
    ],
    "dice": [
@@ -4480,24 +4459,7 @@
     13363708,
     2550513,
     9232402,
-    1947134,
-    5622097,
-    682666,
-    2631778,
-    5451859,
-    6977885,
-    11866265,
-    14784156,
-    6665086,
-    9086203,
-    7945579,
-    13070515,
-    10153244,
-    1011254,
-    4221510,
-    13743010,
-    4364957,
-    13324591
+    1947134
    ],
    "encounter": {
     "battlefield_effect": {},
@@ -4589,7 +4551,6 @@
     "type=crest|unit=p0|event=low_hp_action|gained=0",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=damage|actor=p0|target=e0|amount=46|ko=0|affinity=|pierced=0|move_name=Siphon Edge",
-    "type=lifesteal|actor=p0|amount=41",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=action_start|actor=e0|target=p0|label=Avalanche",
@@ -4602,6 +4563,7 @@
     "type=crest|unit=e0|event=weakness_hit|gained=0",
     "type=stagger|target=p0|delayed=0",
     "type=action_start|actor=p0|target=e0|label=Lethal Edge",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=crest|unit=p0|event=gambit_used|gained=0",
     "type=damage|actor=p0|target=e0|amount=34|ko=0|affinity=|pierced=0|move_name=Lethal Edge",
@@ -4617,65 +4579,16 @@
     "type=crest|unit=e0|event=weakness_hit|gained=0",
     "type=stagger|target=p0|delayed=0",
     "type=action_start|actor=p0|target=e0|label=Cripple",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=damage|actor=p0|target=e0|amount=12|ko=0|affinity=|pierced=0|move_name=Cripple",
     "type=crest|unit=p0|event=hit_landed|gained=5",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=stat_mod|target=e0|amount=-8|stat=def",
     "type=stat_mod|target=e0|amount=-8|stat=spd",
-    "type=action_start|actor=e0|target=p0|label=Avalanche",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=crest|unit=e0|event=gambit_used|gained=0",
-    "type=damage|actor=e0|target=p0|amount=15|ko=0|affinity=weak|pierced=0|move_name=Avalanche",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=gambit_hit|gained=0",
-    "type=crest|unit=e0|event=weakness_hit|gained=0",
-    "type=stagger|target=p0|delayed=0",
-    "type=action_start|actor=p0|target=e0|label=Lethal Edge",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=crest|unit=p0|event=gambit_used|gained=0",
-    "type=damage|actor=p0|target=e0|amount=26|ko=0|affinity=|pierced=0|move_name=Lethal Edge",
-    "type=crest|unit=p0|event=hit_landed|gained=5",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=gambit_hit|gained=20",
-    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
     "type=action_start|actor=e0|target=p0|label=Shield Bash",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=11|ko=0|affinity=weak|pierced=0|move_name=Shield Bash",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=weakness_hit|gained=0",
-    "type=stagger|target=p0|delayed=0",
-    "type=action_start|actor=p0|target=e0|label=Quick Strike",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=damage|actor=p0|target=e0|amount=17|ko=0|affinity=|pierced=0|move_name=Quick Strike",
-    "type=crest|unit=p0|event=hit_landed|gained=5",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
-    "type=action_start|actor=e0|target=p0|label=Avalanche",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=crest|unit=e0|event=gambit_used|gained=0",
-    "type=damage|actor=e0|target=p0|amount=17|ko=0|affinity=weak|pierced=0|move_name=Avalanche",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=gambit_hit|gained=0",
-    "type=crest|unit=e0|event=weakness_hit|gained=0",
-    "type=stagger|target=p0|delayed=0",
-    "type=action_start|actor=p0|target=e0|label=Lethal Edge",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=crest|unit=p0|event=gambit_used|gained=0",
-    "type=miss|actor=p0|target=e0|move_name=Lethal Edge",
-    "type=action_start|actor=e0|target=p0|label=Shield Bash",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=12|ko=1|affinity=weak|pierced=0|move_name=Shield Bash",
+    "type=damage|actor=e0|target=p0|amount=10|ko=1|affinity=weak|pierced=0|move_name=Shield Bash",
     "type=crest|unit=e0|event=hit_landed|gained=0",
     "type=crest|unit=p0|event=damage_taken|gained=0"
    ],
@@ -4689,7 +4602,7 @@
      "position": "front"
     }
    ],
-   "rounds": 10
+   "rounds": 7
   },
   {
    "commands": [

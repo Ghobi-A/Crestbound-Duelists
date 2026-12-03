@@ -223,6 +223,7 @@ func _open_menu_for_current() -> void:
 	_clear_all_highlights()
 	var unit := _current_unit()
 	hud.highlight_unit(unit)
+	hud.set_message(_incoming_telegraph_hint(unit))
 	menu_mode = "commands"
 	pending_item = ""
 	hud.action_menu.awaken_armed = awaken_armed
@@ -230,6 +231,17 @@ func _open_menu_for_current() -> void:
 	if sprites.has(unit):
 		sprites[unit].set_highlighted("selected")
 	queue_redraw()
+
+
+func _incoming_telegraph_hint(unit: BattleUnit) -> String:
+	for foe in runtime.living("enemy"):
+		var pending: Dictionary = foe.pending
+		if pending.is_empty() or int(pending.due_round) > runtime.round_number:
+			continue
+		var move: Dictionary = pending.move
+		if pending.target == unit or move.get("target_rule", "") == "all_enemies":
+			return "%s lands this round. Brace reduces the hit." % str(move.get("name", "Charged attack"))
+	return ""
 
 
 # ── Target highlighting (presentation only; target_selector.gd,

@@ -67,6 +67,10 @@ def test_siphon_heals_evasive_dodges_and_deflect_returns_damage():
     kai.hp = 40
     events: list = []
     battle._land_hit(kai, foe, _art(kai), "", False, events)
+    assert not any(e["type"] == "lifesteal" for e in events) and kai.hp == 40
+    foe.apply_stat_mod("def", -5, 2)
+    events.clear()
+    battle._land_hit(kai, foe, _art(kai), "", False, events)
     assert any(e["type"] == "lifesteal" for e in events) and kai.hp > 40
     foe.apply_status("deflecting", 2)
     events = []

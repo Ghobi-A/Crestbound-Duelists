@@ -89,3 +89,19 @@ Python regression suite: 572 passed, one failed. The original fixed-seed random-
 The gate’s single victory uses policy seed `49` and combat dice seed `4200133`. Back-row Mage finished round 20 at 1/96 HP after using Defy Rejection. The same seed pair from the front row lost in round 19 with the boss at 1/385 HP. The winning policy chose Brace six times and cast two Fireballs. It consumed no items.
 
 Godot 4.3 verified 216 damage cases and 41 existing replays, plus seven recorded grave fights with matching events, outcome and dice consumption. Story, progression, world, route, shop, presentation, cinematic and Rejected smoke checks passed. Static validation covered 90 scripts, 37 scenes and 117 JSON files. Export regenerated metadata only. The PR snapshot command completed at seed 42 with 1,000 simulations and 250 policy simulations. Desktop and mobile web verifiers passed against a real local release export using Chromium 158. The runs substituted the installed browser executable because Playwright's browser download returned HTTP 403. No deployment was performed.
+
+## Counterplay follow-up
+
+The battle HUD now names the charged attack and says when it will land on the character being commanded. Target selection flags when Armor Break or another guard-breaking move will bypass Brace. Siphon Edge shows whether the selected target qualifies for drain. Targets qualify when Exposed or carrying a negative stat modifier, such as Cripple. This applies to both versions of the Art. The original drain fractions are retained to reward setup without further reducing Assassin's sustain elsewhere.
+
+Paired seed-317 samples, 100 tactical fights per cell, compare the original drain with conditional drain:
+
+| Assassin matchup | Before | After |
+|---|---:|---:|
+| The Rejected, empty bag | 26% | 9% |
+| The Rejected, audit stock | 100% | 98% |
+| The Sealed Choir, empty bag | 81% | 72% |
+| The Sealed Choir, audit stock | 91% | 87% |
+| Civara, empty bag | 50% | 50% |
+
+The change makes Assassin's sustain depend on setup. The capped sample still shows a large inventory effect. Warrior's simulated odds are unchanged by the visual cues. The Choir class spread and Rejected supply sensitivity need further playtesting. The fixed-seed random-play gate still blocks boss tuning.

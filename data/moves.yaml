@@ -1793,6 +1793,7 @@ moves:
     ai_tags: [damage]
     awakened: {power: 32, lifesteal: 0.9}
     lifesteal: 0.5
+    lifesteal_requires_opening: true
 
   - id: wayfarers_bow
     name: Wayfarer's Bow

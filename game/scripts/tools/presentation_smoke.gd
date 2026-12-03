@@ -526,6 +526,8 @@ func check_story_awakening() -> void:
 		check(kai.awakening_active() and kai.is_move_available(art), "Awakening makes the Art free: " + class_id)
 		resolver.dice = BattleDice.replay([0, 0, 0, 0])
 		kai.hp -= 30
+		if class_id == "assassin":
+			enemy.apply_status("exposed", 2)
 		var hp := kai.hp
 		var enemy_hp := enemy.hp
 		var action := {"kind": "move", "actor": kai, "target": enemy, "move": art}

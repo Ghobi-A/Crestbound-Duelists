@@ -236,6 +236,8 @@ def _moves() -> dict[str, dict]:
         steal = record.get("lifesteal", 0)
         if not isinstance(steal, (int, float)) or not 0 <= steal <= 1:
             raise DataValidationError(f"{where}: lifesteal must be a fraction in [0, 1].")
+        if not isinstance(record.get("lifesteal_requires_opening", False), bool):
+            raise DataValidationError(f"{where}: lifesteal_requires_opening must be a boolean.")
         awakened = record.get("awakened", {})
         if not isinstance(awakened, dict) or not set(awakened) <= {"power", "status_effects", "target_rule", "lifesteal"}:
             raise DataValidationError(f"{where}: awakened may override power, status_effects, target_rule or lifesteal.")
