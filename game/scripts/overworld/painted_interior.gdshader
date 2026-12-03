@@ -11,6 +11,8 @@ uniform sampler2D noise_tex : filter_linear, repeat_enable;
 uniform vec4 floor_rect = vec4(2.0, 3.0, 20.0, 12.0);   // x0, y0, x1, y1 in tiles (end exclusive)
 uniform vec4 door_rect = vec4(10.0, 11.0, 12.0, 12.0);
 uniform float wall_rows = 2.0;
+// Court rooms: the warm brick is desaturated toward cold stone (1.0 = as painted).
+uniform float wall_warmth = 1.0;
 
 varying vec2 tile_pos;
 
@@ -50,13 +52,15 @@ void fragment() {
 		float v = (p.y - room.y) / wall_rows;
 		col = texture(wall_tex, vec2(p.x / 4.0, v)).rgb;
 		col *= mix(0.78, 1.12, smoothstep(0.0, 0.7, v));
+		float grey = dot(col, vec3(0.3, 0.55, 0.15));
+		col = mix(vec3(grey * 0.92, grey * 0.98, grey * 1.08), col, wall_warmth);
 		float skirting = smoothstep(0.9, 0.93, v);
 		col = mix(col, texture(floor_tex, p / 2.0).rgb * 0.45, skirting);
 	} else if (inside(p, room)) {
 		// Timber wall caps seen from above, with a lit inner edge.
 		col = texture(floor_tex, p.yx / 2.0).rgb * 0.38;
 		float edge = min(min(abs(p.x - floor_rect.x), abs(p.x - floor_rect.z)), abs(p.y - floor_rect.w));
-		col += vec3(0.16, 0.11, 0.06) * (1.0 - smoothstep(0.0, 0.15, edge));
+		col += vec3(0.16, 0.11, 0.06) * wall_warmth * (1.0 - smoothstep(0.0, 0.15, edge));
 	}
 	COLOR = vec4(col, 1.0);
 }

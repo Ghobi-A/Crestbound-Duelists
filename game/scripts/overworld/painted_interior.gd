@@ -11,7 +11,8 @@ const PASSES := [preload("res://scripts/overworld/painted_interior_shade.gdshade
 const TILE := 16
 const WALL_ROWS := 2
 # Display widths (logical px) of decor, scaled from their source art.
-const WIDTHS := {"window": 20.0, "banner": 11.0, "sconce": 9.0}
+const WIDTHS := {"window": 20.0, "banner": 11.0, "sconce": 9.0,
+	"court_pillar": 30.0, "court_brazier": 9.0, "court_rubble": 18.0, "court_rubble_b": 18.0, "court_stair": 40.0}
 
 const RUGS := {
 	"kai_house": [Vector2(0.51, 0.48), 0.41, Color("9fb2e3")],
@@ -26,6 +27,7 @@ const RUGS := {
 var location_id := ""
 var rows: Array = []
 var props: Array = []
+var exits: Array = []
 var lights: Array = []
 var floor_rect := Rect2i()
 var door_rect := Rect2i()
@@ -41,6 +43,7 @@ func setup(location: Dictionary) -> void:
 	location_id = str(location.id)
 	rows = location.rows
 	props = location.props
+	exits = location.get("exits", [])
 	lights = location.lights
 	floor_rect = _bounds(["w", ":", "~"])
 	door_rect = _bounds([":"])
@@ -57,10 +60,12 @@ func _ready() -> void:
 	room.set_shader_parameter("floor_rect", _vec4(floor_rect))
 	room.set_shader_parameter("door_rect", _vec4(door_rect))
 	room.set_shader_parameter("wall_rows", float(WALL_ROWS))
+	room.set_shader_parameter("wall_warmth", 0.15 if style == "court" else 1.0)
 	material = room
 	if style == "court":
 		modulate = COURT_TINT
 		_build_water()
+		_dress_court()
 		if location_id == "court_chamber":
 			_build_chamber_inlay()
 	else:
@@ -184,6 +189,50 @@ func _dress_back_wall() -> void:
 				sconces.append(Vector2(centre, wall_foot - 19))
 		turn += 1
 		x += 3 if kind == "window" else 2
+
+
+func _dress_court() -> void:
+	## The Hollow Court's ruin dressing: broken pillars and cold braziers along
+	## the back wall, rubble against the walls, and a stair at each exit so no
+	## doorway reads as a black slab. Decor only; collision stays the map's.
+	var used := _wall_columns_in_use()
+	for exit in exits:
+		for tile in exit.get("tiles", []):
+			for dx in range(-2, 3):
+				used[int(tile[0]) + dx] = true
+	var wall_foot := float(floor_rect.position.y * TILE)
+	var x := floor_rect.position.x + 1
+	var turn := 0
+	while x < floor_rect.end.x - 1:
+		if used.has(x) or used.has(x + 1):
+			x += 1
+			continue
+		if turn % 2 == 0:
+			_decor("court_pillar", Vector2((x + 1) * TILE, wall_foot + 12), -13)
+		else:
+			_decor("court_brazier", Vector2((x + 0.5) * TILE, wall_foot - 2), -14)
+			sconces.append(Vector2((x + 0.5) * TILE, wall_foot - 22))
+		turn += 1
+		x += 4
+	# Rubble against the side walls, seeded by the room so it never moves.
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(location_id)
+	for i in 3:
+		var left := i % 2 == 0
+		var row := rng.randi_range(floor_rect.position.y + 3, floor_rect.end.y - 2)
+		var col := floor_rect.position.x if left else floor_rect.end.x - 1
+		var piece := _decor_sprite("court_rubble" if i < 2 else "court_rubble_b", Vector2((col + 0.5) * TILE, (row + 0.6) * TILE), -16)
+		piece.flip_h = not left
+		add_child(piece)
+	for exit in exits:
+		var tiles: Array = exit.get("tiles", [])
+		if tiles.is_empty():
+			continue
+		var direction: Array = exit.get("direction", [0, 0])
+		var foot := Vector2(float(tiles[-1][0]), float(tiles[-1][1]) + 1.0) * TILE
+		var stair := _decor_sprite("court_stair", foot + Vector2(-6.0 * float(direction[0]), 2), -15)
+		stair.flip_h = int(direction[0]) > 0
+		add_child(stair)
 
 
 func _dress_floor() -> void:
