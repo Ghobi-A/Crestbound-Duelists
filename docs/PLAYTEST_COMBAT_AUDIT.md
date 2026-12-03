@@ -86,4 +86,6 @@ godot --headless --path game --script res://scripts/tools/combat_parity_smoke.gd
 
 Python regression suite: 572 passed, one failed. The original fixed-seed random-play test fails on back-row Mage (1/20). The six other tested builds recorded 0/20. Seeds, threshold and boss parameters are preserved. A zero count in 20 fights still permits a Wilson upper bound of 16.1%.
 
+The gate’s single victory uses policy seed `49` and combat dice seed `4200133`. Back-row Mage finished round 20 at 1/96 HP after using Defy Rejection. The same seed pair from the front row lost in round 19 with the boss at 1/385 HP. The winning policy chose Brace six times and cast two Fireballs. It consumed no items.
+
 Godot 4.3 verified 216 damage cases and 41 existing replays, plus seven recorded grave fights with matching events, outcome and dice consumption. Story, progression, world, route, shop, presentation, cinematic and Rejected smoke checks passed. Static validation covered 90 scripts, 37 scenes and 117 JSON files. Export regenerated metadata only. The PR snapshot command completed at seed 42 with 1,000 simulations and 250 policy simulations. Desktop and mobile web verifiers passed against a real local release export using Chromium 158. The runs substituted the installed browser executable because Playwright's browser download returned HTTP 403. No deployment was performed.
