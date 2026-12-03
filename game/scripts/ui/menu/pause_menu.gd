@@ -14,12 +14,33 @@ signal title_requested
 const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 const FILTERS := ["Main", "Side", "Completed"]
 const TABS := ["Party", "Status", "Abilities", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
-const ENTERABLE := ["Abilities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
+const ENTERABLE := ["Abilities", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
+const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
+## The playtest debug tab (GameState.debug_enabled: ?debug=1 on the web).
+## Every row goes through GameState or the normal travel and battle paths.
+const DEBUG_ROWS := [
+	["heal", "Full heal (party)"],
+	["potions", "+3 Potions"],
+	["hi_potion", "+1 Hi-Potion"],
+	["clearwater", "+1 Clearwater"],
+	["class", "Kai's class"],
+	["resonance", "Full Resonance next battle"],
+	["warp:greymere:approach", "Warp: Greymere"],
+	["warp:kai_house:bed", "Warp: Kai's house"],
+	["warp:court_stair:entrance", "Warp: Collapsed Stair"],
+	["warp:court_chamber:entrance", "Warp: Choir chamber"],
+	["warp:route_01:rejected_grave", "Warp: the unmarked grave"],
+	["fight:greymaw_den", "Fight: Old Greymaw"],
+	["fight:court_sealed_choir", "Fight: The Sealed Choir"],
+	["fight:the_rejected", "Fight: The Rejected"],
+]
 const CONTENT := Rect2(86, 20, 226, 136)
 const TAB_TOP := 22.0
 const TAB_PITCH := 12.5
 
 var tab := 0
+var tabs: Array = TABS.duplicate()
+var debug_class := 0
 var in_content := false
 var row := 0
 var member_index := 0
@@ -33,6 +54,8 @@ var _settings: SettingsPanel
 
 func _ready() -> void:
 	layer = 12
+	if GameState.debug_enabled():
+		tabs.append("Debug")
 	_page = Control.new()
 	_page.size = PresentationLayout.CANVAS
 	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -64,12 +87,12 @@ func close() -> void:
 
 
 func current_tab() -> String:
-	return TABS[tab]
+	return tabs[tab]
 
 
 func select_tab(name: String) -> void:
 	## Jump to a tab (tools and screenshots).
-	tab = maxi(0, TABS.find(name))
+	tab = maxi(0, tabs.find(name))
 	in_content = false
 	row = 0
 	_refresh()
@@ -93,7 +116,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 	elif not in_content:
 		if vertical != 0:
-			tab = wrapi(tab + vertical, 0, TABS.size())
+			tab = wrapi(tab + vertical, 0, tabs.size())
 			status_text = ""
 			AudioRouter.play_sfx("ui", "move", -6.0)
 		elif horizontal != 0 and current_tab() in ["Status", "Abilities", "Crests", "Entities"]:
@@ -153,6 +176,50 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 		"Title":
 			if confirm:
 				title_requested.emit()
+		"Debug":
+			if vertical != 0:
+				row = wrapi(row + vertical, 0, DEBUG_ROWS.size())
+				AudioRouter.play_sfx("ui", "move", -6.0)
+			elif horizontal != 0 and str(DEBUG_ROWS[row][0]) == "class":
+				debug_class = wrapi(_class_index() + horizontal, 0, CLASSES.size())
+				status_text = "Confirm to become a %s." % CLASSES[debug_class].capitalize()
+			elif confirm:
+				_debug_action(str(DEBUG_ROWS[row][0]))
+
+
+func _class_index() -> int:
+	var current := CLASSES.find(GameState.player_class_id)
+	return debug_class if status_text.begins_with("Confirm to become") else maxi(0, current)
+
+
+func _debug_action(action: String) -> void:
+	var parts := action.split(":")
+	match parts[0]:
+		"heal":
+			GameState.recover_party()
+			status_text = "Party fully healed."
+		"potions", "hi_potion", "clearwater":
+			var item_id := "potion" if parts[0] == "potions" else parts[0]
+			var count := 3 if parts[0] == "potions" else 1
+			GameState.inventory[item_id] = int(GameState.inventory.get(item_id, 0)) + count
+			status_text = "+%d %s." % [count, str(ItemCatalog.get_item(item_id).get("name", item_id))]
+		"class":
+			var class_id: String = CLASSES[_class_index()]
+			GameState.debug_set_class(class_id)
+			status_text = "Kai is now a %s." % class_id.capitalize()
+		"resonance":
+			GameState.debug_full_resonance = true
+			status_text = "Next battle opens with a full gauge."
+		"warp":
+			close()
+			WorldCatalog.travel({"destination_location": parts[1], "destination_spawn": parts[2], "transition_type": "fade"})
+			return
+		"fight":
+			close()
+			if GameState.begin_world_battle(parts[1], ""):
+				SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "spectral")
+			return
+	AudioRouter.play_sfx("ui", "confirm", -6.0)
 
 
 func set_status(text: String) -> void:
@@ -252,11 +319,12 @@ func _draw_page() -> void:
 	UiStyle.draw_text(_page, Vector2(10, 13), "FIELD MENU", 8, UiStyle.GOLD_BRIGHT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 1.5)
 	UiStyle.draw_text(_page, Vector2(0, 13), "%d crowns" % GameState.crowns, 6, UiStyle.GOLD, 310, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
 	UiStyle.draw_panel(_page, Rect2(6, 18, 76, 140), UiStyle.COMMAND, false)
-	for i in TABS.size():
-		var band := Rect2(10, TAB_TOP + i * TAB_PITCH, 68, TAB_PITCH - 1.5)
+	var pitch := minf(TAB_PITCH, 134.0 / tabs.size())
+	for i in tabs.size():
+		var band := Rect2(10, TAB_TOP + i * pitch, 68, pitch - 1.5)
 		if i == tab:
 			UiStyle.draw_selection_band(_page, band, UiStyle.COMMAND)
-		_text(band.position + Vector2(5, 8), TABS[i], 8, UiStyle.GOLD_BRIGHT if i == tab else UiStyle.TEXT, -1, UiStyle.INTERFACE)
+		_text(band.position + Vector2(5, minf(8.0, pitch - 3.5)), tabs[i], 8, UiStyle.GOLD_BRIGHT if i == tab else UiStyle.TEXT, -1, UiStyle.INTERFACE)
 	UiStyle.draw_panel(_page, CONTENT, UiStyle.NEUTRAL, false)
 	call("_draw_" + current_tab().to_lower())
 	if status_text != "":
@@ -452,7 +520,8 @@ func _draw_journal() -> void:
 			UiStyle.draw_selection_band(_page, Rect2(x, y, 92, 13))
 		var title := str(quest.name)
 		if quest.id == GameState.tracked_quest_id:
-			title = "◆ " + title
+			UiIcons.draw_icon(_page, "objective", Vector2(x + 2, y + 2), UiStyle.GOLD_BRIGHT)
+			title = "     " + title
 		_text(Vector2(x + 3, y + 9), title, 7, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
 	var quest := entries[selected]
 	var detail_x := x + 100.0
@@ -514,3 +583,17 @@ func _draw_title() -> void:
 	_text(Vector2(x, CONTENT.position.y + 44), "Anything since your last save is lost.", 6, UiStyle.TEXT_DIM)
 	if in_content:
 		_text(Vector2(x, CONTENT.position.y + 62), "Confirm to leave.", 7, UiStyle.GOLD_BRIGHT)
+
+
+func _draw_debug() -> void:
+	_heading("Debug (playtest)")
+	var x := CONTENT.position.x + 8
+	for i in DEBUG_ROWS.size():
+		var y := CONTENT.position.y + 22 + i * 7.5
+		var label := str(DEBUG_ROWS[i][1])
+		if str(DEBUG_ROWS[i][0]) == "class":
+			label += ":  < %s >" % CLASSES[_class_index()].capitalize()
+		var selected := in_content and i == row
+		if selected:
+			UiStyle.draw_selection_band(_page, Rect2(x - 3, y - 6.5, CONTENT.size.x - 10, 8), UiStyle.COMMAND)
+		_text(Vector2(x, y), label, 6, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, CONTENT.size.x - 16, UiStyle.MEDIUM)

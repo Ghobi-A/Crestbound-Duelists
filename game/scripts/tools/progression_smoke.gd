@@ -22,6 +22,7 @@ func _ready() -> void:
 	check_saves()
 	check_battle_bookkeeping()
 	check_item_command()
+	check_debug_tools()
 	print("PROGRESSION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -159,3 +160,20 @@ func check_item_command() -> void:
 	events = resolver.execute({"actor": unit, "kind": "item", "move": {}, "target": unit, "item_id": "potion"})
 	check(events.any(func(e): return e.type == "fizzle"), "no Potion left: the action fizzles")
 	check(ActionMenu.usable_items({"potion": 0, "resonance_tonic": 1, "smelling_salts": 1}).map(func(i): return i.id) == ["resonance_tonic", "smelling_salts"], "the bag lists battle-usable items in stock")
+
+
+func check_debug_tools() -> void:
+	## The playtest debug menu: a debug-build helper; class swap, heal and
+	## rewards survive a save and reload, and recover rewards refill the party.
+	GameState.start_story()
+	GameState.debug_set_class("assassin")
+	var kai := GameState.member("kai")
+	kai["current_hp"] = 5
+	GameState.apply_rewards({"recover": true})
+	check(not GameState.member("kai").has("current_hp") or int(GameState.member("kai").current_hp) > 5, "recover reward heals the party")
+	check(SaveManager.save_game(), "debug class saves")
+	GameState.start_story()
+	check(SaveManager.load_game(), "debug class reloads")
+	kai = GameState.member("kai")
+	check(GameState.player_class_id == "assassin" and str(kai.class_id) == "assassin" and not str(GameState.player_crest_id).is_empty(), "debug class swap persists with its Crest")
+	check(not GameState.has_flag("class_stabilised"), "debug class swap leaves story flags alone")
