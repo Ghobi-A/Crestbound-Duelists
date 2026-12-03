@@ -14,16 +14,17 @@
     "moves",
     "passives",
     "quests",
+    "quick_battle_inventory",
     "starting_inventory",
     "terrain"
   ],
-  "exported_at": "2026-12-03T01:07:39+00:00",
+  "exported_at": "2026-12-03T01:39:31+00:00",
   "record_counts": {
     "battle_objectives": 5,
     "cast": 13,
     "characters": 6,
     "classes": 6,
-    "combat_config": 25,
+    "combat_config": 27,
     "crests": 7,
     "encounters": 25,
     "entities": 6,
@@ -33,6 +34,7 @@
     "moves": 78,
     "passives": 2,
     "quests": 8,
+    "quick_battle_inventory": 2,
     "starting_inventory": 1,
     "terrain": 8
   },

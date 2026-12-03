@@ -134,6 +134,7 @@ func start_quick_battle(class_id: String) -> void:
 	## Quick Battle: any class, straight to a challenge. Never saves.
 	start_new_game(class_id)
 	mode = "quick"
+	inventory = GameData.quick_battle_inventory()
 
 
 func _build_default_party() -> void:

@@ -10,7 +10,7 @@ const DATA_DIR := "res://data"
 const REQUIRED_DATASETS: Array[String] = [
 	"classes", "moves", "combat_config", "crests", "entities",
 	"terrain", "battle_objectives", "encounters", "items", "equipment",
-	"passives", "starting_inventory", "cast", "quests",
+	"passives", "starting_inventory", "quick_battle_inventory", "cast", "quests",
 ]
 const OPTIONAL_DATASETS: Array[String] = ["characters", "locations", "manifest"]
 
@@ -112,6 +112,12 @@ func get_item(item_id: String) -> Dictionary:
 func starting_inventory() -> Dictionary:
 	## Items a new story begins with (data/items.yaml starting_inventory).
 	var inventory: Variant = datasets.get("starting_inventory", {})
+	return (inventory as Dictionary).duplicate() if inventory is Dictionary else {}
+
+
+func quick_battle_inventory() -> Dictionary:
+	## Items every Quick Battle starts with (data/items.yaml quick_battle_inventory).
+	var inventory: Variant = datasets.get("quick_battle_inventory", {})
 	return (inventory as Dictionary).duplicate() if inventory is Dictionary else {}
 
 

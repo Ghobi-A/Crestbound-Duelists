@@ -177,3 +177,5 @@ func check_debug_tools() -> void:
 	kai = GameState.member("kai")
 	check(GameState.player_class_id == "assassin" and str(kai.class_id) == "assassin" and not str(GameState.player_crest_id).is_empty(), "debug class swap persists with its Crest")
 	check(not GameState.has_flag("class_stabilised"), "debug class swap leaves story flags alone")
+	GameState.start_quick_battle("mage")
+	check(int(GameState.inventory.get("potion", 0)) == 5 and int(GameState.inventory.get("hi_potion", 0)) == 1, "Quick Battle hands out 5 Potions and a Hi-Potion")

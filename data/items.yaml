@@ -8,6 +8,11 @@
 starting_inventory:
   potion: 3
 
+# What Quick Battle hands every class (GameState.start_quick_battle).
+quick_battle_inventory:
+  potion: 5
+  hi_potion: 1
+
 items:
   - id: potion
     name: Potion
