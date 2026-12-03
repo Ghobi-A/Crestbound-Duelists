@@ -74,6 +74,22 @@ that loops cleanly and sits under dialogue.
 **`defeat`: banner sting, about 0:06, no loop.**
 > Short sombre orchestral defeat sting for a fantasy RPG: low strings descending, a soft muted horn, a fading timpani roll ending on an unresolved minor chord. Six seconds.
 
+**`bond_memory`: the impossible memory before the Sealed Choir, about 0:20, no loop.**
+Until the file lands, the slot falls back to `hollow_court`.
+> Haunting, intimate fantasy RPG cutscene cue: a memory of a crowded lamplit stone chamber that should not exist. Opens on a held high string drone and a soft wordless female choir holding one single sustained note, distant and reverberant. A music box or celesta plays a slow fragile four-note figure over it. The choir slowly swells and the harmony darkens, a low pulse like a heartbeat enters, then everything cuts to near silence on an unresolved chord. Eerie, sacred, sad, no drums. 60 BPM, D minor, twenty seconds.
+
+Cue map for `game/data/cinematics/bond_memory.json` (17 s):
+
+| Time | On screen | Sound |
+|---|---|---|
+| 0.3 s | The chamber fades in | `bond_memory` starts (2.0 s fade in) |
+| 2.4 s | "The chamber. Whole. Lamplit." | Choir holds its note |
+| 5.6 s | Kai's Crest stirs | `resonance_ready` sting |
+| 6.9 s | "...the same single note." | Choir swell |
+| 11.0 s | "Someone at the centre says a word" | `heartbeat` |
+| 13.2 s | The memory breaks | `phase` hit |
+| 15.0 s | Fade to the Choir fight | Music fades out (1.8 s); the boss track takes over |
+
 ## Ambience beds
 
 These come through the gameplay audio manifest (`tools/audio_sources/gameplay_sfx.json`,

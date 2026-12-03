@@ -220,10 +220,10 @@
  ],
  "cues": [
   {
-   "kind": "music_stop",
-   "id": "",
-   "at": 0.0,
-   "fade": 1.2
+   "kind": "music",
+   "id": "bond_memory",
+   "at": 0.3,
+   "fade": 2.0
   },
   {
    "kind": "battle",
@@ -242,6 +242,12 @@
    "id": "phase",
    "at": 13.2,
    "volume_db": -2.0
+  },
+  {
+   "kind": "music_stop",
+   "id": "",
+   "at": 15.0,
+   "fade": 1.8
   }
  ],
  "end_cues": []
