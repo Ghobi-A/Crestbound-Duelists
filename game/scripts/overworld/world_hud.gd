@@ -47,7 +47,17 @@ func _ready() -> void:
 	_objective_plate = UiPanel.create(Vector2(6, HUD_HEIGHT + 3), Vector2(186, 14), UiStyle.NEUTRAL, false)
 	_objective_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_objective_plate)
-	_objective = UiStyle.make_label(_objective_plate, Rect2(5, 1, 176, 12), "", 7, UiStyle.GOLD_BRIGHT, UiStyle.MEDIUM)
+	# The marker is the atlas's objective icon: the UI fonts carry no ◆ glyph.
+	var marker := TextureRect.new()
+	marker.texture = UiIcons.make_texture("objective")
+	marker.position = Vector2(5, 3.5)
+	marker.size = Vector2(7, 7)
+	marker.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	marker.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	marker.modulate = UiStyle.GOLD_BRIGHT
+	marker.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_objective_plate.add_child(marker)
+	_objective = UiStyle.make_label(_objective_plate, Rect2(15, 1, 166, 12), "", 7, UiStyle.GOLD_BRIGHT, UiStyle.MEDIUM)
 	_objective.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_objective_plate.visible = false
 	_notice = UiPanel.create(Vector2(6, HUD_HEIGHT + 3), Vector2(NOTICE_WIDTH, 20), UiStyle.NEUTRAL, false)
@@ -114,7 +124,7 @@ func refresh_objective() -> void:
 	var quest: Dictionary = GameData.datasets.get("quests", {}).get(GameState.tracked_quest_id, {})
 	_objective_plate.visible = not quest.is_empty() and GameState.quest_state(quest) == "active"
 	if _objective_plate.visible:
-		_objective.text = "◆  " + str(QuestMap.objective(quest).get("text", ""))
+		_objective.text = str(QuestMap.objective(quest).get("text", ""))
 	_notice.position.y = HUD_HEIGHT + (19 if _objective_plate.visible else 3)
 
 

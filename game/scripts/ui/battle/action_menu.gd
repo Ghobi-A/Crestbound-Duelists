@@ -8,10 +8,10 @@ class_name ActionMenu
 var _refuse_shake: Tween
 var _rest_x := 0.0
 
-const WIDTH := 108.0
+const WIDTH := 92.0      # docked right, clear of a back-row enemy
 const BANNER_HEIGHT := 11.0
 const ROW_PITCH := 10.0
-const TOUCH_WIDTH := 114.0
+const TOUCH_WIDTH := 100.0
 const TOUCH_ROW_PITCH := 11.0
 const DETAIL_TOP := 6.0      # divider to the selected command's title
 const STAT_ROW := 8.0
