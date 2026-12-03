@@ -526,6 +526,8 @@ func check_story_awakening() -> void:
 		check(kai.awakening_active() and kai.is_move_available(art), "Awakening makes the Art free: " + class_id)
 		resolver.dice = BattleDice.replay([0, 0, 0, 0])
 		kai.hp -= 30
+		if class_id == "assassin":
+			enemy.apply_status("exposed", 2)
 		var hp := kai.hp
 		var enemy_hp := enemy.hp
 		var action := {"kind": "move", "actor": kai, "target": enemy, "move": art}
@@ -538,8 +540,10 @@ func check_story_awakening() -> void:
 				var reduced := resolver.damage_base(enemy, kai, strike)
 				kai.statuses = kai.statuses.filter(func(s): return s.name != "deflecting")
 				check(reduced < resolver.damage_base(enemy, kai, strike), "Deflecting reduces forecast damage")
-			"mage", "assassin":
-				check(kai.hp > hp and enemy.hp < enemy_hp, "The Art heals and damages: " + class_id)
+			"mage":
+				check(kai.hp == hp and enemy.hp < enemy_hp and enemy.has_status("scorched"), "Fireball damages and Scorches")
+			"assassin":
+				check(kai.hp > hp and enemy.hp < enemy_hp, "Siphon Edge drains an Exposed enemy")
 			"neutral":
 				check(kai.has_status("evasive"), "Wayfarer's Bow makes Kai Evasive")
 			_:

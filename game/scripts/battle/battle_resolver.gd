@@ -99,7 +99,7 @@ func brace_damage_taken(defender: BattleUnit) -> float:
 	return maxf(0.1, float(cfg(key)) - defender.brace_multiplier_bonus())
 
 
-func _move_breaks_brace(move: Dictionary) -> bool:
+func move_breaks_brace(move: Dictionary) -> bool:
 	var tags: Array = move.get("tags", [])
 	return tags.has("guard_break") or tags.has("resistance_break")
 
@@ -180,7 +180,7 @@ func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictio
 func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, previous_move_id: String = "", release := false) -> float:
 	var resolved := resolve_move_type(move, attacker, defender)
 	var atk := float(attacker.stat("atk" if resolved == "physical" else "mag"))
-	var ignore := _move_breaks_brace(move) or pierces_brace(attacker, defender, move)
+	var ignore := move_breaks_brace(move) or pierces_brace(attacker, defender, move)
 	var def_value := defence_value(defender, "def" if resolved == "physical" else "res", ignore)
 	var ratio := 2.0 * atk / maxf(1.0, atk + def_value)
 	var base := float(move.get("power", 0)) * ratio * damage_multipliers(attacker, defender, move, previous_move_id)
@@ -460,7 +460,7 @@ func _spend_riposte(actor: BattleUnit, move: Dictionary) -> void:
 func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous_move_id: String, release: bool, events: Array) -> void:
 	var was_debuffed := target.has_debuff()
 	var affinity := affinity_of(target, move)
-	var pierced := pierces_brace(actor, target, move) and not _move_breaks_brace(move)
+	var pierced := pierces_brace(actor, target, move) and not move_breaks_brace(move)
 	var was_braced := target.is_braced()
 	var base := damage_base(actor, target, move, previous_move_id, release)
 	var damage := roll_damage(base)
@@ -474,7 +474,8 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 	})
 	_resolve_survival(target, events)
 	var drained := int(damage * float(move.get("lifesteal", 0.0)))
-	if drained > 0 and actor.is_alive():
+	var opening := was_debuffed or target.has_status("exposed")
+	if drained > 0 and actor.is_alive() and (opening or not bool(move.get("lifesteal_requires_opening", false))):
 		actor.heal(drained)
 		events.append({"type": "lifesteal", "actor": actor, "amount": drained})
 	if target.is_alive() and target.has_status("deflecting") and target != actor:
@@ -482,7 +483,7 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		actor.take_damage(deflected)
 		events.append({"type": "counter", "actor": target, "target": actor, "amount": deflected, "ko": not actor.is_alive()})
 		_resolve_survival(actor, events)
-	var guarded := was_braced and not pierced and not _move_breaks_brace(move)
+	var guarded := was_braced and not pierced and not move_breaks_brace(move)
 	if guarded and target.is_alive() and target.riposte_eligible:
 		# The guard held: the next attack is a Riposte. Mirrors Python.
 		target.riposte_eligible = false

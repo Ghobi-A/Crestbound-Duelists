@@ -1765,7 +1765,7 @@ moves:
     vfx_key: flame_burst
     sfx: art_fireball
     ai_tags: [damage]
-    awakened: {power: 36, lifesteal: 0.4, status_effects: [{status: scorched, duration: 3, value: 6, target: enemy}]}
+    awakened: {power: 40, status_effects: [{status: scorched, duration: 3, value: 6, target: enemy}]}
 
   - id: siphon_edge
     name: Siphon Edge
@@ -1793,6 +1793,7 @@ moves:
     ai_tags: [damage]
     awakened: {power: 32, lifesteal: 0.9}
     lifesteal: 0.5
+    lifesteal_requires_opening: true
 
   - id: wayfarers_bow
     name: Wayfarer's Bow
@@ -1811,14 +1812,14 @@ moves:
     target_stat_mods: []
     self_stat_mods: []
     is_buff_move: false
-    status_effects: [{status: evasive, duration: 3, target: self}]
+    status_effects: [{status: evasive, duration: 2, target: self}]
     terrain_effects: []
     tags: [art, ranged]
     animation_key: bolt
     vfx_key: quick_flash
     sfx: art_bow
     ai_tags: [damage, buff]
-    awakened: {power: 24, status_effects: [{status: evasive, duration: 4, target: self}]}
+    awakened: {power: 24, status_effects: [{status: evasive, duration: 3, target: self}]}
 
   - id: aegis_rebuke
     name: Aegis Rebuke
@@ -1904,7 +1905,7 @@ moves:
     move_type: magical
     property: arcane
     slot: art
-    power: 22
+    power: 25
     accuracy: 0.95
     cooldown_turns: 1
     range: 2

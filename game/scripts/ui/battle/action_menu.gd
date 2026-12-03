@@ -190,7 +190,10 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 	if str(move.get("target_rule", "enemy")) == "all_enemies":
 		effects.append("Hits every enemy")
 	if float(move.get("lifesteal", 0.0)) > 0.0:
-		effects.append("Heals you for %d%% of the damage" % roundi(float(move.lifesteal) * 100))
+		if bool(move.get("lifesteal_requires_opening", false)):
+			effects.append("Drain %d%% if target is Exposed or stat-debuffed" % roundi(float(move.lifesteal) * 100))
+		else:
+			effects.append("Heals you for %d%% of the damage" % roundi(float(move.lifesteal) * 100))
 	if move.has("awakened"):
 		effects.append("Stronger and free while Awakened")
 	return {"subtitle": "  ·  ".join(subtitle), "stats": stats, "effects": "  ·  ".join(effects)}

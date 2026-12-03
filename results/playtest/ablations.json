@@ -1,0 +1,212 @@
+[
+  {
+    "build": "assassin",
+    "factor": "baseline",
+    "wins": 100,
+    "trials": 100,
+    "ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "speed",
+    "wins": 100,
+    "trials": 100,
+    "ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "atk",
+    "wins": 100,
+    "trials": 100,
+    "ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "lifesteal",
+    "wins": 49,
+    "trials": 100,
+    "ci95": [
+      0.3942,
+      0.5865
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "passive",
+    "wins": 100,
+    "trials": 100,
+    "ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "gambit_gain",
+    "wins": 100,
+    "trials": 100,
+    "ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "accuracy",
+    "wins": 100,
+    "trials": 100,
+    "ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "property",
+    "wins": 100,
+    "trials": 100,
+    "ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "heals",
+    "wins": 23,
+    "trials": 100,
+    "ci95": [
+      0.1584,
+      0.3215
+    ]
+  },
+  {
+    "build": "assassin",
+    "factor": "heals_and_lifesteal",
+    "wins": 0,
+    "trials": 100,
+    "ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "guardian",
+    "factor": "baseline",
+    "wins": 72,
+    "trials": 100,
+    "ci95": [
+      0.6251,
+      0.7986
+    ]
+  },
+  {
+    "build": "guardian",
+    "factor": "property",
+    "wins": 63,
+    "trials": 100,
+    "ci95": [
+      0.5322,
+      0.7182
+    ]
+  },
+  {
+    "build": "guardian",
+    "factor": "phase_one_resistance",
+    "wins": 86,
+    "trials": 100,
+    "ci95": [
+      0.7786,
+      0.9147
+    ]
+  },
+  {
+    "build": "guardian",
+    "factor": "heals",
+    "wins": 0,
+    "trials": 100,
+    "ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "factor": "baseline",
+    "wins": 95,
+    "trials": 100,
+    "ci95": [
+      0.8882,
+      0.9785
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "factor": "status",
+    "wins": 53,
+    "trials": 100,
+    "ci95": [
+      0.4329,
+      0.6249
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "factor": "property",
+    "wins": 88,
+    "trials": 100,
+    "ci95": [
+      0.8019,
+      0.93
+    ]
+  },
+  {
+    "build": "neutral",
+    "factor": "baseline",
+    "wins": 70,
+    "trials": 100,
+    "ci95": [
+      0.6042,
+      0.7811
+    ]
+  },
+  {
+    "build": "neutral",
+    "factor": "physical_only",
+    "wins": 70,
+    "trials": 100,
+    "ci95": [
+      0.6042,
+      0.7811
+    ]
+  },
+  {
+    "build": "neutral",
+    "factor": "magic_only",
+    "wins": 65,
+    "trials": 100,
+    "ci95": [
+      0.5525,
+      0.7364
+    ]
+  },
+  {
+    "build": "neutral",
+    "factor": "property",
+    "wins": 67,
+    "trials": 100,
+    "ci95": [
+      0.5731,
+      0.7544
+    ]
+  }
+]

@@ -19,6 +19,17 @@ const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutra
 ## The playtest debug tab (GameState.debug_enabled: ?debug=1 on the web).
 ## Every row goes through GameState or the normal travel and battle paths.
 const DEBUG_ROWS := [
+	["encounter", "Encounter"],
+	["seed", "Battle seed"],
+	["hp", "Kai starting HP (%)"],
+	["gauge", "Kai starting Resonance"],
+	["awakening", "Awakening"],
+	["speed", "Battle speed"],
+	["crest", "Compatible Crest"],
+	["stock", "Inventory preset"],
+	["item", "Edit item"],
+	["quantity", "Set selected item count"],
+	["loadout", "Available move loadout"],
 	["heal", "Full heal (party)"],
 	["potions", "+3 Potions"],
 	["hi_potion", "+1 Hi-Potion"],
@@ -41,6 +52,7 @@ const TAB_PITCH := 12.5
 var tab := 0
 var tabs: Array = TABS.duplicate()
 var debug_class := 0
+var debug_choices := {}
 var in_content := false
 var row := 0
 var member_index := 0
@@ -169,7 +181,9 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 			pass  # SettingsPanel takes the input (_unhandled_input)
 		"Save":
 			if confirm:
-				if GameState.mode != "story":
+				if GameState.temporary_playtest:
+					status_text = "Temporary playtest. Load your story to resume saving."
+				elif GameState.mode != "story":
 					status_text = "Quick Battle never writes the story save."
 				else:
 					save_requested.emit()
@@ -183,6 +197,9 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 			elif horizontal != 0 and str(DEBUG_ROWS[row][0]) == "class":
 				debug_class = wrapi(_class_index() + horizontal, 0, CLASSES.size())
 				status_text = "Confirm to become a %s." % CLASSES[debug_class].capitalize()
+			elif horizontal != 0 and not _debug_values(DEBUG_ROWS[row][0]).is_empty():
+				var key := str(DEBUG_ROWS[row][0])
+				debug_choices[key] = wrapi(int(debug_choices.get(key, 0)) + horizontal, 0, _debug_values(key).size())
 			elif confirm:
 				_debug_action(str(DEBUG_ROWS[row][0]))
 
@@ -192,7 +209,58 @@ func _class_index() -> int:
 	return debug_class if status_text.begins_with("Confirm to become") else maxi(0, current)
 
 
+func _debug_values(key: String) -> Array:
+	match key:
+		"encounter": return GameData.datasets.encounters.keys()
+		"seed": return range(100)
+		"hp": return [100, 75, 50, 25, 10, 1]
+		"gauge": return range(0, 101, 5)
+		"awakening": return ["available", "spent"]
+		"speed": return [1, 2, 4]
+		"item": return GameData.datasets["items"].keys()
+		"quantity": return range(100)
+		"loadout": return ["Open Abilities"]
+		"stock": return ["empty", "story start", "Quick Battle"]
+		"crest":
+			var compatible := []
+			for id in GameData.datasets.crests:
+				if GameData.get_crest(id).compatible_classes.has(GameState.player_class_id):
+					compatible.append(id)
+			return compatible
+	return []
+
+
 func _debug_action(action: String) -> void:
+	if not GameState.debug_enabled():
+		return
+	GameState.temporary_playtest = true
+	var values := _debug_values(action)
+	if not values.is_empty():
+		var value: Variant = values[int(debug_choices.get(action, 0)) % values.size()]
+		match action:
+			"encounter":
+				if GameState.begin_world_battle(str(value), ""):
+					close()
+					SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "spectral")
+			"item":
+				GameState.playtest_options["item"] = value
+			"quantity":
+				var item := str(GameState.playtest_options.get("item", _debug_values("item")[0]))
+				GameState.inventory[item] = int(value)
+			"loadout":
+				select_tab("Abilities")
+				member_index = 0
+				in_content = true
+				return
+			"stock":
+				GameState.inventory = {} if value == "empty" else (GameData.quick_battle_inventory() if value == "Quick Battle" else GameData.starting_inventory()).duplicate()
+			"crest":
+				GameState.player_crest_id = str(value)
+				GameState.member("kai")["crest_id"] = value
+			_:
+				GameState.playtest_options[action] = value
+		status_text = "%s set to %s." % [action.capitalize(), value]
+		return
 	var parts := action.split(":")
 	match parts[0]:
 		"heal":
@@ -569,6 +637,9 @@ func _draw_settings() -> void:
 func _draw_save() -> void:
 	_heading("Save")
 	var x := CONTENT.position.x + 8
+	if GameState.temporary_playtest:
+		_text(Vector2(x, CONTENT.position.y + 30), "Temporary playtest. Story saving is paused.", 7, UiStyle.TEXT)
+		return
 	var where := str(WorldCatalog.location(GameState.location_id).get("name", GameState.location_id))
 	_text(Vector2(x, CONTENT.position.y + 30), "Save your progress at %s." % where.capitalize(), 7, UiStyle.TEXT, CONTENT.size.x - 16)
 	_text(Vector2(x, CONTENT.position.y + 44), "The game also saves itself at rest points and between areas.", 6, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
@@ -586,11 +657,15 @@ func _draw_title() -> void:
 
 
 func _draw_debug() -> void:
-	_heading("Debug (playtest)")
+	_heading("Debug (temporary, saving disabled on use)")
 	var x := CONTENT.position.x + 8
-	for i in DEBUG_ROWS.size():
-		var y := CONTENT.position.y + 22 + i * 7.5
+	var first := clampi(row - 7, 0, maxi(DEBUG_ROWS.size() - 14, 0))
+	for i in range(first, mini(first + 14, DEBUG_ROWS.size())):
+		var y := CONTENT.position.y + 22 + (i - first) * 7.5
 		var label := str(DEBUG_ROWS[i][1])
+		var values := _debug_values(DEBUG_ROWS[i][0])
+		if not values.is_empty():
+			label += ": < %s >" % values[int(debug_choices.get(DEBUG_ROWS[i][0], 0)) % values.size()]
 		if str(DEBUG_ROWS[i][0]) == "class":
 			label += ":  < %s >" % CLASSES[_class_index()].capitalize()
 		var selected := in_content and i == row

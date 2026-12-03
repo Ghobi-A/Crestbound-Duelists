@@ -29,7 +29,7 @@ func has_compatible_save() -> bool:
 
 
 func save_game() -> bool:
-	if GameState.mode != "story":
+	if GameState.mode != "story" or GameState.temporary_playtest:
 		return false
 	var payload := {
 		"save_version": SAVE_VERSION,
