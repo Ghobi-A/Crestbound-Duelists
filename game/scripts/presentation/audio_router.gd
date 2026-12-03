@@ -33,7 +33,7 @@ const JITTER := {"world/step_": [0.06, 1.5], "ui/move": [0.03, 0.0], "battle/hit
 ## prompt in docs/MUSIC_MANIFEST.md.
 const MUSIC_FALLBACK := {
 	"hollow_court": "",
-	"bond_memory": "hollow_court",   # pre-Choir memory; swap in the Suno track when it lands
+	"bond_memory": "hollow_court",   # pre-Choir memory (its own track ships; this covers a missing file)
 	"court_battle": "battle",
 	"greymaw_boss": "battle",
 	"choir_boss": "battle",

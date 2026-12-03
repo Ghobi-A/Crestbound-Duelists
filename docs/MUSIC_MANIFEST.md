@@ -40,6 +40,7 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 
 | `choir_boss` | `music/choir_boss.ogg` | 3:48 | The Sealed Choir | yes |
 | `rejected_boss` | `music/rejected_boss.ogg` | 3:24 | The Rejected | yes |
+| `bond_memory` | `music/bond_memory.ogg` | 0:30 | The memory before the Sealed Choir | no |
 
 ## Suno cue briefs
 
@@ -75,7 +76,7 @@ that loops cleanly and sits under dialogue.
 > Short sombre orchestral defeat sting for a fantasy RPG: low strings descending, a soft muted horn, a fading timpani roll ending on an unresolved minor chord. Six seconds.
 
 **`bond_memory`: the impossible memory before the Sealed Choir, about 0:20, no loop.**
-Until the file lands, the slot falls back to `hollow_court`.
+Delivered: the opening 30 s of the Suno track "Choir Boss Lead-up", loudness-matched to -17 LUFS with a 3 s fade.
 > Haunting, intimate fantasy RPG cutscene cue: a memory of a crowded lamplit stone chamber that should not exist. Opens on a held high string drone and a soft wordless female choir holding one single sustained note, distant and reverberant. A music box or celesta plays a slow fragile four-note figure over it. The choir slowly swells and the harmony darkens, a low pulse like a heartbeat enters, then everything cuts to near silence on an unresolved chord. Eerie, sacred, sad, no drums. 60 BPM, D minor, twenty seconds.
 
 Cue map for `game/data/cinematics/bond_memory.json` (17 s):
