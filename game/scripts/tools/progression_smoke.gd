@@ -23,6 +23,7 @@ func _ready() -> void:
 	check_battle_bookkeeping()
 	check_item_command()
 	check_debug_tools()
+	await get_tree().process_frame
 	print("PROGRESSION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -163,19 +164,20 @@ func check_item_command() -> void:
 
 
 func check_debug_tools() -> void:
-	## The playtest debug menu: a debug-build helper; class swap, heal and
-	## rewards survive a save and reload, and recover rewards refill the party.
 	GameState.start_story()
+	check(SaveManager.save_game(), "normal story saves before testing")
+	var normal := FileAccess.get_file_as_string(SaveManager.SAVE_PATH)
+	var menu := PauseMenu.new()
+	add_child(menu)
+	for option in ["encounter", "seed", "hp", "gauge", "awakening", "speed", "item", "quantity"]:
+		check(not menu._debug_values(option).is_empty(), "debug choices for " + option)
+	menu._debug_action("stock")
 	GameState.debug_set_class("assassin")
-	var kai := GameState.member("kai")
-	kai["current_hp"] = 5
-	GameState.apply_rewards({"recover": true})
-	check(not GameState.member("kai").has("current_hp") or int(GameState.member("kai").current_hp) > 5, "recover reward heals the party")
-	check(SaveManager.save_game(), "debug class saves")
-	GameState.start_story()
-	check(SaveManager.load_game(), "debug class reloads")
-	kai = GameState.member("kai")
-	check(GameState.player_class_id == "assassin" and str(kai.class_id) == "assassin" and not str(GameState.player_crest_id).is_empty(), "debug class swap persists with its Crest")
-	check(not GameState.has_flag("class_stabilised"), "debug class swap leaves story flags alone")
+	check(GameState.temporary_playtest and GameState.player_class_id == "assassin", "debug changes only the temporary party")
+	check(not SaveManager.save_game(), "autosave refused during testing")
+	check(FileAccess.get_file_as_string(SaveManager.SAVE_PATH) == normal, "story bytes protected")
+	check(SaveManager.load_game() and not GameState.temporary_playtest, "loading actual story exits testing")
+	check(GameState.player_class_id.is_empty(), "original unbonded Kai restored")
+	menu.queue_free()
 	GameState.start_quick_battle("mage")
 	check(int(GameState.inventory.get("potion", 0)) == 5 and int(GameState.inventory.get("hi_potion", 0)) == 1, "Quick Battle hands out 5 Potions and a Hi-Potion")

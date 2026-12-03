@@ -17,6 +17,7 @@ The same functions feed the snapshot's vertical_slice section
 from __future__ import annotations
 
 import argparse
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -51,7 +52,7 @@ def kai_builds(encounter_id: str) -> dict[str, dict]:
         # The Crest is stabilised in the Radial Chamber, just before the Choir.
         classes = loaders.load_classes()
         return {
-            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "front",
+            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "back" if "backline" in classes[c]["tags"] else "front",
                 "move_ids": classes[c]["move_ids"]}
             for c in CLASSES
         }
@@ -60,7 +61,7 @@ def kai_builds(encounter_id: str) -> dict[str, dict]:
         classes = loaders.load_classes()
         builds = {"unsettled": {k: v for k, v in cast["kai_unsettled"].items() if k != "id"}}
         builds.update({
-            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "front",
+            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "back" if "backline" in classes[c]["tags"] else "front",
                 "move_ids": classes[c]["move_ids"]}
             for c in CLASSES
         })
@@ -70,7 +71,7 @@ def kai_builds(encounter_id: str) -> dict[str, dict]:
         classes = loaders.load_classes()
         chosen = [c for c in CLASSES if encounter_id.endswith(c)] or CLASSES
         return {
-            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "front",
+            c: {"name": "Kai", "class_id": c, "crest_id": DEFAULT_CREST[c], "position": "back" if "backline" in classes[c]["tags"] else "front",
                 "move_ids": classes[c]["move_ids"]}
             for c in chosen
         }
@@ -99,19 +100,31 @@ def policies(seed: int) -> dict:
     }
 
 
-def simulate(encounter_id: str, sims: int = 200, seed: int = 42, inventory: dict | None = None) -> dict:
+def wilson_interval(wins: int, trials: int) -> list[float]:
+    """Two-sided 95% Wilson score interval for independent seeded fights."""
+    z = 1.959963984540054
+    rate = wins / trials
+    denom = 1 + z ** 2 / trials
+    centre = (rate + z ** 2 / (2 * trials)) / denom
+    radius = z * math.sqrt(rate * (1 - rate) / trials + z ** 2 / (4 * trials ** 2)) / denom
+    return [round(max(0, centre - radius), 4), round(min(1, centre + radius), 4)]
+
+
+def simulate(encounter_id: str, sims: int = 200, seed: int = 42, inventory: dict | None = None, max_rounds: int = 40) -> dict:
     data = pc.GameData.load()
     encounter = loaders.load_encounters()[encounter_id]
     results: dict = {}
     for label, kai in kai_builds(encounter_id).items():
         for policy_name in ("tactical", "greedy", "setup", "random"):
             wins, rounds, hp_left, actions = 0, [], [], {}
+            timeouts = 0
             for i in range(sims):
                 policy = policies(seed + i)[policy_name]
                 battle = pc.Battle(encounter, player_party(encounter, kai), data, pc.Dice(seed * 100_003 + i), inventory or {})
-                result = pc.run_battle(battle, policy, 40)
+                result = pc.run_battle(battle, policy, max_rounds)
                 won = result["outcome"] == "victory"
                 wins += won
+                timeouts += result["outcome"] == "timeout"
                 rounds.append(result["rounds"])
                 if won:
                     kai_unit = battle.player_units[0]
@@ -121,6 +134,8 @@ def simulate(encounter_id: str, sims: int = 200, seed: int = 42, inventory: dict
                         actions[event["label"]] = actions.get(event["label"], 0) + 1
             total = sum(actions.values()) or 1
             results[f"{label}/{policy_name}"] = {
+                "wins": wins, "trials": sims, "timeouts": timeouts,
+                "win_rate_ci95": wilson_interval(wins, sims),
                 "win_rate": round(wins / sims, 3),
                 "rounds_median": statistics.median(rounds),
                 "hp_left_median": round(statistics.median(hp_left), 2) if hp_left else 0.0,
@@ -131,7 +146,7 @@ def simulate(encounter_id: str, sims: int = 200, seed: int = 42, inventory: dict
 
 
 def slice_encounters() -> list[str]:
-    return [eid for eid in loaders.load_encounters() if eid.startswith(SLICE_PREFIXES)]
+    return [eid for eid in loaders.load_encounters() if eid == "the_rejected" or eid.startswith(SLICE_PREFIXES)]
 
 
 def shape(encounter: dict) -> str:

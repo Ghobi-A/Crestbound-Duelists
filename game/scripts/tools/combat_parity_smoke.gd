@@ -69,7 +69,11 @@ func action_of(command: Dictionary, unit: BattleUnit, runtime: EncounterRuntime)
 
 
 func run_replays(data: Node) -> int:
-	var fixture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/combat_replays.json"))
+	var path := "res://data/combat_replays.json"
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--replays="):
+			path = arg.trim_prefix("--replays=")
+	var fixture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var played := 0
 	for scenario in fixture.scenarios:
 		played += 1
