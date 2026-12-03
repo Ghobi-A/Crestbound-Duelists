@@ -650,8 +650,7 @@
     "animation_key": "bolt",
     "area_shape": "single",
     "awakened": {
-      "lifesteal": 0.4,
-      "power": 36,
+      "power": 40,
       "status_effects": [
         {
           "duration": 3,
@@ -1943,7 +1942,7 @@
     "is_buff_move": false,
     "move_type": "magical",
     "name": "Unmaking",
-    "power": 22,
+    "power": 25,
     "property": "arcane",
     "range": 2,
     "resonance_cost": 100,
@@ -2484,7 +2483,7 @@
       "power": 24,
       "status_effects": [
         {
-          "duration": 4,
+          "duration": 3,
           "status": "evasive",
           "target": "self"
         }
@@ -2506,7 +2505,7 @@
     "slot": "art",
     "status_effects": [
       {
-        "duration": 3,
+        "duration": 2,
         "status": "evasive",
         "target": "self"
       }

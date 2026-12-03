@@ -630,10 +630,7 @@
         "phases": [
           {
             "affinity": {
-              "resist": [
-                "impact",
-                "edge"
-              ],
+              "resist": [],
               "weak": [
                 "arcane"
               ]
@@ -1416,11 +1413,9 @@
         "phases": [
           {
             "affinity": {
-              "resist": [
-                "impact"
-              ],
+              "resist": [],
               "weak": [
-                "edge"
+                "impact"
               ]
             },
             "ai_profile": "boss",
@@ -1445,11 +1440,9 @@
           },
           {
             "affinity": {
-              "resist": [
-                "edge"
-              ],
+              "resist": [],
               "weak": [
-                "arcane"
+                "impact"
               ]
             },
             "banner": "IT REJECTS YOU",
@@ -1529,10 +1522,10 @@
         },
         "sprite_key": "the_rejected",
         "stat_scale": {
-          "atk": 1.05,
+          "atk": 1.281,
           "def": 1.15,
-          "hp": 3.85,
-          "mag": 1.2,
+          "hp": 3.1,
+          "mag": 1.464,
           "res": 1.1,
           "spd": 0.8
         },

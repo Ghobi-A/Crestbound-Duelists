@@ -105,3 +105,22 @@ Paired seed-317 samples, 100 tactical fights per cell, compare the original drai
 | Civara, empty bag | 50% | 50% |
 
 The change makes Assassin's sustain depend on setup. The capped sample still shows a large inventory effect. Warrior's simulated odds are unchanged by the visual cues. The Choir class spread and Rejected supply sensitivity need further playtesting. The fixed-seed random-play gate still blocks boss tuning.
+
+## Difficulty playtest revision
+
+The Choir's Ward keeps its Arcane weakness and drops its opening Impact and Edge resistances. The Rejected has a shorter health bar, higher strike pressure, and Impact openings before the final phase. Unmaking hits harder, and the existing False Stillness telegraph now tells players about the subsequent Exposed window. Awakened Fireball trades drain for direct burst. Wayfarer's Bow retains evasion for a shorter window. Greymaw and Civara keep their authored encounter values.
+
+The validation run used 120 independent combat seeds starting at 901000, with the same seeds before and after each change and a 60-round simulation cap. The Rejected's two-Potion preset is a controlled playtest comparison. Story inventory varies by route and prior item use.
+
+| Class | Choir empty, before → after | Rejected empty, before → after | Rejected two Potions, before → after | Rejected audit stock, before → after |
+|---|---:|---:|---:|---:|
+| Warrior | 54% → 65% | 2% → 11% | 3% → 62% | 88% → 78% |
+| Guardian | 72% → 84% | 0% → 8% | 2% → 43% | 74% → 100% |
+| Mage | 96% → 98% | 3% → 12% | 44% → 38% | 100% → 98% |
+| Sorcerer | 94% → 97% | 2% → 3% | 43% → 19% | 92% → 90% |
+| Assassin | 67% → 87% | 16% → 42% | 61% → 47% | 97% → 92% |
+| Neutral | 99% → 99% | 0% → 5% | 8% → 29% | 71% → 82% |
+
+Warrior’s two-Potion win rate is 62% with a 95% Wilson interval of 53–70%. Sorcerer’s is 19% with an interval of 13–27%. This is a playtest revision. It narrows the Choir’s class spread, but does not meet the provisional 25–40% target for every class or remove the inventory effect. The independent empty-bag sample includes wins for all six stabilised classes. Unsettled still recorded zero wins with zero or two Potions and 17 wins with audit stock.
+
+The fixed random-play gate passes at 0/20 for each kit with the original seed and test code. Python passed 573 tests. Godot matched 216 damage cases and 41 battle replays, and its presentation and Rejected smoke checks passed.

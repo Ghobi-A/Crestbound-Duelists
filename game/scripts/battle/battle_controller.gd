@@ -240,7 +240,11 @@ func _incoming_telegraph_hint(unit: BattleUnit) -> String:
 			continue
 		var move: Dictionary = pending.move
 		if pending.target == unit or move.get("target_rule", "") == "all_enemies":
-			return "%s lands this round. Brace reduces the hit." % str(move.get("name", "Charged attack"))
+			var name := str(move.get("name", "Charged attack"))
+			for effect in move.get("aftermath_self_statuses", []):
+				if effect.get("status") == "exposed":
+					return "%s lands now. Brace, then counter while it is Exposed." % name
+			return "%s lands this round. Brace reduces the hit." % name
 	return ""
 
 
