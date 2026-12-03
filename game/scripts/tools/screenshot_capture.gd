@@ -105,6 +105,12 @@ const STORY_BATTLES := {
 	"battle_protect_joey": {"encounter": "court_protect_joey"},
 	"battle_choir": {"encounter": "court_sealed_choir", "profile": "kai_unsettled"},
 	"battle_assessment": {"encounter": "civara_assessment_mage", "class": "mage"},
+	"battle_kai_warrior": {"encounter": "civara_assessment_warrior", "class": "warrior"},
+	"battle_kai_guardian": {"encounter": "civara_assessment_guardian", "class": "guardian"},
+	"battle_kai_mage": {"encounter": "civara_assessment_mage", "class": "mage"},
+	"battle_kai_sorcerer": {"encounter": "civara_assessment_sorcerer", "class": "sorcerer"},
+	"battle_kai_assassin": {"encounter": "civara_assessment_assassin", "class": "assassin"},
+	"battle_kai_neutral": {"encounter": "civara_assessment_neutral", "class": "neutral"},
 	"battle_rejected": {"encounter": "the_rejected", "profile": "kai_unsettled", "stage": "aftermath"},
 }
 const LOGICAL := Vector2i(320, 180)

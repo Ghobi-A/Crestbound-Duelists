@@ -41,6 +41,10 @@ static func stage_position(team: String, slot: int, count: int, row: String, opp
 		center_x = 82.0 if team == "player" else 169.0
 	var spread := minf(32.0, 62.0 / maxf(1.0, float(count - 1)))
 	var x := center_x + (slot - (count - 1) / 2.0) * spread
+	if count == 1 and row != "front":
+		# A lone back-row fighter keeps the shared floor line and stands
+		# farther from the foe; raising it alone reads as floating.
+		return Vector2(roundf(x + (-14.0 if team == "player" else 14.0)), FRONT_Y)
 	return Vector2(roundf(x), FRONT_Y if row == "front" else BACK_Y)
 
 
