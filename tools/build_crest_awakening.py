@@ -25,6 +25,17 @@ DURATION = 12.5
 HAND = [322, 172]   # the burning sigil on Kai's hand in s5_crest.png
 
 
+NARRATION = [(1.6, 4.6, "The six colours stop fighting.\nOne of them stays."),
+             (5.6, 8.4, "It doesn't ask permission.\nIt answers.")]
+
+
+def voice_cues() -> list:
+    # Voiced by tools/build_cutscene_voice.py (shared crest_awakening set).
+    return [{"kind": "voice", "id": f"crest_awakening/vo_{i:02d}", "at": start}
+            for i, (start, _end, _text) in enumerate(NARRATION, start=1)
+            if (ROOT / f"game/assets/audio/voice/crest_awakening/vo_{i:02d}.ogg").exists()]
+
+
 def spaced(text: str) -> str:
     return "   ".join(" ".join(word) for word in text.upper().split())
 
@@ -56,10 +67,8 @@ def timeline(class_id: str) -> dict:
                  "start": 5.1, "end": DURATION, "fade": 1.6},
             ],
         }],
-        "narration": [
-            {"id": "c1", "start": 1.6, "end": 4.6, "text": "The six colours stop fighting.\nOne of them stays."},
-            {"id": "c2", "start": 5.6, "end": 8.4, "text": "It doesn't ask permission.\nIt answers."},
-        ],
+        "narration": [{"id": f"c{i}", "start": start, "end": end, "text": text}
+                      for i, (start, end, text) in enumerate(NARRATION, start=1)],
         "titles": [
             {"text": spaced(crest["name"]), "y": 30, "size": 12, "tracking": 3.0, "start": 8.4, "end": 11.8,
              "fade": 1.0, "color": glow},
@@ -72,7 +81,7 @@ def timeline(class_id: str) -> dict:
             {"kind": "battle", "id": "resonance_gain", "at": 1.5, "volume_db": -6.0},
             {"kind": "battle", "id": "awakening", "at": 5.0, "volume_db": -2.0},
             {"kind": "battle", "id": "resonance_ready", "at": 8.4, "volume_db": -4.0},
-        ],
+        ] + voice_cues(),
         "end_cues": [],
     }
 

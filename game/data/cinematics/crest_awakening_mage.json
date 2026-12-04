@@ -153,6 +153,16 @@
    "id": "resonance_ready",
    "at": 8.4,
    "volume_db": -4.0
+  },
+  {
+   "kind": "voice",
+   "id": "crest_awakening/vo_01",
+   "at": 1.6
+  },
+  {
+   "kind": "voice",
+   "id": "crest_awakening/vo_02",
+   "at": 5.6
   }
  ],
  "end_cues": []

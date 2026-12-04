@@ -226,10 +226,25 @@
    "fade": 2.0
   },
   {
+   "kind": "voice",
+   "id": "bond_memory/vo_01",
+   "at": 2.4
+  },
+  {
    "kind": "battle",
    "id": "resonance_ready",
    "at": 5.6,
    "volume_db": -6.0
+  },
+  {
+   "kind": "voice",
+   "id": "bond_memory/vo_02",
+   "at": 6.9
+  },
+  {
+   "kind": "voice",
+   "id": "bond_memory/vo_03",
+   "at": 10.6
   },
   {
    "kind": "world",

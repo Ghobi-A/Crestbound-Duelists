@@ -148,6 +148,26 @@
    "id": "chapter_ending",
    "at": 0.0,
    "fade": 2.5
+  },
+  {
+   "kind": "voice",
+   "id": "chapter_one_ending/vo_01",
+   "at": 2.0
+  },
+  {
+   "kind": "voice",
+   "id": "chapter_one_ending/vo_02",
+   "at": 6.6
+  },
+  {
+   "kind": "voice",
+   "id": "chapter_one_ending/vo_03",
+   "at": 10.4
+  },
+  {
+   "kind": "voice",
+   "id": "chapter_one_ending/vo_04",
+   "at": 14.6
   }
  ],
  "end_cues": []
