@@ -39,7 +39,8 @@ static func stage_position(team: String, slot: int, count: int, row: String, opp
 	var center_x := PLAYER_CENTER_X if team == "player" else ENEMY_CENTER_X
 	if count == 1 and opponent_count == 1:
 		center_x = 82.0 if team == "player" else 169.0
-	var spread := minf(32.0, 62.0 / maxf(1.0, float(count - 1)))
+	# Two fighters stand a full body apart; three share the 62 px band.
+	var spread := 40.0 if count == 2 else minf(32.0, 62.0 / maxf(1.0, float(count - 1)))
 	var x := center_x + (slot - (count - 1) / 2.0) * spread
 	if count == 1 and row != "front":
 		# A lone back-row fighter keeps the shared floor line and stands

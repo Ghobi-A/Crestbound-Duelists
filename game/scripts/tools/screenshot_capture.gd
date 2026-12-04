@@ -126,7 +126,7 @@ var out_dir := ""
 func _ready() -> void:
 	_parse_args()
 	if not SCENE_PATHS.has(target) and not (target.begins_with("class_") and target.trim_prefix("class_") in REVIEW_CLASSES) \
-			and not STORY_SHOTS.has(target) and not STORY_BATTLES.has(target) or out_dir == "":
+			and not STORY_SHOTS.has(target) and _battle_shot().is_empty() or out_dir == "":
 		push_error("Usage: -- --target=<%s> --out=<dir>" % "|".join(SCENE_PATHS.keys()))
 		get_tree().quit(2)
 		return
@@ -136,12 +136,12 @@ func _ready() -> void:
 	var scene_path: String = str(SCENE_PATHS.get(target, SCENE_PATHS.town_square))
 	if STORY_SHOTS.has(target):
 		scene_path = str(WorldCatalog.location(str(STORY_SHOTS[target].location)).scene)
-	elif STORY_BATTLES.has(target):
+	elif not _battle_shot().is_empty():
 		scene_path = SCENE_PATHS.battle
 	var scene: Node = load(scene_path).instantiate()
 	get_tree().root.add_child(scene)
 	await _frames(SETTLE_FRAMES)
-	if target in ["battle", "battle_target", "battle_1v1", "battle_2v2", "battle_3v1", "battle_route"] or STORY_BATTLES.has(target):
+	if target in ["battle", "battle_target", "battle_1v1", "battle_2v2", "battle_3v1", "battle_route"] or not _battle_shot().is_empty():
 		# battle_intro is 3 entries totalling 6 lines; one press per line
 		# leaves the round-1 command menu open.
 		for _page in 100:
@@ -223,12 +223,30 @@ func _drive_battle(scene: Node) -> void:
 		get_tree().quit(5)
 
 
+var sweep_shot: Dictionary = {}
+
+
+func _battle_shot() -> Dictionary:
+	if target == "battle_sweep":
+		return sweep_shot
+	return STORY_BATTLES.get(target, {})
+
+
 func _parse_args() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--target="):
 			target = arg.trim_prefix("--target=")
 		elif arg.begins_with("--out="):
 			out_dir = arg.trim_prefix("--out=")
+		# Sweep any encounter: --target=battle_sweep --encounter=<id> [--class=<id>] [--profile=<id>] [--stage=<id>]
+		elif arg.begins_with("--encounter="):
+			sweep_shot["encounter"] = arg.trim_prefix("--encounter=")
+		elif arg.begins_with("--class="):
+			sweep_shot["class"] = arg.trim_prefix("--class=")
+		elif arg.begins_with("--profile="):
+			sweep_shot["profile"] = arg.trim_prefix("--profile=")
+		elif arg.begins_with("--stage="):
+			sweep_shot["stage"] = arg.trim_prefix("--stage=")
 
 
 func _press_trade(panel: TradePanel) -> void:
@@ -260,8 +278,8 @@ func _seed_story(shot: Dictionary) -> void:
 
 
 func _seed_state() -> void:
-	if STORY_SHOTS.has(target) or STORY_BATTLES.has(target):
-		_seed_story(STORY_SHOTS.get(target, STORY_BATTLES.get(target)))
+	if STORY_SHOTS.has(target) or not _battle_shot().is_empty():
+		_seed_story(STORY_SHOTS.get(target, _battle_shot()))
 		GameState.set_flag("overworld_onboarding_seen")
 		GameState.set_flag("battle_onboarding_seen")
 		return
