@@ -81,10 +81,18 @@ def test_siphon_heals_evasive_dodges_and_deflect_returns_damage():
 def test_crest_is_chosen_before_the_choir_and_civara_confirms_it():
     chapter = json.loads((ROOT / "game/data/dialogue/chapter_one.json").read_text())
     choir = chapter["chamber_choir"]
-    pick = next(e for e in choir if any("class" in c.get("effects", {}) for c in e.get("choices", [])))
+    # Each Crest choice leads to a confirm; only "Yes" applies the class (and
+    # plays its awakening), "choose again" returns to the six.
+    pick = next(e for e in choir if any(str(c.get("next", "")).startswith("class_confirm_") for c in e.get("choices", [])))
     fight = next(i for i, e in enumerate(choir) if any(c.get("effects", {}).get("battle") == "court_sealed_choir" for c in e.get("choices", [])))
     assert choir.index(pick) < fight
-    assert {c["effects"]["class"] for c in pick["choices"]} == set(loaders.load_classes())
+    chosen = set()
+    for choice in pick["choices"]:
+        yes, again = chapter[choice["next"]][0]["choices"]
+        chosen.add(yes["effects"]["class"])
+        assert yes["effects"]["cinematic"] == "crest_awakening_" + yes["effects"]["class"]
+        assert again["next"] == "class_choice" and "effects" not in again
+    assert chosen == set(loaders.load_classes())
     confirm = [c for e in chapter["civara_classification"] for c in e.get("choices", []) if c.get("show_if", [""])[0].startswith("class_")]
     assert len(confirm) == 6
 

@@ -53,6 +53,7 @@ Townsfolk keys: `elder_woman`, `farmboy`, `farmhand_capped`, `guard_spear`,
 | `greymere-court-arch` | Navigation/story landmark | `game/assets/landmarks/greymere_court_arch.png` | 64×64 + sidecar anchor | sealed, open, cleared glow | missing (atlas stand-in) | P0 |
 | `hollow-court-node` | Battle/story focal landmark | `game/assets/landmarks/hollow_court_node.png` | 64×64 horizontal + sidecar | dormant pulse, responding, awakened | missing (background stand-in) | P0 |
 | `rejected-grave` | The unmarked grave, Route 01's old den clearing | `game/assets/route01/rejected_grave.png` (`rejected_grave` in `environment.json`) | 254×150, drawn 22 px wide | one state | PixelLab create_image_pro, 2026-11-30 | P2 |
+| `crest-awakening-cine` | Kai's hand as his Crest takes hold (the six Crest awakening cutscenes) | `game/assets/cinematics/opening/s5_crest.png`, timelines built by `tools/build_crest_awakening.py` | 688×384 | one plate, tinted per Crest in the timeline | PixelLab create_image_pro with the opening's style image, 2026-12-04 | P1 |
 | `greymere-lighting` | Atmosphere support | `game/assets/tiles/{glow,vignette}.png` | 48×48 and 320×180 | static modulation | support | P2 |
 
 ## VFX, UI and audio

@@ -22,7 +22,7 @@ from generate_combat_parity import CLASSES, DEFAULT_CRESTS  # noqa: E402
 OUT = ROOT / "game/data/cinematics"
 VFX = ROOT / "game/assets/vfx/awakening"
 DURATION = 12.5
-HAND = [452, 150]   # the burning sigil on Kai's hand in s5_crest.png
+HAND = [322, 172]   # the burning sigil on Kai's hand in s5_crest.png
 
 
 def spaced(text: str) -> str:
@@ -61,9 +61,9 @@ def timeline(class_id: str) -> dict:
             {"id": "c2", "start": 5.6, "end": 8.4, "text": "It doesn't ask permission.\nIt answers."},
         ],
         "titles": [
-            {"text": spaced(crest["name"]), "y": 78, "size": 12, "tracking": 3.0, "start": 8.4, "end": 11.8,
+            {"text": spaced(crest["name"]), "y": 30, "size": 12, "tracking": 3.0, "start": 8.4, "end": 11.8,
              "fade": 1.0, "color": glow},
-            {"text": "A W A K E N E D", "y": 94, "size": 7, "tracking": 3.0, "start": 8.9, "end": 11.8,
+            {"text": "A W A K E N E D", "y": 45, "size": 7, "tracking": 3.0, "start": 8.9, "end": 11.8,
              "fade": 1.0, "color": "#c9a55a"},
         ],
         "pulses": [5.0],
