@@ -44,6 +44,17 @@ func _ready() -> void:
 	movie.skip()
 	await _until(func() -> bool: return _current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", 5.0)
 	check(_current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", "Watch Opening returns to the title (at %s)" % (_current().scene_file_path if _current() else "none"))
+	# 4. Every Crest awakening loads its art and plays through to its return scene.
+	for class_id in ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]:
+		var awakening := CinematicPlayer.load_timeline("res://data/cinematics/crest_awakening_%s.json" % class_id)
+		check(not awakening.is_empty() and float(awakening.get("duration", 0)) > 8.0, "Crest awakening timeline: " + class_id)
+		check(ResourceLoader.exists("res://assets/cinematics/opening/s5_crest.png"), "Crest awakening art exists")
+	Engine.time_scale = 16
+	CinematicPlayer.play_next("crest_awakening_mage", "res://scenes/boot/boot.tscn")
+	SceneTransition.change_scene("res://scenes/cinematics/opening.tscn")
+	await _settle()
+	await _until(func() -> bool: return _current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", 10.0)
+	check(_current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", "the Crest awakening plays through and returns")
 	Engine.time_scale = 1
 	print("CINEMATIC_SMOKE: %d failures" % failures.size())
 	for failure in failures:

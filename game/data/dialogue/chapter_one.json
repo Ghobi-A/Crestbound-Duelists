@@ -1400,45 +1400,27 @@
    "choices": [
     {
      "label": "Crimson: Pressure. Advance, break, overpower.",
-     "next": "choir_ready",
-     "effects": {
-      "class": "warrior"
-     }
+     "next": "class_confirm_warrior"
     },
     {
      "label": "Azure: Endurance. Hold, protect, withstand.",
-     "next": "choir_ready",
-     "effects": {
-      "class": "guardian"
-     }
+     "next": "class_confirm_guardian"
     },
     {
      "label": "Ember: Projection. Channel it outward.",
-     "next": "choir_ready",
-     "effects": {
-      "class": "mage"
-     }
+     "next": "class_confirm_mage"
     },
     {
      "label": "Eclipse: Manipulation. Change the rules.",
-     "next": "choir_ready",
-     "effects": {
-      "class": "sorcerer"
-     }
+     "next": "class_confirm_sorcerer"
     },
     {
      "label": "Glass: Precision. Speed and openings.",
-     "next": "choir_ready",
-     "effects": {
-      "class": "assassin"
-     }
+     "next": "class_confirm_assassin"
     },
     {
      "label": "Verdant: Adaptation. Stay flexible.",
-     "next": "choir_ready",
-     "effects": {
-      "class": "neutral"
-     }
+     "next": "class_confirm_neutral"
     }
    ]
   },
@@ -2778,6 +2760,173 @@
     },
     {
      "label": "Wait."
+    }
+   ]
+  }
+ ],
+ "class_confirm_warrior": [
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Crimson. You're sure? Once it settles, it stays."
+   ],
+   "choices": [
+    {
+     "label": "Yes. Hold it.",
+     "effects": {
+      "class": "warrior",
+      "cinematic": "crest_awakening_warrior"
+     }
+    },
+    {
+     "label": "Let me choose again.",
+     "next": "class_choice"
+    }
+   ]
+  }
+ ],
+ "class_confirm_guardian": [
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Azure. You're sure? Once it settles, it stays."
+   ],
+   "choices": [
+    {
+     "label": "Yes. Hold it.",
+     "effects": {
+      "class": "guardian",
+      "cinematic": "crest_awakening_guardian"
+     }
+    },
+    {
+     "label": "Let me choose again.",
+     "next": "class_choice"
+    }
+   ]
+  }
+ ],
+ "class_confirm_mage": [
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Ember. You're sure? Once it settles, it stays."
+   ],
+   "choices": [
+    {
+     "label": "Yes. Hold it.",
+     "effects": {
+      "class": "mage",
+      "cinematic": "crest_awakening_mage"
+     }
+    },
+    {
+     "label": "Let me choose again.",
+     "next": "class_choice"
+    }
+   ]
+  }
+ ],
+ "class_confirm_sorcerer": [
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Eclipse. You're sure? Once it settles, it stays."
+   ],
+   "choices": [
+    {
+     "label": "Yes. Hold it.",
+     "effects": {
+      "class": "sorcerer",
+      "cinematic": "crest_awakening_sorcerer"
+     }
+    },
+    {
+     "label": "Let me choose again.",
+     "next": "class_choice"
+    }
+   ]
+  }
+ ],
+ "class_confirm_assassin": [
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Glass. You're sure? Once it settles, it stays."
+   ],
+   "choices": [
+    {
+     "label": "Yes. Hold it.",
+     "effects": {
+      "class": "assassin",
+      "cinematic": "crest_awakening_assassin"
+     }
+    },
+    {
+     "label": "Let me choose again.",
+     "next": "class_choice"
+    }
+   ]
+  }
+ ],
+ "class_confirm_neutral": [
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Verdant. You're sure? Once it settles, it stays."
+   ],
+   "choices": [
+    {
+     "label": "Yes. Hold it.",
+     "effects": {
+      "class": "neutral",
+      "cinematic": "crest_awakening_neutral"
+     }
+    },
+    {
+     "label": "Let me choose again.",
+     "next": "class_choice"
+    }
+   ]
+  }
+ ],
+ "class_choice": [
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "Then choose. Quickly."
+   ],
+   "choices": [
+    {
+     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "next": "class_confirm_warrior"
+    },
+    {
+     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "next": "class_confirm_guardian"
+    },
+    {
+     "label": "Ember: Projection. Channel it outward.",
+     "next": "class_confirm_mage"
+    },
+    {
+     "label": "Eclipse: Manipulation. Change the rules.",
+     "next": "class_confirm_sorcerer"
+    },
+    {
+     "label": "Glass: Precision. Speed and openings.",
+     "next": "class_confirm_assassin"
+    },
+    {
+     "label": "Verdant: Adaptation. Stay flexible.",
+     "next": "class_confirm_neutral"
     }
    ]
   }

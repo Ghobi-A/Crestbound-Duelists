@@ -1,0 +1,159 @@
+{
+ "id": "crest_awakening_guardian",
+ "title": "Azure Crest awakens",
+ "assets": "res://assets/cinematics/opening/",
+ "duration": 12.5,
+ "shots": [
+  {
+   "id": "awakening",
+   "image": "s5_crest",
+   "start": 0.0,
+   "duration": 12.5,
+   "fade_in": 1.2,
+   "camera": {
+    "from": [
+     344,
+     192,
+     1.0
+    ],
+    "to": [
+     432,
+     160,
+     1.35
+    ]
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      688,
+      384
+     ],
+     "amount": 50,
+     "lifetime": 5.0,
+     "speed": 4,
+     "mote": 1.3,
+     "color": "#2293ff",
+     "drift": 0.3,
+     "start": 0.5,
+     "end": 12.5,
+     "fade": 1.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      452,
+      150
+     ],
+     "radius": 22,
+     "color": "#2293ff",
+     "grow_from": 0.2,
+     "pulse": 0.18,
+     "rate": 0.8,
+     "start": 1.5,
+     "end": 5.2,
+     "fade": 0.6
+    },
+    {
+     "type": "glow",
+     "at": [
+      452,
+      150
+     ],
+     "radius": 70,
+     "color": "#2293ff",
+     "grow_from": 0.1,
+     "pulse": 0.1,
+     "rate": 0.5,
+     "start": 5.0,
+     "end": 12.5,
+     "fade": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      344,
+      192
+     ],
+     "radius": 420,
+     "color": "#2293ff",
+     "alpha": 0.28,
+     "start": 5.1,
+     "end": 12.5,
+     "fade": 1.6
+    }
+   ]
+  }
+ ],
+ "narration": [
+  {
+   "id": "c1",
+   "start": 1.6,
+   "end": 4.6,
+   "text": "The six colours stop fighting.\nOne of them stays."
+  },
+  {
+   "id": "c2",
+   "start": 5.6,
+   "end": 8.4,
+   "text": "It doesn't ask permission.\nIt answers."
+  }
+ ],
+ "titles": [
+  {
+   "text": "A Z U R E   C R E S T",
+   "y": 78,
+   "size": 12,
+   "tracking": 3.0,
+   "start": 8.4,
+   "end": 11.8,
+   "fade": 1.0,
+   "color": "#2293ff"
+  },
+  {
+   "text": "A W A K E N E D",
+   "y": 94,
+   "size": 7,
+   "tracking": 3.0,
+   "start": 8.9,
+   "end": 11.8,
+   "fade": 1.0,
+   "color": "#c9a55a"
+  }
+ ],
+ "pulses": [
+  5.0
+ ],
+ "fades": [
+  {
+   "start": 11.4,
+   "end": 13.0,
+   "fade": 1.0
+  }
+ ],
+ "cues": [
+  {
+   "kind": "battle",
+   "id": "resonance_gain",
+   "at": 1.5,
+   "volume_db": -6.0
+  },
+  {
+   "kind": "battle",
+   "id": "awakening",
+   "at": 5.0,
+   "volume_db": -2.0
+  },
+  {
+   "kind": "battle",
+   "id": "resonance_ready",
+   "at": 8.4,
+   "volume_db": -4.0
+  }
+ ],
+ "end_cues": []
+}

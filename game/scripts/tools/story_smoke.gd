@@ -383,14 +383,21 @@ func run_chapter() -> void:
 	var classes := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 	for i in classes.size():
 		GameState.from_save_dict(before_choice.duplicate(true))
-		expect_battle(play_arrival("court_chamber", "chamber_choir", [i, 0]), "court_sealed_choir")
+		var awakened := play_arrival("court_chamber", "chamber_choir", [i, 0])
+		check(str(awakened.get("cinematic", "")) == "crest_awakening_" + classes[i], "confirming plays the Crest awakening: " + str(awakened))
+		check(FileAccess.file_exists("res://data/cinematics/crest_awakening_%s.json" % classes[i]), "awakening timeline exists: " + classes[i])
+		expect_battle(play_arrival("court_chamber", "chamber_choir", [0]), "court_sealed_choir")
 		check(GameState.player_class_id == classes[i], "the Choir uses the chosen Crest: " + classes[i])
 		var selected := GameState.to_save_dict().duplicate(true)
 		GameState.from_save_dict(selected)
 		expect_battle(play_arrival("court_chamber", "chamber_choir", [0]), "court_sealed_choir")
 		check(GameState.player_class_id == classes[i], "reloading before the Choir preserves the Crest")
+	# Backing out of the confirm offers the six again; nothing is applied until "Yes".
 	GameState.from_save_dict(before_choice.duplicate(true))
-	expect_battle(play_arrival("court_chamber", "chamber_choir", [2, 0]), "court_sealed_choir")
+	check(str(play_arrival("court_chamber", "chamber_choir", [1, 1, 2, 0]).get("cinematic", "")) == "crest_awakening_mage", "choosing again plays the new Crest")
+	check(not GameState.has_flag("class_guardian"), "backing out of the confirm leaves no trace of the first pick")
+	check(GameState.player_class_id == "mage", "choosing again replaces the first pick")
+	expect_battle(play_arrival("court_chamber", "chamber_choir", [0]), "court_sealed_choir")
 	win("court_sealed_choir")
 	var after: Dictionary = GameData.get_encounter("court_sealed_choir").return
 	check(after.location == "greymere" and WorldCatalog.location("greymere").spawn_points.has(str(after.spawn)), "the climax returns to Greymere")
