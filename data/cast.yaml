@@ -204,7 +204,7 @@ cast:
       - name: The Buried
         move_ids: [rejected_dead_grasp, rejected_residual, rejected_false_stillness, rejected_unmaking]
         ai_profile: boss
-        affinity: {weak: [edge], resist: [impact]}
+        affinity: {weak: [edge], resist: []}
         rotation:
           - {move: rejected_dead_grasp}
           - {move: rejected_residual}

@@ -70,7 +70,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 			"note": "REJECTED" if rejected else ("ON" if awaken_armed and ready else ("READY" if ready else "%d%%" % unit.resonance)),
 			"description": "Rejected blocks Awakening until it wears off." if rejected else (
 				"Awakening with this turn's action: now choose a move. Press again to cancel." if awaken_armed and ready else (
-				"Free action: Awaken, then still choose this turn's move. Awakened, every hit is stronger." if ready else CrestRuntime.progress_text(unit))),
+				"Free action at a full gauge: for 3 rounds your moves become your Awakened set, and every hit is stronger. Then choose this turn's move." if ready else CrestRuntime.progress_text(unit))),
 		})
 	entries.append({
 		"label": "Brace", "kind": "brace", "move": {}, "enabled": true, "note": "",
@@ -191,8 +191,24 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 		effects.append("Hits every enemy")
 	if float(move.get("lifesteal", 0.0)) > 0.0:
 		effects.append("Heals you for %d%% of the damage" % roundi(float(move.lifesteal) * 100))
+	if float(move.get("execute_bonus", 0.0)) > 0.0:
+		effects.append("Hits harder the more HP the target has lost (up to +%d%%)" % roundi(float(move.execute_bonus) * 100))
+	if move.get("low_hp_bonus", null) is Dictionary:
+		effects.append("+%d%% below %d%% HP" % [roundi(float(move.low_hp_bonus.amount) * 100), roundi(float(move.low_hp_bonus.threshold) * 100)])
+	if float(move.get("per_debuff_bonus", 0.0)) > 0.0:
+		effects.append("+%d%% per status or debuff on the target" % roundi(float(move.per_debuff_bonus) * 100))
+	if float(move.get("distinct_move_bonus", 0.0)) > 0.0:
+		effects.append("+%d%% per different move you've used" % roundi(float(move.distinct_move_bonus) * 100))
+	if bool(move.get("ignore_resist", false)):
+		effects.append("Ignores resistance")
+	if bool(move.get("staggers", false)):
+		effects.append("Staggers")
+	if int(move.get("resonance_drain", 0)) > 0:
+		effects.append("Drains %d Resonance" % int(move.resonance_drain))
+	if float(move.get("heal_party", 0.0)) > 0.0:
+		effects.append("Heals the party %d%% max HP" % roundi(float(move.heal_party) * 100))
 	if move.has("awakened"):
-		effects.append("Stronger and free while Awakened")
+		effects.append("Awaken with it: free and transformed")
 	return {"subtitle": "  ·  ".join(subtitle), "stats": stats, "effects": "  ·  ".join(effects)}
 
 

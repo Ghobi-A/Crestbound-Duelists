@@ -10,9 +10,8 @@
       ]
     },
     "awakening_condition": {
-      "count": 2,
-      "min_resonance": 40,
-      "type": "hits_taken"
+      "min_resonance": 100,
+      "type": "none"
     },
     "awakening_effect": {
       "counter_damage": 0.3,
@@ -59,12 +58,11 @@
       ]
     },
     "awakening_condition": {
-      "min_resonance": 40,
-      "threshold": 0.7,
-      "type": "hp_below"
+      "min_resonance": 100,
+      "type": "none"
     },
     "awakening_effect": {
-      "duration": 2,
+      "duration": 3,
       "lifesteal": 0.5,
       "power_bonus": 0.25,
       "type": "empowered_gambit"
@@ -109,9 +107,8 @@
       ]
     },
     "awakening_condition": {
-      "count": 2,
-      "min_resonance": 40,
-      "type": "statuses_applied"
+      "min_resonance": 100,
+      "type": "none"
     },
     "awakening_effect": {
       "cooldown_penalty": 1,
@@ -156,9 +153,8 @@
       ]
     },
     "awakening_condition": {
-      "count": 2,
-      "min_resonance": 40,
-      "type": "debuffs_applied"
+      "min_resonance": 100,
+      "type": "none"
     },
     "awakening_effect": {
       "dot_damage": 4,
@@ -204,13 +200,12 @@
       ]
     },
     "awakening_condition": {
-      "count": 1,
-      "min_resonance": 40,
-      "type": "gambits_landed"
+      "min_resonance": 100,
+      "type": "none"
     },
     "awakening_effect": {
       "accuracy_override": 1.0,
-      "duration": 2,
+      "duration": 3,
       "power_bonus": 0.15,
       "type": "perfect_edge"
     },
@@ -249,7 +244,7 @@
       "weak": []
     },
     "awakening_condition": {
-      "min_resonance": 50,
+      "min_resonance": 100,
       "type": "none"
     },
     "awakening_effect": {
@@ -299,9 +294,8 @@
       "weak": []
     },
     "awakening_condition": {
-      "count": 2,
-      "min_resonance": 40,
-      "type": "unique_moves_used"
+      "min_resonance": 100,
+      "type": "none"
     },
     "awakening_effect": {
       "duration": 3,

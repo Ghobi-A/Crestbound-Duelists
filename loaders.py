@@ -239,6 +239,22 @@ def _moves() -> dict[str, dict]:
         awakened = record.get("awakened", {})
         if not isinstance(awakened, dict) or not set(awakened) <= {"power", "status_effects", "target_rule", "lifesteal"}:
             raise DataValidationError(f"{where}: awakened may override power, status_effects, target_rule or lifesteal.")
+        for key in ("execute_bonus", "per_debuff_bonus", "distinct_move_bonus", "heal_party"):
+            value = record.get(key, 0)
+            if not isinstance(value, (int, float)) or not 0 <= value <= 2:
+                raise DataValidationError(f"{where}: {key} must be a number in [0, 2].")
+        low = record.get("low_hp_bonus")
+        if low is not None and not (isinstance(low, dict) and 0 < float(low.get("threshold", 0)) < 1
+                                    and float(low.get("amount", 0)) > 0):
+            raise DataValidationError(f"{where}: low_hp_bonus needs threshold in (0, 1) and a positive amount.")
+        drain = record.get("resonance_drain", 0)
+        if not isinstance(drain, int) or not 0 <= drain <= 100:
+            raise DataValidationError(f"{where}: resonance_drain must be an integer in [0, 100].")
+        for key in ("ignore_resist", "staggers"):
+            if not isinstance(record.get(key, False), bool):
+                raise DataValidationError(f"{where}: {key} must be true or false.")
+        if not isinstance(record.get("hit_count", 1), int) or not 1 <= record.get("hit_count", 1) <= 5:
+            raise DataValidationError(f"{where}: hit_count must be an integer from 1 to 5.")
         if record["slot"] == "art" and cost <= 0:
             raise DataValidationError(f"{where}: an art-slot move needs a resonance_cost.")
         if not isinstance(record["power"], int) or record["power"] < 0:
@@ -377,6 +393,14 @@ def _classes() -> dict[str, dict]:
         for move_id in move_ids:
             if moves[move_id]["class_id"] != class_id:
                 raise DataValidationError(f"{where}: default move '{move_id}' belongs to another class.")
+        awakened_ids = record.get("awakened_move_ids", [])
+        if not isinstance(awakened_ids, list) or len(awakened_ids) != 3:
+            raise DataValidationError(f"{where}: awakened_move_ids must list exactly 3 moves.")
+        for move_id in awakened_ids:
+            if move_id not in moves or moves[move_id]["class_id"] != class_id or "awakened" not in moves[move_id].get("tags", []):
+                raise DataValidationError(
+                    f"{where}: awakened move '{move_id}' must exist, belong to the class and be tagged awakened."
+                )
         art = record.get("art_move")
         if art is not None and (art not in moves or moves[art]["slot"] != "art" or moves[art]["class_id"] != class_id):
             raise DataValidationError(f"{where}: art_move '{art}' must be an art-slot move of the class.")

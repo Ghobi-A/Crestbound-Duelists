@@ -53,7 +53,7 @@ func run_checks() -> void:
 
 func action_of(command: Dictionary, unit: BattleUnit, runtime: EncounterRuntime) -> Dictionary:
 	var move: Dictionary = {}
-	for candidate in unit.moves:
+	for candidate in unit.command_moves():
 		if unit.move_id_of(candidate) == str(command.get("move", "")):
 			move = candidate
 	var target: BattleUnit = null

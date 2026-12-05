@@ -521,7 +521,7 @@ func check_story_awakening() -> void:
 		for move in kai.moves:
 			if str(move.get("slot", "")) == "art": art = move
 		check(not art.is_empty() and str(art.id) == str(GameData.get_class_record(class_id).art_move), "Kai carries his class's Resonance Art: " + class_id)
-		check(kai.resonance >= kai.awakening_requirement() and kai.is_move_available(art), "The Choir starts with the gauge charged: " + class_id)
+		check(kai.is_move_available(art) and not kai.awakening_ready(), "The Choir starts with enough gauge for the Art (Awaken needs it full): " + class_id)
 		kai.awaken()   # each Crest's own condition is met mid-fight; force it here
 		check(kai.awakening_active() and kai.is_move_available(art), "Awakening makes the Art free: " + class_id)
 		resolver.dice = BattleDice.replay([0, 0, 0, 0])

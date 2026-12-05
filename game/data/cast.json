@@ -440,9 +440,7 @@
     "phases": [
       {
         "affinity": {
-          "resist": [
-            "impact"
-          ],
+          "resist": [],
           "weak": [
             "edge"
           ]

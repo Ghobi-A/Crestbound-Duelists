@@ -27,7 +27,7 @@ static func _choose(unit: BattleUnit, resolver: BattleResolver, runtime: Encount
 		return {"actor": unit, "kind": "hold", "move": {}, "target": null}
 	var weights := profile(unit, resolver.game_data)
 
-	var candidates: Array = unit.moves.filter(func(m): return unit.is_move_available(m))
+	var candidates: Array = unit.command_moves().filter(func(m): return unit.is_move_available(m))
 	# A Crestless boss spends a full gauge at once: an affordable Resonance Art
 	# pre-empts the rotation (which does not advance) but never an entry move.
 	var arts: Array = []

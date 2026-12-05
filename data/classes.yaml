@@ -19,7 +19,8 @@ classes:
     base_stats: {hp: 96, atk: 70, def: 68, mag: 34, res: 40, spd: 48}
     move_ids: [power_slash, armor_break, reckless_charge]
     unlockable_moves: [hilt_strike, rallying_roar, sundering_blow]
-    art_move: undercut_sweep   # Resonance Art (30 Resonance; free while Awakened)
+    art_move: undercut_sweep   # Resonance Art (40 Resonance; free and transformed when used as the Awaken turn's action)
+    awakened_move_ids: [crimson_cleave, bloodrush, headsmans_leap]   # the commands while Awakened
     tags: [frontline, physical, guard_break]
 
   - id: mage
@@ -31,7 +32,8 @@ classes:
     base_stats: {hp: 96, atk: 30, def: 38, mag: 78, res: 66, spd: 48}
     move_ids: [arcane_bolt, mind_pierce, overload]
     unlockable_moves: [stone_lance, binding_glyph, starfall]
-    art_move: fireball   # Resonance Art (30 Resonance; free while Awakened)
+    art_move: fireball   # Resonance Art (40 Resonance; free and transformed when used as the Awaken turn's action)
+    awakened_move_ids: [flame_lance, ember_rain, sunfall]   # the commands while Awakened
     tags: [backline, magical, resistance_break]
 
   - id: assassin
@@ -43,7 +45,8 @@ classes:
     base_stats: {hp: 94, atk: 70, def: 46, mag: 28, res: 48, spd: 68}
     move_ids: [quick_strike, cripple, lethal_edge]
     unlockable_moves: [feint_cut, smoke_step, throat_strike]
-    art_move: siphon_edge   # Resonance Art (30 Resonance; free while Awakened)
+    art_move: siphon_edge   # Resonance Art (40 Resonance; free and transformed when used as the Awaken turn's action)
+    awakened_move_ids: [shatterstep, mirror_flurry, final_glint]   # the commands while Awakened
     tags: [flanker, physical, debuff_finisher]
 
   - id: guardian
@@ -55,7 +58,8 @@ classes:
     base_stats: {hp: 104, atk: 44, def: 70, mag: 44, res: 66, spd: 36}
     move_ids: [shield_bash, fortify, avalanche]
     unlockable_moves: [guard_strike, shield_toss, earthbreaker]
-    art_move: aegis_rebuke   # Resonance Art (30 Resonance; free while Awakened)
+    art_move: aegis_rebuke   # Resonance Art (40 Resonance; free and transformed when used as the Awaken turn's action)
+    awakened_move_ids: [tidewall, aegis_tide, seawall_crash]   # the commands while Awakened
     tags: [frontline, tank, brace_synergy]
 
   - id: neutral
@@ -67,7 +71,8 @@ classes:
     base_stats: {hp: 100, atk: 56, def: 46, mag: 56, res: 50, spd: 52}
     move_ids: [hybrid_strike, focus_shift, wild_card]
     unlockable_moves: [steady_palm, mirror_stance, turning_point]
-    art_move: wayfarers_bow   # Resonance Art (30 Resonance; free while Awakened)
+    art_move: wayfarers_bow   # Resonance Art (40 Resonance; free and transformed when used as the Awaken turn's action)
+    awakened_move_ids: [thornlash, regrowth, worldroot_verdict]   # the commands while Awakened
     tags: [flexible, adaptive, stance_shift]
 
   - id: sorcerer
@@ -79,5 +84,6 @@ classes:
     base_stats: {hp: 94, atk: 32, def: 44, mag: 76, res: 48, spd: 60}
     move_ids: [flame, hex, voidfire]
     unlockable_moves: [shadow_lash, withering_curse, null_burst]
-    art_move: black_lightning   # Resonance Art (30 Resonance; free while Awakened)
+    art_move: black_lightning   # Resonance Art (40 Resonance; free and transformed when used as the Awaken turn's action)
+    awakened_move_ids: [void_chain, unweave, event_horizon]   # the commands while Awakened
     tags: [backline, magical, status_control, anti_buff]

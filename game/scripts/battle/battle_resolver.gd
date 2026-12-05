@@ -122,6 +122,23 @@ func affinity_of(defender: BattleUnit, move: Dictionary) -> String:
 	return ""
 
 
+func kit_bonus(attacker: BattleUnit, defender: BattleUnit, move: Dictionary) -> float:
+	## Awakened-kit damage riders (moves.yaml). Mirrors Python kit_bonus.
+	var bonus := float(move.get("execute_bonus", 0.0)) * (1.0 - defender.hp_ratio())
+	var low: Variant = move.get("low_hp_bonus", null)
+	if low is Dictionary and defender.hp_ratio() < float(low.get("threshold", 0.0)):
+		bonus += float(low.get("amount", 0.0))
+	var per_debuff := float(move.get("per_debuff_bonus", 0.0))
+	if per_debuff > 0.0:
+		var count := defender.statuses.size()
+		for mod in defender.stat_mods:
+			if int(mod.amount) < 0:
+				count += 1
+		bonus += per_debuff * count
+	bonus += float(move.get("distinct_move_bonus", 0.0)) * attacker.used_move_ids.size()
+	return bonus
+
+
 func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, previous_move_id: String) -> float:
 	var multiplier := attacker.damage_dealt_multiplier(defender) * defender.damage_taken_multiplier()
 	if attacker.riposte_rounds > 0:
@@ -162,11 +179,12 @@ func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictio
 	for bonus in attacker.equipment_effects("property_bonus"):
 		if str(move.get("property", "")) == str(bonus.get("property", "")):
 			multiplier += float(bonus.get("amount", 0.0))
+	multiplier += kit_bonus(attacker, defender, move)
 	# Affinity: weaknesses bite, resistances blunt.
 	var affinity := affinity_of(defender, move)
 	if affinity == "weak":
 		multiplier *= cfg("weakness_multiplier")
-	elif affinity == "resist":
+	elif affinity == "resist" and not bool(move.get("ignore_resist", false)):
 		multiplier *= cfg("resist_multiplier")
 	# Grave Stag: hexed attackers strike weakly at its bearer's side.
 	if attacker.has_status("hexed"):
@@ -424,6 +442,12 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 	for effect in move.get("status_effects", []):
 		if str(effect.get("target", "enemy")) == "self":
 			_apply_status(actor, actor, effect, events)
+	var heal_share := float(move.get("heal_party", 0.0))
+	if heal_share > 0.0:
+		for ally in runtime.living(actor.team):
+			var before: int = ally.hp
+			ally.heal(maxi(1, floori(ally.max_hp * heal_share)))
+			events.append({"type": "heal", "target": ally, "amount": ally.hp - before})
 	_spend_riposte(actor, move)
 	_aftermath(actor, move, events)
 	return events
@@ -477,6 +501,13 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 	if drained > 0 and actor.is_alive():
 		actor.heal(drained)
 		events.append({"type": "lifesteal", "actor": actor, "amount": drained})
+	var drain := int(move.get("resonance_drain", 0))
+	if drain > 0 and target.is_alive() and target.resonance > 0:
+		var taken := mini(drain, target.resonance)
+		target.resonance -= taken
+		events.append({"type": "resonance_spent", "unit": target, "amount": taken})
+	if bool(move.get("staggers", false)) and target.is_alive():
+		_stagger(target, events)
 	if target.is_alive() and target.has_status("deflecting") and target != actor:
 		var deflected := maxi(1, floori(damage * float(cfg("deflect_reflect"))))
 		actor.take_damage(deflected)
@@ -516,14 +547,7 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 	# A weakness hit staggers: Brace drops and a pending telegraph slips.
 	if affinity == "weak" and target.is_alive():
 		events.append({"type": "crest", "unit": actor, "event": "weakness_hit"})
-		target.staggered = true
-		target.braced_rounds = 0
-		var delayed := false
-		if not target.pending.is_empty() and not bool(target.pending.delayed):
-			target.pending.due_round = int(target.pending.due_round) + 1
-			target.pending.delayed = true
-			delayed = true
-		events.append({"type": "stagger", "target": target, "delayed": delayed})
+		_stagger(target, events)
 
 	var effect := actor.awakening_effect()
 	# Crimson awakening: the empowered Gambit steals life.
@@ -547,6 +571,18 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		actor.surge_expose_ready = false
 		target.apply_status("exposed", int(effect.get("expose_duration", 1)) + 1)
 		events.append({"type": "status", "target": target, "status": "exposed"})
+
+
+func _stagger(target: BattleUnit, events: Array) -> void:
+	## Staggered: the guard drops and a wind-up slips a round.
+	target.staggered = true
+	target.braced_rounds = 0
+	var delayed := false
+	if not target.pending.is_empty() and not bool(target.pending.delayed):
+		target.pending.due_round = int(target.pending.due_round) + 1
+		target.pending.delayed = true
+		delayed = true
+	events.append({"type": "stagger", "target": target, "delayed": delayed})
 
 
 func _apply_status(actor: BattleUnit, target: BattleUnit, effect: Dictionary, events: Array) -> void:

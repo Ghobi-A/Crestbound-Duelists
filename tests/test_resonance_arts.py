@@ -57,9 +57,10 @@ def test_awaken_spends_the_gauge_and_makes_arts_free_and_stronger():
     assert kai.add_resonance_amount(10) == 10, "the gauge refills once the awakening ends"
 
 
-def test_awaken_is_reachable_earlier():
+def test_awaken_needs_a_full_gauge_and_lasts_three_rounds():
     for crest in loaders.load_crests().values():
-        assert int(crest["awakening_condition"].get("min_resonance", 0)) <= 50
+        assert int(crest["awakening_condition"].get("min_resonance", 0)) == 100
+        assert int(crest["awakening_effect"].get("duration", 0)) == 3
 
 
 def test_siphon_heals_evasive_dodges_and_deflect_returns_damage():

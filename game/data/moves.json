@@ -47,6 +47,41 @@
     "terrain_effects": [],
     "vfx_key": "fortify_glow"
   },
+  "aegis_tide": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "buff"
+    ],
+    "animation_key": "guard_up",
+    "area_shape": "single",
+    "class_id": "guardian",
+    "cooldown_turns": 1,
+    "id": "aegis_tide",
+    "is_buff_move": true,
+    "move_type": "physical",
+    "name": "Aegis Tide",
+    "power": 0,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_aegis",
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "deflecting",
+        "target": "self"
+      }
+    ],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "fortify_glow"
+  },
   "anchor_pulse": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -262,6 +297,7 @@
     "cooldown_turns": 1,
     "id": "black_lightning",
     "is_buff_move": false,
+    "lifesteal": 0.15,
     "move_type": "magical",
     "name": "Black Lightning",
     "power": 26,
@@ -287,6 +323,42 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "voidfire_pillar"
+  },
+  "bloodrush": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "buff"
+    ],
+    "animation_key": "charge",
+    "area_shape": "single",
+    "class_id": "warrior",
+    "cooldown_turns": 1,
+    "id": "bloodrush",
+    "is_buff_move": false,
+    "lifesteal": 0.5,
+    "move_type": "physical",
+    "name": "Bloodrush",
+    "power": 20,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [
+      {
+        "amount": 8,
+        "stat": "atk"
+      }
+    ],
+    "sfx": "beast_claw",
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "cripple_slash"
   },
   "bulwark_protocol": {
     "accuracy": 1.0,
@@ -512,6 +584,35 @@
     "terrain_effects": [],
     "vfx_key": "hybrid_spark"
   },
+  "crimson_cleave": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "class_id": "warrior",
+    "cooldown_turns": 0,
+    "id": "crimson_cleave",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Crimson Cleave",
+    "power": 17,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_sweep",
+    "slot": "basic",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "slash_arc"
+  },
   "cripple": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -611,6 +712,74 @@
     "terrain_effects": [],
     "vfx_key": "avalanche_rocks"
   },
+  "ember_rain": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage",
+      "status"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "class_id": "mage",
+    "cooldown_turns": 1,
+    "id": "ember_rain",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Ember Rain",
+    "power": 15,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_fireball",
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "scorched",
+        "target": "enemy",
+        "value": 4
+      }
+    ],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "flame_burst"
+  },
+  "event_horizon": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "class_id": "sorcerer",
+    "cooldown_turns": 1,
+    "id": "event_horizon",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Event Horizon",
+    "per_debuff_bonus": 0.3,
+    "power": 26,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_hum",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "voidfire_pillar"
+  },
   "feint_cut": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -641,6 +810,40 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "quick_flash"
+  },
+  "final_glint": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "lunge",
+    "area_shape": "single",
+    "class_id": "assassin",
+    "cooldown_turns": 1,
+    "id": "final_glint",
+    "is_buff_move": false,
+    "low_hp_bonus": {
+      "amount": 2.0,
+      "threshold": 0.3
+    },
+    "move_type": "physical",
+    "name": "Final Glint",
+    "power": 18,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_crack",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "lethal_gleam"
   },
   "fireball": {
     "accuracy": 0.95,
@@ -719,6 +922,36 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "flame_burst"
+  },
+  "flame_lance": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "bolt",
+    "area_shape": "single",
+    "class_id": "mage",
+    "cooldown_turns": 0,
+    "id": "flame_lance",
+    "ignore_resist": true,
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Flame Lance",
+    "power": 22,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_fireball",
+    "slot": "basic",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "arcane_bolt"
   },
   "focus_shift": {
     "accuracy": 1.0,
@@ -1089,6 +1322,37 @@
     "terrain_effects": [],
     "vfx_key": "shield_impact"
   },
+  "headsmans_leap": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "lunge",
+    "area_shape": "single",
+    "class_id": "warrior",
+    "cooldown_turns": 1,
+    "execute_bonus": 1.0,
+    "id": "headsmans_leap",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Headsman's Leap",
+    "power": 22,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "rejected_crack",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "armor_shatter"
+  },
   "hex": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -1378,6 +1642,36 @@
     ],
     "terrain_effects": [],
     "vfx_key": "mind_shards"
+  },
+  "mirror_flurry": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "assassin",
+    "cooldown_turns": 1,
+    "hit_count": 3,
+    "id": "mirror_flurry",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Mirror Flurry",
+    "power": 24,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "beast_claw",
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "lethal_gleam"
   },
   "mirror_stance": {
     "accuracy": 1.0,
@@ -1719,6 +2013,36 @@
     "terrain_effects": [],
     "vfx_key": "dust_trail"
   },
+  "regrowth": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "heal"
+    ],
+    "animation_key": "buff",
+    "area_shape": "single",
+    "class_id": "neutral",
+    "cooldown_turns": 1,
+    "heal_party": 0.25,
+    "id": "regrowth",
+    "is_buff_move": true,
+    "move_type": "adaptive",
+    "name": "Regrowth",
+    "power": 0,
+    "property": "arcane",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_aegis",
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "focus_aura"
+  },
   "rejected_dead_grasp": {
     "accuracy": 0.95,
     "ai_tags": [
@@ -1967,6 +2291,37 @@
     "terrain_effects": [],
     "vfx_key": "voidfire_pillar"
   },
+  "seawall_crash": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "bash",
+    "area_shape": "single",
+    "class_id": "guardian",
+    "cooldown_turns": 1,
+    "id": "seawall_crash",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Seawall Crash",
+    "power": 32,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "riven_slam",
+    "slot": "gambit",
+    "staggers": true,
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "avalanche_rocks"
+  },
   "shadow_lash": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -1995,6 +2350,36 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "hex_sigil"
+  },
+  "shatterstep": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "strike",
+    "area_shape": "single",
+    "class_id": "assassin",
+    "cooldown_turns": 0,
+    "id": "shatterstep",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Shatterstep",
+    "power": 19,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_siphon",
+    "slot": "basic",
+    "speed": 20,
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
   },
   "shield_bash": {
     "accuracy": 1.0,
@@ -2323,6 +2708,72 @@
     "terrain_effects": [],
     "vfx_key": "armor_shatter"
   },
+  "sunfall": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "class_id": "mage",
+    "cooldown_turns": 1,
+    "id": "sunfall",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Sunfall",
+    "power": 44,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_lightning",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "overload_burst"
+  },
+  "thornlash": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "strike",
+    "area_shape": "single",
+    "class_id": "neutral",
+    "cooldown_turns": 0,
+    "id": "thornlash",
+    "is_buff_move": false,
+    "move_type": "adaptive",
+    "name": "Thornlash",
+    "power": 14,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_bow",
+    "slot": "basic",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [
+      {
+        "amount": -8,
+        "stat": "spd"
+      }
+    ],
+    "terrain_effects": [],
+    "vfx_key": "hybrid_spark"
+  },
   "throat_strike": {
     "accuracy": 0.85,
     "ai_tags": [
@@ -2358,6 +2809,45 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "cripple_slash"
+  },
+  "tidewall": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "buff"
+    ],
+    "animation_key": "bash",
+    "area_shape": "single",
+    "class_id": "guardian",
+    "cooldown_turns": 0,
+    "id": "tidewall",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Tidewall",
+    "power": 19,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [
+      {
+        "amount": 8,
+        "stat": "def"
+      },
+      {
+        "amount": 8,
+        "stat": "res"
+      }
+    ],
+    "sfx": "art_aegis",
+    "slot": "basic",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "shield_impact"
   },
   "turning_point": {
     "accuracy": 0.85,
@@ -2435,6 +2925,79 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "cripple_slash"
+  },
+  "unweave": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "cast",
+    "area_shape": "single",
+    "class_id": "sorcerer",
+    "cooldown_turns": 1,
+    "dispel_buffs": true,
+    "id": "unweave",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Unweave",
+    "power": 22,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "riven_pulse",
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [
+      {
+        "amount": -8,
+        "stat": "res"
+      }
+    ],
+    "terrain_effects": [],
+    "vfx_key": "mind_shards"
+  },
+  "void_chain": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "curse",
+    "area_shape": "single",
+    "class_id": "sorcerer",
+    "cooldown_turns": 0,
+    "id": "void_chain",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Void Chain",
+    "power": 22,
+    "property": "arcane",
+    "range": 3,
+    "resonance_drain": 30,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "art_lightning",
+    "slot": "basic",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "hexed",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "hex_sigil"
   },
   "voidfire": {
     "accuracy": 0.75,
@@ -2680,5 +3243,36 @@
     ],
     "terrain_effects": [],
     "vfx_key": "hex_sigil"
+  },
+  "worldroot_verdict": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "class_id": "neutral",
+    "cooldown_turns": 1,
+    "distinct_move_bonus": 0.15,
+    "id": "worldroot_verdict",
+    "is_buff_move": false,
+    "move_type": "adaptive",
+    "name": "Worldroot Verdict",
+    "power": 20,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "choir_toll",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "awakened"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "wild_shimmer"
   }
 }

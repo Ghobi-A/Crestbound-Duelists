@@ -27,6 +27,7 @@ var equipment_record: Dictionary = {}
 var base_stats: Dictionary = {}
 var affinity: Dictionary = {"weak": [], "resist": []}
 var moves: Array = []       # equipped move records, in loadout order
+var awakened_moves: Array = []   # the class's Awakened kit (classes.yaml awakened_move_ids)
 var ai_profile := "legacy"
 var phases: Array = []
 var phase_index := 0
@@ -117,6 +118,11 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 	unit.moves = []
 	for move_id in move_ids:
 		unit.moves.append(game_data.get_move(str(move_id)).duplicate(true))
+	unit.awakened_moves = []
+	if not unit.crest_record.is_empty():
+		for move_id in unit.class_record.get("awakened_move_ids", []):
+			if game_data.has_move(str(move_id)):
+				unit.awakened_moves.append(game_data.get_move(str(move_id)).duplicate(true))
 	var explicit_affinity: Variant = build.get("affinity", null)
 	if explicit_affinity is Dictionary and not explicit_affinity.is_empty():
 		unit.affinity = explicit_affinity.duplicate(true)
@@ -237,7 +243,10 @@ func has_debuff() -> bool:
 # ── Moves / cooldowns ────────────────────────────────────────────────
 
 func command_moves() -> Array:
-	## The commands offered this turn (a Resonance Art is one of the moves).
+	## The commands offered this turn: while Awakened, the class's Awakened
+	## kit (a transformed moveset); otherwise the equipped moves. Mirrors Python.
+	if awakening_active() and not awakened_moves.is_empty():
+		return awakened_moves
 	return moves
 
 

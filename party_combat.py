@@ -163,6 +163,7 @@ class Unit:
     brace_pierce_left: int = 0
     passive_effects: list = field(default_factory=list)   # [{passive, effect}]
     survive_left: int = 0
+    awakened_moves: list = field(default_factory=list)   # the class's Awakened kit
     survived_pending: bool = False
 
     # ── reference ───────────────────────────────────────────────
@@ -231,6 +232,13 @@ class Unit:
     def resonance_cost_of(self, move: dict) -> int:
         """A Resonance Art's price; free while Awakened."""
         return 0 if self.awakening_active() else int(move.get("resonance_cost", 0))
+
+    def command_moves(self) -> list:
+        """The commands offered now: while Awakened, the class's Awakened kit
+        (a transformed moveset); otherwise the equipped moves."""
+        if self.awakening_active() and self.awakened_moves:
+            return self.awakened_moves
+        return self.moves
 
     def effective_move(self, move: dict) -> dict:
         """A move as it resolves now: an Art's `awakened` override applies while Awakened."""
@@ -469,6 +477,8 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
         phases=copy.deepcopy(build.get("phases", [])),
         sprite_key=str(build.get("sprite_key", "")),
         resonance_gain=dict(build.get("resonance_gain") or {}) if not crest else {},
+        awakened_moves=[copy.deepcopy(data.moves[m]) for m in class_record.get("awakened_move_ids", [])
+                        if m in data.moves] if crest else [],
     )
     for passive_id in build.get("passives", []) or []:
         passive = data.passives.get(str(passive_id), {})
@@ -643,6 +653,21 @@ class Battle:
             return "resist"
         return ""
 
+    @staticmethod
+    def kit_bonus(attacker: Unit, defender: Unit, move: dict) -> float:
+        """Awakened-kit damage riders (moves.yaml): missing-HP scaling, a
+        low-HP execute, per-debuff and per-distinct-move scaling."""
+        bonus = float(move.get("execute_bonus", 0.0)) * (1.0 - defender.hp_ratio())
+        low = move.get("low_hp_bonus")
+        if low and defender.hp_ratio() < float(low["threshold"]):
+            bonus += float(low["amount"])
+        per_debuff = float(move.get("per_debuff_bonus", 0.0))
+        if per_debuff > 0:
+            count = len(defender.statuses) + sum(1 for m in defender.stat_mods if m["amount"] < 0)
+            bonus += per_debuff * count
+        bonus += float(move.get("distinct_move_bonus", 0.0)) * len(attacker.used_move_ids)
+        return bonus
+
     def damage_multipliers(self, attacker: Unit, defender: Unit, move: dict, previous_move_id: str) -> float:
         multiplier = attacker.damage_dealt_multiplier(defender) * defender.damage_taken_multiplier()
         if attacker.riposte_rounds > 0:
@@ -678,10 +703,11 @@ class Battle:
         for bonus in _equipment_effects(attacker, "property_bonus"):
             if move.get("property", "") == bonus.get("property"):
                 multiplier += float(bonus.get("amount", 0.0))
+        multiplier += self.kit_bonus(attacker, defender, move)
         affinity = self.affinity_of(defender, move)
         if affinity == "weak":
             multiplier *= float(self.data.cfg("weakness_multiplier"))
-        elif affinity == "resist":
+        elif affinity == "resist" and not move.get("ignore_resist", False):
             multiplier *= float(self.data.cfg("resist_multiplier"))
         if attacker.has_status("hexed"):
             for unit in self.living(defender.team):
@@ -939,6 +965,12 @@ class Battle:
         for effect in move.get("status_effects", []):
             if effect.get("target", "enemy") == "self":
                 self._apply_status(actor, actor, effect, events)
+        heal = float(move.get("heal_party", 0.0))
+        if heal > 0:
+            for ally in self.living(actor.team):
+                before = ally.hp
+                ally.heal(max(1, math.floor(ally.max_hp * heal)))
+                events.append({"type": "heal", "target": ally, "amount": ally.hp - before})
         self._spend_riposte(actor, move)
         self._aftermath(actor, move, events)
         return events
@@ -987,6 +1019,13 @@ class Battle:
         if steal > 0 and actor.is_alive():
             actor.heal(steal)
             events.append({"type": "lifesteal", "actor": actor, "amount": steal})
+        drain = int(move.get("resonance_drain", 0))
+        if drain > 0 and target.is_alive() and target.resonance > 0:
+            drained = min(drain, target.resonance)
+            target.resonance -= drained
+            events.append({"type": "resonance_spent", "unit": target, "amount": drained})
+        if move.get("staggers", False) and target.is_alive():
+            self._stagger(target, events)
         if target.is_alive() and target.has_status("deflecting") and target is not actor:
             reflected = max(1, math.floor(damage * float(self.data.cfg("deflect_reflect"))))
             actor.take_damage(reflected)
@@ -1019,14 +1058,7 @@ class Battle:
                 events.append({"type": "resonance", "unit": actor, "amount": actor.add_resonance_amount(int(bonus.get("amount", 0))), "source": "equipment"})
         if affinity == "weak" and target.is_alive():
             events.append({"type": "crest", "unit": actor, "event": "weakness_hit"})
-            target.staggered = True
-            target.braced_rounds = 0
-            delayed = False
-            if target.pending is not None and not target.pending["delayed"]:
-                target.pending["due_round"] += 1
-                target.pending["delayed"] = True
-                delayed = True
-            events.append({"type": "stagger", "target": target, "delayed": delayed})
+            self._stagger(target, events)
 
         effect = actor.awakening_effect()
         if move.get("slot", "") == "gambit" and actor.awakening_effect_active("empowered_gambit"):
@@ -1046,6 +1078,18 @@ class Battle:
             actor.surge_expose_ready = False
             target.apply_status("exposed", int(effect.get("expose_duration", 1)) + 1)
             events.append({"type": "status", "target": target, "status": "exposed"})
+
+    @staticmethod
+    def _stagger(target: Unit, events: list) -> None:
+        """Staggered: the guard drops and a wind-up slips a round."""
+        target.staggered = True
+        target.braced_rounds = 0
+        delayed = False
+        if target.pending is not None and not target.pending["delayed"]:
+            target.pending["due_round"] += 1
+            target.pending["delayed"] = True
+            delayed = True
+        events.append({"type": "stagger", "target": target, "delayed": delayed})
 
     def _apply_status(self, actor: Unit, target: Unit, effect: dict, events: list) -> None:
         status_name = effect.get("status", "")
@@ -1221,7 +1265,7 @@ def _choose_enemy_action(unit: Unit, battle: Battle) -> dict:
         return {"actor": unit, "kind": "hold", "move": {}, "target": None}
     profile = _profile(battle, unit.ai_profile)
 
-    candidates = [m for m in unit.moves if unit.is_move_available(m)]
+    candidates = [m for m in unit.command_moves() if unit.is_move_available(m)]
     # A Crestless boss spends a full gauge at once: an affordable Resonance Art
     # pre-empts the rotation (which does not advance) but never an entry move.
     arts = [m for m in candidates if int(m.get("resonance_cost", 0)) > 0] if unit.resonance_gain else []
@@ -1365,7 +1409,7 @@ def _expected(unit: Unit, move: dict, target: Unit, battle: Battle) -> float:
 def greedy_policy(unit: Unit, battle: Battle) -> dict:
     """Highest expected damage against any living enemy; Brace if nothing."""
     best, best_score = _action(unit, "brace"), 0.0
-    for move in unit.moves:
+    for move in unit.command_moves():
         if not unit.is_move_available(move) or move.get("target_rule") == "self":
             continue
         for target in battle.living(Battle.opposing(unit.team)):
@@ -1403,12 +1447,12 @@ def _tactical_action(unit: Unit, battle: Battle) -> dict:
                 return _action(unit, "item", target=min(wounded, key=lambda a: (a.hp_ratio(), a.slot_index)), item_id=item_id)
     if unit.has_status("hexed") and battle.inventory.get("clearwater", 0) > 0:
         return _action(unit, "item", target=unit, item_id="clearwater")
-    if not unit.moves or "protected" in unit.tags:
+    if not unit.command_moves() or "protected" in unit.tags:
         return _action(unit, "brace")
     if unit.crest and not unit.awakened and battle.inventory.get("resonance_tonic", 0) > 0 and unit.resonance >= 40:
         return _action(unit, "item", target=unit, item_id="resonance_tonic")
     best, best_score = _action(unit, "brace"), 1.0
-    for move in unit.moves:
+    for move in unit.command_moves():
         if not unit.is_move_available(move):
             continue
         rule = move.get("target_rule", "enemy")
@@ -1447,7 +1491,7 @@ def random_policy_factory(seed: int) -> PlayerPolicy:
 
     def policy(unit: Unit, battle: Battle) -> dict:
         options = [_action(unit, "brace")]
-        for move in unit.moves:
+        for move in unit.command_moves():
             if not unit.is_move_available(move):
                 continue
             if move.get("target_rule") == "self":
@@ -1484,7 +1528,7 @@ def action_of(command: dict, unit: Unit, battle: Battle) -> dict:
             if candidate.ref == ref:
                 return candidate
         return None
-    move = next((m for m in unit.moves if Unit.move_id_of(m) == command.get("move")), {}) if command.get("move") else {}
+    move = next((m for m in unit.command_moves() if Unit.move_id_of(m) == command.get("move")), {}) if command.get("move") else {}
     return _action(unit, command["kind"], move, find(command["target"]) if command.get("target") else None,
                    **({"item_id": command["item_id"]} if command.get("item_id") else {}),
                    **({"awaken": True} if command.get("awaken") else {}))
@@ -1494,7 +1538,7 @@ def setup_policy(unit: Unit, battle: Battle) -> dict:
     """A setup-minded player: takes any available self-buff while unbuffed,
     otherwise plays like tactical_policy."""
     if not any(m["amount"] > 0 for m in unit.stat_mods) and not unit.has_status("hexed"):
-        for move in unit.moves:
+        for move in unit.command_moves():
             if move.get("target_rule") == "self" and unit.is_move_available(move):
                 return _action(unit, "move", move, unit, **({"awaken": True} if unit.awakening_ready() else {}))
     return tactical_policy(unit, battle)

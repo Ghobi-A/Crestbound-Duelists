@@ -9,7 +9,8 @@
 # records interpreted by both battle runtimes (party_combat.py and the
 # Godot battle layer). All six recognised awakenings are implemented.
 # Awakening is a deliberate Awaken command once the condition holds and
-# the meter has reached min_resonance; it lasts `duration` rounds,
+# the meter is full (min_resonance 100, spent on Awaken); it lasts `duration`
+# (3) rounds, during which the class's awakened_move_ids replace its kit,
 # counting the round it is used.
 #
 # affinity_profile lists the attack properties (impact / edge / arcane)
@@ -40,14 +41,13 @@ crests:
       gambit_used: 10
       damage_taken: 5
     awakening_condition:
-      type: hp_below
-      threshold: 0.7
-      min_resonance: 40
+      type: none              # a full gauge is the only requirement
+      min_resonance: 100
     awakening_effect:
       type: empowered_gambit  # next Gambit gains power and lifesteal
       power_bonus: 0.25
       lifesteal: 0.5
-      duration: 2
+      duration: 3
     visual_theme:
       palette: crimson
       glow: ember_red
@@ -70,9 +70,8 @@ crests:
       damage_taken: 10
       ally_protected: 12
     awakening_condition:
-      type: hits_taken
-      count: 2
-      min_resonance: 40
+      type: none              # a full gauge is the only requirement
+      min_resonance: 100
     awakening_effect:
       type: counter_stance    # temporary defensive/counter power spike
       counter_damage: 0.3     # reflect 30% of damage taken
@@ -99,9 +98,8 @@ crests:
       status_applied: 15
       hit_hexed_target: 8
     awakening_condition:
-      type: statuses_applied
-      count: 2
-      min_resonance: 40
+      type: none              # a full gauge is the only requirement
+      min_resonance: 100
     awakening_effect:
       type: hex_saturation    # Hex also raises the target's cooldowns
       cooldown_penalty: 1
@@ -127,9 +125,8 @@ crests:
       magical_hit: 8
       hit_debuffed_target: 8
     awakening_condition:
-      type: debuffs_applied
-      count: 2
-      min_resonance: 40
+      type: none              # a full gauge is the only requirement
+      min_resonance: 100
     awakening_effect:
       type: scorched_ground   # hits leave the target Scorched (no tiles)
       dot_damage: 4           # per round while Scorched
@@ -157,14 +154,13 @@ crests:
       gambit_hit: 20
       hit_landed: 5
     awakening_condition:
-      type: gambits_landed
-      count: 1
-      min_resonance: 40
+      type: none              # a full gauge is the only requirement
+      min_resonance: 100
     awakening_effect:
       type: perfect_edge      # brief guaranteed accuracy and crit pressure
       accuracy_override: 1.0
       power_bonus: 0.15
-      duration: 2
+      duration: 3
     visual_theme:
       palette: pale_glass
       glow: prism_white
@@ -186,9 +182,8 @@ crests:
       varied_move: 12
       braced: 5
     awakening_condition:
-      type: unique_moves_used
-      count: 2
-      min_resonance: 40
+      type: none              # a full gauge is the only requirement
+      min_resonance: 100
     awakening_effect:
       type: overgrowth        # quicker, with a stat bloom that rotates each round
       initiative_bonus: 15
@@ -224,8 +219,8 @@ crests:
       status_applied: 6
       gambit_used: 6
     awakening_condition:
-      type: none
-      min_resonance: 50
+      type: none              # a full gauge is the only requirement
+      min_resonance: 100
     awakening_effect:
       type: resonance_surge   # raw power, the next hit Exposes, and it hurts
       power_bonus: 0.2

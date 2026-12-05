@@ -128,8 +128,15 @@ def scenario_specs():
         dummy = _duelist("Sparring Dummy", "guardian", crest=False, ai_profile="legacy",
                          stat_scale={"hp": 3.0, "atk": 0.45, "mag": 0.45})
         extra = {"move_ids": ["mind_pierce", "binding_glyph"]} if class_id == "mage" else {}
-        specs.append({"id": f"awaken_{DEFAULT_CRESTS[class_id]}", "seed": 1050 + i,
+        specs.append({"id": f"awaken_{DEFAULT_CRESTS[class_id]}", "seed": 1050 + i, "start_resonance": 100,
                       "players": [_duelist("Kai", class_id, **extra)], "enemies": [dummy]})
+    # Every class's Awakened kit (3 rounds), against a Crest-bearing pair so
+    # drains, staggers, debuff scaling and party heals all show up.
+    for i, class_id in enumerate(CLASSES):
+        specs.append({"id": f"awakened_kit_{class_id}", "seed": 1080 + i, "start_resonance": 100,
+                      "players": [_duelist("Kai", class_id, stat_scale={"hp": 2.0}), _duelist("Ally", "guardian", crest=False)],
+                      "enemies": [_duelist("Rival", CLASSES[(i + 2) % 6], ai_profile="aggressive", stat_scale={"hp": 1.6}),
+                                  _duelist("Second", CLASSES[(i + 4) % 6], ai_profile="disruptive")]})
     entity_classes = {"storm_lion": "guardian", "glass_mantis": "assassin", "ash_seraph": "mage",
                       "iron_tortoise": "guardian", "mirror_fox": "neutral", "grave_stag": "sorcerer"}
     for i, (entity, class_id) in enumerate(entity_classes.items()):
@@ -189,6 +196,8 @@ def record_scenario(spec):
     encounter = {"name": spec["id"], "objective": spec.get("objective", "defeat_all"),
                  "objective_params": spec.get("objective_params", {}),
                  "battlefield_effect": spec.get("battlefield_effect", {}), "enemy_party": spec["enemies"]}
+    if spec.get("start_resonance"):
+        encounter["start_resonance"] = spec["start_resonance"]
     if spec.get("player_passives"):
         encounter["player_passives"] = spec["player_passives"]
     dice = pc.Dice(spec["seed"])

@@ -1734,6 +1734,7 @@ moves:
     is_buff_move: false
     status_effects: [{status: hexed, duration: 2, target: enemy}]
     terrain_effects: []
+    lifesteal: 0.15
     tags: [art, hex]
     animation_key: cast_heavy
     vfx_key: voidfire_pillar
@@ -1922,3 +1923,456 @@ moves:
     vfx_key: voidfire_pillar
     sfx: rejected_hum
     ai_tags: [damage]
+
+  # ── Awakened kits (combat audit Part 4, Option B) ─────────────────
+  # While Awakened (3 rounds) a Crest bearer's commands swap to its class's
+  # awakened_move_ids (classes.yaml) plus its Art, which resolves awakened.
+  # Effect fields: execute_bonus (+x × missing HP ratio), low_hp_bonus
+  # {threshold, amount}, per_debuff_bonus (+x per status or debuff on the
+  # target), distinct_move_bonus (+x per different move used this battle),
+  # ignore_resist, staggers, resonance_drain, heal_party (fraction of max HP
+  # to every living ally); hit_count is presentation only.
+  - id: crimson_cleave
+    name: "Crimson Cleave"
+    class_id: warrior
+    move_type: physical
+    property: edge
+    slot: basic
+    power: 17
+    accuracy: 0.95
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    tags: [awakened]
+    animation_key: heavy_slash
+    vfx_key: slash_arc
+    sfx: art_sweep
+    ai_tags: [damage]
+
+  - id: bloodrush
+    name: "Bloodrush"
+    class_id: warrior
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 20
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: [{stat: atk, amount: 8}]
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    lifesteal: 0.5
+    tags: [awakened]
+    animation_key: charge
+    vfx_key: cripple_slash
+    sfx: beast_claw
+    ai_tags: [damage, buff]
+
+  - id: headsmans_leap
+    name: "Headsman's Leap"
+    class_id: warrior
+    move_type: physical
+    property: edge
+    slot: gambit
+    power: 22
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    execute_bonus: 1.0
+    tags: [awakened]
+    animation_key: lunge
+    vfx_key: armor_shatter
+    sfx: rejected_crack
+    ai_tags: [damage, finisher]
+
+  - id: tidewall
+    name: "Tidewall"
+    class_id: guardian
+    move_type: physical
+    property: impact
+    slot: basic
+    power: 19
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: [{stat: def, amount: 8}, {stat: res, amount: 8}]
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    tags: [awakened]
+    animation_key: bash
+    vfx_key: shield_impact
+    sfx: art_aegis
+    ai_tags: [damage, buff]
+
+  - id: aegis_tide
+    name: "Aegis Tide"
+    class_id: guardian
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: self
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: deflecting, duration: 2, target: self}]
+    is_buff_move: true
+    terrain_effects: []
+    tags: [awakened]
+    animation_key: guard_up
+    vfx_key: fortify_glow
+    sfx: art_aegis
+    ai_tags: [buff]
+
+  - id: seawall_crash
+    name: "Seawall Crash"
+    class_id: guardian
+    move_type: physical
+    property: impact
+    slot: gambit
+    power: 32
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    staggers: true
+    tags: [awakened]
+    animation_key: bash
+    vfx_key: avalanche_rocks
+    sfx: riven_slam
+    ai_tags: [damage, finisher]
+
+  - id: flame_lance
+    name: "Flame Lance"
+    class_id: mage
+    move_type: magical
+    property: arcane
+    slot: basic
+    power: 22
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    ignore_resist: true
+    tags: [awakened]
+    animation_key: bolt
+    vfx_key: arcane_bolt
+    sfx: art_fireball
+    ai_tags: [damage]
+
+  - id: ember_rain
+    name: "Ember Rain"
+    class_id: mage
+    move_type: magical
+    property: arcane
+    slot: signature
+    power: 15
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: scorched, duration: 2, value: 4, target: enemy}]
+    is_buff_move: false
+    terrain_effects: []
+    tags: [awakened]
+    animation_key: cast_heavy
+    vfx_key: flame_burst
+    sfx: art_fireball
+    ai_tags: [damage, status]
+
+  - id: sunfall
+    name: "Sunfall"
+    class_id: mage
+    move_type: magical
+    property: arcane
+    slot: gambit
+    power: 44
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    telegraph: true
+    tags: [awakened]
+    animation_key: cast_heavy
+    vfx_key: overload_burst
+    sfx: art_lightning
+    ai_tags: [damage, finisher]
+
+  - id: void_chain
+    name: "Void Chain"
+    class_id: sorcerer
+    move_type: magical
+    property: arcane
+    slot: basic
+    power: 22
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: hexed, duration: 2, target: enemy}]
+    is_buff_move: false
+    terrain_effects: []
+    resonance_drain: 30
+    tags: [awakened]
+    animation_key: curse
+    vfx_key: hex_sigil
+    sfx: art_lightning
+    ai_tags: [damage, debuff]
+
+  - id: unweave
+    name: "Unweave"
+    class_id: sorcerer
+    move_type: magical
+    property: arcane
+    slot: signature
+    power: 22
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: [{stat: res, amount: -8}]
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    dispel_buffs: true
+    tags: [awakened]
+    animation_key: cast
+    vfx_key: mind_shards
+    sfx: riven_pulse
+    ai_tags: [damage, debuff]
+
+  - id: event_horizon
+    name: "Event Horizon"
+    class_id: sorcerer
+    move_type: magical
+    property: arcane
+    slot: gambit
+    power: 26
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    per_debuff_bonus: 0.3
+    tags: [awakened]
+    animation_key: cast_heavy
+    vfx_key: voidfire_pillar
+    sfx: rejected_hum
+    ai_tags: [damage, finisher]
+
+  - id: shatterstep
+    name: "Shatterstep"
+    class_id: assassin
+    move_type: physical
+    property: edge
+    slot: basic
+    power: 19
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    speed: 20
+    tags: [awakened]
+    animation_key: strike
+    vfx_key: quick_flash
+    sfx: art_siphon
+    ai_tags: [damage]
+
+  - id: mirror_flurry
+    name: "Mirror Flurry"
+    class_id: assassin
+    move_type: physical
+    property: edge
+    slot: signature
+    power: 24
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    hit_count: 3
+    tags: [awakened]
+    animation_key: slash
+    vfx_key: lethal_gleam
+    sfx: beast_claw
+    ai_tags: [damage]
+
+  - id: final_glint
+    name: "Final Glint"
+    class_id: assassin
+    move_type: physical
+    property: edge
+    slot: gambit
+    power: 18
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    low_hp_bonus: {threshold: 0.3, amount: 2.0}
+    tags: [awakened]
+    animation_key: lunge
+    vfx_key: lethal_gleam
+    sfx: rejected_crack
+    ai_tags: [damage, finisher]
+
+  - id: thornlash
+    name: "Thornlash"
+    class_id: neutral
+    move_type: adaptive
+    property: edge
+    slot: basic
+    power: 14
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: [{stat: spd, amount: -8}]
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    tags: [awakened]
+    animation_key: strike
+    vfx_key: hybrid_spark
+    sfx: art_bow
+    ai_tags: [damage, debuff]
+
+  - id: regrowth
+    name: "Regrowth"
+    class_id: neutral
+    move_type: adaptive
+    property: arcane
+    slot: signature
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: self
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: true
+    terrain_effects: []
+    heal_party: 0.25
+    tags: [awakened]
+    animation_key: buff
+    vfx_key: focus_aura
+    sfx: art_aegis
+    ai_tags: [heal]
+
+  - id: worldroot_verdict
+    name: "Worldroot Verdict"
+    class_id: neutral
+    move_type: adaptive
+    property: impact
+    slot: gambit
+    power: 20
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    is_buff_move: false
+    terrain_effects: []
+    distinct_move_bonus: 0.15
+    tags: [awakened]
+    animation_key: cast_heavy
+    vfx_key: wild_shimmer
+    sfx: choir_toll
+    ai_tags: [damage, finisher]
