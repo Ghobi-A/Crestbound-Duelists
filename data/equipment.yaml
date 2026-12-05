@@ -1,7 +1,10 @@
-# Crestbound Duelists — equipment: charms (single source of truth).
+# Crestbound Duelists — equipment (single source of truth).
 #
-# Each character wears one charm. Effects are typed records read by both
-# battle runtimes:
+# Four slots per Duelist: main_hand, off_hand, armour and accessory (the
+# charms). `slot` defaults to accessory. `classes` lists who may wear a
+# piece (omitted or empty: anyone, including Kai before he holds a class).
+# Each owned piece is worn by one member at a time. Effects are typed
+# records read by both battle runtimes, summed over every worn slot:
 #   affinity            add_weak / add_resist / remove_weak / remove_resist
 #   stat_bonus          {stat, amount}
 #   initiative_bonus    {amount}
@@ -9,6 +12,8 @@
 #   resonance_on_event  {event, amount}     extra Resonance on a crest event
 #   resonance_vs_status {statuses, amount}  Resonance when hitting such a target
 #   brace_pierce        {charges}           Edge hits ignore Brace this many times
+#   basic_element       {element}           the basic attack strikes with this element
+#                                           (when the move has none of its own)
 # Charms change how a Duelist fights; none is a flat upgrade on another.
 
 equipment:
@@ -71,3 +76,251 @@ equipment:
     effects:
       - {type: property_bonus, property: arcane, amount: 0.1}
       - {type: affinity, add_weak: [impact]}
+
+  # ── Gear (class matrix: longsword Warrior; daggers Assassin; bow
+  #    Neutral/Assassin; shield Warrior/Neutral/Guardian; staff Guardian/
+  #    Sorcerer/Neutral/Mage; wand and grimoire Mage/Sorcerer; mace
+  #    Warrior/Guardian). ─────────────────────────────────────────────
+
+  - id: iron_longsword
+    name: Iron Longsword
+    description: A plain, honest blade from Gell's rack. ATK +5.
+    slot: main_hand
+    kind: longsword
+    classes: [warrior]
+    price: 50
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 5}
+
+  - id: emberbrand
+    name: Emberbrand
+    description: A longsword quenched in ash. ATK +3; basic attacks strike with Fire; Edge +5%.
+    slot: main_hand
+    kind: longsword
+    classes: [warrior]
+    price: 95
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 3}
+      - {type: basic_element, element: fire}
+      - {type: property_bonus, property: edge, amount: 0.05}
+
+  - id: twin_daggers
+    name: Twin Daggers
+    description: A matched pair, light in the hand. ATK +3, SPD +4.
+    slot: main_hand
+    kind: daggers
+    classes: [assassin]
+    price: 50
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 3}
+      - {type: stat_bonus, stat: spd, amount: 4}
+
+  - id: nightglass_daggers
+    name: Nightglass Daggers
+    description: Dark glass that drinks the light. ATK +3; basic attacks strike with Dark; act sooner.
+    slot: main_hand
+    kind: daggers
+    classes: [assassin]
+    price: 95
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 3}
+      - {type: basic_element, element: dark}
+      - {type: initiative_bonus, amount: 4}
+
+  - id: ashwood_bow
+    name: Ashwood Bow
+    description: A hunter's bow from the ridge. ATK +4.
+    slot: main_hand
+    kind: bow
+    classes: [neutral, assassin]
+    price: 55
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 4}
+
+  - id: galecaller_bow
+    name: Galecaller Bow
+    description: Its string hums in a crosswind. ATK +2, SPD +3; basic attacks strike with Wind.
+    slot: main_hand
+    kind: bow
+    classes: [neutral, assassin]
+    price: 95
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 2}
+      - {type: stat_bonus, stat: spd, amount: 3}
+      - {type: basic_element, element: wind}
+
+  - id: oak_staff
+    name: Oak Staff
+    description: Seasoned oak, shod in iron. MAG +4, RES +2.
+    slot: main_hand
+    kind: staff
+    classes: [guardian, sorcerer, neutral, mage]
+    price: 50
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: mag, amount: 4}
+      - {type: stat_bonus, stat: res, amount: 2}
+
+  - id: tidecaller_staff
+    name: Tidecaller Staff
+    description: Driftwood that never quite dries. MAG +3, RES +3; basic attacks strike with Water.
+    slot: main_hand
+    kind: staff
+    classes: [guardian, sorcerer, neutral, mage]
+    price: 95
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: mag, amount: 3}
+      - {type: stat_bonus, stat: res, amount: 3}
+      - {type: basic_element, element: water}
+
+  - id: ember_wand
+    name: Ember Wand
+    description: A coal-tipped wand. MAG +5; basic attacks strike with Fire.
+    slot: main_hand
+    kind: wand
+    classes: [mage, sorcerer]
+    price: 70
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: mag, amount: 5}
+      - {type: basic_element, element: fire}
+
+  - id: hollow_wand
+    name: Hollow Wand
+    description: Bored through with a silver thread. MAG +3; Arcane attacks +8%.
+    slot: main_hand
+    kind: wand
+    classes: [mage, sorcerer]
+    price: 90
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: mag, amount: 3}
+      - {type: property_bonus, property: arcane, amount: 0.08}
+
+  - id: iron_mace
+    name: Iron Mace
+    description: Flanged iron on an ash haft. ATK +4, DEF +2.
+    slot: main_hand
+    kind: mace
+    classes: [warrior, guardian]
+    price: 50
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 4}
+      - {type: stat_bonus, stat: def, amount: 2}
+
+  - id: stormhead_mace
+    name: Stormhead Mace
+    description: Its head crackles before rain. ATK +3; basic attacks strike with Thunder; Impact +5%.
+    slot: main_hand
+    kind: mace
+    classes: [warrior, guardian]
+    price: 95
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: atk, amount: 3}
+      - {type: basic_element, element: thunder}
+      - {type: property_bonus, property: impact, amount: 0.05}
+
+  - id: round_shield
+    name: Round Shield
+    description: Boss and rim, nothing fancy. DEF +5.
+    slot: off_hand
+    kind: shield
+    classes: [warrior, neutral, guardian]
+    price: 45
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: def, amount: 5}
+
+  - id: tower_shield
+    name: Tower Shield
+    description: A wall you carry. DEF +7, RES +3, but SPD -4.
+    slot: off_hand
+    kind: shield
+    classes: [warrior, neutral, guardian]
+    price: 85
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: def, amount: 7}
+      - {type: stat_bonus, stat: res, amount: 3}
+      - {type: stat_bonus, stat: spd, amount: -4}
+
+  - id: apprentice_grimoire
+    name: Apprentice Grimoire
+    description: Margins full of someone else's notes. MAG +3, RES +2.
+    slot: off_hand
+    kind: grimoire
+    classes: [mage, sorcerer]
+    price: 45
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: mag, amount: 3}
+      - {type: stat_bonus, stat: res, amount: 2}
+
+  - id: umbral_grimoire
+    name: Umbral Grimoire
+    description: The ink moves when unread. MAG +6, but it leaves you open to Edge.
+    slot: off_hand
+    kind: grimoire
+    classes: [mage, sorcerer]
+    price: 85
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: mag, amount: 6}
+      - {type: affinity, add_weak: [edge]}
+
+  - id: travellers_coat
+    name: Traveller's Coat
+    description: Waxed wool for the south road. DEF +2, RES +2. Anyone can wear it.
+    slot: armour
+    kind: coat
+    price: 35
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: def, amount: 2}
+      - {type: stat_bonus, stat: res, amount: 2}
+
+  - id: ridge_mail
+    name: Ridge Mail
+    description: Riveted rings over quilting. DEF +6, RES +2, but SPD -3.
+    slot: armour
+    kind: mail
+    classes: [warrior, guardian]
+    price: 80
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: def, amount: 6}
+      - {type: stat_bonus, stat: res, amount: 2}
+      - {type: stat_bonus, stat: spd, amount: -3}
+
+  - id: ashweave_robe
+    name: Ashweave Robe
+    description: Cloth that shrugs off sparks. RES +5, MAG +2.
+    slot: armour
+    kind: robe
+    classes: [mage, sorcerer, neutral]
+    price: 75
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: res, amount: 5}
+      - {type: stat_bonus, stat: mag, amount: 2}
+
+  - id: shadowsilk_vest
+    name: Shadowsilk Vest
+    description: Close-fitting and quiet. SPD +4, DEF +2.
+    slot: armour
+    kind: vest
+    classes: [assassin, neutral]
+    price: 75
+    source: shop
+    effects:
+      - {type: stat_bonus, stat: spd, amount: 4}
+      - {type: stat_bonus, stat: def, amount: 2}

@@ -17295,6 +17295,356 @@
     [
      {
       "kind": "move",
+      "move": "power_slash",
+      "target": "e1"
+     },
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e1"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "undercut_sweep",
+      "target": "e0"
+     },
+     {
+      "kind": "move",
+      "move": "fireball",
+      "target": "e0"
+     }
+    ]
+   ],
+   "dice": [
+    1144065,
+    12127197,
+    2426790,
+    4378157,
+    2476399,
+    3348977,
+    1149148,
+    8579904,
+    6773332,
+    6787137,
+    6601651,
+    804480,
+    13223676,
+    5353772,
+    10521815,
+    11845461,
+    5060025,
+    519144,
+    13866480,
+    5839624,
+    3743068,
+    5136299,
+    6336744,
+    9738682,
+    6755903,
+    12250245,
+    7391569,
+    13605416,
+    4333374,
+    2023263,
+    1367368,
+    2711131,
+    5662687,
+    5308548,
+    6277115,
+    9287447,
+    1765055,
+    2149131,
+    12386002,
+    5313740,
+    6804074,
+    7147148,
+    15446790,
+    8905901,
+    4223989,
+    2079140,
+    13795200,
+    13075558,
+    20213,
+    10067820,
+    11130240,
+    503318,
+    7734126,
+    5582113,
+    7510143,
+    8327107,
+    3677999,
+    1094018,
+    2253328,
+    1622741,
+    3114562,
+    99472,
+    10629461,
+    16757653,
+    11550484,
+    3884222
+   ],
+   "encounter": {
+    "battlefield_effect": {},
+    "enemy_party": [
+     {
+      "affinity": {
+       "resist": [
+        "impact"
+       ],
+       "resist_elements": [
+        "earth"
+       ],
+       "weak": [
+        "arcane"
+       ],
+       "weak_elements": [
+        "fire"
+       ]
+      },
+      "ai_profile": "aggressive",
+      "class_id": "guardian",
+      "move_ids": [
+       "husk_slam",
+       "husk_grind"
+      ],
+      "name": "Riven Husk",
+      "passives": [
+       "riven_spines"
+      ],
+      "position": "front",
+      "sprite_key": "riven_husk",
+      "stat_scale": {
+       "hp": 0.9
+      }
+     },
+     {
+      "affinity": {
+       "resist": [
+        "arcane"
+       ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
+       "weak": [
+        "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
+       ]
+      },
+      "ai_profile": "disruptive",
+      "class_id": "sorcerer",
+      "move_ids": [
+       "wisp_flicker",
+       "wisp_chill"
+      ],
+      "name": "Riven Wisp",
+      "position": "back",
+      "sprite_key": "riven_wisp",
+      "stat_scale": {
+       "hp": 0.55,
+       "mag": 0.9
+      }
+     }
+    ],
+    "level": 3,
+    "name": "gear_slots",
+    "objective": "defeat_all",
+    "objective_params": {}
+   },
+   "id": "gear_slots",
+   "inventory": {},
+   "log": [
+    "type=action_start|actor=e1|target=p0|label=Chill",
+    "type=damage|actor=e1|target=p0|amount=13|ko=0|affinity=weak|pierced=0|move_name=Chill",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=crest|unit=e1|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=stat_mod|target=p0|amount=-8|stat=spd",
+    "type=status|target=p0|status=frostbound",
+    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=action_start|actor=p1|target=e0|label=Overload",
+    "type=crest|unit=p1|event=gambit_used|gained=0",
+    "type=damage|actor=p1|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Overload",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=crest|unit=p1|event=magical_hit|gained=8",
+    "type=crest|unit=p1|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p1|amount=-4|stat=res",
+    "type=action_start|actor=p0|target=e1|label=Power Slash",
+    "type=damage|actor=p0|target=e1|amount=22|ko=0|affinity=weak|pierced=0|move_name=Power Slash",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e1|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e1|delayed=0",
+    "type=action_start|actor=e0|target=p1|label=Grind",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=miss|actor=e0|target=p1|move_name=Grind",
+    "type=action_start|actor=e1|target=p0|label=Flicker",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p0|amount=18|ko=0|affinity=weak|pierced=0|move_name=Flicker",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e1|event=weakness_hit|gained=0",
+    "type=stagger|target=p0|delayed=0",
+    "type=action_start|actor=p1|target=e0|label=Arcane Bolt",
+    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=damage|actor=p1|target=e0|amount=22|ko=0|affinity=weak|pierced=0|move_name=Arcane Bolt",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=magical_hit|gained=8",
+    "type=crest|unit=p1|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p1|label=Slam",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p1|amount=15|ko=0|affinity=weak|pierced=0|move_name=Slam",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=action_start|actor=p0|target=e1|label=Power Slash",
+    "type=damage|actor=p0|target=e1|amount=23|ko=0|affinity=weak|pierced=0|move_name=Power Slash",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e1|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e1|delayed=0",
+    "type=action_start|actor=e1|target=p1|label=Chill",
+    "type=crest|unit=e1|event=low_hp_action|gained=0",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p1|amount=6|ko=0|affinity=resist|pierced=0|move_name=Chill",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
+    "type=stat_mod|target=p1|amount=-8|stat=spd",
+    "type=status|target=p1|status=frostbound",
+    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=action_start|actor=p1|target=e1|label=Overload",
+    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=crest|unit=p1|event=gambit_used|gained=0",
+    "type=damage|actor=p1|target=e1|amount=21|ko=1|affinity=resist|pierced=0|move_name=Overload",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e1|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=crest|unit=p1|event=magical_hit|gained=8",
+    "type=stat_mod|target=p1|amount=-4|stat=res",
+    "type=retarget|actor=p0|target=e0",
+    "type=action_start|actor=p0|target=e0|label=Power Slash",
+    "type=damage|actor=p0|target=e0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Power Slash",
+    "type=counter|actor=e0|target=p0|amount=3|ko=0|source=thorns",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|target=p1|label=Grind",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p1|amount=22|ko=0|affinity=weak|pierced=0|move_name=Grind",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=status|target=p1|status=poison",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=dot|target=p1|amount=1|ko=0|status=poison",
+    "type=action_start|actor=e0|target=p1|label=Slam",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p1|amount=17|ko=0|affinity=weak|pierced=0|move_name=Slam",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=action_start|actor=p1|target=e0|label=Fireball",
+    "type=resonance_spent|unit=p1|amount=40",
+    "type=crest|unit=p1|event=low_hp_action|gained=0",
+    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=miss|actor=p1|target=e0|move_name=Fireball",
+    "type=action_start|actor=p0|target=e0|label=Undercut Sweep",
+    "type=resonance_spent|unit=p0|amount=40",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=damage|actor=p0|target=e0|amount=31|ko=1|affinity=|pierced=0|move_name=Undercut Sweep",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=status|target=e0|status=exposed",
+    "type=crest|unit=p0|event=status_applied|gained=0",
+    "type=dot|target=p1|amount=3|ko=0|status=poison"
+   ],
+   "outcome": "victory",
+   "players": [
+    {
+     "class_id": "warrior",
+     "crest_id": "crimson_crest",
+     "entity_id": "",
+     "equipment": [
+      "emberbrand",
+      "tower_shield",
+      "ridge_mail",
+      "whetstone_token"
+     ],
+     "name": "Kai",
+     "position": "front"
+    },
+    {
+     "class_id": "mage",
+     "crest_id": "ember_crest",
+     "entity_id": "",
+     "equipment": [
+      "ember_wand",
+      "umbral_grimoire",
+      "ashweave_robe"
+     ],
+     "name": "Caster",
+     "position": "back"
+    }
+   ],
+   "rounds": 4
+  },
+  {
+   "commands": [
+    [
+     {
+      "kind": "move",
+      "move": "power_slash",
+      "target": "e1"
+     },
+     {
+      "kind": "move",
+      "move": "overload",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "power_slash",
+      "target": "e1"
+     },
+     {
+      "kind": "move",
+      "move": "arcane_bolt",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
       "move": "undercut_sweep",
       "target": "e1"
      },

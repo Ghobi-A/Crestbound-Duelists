@@ -180,6 +180,11 @@ def scenario_specs():
     specs.append({"id": "levels_unbonded", "seed": 1531, "level": 3,
                   "players": [c("kai_unbonded", level=3)], "enemies": [c("greymaw")],
                   "inventory": {"potion": 2}})
+    # Gear: every slot worn, and weapons that give the basic attack an element.
+    specs.append({"id": "gear_slots", "seed": 1540, "level": 3,
+                  "players": [_duelist("Kai", "warrior", equipment=["emberbrand", "tower_shield", "ridge_mail", "whetstone_token"]),
+                              _duelist("Caster", "mage", equipment=["ember_wand", "umbral_grimoire", "ashweave_robe"])],
+                  "enemies": [c("riven_husk"), c("riven_wisp")]})
     # Range: back-row casters in ranged stance against melee bruisers, and a
     # thorned husk that answers close blows.
     for seed in range(2):

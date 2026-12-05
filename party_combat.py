@@ -274,7 +274,11 @@ class Unit:
     def effective_move(self, move: dict) -> dict:
         """A move as it resolves now: an Art's `awakened` override applies while Awakened."""
         if self.awakening_active() and move.get("awakened"):
-            return {**move, **move["awakened"]}
+            move = {**move, **move["awakened"]}
+        if move.get("slot", "") == "basic" and not move.get("element"):
+            # A weapon's innate element carries into the basic attack.
+            for effect in _equipment_effects(self, "basic_element"):
+                return {**move, "element": effect["element"]}
         return move
 
     def note_move_used(self, move: dict) -> None:
@@ -476,6 +480,21 @@ def _equipment_effects(unit: Unit, effect_type: str) -> list:
     return [e for e in unit.equipment.get("effects", []) if e.get("type") == effect_type]
 
 
+def equipment_ids(raw) -> list:
+    """A build's `equipment`: one id (a charm) or a list (every worn slot)."""
+    if isinstance(raw, (list, tuple)):
+        return [str(i) for i in raw if i]
+    return [str(raw)] if raw else []
+
+
+def merged_equipment(raw, data: GameData) -> dict:
+    """Every worn piece as one record: their effects, in slot order."""
+    records = [data.equipment[i] for i in equipment_ids(raw) if i in data.equipment]
+    if not records:
+        return {}
+    return {"id": ",".join(r["id"] for r in records), "effects": [e for r in records for e in r.get("effects", [])]}
+
+
 def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit:
     """A battle unit from a build: {name, class_id, crest_id, entity_id,
     position, move_ids?, stats?, stat_scale?, affinity?, ai_profile?,
@@ -488,7 +507,7 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
     apply_level(base, build, team, data)
     crest = data.crests.get(str(build.get("crest_id", "") or ""), {})
     entity = data.entities.get(str(build.get("entity_id", "") or ""), {})
-    equipment = data.equipment.get(str(build.get("equipment", "") or ""), {})
+    equipment = merged_equipment(build.get("equipment"), data)
     move_ids = list(build.get("move_ids") or class_record.get("move_ids", []))
     if not build.get("move_ids") and entity.get("granted_move") in data.moves:
         move_ids.append(entity["granted_move"])

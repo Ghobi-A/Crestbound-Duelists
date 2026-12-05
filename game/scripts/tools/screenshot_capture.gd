@@ -60,6 +60,7 @@ const SCENE_PATHS := {
 	"menu_party": "res://scenes/overworld/greymere.tscn",
 	"menu_status": "res://scenes/overworld/greymere.tscn",
 	"menu_abilities": "res://scenes/overworld/greymere.tscn",
+	"menu_equip": "res://scenes/overworld/greymere.tscn",
 	"menu_crests": "res://scenes/overworld/greymere.tscn",
 	"menu_entities": "res://scenes/overworld/greymere.tscn",
 	"menu_inventory": "res://scenes/overworld/greymere.tscn",
@@ -182,6 +183,11 @@ func _ready() -> void:
 	elif target == "pause_menu":
 		scene.open_menu()
 	elif target.begins_with("menu_"):
+		if target == "menu_equip":
+			# A geared Warrior: weapon, shield, armour and a charm.
+			for piece in ["emberbrand", "round_shield", "ridge_mail", "road_charm"]:
+				GameState.equipment_owned.append(piece)
+				GameState.equip("kai", piece)
 		scene.open_menu()
 		scene._pause.select_tab(target.trim_prefix("menu_").capitalize())
 	if STORY_SHOTS.has(target) and STORY_SHOTS[target].has("dialogue"):

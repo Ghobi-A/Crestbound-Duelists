@@ -21,6 +21,8 @@ def test_charms_trade_rather_than_stack_flat_power():
     charms = loaders.load_equipment()
     assert {"greymaw_fang", "drowned_bell", "wardens_sigil"} <= set(charms)
     for charm_id, charm in charms.items():
+        if charm["slot"] != "accessory":
+            continue   # gear (weapons, shields, armour) is the stat layer
         kinds = {effect["type"] for effect in charm["effects"]}
         assert kinds != {"stat_bonus"}, charm_id
     shop = [c for c in charms.values() if c.get("source") == "shop"]

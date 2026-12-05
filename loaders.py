@@ -814,8 +814,12 @@ def validate_build(where: str, build: dict) -> None:
     if not isinstance(build.get("tags", []), list):
         raise DataValidationError(f"{where}: tags must be a list.")
     equipment = build.get("equipment", "")
-    if equipment and equipment not in _equipment():
-        raise DataValidationError(f"{where}: unknown equipment '{equipment}'.")
+    worn = equipment if isinstance(equipment, list) else [equipment] if equipment else []
+    if any(piece not in _equipment() for piece in worn):
+        raise DataValidationError(f"{where}: unknown equipment in {worn}.")
+    slots = [_equipment()[piece]["slot"] for piece in worn]
+    if len(slots) != len(set(slots)):
+        raise DataValidationError(f"{where}: one piece of equipment per slot.")
     gauge = build.get("resonance_gain")
     if gauge is not None:
         if build.get("crest_id"):
@@ -862,8 +866,9 @@ def load_encounters() -> dict[str, dict]:
 _ITEM_EFFECTS = ("heal", "cure", "resonance", "revive")
 _EQUIPMENT_EFFECTS = (
     "affinity", "stat_bonus", "initiative_bonus", "property_bonus",
-    "resonance_on_event", "resonance_vs_status", "brace_pierce",
+    "resonance_on_event", "resonance_vs_status", "brace_pierce", "basic_element",
 )
+EQUIPMENT_SLOTS = ("main_hand", "off_hand", "armour", "accessory")
 
 
 @lru_cache(maxsize=1)
@@ -923,6 +928,19 @@ def _equipment() -> dict[str, dict]:
                 for key in ("add_weak", "add_resist", "remove_weak", "remove_resist"):
                     if any(p not in PROPERTIES for p in effect.get(key, [])):
                         raise DataValidationError(f"{where}: affinity changes must name {PROPERTIES}.")
+            if effect["type"] == "basic_element" and effect.get("element") not in ELEMENTS:
+                raise DataValidationError(f"{where}: basic_element needs an element from {ELEMENTS}.")
+            if effect["type"] == "stat_bonus" and (effect.get("stat") not in STAT_KEYS or effect.get("stat") == "hp"
+                                                   or not isinstance(effect.get("amount"), int)):
+                raise DataValidationError(f"{where}: stat_bonus needs a non-HP stat and an integer amount.")
+        record.setdefault("slot", "accessory")
+        if record["slot"] not in EQUIPMENT_SLOTS:
+            raise DataValidationError(f"{where}: slot must be one of {EQUIPMENT_SLOTS}.")
+        classes = record.setdefault("classes", [])
+        if not isinstance(classes, list) or any(c not in _classes() for c in classes):
+            raise DataValidationError(f"{where}: classes must list known class ids.")
+        if sum(e["type"] == "basic_element" for e in record["effects"]) > 1:
+            raise DataValidationError(f"{where}: at most one basic_element.")
     return records
 
 

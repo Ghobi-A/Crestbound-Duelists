@@ -248,8 +248,11 @@ func member_build(entry: Dictionary) -> Dictionary:
 	var loadout: Array = entry.get("loadout", [])
 	if not loadout.is_empty():
 		build["move_ids"] = loadout.duplicate()
-	if str(entry.get("equipment", "")) != "":
+	var worn := worn_pieces(entry)
+	if worn.size() == 1 and str(entry.get("equipment", "")) != "":
 		build["equipment"] = str(entry.equipment)
+	elif not worn.is_empty():
+		build["equipment"] = worn
 	var passives: Array = build.get("passives", []).duplicate()
 	for passive_id in entry.get("passives", []):
 		if not passives.has(passive_id): passives.append(passive_id)
@@ -382,6 +385,7 @@ func _apply_class(class_id: String) -> void:
 	class_xp[class_id] = int(class_xp.get(class_id, 0))
 	for move_id in mastery_moves_learned(class_id):
 		unlock_move("kai", str(move_id))
+	_drop_unsuitable_gear(kai)
 	kai.erase("current_hp")
 
 
@@ -483,16 +487,73 @@ func set_loadout(member_id: String, move_ids: Array) -> bool:
 	return true
 
 
-func equip(member_id: String, charm_id: String) -> bool:
-	## Wear a charm (or "" to remove). Each charm is worn by one member.
+const GEAR_SLOTS := ["main_hand", "off_hand", "armour"]
+
+
+func worn_pieces(entry: Dictionary) -> Array:
+	## Every piece a member wears, in slot order (main hand, off hand, armour, charm).
+	var worn: Array = []
+	var gear: Dictionary = entry.get("gear", {}) if entry.get("gear", {}) is Dictionary else {}
+	for slot in GEAR_SLOTS:
+		if str(gear.get(slot, "")) != "":
+			worn.append(str(gear[slot]))
+	if str(entry.get("equipment", "")) != "":
+		worn.append(str(entry.equipment))
+	return worn
+
+
+func worn_in(entry: Dictionary, slot: String) -> String:
+	if slot == "accessory":
+		return str(entry.get("equipment", ""))
+	var gear: Dictionary = entry.get("gear", {}) if entry.get("gear", {}) is Dictionary else {}
+	return str(gear.get(slot, ""))
+
+
+func member_class(entry: Dictionary) -> String:
+	return str(member_build(entry).get("class_id", ""))
+
+
+func can_wear(entry: Dictionary, piece_id: String) -> bool:
+	## Gear lists the classes that may wear it; an empty list is anyone's.
+	var classes: Array = GameData.get_equipment(piece_id).get("classes", [])
+	return classes.is_empty() or classes.has(member_class(entry))
+
+
+func _set_worn(entry: Dictionary, slot: String, piece_id: String) -> void:
+	if slot == "accessory":
+		entry["equipment"] = piece_id
+		return
+	var gear: Dictionary = entry.get("gear", {}) if entry.get("gear", {}) is Dictionary else {}
+	gear[slot] = piece_id
+	entry["gear"] = gear
+
+
+func equip(member_id: String, piece_id: String, slot := "accessory") -> bool:
+	## Wear an owned piece in its slot (or "" to clear `slot`). Each piece
+	## is worn by one member; gear must suit the wearer's class.
 	var entry := member(member_id)
-	if entry.is_empty() or (charm_id != "" and not equipment_owned.has(charm_id)):
+	if entry.is_empty():
 		return false
+	if piece_id == "":
+		_set_worn(entry, slot, "")
+		return true
+	var piece := GameData.get_equipment(piece_id)
+	if piece.is_empty() or not equipment_owned.has(piece_id) or not can_wear(entry, piece_id):
+		return false
+	var piece_slot := str(piece.get("slot", "accessory"))
 	for other in party:
-		if str(other.get("equipment", "")) == charm_id and charm_id != "":
-			other["equipment"] = ""
-	entry["equipment"] = charm_id
+		if worn_in(other, piece_slot) == piece_id:
+			_set_worn(other, piece_slot, "")
+	_set_worn(entry, piece_slot, piece_id)
 	return true
+
+
+func _drop_unsuitable_gear(entry: Dictionary) -> void:
+	## After a class change: gear the new class can't wear goes back in the bag.
+	for slot in GEAR_SLOTS:
+		var piece := worn_in(entry, slot)
+		if piece != "" and not can_wear(entry, piece):
+			_set_worn(entry, slot, "")
 
 
 # ── Flags, quests and rewards ────────────────────────────────────────
@@ -670,8 +731,10 @@ func purchase_item(id: String) -> String:
 
 func purchase_charm(id: String) -> String:
 	var charm := GameData.get_equipment(id)
-	if charm.is_empty() or equipment_owned.has(id):
+	if charm.is_empty():
 		return "Unavailable."
+	if equipment_owned.has(id):
+		return "Already owned."
 	var price := int(charm.get("price", 0))
 	if price <= 0 or crowns < price:
 		return "Not enough crowns."
@@ -775,6 +838,8 @@ func from_save_dict(data: Dictionary) -> void:
 			entry[key] = entry.get(key, []).map(func(v): return str(v))
 		if not entry.has("equipment"):
 			entry["equipment"] = ""
+		if not entry.get("gear", {}) is Dictionary:
+			entry["gear"] = {}
 		if entry.has("current_hp"):
 			entry["current_hp"] = int(entry.current_hp)
 	pending_encounter = data.get("pending_encounter", "hollow_court_battle")

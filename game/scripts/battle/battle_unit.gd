@@ -110,7 +110,9 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 	unit.class_id = str(build.get("class_id", ""))
 	unit.crest_id = str(build.get("crest_id", ""))
 	unit.entity_id = str(build.get("entity_id", ""))
-	unit.equipment_id = str(build.get("equipment", ""))
+	var worn: Array = build.get("equipment", []) if build.get("equipment", "") is Array else [build.get("equipment", "")]
+	worn = worn.filter(func(i): return str(i) != "")
+	unit.equipment_id = ",".join(worn.map(func(i): return str(i)))
 	unit.team = team_
 	unit.slot_index = slot
 	unit.position = str(build.get("position", "front"))
@@ -123,8 +125,12 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 		unit.resonance_gain = (build.get("resonance_gain", {}) as Dictionary).duplicate()
 	if unit.entity_id != "":
 		unit.entity_record = game_data.get_entity(unit.entity_id)
-	if unit.equipment_id != "":
-		unit.equipment_record = game_data.get_equipment(unit.equipment_id)
+	# Every worn piece as one record: their effects, in slot order. Mirrors Python.
+	var effects: Array = []
+	for piece_id in worn:
+		effects.append_array(game_data.get_equipment(str(piece_id)).get("effects", []))
+	if not effects.is_empty():
+		unit.equipment_record = {"id": unit.equipment_id, "effects": effects}
 	var explicit_stats: Variant = build.get("stats", null)
 	unit.base_stats = (explicit_stats if explicit_stats is Dictionary and not explicit_stats.is_empty() else unit.class_record.get("base_stats", {})).duplicate()
 	var scale: Dictionary = build.get("stat_scale", {}) if build.get("stat_scale", {}) is Dictionary else {}
@@ -344,7 +350,11 @@ func resonance_cost_of(move: Dictionary) -> int:
 func effective_move(move: Dictionary) -> Dictionary:
 	## A move as it resolves now: an Art's `awakened` override applies while Awakened.
 	if awakening_active() and move.has("awakened") and not (move.awakened as Dictionary).is_empty():
-		return move.merged(move.awakened, true)
+		move = move.merged(move.awakened, true)
+	if str(move.get("slot", "")) == "basic" and str(move.get("element", "")) == "":
+		# A weapon's innate element carries into the basic attack.
+		for effect in equipment_effects("basic_element"):
+			return move.merged({"element": str(effect.element)}, true)
 	return move
 
 

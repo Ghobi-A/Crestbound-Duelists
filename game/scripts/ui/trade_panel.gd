@@ -66,6 +66,12 @@ func open(as_shop: bool, shop_title := "GELL'S GOODS") -> void:
 	shopping = as_shop
 	_shop_title = shop_title
 	_items = ItemCatalog.all()
+	if as_shop:
+		# Gear and charms on the rack, after the supplies, cheapest first.
+		var gear: Array = GameData.datasets.get("equipment", {}).values().filter(func(p): return str(p.get("source", "")) == "shop")
+		gear.sort_custom(func(a, b): return int(a.price) < int(b.price) or (int(a.price) == int(b.price) and str(a.id) < str(b.id)))
+		for piece in gear:
+			_items.append(piece.merged({"gear": true}))
 	cursor = 0
 	target = 0
 	_message.text = ""
@@ -103,7 +109,10 @@ func _refresh() -> void:
 			var id := str(item.id)
 			_rows[i].text = str(item.name)
 			_prices[i].text = "%d C" % int(item.price)
-			_owned[i].text = ("OWN %d" if shopping else "x%d") % int(GameState.inventory.get(id, 0))
+			if item.get("gear", false):
+				_owned[i].text = "OWNED" if GameState.equipment_owned.has(id) else _gear_tag(item)
+			else:
+				_owned[i].text = ("OWN %d" if shopping else "x%d") % int(GameState.inventory.get(id, 0))
 			var colour := UiStyle.GOLD_BRIGHT if index == cursor else UiStyle.TEXT
 			_rows[i].add_theme_color_override("font_color", colour)
 			_prices[i].add_theme_color_override("font_color", colour)
@@ -114,6 +123,11 @@ func _refresh() -> void:
 	var member: Dictionary = GameState.party[target] if target < GameState.party.size() else {}
 	var maximum := GameState.member_max_hp(member) if not member.is_empty() else 1
 	_party.text = "USE ON  ◀ %s  %d/%d HP ▶" % [str(member.get("name", "")), GameState.member_hp(member) if not member.is_empty() else 0, maximum] if not shopping else ""
+
+static func _gear_tag(piece: Dictionary) -> String:
+	## A short slot label for the stock column.
+	return {"main_hand": "WEAPON", "off_hand": "OFF HAND", "armour": "ARMOUR"}.get(str(piece.get("slot", "")), "CHARM")
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not active or not event.is_pressed() or event.is_echo():
@@ -131,9 +145,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		target = wrapi(target + (-1 if event.is_action_pressed("move_left") else 1), 0, maxi(1, GameState.party.size()))
 	elif event.is_action_pressed("interact") and not _items.is_empty():
 		var id := str(_items[cursor].id)
-		var before := int(GameState.inventory.get(id, 0))
-		_message.text = GameState.purchase_item(id) if shopping else GameState.use_item(id, target)
-		var after := int(GameState.inventory.get(id, 0))
+		var is_gear := bool(_items[cursor].get("gear", false))
+		var before := GameState.equipment_owned.size() if is_gear else int(GameState.inventory.get(id, 0))
+		if is_gear:
+			_message.text = GameState.purchase_charm(id)
+		else:
+			_message.text = GameState.purchase_item(id) if shopping else GameState.use_item(id, target)
+		var after := GameState.equipment_owned.size() if is_gear else int(GameState.inventory.get(id, 0))
 		if before == after:
 			AudioRouter.play_sfx("ui", "denied")
 		elif shopping:

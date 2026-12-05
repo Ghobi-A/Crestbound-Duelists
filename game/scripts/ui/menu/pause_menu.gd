@@ -13,8 +13,8 @@ signal title_requested
 
 const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 const FILTERS := ["Main", "Side", "Completed"]
-const TABS := ["Party", "Status", "Abilities", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
-const ENTERABLE := ["Abilities", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
+const TABS := ["Party", "Status", "Abilities", "Equip", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
+const ENTERABLE := ["Abilities", "Equip", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
 const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 ## The playtest debug tab (GameState.debug_enabled: ?debug=1 on the web).
 ## Every row goes through GameState or the normal travel and battle paths.
@@ -121,7 +121,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			tab = wrapi(tab + vertical, 0, tabs.size())
 			status_text = ""
 			AudioRouter.play_sfx("ui", "move", -6.0)
-		elif horizontal != 0 and current_tab() in ["Status", "Abilities", "Crests", "Entities"]:
+		elif horizontal != 0 and current_tab() in ["Status", "Abilities", "Equip", "Crests", "Entities"]:
 			member_index = wrapi(member_index + horizontal, 0, maxi(1, GameState.party.size()))
 			AudioRouter.play_sfx("ui", "move", -6.0)
 		elif event.is_action_pressed("interact") and current_tab() in ENTERABLE:
@@ -144,6 +144,12 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 				AudioRouter.play_sfx("ui", "move", -6.0)
 			elif horizontal != 0 or confirm:
 				_cycle_move(1 if horizontal >= 0 else -1)
+		"Equip":
+			if vertical != 0:
+				row = wrapi(row + vertical, 0, EQUIP_SLOTS.size())
+				AudioRouter.play_sfx("ui", "move", -6.0)
+			elif horizontal != 0 or confirm:
+				_cycle_gear(1 if horizontal >= 0 else -1)
 		"Inventory":
 			var items := _items()
 			if vertical != 0:
@@ -251,6 +257,37 @@ func _loadout() -> Array:
 	return [] if entry.is_empty() else GameState.equipped_moves(entry)
 
 
+const EQUIP_SLOTS := [["main_hand", "Main hand"], ["off_hand", "Off hand"], ["armour", "Armour"], ["accessory", "Charm"]]
+
+
+func _gear_options(slot: String) -> Array:
+	## Nothing, then every owned piece for the slot the member can wear.
+	var entry := _member()
+	var options: Array = [""]
+	for piece_id in GameState.equipment_owned:
+		var piece := GameData.get_equipment(str(piece_id))
+		if str(piece.get("slot", "accessory")) == slot and GameState.can_wear(entry, str(piece_id)):
+			options.append(str(piece_id))
+	return options
+
+
+func _cycle_gear(direction: int) -> void:
+	var entry := _member()
+	if entry.is_empty():
+		return
+	var slot := str(EQUIP_SLOTS[row][0])
+	var options := _gear_options(slot)
+	if options.size() <= 1:
+		status_text = "Nothing owned for this slot that %s can use." % str(GameState.member_build(entry).get("name", ""))
+		AudioRouter.play_sfx("ui", "denied", -6.0)
+		return
+	var at := options.find(GameState.worn_in(entry, slot))
+	var choice := str(options[wrapi(at + direction, 0, options.size())])
+	if GameState.equip(str(entry.id), choice, slot):
+		status_text = "%s equipped." % str(GameData.get_equipment(choice).get("name", choice)) if choice != "" else "Slot cleared."
+		AudioRouter.play_sfx("ui", "unlock", -10.0)
+
+
 func _cycle_move(direction: int) -> void:
 	## Swap the selected slot for the next unlocked move not already equipped.
 	var entry := _member()
@@ -312,7 +349,7 @@ func _refresh() -> void:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
 		hints = [["move_v", "Tab"], ["interact", "Open"], ["cancel", "Close"]]
-	elif current_tab() in ["Status", "Abilities", "Crests", "Entities"] and GameState.party.size() > 1:
+	elif current_tab() in ["Status", "Abilities", "Equip", "Crests", "Entities"] and GameState.party.size() > 1:
 		hints = [["move_v", "Tab"], ["move_h", "Duelist"], ["cancel", "Close"]]
 	_hints.set_items(hints)
 	_settings.visible = current_tab() == "Settings"
@@ -432,6 +469,43 @@ func _mastery_line() -> String:
 	if rank < moves.size() and rank < ranks.size():
 		line += "  ·  %s at %d class XP (%d)" % [str(GameData.get_move(str(moves[rank])).get("name", moves[rank])), int(ranks[rank]), int(GameState.class_xp.get(class_id, 0))]
 	return line
+
+
+func _draw_equip() -> void:
+	var build := _member_heading("Equip")
+	if build.is_empty():
+		return
+	var entry := _member()
+	var x := CONTENT.position.x + 8
+	for i in EQUIP_SLOTS.size():
+		var slot := str(EQUIP_SLOTS[i][0])
+		var piece_id := GameState.worn_in(entry, slot)
+		var piece := GameData.get_equipment(piece_id) if piece_id != "" else {}
+		var band := Rect2(x - 3, CONTENT.position.y + 19 + i * 17, CONTENT.size.x - 10, 15)
+		var selected := in_content and i == row
+		if selected:
+			UiStyle.draw_selection_band(_page, band)
+		_text(band.position + Vector2(5, 7), str(EQUIP_SLOTS[i][1]).to_upper(), 5, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+		_text(band.position + Vector2(5, 13.5), str(piece.get("name", "—")), 7, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, 100, UiStyle.SERIF_BOLD)
+		var kind := str(piece.get("kind", ""))
+		if kind != "":
+			_text(band.position + Vector2(110, 13.5), kind.capitalize(), 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
+	var focus_id := GameState.worn_in(entry, str(EQUIP_SLOTS[clampi(row, 0, EQUIP_SLOTS.size() - 1)][0])) if in_content else ""
+	var note := str(GameData.get_equipment(focus_id).get("description", "")) if focus_id != "" else "Gear is bought from traders; each piece suits certain classes."
+	var lines := UiStyle.wrap(note, CONTENT.size.x - 16, 6)
+	for i in mini(2, lines.size()):
+		_text(Vector2(x, CONTENT.position.y + 99 + 8 * i), lines[i], 6, UiStyle.TEXT_DIM)
+	var stats := GameState.member_stats(entry)
+	var bonus := {}
+	for piece_id in GameState.worn_pieces(entry):
+		for effect in GameData.get_equipment(str(piece_id)).get("effects", []):
+			if str(effect.get("type", "")) == "stat_bonus":
+				bonus[str(effect.stat)] = int(bonus.get(str(effect.stat), 0)) + int(effect.amount)
+	var parts: Array = []
+	for stat in ["atk", "mag", "def", "res", "spd"]:
+		var total := int(stats.get(stat, 0)) + int(bonus.get(stat, 0))
+		parts.append("%s %d%s" % [stat.to_upper(), total, "" if int(bonus.get(stat, 0)) == 0 else " (%+d)" % int(bonus[stat])])
+	_text(Vector2(x, CONTENT.end.y - 13), "  ".join(parts), 6, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
 
 
 func _draw_crests() -> void:

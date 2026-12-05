@@ -1,5 +1,77 @@
 {
+  "apprentice_grimoire": {
+    "classes": [
+      "mage",
+      "sorcerer"
+    ],
+    "description": "Margins full of someone else's notes. MAG +3, RES +2.",
+    "effects": [
+      {
+        "amount": 3,
+        "stat": "mag",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 2,
+        "stat": "res",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "apprentice_grimoire",
+    "kind": "grimoire",
+    "name": "Apprentice Grimoire",
+    "price": 45,
+    "slot": "off_hand",
+    "source": "shop"
+  },
+  "ashweave_robe": {
+    "classes": [
+      "mage",
+      "sorcerer",
+      "neutral"
+    ],
+    "description": "Cloth that shrugs off sparks. RES +5, MAG +2.",
+    "effects": [
+      {
+        "amount": 5,
+        "stat": "res",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 2,
+        "stat": "mag",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "ashweave_robe",
+    "kind": "robe",
+    "name": "Ashweave Robe",
+    "price": 75,
+    "slot": "armour",
+    "source": "shop"
+  },
+  "ashwood_bow": {
+    "classes": [
+      "neutral",
+      "assassin"
+    ],
+    "description": "A hunter's bow from the ridge. ATK +4.",
+    "effects": [
+      {
+        "amount": 4,
+        "stat": "atk",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "ashwood_bow",
+    "kind": "bow",
+    "name": "Ashwood Bow",
+    "price": 55,
+    "slot": "main_hand",
+    "source": "shop"
+  },
   "drowned_bell": {
+    "classes": [],
     "description": "A cracked bell-tongue from the Drowned Gallery. Bracing rings it: +6 Resonance whenever you Brace.",
     "effects": [
       {
@@ -11,9 +83,92 @@
     "id": "drowned_bell",
     "name": "Drowned Bell",
     "price": 0,
+    "slot": "accessory",
     "source": "found"
   },
+  "ember_wand": {
+    "classes": [
+      "mage",
+      "sorcerer"
+    ],
+    "description": "A coal-tipped wand. MAG +5; basic attacks strike with Fire.",
+    "effects": [
+      {
+        "amount": 5,
+        "stat": "mag",
+        "type": "stat_bonus"
+      },
+      {
+        "element": "fire",
+        "type": "basic_element"
+      }
+    ],
+    "id": "ember_wand",
+    "kind": "wand",
+    "name": "Ember Wand",
+    "price": 70,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "emberbrand": {
+    "classes": [
+      "warrior"
+    ],
+    "description": "A longsword quenched in ash. ATK +3; basic attacks strike with Fire; Edge +5%.",
+    "effects": [
+      {
+        "amount": 3,
+        "stat": "atk",
+        "type": "stat_bonus"
+      },
+      {
+        "element": "fire",
+        "type": "basic_element"
+      },
+      {
+        "amount": 0.05,
+        "property": "edge",
+        "type": "property_bonus"
+      }
+    ],
+    "id": "emberbrand",
+    "kind": "longsword",
+    "name": "Emberbrand",
+    "price": 95,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "galecaller_bow": {
+    "classes": [
+      "neutral",
+      "assassin"
+    ],
+    "description": "Its string hums in a crosswind. ATK +2, SPD +3; basic attacks strike with Wind.",
+    "effects": [
+      {
+        "amount": 2,
+        "stat": "atk",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 3,
+        "stat": "spd",
+        "type": "stat_bonus"
+      },
+      {
+        "element": "wind",
+        "type": "basic_element"
+      }
+    ],
+    "id": "galecaller_bow",
+    "kind": "bow",
+    "name": "Galecaller Bow",
+    "price": 95,
+    "slot": "main_hand",
+    "source": "shop"
+  },
   "greymaw_fang": {
+    "classes": [],
     "description": "Old Greymaw's fang, which Ferris says remembers the ridge. Once per battle an Edge hit ignores Brace; hitting an Exposed or Staggered foe stirs Resonance.",
     "effects": [
       {
@@ -32,9 +187,80 @@
     "id": "greymaw_fang",
     "name": "Greymaw Fang",
     "price": 0,
+    "slot": "accessory",
     "source": "reward"
   },
+  "hollow_wand": {
+    "classes": [
+      "mage",
+      "sorcerer"
+    ],
+    "description": "Bored through with a silver thread. MAG +3; Arcane attacks +8%.",
+    "effects": [
+      {
+        "amount": 3,
+        "stat": "mag",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 0.08,
+        "property": "arcane",
+        "type": "property_bonus"
+      }
+    ],
+    "id": "hollow_wand",
+    "kind": "wand",
+    "name": "Hollow Wand",
+    "price": 90,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "iron_longsword": {
+    "classes": [
+      "warrior"
+    ],
+    "description": "A plain, honest blade from Gell's rack. ATK +5.",
+    "effects": [
+      {
+        "amount": 5,
+        "stat": "atk",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "iron_longsword",
+    "kind": "longsword",
+    "name": "Iron Longsword",
+    "price": 50,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "iron_mace": {
+    "classes": [
+      "warrior",
+      "guardian"
+    ],
+    "description": "Flanged iron on an ash haft. ATK +4, DEF +2.",
+    "effects": [
+      {
+        "amount": 4,
+        "stat": "atk",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 2,
+        "stat": "def",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "iron_mace",
+    "kind": "mace",
+    "name": "Iron Mace",
+    "price": 50,
+    "slot": "main_hand",
+    "source": "shop"
+  },
   "lamplighters_glass": {
+    "classes": [],
     "description": "Civara-made lens. Arcane attacks +10%, but it leaves you open to Impact.",
     "effects": [
       {
@@ -52,9 +278,95 @@
     "id": "lamplighters_glass",
     "name": "Lamplighter's Glass",
     "price": 70,
+    "slot": "accessory",
+    "source": "shop"
+  },
+  "nightglass_daggers": {
+    "classes": [
+      "assassin"
+    ],
+    "description": "Dark glass that drinks the light. ATK +3; basic attacks strike with Dark; act sooner.",
+    "effects": [
+      {
+        "amount": 3,
+        "stat": "atk",
+        "type": "stat_bonus"
+      },
+      {
+        "element": "dark",
+        "type": "basic_element"
+      },
+      {
+        "amount": 4,
+        "type": "initiative_bonus"
+      }
+    ],
+    "id": "nightglass_daggers",
+    "kind": "daggers",
+    "name": "Nightglass Daggers",
+    "price": 95,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "oak_staff": {
+    "classes": [
+      "guardian",
+      "sorcerer",
+      "neutral",
+      "mage"
+    ],
+    "description": "Seasoned oak, shod in iron. MAG +4, RES +2.",
+    "effects": [
+      {
+        "amount": 4,
+        "stat": "mag",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 2,
+        "stat": "res",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "oak_staff",
+    "kind": "staff",
+    "name": "Oak Staff",
+    "price": 50,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "ridge_mail": {
+    "classes": [
+      "warrior",
+      "guardian"
+    ],
+    "description": "Riveted rings over quilting. DEF +6, RES +2, but SPD -3.",
+    "effects": [
+      {
+        "amount": 6,
+        "stat": "def",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 2,
+        "stat": "res",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": -3,
+        "stat": "spd",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "ridge_mail",
+    "kind": "mail",
+    "name": "Ridge Mail",
+    "price": 80,
+    "slot": "armour",
     "source": "shop"
   },
   "road_charm": {
+    "classes": [],
     "description": "A traveller's knot. Act a little sooner.",
     "effects": [
       {
@@ -65,9 +377,220 @@
     "id": "road_charm",
     "name": "Road Charm",
     "price": 40,
+    "slot": "accessory",
+    "source": "shop"
+  },
+  "round_shield": {
+    "classes": [
+      "warrior",
+      "neutral",
+      "guardian"
+    ],
+    "description": "Boss and rim, nothing fancy. DEF +5.",
+    "effects": [
+      {
+        "amount": 5,
+        "stat": "def",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "round_shield",
+    "kind": "shield",
+    "name": "Round Shield",
+    "price": 45,
+    "slot": "off_hand",
+    "source": "shop"
+  },
+  "shadowsilk_vest": {
+    "classes": [
+      "assassin",
+      "neutral"
+    ],
+    "description": "Close-fitting and quiet. SPD +4, DEF +2.",
+    "effects": [
+      {
+        "amount": 4,
+        "stat": "spd",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 2,
+        "stat": "def",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "shadowsilk_vest",
+    "kind": "vest",
+    "name": "Shadowsilk Vest",
+    "price": 75,
+    "slot": "armour",
+    "source": "shop"
+  },
+  "stormhead_mace": {
+    "classes": [
+      "warrior",
+      "guardian"
+    ],
+    "description": "Its head crackles before rain. ATK +3; basic attacks strike with Thunder; Impact +5%.",
+    "effects": [
+      {
+        "amount": 3,
+        "stat": "atk",
+        "type": "stat_bonus"
+      },
+      {
+        "element": "thunder",
+        "type": "basic_element"
+      },
+      {
+        "amount": 0.05,
+        "property": "impact",
+        "type": "property_bonus"
+      }
+    ],
+    "id": "stormhead_mace",
+    "kind": "mace",
+    "name": "Stormhead Mace",
+    "price": 95,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "tidecaller_staff": {
+    "classes": [
+      "guardian",
+      "sorcerer",
+      "neutral",
+      "mage"
+    ],
+    "description": "Driftwood that never quite dries. MAG +3, RES +3; basic attacks strike with Water.",
+    "effects": [
+      {
+        "amount": 3,
+        "stat": "mag",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 3,
+        "stat": "res",
+        "type": "stat_bonus"
+      },
+      {
+        "element": "water",
+        "type": "basic_element"
+      }
+    ],
+    "id": "tidecaller_staff",
+    "kind": "staff",
+    "name": "Tidecaller Staff",
+    "price": 95,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "tower_shield": {
+    "classes": [
+      "warrior",
+      "neutral",
+      "guardian"
+    ],
+    "description": "A wall you carry. DEF +7, RES +3, but SPD -4.",
+    "effects": [
+      {
+        "amount": 7,
+        "stat": "def",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 3,
+        "stat": "res",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": -4,
+        "stat": "spd",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "tower_shield",
+    "kind": "shield",
+    "name": "Tower Shield",
+    "price": 85,
+    "slot": "off_hand",
+    "source": "shop"
+  },
+  "travellers_coat": {
+    "classes": [],
+    "description": "Waxed wool for the south road. DEF +2, RES +2. Anyone can wear it.",
+    "effects": [
+      {
+        "amount": 2,
+        "stat": "def",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 2,
+        "stat": "res",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "travellers_coat",
+    "kind": "coat",
+    "name": "Traveller's Coat",
+    "price": 35,
+    "slot": "armour",
+    "source": "shop"
+  },
+  "twin_daggers": {
+    "classes": [
+      "assassin"
+    ],
+    "description": "A matched pair, light in the hand. ATK +3, SPD +4.",
+    "effects": [
+      {
+        "amount": 3,
+        "stat": "atk",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 4,
+        "stat": "spd",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "twin_daggers",
+    "kind": "daggers",
+    "name": "Twin Daggers",
+    "price": 50,
+    "slot": "main_hand",
+    "source": "shop"
+  },
+  "umbral_grimoire": {
+    "classes": [
+      "mage",
+      "sorcerer"
+    ],
+    "description": "The ink moves when unread. MAG +6, but it leaves you open to Edge.",
+    "effects": [
+      {
+        "amount": 6,
+        "stat": "mag",
+        "type": "stat_bonus"
+      },
+      {
+        "add_weak": [
+          "edge"
+        ],
+        "type": "affinity"
+      }
+    ],
+    "id": "umbral_grimoire",
+    "kind": "grimoire",
+    "name": "Umbral Grimoire",
+    "price": 85,
+    "slot": "off_hand",
     "source": "shop"
   },
   "wardens_sigil": {
+    "classes": [],
     "description": "A survey sigil from Almyra's unit. Shrugs off Arcane, but the wearer is slower to act.",
     "effects": [
       {
@@ -87,9 +610,11 @@
     "id": "wardens_sigil",
     "name": "Warden's Sigil",
     "price": 0,
+    "slot": "accessory",
     "source": "reward"
   },
   "whetstone_token": {
+    "classes": [],
     "description": "Edge attacks bite deeper (+10%), Impact attacks are unchanged.",
     "effects": [
       {
@@ -101,6 +626,7 @@
     "id": "whetstone_token",
     "name": "Whetstone Token",
     "price": 55,
+    "slot": "accessory",
     "source": "shop"
   }
 }

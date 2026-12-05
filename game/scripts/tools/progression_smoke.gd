@@ -25,6 +25,7 @@ func _ready() -> void:
 	check_item_command()
 	check_debug_tools()
 	check_levels_and_mastery()
+	check_gear()
 	print("PROGRESSION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -223,4 +224,24 @@ func check_levels_and_mastery() -> void:
 	file.close()
 	var earned := int(GameData.get_encounter("greymaw_den").rewards.xp) + int(GameData.get_encounter("route01_rowan").rewards.xp)
 	check(SaveManager.load_game() and GameState.xp == earned and GameState.level == GameState.level_for_xp(earned), "v3 saves earn the XP of fights already won")
+	SaveManager.delete_save()
+
+
+func check_gear() -> void:
+	GameState.start_story()
+	GameState.crowns = 500
+	check(GameState.purchase_charm("travellers_coat").begins_with("Purchased") and GameState.purchase_charm("iron_longsword").begins_with("Purchased"), "gear can be bought")
+	check(GameState.purchase_charm("iron_longsword") == "Already owned.", "each piece is bought once")
+	check(not GameState.equip("kai", "iron_longsword"), "classless Kai can't wield a longsword")
+	check(GameState.equip("kai", "travellers_coat") and GameState.worn_in(GameState.member("kai"), "armour") == "travellers_coat", "anyone can wear the coat")
+	GameState.stabilise_class("warrior")
+	check(GameState.equip("kai", "iron_longsword"), "a Warrior wields the longsword")
+	var build := GameState.member_build(GameState.member("kai"))
+	check(build.get("equipment", []) == ["iron_longsword", "travellers_coat"], "the build wears every slot")
+	var unit := BattleUnit.create(build, "player", GameData)
+	var bare := BattleUnit.create(GameState.member_build(GameState.new_member("kai", "")).merged({"class_id": "warrior", "level": GameState.level}, true), "player", GameData)
+	check(unit.stat("atk") == bare.stat("atk") + 5 and unit.stat("def") == bare.stat("def") + 2, "every worn slot adds to battle stats")
+	check(SaveManager.save_game() and SaveManager.load_game() and GameState.worn_in(GameState.member("kai"), "main_hand") == "iron_longsword", "gear survives a save")
+	GameState.debug_set_class("mage")
+	check(GameState.worn_in(GameState.member("kai"), "main_hand") == "" and GameState.worn_in(GameState.member("kai"), "armour") == "travellers_coat", "a class change drops gear it can't use")
 	SaveManager.delete_save()
