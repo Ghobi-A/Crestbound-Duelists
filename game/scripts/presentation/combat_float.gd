@@ -34,7 +34,7 @@ func _text(kind: String, value: String) -> String:
 		"heal", "resonance": return "+" + value
 		"blocked": return "BRACED"
 		"hex": return "HEX"
-		"miss": return "MISS"
+		"miss": return value if value != "" else "MISS"
 		"defeat": return "DOWN"
 		_: return value
 

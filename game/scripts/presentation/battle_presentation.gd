@@ -65,7 +65,9 @@ func play_events(action: Dictionary, events: Array) -> void:
 				if sprites.has(actor): _float(actor, "blocked", "")
 				AudioRouter.play_sfx("battle", "brace")
 			"blocked":
-				if sprites.has(actor): _float(actor, "hex", "")
+				# Hex seals the move; Petrified can turn the body to stone mid-swing.
+				var stone := str(event.get("reason", "")) == "Petrified"
+				if sprites.has(actor): _float(actor, "status" if stone else "hex", "STONE" if stone else "")
 				AudioRouter.play_sfx("battle", "hex")
 			"miss":
 				if sprites.has(event.target):
@@ -642,6 +644,9 @@ func play_extra_event(event: Dictionary) -> void:
 		"resonance_spent":
 			# A Resonance Art drew on the gauge.
 			_float(event.unit, "resonance", "-%d" % int(event.get("amount", 0)))
+		"resisted":
+			# A status that did not take.
+			_float(event.target, "miss", "RESIST")
 		"riposte":
 			# The guard held: the next attack strikes back harder.
 			_float(event.unit, "resonance", "RIPOSTE")

@@ -18,7 +18,7 @@
     "starting_inventory",
     "terrain"
   ],
-  "exported_at": "2026-12-05T00:15:52+00:00",
+  "exported_at": "2026-12-05T01:08:15+00:00",
   "record_counts": {
     "battle_objectives": 5,
     "cast": 13,
@@ -29,7 +29,7 @@
     "encounters": 25,
     "entities": 6,
     "equipment": 6,
-    "items": 5,
+    "items": 6,
     "locations": 8,
     "moves": 96,
     "passives": 2,

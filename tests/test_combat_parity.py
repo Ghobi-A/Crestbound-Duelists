@@ -25,7 +25,8 @@ def test_replays_cover_every_mechanic():
         "type=awaken|actor=p0|effect=empowered_gambit", "effect=counter_stance", "effect=hex_saturation",
         "effect=scorched_ground", "effect=perfect_edge", "effect=overgrowth", "effect=resonance_surge",
         "type=windup", "type=stagger", "type=phase", "type=summon", "type=intercept", "type=mirror",
-        "type=dot", "type=item_used", "type=dispel", "affinity=weak", "affinity=resist", "pierced=1",
+        "type=dot", "type=item_used", "status=poison", "status=petrified", "status=frostbound",
+        "status=wounded", "type=resisted", "type=dispel", "affinity=weak", "affinity=resist", "pierced=1",
     ):
         assert needle in log, needle
 

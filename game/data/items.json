@@ -4,17 +4,23 @@
       "statuses": [
         "hexed",
         "bleed",
-        "scorched"
+        "scorched",
+        "poison",
+        "frostbound",
+        "wounded"
       ],
       "type": "cure"
     },
     "category": "consumable",
-    "description": "Rinses away Hex and stops bleeding.",
+    "description": "Rinses away Hex, bleeding, burns, poison, frost and wounds.",
     "field_effect": {
       "statuses": [
         "hexed",
         "bleed",
-        "scorched"
+        "scorched",
+        "poison",
+        "frostbound",
+        "wounded"
       ],
       "type": "cure"
     },
@@ -36,6 +42,39 @@
     "id": "hi_potion",
     "name": "Hi-Potion",
     "price": 42
+  },
+  "panacea": {
+    "battle_effect": {
+      "statuses": [
+        "hexed",
+        "bleed",
+        "scorched",
+        "poison",
+        "frostbound",
+        "wounded",
+        "petrified",
+        "severed"
+      ],
+      "type": "cure"
+    },
+    "category": "consumable",
+    "description": "A bitter physician's draught. Lifts every affliction, even stone.",
+    "field_effect": {
+      "statuses": [
+        "hexed",
+        "bleed",
+        "scorched",
+        "poison",
+        "frostbound",
+        "wounded",
+        "petrified",
+        "severed"
+      ],
+      "type": "cure"
+    },
+    "id": "panacea",
+    "name": "Panacea",
+    "price": 60
   },
   "potion": {
     "battle_effect": {

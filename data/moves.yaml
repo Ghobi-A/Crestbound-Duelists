@@ -1307,7 +1307,7 @@ moves:
     target_stat_mods: [{stat: spd, amount: -8}]
     self_stat_mods: []
     is_buff_move: false
-    status_effects: []
+    status_effects: [{status: frostbound, duration: 2, target: enemy}]
     terrain_effects: []
     tags: [riven, debuff]
     animation_key: bolt
@@ -1355,7 +1355,7 @@ moves:
     target_stat_mods: []
     self_stat_mods: []
     is_buff_move: false
-    status_effects: []
+    status_effects: [{status: poison, duration: 3, target: enemy}]
     terrain_effects: []
     tags: [riven, guard_break]
     animation_key: heavy_slash
@@ -1947,7 +1947,7 @@ moves:
     resource_cost: 0
     target_stat_mods: []
     self_stat_mods: []
-    status_effects: []
+    status_effects: [{status: bleed, duration: 3, value: 4, target: enemy}]
     is_buff_move: false
     terrain_effects: []
     tags: [awakened]
@@ -2094,7 +2094,7 @@ moves:
     resource_cost: 0
     target_stat_mods: []
     self_stat_mods: []
-    status_effects: []
+    status_effects: [{status: scorched, duration: 2, value: 4, target: enemy}]
     is_buff_move: false
     terrain_effects: []
     ignore_resist: true
@@ -2193,7 +2193,7 @@ moves:
     resource_cost: 0
     target_stat_mods: [{stat: res, amount: -8}]
     self_stat_mods: []
-    status_effects: []
+    status_effects: [{status: petrified, duration: 2, target: enemy}]
     is_buff_move: false
     terrain_effects: []
     dispel_buffs: true
@@ -2268,7 +2268,7 @@ moves:
     resource_cost: 0
     target_stat_mods: []
     self_stat_mods: []
-    status_effects: []
+    status_effects: [{status: poison, duration: 4, target: enemy}]
     is_buff_move: false
     terrain_effects: []
     hit_count: 3
@@ -2318,7 +2318,7 @@ moves:
     resource_cost: 0
     target_stat_mods: [{stat: spd, amount: -8}]
     self_stat_mods: []
-    status_effects: []
+    status_effects: [{status: wounded, duration: 2, target: enemy}]
     is_buff_move: false
     terrain_effects: []
     tags: [awakened]

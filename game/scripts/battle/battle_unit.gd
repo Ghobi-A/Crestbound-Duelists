@@ -28,6 +28,9 @@ var base_stats: Dictionary = {}
 var affinity: Dictionary = {"weak": [], "resist": []}
 var moves: Array = []       # equipped move records, in loadout order
 var awakened_moves: Array = []   # the class's Awakened kit (classes.yaml awakened_move_ids)
+var status_specs: Dictionary = {}    # combat_config statuses
+var status_resist := 0.0             # chance to shrug off a status an enemy applies
+var status_immunity: Dictionary = {} # status -> rounds it cannot land
 var ai_profile := "legacy"
 var phases: Array = []
 var phase_index := 0
@@ -118,6 +121,8 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 	unit.moves = []
 	for move_id in move_ids:
 		unit.moves.append(game_data.get_move(str(move_id)).duplicate(true))
+	unit.status_specs = game_data.config_dict("statuses")
+	unit.status_resist = float(build.get("status_resist", 0.0))
 	unit.awakened_moves = []
 	if not unit.crest_record.is_empty():
 		for move_id in unit.class_record.get("awakened_move_ids", []):
@@ -203,7 +208,33 @@ func stat(stat_name: String) -> int:
 	for bonus in equipment_effects("stat_bonus"):
 		if str(bonus.get("stat", "")) == stat_name:
 			total += int(bonus.get("amount", 0))
+	for status in statuses:
+		var scales: Dictionary = status_spec(str(status.name)).get("stat_scale", {})
+		if scales.has(stat_name):
+			total = floori(total * float(scales[stat_name]))
 	return maxi(1, total)
+
+
+func status_spec(status_name: String) -> Dictionary:
+	return status_specs.get(status_name, {})
+
+
+func status_factor(key: String) -> float:
+	## The product of a multiplier field over the bearer's statuses.
+	var factor := 1.0
+	for status in statuses:
+		var spec := status_spec(str(status.name))
+		if spec.has(key):
+			factor *= float(spec[key])
+	return factor
+
+
+func status_factor_complement(key: String) -> float:
+	## The chance none of the bearer's statuses' `key` chances fires.
+	var keep := 1.0
+	for status in statuses:
+		keep *= 1.0 - float(status_spec(str(status.name)).get(key, 0.0))
+	return keep
 
 
 func equipment_effects(effect_type: String) -> Array:
@@ -322,12 +353,14 @@ func apply_stat_mod(stat_name: String, amount: int, duration: int) -> void:
 
 
 func apply_status(status_name: String, duration: int, value := 0) -> void:
+	if int(status_immunity.get(status_name, 0)) > 0:
+		return
 	for status in statuses:
 		if status.name == status_name:
 			status.turns = maxi(int(status.turns), duration)
 			status.value = maxi(int(status.get("value", 0)), value)
 			return
-	statuses.append({"name": status_name, "turns": duration, "value": value})
+	statuses.append({"name": status_name, "turns": duration, "value": value, "step": 0})
 
 
 func remove_statuses(names: Array) -> Array:
@@ -361,6 +394,7 @@ func lose_hp(amount: int) -> void:
 
 
 func heal(amount: int) -> void:
+	amount = floori(amount * status_factor("heal_scale"))
 	hp = mini(max_hp, hp + amount)
 
 
@@ -380,8 +414,15 @@ func on_round_end() -> void:
 	for mod in stat_mods:
 		mod.turns -= 1
 	stat_mods = stat_mods.filter(func(mod): return mod.turns > 0)
+	for status_name in status_immunity.keys():
+		status_immunity[status_name] = int(status_immunity[status_name]) - 1
+		if int(status_immunity[status_name]) <= 0:
+			status_immunity.erase(status_name)
 	for status in statuses:
 		status.turns -= 1
+		var rounds := int(status_spec(str(status.name)).get("immunity_rounds", 0))
+		if int(status.turns) <= 0 and rounds > 0:
+			status_immunity[str(status.name)] = rounds
 	statuses = statuses.filter(func(status): return status.turns > 0)
 	if braced_rounds > 0:
 		braced_rounds -= 1
@@ -428,7 +469,7 @@ func damage_taken_multiplier() -> float:
 	var multiplier := 1.0
 	if passive().get("type", "") == "glass_edge":
 		multiplier += float(passive().get("damage_taken_penalty", 0.0))
-	return multiplier
+	return multiplier * status_factor("damage_taken")
 
 
 func brace_multiplier_bonus() -> float:

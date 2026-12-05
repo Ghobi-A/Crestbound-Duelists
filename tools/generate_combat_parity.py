@@ -172,6 +172,12 @@ def scenario_specs():
                   "enemies": [c("riven_anchor"), c("riven_wisp")], "objective": "defeat_target"})
     specs.append({"id": "gallery_pair", "seed": 1502, "players": [c("kai_unsettled"), c("almyra")],
                   "enemies": [c("riven_husk"), c("riven_wisp")]})
+    # Statuses: frost and poison on the party, petrify and resistance on foes.
+    for seed in range(2):
+        specs.append({"id": f"statuses_{seed}", "seed": 1520 + seed, "start_resonance": 100,
+                      "players": [_duelist("Kai", "sorcerer"), _duelist("Ally", "assassin")],
+                      "enemies": [c("riven_husk"), c("riven_wisp"), dict(c("riven_wisp", name="Warded Wisp"), status_resist=0.5)],
+                      "inventory": {"panacea": 1, "potion": 1}})
     specs.append({"id": "danfor_spar", "seed": 1503, "players": [c("kai_unbonded")], "enemies": [c("danfor")]})
     specs.append({"id": "roadside_ambush", "seed": 1504, "players": [c("kai_unbonded")],
                   "enemies": [c("roadside_tough"), c("roadside_tough", name="Roadside Tough II")], "inventory": {"potion": 1}})

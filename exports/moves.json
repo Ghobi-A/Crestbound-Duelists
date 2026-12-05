@@ -604,7 +604,14 @@
     "self_stat_mods": [],
     "sfx": "art_sweep",
     "slot": "basic",
-    "status_effects": [],
+    "status_effects": [
+      {
+        "duration": 3,
+        "status": "bleed",
+        "target": "enemy",
+        "value": 4
+      }
+    ],
     "tags": [
       "awakened"
     ],
@@ -944,7 +951,14 @@
     "self_stat_mods": [],
     "sfx": "art_fireball",
     "slot": "basic",
-    "status_effects": [],
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "scorched",
+        "target": "enemy",
+        "value": 4
+      }
+    ],
     "tags": [
       "awakened"
     ],
@@ -1451,7 +1465,13 @@
     "self_stat_mods": [],
     "sfx": "riven_slam",
     "slot": "gambit",
-    "status_effects": [],
+    "status_effects": [
+      {
+        "duration": 3,
+        "status": "poison",
+        "target": "enemy"
+      }
+    ],
     "tags": [
       "riven",
       "guard_break"
@@ -1664,7 +1684,13 @@
     "self_stat_mods": [],
     "sfx": "beast_claw",
     "slot": "signature",
-    "status_effects": [],
+    "status_effects": [
+      {
+        "duration": 4,
+        "status": "poison",
+        "target": "enemy"
+      }
+    ],
     "tags": [
       "awakened"
     ],
@@ -2760,7 +2786,13 @@
     "self_stat_mods": [],
     "sfx": "art_bow",
     "slot": "basic",
-    "status_effects": [],
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "wounded",
+        "target": "enemy"
+      }
+    ],
     "tags": [
       "awakened"
     ],
@@ -2948,7 +2980,13 @@
     "self_stat_mods": [],
     "sfx": "riven_pulse",
     "slot": "signature",
-    "status_effects": [],
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "petrified",
+        "target": "enemy"
+      }
+    ],
     "tags": [
       "awakened"
     ],
@@ -3161,7 +3199,13 @@
     "self_stat_mods": [],
     "sfx": "riven_hum",
     "slot": "signature",
-    "status_effects": [],
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "frostbound",
+        "target": "enemy"
+      }
+    ],
     "tags": [
       "riven",
       "debuff"

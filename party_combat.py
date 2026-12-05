@@ -164,6 +164,9 @@ class Unit:
     passive_effects: list = field(default_factory=list)   # [{passive, effect}]
     survive_left: int = 0
     awakened_moves: list = field(default_factory=list)   # the class's Awakened kit
+    status_specs: dict = field(default_factory=dict)     # combat_config statuses
+    status_resist: float = 0.0                           # chance to shrug off a status
+    status_immunity: dict = field(default_factory=dict)  # status -> rounds it cannot land
     survived_pending: bool = False
 
     # ── reference ───────────────────────────────────────────────
@@ -190,7 +193,29 @@ class Unit:
         for bonus in _equipment_effects(self, "stat_bonus"):
             if bonus.get("stat") == name:
                 total += int(bonus.get("amount", 0))
+        for status in self.statuses:
+            scale = self.status_spec(status["name"]).get("stat_scale", {}).get(name)
+            if scale is not None:
+                total = math.floor(total * float(scale))
         return max(1, total)
+
+    def status_spec(self, name: str) -> dict:
+        return self.status_specs.get(name, {}) or {}
+
+    def status_factor_complement(self, key: str) -> float:
+        """The chance none of the bearer's statuses' `key` chances fires."""
+        keep = 1.0
+        for status in self.statuses:
+            keep *= 1.0 - float(self.status_spec(status["name"]).get(key, 0.0))
+        return keep
+
+    def status_factor(self, key: str) -> float:
+        """The product of a multiplier field over the bearer's statuses."""
+        factor = 1.0
+        for status in self.statuses:
+            if key in self.status_spec(status["name"]):
+                factor *= float(self.status_spec(status["name"])[key])
+        return factor
 
     def is_alive(self) -> bool:
         return self.hp > 0
@@ -269,12 +294,14 @@ class Unit:
         self.stat_mods.append({"stat": name, "amount": amount, "turns": duration})
 
     def apply_status(self, name: str, duration: int, value: int = 0) -> None:
+        if self.status_immunity.get(name, 0) > 0:
+            return
         for status in self.statuses:
             if status["name"] == name:
                 status["turns"] = max(status["turns"], duration)
                 status["value"] = max(status.get("value", 0), value)
                 return
-        self.statuses.append({"name": name, "turns": duration, "value": value})
+        self.statuses.append({"name": name, "turns": duration, "value": value, "step": 0})
 
     def remove_statuses(self, names: list) -> list:
         removed = [s["name"] for s in self.statuses if s["name"] in names]
@@ -296,6 +323,7 @@ class Unit:
         self.hp = max(0, self.hp - amount)
 
     def heal(self, amount: int) -> None:
+        amount = math.floor(amount * self.status_factor("heal_scale"))
         self.hp = min(self.max_hp, self.hp + amount)
 
     def brace(self, extra_rounds: int = 0) -> None:
@@ -312,8 +340,15 @@ class Unit:
         for mod in self.stat_mods:
             mod["turns"] -= 1
         self.stat_mods = [m for m in self.stat_mods if m["turns"] > 0]
+        for name in list(self.status_immunity):
+            self.status_immunity[name] -= 1
+            if self.status_immunity[name] <= 0:
+                del self.status_immunity[name]
         for status in self.statuses:
             status["turns"] -= 1
+            rounds = int(self.status_spec(status["name"]).get("immunity_rounds", 0))
+            if status["turns"] <= 0 and rounds > 0:
+                self.status_immunity[status["name"]] = rounds
         self.statuses = [s for s in self.statuses if s["turns"] > 0]
         if self.braced_rounds > 0:
             self.braced_rounds -= 1
@@ -355,7 +390,7 @@ class Unit:
         multiplier = 1.0
         if self.passive().get("type", "") == "glass_edge":
             multiplier += float(self.passive().get("damage_taken_penalty", 0.0))
-        return multiplier
+        return multiplier * self.status_factor("damage_taken")
 
     def brace_multiplier_bonus(self) -> float:
         if self.passive().get("type", "") == "brace_bonus":
@@ -477,6 +512,8 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
         phases=copy.deepcopy(build.get("phases", [])),
         sprite_key=str(build.get("sprite_key", "")),
         resonance_gain=dict(build.get("resonance_gain") or {}) if not crest else {},
+        status_specs=data.config.get("statuses", {}),
+        status_resist=float(build.get("status_resist", 0.0) or 0.0),
         awakened_moves=[copy.deepcopy(data.moves[m]) for m in class_record.get("awakened_move_ids", [])
                         if m in data.moves] if crest else [],
     )
@@ -899,6 +936,12 @@ class Battle:
             events.append({"type": "blocked", "actor": actor, "move_name": move.get("name", "?"), "reason": "Hex"})
             return events
 
+        fail = 1.0 - actor.status_factor_complement("fail_chance")
+        if fail > 0 and self.dice.roll() < fail:
+            actor.note_move_used(move)
+            events.append({"type": "blocked", "actor": actor, "move_name": move.get("name", "?"), "reason": "Petrified"})
+            return events
+
         targets = self._targets_for(actor, action, events)
         if not targets:
             return events
@@ -920,7 +963,8 @@ class Battle:
 
         accuracy = self.accuracy_of(actor, move)
         if move.get("target_rule", "enemy") == "enemy" and targets[0].has_status("evasive"):
-            accuracy *= float(self.data.cfg("evasive_accuracy"))
+            penalty = (1.0 - float(self.data.cfg("evasive_accuracy"))) * targets[0].status_factor("evasion_scale")
+            accuracy *= 1.0 - penalty
         if self.dice.roll() >= accuracy:
             events.append({"type": "miss", "actor": actor, "target": targets[0], "move_name": move.get("name", "?")})
             self._spend_riposte(actor, move)
@@ -1093,6 +1137,9 @@ class Battle:
 
     def _apply_status(self, actor: Unit, target: Unit, effect: dict, events: list) -> None:
         status_name = effect.get("status", "")
+        if target.team != actor.team and target.status_resist > 0 and self.dice.roll() < target.status_resist:
+            events.append({"type": "resisted", "target": target, "status": status_name})
+            return
         kind = self.data.status_kind(status_name)
         duration = int(effect.get("duration", 1)) + actor.status_duration_bonus()
         if kind != "dot":
@@ -1187,15 +1234,32 @@ class Battle:
         events.append({"type": "summon", "unit": unit})
 
     # ── round end ───────────────────────────────────────────────
+    @staticmethod
+    def dot_amount(unit: Unit, status: dict) -> int:
+        """A dot's tick: its flat value, or an escalating share of max HP
+        (Poison steps up each tick, capped on bosses)."""
+        spec = unit.status_spec(status["name"])
+        steps = spec.get("escalate")
+        if not steps:
+            return int(status.get("value", 0))
+        share = float(steps[min(int(status.get("step", 0)), len(steps) - 1)])
+        if "boss" in unit.tags:
+            share = min(share, float(spec.get("boss_cap", share)))
+        status["step"] = int(status.get("step", 0)) + 1
+        return max(1, math.floor(unit.max_hp * share))
+
     def end_round(self) -> list:
         events: list = []
         for unit in self.all_units():
             if not unit.is_alive():
                 continue
             for status in list(unit.statuses):
-                if self.data.status_kind(status["name"]) == "dot" and int(status.get("value", 0)) > 0:
-                    unit.lose_hp(int(status["value"]))
-                    events.append({"type": "dot", "target": unit, "status": status["name"], "amount": int(status["value"]), "ko": not unit.is_alive()})
+                if self.data.status_kind(status["name"]) != "dot":
+                    continue
+                amount = self.dot_amount(unit, status)
+                if amount > 0:
+                    unit.lose_hp(amount)
+                    events.append({"type": "dot", "target": unit, "status": status["name"], "amount": amount, "ko": not unit.is_alive()})
             if unit.is_alive() and unit.awakening_effect_active("resonance_surge"):
                 # The surge strains its bearer but never knocks them out.
                 recoil = min(max(1, math.floor(unit.max_hp * float(unit.awakening_effect().get("recoil", 0.0)))), unit.hp - 1)

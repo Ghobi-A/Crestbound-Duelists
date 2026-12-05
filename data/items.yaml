@@ -32,11 +32,19 @@ items:
 
   - id: clearwater
     name: Clearwater
-    description: Rinses away Hex and stops bleeding.
+    description: Rinses away Hex, bleeding, burns, poison, frost and wounds.
     price: 24
     category: consumable
-    field_effect: {type: cure, statuses: [hexed, bleed, scorched]}
-    battle_effect: {type: cure, statuses: [hexed, bleed, scorched]}
+    field_effect: {type: cure, statuses: [hexed, bleed, scorched, poison, frostbound, wounded]}
+    battle_effect: {type: cure, statuses: [hexed, bleed, scorched, poison, frostbound, wounded]}
+
+  - id: panacea
+    name: Panacea
+    description: A bitter physician's draught. Lifts every affliction, even stone.
+    price: 60
+    category: consumable
+    field_effect: {type: cure, statuses: [hexed, bleed, scorched, poison, frostbound, wounded, petrified, severed]}
+    battle_effect: {type: cure, statuses: [hexed, bleed, scorched, poison, frostbound, wounded, petrified, severed]}
 
   - id: resonance_tonic
     name: Resonance Tonic

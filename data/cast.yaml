@@ -200,6 +200,7 @@ cast:
     # Crestless gauge: Unmaking answers whenever it is full, in every phase.
     resonance_gain: {hit_landed: 6, damage_taken: 5}
     passives: [unnatural_persistence]
+    status_resist: 0.25       # shrugs off a quarter of what Kai lays on it
     phases:
       - name: The Buried
         move_ids: [rejected_dead_grasp, rejected_residual, rejected_false_stillness, rejected_unmaking]

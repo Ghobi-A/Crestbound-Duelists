@@ -112,9 +112,35 @@
       "kind": "mark",
       "name": "Exposed"
     },
+    "frostbound": {
+      "evasion_scale": 0.5,
+      "kind": "control",
+      "name": "Frostbound",
+      "stat_scale": {
+        "spd": 0.85
+      }
+    },
     "hexed": {
       "kind": "control",
       "name": "Hexed"
+    },
+    "petrified": {
+      "damage_taken": 0.5,
+      "fail_chance": 0.35,
+      "immunity_rounds": 2,
+      "kind": "control",
+      "name": "Petrified"
+    },
+    "poison": {
+      "boss_cap": 0.04,
+      "escalate": [
+        0.02,
+        0.04,
+        0.06,
+        0.08
+      ],
+      "kind": "dot",
+      "name": "Poisoned"
     },
     "rejected": {
       "kind": "control",
@@ -122,11 +148,19 @@
     },
     "scorched": {
       "kind": "dot",
-      "name": "Scorched"
+      "name": "Scorched",
+      "stat_scale": {
+        "atk": 0.85
+      }
     },
     "severed": {
       "kind": "control",
       "name": "Severed"
+    },
+    "wounded": {
+      "heal_scale": 0.5,
+      "kind": "mark",
+      "name": "Wounded"
     }
   },
   "telegraph_brace_multiplier": 0.5,

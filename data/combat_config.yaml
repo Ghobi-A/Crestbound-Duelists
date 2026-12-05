@@ -84,10 +84,25 @@ generic_resonance:
 
 # How statuses tick. "dot" statuses deal their value at the end of each
 # round and are not extended by the +1 decision-round rule.
+# Optional status fields (both engines):
+#   stat_scale {stat: x}   the bearer's stat × x while it lasts (Burn: ATK)
+#   damage_taken x         hits on the bearer × x (Petrified)
+#   heal_scale x           healing the bearer receives × x (Wounded)
+#   evasion_scale x        scales the Evasive penalty against the bearer
+#   fail_chance x          a seeded chance the bearer's move fails (Petrified)
+#   immunity_rounds n      after it ends, it cannot be reapplied for n rounds
+#   escalate [..]          dot as a share of max HP, one step per tick (Poison);
+#   boss_cap x             the share never exceeds x on a boss
+# A unit's status_resist (build field, 0-1) is a seeded chance to shrug off
+# a status an enemy applies. Reapplying a status refreshes it, never stacks.
 statuses:
   hexed: {kind: control, name: Hexed}
   bleed: {kind: dot, name: Bleeding}
-  scorched: {kind: dot, name: Scorched}
+  scorched: {kind: dot, name: Scorched, stat_scale: {atk: 0.85}}
+  poison: {kind: dot, name: Poisoned, escalate: [0.02, 0.04, 0.06, 0.08], boss_cap: 0.04}
+  petrified: {kind: control, name: Petrified, fail_chance: 0.35, damage_taken: 0.5, immunity_rounds: 2}
+  frostbound: {kind: control, name: Frostbound, stat_scale: {spd: 0.85}, evasion_scale: 0.5}
+  wounded: {kind: mark, name: Wounded, heal_scale: 0.5}
   exposed: {kind: mark, name: Exposed}
   evasive: {kind: mark, name: Evasive}
   deflecting: {kind: mark, name: Deflecting}

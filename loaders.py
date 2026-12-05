@@ -200,6 +200,13 @@ def _combat_config() -> dict[str, float]:
         ):
             raise DataValidationError(f"combat_config.yaml: ai profile '{name}' must map weights to numbers.")
     for name, status in raw["statuses"].items():
+        for key in ("damage_taken", "heal_scale", "evasion_scale", "fail_chance", "boss_cap"):
+            if key in status and not 0 <= float(status[key]) <= 1:
+                raise DataValidationError(f"combat_config.yaml: status '{name}' {key} must be in [0, 1].")
+        if not all(0 < float(v) <= 2 for v in (status.get("stat_scale") or {}).values()):
+            raise DataValidationError(f"combat_config.yaml: status '{name}' stat_scale values must be in (0, 2].")
+        if not all(0 < float(v) < 1 for v in status.get("escalate", [])):
+            raise DataValidationError(f"combat_config.yaml: status '{name}' escalate shares must be in (0, 1).")
         if not isinstance(status, dict) or status.get("kind") not in ("control", "dot", "mark"):
             raise DataValidationError(
                 f"combat_config.yaml: status '{name}' needs kind control, dot or mark."
@@ -940,6 +947,9 @@ def _cast() -> dict[str, dict]:
             raise DataValidationError(f"{where}: unknown crest '{record['crest_id']}'.")
         if record.get("entity_id") and record["entity_id"] not in entities:
             raise DataValidationError(f"{where}: unknown entity '{record['entity_id']}'.")
+        resist = record.get("status_resist", 0)
+        if not isinstance(resist, (int, float)) or not 0 <= resist < 1:
+            raise DataValidationError(f"{where}: status_resist must be a chance in [0, 1).")
         validate_build(where, record)
     return records
 

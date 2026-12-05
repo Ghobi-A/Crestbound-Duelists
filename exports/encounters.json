@@ -1534,6 +1534,7 @@
           "res": 1.1,
           "spd": 0.8
         },
+        "status_resist": 0.25,
         "tags": [
           "boss",
           "hidden"

@@ -368,6 +368,12 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 		events.append({"type": "blocked", "actor": actor, "move_name": move.get("name", "?"), "reason": "Hex"})
 		return events
 
+	var fail := 1.0 - actor.status_factor_complement("fail_chance")
+	if fail > 0.0 and dice.roll() < fail:
+		actor.note_move_used(move)
+		events.append({"type": "blocked", "actor": actor, "move_name": move.get("name", "?"), "reason": "Petrified"})
+		return events
+
 	var targets := _targets_for(actor, action, events)
 	if targets.is_empty():
 		return events
@@ -389,7 +395,8 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 
 	var accuracy := accuracy_of(actor, move)
 	if str(move.get("target_rule", "enemy")) == "enemy" and (targets[0] as BattleUnit).has_status("evasive"):
-		accuracy *= float(cfg("evasive_accuracy"))
+		var penalty := (1.0 - float(cfg("evasive_accuracy"))) * (targets[0] as BattleUnit).status_factor("evasion_scale")
+		accuracy *= 1.0 - penalty
 	if dice.roll() >= accuracy:
 		events.append({"type": "miss", "actor": actor, "target": targets[0], "move_name": move.get("name", "?")})
 		_spend_riposte(actor, move)
@@ -587,6 +594,9 @@ func _stagger(target: BattleUnit, events: Array) -> void:
 
 func _apply_status(actor: BattleUnit, target: BattleUnit, effect: Dictionary, events: Array) -> void:
 	var status_name := str(effect.get("status", ""))
+	if target.team != actor.team and target.status_resist > 0.0 and dice.roll() < target.status_resist:
+		events.append({"type": "resisted", "target": target, "status": status_name})
+		return
 	var kind: String = game_data.status_kind(status_name)
 	var duration := int(effect.get("duration", 1)) + actor.status_duration_bonus()
 	if kind != "dot":
@@ -699,15 +709,32 @@ func _summon(build: Dictionary, events: Array) -> void:
 
 # ── Round end ────────────────────────────────────────────────────────
 
+func dot_amount(unit: BattleUnit, status: Dictionary) -> int:
+	## A dot's tick: its flat value, or an escalating share of max HP
+	## (Poison steps up each tick, capped on bosses). Mirrors Python.
+	var spec := unit.status_spec(str(status.name))
+	var steps: Array = spec.get("escalate", [])
+	if steps.is_empty():
+		return int(status.get("value", 0))
+	var share := float(steps[mini(int(status.get("step", 0)), steps.size() - 1)])
+	if unit.tags.has("boss"):
+		share = minf(share, float(spec.get("boss_cap", share)))
+	status["step"] = int(status.get("step", 0)) + 1
+	return maxi(1, floori(unit.max_hp * share))
+
+
 func end_round() -> Array:
 	var events: Array = []
 	for unit in runtime.all_units():
 		if not unit.is_alive():
 			continue
 		for status in unit.statuses.duplicate():
-			if game_data.status_kind(str(status.name)) == "dot" and int(status.get("value", 0)) > 0:
-				unit.lose_hp(int(status.value))
-				events.append({"type": "dot", "target": unit, "status": str(status.name), "amount": int(status.value), "ko": not unit.is_alive()})
+			if game_data.status_kind(str(status.name)) != "dot":
+				continue
+			var amount := dot_amount(unit, status)
+			if amount > 0:
+				unit.lose_hp(amount)
+				events.append({"type": "dot", "target": unit, "status": str(status.name), "amount": amount, "ko": not unit.is_alive()})
 		if unit.is_alive() and unit.awakening_effect_active("resonance_surge"):
 			# The surge strains its bearer but never knocks them out.
 			var recoil := mini(maxi(1, floori(unit.max_hp * float(unit.awakening_effect().get("recoil", 0.0)))), unit.hp - 1)

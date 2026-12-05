@@ -50,6 +50,12 @@ func status_tag() -> String:
 	if unit.awakened and unit.awakening_rounds_left > 0: return "AWAKE"
 	if not unit.pending.is_empty(): return "WIND-UP"  # a telegraph lands next round: Brace
 	if unit.has_status("hexed"): return "HEX"
+	if unit.has_status("petrified"): return "STONE"
+	if unit.has_status("poison"): return "POISON"
+	if unit.has_status("frostbound"): return "FROST"
+	if unit.has_status("scorched"): return "BURN"
+	if unit.has_status("bleed"): return "BLEED"
+	if unit.has_status("wounded"): return "WOUND"
 	if unit.is_braced(): return "BRACE"
 	if unit.riposte_rounds > 0: return "RIPOSTE"   # the next attack hits harder
 	if unit.has_status("deflecting"): return "DEFLECT"
@@ -84,6 +90,11 @@ static func tag_colour_for(tag: String) -> Color:
 		"BRACE", "DEFLECT": return Color("9fd0ff")
 		"EVADE": return Color("8cffad")
 		"HEX": return Color("c68cff")
+		"STONE": return Color("b9ae9c")
+		"POISON": return Color("9bdc5a")
+		"FROST": return Color("8fe3ff")
+		"BURN": return Color("ff9a4a")
+		"BLEED", "WOUND": return Color("e0566a")
 		"AWAKE", "RIPOSTE": return UiStyle.GOLD_BRIGHT
 	return UiStyle.GOLD
 
