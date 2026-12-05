@@ -172,6 +172,12 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 		subtitle.append(str(move.get("property", "")).capitalize())
 	if str(move.get("element", "")) != "":
 		subtitle.append(str(move.get("element", "")).capitalize())
+	# Reach (combat audit: rows and ranged stance) and the move's own tags.
+	var melee_range := int(GameData.config_value("melee_range"))
+	subtitle.append("Melee" if int(move.get("range", 1)) <= melee_range else "Ranged")
+	for tag in move.get("tags", []):
+		if not ["awakened", "ranged", "buff", "debuff", "heal"].has(str(tag)):
+			subtitle.append(str(tag).replace("_", " ").capitalize())
 	var stats := [["slot_signature", "Power %d" % int(move.get("power", 0))],
 		["accuracy", "%d%%" % roundi(float(move.get("accuracy", 1.0)) * 100)]]
 	if int(move.get("speed", 0)) != 0:
