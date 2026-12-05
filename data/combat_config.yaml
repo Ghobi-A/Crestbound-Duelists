@@ -79,6 +79,18 @@ element_weak_multiplier: 1.2
 element_resist_multiplier: 0.85
 affinity_floor: 0.65
 affinity_cap: 1.5
+# Stagger gauge (enemies, 0-100). A landed hit adds stagger_hit, a weakness
+# hit stagger_weak, a guard-breaking or `staggers` move stagger_break;
+# bosses fill at stagger_boss_rate. Each round without a hit it drains
+# stagger_decay. Full: Broken for stagger_broken_rounds round(s): the next
+# action is lost, any wind-up shatters, and hits land x stagger_broken_damage.
+stagger_hit: 10
+stagger_weak: 22
+stagger_break: 40
+stagger_boss_rate: 0.4
+stagger_decay: 15
+stagger_broken_rounds: 1
+stagger_broken_damage: 1.2
 # Hybrid moves: hybrid_major x the stronger offence ratio + (1 - hybrid_major) x the weaker.
 hybrid_major: 0.7
 

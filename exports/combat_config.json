@@ -99,6 +99,13 @@
   "riposte_resonance": 10,
   "riposte_rounds": 2,
   "speed_band": 20,
+  "stagger_boss_rate": 0.4,
+  "stagger_break": 40,
+  "stagger_broken_damage": 1.2,
+  "stagger_broken_rounds": 1,
+  "stagger_decay": 15,
+  "stagger_hit": 10,
+  "stagger_weak": 22,
   "stat_decay_duration": 3,
   "statuses": {
     "bleed": {

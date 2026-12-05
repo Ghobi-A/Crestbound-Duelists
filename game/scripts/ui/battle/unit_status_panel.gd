@@ -47,6 +47,7 @@ func refresh() -> void:
 func status_tag() -> String:
 	## The single most important state, so it always fits under the portrait.
 	if not unit.is_alive(): return "DOWN"
+	if unit.broken_rounds > 0: return "BREAK"
 	if unit.awakened and unit.awakening_rounds_left > 0: return "AWAKE"
 	if not unit.pending.is_empty(): return "WIND-UP"  # a telegraph lands next round: Brace
 	if unit.has_status("hexed"): return "HEX"
@@ -95,7 +96,7 @@ static func tag_colour_for(tag: String) -> Color:
 		"FROST": return Color("8fe3ff")
 		"BURN": return Color("ff9a4a")
 		"BLEED", "WOUND": return Color("e0566a")
-		"AWAKE", "RIPOSTE": return UiStyle.GOLD_BRIGHT
+		"AWAKE", "RIPOSTE", "BREAK": return UiStyle.GOLD_BRIGHT
 	return UiStyle.GOLD
 
 
@@ -158,6 +159,12 @@ func _draw() -> void:
 		var low := unit.hp_ratio() <= 0.25
 		UiStyle.draw_bar(self, bar, unit.hp_ratio(), UiStyle.HP_LOW if low else UiStyle.HP_FILL,
 			UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
+	if unit.team == "enemy" and alive:
+		# Stagger gauge: a hairline under HP; it flares gold while Broken.
+		var gauge := Rect2(x, bar.end.y + 0.5, column, 1.0)
+		var broken := unit.broken_rounds > 0
+		UiStyle.draw_bar(self, gauge, 1.0 if broken else unit.stagger / 100.0,
+			UiStyle.GOLD_BRIGHT if broken else Color("e8a24a"), Color("ffd08a"))
 
 	if has_resonance:
 		var resonance := "%d%%" % unit.resonance
@@ -173,6 +180,7 @@ func _draw() -> void:
 		UiStyle.draw_text(self, Vector2(tag_x, 29), compact_tag, 5, tag_colour, tag_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 
 	var details: Array[String] = [unit.display_name, "HP " + unit.hp_text(" / "), "Resonance %d" % unit.resonance]
+	if unit.team == "enemy": details.append("Stagger %d%%" % unit.stagger)
 	for status in unit.statuses: details.append(str(status.name))
 	for modifier in unit.stat_mods: details.append("%s %+d" % [modifier.stat, modifier.amount])
 	tooltip_text = "\n".join(details)

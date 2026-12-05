@@ -235,6 +235,8 @@ func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, p
 		base *= float(cfg("deflect_damage_taken"))
 	if release and defender.is_braced():
 		base *= cfg("telegraph_brace_multiplier")
+	if defender.broken_rounds > 0:
+		base *= cfg("stagger_broken_damage")
 	return base
 
 
@@ -273,6 +275,9 @@ func execute(action: Dictionary) -> Array:
 	var actor: BattleUnit = action.actor
 	if not actor.is_alive():
 		return []
+	if actor.broken_rounds > 0:
+		actor.broken_skipped = true
+		return [{"type": "action_start", "actor": actor, "label": "Broken"}, {"type": "hold", "actor": actor}]
 	# Awaken rides on the action: the Crest awakens, then the action resolves.
 	var events: Array = _execute_awaken(actor) if bool(action.get("awaken", false)) and str(action.kind) != "awaken" else []
 	match str(action.kind):
@@ -582,6 +587,8 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 	if affinity == "weak" and target.is_alive():
 		events.append({"type": "crest", "unit": actor, "event": "weakness_hit"})
 		_stagger(target, events)
+	if target.team == "enemy" and target.is_alive() and target.broken_rounds == 0:
+		_build_stagger(target, move, affinity, events)
 
 	var effect := actor.awakening_effect()
 	# Crimson awakening: the empowered Gambit steals life.
@@ -605,6 +612,21 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		actor.surge_expose_ready = false
 		target.apply_status("exposed", int(effect.get("expose_duration", 1)) + 1)
 		events.append({"type": "status", "target": target, "status": "exposed"})
+
+
+func _build_stagger(target: BattleUnit, move: Dictionary, affinity: String, events: Array) -> void:
+	## Fill an enemy's stagger gauge; at 100 it Breaks. Mirrors Python.
+	var gain := cfg("stagger_weak" if affinity == "weak" else "stagger_hit")
+	if bool(move.get("staggers", false)) or _move_breaks_brace(move):
+		gain = maxf(gain, cfg("stagger_break"))
+	if target.tags.has("boss"):
+		gain *= cfg("stagger_boss_rate")
+	target.stagger = mini(100, target.stagger + floori(gain))
+	if target.stagger >= 100:
+		target.stagger = 0
+		target.broken_rounds = int(cfg("stagger_broken_rounds"))
+		target.pending = {}
+		events.append({"type": "broken", "target": target})
 
 
 func _stagger(target: BattleUnit, events: Array) -> void:
@@ -768,6 +790,13 @@ func end_round() -> Array:
 			if recoil > 0:
 				unit.lose_hp(recoil)
 				events.append({"type": "recoil", "target": unit, "amount": recoil})
+	for unit in runtime.enemy_units:
+		if unit.broken_rounds > 0:
+			if unit.broken_skipped:
+				unit.broken_rounds -= 1
+				unit.broken_skipped = false
+		elif not unit.hit_this_round:
+			unit.stagger = maxi(0, unit.stagger - int(cfg("stagger_decay")))
 	for unit in runtime.all_units():
 		if unit.is_alive():
 			unit.on_round_end()

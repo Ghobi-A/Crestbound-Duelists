@@ -644,6 +644,14 @@ func play_extra_event(event: Dictionary) -> void:
 		"resonance_spent":
 			# A Resonance Art drew on the gauge.
 			_float(event.unit, "resonance", "-%d" % int(event.get("amount", 0)))
+		"broken":
+			# The stagger gauge filled: the foe reels and loses its next action.
+			_float(event.target, "status", "BREAK")
+			hud.set_message("%s is Broken!" % event.target.display_name)
+			if sprites.has(event.target):
+				sprites[event.target].play("hit", Vector2(0, 4))
+				(sprites[event.target] as DuelistSprite).contact_flash(0.25)
+			AudioRouter.play_sfx("battle", "stagger")
 		"resisted":
 			# A status that did not take.
 			_float(event.target, "miss", "RESIST")

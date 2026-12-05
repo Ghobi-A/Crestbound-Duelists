@@ -88,7 +88,7 @@ cast:
     class_id: assassin
     # Re-tuned for Brace's half-damage guard (Pounce braced lands at a quarter)
     # and for the turn Old Blood spends on its buff.
-    stat_scale: {hp: 2.3, atk: 1.08, def: 1.05}
+    stat_scale: {hp: 2.55, atk: 1.08, def: 1.05}
     position: front
     sprite_key: greymaw
     # Crestless gauge: Old Blood answers once it is full (Enraged only).
@@ -148,7 +148,7 @@ cast:
     name: The Sealed Choir
     class_id: neutral
     # Re-tuned for Brace's half-damage guard (Requiem braced lands at a quarter).
-    stat_scale: {hp: 7.4, mag: 2.1, res: 1.1}
+    stat_scale: {hp: 10.5, mag: 2.7, res: 1.1}
     position: front
     sprite_key: sealed_choir
     # Crestless gauge: the Final Verse answers once it is full (Collapse only).

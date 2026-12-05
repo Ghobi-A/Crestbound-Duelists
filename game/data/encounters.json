@@ -849,8 +849,8 @@
         },
         "sprite_key": "sealed_choir",
         "stat_scale": {
-          "hp": 7.4,
-          "mag": 2.1,
+          "hp": 10.5,
+          "mag": 2.7,
           "res": 1.1
         }
       }
@@ -1137,7 +1137,7 @@
         "stat_scale": {
           "atk": 1.08,
           "def": 1.05,
-          "hp": 2.3
+          "hp": 2.55
         }
       }
     ],

@@ -165,6 +165,9 @@ class Unit:
     survive_left: int = 0
     awakened_moves: list = field(default_factory=list)   # the class's Awakened kit
     status_specs: dict = field(default_factory=dict)     # combat_config statuses
+    stagger: int = 0                                     # enemy stagger gauge, 0-100
+    broken_rounds: int = 0                               # >0: Broken: actions lost, hits land harder
+    broken_skipped: bool = False                         # lost an action to Break this round
     status_resist: float = 0.0                           # chance to shrug off a status
     status_immunity: dict = field(default_factory=dict)  # status -> rounds it cannot land
     survived_pending: bool = False
@@ -789,6 +792,8 @@ class Battle:
             base *= float(self.data.cfg("deflect_damage_taken"))
         if release and defender.is_braced():
             base *= float(self.data.cfg("telegraph_brace_multiplier"))
+        if defender.broken_rounds > 0:
+            base *= float(self.data.cfg("stagger_broken_damage"))
         return base
 
     def damage_range(self, attacker: Unit, defender: Unit, move: dict, previous_move_id: str = "") -> tuple:
@@ -845,6 +850,9 @@ class Battle:
         if not actor.is_alive():
             return []
         kind = action["kind"]
+        if actor.broken_rounds > 0:
+            actor.broken_skipped = True
+            return [{"type": "action_start", "actor": actor, "label": "Broken"}, {"type": "hold", "actor": actor}]
         # Awaken rides on the action: the Crest awakens, then the action resolves.
         events = self._execute_awaken(actor) if action.get("awaken") and kind != "awaken" else []
         if kind == "brace":
@@ -1126,6 +1134,8 @@ class Battle:
         if affinity == "weak" and target.is_alive():
             events.append({"type": "crest", "unit": actor, "event": "weakness_hit"})
             self._stagger(target, events)
+        if target.team == "enemy" and target.is_alive() and target.broken_rounds == 0:
+            self._build_stagger(target, move, affinity, events)
 
         effect = actor.awakening_effect()
         if move.get("slot", "") == "gambit" and actor.awakening_effect_active("empowered_gambit"):
@@ -1145,6 +1155,20 @@ class Battle:
             actor.surge_expose_ready = False
             target.apply_status("exposed", int(effect.get("expose_duration", 1)) + 1)
             events.append({"type": "status", "target": target, "status": "exposed"})
+
+    def _build_stagger(self, target: Unit, move: dict, affinity: str, events: list) -> None:
+        """Fill an enemy's stagger gauge; at 100 it Breaks."""
+        gain = float(self.data.cfg("stagger_weak" if affinity == "weak" else "stagger_hit"))
+        if move.get("staggers", False) or self.move_breaks_brace(move):
+            gain = max(gain, float(self.data.cfg("stagger_break")))
+        if "boss" in target.tags:
+            gain *= float(self.data.cfg("stagger_boss_rate"))
+        target.stagger = min(100, target.stagger + math.floor(gain))
+        if target.stagger >= 100:
+            target.stagger = 0
+            target.broken_rounds = int(self.data.cfg("stagger_broken_rounds"))
+            target.pending = None
+            events.append({"type": "broken", "target": target})
 
     @staticmethod
     def _stagger(target: Unit, events: list) -> None:
@@ -1289,6 +1313,13 @@ class Battle:
                 if recoil > 0:
                     unit.lose_hp(recoil)
                     events.append({"type": "recoil", "target": unit, "amount": recoil})
+        for unit in self.enemy_units:
+            if unit.broken_rounds > 0:
+                if unit.broken_skipped:
+                    unit.broken_rounds -= 1
+                    unit.broken_skipped = False
+            elif not unit.hit_this_round:
+                unit.stagger = max(0, unit.stagger - int(self.data.cfg("stagger_decay")))
         for unit in self.all_units():
             if unit.is_alive():
                 unit.on_round_end()
