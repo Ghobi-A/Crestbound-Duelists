@@ -23,6 +23,30 @@
     "id": "defy_rejection",
     "name": "Defy Rejection"
   },
+  "forsaken_thorns": {
+    "category": "enemy",
+    "description": "What it refused to let go of has grown teeth. Close blows are answered in kind.",
+    "effects": [
+      {
+        "share": 0.1,
+        "type": "contact_retaliation"
+      }
+    ],
+    "id": "forsaken_thorns",
+    "name": "Forsaken Thorns"
+  },
+  "riven_spines": {
+    "category": "enemy",
+    "description": "Shards of broken stone bristle from its hide. Striking it up close cuts back.",
+    "effects": [
+      {
+        "share": 0.2,
+        "type": "contact_retaliation"
+      }
+    ],
+    "id": "riven_spines",
+    "name": "Riven Spines"
+  },
   "unnatural_persistence": {
     "category": "enemy",
     "description": "Something refuses to let it fall. It survives one lethal blow.",

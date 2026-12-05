@@ -12,7 +12,7 @@
 #   affinity     {weak, resist, weak_elements, resist_elements} (default: the
 #                Crest's affinity_profile; elements as in combat_config.yaml)
 #   ai_profile   enemy decision profile (combat_config.yaml ai_profiles)
-#   phases       boss phases: trigger, moves, rotation, affinity, banner
+#   phases       boss phases: trigger, moves, rotation, affinity, banner, passives
 #   tags         e.g. protected (losing them loses), target (defeat_target)
 #
 # Kai's provisional kits follow docs/rework/CHAPTER_ONE_PROVISIONAL_CANON.md:
@@ -129,6 +129,7 @@ cast:
     stat_scale: {hp: 0.9}
     move_ids: [husk_slam, husk_grind]
     affinity: {weak: [arcane], resist: [impact], weak_elements: [fire], resist_elements: [earth]}
+    passives: [riven_spines]
     ai_profile: aggressive
     position: front
     sprite_key: riven_husk
@@ -227,6 +228,7 @@ cast:
         banner: IT WILL NOT STAY DEAD
         move_ids: [rejected_forsaken_will, rejected_dead_grasp, rejected_residual, rejected_false_stillness, rejected_unmaking]
         entry_move: rejected_forsaken_will
+        passives: [forsaken_thorns]
         affinity: {weak: [impact], resist: [], weak_elements: [light, fire], resist_elements: []}
         rotation:
           - {pick: [rejected_dead_grasp, rejected_residual]}

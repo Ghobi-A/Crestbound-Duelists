@@ -172,6 +172,14 @@ def scenario_specs():
                   "enemies": [c("riven_anchor"), c("riven_wisp")], "objective": "defeat_target"})
     specs.append({"id": "gallery_pair", "seed": 1502, "players": [c("kai_unsettled"), c("almyra")],
                   "enemies": [c("riven_husk"), c("riven_wisp")]})
+    # Range: back-row casters in ranged stance against melee bruisers, and a
+    # thorned husk that answers close blows.
+    for seed in range(2):
+        specs.append({"id": f"range_rows_{seed}", "seed": 1520 + seed,
+                      "players": [_duelist("Kai", "warrior"), _duelist("Caster", "mage", position="back")],
+                      "enemies": [_duelist("Bruiser", "warrior", ai_profile="aggressive"),
+                                  _duelist("Archer", "sorcerer", ai_profile="disruptive", position="back"),
+                                  c("riven_husk")]})
     # Statuses: frost and poison on the party, petrify and resistance on foes.
     for seed in range(2):
         specs.append({"id": f"statuses_{seed}", "seed": 1520 + seed, "start_resonance": 100,

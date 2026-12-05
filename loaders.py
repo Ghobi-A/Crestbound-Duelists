@@ -143,6 +143,9 @@ _CONFIG_KEYS = (
 _PARTY_NUMBER_KEYS = (
     "melee_range",
     "back_row_melee_multiplier",
+    "back_row_melee_taken",
+    "ranged_stance_melee_taken",
+    "range_mitigation_cap",
     "priority_bonus",
     "low_hp_threshold",
     "weakness_multiplier",
@@ -836,6 +839,9 @@ def validate_build(where: str, build: dict) -> None:
             raise DataValidationError(f"{here}: unknown ai_profile '{phase['ai_profile']}'.")
         if phase.get("summon"):
             validate_build(f"{here} summon", phase["summon"])
+        phase_passives = phase.get("passives", [])
+        if not isinstance(phase_passives, list) or any(p not in _passives() for p in phase_passives):
+            raise DataValidationError(f"{here}: passives must be a list of known passive ids.")
 
 
 def load_encounters() -> dict[str, dict]:
@@ -917,7 +923,7 @@ def load_equipment() -> dict[str, dict]:
     return copy.deepcopy(_equipment())
 
 
-_PASSIVE_EFFECTS = ("survive_lethal",)
+_PASSIVE_EFFECTS = ("survive_lethal", "contact_retaliation")
 
 
 @lru_cache(maxsize=1)
@@ -930,6 +936,11 @@ def _passives() -> dict[str, dict]:
         for effect in record["effects"]:
             if not isinstance(effect, dict) or effect.get("type") not in _PASSIVE_EFFECTS:
                 raise DataValidationError(f"{where}: effect type must be one of {_PASSIVE_EFFECTS}.")
+            if effect["type"] == "contact_retaliation":
+                share = effect.get("share")
+                if not isinstance(share, (int, float)) or not 0 < share <= 1:
+                    raise DataValidationError(f"{where}: contact_retaliation needs a 'share' in (0, 1].")
+                continue
             if not isinstance(effect.get("charges"), int) or effect["charges"] < 1:
                 raise DataValidationError(f"{where}: survive_lethal needs a positive integer 'charges'.")
             for mod in effect.get("stat_mods", []):

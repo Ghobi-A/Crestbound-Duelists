@@ -168,6 +168,7 @@ class Unit:
     stagger: int = 0                                     # enemy stagger gauge, 0-100
     broken_rounds: int = 0                               # >0: Broken: actions lost, hits land harder
     broken_skipped: bool = False                         # lost an action to Break this round
+    ranged_stance: bool = False                          # committed a ranged move this round
     status_resist: float = 0.0                           # chance to shrug off a status
     status_immunity: dict = field(default_factory=dict)  # status -> rounds it cannot land
     survived_pending: bool = False
@@ -366,6 +367,7 @@ class Unit:
         self.brace_streak = self.brace_streak + 1 if self.braced_this_round else 0
         self.braced_this_round = False
         self.hit_this_round = False
+        self.ranged_stance = False
         self.staggered = False
 
     # ── crest ───────────────────────────────────────────────────
@@ -550,6 +552,10 @@ def _enter_phase(unit: Unit, index: int, data: GameData, events: list) -> None:
     unit.forced_move = str(phase.get("entry_move", ""))
     for status in phase.get("entry_statuses", []):
         unit.apply_status(status["status"], int(status.get("duration", 1)) + 1)
+    for passive_id in phase.get("passives", []):
+        passive = data.passives.get(str(passive_id), {})
+        for effect in passive.get("effects", []):
+            unit.passive_effects.append({"passive": passive.get("name", passive_id), "effect": effect})
     if index > 0:
         events.append({"type": "phase", "unit": unit, "name": phase.get("name", ""), "banner": phase.get("banner", "")})
 
@@ -751,11 +757,10 @@ class Battle:
             multiplier += float(effect.get("power_bonus", 0.0))
         if attacker.awakening_effect_active("resonance_surge"):
             multiplier += float(effect.get("power_bonus", 0.0))
-        if int(move.get("range", 1)) <= int(self.data.cfg("melee_range")):
+        if self.is_melee(move):
             if attacker.position == "back":
                 multiplier *= float(self.data.cfg("back_row_melee_multiplier"))
-            if defender.position == "back":
-                multiplier *= float(self.data.cfg("back_row_melee_multiplier"))
+            multiplier *= self.melee_taken_factor(defender)
         if attacker.entity_passive_type() == "terrain_damage_bonus":
             for tag in attacker.entity_passive().get("terrain_tags", []):
                 if self.has_battlefield_tag(tag):
@@ -774,6 +779,18 @@ class Battle:
                     multiplier *= 1.0 - float(unit.entity_passive().get("amount", 0.0))
                     break
         return multiplier
+
+    def is_melee(self, move: dict) -> bool:
+        return int(move.get("range", 1)) <= int(self.data.cfg("melee_range"))
+
+    def melee_taken_factor(self, defender: Unit) -> float:
+        """Defender-side cut to close blows: back row and ranged stance, capped."""
+        factor = 1.0
+        if defender.position == "back":
+            factor *= float(self.data.cfg("back_row_melee_taken"))
+        if defender.ranged_stance:
+            factor *= float(self.data.cfg("ranged_stance_melee_taken"))
+        return max(1.0 - float(self.data.cfg("range_mitigation_cap")), factor)
 
     def damage_base(self, attacker: Unit, defender: Unit, move: dict, previous_move_id: str = "", release: bool = False) -> float:
         resolved = self.resolve_move_type(move, attacker, defender)
@@ -978,6 +995,8 @@ class Battle:
             return events
 
         actor.note_move_used(move)
+        if not self.is_melee(move):
+            actor.ranged_stance = True
         events.append({"type": "action_start", "actor": actor, "target": targets[0], "label": move.get("name", "?")})
         cost = actor.resonance_cost_of(move)
         if cost > 0:
@@ -1106,6 +1125,15 @@ class Battle:
             actor.take_damage(reflected)
             events.append({"type": "counter", "actor": target, "target": actor, "amount": reflected, "ko": not actor.is_alive()})
             self._resolve_survival(actor, events)
+        thorns = sum(float(e["effect"].get("share", 0.0)) for e in target.passive_effects
+                     if e["effect"].get("type") == "contact_retaliation")
+        spines = min(max(1, math.floor(damage * thorns)), actor.hp - 1) if thorns > 0 else 0
+        if spines > 0 and self.is_melee(move) and target.is_alive() and target is not actor:
+            # Contact retaliation: a close blow on a thorned foe cuts back,
+            # but thorns never fell the striker.
+            actor.take_damage(spines)
+            events.append({"type": "counter", "actor": target, "target": actor, "amount": spines,
+                           "ko": False, "source": "thorns"})
         guarded = was_braced and not pierced and not self.move_breaks_brace(move)
         if guarded and target.is_alive() and target.riposte_eligible:
             # The guard held: the next attack is a Riposte.

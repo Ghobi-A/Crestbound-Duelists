@@ -60,6 +60,14 @@ stat_decay_duration: 3
 # out of the back row.
 melee_range: 1
 back_row_melee_multiplier: 0.75
+# Range stance (combat audit part 2). Close blows into the back row land at
+# back_row_melee_taken; a unit that commits a ranged move (range >
+# melee_range) takes ranged_stance_melee_taken from close blows for the rest
+# of that round. Together these defender-side cuts never exceed
+# range_mitigation_cap. (The attacker-side back-row penalty above stays.)
+back_row_melee_taken: 0.85
+ranged_stance_melee_taken: 0.9
+range_mitigation_cap: 0.25
 
 # Brace, Item and Awaken commitments resolve before every attack.
 priority_bonus: 10000

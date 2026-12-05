@@ -34,6 +34,7 @@ var status_immunity: Dictionary = {} # status -> rounds it cannot land
 var stagger := 0                     # enemy stagger gauge, 0-100
 var broken_rounds := 0               # >0: Broken: actions lost, hits land harder
 var broken_skipped := false          # lost an action to Break this round
+var ranged_stance := false           # committed a ranged move this round
 var ai_profile := "legacy"
 var phases: Array = []
 var phase_index := 0
@@ -182,6 +183,10 @@ func enter_phase(index: int, game_data: Node, events: Array) -> void:
 	forced_move = str(phase.get("entry_move", ""))
 	for status in phase.get("entry_statuses", []):
 		apply_status(str(status.status), int(status.get("duration", 1)) + 1)
+	for passive_id in phase.get("passives", []):
+		var passive: Dictionary = game_data.get_passive(str(passive_id))
+		for effect in passive.get("effects", []):
+			passive_effects.append({"passive": passive.get("name", passive_id), "effect": effect})
 	if index > 0:
 		events.append({"type": "phase", "unit": self, "name": str(phase.get("name", "")), "banner": str(phase.get("banner", ""))})
 
@@ -440,6 +445,7 @@ func on_round_end() -> void:
 	brace_streak = brace_streak + 1 if braced_this_round else 0
 	braced_this_round = false
 	hit_this_round = false
+	ranged_stance = false
 	staggered = false
 
 

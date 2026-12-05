@@ -7,6 +7,10 @@
 #                   a hit that would knock the bearer out leaves it at 1 HP
 #                   instead, at most `charges` times per battle; then it gains
 #                   `resonance` and the stat mods for `duration` rounds.
+#   contact_retaliation {share}
+#                   a close blow (range <= melee_range) that lands on the
+#                   bearer cuts the attacker back for `share` of the damage.
+#                   Ranged moves never trigger it. Phases can add passives.
 
 passives:
   - id: defy_rejection
@@ -28,3 +32,17 @@ passives:
     description: Something refuses to let it fall. It survives one lethal blow.
     effects:
       - {type: survive_lethal, charges: 1}
+
+  - id: riven_spines
+    name: Riven Spines
+    category: enemy
+    description: Shards of broken stone bristle from its hide. Striking it up close cuts back.
+    effects:
+      - {type: contact_retaliation, share: 0.2}
+
+  - id: forsaken_thorns
+    name: Forsaken Thorns
+    category: enemy
+    description: What it refused to let go of has grown teeth. Close blows are answered in kind.
+    effects:
+      - {type: contact_retaliation, share: 0.1}

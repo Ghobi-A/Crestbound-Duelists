@@ -188,11 +188,10 @@ func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictio
 	if attacker.awakening_effect_active("resonance_surge"):
 		multiplier += float(effect.get("power_bonus", 0.0))
 	# Row rules: close moves lose force crossing to/from the back row.
-	if int(move.get("range", 1)) <= int(cfg("melee_range")):
+	if is_melee(move):
 		if attacker.position == "back":
 			multiplier *= cfg("back_row_melee_multiplier")
-		if defender.position == "back":
-			multiplier *= cfg("back_row_melee_multiplier")
+		multiplier *= melee_taken_factor(defender)
 	# Ash Seraph-style entity: stronger on matching battlefield ground.
 	if attacker.entity_passive_type() == "terrain_damage_bonus":
 		for tag in attacker.entity_passive().get("terrain_tags", []):
@@ -215,6 +214,20 @@ func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictio
 				multiplier *= 1.0 - float(unit.entity_passive().get("amount", 0.0))
 				break
 	return multiplier
+
+
+func is_melee(move: Dictionary) -> bool:
+	return int(move.get("range", 1)) <= int(cfg("melee_range"))
+
+
+## Defender-side cut to close blows: back row and ranged stance, capped.
+func melee_taken_factor(defender: BattleUnit) -> float:
+	var factor := 1.0
+	if defender.position == "back":
+		factor *= float(cfg("back_row_melee_taken"))
+	if defender.ranged_stance:
+		factor *= float(cfg("ranged_stance_melee_taken"))
+	return maxf(1.0 - float(cfg("range_mitigation_cap")), factor)
 
 
 func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, previous_move_id: String = "", release := false) -> float:
@@ -411,6 +424,8 @@ func _execute_move(actor: BattleUnit, action: Dictionary) -> Array:
 		return events
 
 	actor.note_move_used(move)
+	if not is_melee(move):
+		actor.ranged_stance = true
 	events.append({"type": "action_start", "actor": actor, "target": targets[0], "label": move.get("name", "?")})
 	var cost := actor.resonance_cost_of(move)
 	if cost > 0:
@@ -552,6 +567,16 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		actor.take_damage(deflected)
 		events.append({"type": "counter", "actor": target, "target": actor, "amount": deflected, "ko": not actor.is_alive()})
 		_resolve_survival(actor, events)
+	var thorns := 0.0
+	for entry in target.passive_effects:
+		if str(entry.effect.get("type", "")) == "contact_retaliation":
+			thorns += float(entry.effect.get("share", 0.0))
+	var spines := mini(maxi(1, floori(damage * thorns)), actor.hp - 1) if thorns > 0.0 else 0
+	if spines > 0 and is_melee(move) and target.is_alive() and target != actor:
+		# Contact retaliation: a close blow on a thorned foe cuts back,
+		# but thorns never fell the striker.
+		actor.take_damage(spines)
+		events.append({"type": "counter", "actor": target, "target": actor, "amount": spines, "ko": false, "source": "thorns"})
 	var guarded := was_braced and not pierced and not _move_breaks_brace(move)
 	if guarded and target.is_alive() and target.riposte_eligible:
 		# The guard held: the next attack is a Riposte. Mirrors Python.

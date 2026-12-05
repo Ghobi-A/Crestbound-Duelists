@@ -257,6 +257,9 @@
       "husk_grind"
     ],
     "name": "Riven Husk",
+    "passives": [
+      "riven_spines"
+    ],
     "position": "front",
     "sprite_key": "riven_husk",
     "stat_scale": {
@@ -595,6 +598,9 @@
           "rejected_unmaking"
         ],
         "name": "Forsaken",
+        "passives": [
+          "forsaken_thorns"
+        ],
         "rotation": [
           {
             "pick": [

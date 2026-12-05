@@ -83,6 +83,8 @@ func play_events(action: Dictionary, events: Array) -> void:
 					await _play_contact(actor, hits, impact_kind, weight, actor.move_id_of(move))
 					played_damage = true
 			"counter":
+				if str(event.get("source", "")) == "thorns" and sprites.has(event.actor):
+					_float(event.actor, "status", "THORNS")
 				await _play_contact(event.get("actor", target), [event], "physical", "basic")
 			"lifesteal":
 				if sprites.has(event.actor): _float(event.actor, "heal", str(event.amount))
