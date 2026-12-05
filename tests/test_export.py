@@ -13,7 +13,7 @@ def test_export_produces_all_datasets(tmp_path):
     expected = {
         "classes", "moves", "combat_config", "crests", "entities",
         "terrain", "battle_objectives", "encounters", "characters", "locations",
-        "items", "starting_inventory", "quick_battle_inventory", "equipment", "passives", "cast", "quests", "progression",
+        "items", "starting_inventory", "quick_battle_inventory", "equipment", "passives", "cast", "quests", "progression", "lore", "minigames",
     }
     assert set(manifest["datasets"]) == expected
     for name in expected:

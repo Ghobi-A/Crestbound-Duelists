@@ -1,0 +1,87 @@
+{
+ "goat_pen": [
+  {
+   "speaker": "",
+   "lines": [
+    "The pen gate at Joey's hangs open. Five goats are standing in the yard, looking innocent."
+   ],
+   "effects": {
+    "flags": [
+     "goats_loose_again"
+    ]
+   },
+   "choices": [
+    {
+     "label": "Round them up.",
+     "effects": {
+      "minigame": "goat_roundup"
+     }
+    },
+    {
+     "label": "Leave them to it."
+    }
+   ],
+   "show_if": [
+    "!goats_penned"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Five goats, one pen, one latch you have tied shut with string. The goats regard you with deep suspicion."
+   ],
+   "show_if": [
+    "goats_penned"
+   ]
+  }
+ ],
+ "fountain_tamsin": [
+  {
+   "speaker": "Tamsin",
+   "portrait": "townsfolk/farmhand_capped",
+   "lines": [
+    "You know the spring's ripple? Stop it on the gold line, three times running, and the water owes you a favour.",
+    "That's the rule. I made it up, but it's still the rule."
+   ],
+   "effects": {
+    "flags": [
+     "fountain_game_offered"
+    ]
+   },
+   "show_if": [
+    "!fountain_game_offered"
+   ]
+  },
+  {
+   "speaker": "Tamsin",
+   "portrait": "townsfolk/farmhand_capped",
+   "lines": [
+    "Another go? I'll keep score."
+   ],
+   "choices": [
+    {
+     "label": "Play the ripple game.",
+     "effects": {
+      "minigame": "fountain_ripple"
+     }
+    },
+    {
+     "label": "Not now."
+    }
+   ],
+   "show_if": [
+    "!fountain_round_3"
+   ]
+  },
+  {
+   "speaker": "Tamsin",
+   "portrait": "townsfolk/farmhand_capped",
+   "lines": [
+    "Three on the line. The spring definitely owes you. I'll tell it."
+   ],
+   "show_if": [
+    "fountain_round_3"
+   ]
+  }
+ ]
+}

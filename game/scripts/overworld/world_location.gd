@@ -11,6 +11,7 @@ var _hud: WorldHud
 var _last_trigger := ""  # the trigger whose line is playing or just played
 var _turn_back := Vector2i.ZERO  # its step_back, applied when the line closes
 var _trade: TradePanel
+var _minigame: MiniGameOverlay
 var _npc_tiles: Dictionary = {}
 var _blocked: Dictionary = {}
 var _doors: Dictionary = {}
@@ -19,6 +20,7 @@ var _exits: Dictionary = {}   # edge tile -> exit (walk outward to travel)
 var _camera_follow := Vector2.ZERO
 const CAMERA_LOOK_AHEAD := Vector2(0, -24)
 const CHAPTER_DIALOGUE := "res://data/dialogue/chapter_one.json"
+const SIDE_QUEST_DIALOGUE := "res://data/dialogue/side_quests.json"
 const CINEMATIC_SCENE := "res://scenes/cinematics/opening.tscn"
 var _engagement_busy := false
 var _pending_world_encounter := ""
@@ -56,6 +58,9 @@ func _ready() -> void:
 	add_child(_hud)
 	_trade = TradePanel.new()
 	add_child(_trade)
+	_minigame = MiniGameOverlay.new()
+	add_child(_minigame)
+	_minigame.finished.connect(_on_minigame_finished)
 	_pause = PauseMenu.new()
 	add_child(_pause)
 	_pause.closed.connect(_on_menu_closed)
@@ -143,6 +148,7 @@ func _build_dialogue() -> void:
 	_dialogue.load_file("res://data/dialogue/greymere.json")
 	# Chapter One's story scenes (StoryDirector effects, choices, staging).
 	_dialogue.merge_file(CHAPTER_DIALOGUE)
+	_dialogue.merge_file(SIDE_QUEST_DIALOGUE)
 	_dialogue.dialogue_finished.connect(_on_dialogue_finished)
 	add_child(_dialogue)
 
@@ -220,7 +226,7 @@ func is_walkable(tile: Vector2i) -> bool:
 	return not tile_char(tile) in definition.get("blocked_symbols", ["#","~","_"]) and not _blocked.has(tile) and not _npc_tiles.has(tile)
 
 func movement_blocked() -> bool:
-	return _dialogue.active or _menu_open or _trade.active or SceneTransition._busy or _engagement_busy
+	return _dialogue.active or _menu_open or (_trade.active or _minigame.active) or SceneTransition._busy or _engagement_busy
 
 func _process(_delta: float) -> void:
 	if _player == null: return
@@ -334,7 +340,7 @@ func try_exit(from: Vector2i, direction: Vector2i) -> bool:
 	return false
 
 func context_verb() -> String:
-	if _player.is_moving() or _menu_open or _dialogue.active or _trade.active or _engagement_busy: return ""
+	if _player.is_moving() or _menu_open or _dialogue.active or (_trade.active or _minigame.active) or _engagement_busy: return ""
 	var exit := _exit_at(_player.tile, _player.facing)
 	if not exit.is_empty():
 		return str(exit.get("verb", "Travel"))
@@ -345,7 +351,7 @@ func context_verb() -> String:
 	return ""
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_pressed() or event.is_echo() or _dialogue.active or _trade.active or SceneTransition._busy or _player.is_moving() or _engagement_busy: return
+	if not event.is_pressed() or event.is_echo() or _dialogue.active or (_trade.active or _minigame.active) or SceneTransition._busy or _player.is_moving() or _engagement_busy: return
 	if _menu_open: return  # the pause menu handles its own input
 	if event.is_action_pressed("cancel"):
 		get_viewport().set_input_as_handled()
@@ -428,6 +434,18 @@ func _try_interact() -> void:
 			SaveManager.save_game()
 			AudioRouter.play_sfx("world", "recovery")
 			_show_text(str(interaction.get("text", "You rest a while. Everyone is back on their feet.")))
+		elif interaction.get("kind", "") == "lore":
+			# An Eidros carving: what it says lives in lore.yaml (the journal's
+			# Lore page shows the same entry).
+			AudioRouter.play_sfx("world", "interact")
+			var entry := GameState.read_lore(str(interaction.lore))
+			var key := "local_lore"
+			_dialogue._dialogue_data[key] = []
+			if str(interaction.get("text", "")) != "":
+				_dialogue._dialogue_data[key].append({"speaker": "", "lines": [str(interaction.text)]})
+			if not entry.is_empty():
+				_dialogue._dialogue_data[key].append({"speaker": str(entry.title), "lines": [str(entry.text)]})
+			_play_dialogue(key)
 		elif interaction.get("kind", "") == "court":
 			_play_dialogue("court_entrance_cleared" if GameState.has_flag("hollow_court_cleared") else "court_entrance")
 		elif interaction.has("dialogue"):
@@ -461,6 +479,11 @@ func _on_dialogue_finished(_key: String) -> void:
 		if not StoryDirector.travel(next.travel):
 			_player.movement_locked = false
 		return
+	elif next.has("minigame"):
+		_player.movement_locked = true
+		if not _minigame.open(str(next.minigame)):
+			_player.movement_locked = false
+		return
 	elif next.has("cinematic") or next.has("scene"):
 		_player.movement_locked = true
 		_remember_position()
@@ -486,6 +509,14 @@ func _on_dialogue_finished(_key: String) -> void:
 			var hidden := bool(GameData.get_encounter(encounter).get("hidden", false))
 			SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "defeat" if hidden else "spectral")
 		_engagement_busy = false
+
+func _on_minigame_finished(_won: bool, lines: Array) -> void:
+	_player.movement_locked = false
+	SaveManager.save_game()
+	var text := _minigame.result_text()
+	if not lines.is_empty():
+		text += "  " + ", ".join(lines)
+	_show_text(text)
 
 func _remember_position() -> void:
 	GameState.player_tile = _player.tile
@@ -523,7 +554,7 @@ func _on_player_stepped(tile: Vector2i) -> void:
 		_show_text(str(definition.get("encounter_message", "A challenger appears. Prepare your party!")))
 
 func encounters_allowed() -> bool:
-	return not (_dialogue.active or _menu_open or _trade.active or _engagement_busy or SceneTransition._busy or not GameState.world_battle.is_empty())
+	return not (_dialogue.active or _menu_open or (_trade.active or _minigame.active) or _engagement_busy or SceneTransition._busy or not GameState.world_battle.is_empty())
 
 func _show_text(text: String, speaker: String = "") -> void:
 	var event_key := "world_event"

@@ -21,8 +21,9 @@ extends RefCounted
 ##   travel                {location, spawn, transition}
 ##   cinematic             cinematic id (game/data/cinematics/<id>.json)
 ##   scene                 a scene path (the end-of-demo screen)
+##   minigame              a minigames.json id, played where Kai stands
 
-const DEFERRED := ["battle", "travel", "cinematic", "scene"]
+const DEFERRED := ["battle", "travel", "cinematic", "scene", "minigame"]
 
 static var pending: Dictionary = {}
 

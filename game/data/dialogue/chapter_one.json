@@ -429,6 +429,51 @@
     "stage>=incident",
     "!greymaw_den_won"
    ]
+  },
+  {
+   "speaker": "Old Ferris",
+   "portrait": "townsfolk/torch_bearer",
+   "lines": [
+    "Before you go: you haven't seen a ledger, have you? Brown cover, lamp-oil stain like a map of the coast.",
+    "Forty years of oil and wick in that book. I set it down by the outskirts sign this morning and walked off without it."
+   ],
+   "effects": {
+    "flags": [
+     "ferris_ledger_asked"
+    ]
+   },
+   "show_if": [
+    "stage>=morning",
+    "!ferris_ledger_asked"
+   ]
+  },
+  {
+   "speaker": "Old Ferris",
+   "portrait": "townsfolk/torch_bearer",
+   "lines": [
+    "The ledger's by the Route 01 sign, if the road hasn't eaten it. I'd go myself, but the lamps won't light themselves."
+   ],
+   "show_if": [
+    "ferris_ledger_asked",
+    "!ferris_ledger_found"
+   ]
+  },
+  {
+   "speaker": "Old Ferris",
+   "portrait": "townsfolk/torch_bearer",
+   "lines": [
+    "That's it! That's the one. Every pint of oil since the year the bell cracked.",
+    "Here. That charm's kept me on my feet on the road longer than I've a right to be. Your turn."
+   ],
+   "effects": {
+    "flags": [
+     "ferris_ledger_returned"
+    ]
+   },
+   "show_if": [
+    "ferris_ledger_found",
+    "!ferris_ledger_returned"
+   ]
   }
  ],
  "lena_talk": [
@@ -1742,6 +1787,23 @@
     "Two roofs and a spring. We'll rebuild the roofs. The spring can fix itself."
    ],
    "portrait": "danfor"
+  },
+  {
+   "speaker": "Danfor",
+   "portrait": "danfor",
+   "lines": [
+    "My practice blade. Joey's been 'looking after it', has he.",
+    "...Tell him it's still a loan. And that his footwork's coming on. Don't tell him I said that."
+   ],
+   "effects": {
+    "flags": [
+     "joey_blade_returned"
+    ]
+   },
+   "show_if": [
+    "joey_crates_restacked",
+    "!joey_blade_returned"
+   ]
   }
  ],
  "joey_aftermath": [
@@ -1751,6 +1813,77 @@
     "Completely different person. You'll see. Tomorrow."
    ],
    "portrait": "joey"
+  },
+  {
+   "speaker": "Joey",
+   "portrait": "joey",
+   "lines": [
+    "I've got a plan. Three parts. One: Danfor's practice crates, by the stalls east of the square. They went over when the ground shook.",
+    "Two: I, er, borrowed his practice blade. Before. You give it back, he can't shout at me.",
+    "Three: you and me. A real spar. No goats."
+   ],
+   "effects": {
+    "flags": [
+     "joey_training_asked"
+    ]
+   },
+   "show_if": [
+    "!joey_training_asked"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "portrait": "joey",
+   "lines": [
+    "Crates first. East of the square. Stack them like Danfor does, corners in."
+   ],
+   "show_if": [
+    "joey_training_asked",
+    "!joey_crates_restacked"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "portrait": "joey",
+   "lines": [
+    "The blade. Danfor's by the square. Tell him it was a loan. A long loan."
+   ],
+   "show_if": [
+    "joey_crates_restacked",
+    "!joey_blade_returned"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "portrait": "joey",
+   "lines": [
+    "Crates, blade, done. Part three."
+   ],
+   "choices": [
+    {
+     "label": "Spar with Joey.",
+     "effects": {
+      "battle": "joey_spar"
+     }
+    },
+    {
+     "label": "Not yet."
+    }
+   ],
+   "show_if": [
+    "joey_blade_returned",
+    "!joey_spar_won"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "portrait": "joey",
+   "lines": [
+    "My arms have stopped working. That's what training is, right? That's how you know."
+   ],
+   "show_if": [
+    "joey_spar_won"
+   ]
   }
  ],
  "almyra_aftermath": [
@@ -1819,6 +1952,22 @@
     "In Greymere I was the authority. Here I'm one desk of many. Mind which desks you trust."
    ],
    "portrait": "elara"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "portrait": "elara",
+   "lines": [
+    "One thing, while you're idle. My survey report has to reach the Registry by hand, and I've been told to stand here and look official.",
+    "The Registry Clerk inside. Not the courier. The clerk."
+   ],
+   "effects": {
+    "flags": [
+     "almyra_report_given"
+    ]
+   },
+   "show_if": [
+    "!almyra_report_given"
+   ]
   }
  ],
  "civara_stall": [
@@ -1846,6 +1995,22 @@
    ],
    "show_if": [
     "civara_assessment_won"
+   ]
+  },
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "A Warden's survey, delivered by hand. How refreshingly old-fashioned.",
+    "Stamped, filed, and she's owed a receipt. So are you, apparently."
+   ],
+   "effects": {
+    "flags": [
+     "almyra_report_delivered"
+    ]
+   },
+   "show_if": [
+    "almyra_report_given",
+    "!almyra_report_delivered"
    ]
   }
  ],

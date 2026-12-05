@@ -1,0 +1,64 @@
+{
+  "fountain_ripple": {
+    "id": "fountain_ripple",
+    "kind": "timing",
+    "name": "The Spring's Ripple",
+    "rounds": [
+      {
+        "band": 0.24,
+        "flag": "fountain_round_1",
+        "prize": {
+          "crowns": 10
+        },
+        "speed": 0.8
+      },
+      {
+        "band": 0.16,
+        "flag": "fountain_round_2",
+        "prize": {
+          "items": {
+            "potion": 1
+          }
+        },
+        "speed": 1.25
+      },
+      {
+        "band": 0.1,
+        "flag": "fountain_round_3",
+        "prize": {
+          "items": {
+            "resonance_tonic": 1
+          }
+        },
+        "speed": 1.8
+      }
+    ],
+    "win_flags": [
+      "fountain_ladder_cleared"
+    ]
+  },
+  "goat_roundup": {
+    "arena": {
+      "height": 9,
+      "width": 15
+    },
+    "flee_radius": 2.6,
+    "flee_speed": 3.6,
+    "goats": 5,
+    "id": "goat_roundup",
+    "kind": "herd",
+    "name": "Goat Round-Up",
+    "pen": {
+      "height": 3,
+      "width": 3,
+      "x": 11,
+      "y": 2
+    },
+    "time_limit": 45,
+    "walk_speed": 5.0,
+    "wander_speed": 0.8,
+    "win_flags": [
+      "goats_penned"
+    ]
+  }
+}

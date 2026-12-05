@@ -524,3 +524,27 @@ encounters:
     epilogue_dialogue: rejected_last_words
     victory_dialogue: ""
     defeat_dialogue: ""
+
+  # Joey's Training (side quest): a sparring rematch in the square, after
+  # the Court. Joey fights the way Kai did before his Crest: all elbows.
+  - id: joey_spar
+    level: 5
+    name: Joey's Rematch
+    location: greymere
+    player_slots: 1
+    player_party: [kai]
+    enemy_slots: 1
+    pre_battle_positioning: false
+    objective: defeat_all
+    battlefield_effect: {}
+    music: danfor_spar
+    enemy_party:
+      - {name: Joey, class_id: warrior, crest_id: "", entity_id: "", position: front, sprite_key: joey, ai_profile: aggressive,
+         stats: {hp: 110, atk: 52, def: 40, mag: 20, res: 34, spd: 50}, move_ids: [kai_strike, shoulder_check, wild_swing],
+         affinity: {weak: [edge], resist: []}}
+    retry: true
+    rewards: {xp: 20, crowns: 10}
+    intro_dialogue: ""
+    victory_dialogue: ""
+    defeat_dialogue: ""
+

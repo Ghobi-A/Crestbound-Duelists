@@ -1,0 +1,33 @@
+# Crestbound Duelists — overworld mini-games (single source of truth for
+# their tuning; the Godot MiniGameOverlay reads minigames.json).
+#
+# herd    Kai walks the yard; a goat within flee_radius tiles bolts away from
+#         him at flee_speed, otherwise it ambles at wander_speed. A goat that
+#         steps into the pen stays. Pen them all before time_limit seconds.
+# timing  A ripple sweeps the basin edge to edge; stop it inside the gold
+#         band. Each round is faster with a narrower band; clearing it sets
+#         its flag, and its prize is granted the first time. A miss ends the run.
+# Clearing a game sets its win_flags (quests key off them).
+
+minigames:
+  - id: goat_roundup
+    name: Goat Round-Up
+    kind: herd
+    arena: {width: 15, height: 9}
+    pen: {x: 11, y: 2, width: 3, height: 3}
+    goats: 5
+    time_limit: 45
+    walk_speed: 5.0
+    flee_radius: 2.6
+    flee_speed: 3.6
+    wander_speed: 0.8
+    win_flags: [goats_penned]
+
+  - id: fountain_ripple
+    name: The Spring's Ripple
+    kind: timing
+    rounds:
+      - {speed: 0.8, band: 0.24, flag: fountain_round_1, prize: {crowns: 10}}
+      - {speed: 1.25, band: 0.16, flag: fountain_round_2, prize: {items: {potion: 1}}}
+      - {speed: 1.8, band: 0.1, flag: fountain_round_3, prize: {items: {resonance_tonic: 1}}}
+    win_flags: [fountain_ladder_cleared]

@@ -65,6 +65,9 @@ const SCENE_PATHS := {
 	"menu_entities": "res://scenes/overworld/greymere.tscn",
 	"menu_inventory": "res://scenes/overworld/greymere.tscn",
 	"menu_journal": "res://scenes/overworld/greymere.tscn",
+	"menu_lore": "res://scenes/overworld/greymere.tscn",
+	"minigame_goats": "res://scenes/overworld/greymere.tscn",
+	"minigame_fountain": "res://scenes/overworld/greymere.tscn",
 	"menu_settings": "res://scenes/overworld/greymere.tscn",
 	"joey_home": "res://scenes/overworld/joey_home.tscn",
 	"kai_house": "res://scenes/overworld/kai_house.tscn",
@@ -182,14 +185,29 @@ func _ready() -> void:
 		if target == "inventory_used": _press_trade(scene._trade)
 	elif target == "pause_menu":
 		scene.open_menu()
+	elif target.begins_with("minigame_"):
+		# Mid-game: the herd a few seconds in; the ripple partway along.
+		scene._minigame.open("goat_roundup" if target == "minigame_goats" else "fountain_ripple", 5)
+		if target == "minigame_goats":
+			for i in 60: scene._minigame.step(1.0 / 30.0, Vector2(1, -0.4))
+		else:
+			scene._minigame.tick_ripple(0.4)
+		scene._minigame.set_process(false)
 	elif target.begins_with("menu_"):
+		if target == "menu_lore":
+			for lore_id in ["shard_waystone", "shard_pond_stone", "shard_rings"]:
+				GameState.read_lore(lore_id)
 		if target == "menu_equip":
 			# A geared Warrior: weapon, shield, armour and a charm.
 			for piece in ["emberbrand", "round_shield", "ridge_mail", "road_charm"]:
 				GameState.equipment_owned.append(piece)
 				GameState.equip("kai", piece)
 		scene.open_menu()
-		scene._pause.select_tab(target.trim_prefix("menu_").capitalize())
+		scene._pause.select_tab("Journal" if target == "menu_lore" else target.trim_prefix("menu_").capitalize())
+		if target == "menu_lore":
+			scene._pause.in_content = true
+			scene._pause.journal_filter = scene._pause.LORE_FILTER
+			scene._pause._refresh()
 	if STORY_SHOTS.has(target) and STORY_SHOTS[target].has("dialogue"):
 		scene._play_dialogue(str(STORY_SHOTS[target].dialogue))
 	await _frames(SETTLE_FRAMES)

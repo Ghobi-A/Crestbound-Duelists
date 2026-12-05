@@ -12,7 +12,8 @@ signal save_requested
 signal title_requested
 
 const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
-const FILTERS := ["Main", "Side", "Completed"]
+const FILTERS := ["Main", "Side", "Completed", "Lore"]
+const LORE_FILTER := 3
 const TABS := ["Party", "Status", "Abilities", "Equip", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
 const ENTERABLE := ["Abilities", "Equip", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
 const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
@@ -167,7 +168,7 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 				row = 0
 			elif confirm:
 				var quests := _journal_entries()
-				if not quests.is_empty() and journal_filter != 2:
+				if not quests.is_empty() and journal_filter < 2:
 					var id := str(quests[clampi(row, 0, quests.size() - 1)].id)
 					GameState.tracked_quest_id = "" if GameState.tracked_quest_id == id else id
 			elif vertical != 0:
@@ -341,7 +342,9 @@ func _refresh() -> void:
 	var hints: Array = [["move_v", "Tab"], ["cancel", "Close"]]
 	if in_content and current_tab() == "Journal":
 		hints = [["move_h", "Filter"], ["move_v", "Quest"], ["interact", "Track"], ["cancel", "Back"]]
-		if journal_filter == 2:
+		if journal_filter == LORE_FILTER:
+			hints = [["move_h", "Filter"], ["move_v", "Entry"], ["cancel", "Back"]]
+		elif journal_filter == 2:
 			hints.remove_at(2)
 	elif in_content and current_tab() == "Map":
 		hints = [["move_h", "Area / Objective"], ["cancel", "Back"]]
@@ -579,6 +582,11 @@ func _draw_inventory() -> void:
 
 func _journal_entries() -> Array[Dictionary]:
 	var entries: Array[Dictionary] = []
+	if journal_filter == LORE_FILTER:
+		# What Kai has read of Eidros (lore.yaml), in authored order.
+		for entry: Dictionary in GameState.lore_found():
+			entries.append(entry)
+		return entries
 	for quest: Dictionary in GameData.datasets.get("quests", {}).values():
 		var state := GameState.quest_state(quest)
 		if journal_filter == 2 and state == "complete":
@@ -586,6 +594,24 @@ func _journal_entries() -> Array[Dictionary]:
 		elif state == "active" and ((journal_filter == 0 and quest.kind == "main") or (journal_filter == 1 and quest.kind == "side")):
 			entries.append(quest)
 	return entries
+
+
+func _draw_lore(entries: Array[Dictionary], x: float) -> void:
+	var selected := clampi(row, 0, entries.size() - 1)
+	var start := clampi(selected - 2, 0, maxi(0, entries.size() - 6))
+	for i in range(start, mini(start + 6, entries.size())):
+		var y := CONTENT.position.y + 37 + (i - start) * 14
+		if i == selected:
+			UiStyle.draw_selection_band(_page, Rect2(x, y, 92, 13))
+		_text(Vector2(x + 3, y + 9), str(entries[i].title), 6, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
+	var entry := entries[selected]
+	var detail_x := x + 100.0
+	var y := CONTENT.position.y + 42
+	_text(Vector2(detail_x, y), str(entry.found), 6, UiStyle.GOLD, 116, UiStyle.MEDIUM)
+	y += 10
+	for line in UiStyle.wrap(str(entry.text), 114, 6, UiStyle.MEDIUM):
+		_text(Vector2(detail_x, y), line, 6, UiStyle.TEXT, 116, UiStyle.MEDIUM)
+		y += 8
 
 
 func _map_quest() -> Dictionary:
@@ -604,7 +630,7 @@ func _draw_journal() -> void:
 	_heading("Quest Journal")
 	var x := CONTENT.position.x + 7
 	for i in FILTERS.size():
-		var chip := Rect2(x + i * 70, CONTENT.position.y + 18, 65, 14)
+		var chip := Rect2(x + i * 54, CONTENT.position.y + 18, 51, 14)
 		if i == journal_filter:
 			UiStyle.draw_selection_band(_page, chip)
 		UiStyle.draw_text(_page, chip.position + Vector2(0, 10), FILTERS[i], 8,
@@ -613,7 +639,11 @@ func _draw_journal() -> void:
 	var entries := _journal_entries()
 	if entries.is_empty():
 		_text(Vector2(x + 3, CONTENT.position.y + 49),
-			["No active main quests.", "No active side quests.", "No completed quests yet."][journal_filter], 8, UiStyle.TEXT_DIM)
+			["No active main quests.", "No active side quests.", "No completed quests yet.",
+			 "Nothing read yet. Old stones remember things."][journal_filter], 8, UiStyle.TEXT_DIM)
+		return
+	if journal_filter == LORE_FILTER:
+		_draw_lore(entries, x)
 		return
 	var selected := clampi(row, 0, entries.size() - 1)
 	var start := clampi(selected - 2, 0, maxi(0, entries.size() - 6))

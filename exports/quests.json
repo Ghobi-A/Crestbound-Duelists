@@ -117,6 +117,122 @@
     ],
     "summary": "Dogs bark at the hill and the well tastes of iron. Avelan has sent a Warden to inspect the ground under Greymere."
   },
+  "side_almyra_report": {
+    "giver": "Warden Almyra",
+    "id": "side_almyra_report",
+    "kind": "side",
+    "name": "The Warden's Report",
+    "reward": {
+      "crowns": 40,
+      "xp": 15
+    },
+    "start_flag": "almyra_report_given",
+    "steps": [
+      {
+        "flag": "almyra_report_delivered",
+        "id": "deliver",
+        "text": "Hand Almyra's report to the Registry Clerk."
+      }
+    ],
+    "summary": "Almyra's survey report has to reach the Registry by hand. She would take it herself, but she has been told to stand in the forecourt and look official."
+  },
+  "side_eidros_shards": {
+    "giver": "",
+    "id": "side_eidros_shards",
+    "kind": "side",
+    "name": "What the Stones Remember",
+    "reward": {
+      "items": {
+        "resonance_tonic": 1
+      },
+      "xp": 30
+    },
+    "start_flag": "eidros_shard_found",
+    "steps": [
+      {
+        "flag": "eidros_shard_waystone",
+        "id": "waystone",
+        "text": "Read the old waystone in Greymere's north lane."
+      },
+      {
+        "flag": "eidros_shard_pond",
+        "id": "pond",
+        "text": "Read the offering stone by the Greymere pond."
+      },
+      {
+        "flag": "eidros_shard_stair",
+        "id": "stair",
+        "text": "Read the marker on the Collapsed Stair."
+      },
+      {
+        "flag": "eidros_shard_rings",
+        "id": "rings",
+        "text": "Read the kneeling rings in the Drowned Gallery."
+      },
+      {
+        "flag": "eidros_shard_names",
+        "id": "names",
+        "text": "Read the wall of names in the Drowned Gallery."
+      }
+    ],
+    "summary": "Old carvings about Eidros, the First Warden, turn up in odd places. Five of them, if the songs are right. The journal keeps what you read."
+  },
+  "side_ferris_ledger": {
+    "giver": "Old Ferris",
+    "id": "side_ferris_ledger",
+    "kind": "side",
+    "name": "The Lamplighter's Ledger",
+    "reward": {
+      "crowns": 25,
+      "equipment": [
+        "road_charm"
+      ],
+      "xp": 10
+    },
+    "start_flag": "ferris_ledger_asked",
+    "steps": [
+      {
+        "flag": "ferris_ledger_found",
+        "id": "find",
+        "text": "Find Ferris's ledger near the Route 01 sign."
+      },
+      {
+        "flag": "ferris_ledger_returned",
+        "id": "return",
+        "text": "Bring the ledger back to Old Ferris."
+      }
+    ],
+    "summary": "Old Ferris has kept the lamp-oil ledger for forty years and lost it once: on the road this morning, somewhere near the outskirts sign."
+  },
+  "side_fountain_ripple": {
+    "giver": "Tamsin",
+    "id": "side_fountain_ripple",
+    "kind": "side",
+    "name": "The Spring's Ripple",
+    "reward": {
+      "xp": 15
+    },
+    "start_flag": "fountain_game_offered",
+    "steps": [
+      {
+        "flag": "fountain_round_1",
+        "id": "first",
+        "text": "Stop the ripple on the gold line once."
+      },
+      {
+        "faster.": null,
+        "flag": "fountain_round_2",
+        "id": "second",
+        "text": "Do it again"
+      },
+      {
+        "flag": "fountain_round_3",
+        "id": "third",
+        "text": "Clear the third and fastest ripple."
+      }
+    ],
+    "summary": "Tamsin swears that if you stop the spring's ripple on the gold line three times running, the water owes you a favour. She keeps score."
+  },
   "side_gell_crates": {
     "giver": "Gell",
     "id": "side_gell_crates",
@@ -134,6 +250,28 @@
       }
     ],
     "summary": "Gell owes the inn a crate of lamp oil and would rather not walk."
+  },
+  "side_goat_pen": {
+    "giver": "Joey",
+    "id": "side_goat_pen",
+    "kind": "side",
+    "name": "Goats, Again",
+    "reward": {
+      "crowns": 15,
+      "items": {
+        "potion": 1
+      },
+      "xp": 10
+    },
+    "start_flag": "goats_loose_again",
+    "steps": [
+      {
+        "flag": "goats_penned",
+        "id": "pen",
+        "text": "Herd all five goats into the pen by Joey's house."
+      }
+    ],
+    "summary": "The pen gate at Joey's has a latch that only works if you believe in it. The goats do not. Get them back in before Joey's ma comes home."
   },
   "side_grey_wolf": {
     "giver": "Old Ferris",
@@ -160,6 +298,38 @@
       }
     ],
     "summary": "Old Ferris swears Old Greymaw is walking the ridge path again, and that the wolf only comes down before the frost."
+  },
+  "side_joey_training": {
+    "giver": "Joey",
+    "id": "side_joey_training",
+    "kind": "side",
+    "name": "Joey's Training",
+    "reward": {
+      "crowns": 20,
+      "items": {
+        "hi_potion": 1
+      },
+      "xp": 20
+    },
+    "start_flag": "joey_training_asked",
+    "steps": [
+      {
+        "flag": "joey_crates_restacked",
+        "id": "crates",
+        "text": "Stack Danfor's practice crates back up by the guardhouse."
+      },
+      {
+        "flag": "joey_blade_returned",
+        "id": "blade",
+        "text": "Return the practice blade Joey borrowed to Danfor."
+      },
+      {
+        "flag": "joey_spar_won",
+        "id": "spar",
+        "text": "Spar with Joey."
+      }
+    ],
+    "summary": "After the Court, Joey has decided he is never again going to be the one who needs rescuing. He has a plan. It has three parts."
   },
   "side_joey_wager": {
     "giver": "Joey",

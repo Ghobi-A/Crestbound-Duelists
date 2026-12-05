@@ -1,0 +1,51 @@
+# Crestbound Duelists — lore entries for the journal's Lore page.
+#
+# Each entry is unlocked by its flag (set where Kai finds it) and shown in
+# the order below. These are the things the world *says* about Eidros —
+# public faith, folk sayings and old carvings — never the forbidden truth
+# (docs/LORE_BIBLE.md: what is revealed, and when, is protected canon).
+
+lore:
+  - id: shard_waystone
+    title: The North Lane Waystone
+    flag: eidros_shard_waystone
+    found: Greymere
+    text: >-
+      Weathered letters, older than the town: "Here the First Warden turned
+      and held the line, that we might sleep." Someone has left a pinch of
+      salt in the hollow on top, the way Greymere grandmothers still do.
+
+  - id: shard_pond_stone
+    title: The Offering Stone
+    flag: eidros_shard_pond
+    found: Greymere
+    text: >-
+      A flat stone by the pond, worn smooth by hands. A child's rhyme is cut
+      into its edge: "Eidros kept the watch, Eidros kept the wall, Eidros
+      went where no one saw, and kept us after all."
+
+  - id: shard_stair_stone
+    title: The Stair Marker
+    flag: eidros_shard_stair
+    found: The Collapsed Stair
+    text: >-
+      A marker at the turn of the stair, its face half fallen away. What
+      remains is a Warden's sigil and three words: "Watch. Hold. Remain."
+
+  - id: shard_rings
+    title: The Kneeling Rings
+    flag: eidros_shard_rings
+    found: The Drowned Gallery
+    text: >-
+      Among the scorched rings, a line in an old hand: "To the First Warden,
+      who answered when the sky was falling, and was not seen again." The
+      priests in Civara tell it the same way. They do not say where.
+
+  - id: shard_names
+    title: The Uncut Name
+    flag: eidros_shard_names
+    found: The Drowned Gallery
+    text: >-
+      Of all the names cut into the wall, one was never struck through. It
+      sits above the others, alone: EIDROS. Beneath it the stone is worn
+      into two shallow hollows, where people knelt for a very long time.

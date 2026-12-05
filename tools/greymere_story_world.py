@@ -161,7 +161,39 @@ def add_story(locations):
         {"tile": [6, 29], "verb": "Look", "show_if": ["rejected_defeated"],
          "text": "The grave lies open and empty. Whatever was kept here is not coming back."},
     ]
+    _add_side_quests(locations)
     route["interactions"] += [
         {"tile": [27, 7], "verb": "Gather", "flag": "herbs_gathered", "show_if": ["lena_herbs_asked", "!herbs_gathered"],
          "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."},
     ]
+
+
+def _add_side_quests(locations):
+    """The combat-audit side quests: errands, Eidros carvings and two
+    mini-games (data/quests.yaml, data/lore.yaml, data/minigames.yaml)."""
+    town = locations["greymere"]
+    town["props"] += [
+        prop("route_stone", 31, 8),   # the waystone at the north lane
+        prop("route_stone", 6, 31),   # the offering stone by the pond
+    ]
+    town["npcs"].append(_story_npc("Tamsin", "townsfolk/farmhand_capped", "fountain_tamsin", 24, 25, (-1, 0),
+                                   ["stage>=village"]))
+    town["interactions"] += [
+        {"tile": [31, 8], "verb": "Read", "kind": "lore", "lore": "shard_waystone", "show_if": STORY,
+         "text": "A waystone, worn smooth. There are letters on it if you tilt your head."},
+        {"tile": [6, 31], "verb": "Read", "kind": "lore", "lore": "shard_pond_stone", "show_if": STORY,
+         "text": "A flat stone at the water's edge, polished by hands. Letters run along its rim."},
+        # Joey's yard: the goats get out (mini-game). The square's crates
+        # (Joey's Training, after the Court).
+        {"tile": [43, 19], "verb": "Look", "dialogue": "goat_pen", "show_if": ["stage>=village"]},
+        {"tile": [28, 11], "verb": "Restack", "flag": "joey_crates_restacked",
+         "show_if": ["joey_training_asked", "!joey_crates_restacked"],
+         "text": "Practice crates, tipped over by the tremor. You stack them corners-in, the way Danfor likes."},
+    ]
+    route = locations["route_01"]
+    route["props"].append(dict(prop("route_stone", 7, 15), show_if=["ferris_ledger_asked", "!ferris_ledger_found"]))
+    route["interactions"].append(
+        {"tile": [7, 15], "verb": "Pick Up", "flag": "ferris_ledger_found",
+         "show_if": ["ferris_ledger_asked", "!ferris_ledger_found"],
+         "text": "Wedged behind a stone by the sign: a brown ledger with an oil stain shaped like the coast. Ferris's."})
+

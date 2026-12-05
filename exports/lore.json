@@ -1,0 +1,42 @@
+{
+  "shard_names": {
+    "flag": "eidros_shard_names",
+    "found": "The Drowned Gallery",
+    "id": "shard_names",
+    "order": 4,
+    "text": "Of all the names cut into the wall, one was never struck through. It sits above the others, alone: EIDROS. Beneath it the stone is worn into two shallow hollows, where people knelt for a very long time.",
+    "title": "The Uncut Name"
+  },
+  "shard_pond_stone": {
+    "flag": "eidros_shard_pond",
+    "found": "Greymere",
+    "id": "shard_pond_stone",
+    "order": 1,
+    "text": "A flat stone by the pond, worn smooth by hands. A child's rhyme is cut into its edge: \"Eidros kept the watch, Eidros kept the wall, Eidros went where no one saw, and kept us after all.\"",
+    "title": "The Offering Stone"
+  },
+  "shard_rings": {
+    "flag": "eidros_shard_rings",
+    "found": "The Drowned Gallery",
+    "id": "shard_rings",
+    "order": 3,
+    "text": "Among the scorched rings, a line in an old hand: \"To the First Warden, who answered when the sky was falling, and was not seen again.\" The priests in Civara tell it the same way. They do not say where.",
+    "title": "The Kneeling Rings"
+  },
+  "shard_stair_stone": {
+    "flag": "eidros_shard_stair",
+    "found": "The Collapsed Stair",
+    "id": "shard_stair_stone",
+    "order": 2,
+    "text": "A marker at the turn of the stair, its face half fallen away. What remains is a Warden's sigil and three words: \"Watch. Hold. Remain.\"",
+    "title": "The Stair Marker"
+  },
+  "shard_waystone": {
+    "flag": "eidros_shard_waystone",
+    "found": "Greymere",
+    "id": "shard_waystone",
+    "order": 0,
+    "text": "Weathered letters, older than the town: \"Here the First Warden turned and held the line, that we might sleep.\" Someone has left a pinch of salt in the hollow on top, the way Greymere grandmothers still do.",
+    "title": "The North Lane Waystone"
+  }
+}

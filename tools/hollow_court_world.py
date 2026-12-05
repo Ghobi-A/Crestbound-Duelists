@@ -114,6 +114,8 @@ def add_court(locations):
              "text": "A tin lantern on its side, still warm. There's a J scratched into the lid. Joey's."},
             {"tile": [18, 4], "verb": "Rest", "kind": "recovery", "spawn": "stair_ledge",
              "text": "Water runs from a bronze fitting into a shallow basin. You clean your wounds before heading deeper."},
+            {"tile": [11, 6], "verb": "Read", "kind": "lore", "lore": "shard_stair_stone",
+             "text": "A marker stone, half buried by the fall. Letters run round its face."},
             {"tile": [25, 6], "verb": "Search", "kind": "chest", "flag": "court_stair_supplies",
              "item": "potion", "quantity": 1,
              "text": "A survey pack, dropped in a hurry. Avelan stamps on the straps."},
@@ -152,9 +154,11 @@ def add_court(locations):
                  show_if=["court_gallery_pair_won"]),
         ],
         interactions=[
-            {"tile": [9, 5], "verb": "Look",
+            # Two of the Eidros carvings (side quest: What the Stones Remember);
+            # the lore text itself lives in data/lore.yaml.
+            {"tile": [9, 5], "verb": "Look", "kind": "lore", "lore": "shard_rings",
              "text": "Rings scorched into the floor, one inside another. People knelt here and tried to answer something. A long time ago."},
-            {"tile": [12, 13], "verb": "Look",
+            {"tile": [12, 13], "verb": "Look", "kind": "lore", "lore": "shard_names",
              "text": "Names cut into the stone, centuries old. Most have been struck through."},
             {"tile": [21, 12], "verb": "Look", "flag": "found_survey_peg",
              "text": "A brass survey peg with Avelan markings, snapped in half. Hale's team got this far."},

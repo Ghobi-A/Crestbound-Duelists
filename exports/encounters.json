@@ -1299,6 +1299,59 @@
     "pre_battle_positioning": true,
     "victory_dialogue": "battle_victory"
   },
+  "joey_spar": {
+    "battlefield_effect": {},
+    "defeat_dialogue": "",
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": [
+            "edge"
+          ]
+        },
+        "ai_profile": "aggressive",
+        "class_id": "warrior",
+        "crest_id": "",
+        "entity_id": "",
+        "move_ids": [
+          "kai_strike",
+          "shoulder_check",
+          "wild_swing"
+        ],
+        "name": "Joey",
+        "position": "front",
+        "sprite_key": "joey",
+        "stats": {
+          "atk": 52,
+          "def": 40,
+          "hp": 110,
+          "mag": 20,
+          "res": 34,
+          "spd": 50
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "joey_spar",
+    "intro_dialogue": "",
+    "level": 5,
+    "location": "greymere",
+    "music": "danfor_spar",
+    "name": "Joey's Rematch",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "retry": true,
+    "rewards": {
+      "crowns": 10,
+      "xp": 20
+    },
+    "victory_dialogue": ""
+  },
   "joey_wager": {
     "battlefield_effect": {},
     "defeat_dialogue": "",

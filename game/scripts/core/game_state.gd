@@ -620,6 +620,50 @@ func _update_quests(flag_name: String) -> void:
 			quest_updated.emit(str(quest.id), "%s updated" % str(quest.name))
 
 
+# ── Lore and mini-games (side quests) ───────────────────────────────
+
+func read_lore(lore_id: String) -> Dictionary:
+	## Kai reads an Eidros carving: its flag marks the journal entry (and the
+	## quest step); the first one starts "What the Stones Remember".
+	var entry: Dictionary = GameData.datasets.get("lore", {}).get(lore_id, {})
+	if entry.is_empty():
+		push_error("GameState: unknown lore entry " + lore_id)
+		return {}
+	set_flag("eidros_shard_found")
+	set_flag(str(entry.flag))
+	return entry
+
+
+func lore_found() -> Array:
+	## The lore entries Kai has read, in authored order.
+	var found: Array = []
+	for entry in GameData.datasets.get("lore", {}).values():
+		if has_flag(str(entry.flag)):
+			found.append(entry)
+	found.sort_custom(func(a, b): return int(a.get("order", 0)) < int(b.get("order", 0)))
+	return found
+
+
+func minigame_round_cleared(game_id: String, round_index: int) -> Array:
+	## A timing round was cleared: its flag (a quest step) and, the first
+	## time only, its prize. Returns the reward lines.
+	var game: Dictionary = GameData.datasets.get("minigames", {}).get(game_id, {})
+	var rounds: Array = game.get("rounds", [])
+	if round_index < 0 or round_index >= rounds.size():
+		return []
+	var flag := str(rounds[round_index].flag)
+	if has_flag(flag):
+		return []
+	var lines := apply_rewards(rounds[round_index].get("prize", {}))
+	set_flag(flag)
+	return lines
+
+
+func minigame_won(game_id: String) -> void:
+	for flag in GameData.datasets.get("minigames", {}).get(game_id, {}).get("win_flags", []):
+		set_flag(str(flag))
+
+
 func apply_rewards(reward: Dictionary) -> Array:
 	## Grants crowns, items, charms, move unlocks and flags. Returns the
 	## lines shown to the player.

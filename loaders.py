@@ -1025,6 +1025,53 @@ def load_progression() -> dict:
     return copy.deepcopy(raw)
 
 
+def load_lore() -> dict[str, dict]:
+    """Journal lore entries (lore.yaml), keyed by id, in authored order."""
+    records = _load_records("lore.yaml", "lore", ("title", "flag", "found", "text"))
+    flags = [r["flag"] for r in records.values()]
+    if len(flags) != len(set(flags)):
+        raise DataValidationError("lore.yaml: each entry needs its own flag.")
+    for index, record in enumerate(records.values()):
+        record["order"] = index   # the export is keyed by id; keep the journal's order
+    return copy.deepcopy(records)
+
+
+_MINIGAME_KINDS = ("herd", "timing")
+
+
+def load_minigames() -> dict[str, dict]:
+    """Overworld mini-games (minigames.yaml), validated by kind."""
+    records = _load_records("minigames.yaml", "minigames", ("name", "kind", "win_flags"))
+    for game_id, record in records.items():
+        where = f"minigames.yaml '{game_id}'"
+        if record["kind"] not in _MINIGAME_KINDS:
+            raise DataValidationError(f"{where}: kind must be one of {_MINIGAME_KINDS}.")
+        if not isinstance(record["win_flags"], list) or not record["win_flags"]:
+            raise DataValidationError(f"{where}: win_flags must be a non-empty list.")
+        if record["kind"] == "herd":
+            arena, pen = record.get("arena", {}), record.get("pen", {})
+            for key in ("goats", "time_limit"):
+                if not isinstance(record.get(key), int) or record[key] < 1:
+                    raise DataValidationError(f"{where}: {key} must be a positive integer.")
+            for key in ("walk_speed", "flee_radius", "flee_speed", "wander_speed"):
+                if not isinstance(record.get(key), (int, float)) or record[key] <= 0:
+                    raise DataValidationError(f"{where}: {key} must be a positive number.")
+            if not (0 <= pen.get("x", -1) and pen.get("x", 0) + pen.get("width", 0) <= arena.get("width", 0)
+                    and 0 <= pen.get("y", -1) and pen.get("y", 0) + pen.get("height", 0) <= arena.get("height", 0)):
+                raise DataValidationError(f"{where}: the pen must sit inside the arena.")
+        else:
+            rounds = record.get("rounds")
+            if not isinstance(rounds, list) or not rounds:
+                raise DataValidationError(f"{where}: rounds must be a non-empty list.")
+            for index, step in enumerate(rounds):
+                if not 0 < float(step.get("band", 0)) < 1 or float(step.get("speed", 0)) <= 0:
+                    raise DataValidationError(f"{where} round {index + 1}: band in (0, 1) and a positive speed.")
+                if not isinstance(step.get("flag"), str) or not step["flag"]:
+                    raise DataValidationError(f"{where} round {index + 1}: flag is required.")
+                validate_reward(f"{where} round {index + 1} prize", step.get("prize", {}))
+    return copy.deepcopy(records)
+
+
 def load_passives() -> dict[str, dict]:
     """Return all passive ability records keyed by id (deep copy)."""
     return copy.deepcopy(_passives())

@@ -112,3 +112,86 @@ quests:
       - {id: tracks, text: Follow the tracks off the Route 01 road., flag: greymaw_tracks_found}
       - {id: den, text: Face Old Greymaw at its den., flag: greymaw_den_won}
     reward: {crowns: 20, flags: [greymaw_story_told]}
+
+  # ── Side quests (combat audit pass: errands, lore and mini-games) ────
+  - id: side_ferris_ledger
+    name: The Lamplighter's Ledger
+    kind: side
+    giver: Old Ferris
+    summary: >-
+      Old Ferris has kept the lamp-oil ledger for forty years and lost it
+      once: on the road this morning, somewhere near the outskirts sign.
+    start_flag: ferris_ledger_asked
+    steps:
+      - {id: find, text: Find Ferris's ledger near the Route 01 sign., flag: ferris_ledger_found}
+      - {id: return, text: Bring the ledger back to Old Ferris., flag: ferris_ledger_returned}
+    reward: {xp: 10, crowns: 25, equipment: [road_charm]}
+
+  - id: side_eidros_shards
+    name: What the Stones Remember
+    kind: side
+    giver: ""
+    summary: >-
+      Old carvings about Eidros, the First Warden, turn up in odd places.
+      Five of them, if the songs are right. The journal keeps what you read.
+    start_flag: eidros_shard_found
+    steps:
+      - {id: waystone, text: Read the old waystone in Greymere's north lane., flag: eidros_shard_waystone}
+      - {id: pond, text: Read the offering stone by the Greymere pond., flag: eidros_shard_pond}
+      - {id: stair, text: Read the marker on the Collapsed Stair., flag: eidros_shard_stair}
+      - {id: rings, text: Read the kneeling rings in the Drowned Gallery., flag: eidros_shard_rings}
+      - {id: names, text: Read the wall of names in the Drowned Gallery., flag: eidros_shard_names}
+    reward: {xp: 30, items: {resonance_tonic: 1}}
+
+  - id: side_goat_pen
+    name: Goats, Again
+    kind: side
+    giver: Joey
+    summary: >-
+      The pen gate at Joey's has a latch that only works if you believe in
+      it. The goats do not. Get them back in before Joey's ma comes home.
+    start_flag: goats_loose_again
+    steps:
+      - {id: pen, text: Herd all five goats into the pen by Joey's house., flag: goats_penned}
+    reward: {xp: 10, crowns: 15, items: {potion: 1}}
+
+  - id: side_fountain_ripple
+    name: The Spring's Ripple
+    kind: side
+    giver: Tamsin
+    summary: >-
+      Tamsin swears that if you stop the spring's ripple on the gold line
+      three times running, the water owes you a favour. She keeps score.
+    start_flag: fountain_game_offered
+    steps:
+      - {id: first, text: Stop the ripple on the gold line once., flag: fountain_round_1}
+      - {id: second, text: Do it again, faster., flag: fountain_round_2}
+      - {id: third, text: Clear the third and fastest ripple., flag: fountain_round_3}
+    reward: {xp: 15}
+
+  - id: side_joey_training
+    name: Joey's Training
+    kind: side
+    giver: Joey
+    summary: >-
+      After the Court, Joey has decided he is never again going to be the
+      one who needs rescuing. He has a plan. It has three parts.
+    start_flag: joey_training_asked
+    steps:
+      - {id: crates, text: Stack Danfor's practice crates back up by the guardhouse., flag: joey_crates_restacked}
+      - {id: blade, text: Return the practice blade Joey borrowed to Danfor., flag: joey_blade_returned}
+      - {id: spar, text: Spar with Joey., flag: joey_spar_won}
+    reward: {xp: 20, crowns: 20, items: {hi_potion: 1}}
+
+  - id: side_almyra_report
+    name: The Warden's Report
+    kind: side
+    giver: Warden Almyra
+    summary: >-
+      Almyra's survey report has to reach the Registry by hand. She would
+      take it herself, but she has been told to stand in the forecourt and
+      look official.
+    start_flag: almyra_report_given
+    steps:
+      - {id: deliver, text: Hand Almyra's report to the Registry Clerk., flag: almyra_report_delivered}
+    reward: {xp: 15, crowns: 40}

@@ -524,6 +524,20 @@
           "show_if": [
             "stage>=aftermath"
           ]
+        },
+        {
+          "asset": "route_stone",
+          "tile": [
+            31,
+            8
+          ]
+        },
+        {
+          "asset": "route_stone",
+          "tile": [
+            6,
+            31
+          ]
         }
       ],
       "painted": {
@@ -873,6 +887,56 @@
             "stage>=aftermath"
           ],
           "text": "The spring runs clear again. You drink, and rest a while."
+        },
+        {
+          "tile": [
+            31,
+            8
+          ],
+          "verb": "Read",
+          "kind": "lore",
+          "lore": "shard_waystone",
+          "show_if": [
+            "stage>=morning"
+          ],
+          "text": "A waystone, worn smooth. There are letters on it if you tilt your head."
+        },
+        {
+          "tile": [
+            6,
+            31
+          ],
+          "verb": "Read",
+          "kind": "lore",
+          "lore": "shard_pond_stone",
+          "show_if": [
+            "stage>=morning"
+          ],
+          "text": "A flat stone at the water's edge, polished by hands. Letters run along its rim."
+        },
+        {
+          "tile": [
+            43,
+            19
+          ],
+          "verb": "Look",
+          "dialogue": "goat_pen",
+          "show_if": [
+            "stage>=village"
+          ]
+        },
+        {
+          "tile": [
+            28,
+            11
+          ],
+          "verb": "Restack",
+          "flag": "joey_crates_restacked",
+          "show_if": [
+            "joey_training_asked",
+            "!joey_crates_restacked"
+          ],
+          "text": "Practice crates, tipped over by the tremor. You stack them corners-in, the way Danfor likes."
         }
       ],
       "npcs": [
@@ -1116,6 +1180,23 @@
           "show_if": [
             "stage>=morning",
             "stage>=aftermath"
+          ]
+        },
+        {
+          "name": "Tamsin",
+          "sprite_key": "townsfolk/farmhand_capped",
+          "dialogue": "fountain_tamsin",
+          "tile": [
+            24,
+            25
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=morning",
+            "stage>=village"
           ]
         }
       ],
@@ -3146,6 +3227,17 @@
             29
           ],
           "disturbed_soil": true
+        },
+        {
+          "asset": "route_stone",
+          "tile": [
+            7,
+            15
+          ],
+          "show_if": [
+            "ferris_ledger_asked",
+            "!ferris_ledger_found"
+          ]
         }
       ],
       "lights": [],
@@ -3428,6 +3520,19 @@
             "rejected_defeated"
           ],
           "text": "The grave lies open and empty. Whatever was kept here is not coming back."
+        },
+        {
+          "tile": [
+            7,
+            15
+          ],
+          "verb": "Pick Up",
+          "flag": "ferris_ledger_found",
+          "show_if": [
+            "ferris_ledger_asked",
+            "!ferris_ledger_found"
+          ],
+          "text": "Wedged behind a stone by the sign: a brown ledger with an oil stain shaped like the coast. Ferris's."
         },
         {
           "tile": [
@@ -3848,6 +3953,16 @@
         },
         {
           "tile": [
+            11,
+            6
+          ],
+          "verb": "Read",
+          "kind": "lore",
+          "lore": "shard_stair_stone",
+          "text": "A marker stone, half buried by the fall. Letters run round its face."
+        },
+        {
+          "tile": [
             25,
             6
           ],
@@ -4114,6 +4229,8 @@
             5
           ],
           "verb": "Look",
+          "kind": "lore",
+          "lore": "shard_rings",
           "text": "Rings scorched into the floor, one inside another. People knelt here and tried to answer something. A long time ago."
         },
         {
@@ -4122,6 +4239,8 @@
             13
           ],
           "verb": "Look",
+          "kind": "lore",
+          "lore": "shard_names",
           "text": "Names cut into the stone, centuries old. Most have been struck through."
         },
         {

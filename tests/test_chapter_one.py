@@ -17,12 +17,14 @@ import loaders
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
 CHAPTER = json.loads((GAME / "data/dialogue/chapter_one.json").read_text(encoding="utf-8"))
+# Side quests' own conversations (merged after the chapter by world_location).
+CHAPTER.update(json.loads((GAME / "data/dialogue/side_quests.json").read_text(encoding="utf-8")))
 DIALOGUE = {**json.loads((GAME / "data/dialogue/greymere.json").read_text(encoding="utf-8")), **CHAPTER}
 LOCATIONS = json.loads((GAME / "world/locations.json").read_text())["locations"]
 ENCOUNTERS = loaders.load_encounters()
 STAGES = ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete"]
 EFFECT_KEYS = {"flags", "clear_flags", "stage", "profile", "class", "join", "leave", "rewards", "recover",
-               "checkpoint", "music", "sfx", "battle", "travel", "cinematic", "scene"}
+               "checkpoint", "music", "sfx", "battle", "travel", "cinematic", "scene", "minigame"}
 
 
 def _effects():
@@ -60,6 +62,10 @@ def _set_flags() -> set[str]:
                 flags.add(item["flag"])
         for trigger in location.get("triggers", []):
             flags.add("seen_" + trigger["id"])
+    # Mini-games (win flags, per-round flags) and Eidros carvings (lore flags).
+    for game in loaders.load_minigames().values():
+        flags |= set(game["win_flags"]) | {r["flag"] for r in game.get("rounds", [])}
+    flags |= {entry["flag"] for entry in loaders.load_lore().values()} | {"eidros_shard_found"}
     return flags | {"south_road_closed"}  # set by GameState.start_story
 
 
@@ -70,6 +76,8 @@ def test_effects_use_only_known_keys_and_valid_values():
             assert effects["stage"] in STAGES, key
         if "battle" in effects:
             assert effects["battle"] in ENCOUNTERS, (key, effects["battle"])
+        if "minigame" in effects:
+            assert effects["minigame"] in loaders.load_minigames(), (key, effects["minigame"])
         if "travel" in effects:
             target = effects["travel"]
             assert target["location"] in LOCATIONS, (key, target)
