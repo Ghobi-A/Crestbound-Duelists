@@ -170,6 +170,8 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 	var subtitle := [str(move.get("slot", "")).capitalize(), str(move.get("move_type", "")).capitalize()]
 	if str(move.get("property", "")) != "":
 		subtitle.append(str(move.get("property", "")).capitalize())
+	if str(move.get("element", "")) != "":
+		subtitle.append(str(move.get("element", "")).capitalize())
 	var stats := [["slot_signature", "Power %d" % int(move.get("power", 0))],
 		["accuracy", "%d%%" % roundi(float(move.get("accuracy", 1.0)) * 100)]]
 	if int(move.get("speed", 0)) != 0:

@@ -18,13 +18,13 @@
     "starting_inventory",
     "terrain"
   ],
-  "exported_at": "2026-12-05T01:10:32+00:00",
+  "exported_at": "2026-12-05T01:12:46+00:00",
   "record_counts": {
     "battle_objectives": 5,
     "cast": 13,
     "characters": 6,
     "classes": 6,
-    "combat_config": 27,
+    "combat_config": 32,
     "crests": 7,
     "encounters": 25,
     "entities": 6,

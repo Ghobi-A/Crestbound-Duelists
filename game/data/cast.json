@@ -42,6 +42,9 @@
           ],
           "weak": [
             "impact"
+          ],
+          "weak_elements": [
+            "fire"
           ]
         },
         "ai_profile": "boss",
@@ -79,6 +82,9 @@
           ],
           "weak": [
             "edge"
+          ],
+          "weak_elements": [
+            "fire"
           ]
         },
         "banner": "OLD GREYMAW IS ENRAGED",
@@ -200,8 +206,14 @@
       "resist": [
         "edge"
       ],
+      "resist_elements": [
+        "dark"
+      ],
       "weak": [
         "impact"
+      ],
+      "weak_elements": [
+        "thunder"
       ]
     },
     "ai_profile": "defensive",
@@ -227,8 +239,14 @@
       "resist": [
         "impact"
       ],
+      "resist_elements": [
+        "earth"
+      ],
       "weak": [
         "arcane"
+      ],
+      "weak_elements": [
+        "fire"
       ]
     },
     "ai_profile": "aggressive",
@@ -250,8 +268,16 @@
       "resist": [
         "arcane"
       ],
+      "resist_elements": [
+        "ice",
+        "dark"
+      ],
       "weak": [
         "edge"
+      ],
+      "weak_elements": [
+        "light",
+        "fire"
       ]
     },
     "ai_profile": "disruptive",
@@ -292,8 +318,14 @@
             "impact",
             "edge"
           ],
+          "resist_elements": [
+            "dark"
+          ],
           "weak": [
             "arcane"
+          ],
+          "weak_elements": [
+            "light"
           ]
         },
         "ai_profile": "boss",
@@ -326,9 +358,15 @@
           "resist": [
             "impact"
           ],
+          "resist_elements": [
+            "dark"
+          ],
           "weak": [
             "arcane",
             "edge"
+          ],
+          "weak_elements": [
+            "light"
           ]
         },
         "banner": "THE CHOIR FRACTURES",
@@ -355,8 +393,16 @@
             "resist": [
               "arcane"
             ],
+            "resist_elements": [
+              "ice",
+              "dark"
+            ],
             "weak": [
               "edge"
+            ],
+            "weak_elements": [
+              "light",
+              "fire"
             ]
           },
           "ai_profile": "disruptive",
@@ -381,10 +427,14 @@
       {
         "affinity": {
           "resist": [],
+          "resist_elements": [],
           "weak": [
             "arcane",
             "edge",
             "impact"
+          ],
+          "weak_elements": [
+            "light"
           ]
         },
         "banner": "THE SEAL IS COLLAPSING",
@@ -441,8 +491,14 @@
       {
         "affinity": {
           "resist": [],
+          "resist_elements": [
+            "dark"
+          ],
           "weak": [
             "edge"
+          ],
+          "weak_elements": [
+            "light"
           ]
         },
         "ai_profile": "boss",
@@ -470,8 +526,15 @@
           "resist": [
             "edge"
           ],
+          "resist_elements": [
+            "dark",
+            "light"
+          ],
           "weak": [
             "arcane"
+          ],
+          "weak_elements": [
+            "fire"
           ]
         },
         "banner": "IT REJECTS YOU",
@@ -513,8 +576,13 @@
       {
         "affinity": {
           "resist": [],
+          "resist_elements": [],
           "weak": [
             "impact"
+          ],
+          "weak_elements": [
+            "light",
+            "fire"
           ]
         },
         "banner": "IT WILL NOT STAY DEAD",

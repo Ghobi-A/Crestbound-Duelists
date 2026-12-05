@@ -648,9 +648,14 @@ class Battle:
         return ""
 
     # ── damage ──────────────────────────────────────────────────
+    def offence_ratio(self, attacker: Unit, defender: Unit, kind: str, ignore: bool = False) -> float:
+        atk = float(attacker.stat("atk" if kind == "physical" else "mag"))
+        return 2.0 * atk / max(1.0, atk + self.defence_value(defender, "def" if kind == "physical" else "res", ignore))
+
     def resolve_move_type(self, move: dict, attacker: Unit, defender: Unit) -> str:
+        """physical or magical; adaptive and hybrid moves resolve to the stronger side."""
         move_type = move.get("move_type", "physical")
-        if move_type != "adaptive":
+        if move_type not in ("adaptive", "hybrid"):
             return move_type
         phys = 2.0 * attacker.stat("atk") / max(1.0, attacker.stat("atk") + self.defence_value(defender, "def"))
         mag = 2.0 * attacker.stat("mag") / max(1.0, attacker.stat("mag") + self.defence_value(defender, "res"))
@@ -680,15 +685,33 @@ class Battle:
         )
 
     def affinity_of(self, defender: Unit, move: dict) -> str:
-        """'weak', 'resist' or '' for this move against this defender."""
+        """'weak', 'resist' or '' for this move against this defender: its
+        property or its element (either weakness counts as a weakness hit)."""
         prop = move.get("property", "")
-        if not prop:
+        element = move.get("element", "")
+        if not prop and not element:
             return ""
-        if defender.has_status("exposed") or prop in defender.affinity.get("weak", []):
+        if (defender.has_status("exposed") or prop in defender.affinity.get("weak", [])
+                or element in defender.affinity.get("weak_elements", [])):
             return "weak"
-        if prop in defender.affinity.get("resist", []):
+        if prop in defender.affinity.get("resist", []) or element in defender.affinity.get("resist_elements", []):
             return "resist"
         return ""
+
+    def affinity_factor(self, defender: Unit, move: dict) -> float:
+        """Property and element multipliers combined, kept within the soft bounds."""
+        prop = move.get("property", "")
+        factor = 1.0
+        if prop and (defender.has_status("exposed") or prop in defender.affinity.get("weak", [])):
+            factor *= float(self.data.cfg("weakness_multiplier"))
+        elif prop in defender.affinity.get("resist", []) and not move.get("ignore_resist", False):
+            factor *= float(self.data.cfg("resist_multiplier"))
+        element = move.get("element", "")
+        if element and element in defender.affinity.get("weak_elements", []):
+            factor *= float(self.data.cfg("element_weak_multiplier"))
+        elif element and element in defender.affinity.get("resist_elements", []) and not move.get("ignore_resist", False):
+            factor *= float(self.data.cfg("element_resist_multiplier"))
+        return min(float(self.data.cfg("affinity_cap")), max(float(self.data.cfg("affinity_floor")), factor))
 
     @staticmethod
     def kit_bonus(attacker: Unit, defender: Unit, move: dict) -> float:
@@ -741,11 +764,7 @@ class Battle:
             if move.get("property", "") == bonus.get("property"):
                 multiplier += float(bonus.get("amount", 0.0))
         multiplier += self.kit_bonus(attacker, defender, move)
-        affinity = self.affinity_of(defender, move)
-        if affinity == "weak":
-            multiplier *= float(self.data.cfg("weakness_multiplier"))
-        elif affinity == "resist" and not move.get("ignore_resist", False):
-            multiplier *= float(self.data.cfg("resist_multiplier"))
+        multiplier *= self.affinity_factor(defender, move)
         if attacker.has_status("hexed"):
             for unit in self.living(defender.team):
                 if unit.entity_passive_type() == "hex_amplifier":
@@ -755,10 +774,14 @@ class Battle:
 
     def damage_base(self, attacker: Unit, defender: Unit, move: dict, previous_move_id: str = "", release: bool = False) -> float:
         resolved = self.resolve_move_type(move, attacker, defender)
-        atk = float(attacker.stat("atk" if resolved == "physical" else "mag"))
         ignore = self.move_breaks_brace(move) or self.pierces_brace(attacker, defender, move)
-        def_value = self.defence_value(defender, "def" if resolved == "physical" else "res", ignore)
-        ratio = 2.0 * atk / max(1.0, atk + def_value)
+        if move.get("move_type") == "hybrid":
+            phys = self.offence_ratio(attacker, defender, "physical", ignore)
+            arc = self.offence_ratio(attacker, defender, "magical", ignore)
+            major = float(self.data.cfg("hybrid_major"))
+            ratio = major * max(phys, arc) + (1.0 - major) * min(phys, arc)
+        else:
+            ratio = self.offence_ratio(attacker, defender, resolved, ignore)
         base = float(move.get("power", 0)) * ratio * self.damage_multipliers(attacker, defender, move, previous_move_id)
         if defender.is_braced() and not ignore:
             base *= self.brace_damage_taken(defender)

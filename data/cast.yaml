@@ -9,7 +9,8 @@
 #   stats        explicit base stats (replaces the class's)
 #   stat_scale   multipliers on base stats (bosses, minor foes)
 #   move_ids     the equipped moves (default: the class kit + Entity move)
-#   affinity     {weak, resist} (default: the Crest's affinity_profile)
+#   affinity     {weak, resist, weak_elements, resist_elements} (default: the
+#                Crest's affinity_profile; elements as in combat_config.yaml)
 #   ai_profile   enemy decision profile (combat_config.yaml ai_profiles)
 #   phases       boss phases: trigger, moves, rotation, affinity, banner
 #   tags         e.g. protected (losing them loses), target (defeat_target)
@@ -96,7 +97,7 @@ cast:
       - name: Stalking
         move_ids: [greymaw_lunge, greymaw_feint, greymaw_rend, greymaw_pounce]
         ai_profile: boss
-        affinity: {weak: [impact], resist: [edge]}
+        affinity: {weak: [impact], resist: [edge], weak_elements: [fire]}
         rotation:
           - {pick: [greymaw_lunge, greymaw_feint, greymaw_rend]}
           - {pick: [greymaw_lunge, greymaw_feint, greymaw_rend]}
@@ -106,7 +107,7 @@ cast:
         banner: OLD GREYMAW IS ENRAGED
         move_ids: [greymaw_frenzy, greymaw_rend, greymaw_pounce, greymaw_howl, greymaw_old_blood]
         entry_move: greymaw_howl
-        affinity: {weak: [edge], resist: [impact]}
+        affinity: {weak: [edge], resist: [impact], weak_elements: [fire]}
         rotation:
           - {pick: [greymaw_frenzy, greymaw_rend]}
           - {move: greymaw_pounce}
@@ -117,7 +118,7 @@ cast:
     class_id: sorcerer
     stat_scale: {hp: 0.55, mag: 0.9}
     move_ids: [wisp_flicker, wisp_chill]
-    affinity: {weak: [edge], resist: [arcane]}
+    affinity: {weak: [edge], resist: [arcane], weak_elements: [light, fire], resist_elements: [ice, dark]}
     ai_profile: disruptive
     position: back
     sprite_key: riven_wisp
@@ -127,7 +128,7 @@ cast:
     class_id: guardian
     stat_scale: {hp: 0.9}
     move_ids: [husk_slam, husk_grind]
-    affinity: {weak: [arcane], resist: [impact]}
+    affinity: {weak: [arcane], resist: [impact], weak_elements: [fire], resist_elements: [earth]}
     ai_profile: aggressive
     position: front
     sprite_key: riven_husk
@@ -137,7 +138,7 @@ cast:
     class_id: mage
     stat_scale: {hp: 0.8, spd: 0.6}
     move_ids: [anchor_pulse, anchor_seal]
-    affinity: {weak: [impact], resist: [edge]}
+    affinity: {weak: [impact], resist: [edge], weak_elements: [thunder], resist_elements: [dark]}
     ai_profile: defensive
     tags: [target]
     position: back
@@ -156,7 +157,7 @@ cast:
       - name: Ward
         move_ids: [choir_toll, choir_dirge, choir_requiem]
         ai_profile: boss
-        affinity: {weak: [arcane], resist: [impact, edge]}
+        affinity: {weak: [arcane], resist: [impact, edge], weak_elements: [light], resist_elements: [dark]}
         rotation:
           - {pick: [choir_toll, choir_dirge]}
           - {pick: [choir_toll, choir_dirge]}
@@ -164,13 +165,13 @@ cast:
       - name: Fracture
         trigger: {type: hp_below, threshold: 0.66}
         banner: THE CHOIR FRACTURES
-        affinity: {weak: [arcane, edge], resist: [impact]}
+        affinity: {weak: [arcane, edge], resist: [impact], weak_elements: [light], resist_elements: [dark]}
         summon:
           name: Riven Wisp
           class_id: sorcerer
           stat_scale: {hp: 0.55, mag: 0.9}
           move_ids: [wisp_flicker, wisp_chill]
-          affinity: {weak: [edge], resist: [arcane]}
+          affinity: {weak: [edge], resist: [arcane], weak_elements: [light, fire], resist_elements: [ice, dark]}
           ai_profile: disruptive
           position: back
           sprite_key: riven_wisp
@@ -183,7 +184,7 @@ cast:
         banner: THE SEAL IS COLLAPSING
         move_ids: [choir_toll, choir_collapse, choir_requiem, choir_final_verse]
         entry_statuses: [{status: exposed, duration: 1}]
-        affinity: {weak: [arcane, edge, impact], resist: []}
+        affinity: {weak: [arcane, edge, impact], resist: [], weak_elements: [light], resist_elements: []}
         rotation:
           - {pick: [choir_collapse, choir_toll]}
           - {move: choir_requiem}
@@ -205,7 +206,7 @@ cast:
       - name: The Buried
         move_ids: [rejected_dead_grasp, rejected_residual, rejected_false_stillness, rejected_unmaking]
         ai_profile: boss
-        affinity: {weak: [edge], resist: []}
+        affinity: {weak: [edge], resist: [], weak_elements: [light], resist_elements: [dark]}
         rotation:
           - {move: rejected_dead_grasp}
           - {move: rejected_residual}
@@ -215,7 +216,7 @@ cast:
         banner: IT REJECTS YOU
         move_ids: [rejected_severance, rejected_rejection, rejected_residual, rejected_dead_grasp, rejected_false_stillness, rejected_unmaking]
         entry_move: rejected_severance
-        affinity: {weak: [arcane], resist: [edge]}
+        affinity: {weak: [arcane], resist: [edge], weak_elements: [fire], resist_elements: [dark, light]}
         rotation:
           - {pick: [rejected_residual, rejected_dead_grasp]}
           - {move: rejected_rejection}
@@ -226,7 +227,7 @@ cast:
         banner: IT WILL NOT STAY DEAD
         move_ids: [rejected_forsaken_will, rejected_dead_grasp, rejected_residual, rejected_false_stillness, rejected_unmaking]
         entry_move: rejected_forsaken_will
-        affinity: {weak: [impact], resist: []}
+        affinity: {weak: [impact], resist: [], weak_elements: [light, fire], resist_elements: []}
         rotation:
           - {pick: [rejected_dead_grasp, rejected_residual]}
           - {move: rejected_false_stillness}

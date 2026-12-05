@@ -72,6 +72,15 @@ low_hp_threshold: 0.5
 # round and a pending telegraph slips one round.
 weakness_multiplier: 1.3
 resist_multiplier: 0.75
+# Elements (a move's `element`; a unit's affinity weak_elements /
+# resist_elements) stack with properties, and the combined affinity factor
+# stays within [affinity_floor, affinity_cap]: soft counters, never hard ones.
+element_weak_multiplier: 1.2
+element_resist_multiplier: 0.85
+affinity_floor: 0.65
+affinity_cap: 1.5
+# Hybrid moves: hybrid_major x the stronger offence ratio + (1 - hybrid_major) x the weaker.
+hybrid_major: 0.7
 
 # A telegraphed attack released into a Brace lands at this fraction.
 telegraph_brace_multiplier: 0.5

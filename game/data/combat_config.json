@@ -1,4 +1,6 @@
 {
+  "affinity_cap": 1.5,
+  "affinity_floor": 0.65,
   "ai_profiles": {
     "aggressive": {
       "awaken": 1,
@@ -78,12 +80,15 @@
   "brace_repeat_damage_multiplier": 0.8,
   "deflect_damage_taken": 0.6,
   "deflect_reflect": 0.4,
+  "element_resist_multiplier": 0.85,
+  "element_weak_multiplier": 1.2,
   "evasive_accuracy": 0.75,
   "generic_resonance": {
     "telegraph_braced": 8,
     "weakness_hit": 10
   },
   "guaranteed_speed_ratio": 2.0,
+  "hybrid_major": 0.7,
   "low_hp_threshold": 0.5,
   "max_turns": 100,
   "melee_range": 1,

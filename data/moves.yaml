@@ -8,6 +8,8 @@
 # Combat System 3.0 fields (all optional, read by party_combat.py and
 # the Godot runtime):
 #   property        impact | edge | arcane — checked against affinities
+#   element         fire | ice | thunder | water | earth | wind | light | dark
+#                   (optional; checked against weak_elements / resist_elements)
 #   speed           initiative modifier for this move (−20..+20)
 #   telegraph       true: one round winding up, released the next round
 #   target_rule     enemy (default) | all_enemies | self
@@ -146,6 +148,7 @@ moves:
     class_id: mage
     move_type: magical
     property: arcane
+    element: thunder
     slot: gambit
     power: 24
     accuracy: 0.75
@@ -288,6 +291,7 @@ moves:
     class_id: guardian
     move_type: physical
     property: impact
+    element: earth
     slot: gambit
     power: 22
     accuracy: 0.80
@@ -386,6 +390,7 @@ moves:
     class_id: sorcerer
     move_type: magical
     property: arcane
+    element: fire
     slot: basic
     power: 16
     accuracy: 1.0
@@ -434,6 +439,7 @@ moves:
     class_id: sorcerer
     move_type: magical
     property: arcane
+    element: dark
     slot: gambit
     power: 24
     accuracy: 0.75
@@ -530,6 +536,7 @@ moves:
     class_id: mage
     move_type: magical
     property: impact
+    element: earth
     slot: basic
     power: 14
     accuracy: 1.0
@@ -576,6 +583,7 @@ moves:
     class_id: mage
     move_type: magical
     property: arcane
+    element: light
     slot: gambit
     power: 15
     accuracy: 0.8
@@ -974,6 +982,7 @@ moves:
     class_id: kai
     move_type: adaptive
     property: arcane
+    element: light
     slot: signature
     power: 14
     accuracy: 1.0
@@ -1296,6 +1305,7 @@ moves:
     class_id: enemy
     move_type: magical
     property: arcane
+    element: ice
     slot: signature
     power: 9
     accuracy: 1.0
@@ -1416,6 +1426,7 @@ moves:
     class_id: enemy
     move_type: magical
     property: impact
+    element: light
     slot: basic
     power: 15
     accuracy: 1.0
@@ -1567,6 +1578,7 @@ moves:
     class_id: enemy
     move_type: magical
     property: arcane
+    element: dark
     slot: signature
     power: 14
     accuracy: 1.0
@@ -1720,6 +1732,7 @@ moves:
     class_id: sorcerer
     move_type: magical
     property: arcane
+    element: thunder
     slot: art
     power: 26
     accuracy: 0.95
@@ -1747,6 +1760,7 @@ moves:
     class_id: mage
     move_type: magical
     property: arcane
+    element: fire
     slot: art
     power: 30
     accuracy: 0.95
@@ -1773,6 +1787,7 @@ moves:
     class_id: assassin
     move_type: physical
     property: edge
+    element: dark
     slot: art
     power: 28
     accuracy: 1.0
@@ -1800,6 +1815,7 @@ moves:
     class_id: neutral
     move_type: physical
     property: edge
+    element: wind
     slot: art
     power: 20
     accuracy: 1.0
@@ -2011,6 +2027,7 @@ moves:
     class_id: guardian
     move_type: physical
     property: impact
+    element: water
     slot: basic
     power: 19
     accuracy: 1.0
@@ -2057,8 +2074,9 @@ moves:
   - id: seawall_crash
     name: "Seawall Crash"
     class_id: guardian
-    move_type: physical
+    move_type: hybrid
     property: impact
+    element: water
     slot: gambit
     power: 32
     accuracy: 0.95
@@ -2084,6 +2102,7 @@ moves:
     class_id: mage
     move_type: magical
     property: arcane
+    element: fire
     slot: basic
     power: 22
     accuracy: 1.0
@@ -2109,6 +2128,7 @@ moves:
     class_id: mage
     move_type: magical
     property: arcane
+    element: fire
     slot: signature
     power: 15
     accuracy: 0.95
@@ -2133,6 +2153,7 @@ moves:
     class_id: mage
     move_type: magical
     property: arcane
+    element: light
     slot: gambit
     power: 44
     accuracy: 1.0
@@ -2158,6 +2179,7 @@ moves:
     class_id: sorcerer
     move_type: magical
     property: arcane
+    element: dark
     slot: basic
     power: 22
     accuracy: 1.0
@@ -2208,6 +2230,7 @@ moves:
     class_id: sorcerer
     move_type: magical
     property: arcane
+    element: dark
     slot: gambit
     power: 26
     accuracy: 1.0
@@ -2306,8 +2329,9 @@ moves:
   - id: thornlash
     name: "Thornlash"
     class_id: neutral
-    move_type: adaptive
+    move_type: hybrid
     property: edge
+    element: earth
     slot: basic
     power: 14
     accuracy: 1.0
@@ -2355,8 +2379,9 @@ moves:
   - id: worldroot_verdict
     name: "Worldroot Verdict"
     class_id: neutral
-    move_type: adaptive
+    move_type: hybrid
     property: impact
+    element: earth
     slot: gambit
     power: 20
     accuracy: 1.0

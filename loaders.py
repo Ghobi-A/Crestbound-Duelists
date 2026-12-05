@@ -37,6 +37,9 @@ _MOVE_TYPES = {
     "physical": MoveType.PHYSICAL,
     "magical": MoveType.MAGICAL,
     "adaptive": MoveType.ADAPTIVE,
+    # Party game only: 0.7 x the stronger of ATK-vs-DEF and MAG-vs-RES plus
+    # 0.3 x the weaker. The classic duel lab reads it as adaptive.
+    "hybrid": MoveType.ADAPTIVE,
 }
 _MOVE_SLOTS = {
     "basic": MoveSlot.BASIC,
@@ -48,6 +51,7 @@ _CLASS_BY_ID = {c.value.lower(): c for c in ClassName}
 # Move owners that are not one of the six classes (Combat System 3.0).
 NON_CLASS_MOVE_OWNERS = ("kai", "entity", "enemy")
 PROPERTIES = ("impact", "edge", "arcane")
+ELEMENTS = ("fire", "ice", "thunder", "water", "earth", "wind", "light", "dark")
 TARGET_RULES = ("enemy", "all_enemies", "self")
 
 
@@ -143,6 +147,11 @@ _PARTY_NUMBER_KEYS = (
     "low_hp_threshold",
     "weakness_multiplier",
     "resist_multiplier",
+    "element_weak_multiplier",
+    "element_resist_multiplier",
+    "affinity_floor",
+    "affinity_cap",
+    "hybrid_major",
     "telegraph_brace_multiplier",
     "brace_damage_multiplier",
     "brace_repeat_damage_multiplier",
@@ -262,6 +271,8 @@ def _moves() -> dict[str, dict]:
                 raise DataValidationError(f"{where}: {key} must be true or false.")
         if not isinstance(record.get("hit_count", 1), int) or not 1 <= record.get("hit_count", 1) <= 5:
             raise DataValidationError(f"{where}: hit_count must be an integer from 1 to 5.")
+        if record.get("element") is not None and record["element"] not in ELEMENTS:
+            raise DataValidationError(f"{where}: element must be one of {ELEMENTS}.")
         if record["slot"] == "art" and cost <= 0:
             raise DataValidationError(f"{where}: an art-slot move needs a resonance_cost.")
         if not isinstance(record["power"], int) or record["power"] < 0:
@@ -776,12 +787,9 @@ def validate_build(where: str, build: dict) -> None:
     for stat_name, scale in (build.get("stat_scale") or {}).items():
         if stat_name not in STAT_KEYS or not isinstance(scale, (int, float)) or scale <= 0:
             raise DataValidationError(f"{where}: stat_scale entries must be positive numbers for {STAT_KEYS}.")
-    affinity = build.get("affinity")
-    if affinity is not None and (
-        not isinstance(affinity, dict)
-        or any(p not in PROPERTIES for key in ("weak", "resist") for p in affinity.get(key, []))
-    ):
-        raise DataValidationError(f"{where}: affinity needs weak/resist lists of {PROPERTIES}.")
+    validate_affinity(where, build.get("affinity"))
+    for phase in build.get("phases", []) or []:
+        validate_affinity(where + " phase", phase.get("affinity"))
     profile = build.get("ai_profile")
     if profile is not None and profile not in config["ai_profiles"]:
         raise DataValidationError(f"{where}: unknown ai_profile '{profile}'.")
@@ -952,6 +960,18 @@ def _cast() -> dict[str, dict]:
             raise DataValidationError(f"{where}: status_resist must be a chance in [0, 1).")
         validate_build(where, record)
     return records
+
+
+def validate_affinity(where: str, affinity) -> None:
+    """weak/resist list attack properties; weak_elements/resist_elements list elements."""
+    if affinity is None:
+        return
+    if not isinstance(affinity, dict) or not set(affinity) <= {"weak", "resist", "weak_elements", "resist_elements"}:
+        raise DataValidationError(f"{where}: affinity takes weak, resist, weak_elements and resist_elements.")
+    if any(p not in PROPERTIES for key in ("weak", "resist") for p in affinity.get(key, [])):
+        raise DataValidationError(f"{where}: affinity weak/resist must list {PROPERTIES}.")
+    if any(e not in ELEMENTS for key in ("weak_elements", "resist_elements") for e in affinity.get(key, [])):
+        raise DataValidationError(f"{where}: affinity elements must be among {ELEMENTS}.")
 
 
 def load_cast() -> dict[str, dict]:

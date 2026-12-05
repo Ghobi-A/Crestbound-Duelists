@@ -2853,11 +2853,12 @@
     "type=action_start|actor=p0|target=e0|label=Seawall Crash",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=crest|unit=p0|event=gambit_used|gained=0",
-    "type=damage|actor=p0|target=e0|amount=26|ko=0|affinity=|pierced=0|move_name=Seawall Crash",
+    "type=damage|actor=p0|target=e0|amount=27|ko=0|affinity=|pierced=0|move_name=Seawall Crash",
     "type=stagger|target=e0|delayed=0",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=magical_hit|gained=0",
     "type=action_start|actor=e0|target=p0|label=Shield Bash",
     "type=crest|unit=e0|event=varied_move|gained=0",
     "type=damage|actor=e0|target=p0|amount=2|ko=0|affinity=resist|pierced=0|move_name=Shield Bash",
@@ -10164,6 +10165,9 @@
          ],
          "weak": [
           "impact"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "ai_profile": "boss",
@@ -10201,6 +10205,9 @@
          ],
          "weak": [
           "edge"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "banner": "OLD GREYMAW IS ENRAGED",
@@ -10651,6 +10658,9 @@
          ],
          "weak": [
           "impact"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "ai_profile": "boss",
@@ -10688,6 +10698,9 @@
          ],
          "weak": [
           "edge"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "banner": "OLD GREYMAW IS ENRAGED",
@@ -11126,6 +11139,9 @@
          ],
          "weak": [
           "impact"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "ai_profile": "boss",
@@ -11163,6 +11179,9 @@
          ],
          "weak": [
           "edge"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "banner": "OLD GREYMAW IS ENRAGED",
@@ -11927,7 +11946,7 @@
      },
      {
       "kind": "move",
-      "move": "voidfire",
+      "move": "flame",
       "target": "e0"
      }
     ],
@@ -11980,7 +11999,7 @@
     [
      {
       "kind": "move",
-      "move": "kai_strike",
+      "move": "crest_flare",
       "target": "e0"
      },
      {
@@ -11990,7 +12009,7 @@
      },
      {
       "kind": "move",
-      "move": "voidfire",
+      "move": "hex",
       "target": "e0"
      }
     ],
@@ -12014,25 +12033,8 @@
     ],
     [
      {
-      "item_id": "potion",
-      "kind": "item",
-      "target": "p1"
-     },
-     {
-      "item_id": "potion",
-      "kind": "item",
-      "target": "p1"
-     },
-     {
-      "item_id": "potion",
-      "kind": "item",
-      "target": "p1"
-     }
-    ],
-    [
-     {
       "kind": "move",
-      "move": "overflow",
+      "move": "crest_flare",
       "target": "e0"
      },
      {
@@ -12042,22 +12044,51 @@
      },
      {
       "kind": "move",
-      "move": "voidfire",
+      "move": "flame",
       "target": "e0"
      }
     ],
     [
      {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     },
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     },
+     {
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
+     {
+      "kind": "brace"
+     },
+     {
+      "kind": "brace"
+     },
+     {
+      "kind": "brace"
+     }
+    ],
+    [
+     {
       "kind": "move",
-      "move": "kai_strike",
-      "target": "e0"
+      "move": "overflow",
+      "target": "e1"
      },
      {
       "kind": "move",
       "move": "avalanche",
-      "target": "e1"
+      "target": "e0"
      },
      {
+      "awaken": true,
       "kind": "move",
       "move": "black_lightning",
       "target": "e0"
@@ -12065,43 +12096,19 @@
     ],
     [
      {
-      "kind": "brace"
-     },
-     {
-      "kind": "brace"
-     },
-     {
-      "kind": "brace"
-     }
-    ],
-    [
-     {
       "kind": "move",
       "move": "kai_strike",
       "target": "e1"
      },
      {
       "kind": "move",
-      "move": "avalanche",
+      "move": "lionfall_verdict",
       "target": "e1"
      },
      {
       "kind": "move",
-      "move": "hex",
+      "move": "unweave",
       "target": "e1"
-     }
-    ],
-    [
-     {
-      "item_id": "smelling_salts",
-      "kind": "item",
-      "target": "p1"
-     },
-     {
-      "awaken": true,
-      "item_id": "smelling_salts",
-      "kind": "item",
-      "target": "p1"
      }
     ],
     [
@@ -12123,19 +12130,14 @@
     ],
     [
      {
-      "kind": "move",
-      "move": "kai_strike",
-      "target": "e0"
+      "item_id": "smelling_salts",
+      "kind": "item",
+      "target": "p1"
      },
      {
-      "kind": "move",
-      "move": "lionfall_verdict",
-      "target": "e0"
-     },
-     {
-      "kind": "move",
-      "move": "unweave",
-      "target": "e0"
+      "item_id": "smelling_salts",
+      "kind": "item",
+      "target": "p1"
      }
     ],
     [
@@ -12169,7 +12171,12 @@
     [
      {
       "kind": "move",
-      "move": "aegis_rebuke",
+      "move": "crest_flare",
+      "target": "e0"
+     },
+     {
+      "kind": "move",
+      "move": "lionfall_verdict",
       "target": "e0"
      },
      {
@@ -12442,7 +12449,12 @@
     13979319,
     13589031,
     14581102,
-    1818058
+    1818058,
+    5478776,
+    13803217,
+    7480977,
+    5691138,
+    3234538
    ],
    "encounter": {
     "battlefield_effect": {},
@@ -12457,8 +12469,14 @@
           "impact",
           "edge"
          ],
+         "resist_elements": [
+          "dark"
+         ],
          "weak": [
           "arcane"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "ai_profile": "boss",
@@ -12491,9 +12509,15 @@
          "resist": [
           "impact"
          ],
+         "resist_elements": [
+          "dark"
+         ],
          "weak": [
           "arcane",
           "edge"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "banner": "THE CHOIR FRACTURES",
@@ -12520,8 +12544,16 @@
           "resist": [
            "arcane"
           ],
+          "resist_elements": [
+           "ice",
+           "dark"
+          ],
           "weak": [
            "edge"
+          ],
+          "weak_elements": [
+           "light",
+           "fire"
           ]
          },
          "ai_profile": "disruptive",
@@ -12546,10 +12578,14 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [],
          "weak": [
           "arcane",
           "edge",
           "impact"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "banner": "THE SEAL IS COLLAPSING",
@@ -12642,23 +12678,20 @@
     "type=action_start|actor=p1|target=e0|label=Avalanche",
     "type=crest|unit=p1|event=gambit_used|gained=0",
     "type=miss|actor=p1|target=e0|move_name=Avalanche",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
+    "type=action_start|actor=p2|target=e0|label=Flame",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=damage|actor=p2|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Flame",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p2|event=gambit_hit|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
     "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=hit_hexed_target|gained=8",
     "type=crest|unit=p2|event=weakness_hit|gained=10",
     "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p2|amount=-4|stat=res",
     "type=action_start|actor=p0|target=e0|label=Crest Flare",
     "type=crest|unit=p0|event=varied_move|gained=6",
     "type=resonance|unit=p0|amount=10|source=move",
-    "type=damage|actor=p0|target=e0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=damage|actor=p0|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
     "type=crest|unit=p0|event=hit_landed|gained=6",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
@@ -12735,7 +12768,6 @@
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=telegraph_braced|gained=8",
     "type=awakening_ready|unit=p0",
     "type=action_start|actor=p2|target=e0|label=Black Lightning",
@@ -12792,25 +12824,37 @@
     "type=crest|unit=p0|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
+    "type=action_start|actor=p2|target=e0|label=Hex",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=miss|actor=p2|target=e0|move_name=Voidfire",
-    "type=action_start|actor=p0|target=e0|label=Strike",
+    "type=damage|actor=p2|target=e0|amount=17|ko=0|affinity=weak|pierced=0|move_name=Hex",
+    "type=crest|unit=p2|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p2|event=magical_hit|gained=0",
+    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
+    "type=crest|unit=p2|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=e0|amount=-10|stat=atk",
+    "type=stat_mod|target=e0|amount=-10|stat=mag",
+    "type=status|target=e0|status=hexed",
+    "type=crest|unit=p2|event=status_applied|gained=15",
+    "type=phase|unit=e0|name=Fracture",
+    "type=summon|unit=e1",
+    "type=action_start|actor=p0|target=e0|label=Crest Flare",
     "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=damage|actor=p0|target=e0|amount=25|ko=0|affinity=weak|pierced=0|move_name=Strike",
+    "type=resonance|unit=p0|amount=0|source=move",
+    "type=damage|actor=p0|target=e0|amount=29|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=hit_hexed_target|gained=0",
     "type=crest|unit=p0|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
-    "type=phase|unit=e0|name=Fracture",
-    "type=summon|unit=e1",
     "type=action_start|actor=p1|target=e0|label=Lionfall Verdict",
     "type=crest|unit=p1|event=varied_move|gained=0",
     "type=damage|actor=p1|target=e0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Lionfall Verdict",
     "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=e0|event=damage_taken|gained=3",
+    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p1|event=hit_hexed_target|gained=0",
     "type=crest|unit=p1|event=weakness_hit|gained=5",
     "type=stagger|target=e0|delayed=0",
@@ -12819,29 +12863,30 @@
     "type=action_start|actor=p2|target=e0|label=Black Lightning",
     "type=resonance_spent|unit=p2|amount=40",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=26|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
-    "type=lifesteal|actor=p2|amount=3",
+    "type=damage|actor=p2|target=e0|amount=27|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
+    "type=lifesteal|actor=p2|amount=4",
     "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=3",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
+    "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=hit_hexed_target|gained=8",
     "type=crest|unit=p2|event=weakness_hit|gained=10",
     "type=stagger|target=e0|delayed=0",
     "type=status|target=e0|status=hexed",
     "type=crest|unit=p2|event=status_applied|gained=15",
-    "type=action_start|actor=e0|target=p0|label=Dirge",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=intercept|protector=p1|original_target=p0",
-    "type=crest|unit=p1|event=ally_protected|gained=0",
-    "type=damage|actor=e0|target=p1|amount=16|ko=0|affinity=weak|pierced=0|move_name=Dirge",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=e0|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
-    "type=status|target=p1|status=hexed",
-    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=48|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
     "type=action_start|actor=e1|target=p1|label=Chill",
     "type=damage|actor=e1|target=p1|amount=10|ko=0|affinity=weak|pierced=0|move_name=Chill",
     "type=crest|unit=e1|event=hit_landed|gained=0",
@@ -12853,18 +12898,16 @@
     "type=stat_mod|target=p1|amount=-8|stat=spd",
     "type=status|target=p1|status=frostbound",
     "type=crest|unit=e1|event=status_applied|gained=0",
-    "type=action_start|actor=p0|target=e0|label=Overflow",
-    "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=crest|unit=p0|event=gambit_used|gained=0",
-    "type=damage|actor=p0|target=e0|amount=48|ko=0|affinity=weak|pierced=0|move_name=Overflow",
-    "type=crest|unit=p0|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=gambit_hit|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p0|amount=-4|stat=def",
-    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Dirge",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=12|ko=0|affinity=|pierced=0|move_name=Dirge",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=status|target=p0|status=hexed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
     "type=action_start|actor=p1|label=Awaken",
     "type=awaken|actor=p1|effect=counter_stance",
     "type=action_start|actor=p1|target=e1|label=Avalanche",
@@ -12876,41 +12919,67 @@
     "type=crest|unit=e1|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=gambit_hit|gained=0",
     "type=recoil|target=p0|amount=4",
-    "type=action_start|actor=p2|target=p1|label=Potion",
-    "type=heal|target=p1|amount=25",
-    "type=item_used|actor=p2|item_id=potion",
-    "type=action_start|actor=p0|target=p1|label=Potion",
-    "type=heal|target=p1|amount=25",
-    "type=item_used|actor=p0|item_id=potion",
-    "type=action_start|actor=p1|target=p1|label=Potion",
-    "type=fizzle|actor=p1",
-    "type=action_start|actor=e1|target=p2|label=Flicker",
-    "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=intercept|protector=p1|original_target=p2",
-    "type=crest|unit=p1|event=ally_protected|gained=0",
-    "type=damage|actor=e1|target=p1|amount=15|ko=0|affinity=weak|pierced=0|move_name=Flicker",
-    "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=0",
-    "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=e1|event=hit_hexed_target|gained=0",
-    "type=crest|unit=e1|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
-    "type=counter|actor=p1|target=e1|amount=4|ko=0",
     "type=action_start|actor=e0|target=p0|label=Toll",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=intercept|protector=p1|original_target=p0",
-    "type=crest|unit=p1|event=ally_protected|gained=0",
-    "type=damage|actor=e0|target=p1|amount=11|ko=0|affinity=resist|pierced=0|move_name=Toll",
+    "type=damage|actor=e0|target=p0|amount=17|ko=0|affinity=|pierced=0|move_name=Toll",
     "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=e0|event=hit_hexed_target|gained=0",
-    "type=counter|actor=p1|target=e0|amount=3|ko=0",
-    "type=action_start|actor=e1|target=p2|label=Chill",
+    "type=action_start|actor=e1|target=p2|label=Flicker",
     "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=damage|actor=e1|target=p2|amount=7|ko=0|affinity=resist|pierced=0|move_name=Chill",
+    "type=damage|actor=e1|target=p2|amount=10|ko=0|affinity=resist|pierced=0|move_name=Flicker",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p2|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Crest Flare",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=6",
+    "type=resonance|unit=p0|amount=10|source=move",
+    "type=damage|actor=p0|target=e0|amount=21|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=crest|unit=p0|event=hit_landed|gained=6",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=p2|target=e0|label=Flame",
+    "type=crest|unit=p2|event=varied_move|gained=0",
+    "type=damage|actor=p2|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Flame",
+    "type=crest|unit=p2|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p2|event=magical_hit|gained=0",
+    "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
+    "type=crest|unit=p2|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=p1|target=e0|label=Tidewall",
+    "type=crest|unit=p1|event=low_hp_action|gained=0",
+    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=damage|actor=p1|target=e0|amount=14|ko=0|affinity=resist|pierced=0|move_name=Tidewall",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
+    "type=damage|actor=p1|target=e1|amount=14|ko=0|affinity=|pierced=0|move_name=Tidewall",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e1|event=damage_taken|gained=0",
+    "type=stat_mod|target=p1|amount=8|stat=def",
+    "type=stat_mod|target=p1|amount=8|stat=res",
+    "type=action_start|actor=p2|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p2|item_id=potion",
+    "type=action_start|actor=p0|target=p0|label=Potion",
+    "type=heal|target=p0|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=p1|target=p0|label=Potion",
+    "type=fizzle|actor=p1",
+    "type=action_start|actor=e1|target=p2|label=Chill",
+    "type=crest|unit=e1|event=low_hp_action|gained=0",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p2|amount=6|ko=0|affinity=resist|pierced=0|move_name=Chill",
     "type=crest|unit=e1|event=hit_landed|gained=0",
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e1|event=magical_hit|gained=0",
@@ -12919,105 +12988,26 @@
     "type=crest|unit=e1|event=status_applied|gained=0",
     "type=action_start|actor=e0|target=p0|label=Requiem",
     "type=windup|actor=e0|target=p0|move_name=Requiem",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
-    "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=31|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
-    "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p2|event=gambit_hit|gained=0",
-    "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
-    "type=crest|unit=p2|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=1",
-    "type=stat_mod|target=p2|amount=-4|stat=res",
-    "type=action_start|actor=p0|target=e0|label=Overflow",
-    "type=crest|unit=p0|event=gambit_used|gained=6",
-    "type=damage|actor=p0|target=e0|amount=34|ko=0|affinity=weak|pierced=0|move_name=Overflow",
-    "type=crest|unit=p0|event=hit_landed|gained=6",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=gambit_hit|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p0|amount=-4|stat=def",
-    "type=stat_mod|target=p0|amount=-4|stat=res",
-    "type=action_start|actor=p1|target=e0|label=Tidewall",
-    "type=crest|unit=p1|event=varied_move|gained=0",
-    "type=damage|actor=p1|target=e0|amount=13|ko=0|affinity=resist|pierced=0|move_name=Tidewall",
-    "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
-    "type=damage|actor=p1|target=e1|amount=14|ko=0|affinity=|pierced=0|move_name=Tidewall",
-    "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e1|event=damage_taken|gained=0",
-    "type=action_start|actor=p0|target=e0|label=Strike",
-    "type=crest|unit=p0|event=varied_move|gained=6",
-    "type=damage|actor=p0|target=e0|amount=21|ko=0|affinity=weak|pierced=0|move_name=Strike",
-    "type=crest|unit=p0|event=hit_landed|gained=6",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
-    "type=action_start|actor=e0|label=\u2026",
-    "type=hold|actor=e0",
-    "type=action_start|actor=e1|target=p2|label=Flicker",
-    "type=crest|unit=e1|event=low_hp_action|gained=0",
-    "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=intercept|protector=p1|original_target=p2",
-    "type=crest|unit=p1|event=ally_protected|gained=12",
-    "type=damage|actor=e1|target=p1|amount=16|ko=0|affinity=weak|pierced=0|move_name=Flicker",
-    "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=10",
-    "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=e1|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
-    "type=action_start|actor=p2|target=e0|label=Black Lightning",
-    "type=resonance_spent|unit=p2|amount=40",
-    "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=25|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
-    "type=lifesteal|actor=p2|amount=3",
-    "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
-    "type=crest|unit=p2|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
-    "type=status|target=e0|status=hexed",
-    "type=crest|unit=p2|event=status_applied|gained=15",
-    "type=phase|unit=e0|name=Collapse",
-    "type=action_start|actor=p1|target=e1|label=Avalanche",
-    "type=crest|unit=p1|event=low_hp_action|gained=0",
-    "type=crest|unit=p1|event=varied_move|gained=0",
-    "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=damage|actor=p1|target=e1|amount=15|ko=0|affinity=|pierced=0|move_name=Avalanche",
-    "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e1|event=damage_taken|gained=0",
-    "type=crest|unit=p1|event=gambit_hit|gained=0",
-    "type=action_start|actor=p0|label=Brace",
-    "type=brace|actor=p0",
-    "type=crest|unit=p0|event=braced|gained=6",
     "type=action_start|actor=p2|label=Brace",
     "type=brace|actor=p2",
     "type=crest|unit=p2|event=braced|gained=0",
+    "type=action_start|actor=p0|label=Brace",
+    "type=brace|actor=p0",
+    "type=crest|unit=p0|event=braced|gained=6",
     "type=action_start|actor=p1|label=Brace",
     "type=brace|actor=p1",
     "type=crest|unit=p1|event=braced|gained=15",
-    "type=action_start|actor=e1|target=p1|label=Chill",
+    "type=action_start|actor=e1|target=p2|label=Flicker",
     "type=crest|unit=e1|event=low_hp_action|gained=0",
     "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=damage|actor=e1|target=p1|amount=5|ko=0|affinity=weak|pierced=0|move_name=Chill",
-    "type=riposte|unit=p1",
-    "type=resonance|unit=p1|amount=10|source=riposte",
+    "type=damage|actor=e1|target=p2|amount=4|ko=0|affinity=resist|pierced=0|move_name=Flicker",
+    "type=riposte|unit=p2",
+    "type=resonance|unit=p2|amount=10|source=riposte",
     "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=10",
+    "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
-    "type=stat_mod|target=p1|amount=-8|stat=spd",
-    "type=status|target=p1|status=frostbound",
-    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
+    "type=awakening_ready|unit=p2",
     "type=action_start|actor=e0|target=p0|label=Requiem",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
@@ -13031,23 +13021,89 @@
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=telegraph_braced|gained=8",
-    "type=damage|actor=e0|target=p1|amount=34|ko=0|affinity=weak|pierced=0|move_name=Requiem",
+    "type=damage|actor=e0|target=p1|amount=6|ko=0|affinity=weak|pierced=0|move_name=Requiem",
+    "type=riposte|unit=p1",
+    "type=resonance|unit=p1|amount=10|source=riposte",
     "type=crest|unit=e0|event=hit_landed|gained=0",
     "type=crest|unit=p1|event=damage_taken|gained=10",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p1|event=telegraph_braced|gained=8",
     "type=crest|unit=e0|event=weakness_hit|gained=0",
     "type=stagger|target=p1|delayed=0",
-    "type=damage|actor=e0|target=p2|amount=5|ko=0|affinity=resist|pierced=0|move_name=Requiem",
-    "type=riposte|unit=p2",
-    "type=resonance|unit=p2|amount=10|source=riposte",
+    "type=damage|actor=e0|target=p2|amount=4|ko=0|affinity=resist|pierced=0|move_name=Requiem",
     "type=crest|unit=e0|event=hit_landed|gained=0",
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p2|event=telegraph_braced|gained=8",
+    "type=crest|unit=p2|event=telegraph_braced|gained=0",
+    "type=action_start|actor=e1|target=p0|label=Chill",
+    "type=crest|unit=e1|event=low_hp_action|gained=0",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p0|amount=9|ko=0|affinity=|pierced=0|move_name=Chill",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=stat_mod|target=p0|amount=-8|stat=spd",
+    "type=status|target=p0|status=frostbound",
+    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=action_start|actor=p0|target=e1|label=Overflow",
+    "type=crest|unit=p0|event=varied_move|gained=6",
+    "type=crest|unit=p0|event=gambit_used|gained=6",
+    "type=miss|actor=p0|target=e1|move_name=Overflow",
+    "type=action_start|actor=p2|label=Awaken",
+    "type=awaken|actor=p2|effect=hex_saturation",
+    "type=action_start|actor=p2|target=e0|label=Black Lightning",
+    "type=crest|unit=p2|event=varied_move|gained=0",
+    "type=damage|actor=p2|target=e0|amount=37|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
+    "type=lifesteal|actor=p2|amount=22",
+    "type=crest|unit=p2|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p2|event=magical_hit|gained=0",
+    "type=crest|unit=p2|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=status|target=e0|status=hexed",
+    "type=crest|unit=p2|event=status_applied|gained=0",
+    "type=damage|actor=p2|target=e1|amount=18|ko=0|affinity=resist|pierced=0|move_name=Black Lightning",
+    "type=lifesteal|actor=p2|amount=10",
+    "type=crest|unit=p2|event=hit_landed|gained=0",
+    "type=crest|unit=e1|event=damage_taken|gained=0",
+    "type=crest|unit=p2|event=magical_hit|gained=0",
+    "type=status|target=e1|status=hexed",
+    "type=crest|unit=p2|event=status_applied|gained=0",
+    "type=action_start|actor=e0|target=p1|label=Dirge",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p1|amount=15|ko=0|affinity=weak|pierced=0|move_name=Dirge",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=10",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=status|target=p1|status=hexed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=action_start|actor=p1|target=e0|label=Avalanche",
+    "type=crest|unit=p1|event=low_hp_action|gained=0",
+    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=crest|unit=p1|event=gambit_used|gained=0",
+    "type=damage|actor=p1|target=e0|amount=18|ko=0|affinity=resist|pierced=0|move_name=Avalanche",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
+    "type=phase|unit=e0|name=Collapse",
+    "type=action_start|actor=p2|target=e1|label=Unweave",
+    "type=crest|unit=p2|event=varied_move|gained=0",
+    "type=damage|actor=p2|target=e1|amount=21|ko=1|affinity=resist|pierced=0|move_name=Unweave",
+    "type=crest|unit=p2|event=hit_landed|gained=0",
+    "type=crest|unit=e1|event=damage_taken|gained=0",
+    "type=crest|unit=p2|event=magical_hit|gained=0",
+    "type=crest|unit=p2|event=hit_hexed_target|gained=0",
+    "type=stat_mod|target=e1|amount=-8|stat=res",
+    "type=status|target=e1|status=petrified",
+    "type=crest|unit=p2|event=status_applied|gained=0",
     "type=action_start|actor=e0|target=p0|label=Final Verse",
     "type=resonance_spent|unit=e0|amount=80",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
@@ -13057,133 +13113,77 @@
     "type=crest|unit=p0|event=damage_taken|gained=5",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=damage|actor=e0|target=p1|amount=23|ko=1|affinity=weak|pierced=0|move_name=Final Verse",
+    "type=damage|actor=e0|target=p1|amount=20|ko=0|affinity=weak|pierced=0|move_name=Final Verse",
     "type=crest|unit=e0|event=hit_landed|gained=6",
     "type=crest|unit=p1|event=damage_taken|gained=10",
     "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=damage|actor=e0|target=p2|amount=15|ko=0|affinity=resist|pierced=0|move_name=Final Verse",
+    "type=crest|unit=e0|event=hit_hexed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=damage|actor=e0|target=p2|amount=14|ko=0|affinity=resist|pierced=0|move_name=Final Verse",
     "type=crest|unit=e0|event=hit_landed|gained=6",
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=retarget|actor=e1|target=p2",
-    "type=action_start|actor=e1|target=p2|label=Flicker",
-    "type=crest|unit=e1|event=low_hp_action|gained=0",
-    "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=damage|actor=e1|target=p2|amount=10|ko=0|affinity=resist|pierced=0|move_name=Flicker",
-    "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p2|event=damage_taken|gained=0",
-    "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
-    "type=action_start|actor=p0|target=e1|label=Strike",
+    "type=retarget|actor=p0|target=e0",
+    "type=action_start|actor=p0|target=e0|label=Strike",
     "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=damage|actor=p0|target=e1|amount=20|ko=1|affinity=weak|pierced=0|move_name=Strike",
+    "type=crest|unit=p0|event=varied_move|gained=6",
+    "type=damage|actor=p0|target=e0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Strike",
     "type=crest|unit=p0|event=hit_landed|gained=6",
-    "type=crest|unit=e1|event=damage_taken|gained=0",
-    "type=retarget|actor=p2|target=e0",
-    "type=action_start|actor=p2|target=e0|label=Hex",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=retarget|actor=p1|target=e0",
+    "type=action_start|actor=p1|target=e0|label=Lionfall Verdict",
+    "type=crest|unit=p1|event=low_hp_action|gained=0",
+    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=damage|actor=p1|target=e0|amount=18|ko=0|affinity=weak|pierced=0|move_name=Lionfall Verdict",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p1|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=p2|target=e0|label=Event Horizon",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Hex",
+    "type=crest|unit=p2|event=gambit_used|gained=0",
+    "type=damage|actor=p2|target=e0|amount=46|ko=0|affinity=weak|pierced=0|move_name=Event Horizon",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p2|event=gambit_hit|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
-    "type=crest|unit=p2|event=weakness_hit|gained=10",
+    "type=crest|unit=p2|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p2|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=e0|amount=-10|stat=atk",
-    "type=stat_mod|target=e0|amount=-10|stat=mag",
-    "type=status|target=e0|status=hexed",
-    "type=crest|unit=p2|event=status_applied|gained=14",
-    "type=awakening_ready|unit=p2",
-    "type=action_start|actor=p2|label=Awaken",
-    "type=awaken|actor=p2|effect=hex_saturation",
+    "type=action_start|actor=e0|target=p1|label=Toll",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p1|amount=11|ko=1|affinity=resist|pierced=0|move_name=Toll",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p1|event=damage_taken|gained=10",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_hexed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=40|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
     "type=action_start|actor=p2|target=p1|label=Smelling Salts",
     "type=revive|target=p1|amount=31",
     "type=item_used|actor=p2|item_id=smelling_salts",
     "type=action_start|actor=p0|target=p1|label=Smelling Salts",
     "type=fizzle|actor=p0",
-    "type=action_start|actor=e0|target=p0|label=Toll",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=16|ko=0|affinity=|pierced=0|move_name=Toll",
-    "type=crest|unit=e0|event=hit_landed|gained=6",
-    "type=crest|unit=p0|event=damage_taken|gained=5",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=action_start|actor=p2|target=e0|label=Event Horizon",
-    "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=75|ko=0|affinity=weak|pierced=0|move_name=Event Horizon",
-    "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p2|event=gambit_hit|gained=0",
-    "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p2|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=0",
     "type=action_start|actor=e0|target=p0|label=Requiem",
     "type=windup|actor=e0|target=p0|move_name=Requiem",
-    "type=action_start|actor=p0|target=e0|label=Overflow",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=6",
-    "type=crest|unit=p0|event=gambit_used|gained=5",
-    "type=damage|actor=p0|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Overflow",
-    "type=crest|unit=p0|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p0|event=gambit_hit|gained=0",
-    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=1",
-    "type=stat_mod|target=p0|amount=-4|stat=def",
-    "type=stat_mod|target=p0|amount=-4|stat=res",
-    "type=action_start|actor=p1|target=e0|label=Avalanche",
-    "type=crest|unit=p1|event=low_hp_action|gained=0",
-    "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=damage|actor=p1|target=e0|amount=27|ko=0|affinity=weak|pierced=0|move_name=Avalanche",
-    "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p1|event=gambit_hit|gained=0",
-    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p1|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
-    "type=action_start|actor=p2|target=e0|label=Unweave",
-    "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Unweave",
-    "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p2|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=e0|amount=-8|stat=res",
-    "type=status|target=e0|status=petrified",
-    "type=crest|unit=p2|event=status_applied|gained=0",
-    "type=action_start|actor=e0|label=\u2026",
-    "type=hold|actor=e0",
-    "type=action_start|actor=p0|target=e0|label=Strike",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=damage|actor=p0|target=e0|amount=12|ko=0|affinity=weak|pierced=0|move_name=Strike",
-    "type=crest|unit=p0|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=0",
-    "type=action_start|actor=p1|target=e0|label=Lionfall Verdict",
-    "type=crest|unit=p1|event=low_hp_action|gained=0",
-    "type=crest|unit=p1|event=varied_move|gained=0",
-    "type=damage|actor=p1|target=e0|amount=8|ko=0|affinity=weak|pierced=0|move_name=Lionfall Verdict",
-    "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p1|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
     "type=action_start|actor=p2|label=Brace",
     "type=brace|actor=p2",
     "type=crest|unit=p2|event=braced|gained=0",
@@ -13192,45 +13192,94 @@
     "type=crest|unit=p0|event=braced|gained=0",
     "type=action_start|actor=p1|label=Brace",
     "type=brace|actor=p1",
-    "type=crest|unit=p1|event=braced|gained=3",
-    "type=blocked|actor=e0|move_name=Requiem|reason=Petrified",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
-    "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=miss|actor=p2|target=e0|move_name=Voidfire",
-    "type=action_start|actor=p0|target=e0|label=Overflow",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=crest|unit=p0|event=gambit_used|gained=0",
-    "type=damage|actor=p0|target=e0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Overflow",
-    "type=crest|unit=p0|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p0|event=gambit_hit|gained=0",
-    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p0|amount=-4|stat=def",
-    "type=stat_mod|target=p0|amount=-4|stat=res",
-    "type=action_start|actor=e0|target=p0|label=Toll",
+    "type=crest|unit=p1|event=braced|gained=15",
+    "type=action_start|actor=e0|target=p0|label=Requiem",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=18|ko=1|affinity=|pierced=0|move_name=Toll",
+    "type=crest|unit=e0|event=gambit_used|gained=0",
+    "type=damage|actor=e0|target=p0|amount=7|ko=0|affinity=|pierced=0|move_name=Requiem",
+    "type=riposte|unit=p0",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=telegraph_braced|gained=0",
+    "type=damage|actor=e0|target=p1|amount=7|ko=0|affinity=weak|pierced=0|move_name=Requiem",
+    "type=riposte|unit=p1",
+    "type=resonance|unit=p1|amount=2|source=riposte",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=p1|event=telegraph_braced|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=damage|actor=e0|target=p2|amount=5|ko=0|affinity=resist|pierced=0|move_name=Requiem",
+    "type=riposte|unit=p2",
+    "type=resonance|unit=p2|amount=10|source=riposte",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p2|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=gambit_hit|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=p2|event=telegraph_braced|gained=8",
+    "type=action_start|actor=e0|target=p0|label=Final Verse",
+    "type=resonance_spent|unit=e0|amount=80",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=21|ko=0|affinity=|pierced=0|move_name=Final Verse",
     "type=crest|unit=e0|event=hit_landed|gained=6",
     "type=crest|unit=p0|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=damage|actor=e0|target=p1|amount=23|ko=0|affinity=weak|pierced=0|move_name=Final Verse",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=damage|actor=e0|target=p2|amount=16|ko=0|affinity=resist|pierced=0|move_name=Final Verse",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p2|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=action_start|actor=p2|target=e0|label=Voidfire",
+    "type=crest|unit=p2|event=varied_move|gained=0",
+    "type=crest|unit=p2|event=gambit_used|gained=0",
+    "type=damage|actor=p2|target=e0|amount=40|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=crest|unit=p2|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p2|event=gambit_hit|gained=0",
+    "type=crest|unit=p2|event=magical_hit|gained=0",
+    "type=crest|unit=p2|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p2|amount=-4|stat=res",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e0|amount=44|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
     "type=action_start|actor=p1|target=e0|label=Avalanche",
     "type=crest|unit=p1|event=low_hp_action|gained=0",
     "type=crest|unit=p1|event=varied_move|gained=0",
     "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=miss|actor=p1|target=e0|move_name=Avalanche",
+    "type=damage|actor=p1|target=e0|amount=32|ko=0|affinity=weak|pierced=0|move_name=Avalanche",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=crest|unit=p1|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
     "type=action_start|actor=p2|target=e0|label=Hex",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=9|ko=1|affinity=weak|pierced=0|move_name=Hex",
+    "type=damage|actor=p2|target=e0|amount=17|ko=1|affinity=weak|pierced=0|move_name=Hex",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
     "type=stat_mod|target=e0|amount=-10|stat=atk",
     "type=stat_mod|target=e0|amount=-10|stat=mag",
     "type=status|target=e0|status=hexed",
@@ -13288,7 +13337,7 @@
      "sprite_key": "hale"
     }
    ],
-   "rounds": 18
+   "rounds": 17
   },
   {
    "commands": [
@@ -13322,7 +13371,7 @@
      },
      {
       "kind": "move",
-      "move": "voidfire",
+      "move": "flame",
       "target": "e0"
      }
     ],
@@ -13385,7 +13434,7 @@
      },
      {
       "kind": "move",
-      "move": "voidfire",
+      "move": "hex",
       "target": "e0"
      }
     ],
@@ -13401,6 +13450,7 @@
       "target": "e0"
      },
      {
+      "awaken": true,
       "kind": "move",
       "move": "black_lightning",
       "target": "e0"
@@ -13409,7 +13459,7 @@
     [
      {
       "kind": "move",
-      "move": "kai_strike",
+      "move": "crest_flare",
       "target": "e0"
      },
      {
@@ -13419,30 +13469,12 @@
      },
      {
       "kind": "move",
-      "move": "voidfire",
+      "move": "event_horizon",
       "target": "e0"
      }
     ],
     [
      {
-      "item_id": "potion",
-      "kind": "item",
-      "target": "p0"
-     },
-     {
-      "item_id": "potion",
-      "kind": "item",
-      "target": "p0"
-     },
-     {
-      "awaken": true,
-      "item_id": "potion",
-      "kind": "item",
-      "target": "p0"
-     }
-    ],
-    [
-     {
       "kind": "brace"
      },
      {
@@ -13454,12 +13486,17 @@
     ],
     [
      {
-      "item_id": "smelling_salts",
+      "item_id": "potion",
       "kind": "item",
       "target": "p1"
      },
      {
-      "item_id": "smelling_salts",
+      "item_id": "potion",
+      "kind": "item",
+      "target": "p1"
+     },
+     {
+      "item_id": "potion",
       "kind": "item",
       "target": "p1"
      }
@@ -13485,13 +13522,13 @@
     [
      {
       "kind": "move",
-      "move": "kai_strike",
+      "move": "crest_flare",
       "target": "e0"
      },
      {
       "kind": "move",
       "move": "seawall_crash",
-      "target": "e1"
+      "target": "e0"
      },
      {
       "kind": "move",
@@ -13518,8 +13555,12 @@
     ],
     [
      {
-      "kind": "brace"
-     },
+      "item_id": "smelling_salts",
+      "kind": "item",
+      "target": "p0"
+     }
+    ],
+    [
      {
       "kind": "brace"
      },
@@ -13530,8 +13571,8 @@
     [
      {
       "kind": "move",
-      "move": "avalanche",
-      "target": "e0"
+      "move": "overflow",
+      "target": "e1"
      },
      {
       "kind": "move",
@@ -13562,13 +13603,6 @@
      {
       "kind": "move",
       "move": "black_lightning",
-      "target": "e0"
-     }
-    ],
-    [
-     {
-      "kind": "move",
-      "move": "voidfire",
       "target": "e0"
      }
     ]
@@ -13849,10 +13883,7 @@
     12920892,
     10796515,
     2136787,
-    9891479,
-    2181794,
-    1971675,
-    6690030
+    9891479
    ],
    "encounter": {
     "battlefield_effect": {},
@@ -13867,8 +13898,14 @@
           "impact",
           "edge"
          ],
+         "resist_elements": [
+          "dark"
+         ],
          "weak": [
           "arcane"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "ai_profile": "boss",
@@ -13901,9 +13938,15 @@
          "resist": [
           "impact"
          ],
+         "resist_elements": [
+          "dark"
+         ],
          "weak": [
           "arcane",
           "edge"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "banner": "THE CHOIR FRACTURES",
@@ -13930,8 +13973,16 @@
           "resist": [
            "arcane"
           ],
+          "resist_elements": [
+           "ice",
+           "dark"
+          ],
           "weak": [
            "edge"
+          ],
+          "weak_elements": [
+           "light",
+           "fire"
           ]
          },
          "ai_profile": "disruptive",
@@ -13956,10 +14007,14 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [],
          "weak": [
           "arcane",
           "edge",
           "impact"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "banner": "THE SEAL IS COLLAPSING",
@@ -14046,26 +14101,23 @@
     "type=action_start|actor=p0|target=e0|label=Crest Flare",
     "type=crest|unit=p0|event=varied_move|gained=6",
     "type=resonance|unit=p0|amount=10|source=move",
-    "type=damage|actor=p0|target=e0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=damage|actor=p0|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
     "type=crest|unit=p0|event=hit_landed|gained=6",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=hit_hexed_target|gained=0",
     "type=crest|unit=p0|event=weakness_hit|gained=10",
     "type=stagger|target=e0|delayed=0",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
+    "type=action_start|actor=p2|target=e0|label=Flame",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=damage|actor=p2|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Flame",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p2|event=gambit_hit|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
     "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=hit_hexed_target|gained=8",
     "type=crest|unit=p2|event=weakness_hit|gained=10",
     "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p2|amount=-4|stat=res",
     "type=action_start|actor=e0|target=p0|label=Toll",
     "type=crest|unit=e0|event=varied_move|gained=0",
     "type=damage|actor=e0|target=p0|amount=16|ko=0|affinity=|pierced=0|move_name=Toll",
@@ -14132,7 +14184,6 @@
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=telegraph_braced|gained=8",
     "type=action_start|actor=p2|target=e0|label=Black Lightning",
     "type=resonance_spent|unit=p2|amount=40",
@@ -14176,35 +14227,36 @@
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p1|event=gambit_hit|gained=0",
     "type=crest|unit=p1|event=hit_hexed_target|gained=0",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
+    "type=action_start|actor=p2|target=e0|label=Hex",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=damage|actor=p2|target=e0|amount=17|ko=0|affinity=weak|pierced=0|move_name=Hex",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p2|event=gambit_hit|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
     "type=crest|unit=p2|event=hit_hexed_target|gained=8",
     "type=crest|unit=p2|event=weakness_hit|gained=10",
     "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p2|amount=-4|stat=res",
+    "type=stat_mod|target=e0|amount=-10|stat=atk",
+    "type=stat_mod|target=e0|amount=-10|stat=mag",
+    "type=status|target=e0|status=hexed",
+    "type=crest|unit=p2|event=status_applied|gained=11",
+    "type=awakening_ready|unit=p2",
     "type=action_start|actor=p0|label=Awaken",
     "type=awaken|actor=p0|effect=resonance_surge",
     "type=action_start|actor=p0|target=e0|label=Crest Flare",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=resonance|unit=p0|amount=0|source=move",
-    "type=damage|actor=p0|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=damage|actor=p0|target=e0|amount=26|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=hit_hexed_target|gained=0",
     "type=crest|unit=p0|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
     "type=status|target=e0|status=exposed",
-    "type=phase|unit=e0|name=Fracture",
-    "type=summon|unit=e1",
     "type=action_start|actor=e0|target=p0|label=Toll",
     "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=17|ko=0|affinity=|pierced=0|move_name=Toll",
+    "type=damage|actor=e0|target=p0|amount=16|ko=0|affinity=|pierced=0|move_name=Toll",
     "type=crest|unit=e0|event=hit_landed|gained=6",
     "type=crest|unit=p0|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
@@ -14216,138 +14268,96 @@
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p1|event=magical_hit|gained=0",
+    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p1|event=hit_hexed_target|gained=0",
     "type=crest|unit=p1|event=weakness_hit|gained=10",
     "type=stagger|target=e0|delayed=0",
     "type=status|target=p1|status=deflecting",
     "type=recoil|target=p0|amount=4",
+    "type=action_start|actor=p2|label=Awaken",
+    "type=awaken|actor=p2|effect=hex_saturation",
     "type=action_start|actor=p2|target=e0|label=Black Lightning",
-    "type=resonance_spent|unit=p2|amount=40",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=29|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
-    "type=lifesteal|actor=p2|amount=4",
+    "type=damage|actor=p2|target=e0|amount=32|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
+    "type=lifesteal|actor=p2|amount=19",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=3",
     "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
-    "type=crest|unit=p2|event=weakness_hit|gained=10",
+    "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p2|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p2|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
     "type=status|target=e0|status=hexed",
-    "type=crest|unit=p2|event=status_applied|gained=15",
-    "type=action_start|actor=e1|target=p1|label=Chill",
-    "type=damage|actor=e1|target=p1|amount=6|ko=0|affinity=weak|pierced=0|move_name=Chill",
-    "type=counter|actor=p1|target=e1|amount=2|ko=0",
-    "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=10",
-    "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=hit_hexed_target|gained=0",
-    "type=crest|unit=e1|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
-    "type=stat_mod|target=p1|amount=-8|stat=spd",
-    "type=status|target=p1|status=frostbound",
-    "type=crest|unit=e1|event=status_applied|gained=0",
-    "type=action_start|actor=e0|target=p0|label=Dirge",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=13|ko=0|affinity=|pierced=0|move_name=Dirge",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=status|target=p0|status=hexed",
-    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=crest|unit=p2|event=status_applied|gained=0",
+    "type=phase|unit=e0|name=Fracture",
+    "type=summon|unit=e1",
     "type=action_start|actor=p0|target=e0|label=Overflow",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=crest|unit=p0|event=gambit_used|gained=0",
-    "type=damage|actor=p0|target=e0|amount=48|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=damage|actor=p0|target=e0|amount=47|ko=0|affinity=weak|pierced=0|move_name=Overflow",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=hit_hexed_target|gained=0",
     "type=crest|unit=p0|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
     "type=stat_mod|target=p0|amount=-4|stat=def",
     "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Requiem",
+    "type=windup|actor=e0|target=p0|move_name=Requiem",
     "type=action_start|actor=p1|target=e0|label=Avalanche",
     "type=crest|unit=p1|event=varied_move|gained=0",
     "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=damage|actor=p1|target=e0|amount=26|ko=0|affinity=weak|pierced=0|move_name=Avalanche",
+    "type=damage|actor=p1|target=e0|amount=25|ko=0|affinity=weak|pierced=0|move_name=Avalanche",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p1|event=hit_hexed_target|gained=0",
     "type=crest|unit=p1|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
+    "type=stagger|target=e0|delayed=1",
     "type=recoil|target=p0|amount=4",
-    "type=action_start|actor=e1|target=p1|label=Flicker",
-    "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=damage|actor=e1|target=p1|amount=14|ko=0|affinity=weak|pierced=0|move_name=Flicker",
+    "type=action_start|actor=e1|target=p1|label=Chill",
+    "type=damage|actor=e1|target=p1|amount=10|ko=0|affinity=weak|pierced=0|move_name=Chill",
     "type=crest|unit=e1|event=hit_landed|gained=0",
     "type=crest|unit=p1|event=damage_taken|gained=10",
     "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
     "type=crest|unit=e1|event=weakness_hit|gained=0",
     "type=stagger|target=p1|delayed=0",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
+    "type=stat_mod|target=p1|amount=-8|stat=spd",
+    "type=status|target=p1|status=frostbound",
+    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=action_start|actor=p2|target=e0|label=Event Horizon",
     "type=crest|unit=p2|event=varied_move|gained=0",
     "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=damage|actor=p2|target=e0|amount=64|ko=0|affinity=weak|pierced=0|move_name=Event Horizon",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p2|event=gambit_hit|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
-    "type=crest|unit=p2|event=weakness_hit|gained=10",
+    "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p2|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p2|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p2|amount=-4|stat=res",
-    "type=awakening_ready|unit=p2",
-    "type=action_start|actor=e0|target=p0|label=Toll",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=17|ko=0|affinity=|pierced=0|move_name=Toll",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=e0|event=hit_hexed_target|gained=0",
-    "type=action_start|actor=p0|target=e0|label=Strike",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Crest Flare",
     "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=damage|actor=p0|target=e0|amount=26|ko=0|affinity=weak|pierced=0|move_name=Strike",
+    "type=resonance|unit=p0|amount=0|source=move",
+    "type=damage|actor=p0|target=e0|amount=29|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=hit_hexed_target|gained=0",
     "type=crest|unit=p0|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e0|label=\u2026",
+    "type=hold|actor=e0",
     "type=action_start|actor=p1|target=e1|label=Lionfall Verdict",
-    "type=crest|unit=p1|event=low_hp_action|gained=0",
     "type=crest|unit=p1|event=varied_move|gained=0",
-    "type=damage|actor=p1|target=e1|amount=11|ko=0|affinity=|pierced=0|move_name=Lionfall Verdict",
+    "type=damage|actor=p1|target=e1|amount=10|ko=0|affinity=|pierced=0|move_name=Lionfall Verdict",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e1|event=damage_taken|gained=0",
     "type=recoil|target=p0|amount=4",
-    "type=action_start|actor=p2|label=Awaken",
-    "type=awaken|actor=p2|effect=hex_saturation",
-    "type=action_start|actor=p2|target=p0|label=Potion",
-    "type=heal|target=p0|amount=25",
-    "type=item_used|actor=p2|item_id=potion",
-    "type=action_start|actor=p0|target=p0|label=Potion",
-    "type=heal|target=p0|amount=25",
-    "type=item_used|actor=p0|item_id=potion",
-    "type=action_start|actor=p1|target=p0|label=Potion",
-    "type=fizzle|actor=p1",
-    "type=action_start|actor=e1|target=p0|label=Flicker",
-    "type=intercept|protector=p1|original_target=p0",
-    "type=crest|unit=p1|event=ally_protected|gained=12",
-    "type=damage|actor=e1|target=p1|amount=16|ko=0|affinity=weak|pierced=0|move_name=Flicker",
-    "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=10",
-    "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=e1|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
-    "type=action_start|actor=e0|target=p0|label=Requiem",
-    "type=windup|actor=e0|target=p0|move_name=Requiem",
     "type=action_start|actor=p2|label=Brace",
     "type=brace|actor=p2",
     "type=crest|unit=p2|event=braced|gained=0",
@@ -14357,25 +14367,22 @@
     "type=action_start|actor=p1|label=Brace",
     "type=brace|actor=p1",
     "type=crest|unit=p1|event=braced|gained=15",
-    "type=awakening_ready|unit=p1",
-    "type=action_start|actor=e1|target=p1|label=Chill",
+    "type=action_start|actor=e1|target=p1|label=Flicker",
     "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=damage|actor=e1|target=p1|amount=4|ko=0|affinity=weak|pierced=0|move_name=Chill",
+    "type=damage|actor=e1|target=p1|amount=7|ko=0|affinity=weak|pierced=0|move_name=Flicker",
     "type=riposte|unit=p1",
+    "type=resonance|unit=p1|amount=10|source=riposte",
     "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=10",
     "type=crest|unit=e1|event=magical_hit|gained=0",
     "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
     "type=crest|unit=e1|event=weakness_hit|gained=0",
     "type=stagger|target=p1|delayed=0",
-    "type=stat_mod|target=p1|amount=-8|stat=spd",
-    "type=status|target=p1|status=frostbound",
-    "type=crest|unit=e1|event=status_applied|gained=0",
     "type=action_start|actor=e0|target=p0|label=Requiem",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
     "type=crest|unit=e0|event=gambit_used|gained=0",
-    "type=damage|actor=e0|target=p0|amount=6|ko=0|affinity=|pierced=0|move_name=Requiem",
+    "type=damage|actor=e0|target=p0|amount=7|ko=0|affinity=|pierced=0|move_name=Requiem",
     "type=riposte|unit=p0",
     "type=resonance|unit=p0|amount=10|source=riposte",
     "type=crest|unit=e0|event=hit_landed|gained=0",
@@ -14384,43 +14391,84 @@
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=telegraph_braced|gained=8",
-    "type=damage|actor=e0|target=p1|amount=30|ko=1|affinity=weak|pierced=0|move_name=Requiem",
+    "type=damage|actor=e0|target=p1|amount=32|ko=0|affinity=weak|pierced=0|move_name=Requiem",
     "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=10",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
     "type=damage|actor=e0|target=p2|amount=5|ko=0|affinity=resist|pierced=0|move_name=Requiem",
     "type=riposte|unit=p2",
     "type=crest|unit=e0|event=hit_landed|gained=0",
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=telegraph_braced|gained=0",
-    "type=action_start|actor=p2|target=p1|label=Smelling Salts",
-    "type=revive|target=p1|amount=31",
-    "type=item_used|actor=p2|item_id=smelling_salts",
-    "type=action_start|actor=p0|target=p1|label=Smelling Salts",
-    "type=fizzle|actor=p0",
-    "type=action_start|actor=e1|target=p0|label=Flicker",
-    "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=damage|actor=e1|target=p0|amount=13|ko=0|affinity=|pierced=0|move_name=Flicker",
-    "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=5",
-    "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=action_start|actor=e0|target=p0|label=Dirge",
+    "type=action_start|actor=p2|target=p1|label=Potion",
+    "type=heal|target=p1|amount=25",
+    "type=item_used|actor=p2|item_id=potion",
+    "type=action_start|actor=p0|target=p1|label=Potion",
+    "type=heal|target=p1|amount=25",
+    "type=item_used|actor=p0|item_id=potion",
+    "type=action_start|actor=p1|target=p1|label=Potion",
+    "type=fizzle|actor=p1",
+    "type=action_start|actor=e0|target=p1|label=Dirge",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=14|ko=0|affinity=|pierced=0|move_name=Dirge",
+    "type=damage|actor=e0|target=p1|amount=14|ko=0|affinity=weak|pierced=0|move_name=Dirge",
+    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=2",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=status|target=p1|status=hexed",
+    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=awakening_ready|unit=p1",
+    "type=action_start|actor=e1|target=p2|label=Chill",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p2|amount=7|ko=0|affinity=resist|pierced=0|move_name=Chill",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p2|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=stat_mod|target=p2|amount=-8|stat=spd",
+    "type=status|target=p2|status=frostbound",
+    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=action_start|actor=e1|target=p1|label=Flicker",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p1|amount=17|ko=0|affinity=weak|pierced=0|move_name=Flicker",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=e1|event=hit_hexed_target|gained=0",
+    "type=crest|unit=e1|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=action_start|actor=p0|target=e0|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=6",
+    "type=crest|unit=p0|event=gambit_used|gained=6",
+    "type=damage|actor=p0|target=e0|amount=34|ko=0|affinity=weak|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=6",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Toll",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=18|ko=0|affinity=|pierced=0|move_name=Toll",
     "type=crest|unit=e0|event=hit_landed|gained=0",
     "type=crest|unit=p0|event=damage_taken|gained=5",
     "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=status|target=p0|status=hexed",
-    "type=crest|unit=e0|event=status_applied|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=action_start|actor=p2|target=e0|label=Hex",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=17|ko=0|affinity=weak|pierced=0|move_name=Hex",
+    "type=damage|actor=p2|target=e0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Hex",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
@@ -14430,46 +14478,83 @@
     "type=stat_mod|target=e0|amount=-10|stat=mag",
     "type=status|target=e0|status=hexed",
     "type=crest|unit=p2|event=status_applied|gained=15",
-    "type=action_start|actor=e1|target=p0|label=Chill",
-    "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=damage|actor=e1|target=p0|amount=10|ko=0|affinity=|pierced=0|move_name=Chill",
-    "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=5",
-    "type=crest|unit=e1|event=magical_hit|gained=0",
-    "type=crest|unit=e1|event=hit_hexed_target|gained=0",
-    "type=stat_mod|target=p0|amount=-8|stat=spd",
-    "type=status|target=p0|status=frostbound",
-    "type=crest|unit=e1|event=status_applied|gained=0",
-    "type=action_start|actor=p0|target=e0|label=Overflow",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=6",
-    "type=crest|unit=p0|event=gambit_used|gained=6",
-    "type=miss|actor=p0|target=e0|move_name=Overflow",
-    "type=action_start|actor=e0|target=p0|label=Toll",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=18|ko=0|affinity=|pierced=0|move_name=Toll",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p0|event=damage_taken|gained=5",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=e0|event=hit_hexed_target|gained=0",
+    "type=phase|unit=e0|name=Collapse",
     "type=action_start|actor=p1|label=Awaken",
     "type=awaken|actor=p1|effect=counter_stance",
     "type=action_start|actor=p1|target=e1|label=Avalanche",
     "type=crest|unit=p1|event=low_hp_action|gained=0",
     "type=crest|unit=p1|event=varied_move|gained=0",
     "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=damage|actor=p1|target=e1|amount=19|ko=0|affinity=|pierced=0|move_name=Avalanche",
+    "type=damage|actor=p1|target=e1|amount=16|ko=0|affinity=|pierced=0|move_name=Avalanche",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e1|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=action_start|actor=e0|target=p0|label=Final Verse",
+    "type=resonance_spent|unit=e0|amount=80",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=18|ko=0|affinity=|pierced=0|move_name=Final Verse",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p0|event=damage_taken|gained=5",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=damage|actor=e0|target=p1|amount=20|ko=0|affinity=weak|pierced=0|move_name=Final Verse",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_hexed_target|gained=0",
+    "type=crest|unit=e0|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=counter|actor=p1|target=e0|amount=6|ko=0",
+    "type=damage|actor=e0|target=p2|amount=12|ko=0|affinity=resist|pierced=0|move_name=Final Verse",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p2|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p0|target=e0|label=Crest Flare",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=6",
+    "type=resonance|unit=p0|amount=10|source=move",
+    "type=damage|actor=p0|target=e0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=crest|unit=p0|event=hit_landed|gained=6",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p0|event=weakness_hit|gained=10",
+    "type=stagger|target=e0|delayed=0",
+    "type=action_start|actor=e1|target=p1|label=Chill",
+    "type=crest|unit=e1|event=low_hp_action|gained=0",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p1|amount=11|ko=0|affinity=weak|pierced=0|move_name=Chill",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=crest|unit=e1|event=hit_hexed_target|gained=0",
+    "type=crest|unit=e1|event=weakness_hit|gained=0",
+    "type=stagger|target=p1|delayed=0",
+    "type=counter|actor=p1|target=e1|amount=3|ko=0",
+    "type=stat_mod|target=p1|amount=-8|stat=spd",
+    "type=status|target=p1|status=frostbound",
+    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=action_start|actor=p1|target=e0|label=Seawall Crash",
+    "type=crest|unit=p1|event=low_hp_action|gained=0",
+    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=crest|unit=p1|event=gambit_used|gained=0",
+    "type=damage|actor=p1|target=e0|amount=43|ko=0|affinity=weak|pierced=0|move_name=Seawall Crash",
+    "type=stagger|target=e0|delayed=0",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
+    "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
+    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
+    "type=crest|unit=p1|event=weakness_hit|gained=0",
+    "type=stagger|target=e0|delayed=0",
     "type=action_start|actor=p2|target=e0|label=Voidfire",
     "type=crest|unit=p2|event=varied_move|gained=0",
     "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=31|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=damage|actor=p2|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
     "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p2|event=gambit_hit|gained=0",
     "type=crest|unit=p2|event=magical_hit|gained=0",
     "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
@@ -14480,44 +14565,18 @@
     "type=action_start|actor=e1|target=p0|label=Flicker",
     "type=crest|unit=e1|event=low_hp_action|gained=0",
     "type=crest|unit=e1|event=varied_move|gained=0",
-    "type=intercept|protector=p1|original_target=p0",
-    "type=crest|unit=p1|event=ally_protected|gained=0",
-    "type=damage|actor=e1|target=p1|amount=15|ko=0|affinity=weak|pierced=0|move_name=Flicker",
+    "type=damage|actor=e1|target=p0|amount=14|ko=1|affinity=|pierced=0|move_name=Flicker",
     "type=crest|unit=e1|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=1",
     "type=crest|unit=e1|event=magical_hit|gained=0",
     "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=e1|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
-    "type=counter|actor=p1|target=e1|amount=4|ko=0",
-    "type=action_start|actor=e0|target=p0|label=Requiem",
-    "type=windup|actor=e0|target=p0|move_name=Requiem",
-    "type=action_start|actor=p0|target=e0|label=Strike",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=6",
-    "type=damage|actor=p0|target=e0|amount=19|ko=0|affinity=weak|pierced=0|move_name=Strike",
-    "type=crest|unit=p0|event=hit_landed|gained=6",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=1",
-    "type=phase|unit=e0|name=Collapse",
-    "type=action_start|actor=p1|target=e1|label=Seawall Crash",
-    "type=crest|unit=p1|event=low_hp_action|gained=0",
-    "type=crest|unit=p1|event=varied_move|gained=0",
-    "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=damage|actor=p1|target=e1|amount=24|ko=1|affinity=|pierced=0|move_name=Seawall Crash",
-    "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e1|event=damage_taken|gained=0",
-    "type=crest|unit=p1|event=gambit_hit|gained=0",
     "type=action_start|actor=p2|target=e0|label=Black Lightning",
     "type=resonance_spent|unit=p2|amount=40",
     "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=damage|actor=p2|target=e0|amount=27|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
-    "type=lifesteal|actor=p2|amount=4",
+    "type=damage|actor=p2|target=e0|amount=26|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
+    "type=lifesteal|actor=p2|amount=3",
     "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p2|event=magical_hit|gained=0",
     "type=crest|unit=p2|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=hit_hexed_target|gained=8",
@@ -14525,109 +14584,115 @@
     "type=stagger|target=e0|delayed=0",
     "type=status|target=e0|status=hexed",
     "type=crest|unit=p2|event=status_applied|gained=15",
-    "type=action_start|actor=e0|label=\u2026",
-    "type=hold|actor=e0",
-    "type=action_start|actor=p0|target=e0|label=Overflow",
-    "type=crest|unit=p0|event=low_hp_action|gained=0",
-    "type=crest|unit=p0|event=varied_move|gained=6",
-    "type=crest|unit=p0|event=gambit_used|gained=6",
-    "type=damage|actor=p0|target=e0|amount=36|ko=0|affinity=weak|pierced=0|move_name=Overflow",
-    "type=crest|unit=p0|event=hit_landed|gained=5",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=gambit_hit|gained=0",
-    "type=crest|unit=p0|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p0|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p0|amount=-4|stat=def",
-    "type=stat_mod|target=p0|amount=-4|stat=res",
-    "type=action_start|actor=p1|target=e0|label=Tidewall",
-    "type=crest|unit=p1|event=low_hp_action|gained=0",
-    "type=crest|unit=p1|event=varied_move|gained=0",
-    "type=damage|actor=p1|target=e0|amount=23|ko=0|affinity=weak|pierced=0|move_name=Tidewall",
-    "type=crest|unit=p1|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p1|event=hit_debuffed_target|gained=0",
-    "type=crest|unit=p1|event=hit_hexed_target|gained=0",
-    "type=crest|unit=p1|event=weakness_hit|gained=0",
-    "type=stagger|target=e0|delayed=0",
-    "type=stat_mod|target=p1|amount=8|stat=def",
-    "type=stat_mod|target=p1|amount=8|stat=res",
+    "type=retarget|actor=e0|target=p1",
+    "type=action_start|actor=e0|target=p1|label=Toll",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p1|amount=10|ko=1|affinity=resist|pierced=0|move_name=Toll",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p1|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
+    "type=action_start|actor=p2|target=p0|label=Smelling Salts",
+    "type=revive|target=p0|amount=28",
+    "type=item_used|actor=p2|item_id=smelling_salts",
+    "type=action_start|actor=e1|target=p2|label=Chill",
+    "type=crest|unit=e1|event=low_hp_action|gained=0",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p2|amount=7|ko=0|affinity=resist|pierced=0|move_name=Chill",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p2|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
+    "type=stat_mod|target=p2|amount=-8|stat=spd",
+    "type=status|target=p2|status=frostbound",
+    "type=crest|unit=e1|event=status_applied|gained=0",
+    "type=action_start|actor=e0|target=p2|label=Requiem",
+    "type=windup|actor=e0|target=p2|move_name=Requiem",
     "type=action_start|actor=p2|label=Brace",
     "type=brace|actor=p2",
     "type=crest|unit=p2|event=braced|gained=0",
     "type=action_start|actor=p0|label=Brace",
     "type=brace|actor=p0",
     "type=crest|unit=p0|event=braced|gained=0",
-    "type=action_start|actor=p1|label=Brace",
-    "type=brace|actor=p1",
-    "type=crest|unit=p1|event=braced|gained=15",
+    "type=action_start|actor=e1|target=p0|label=Flicker",
+    "type=crest|unit=e1|event=low_hp_action|gained=0",
+    "type=crest|unit=e1|event=varied_move|gained=0",
+    "type=damage|actor=e1|target=p0|amount=7|ko=0|affinity=|pierced=0|move_name=Flicker",
+    "type=riposte|unit=p0",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=crest|unit=e1|event=hit_debuffed_target|gained=0",
     "type=action_start|actor=e0|target=p0|label=Requiem",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
     "type=crest|unit=e0|event=gambit_used|gained=0",
-    "type=damage|actor=e0|target=p0|amount=7|ko=1|affinity=|pierced=0|move_name=Requiem",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=damage|actor=e0|target=p0|amount=6|ko=0|affinity=|pierced=0|move_name=Requiem",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
     "type=crest|unit=p0|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p0|event=telegraph_braced|gained=0",
-    "type=damage|actor=e0|target=p1|amount=6|ko=0|affinity=weak|pierced=0|move_name=Requiem",
-    "type=riposte|unit=p1",
-    "type=resonance|unit=p1|amount=10|source=riposte",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
-    "type=crest|unit=p1|event=damage_taken|gained=10",
-    "type=crest|unit=e0|event=gambit_hit|gained=0",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=p1|event=telegraph_braced|gained=8",
-    "type=crest|unit=e0|event=weakness_hit|gained=0",
-    "type=stagger|target=p1|delayed=0",
     "type=damage|actor=e0|target=p2|amount=4|ko=0|affinity=resist|pierced=0|move_name=Requiem",
     "type=riposte|unit=p2",
     "type=resonance|unit=p2|amount=10|source=riposte",
-    "type=crest|unit=e0|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=gambit_hit|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=crest|unit=p2|event=telegraph_braced|gained=8",
+    "type=action_start|actor=e1|target=p0|label=Flicker",
+    "type=crest|unit=e1|event=low_hp_action|gained=0",
+    "type=damage|actor=e1|target=p0|amount=13|ko=0|affinity=|pierced=0|move_name=Flicker",
+    "type=crest|unit=e1|event=hit_landed|gained=0",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e1|event=magical_hit|gained=0",
+    "type=action_start|actor=p0|target=e1|label=Overflow",
+    "type=crest|unit=p0|event=low_hp_action|gained=0",
+    "type=crest|unit=p0|event=varied_move|gained=0",
+    "type=crest|unit=p0|event=gambit_used|gained=0",
+    "type=damage|actor=p0|target=e1|amount=28|ko=1|affinity=resist|pierced=0|move_name=Overflow",
+    "type=crest|unit=p0|event=hit_landed|gained=0",
+    "type=crest|unit=e1|event=damage_taken|gained=0",
+    "type=crest|unit=p0|event=gambit_hit|gained=0",
+    "type=stat_mod|target=p0|amount=-4|stat=def",
+    "type=stat_mod|target=p0|amount=-4|stat=res",
+    "type=action_start|actor=e0|target=p0|label=Toll",
+    "type=crest|unit=e0|event=low_hp_action|gained=0",
+    "type=crest|unit=e0|event=varied_move|gained=0",
+    "type=damage|actor=e0|target=p0|amount=17|ko=1|affinity=|pierced=0|move_name=Toll",
+    "type=crest|unit=e0|event=hit_landed|gained=6",
+    "type=crest|unit=p0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=magical_hit|gained=0",
+    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
     "type=action_start|actor=p2|target=e0|label=Black Lightning",
     "type=resonance_spent|unit=p2|amount=40",
-    "type=damage|actor=p2|target=e0|amount=36|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
+    "type=damage|actor=p2|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
     "type=lifesteal|actor=p2|amount=5",
     "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p2|event=magical_hit|gained=0",
     "type=crest|unit=p2|event=hit_hexed_target|gained=8",
     "type=crest|unit=p2|event=weakness_hit|gained=10",
     "type=stagger|target=e0|delayed=0",
     "type=status|target=e0|status=hexed",
     "type=crest|unit=p2|event=status_applied|gained=15",
-    "type=action_start|actor=e0|target=p1|label=Final Verse",
+    "type=action_start|actor=e0|target=p2|label=Final Verse",
     "type=resonance_spent|unit=e0|amount=80",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p1|amount=20|ko=1|affinity=weak|pierced=0|move_name=Final Verse",
-    "type=crest|unit=e0|event=hit_landed|gained=6",
-    "type=crest|unit=p1|event=damage_taken|gained=10",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=damage|actor=e0|target=p2|amount=13|ko=0|affinity=resist|pierced=0|move_name=Final Verse",
+    "type=damage|actor=e0|target=p2|amount=14|ko=0|affinity=resist|pierced=0|move_name=Final Verse",
     "type=crest|unit=e0|event=hit_landed|gained=6",
     "type=crest|unit=p2|event=damage_taken|gained=0",
     "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=action_start|actor=e0|target=p2|label=Toll",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p2|amount=16|ko=0|affinity=|pierced=0|move_name=Toll",
-    "type=crest|unit=e0|event=hit_landed|gained=6",
-    "type=crest|unit=p2|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
     "type=action_start|actor=p2|target=e0|label=Voidfire",
     "type=crest|unit=p2|event=varied_move|gained=0",
     "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=35|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=damage|actor=p2|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Voidfire",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p2|event=gambit_hit|gained=0",
@@ -14669,34 +14734,14 @@
     "type=crest|unit=p2|event=telegraph_braced|gained=8",
     "type=action_start|actor=p2|target=e0|label=Black Lightning",
     "type=resonance_spent|unit=p2|amount=40",
-    "type=damage|actor=p2|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Black Lightning",
-    "type=lifesteal|actor=p2|amount=4",
+    "type=damage|actor=p2|target=e0|amount=34|ko=1|affinity=weak|pierced=0|move_name=Black Lightning",
+    "type=lifesteal|actor=p2|amount=5",
     "type=crest|unit=p2|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p2|event=magical_hit|gained=0",
     "type=crest|unit=p2|event=hit_hexed_target|gained=8",
-    "type=crest|unit=p2|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
     "type=status|target=e0|status=hexed",
-    "type=crest|unit=p2|event=status_applied|gained=15",
-    "type=action_start|actor=e0|target=p2|label=Toll",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p2|amount=18|ko=0|affinity=|pierced=0|move_name=Toll",
-    "type=crest|unit=e0|event=hit_landed|gained=6",
-    "type=crest|unit=p2|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=magical_hit|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=action_start|actor=p2|target=e0|label=Voidfire",
-    "type=crest|unit=p2|event=varied_move|gained=0",
-    "type=crest|unit=p2|event=gambit_used|gained=0",
-    "type=damage|actor=p2|target=e0|amount=32|ko=1|affinity=weak|pierced=0|move_name=Voidfire",
-    "type=crest|unit=p2|event=hit_landed|gained=0",
-    "type=crest|unit=e0|event=damage_taken|gained=5",
-    "type=crest|unit=p2|event=gambit_hit|gained=0",
-    "type=crest|unit=p2|event=magical_hit|gained=0",
-    "type=crest|unit=p2|event=hit_hexed_target|gained=8",
-    "type=stat_mod|target=p2|amount=-4|stat=res"
+    "type=crest|unit=p2|event=status_applied|gained=15"
    ],
    "outcome": "victory",
    "players": [
@@ -14750,7 +14795,7 @@
      "sprite_key": "hale"
     }
    ],
-   "rounds": 21
+   "rounds": 20
   },
   {
    "commands": [
@@ -14915,8 +14960,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -14938,8 +14991,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -14961,8 +15022,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -15274,8 +15343,14 @@
        "resist": [
         "edge"
        ],
+       "resist_elements": [
+        "dark"
+       ],
        "weak": [
         "impact"
+       ],
+       "weak_elements": [
+        "thunder"
        ]
       },
       "ai_profile": "defensive",
@@ -15300,8 +15375,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -15494,7 +15577,14 @@
     [
      {
       "kind": "move",
-      "move": "avalanche",
+      "move": "shield_bash",
+      "target": "e0"
+     }
+    ],
+    [
+     {
+      "kind": "move",
+      "move": "shield_bash",
       "target": "e0"
      }
     ],
@@ -15595,7 +15685,13 @@
     2214401,
     12003007,
     16403809,
-    1482553
+    1482553,
+    16034838,
+    10408839,
+    7405609,
+    1409237,
+    8024415,
+    2293561
    ],
    "encounter": {
     "battlefield_effect": {},
@@ -15605,8 +15701,14 @@
        "resist": [
         "impact"
        ],
+       "resist_elements": [
+        "earth"
+       ],
        "weak": [
         "arcane"
+       ],
+       "weak_elements": [
+        "fire"
        ]
       },
       "ai_profile": "aggressive",
@@ -15627,8 +15729,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -15745,7 +15855,7 @@
     "type=action_start|actor=p1|target=e0|label=Avalanche",
     "type=crest|unit=p1|event=varied_move|gained=0",
     "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=damage|actor=p1|target=e0|amount=10|ko=0|affinity=resist|pierced=0|move_name=Avalanche",
+    "type=damage|actor=p1|target=e0|amount=9|ko=0|affinity=resist|pierced=0|move_name=Avalanche",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=gambit_hit|gained=0",
@@ -15776,13 +15886,11 @@
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=magical_hit|gained=0",
-    "type=action_start|actor=p1|target=e0|label=Avalanche",
-    "type=crest|unit=p1|event=varied_move|gained=0",
-    "type=crest|unit=p1|event=gambit_used|gained=0",
-    "type=damage|actor=p1|target=e0|amount=12|ko=0|affinity=resist|pierced=0|move_name=Avalanche",
+    "type=action_start|actor=p1|target=e0|label=Shield Bash",
+    "type=damage|actor=p1|target=e0|amount=8|ko=0|affinity=resist|pierced=0|move_name=Shield Bash",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p1|event=gambit_hit|gained=0",
+    "type=crest|unit=p1|event=magical_hit|gained=0",
     "type=action_start|actor=e0|target=p1|label=Grind",
     "type=crest|unit=e0|event=low_hp_action|gained=0",
     "type=crest|unit=e0|event=varied_move|gained=0",
@@ -15801,12 +15909,17 @@
     "type=crest|unit=e0|event=hit_landed|gained=0",
     "type=crest|unit=p1|event=damage_taken|gained=10",
     "type=action_start|actor=p1|target=e0|label=Shield Bash",
-    "type=crest|unit=p1|event=varied_move|gained=0",
+    "type=damage|actor=p1|target=e0|amount=7|ko=0|affinity=resist|pierced=0|move_name=Shield Bash",
+    "type=crest|unit=p1|event=hit_landed|gained=0",
+    "type=crest|unit=e0|event=damage_taken|gained=0",
+    "type=crest|unit=p1|event=magical_hit|gained=0",
+    "type=dot|target=p1|amount=4|ko=0|status=poison",
+    "type=action_start|actor=p1|target=e0|label=Shield Bash",
     "type=damage|actor=p1|target=e0|amount=7|ko=1|affinity=resist|pierced=0|move_name=Shield Bash",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=magical_hit|gained=0",
-    "type=dot|target=p1|amount=4|ko=0|status=poison"
+    "type=dot|target=p1|amount=6|ko=0|status=poison"
    ],
    "outcome": "victory",
    "players": [
@@ -15846,7 +15959,7 @@
      "sprite_key": "elara"
     }
    ],
-   "rounds": 6
+   "rounds": 7
   },
   {
    "commands": [
@@ -15891,7 +16004,7 @@
     [
      {
       "kind": "move",
-      "move": "voidfire",
+      "move": "flame",
       "target": "e0"
      },
      {
@@ -15986,8 +16099,14 @@
        "resist": [
         "impact"
        ],
+       "resist_elements": [
+        "earth"
+       ],
        "weak": [
         "arcane"
+       ],
+       "weak_elements": [
+        "fire"
        ]
       },
       "ai_profile": "aggressive",
@@ -16008,8 +16127,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -16031,8 +16158,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -16091,8 +16226,8 @@
     "type=action_start|actor=p1|label=Awaken",
     "type=awaken|actor=p1|effect=perfect_edge",
     "type=action_start|actor=p1|target=e1|label=Siphon Edge",
-    "type=damage|actor=p1|target=e1|amount=50|ko=1|affinity=weak|pierced=0|move_name=Siphon Edge",
-    "type=lifesteal|actor=p1|amount=45",
+    "type=damage|actor=p1|target=e1|amount=43|ko=1|affinity=weak|pierced=0|move_name=Siphon Edge",
+    "type=lifesteal|actor=p1|amount=38",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e1|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=hit_hexed_target|gained=0",
@@ -16188,16 +16323,13 @@
     "type=crest|unit=p1|event=hit_landed|gained=5",
     "type=crest|unit=e2|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=gambit_hit|gained=20",
-    "type=action_start|actor=p0|target=e0|label=Voidfire",
+    "type=action_start|actor=p0|target=e0|label=Flame",
     "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=crest|unit=p0|event=gambit_used|gained=0",
-    "type=damage|actor=p0|target=e0|amount=32|ko=1|affinity=weak|pierced=0|move_name=Voidfire",
+    "type=damage|actor=p0|target=e0|amount=24|ko=1|affinity=weak|pierced=0|move_name=Flame",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=0",
-    "type=crest|unit=p0|event=gambit_hit|gained=0",
     "type=crest|unit=p0|event=magical_hit|gained=0",
-    "type=crest|unit=p0|event=hit_hexed_target|gained=8",
-    "type=stat_mod|target=p0|amount=-4|stat=res"
+    "type=crest|unit=p0|event=hit_hexed_target|gained=8"
    ],
    "outcome": "victory",
    "players": [
@@ -16343,8 +16475,14 @@
        "resist": [
         "impact"
        ],
+       "resist_elements": [
+        "earth"
+       ],
        "weak": [
         "arcane"
+       ],
+       "weak_elements": [
+        "fire"
        ]
       },
       "ai_profile": "aggressive",
@@ -16365,8 +16503,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -16388,8 +16534,16 @@
        "resist": [
         "arcane"
        ],
+       "resist_elements": [
+        "ice",
+        "dark"
+       ],
        "weak": [
         "edge"
+       ],
+       "weak_elements": [
+        "light",
+        "fire"
        ]
       },
       "ai_profile": "disruptive",
@@ -16422,8 +16576,8 @@
     "type=action_start|actor=p1|label=Awaken",
     "type=awaken|actor=p1|effect=perfect_edge",
     "type=action_start|actor=p1|target=e1|label=Siphon Edge",
-    "type=damage|actor=p1|target=e1|amount=45|ko=0|affinity=weak|pierced=0|move_name=Siphon Edge",
-    "type=lifesteal|actor=p1|amount=40",
+    "type=damage|actor=p1|target=e1|amount=38|ko=0|affinity=weak|pierced=0|move_name=Siphon Edge",
+    "type=lifesteal|actor=p1|amount=34",
     "type=crest|unit=p1|event=hit_landed|gained=0",
     "type=crest|unit=e1|event=damage_taken|gained=0",
     "type=crest|unit=p1|event=weakness_hit|gained=0",
@@ -17318,8 +17472,14 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [
+          "dark"
+         ],
          "weak": [
           "edge"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "ai_profile": "boss",
@@ -17347,8 +17507,15 @@
          "resist": [
           "edge"
          ],
+         "resist_elements": [
+          "dark",
+          "light"
+         ],
          "weak": [
           "arcane"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "banner": "IT REJECTS YOU",
@@ -17390,8 +17557,13 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [],
          "weak": [
           "impact"
+         ],
+         "weak_elements": [
+          "light",
+          "fire"
          ]
         },
         "banner": "IT WILL NOT STAY DEAD",
@@ -18046,9 +18218,7 @@
     13598508,
     5159306,
     11759262,
-    13860592,
-    5318460,
-    11488559
+    13860592
    ],
    "encounter": {
     "battlefield_effect": {},
@@ -18063,8 +18233,14 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [
+          "dark"
+         ],
          "weak": [
           "edge"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "ai_profile": "boss",
@@ -18092,8 +18268,15 @@
          "resist": [
           "edge"
          ],
+         "resist_elements": [
+          "dark",
+          "light"
+         ],
          "weak": [
           "arcane"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "banner": "IT REJECTS YOU",
@@ -18135,8 +18318,13 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [],
          "weak": [
           "impact"
+         ],
+         "weak_elements": [
+          "light",
+          "fire"
          ]
         },
         "banner": "IT WILL NOT STAY DEAD",
@@ -18379,7 +18567,7 @@
     "type=action_start|actor=p0|target=e0|label=Fireball",
     "type=resonance_spent|unit=p0|amount=40",
     "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=damage|actor=p0|target=e0|amount=33|ko=0|affinity=weak|pierced=0|move_name=Fireball",
+    "type=damage|actor=p0|target=e0|amount=39|ko=0|affinity=weak|pierced=0|move_name=Fireball",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p0|event=magical_hit|gained=0",
@@ -18418,8 +18606,8 @@
     "type=crest|unit=p0|event=weakness_hit|gained=0",
     "type=stagger|target=e0|delayed=0",
     "type=stat_mod|target=p0|amount=-4|stat=res",
-    "type=dot|target=e0|amount=5|ko=0|status=scorched",
     "type=phase|unit=e0|name=Forsaken",
+    "type=dot|target=e0|amount=5|ko=0|status=scorched",
     "type=action_start|actor=p0|target=p0|label=Potion",
     "type=heal|target=p0|amount=25",
     "type=item_used|actor=p0|item_id=potion",
@@ -18477,6 +18665,7 @@
     "type=crest|unit=p0|event=low_hp_action|gained=0",
     "type=crest|unit=p0|event=gambit_used|gained=0",
     "type=damage|actor=p0|target=e0|amount=42|ko=0|affinity=weak|pierced=0|move_name=Overload",
+    "type=survive_lethal|unit=e0|name=Unnatural Persistence",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p0|event=gambit_hit|gained=0",
@@ -18517,23 +18706,12 @@
     "type=action_start|actor=p0|target=e0|label=Fireball",
     "type=resonance_spent|unit=p0|amount=40",
     "type=crest|unit=p0|event=varied_move|gained=0",
-    "type=damage|actor=p0|target=e0|amount=40|ko=0|affinity=weak|pierced=0|move_name=Fireball",
-    "type=survive_lethal|unit=e0|name=Unnatural Persistence",
+    "type=damage|actor=p0|target=e0|amount=47|ko=1|affinity=weak|pierced=0|move_name=Fireball",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p0|event=magical_hit|gained=8",
-    "type=crest|unit=p0|event=weakness_hit|gained=10",
-    "type=stagger|target=e0|delayed=0",
     "type=status|target=e0|status=scorched",
-    "type=crest|unit=p0|event=status_applied|gained=0",
-    "type=action_start|actor=e0|target=p0|label=Dead Grasp",
-    "type=crest|unit=e0|event=low_hp_action|gained=0",
-    "type=crest|unit=e0|event=varied_move|gained=0",
-    "type=damage|actor=e0|target=p0|amount=15|ko=0|affinity=|pierced=0|move_name=Dead Grasp",
-    "type=crest|unit=e0|event=hit_landed|gained=6",
-    "type=crest|unit=p0|event=damage_taken|gained=0",
-    "type=crest|unit=e0|event=hit_debuffed_target|gained=0",
-    "type=dot|target=e0|amount=5|ko=1|status=scorched"
+    "type=crest|unit=p0|event=status_applied|gained=0"
    ],
    "outcome": "victory",
    "players": [
@@ -18818,8 +18996,14 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [
+          "dark"
+         ],
          "weak": [
           "edge"
+         ],
+         "weak_elements": [
+          "light"
          ]
         },
         "ai_profile": "boss",
@@ -18847,8 +19031,15 @@
          "resist": [
           "edge"
          ],
+         "resist_elements": [
+          "dark",
+          "light"
+         ],
          "weak": [
           "arcane"
+         ],
+         "weak_elements": [
+          "fire"
          ]
         },
         "banner": "IT REJECTS YOU",
@@ -18890,8 +19081,13 @@
        {
         "affinity": {
          "resist": [],
+         "resist_elements": [],
          "weak": [
           "impact"
+         ],
+         "weak_elements": [
+          "light",
+          "fire"
          ]
         },
         "banner": "IT WILL NOT STAY DEAD",
@@ -19219,7 +19415,7 @@
     "type=crest|unit=p0|event=low_hp_action|gained=0",
     "type=crest|unit=p0|event=varied_move|gained=0",
     "type=resonance|unit=p0|amount=0|source=move",
-    "type=damage|actor=p0|target=e0|amount=20|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
+    "type=damage|actor=p0|target=e0|amount=17|ko=0|affinity=weak|pierced=0|move_name=Crest Flare",
     "type=crest|unit=p0|event=hit_landed|gained=0",
     "type=crest|unit=e0|event=damage_taken|gained=5",
     "type=crest|unit=p0|event=weakness_hit|gained=0",

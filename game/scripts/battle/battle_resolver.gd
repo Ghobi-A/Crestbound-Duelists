@@ -78,9 +78,15 @@ func projected_order(units: Array) -> Array:
 
 # ── Damage estimation (UI preview + AI) ──────────────────────────────
 
+func offence_ratio(attacker: BattleUnit, defender: BattleUnit, kind: String, ignore := false) -> float:
+	var atk := float(attacker.stat("atk" if kind == "physical" else "mag"))
+	return 2.0 * atk / maxf(1.0, atk + defence_value(defender, "def" if kind == "physical" else "res", ignore))
+
+
 func resolve_move_type(move: Dictionary, attacker: BattleUnit, defender: BattleUnit) -> String:
+	## physical or magical; adaptive and hybrid moves resolve to the stronger side.
 	var move_type: String = move.get("move_type", "physical")
-	if move_type != "adaptive":
+	if move_type != "adaptive" and move_type != "hybrid":
 		return move_type
 	var phys := 2.0 * attacker.stat("atk") / maxf(1.0, attacker.stat("atk") + defence_value(defender, "def"))
 	var mag := 2.0 * attacker.stat("mag") / maxf(1.0, attacker.stat("mag") + defence_value(defender, "res"))
@@ -111,15 +117,35 @@ func pierces_brace(attacker: BattleUnit, defender: BattleUnit, move: Dictionary)
 
 
 func affinity_of(defender: BattleUnit, move: Dictionary) -> String:
-	## "weak", "resist" or "" for this move against this defender.
+	## "weak", "resist" or "" for this move against this defender: its
+	## property or its element (either weakness counts). Mirrors Python.
 	var prop := str(move.get("property", ""))
-	if prop == "":
+	var element := str(move.get("element", ""))
+	if prop == "" and element == "":
 		return ""
-	if defender.has_status("exposed") or defender.affinity.get("weak", []).has(prop):
+	if defender.has_status("exposed") or defender.affinity.get("weak", []).has(prop) \
+			or (element != "" and defender.affinity.get("weak_elements", []).has(element)):
 		return "weak"
-	if defender.affinity.get("resist", []).has(prop):
+	if defender.affinity.get("resist", []).has(prop) or (element != "" and defender.affinity.get("resist_elements", []).has(element)):
 		return "resist"
 	return ""
+
+
+func affinity_factor(defender: BattleUnit, move: Dictionary) -> float:
+	## Property and element multipliers combined, kept within the soft bounds.
+	var prop := str(move.get("property", ""))
+	var ignore := bool(move.get("ignore_resist", false))
+	var factor := 1.0
+	if prop != "" and (defender.has_status("exposed") or defender.affinity.get("weak", []).has(prop)):
+		factor *= cfg("weakness_multiplier")
+	elif defender.affinity.get("resist", []).has(prop) and not ignore:
+		factor *= cfg("resist_multiplier")
+	var element := str(move.get("element", ""))
+	if element != "" and defender.affinity.get("weak_elements", []).has(element):
+		factor *= cfg("element_weak_multiplier")
+	elif element != "" and defender.affinity.get("resist_elements", []).has(element) and not ignore:
+		factor *= cfg("element_resist_multiplier")
+	return minf(cfg("affinity_cap"), maxf(cfg("affinity_floor"), factor))
 
 
 func kit_bonus(attacker: BattleUnit, defender: BattleUnit, move: Dictionary) -> float:
@@ -181,11 +207,7 @@ func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictio
 			multiplier += float(bonus.get("amount", 0.0))
 	multiplier += kit_bonus(attacker, defender, move)
 	# Affinity: weaknesses bite, resistances blunt.
-	var affinity := affinity_of(defender, move)
-	if affinity == "weak":
-		multiplier *= cfg("weakness_multiplier")
-	elif affinity == "resist" and not bool(move.get("ignore_resist", false)):
-		multiplier *= cfg("resist_multiplier")
+	multiplier *= affinity_factor(defender, move)
 	# Grave Stag: hexed attackers strike weakly at its bearer's side.
 	if attacker.has_status("hexed"):
 		for unit in runtime.living(defender.team):
@@ -197,10 +219,15 @@ func damage_multipliers(attacker: BattleUnit, defender: BattleUnit, move: Dictio
 
 func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, previous_move_id: String = "", release := false) -> float:
 	var resolved := resolve_move_type(move, attacker, defender)
-	var atk := float(attacker.stat("atk" if resolved == "physical" else "mag"))
 	var ignore := _move_breaks_brace(move) or pierces_brace(attacker, defender, move)
-	var def_value := defence_value(defender, "def" if resolved == "physical" else "res", ignore)
-	var ratio := 2.0 * atk / maxf(1.0, atk + def_value)
+	var ratio := 0.0
+	if str(move.get("move_type", "")) == "hybrid":
+		var phys := offence_ratio(attacker, defender, "physical", ignore)
+		var arc := offence_ratio(attacker, defender, "magical", ignore)
+		var major := cfg("hybrid_major")
+		ratio = major * maxf(phys, arc) + (1.0 - major) * minf(phys, arc)
+	else:
+		ratio = offence_ratio(attacker, defender, resolved, ignore)
 	var base := float(move.get("power", 0)) * ratio * damage_multipliers(attacker, defender, move, previous_move_id)
 	if defender.is_braced() and not ignore:
 		base *= brace_damage_taken(defender)
