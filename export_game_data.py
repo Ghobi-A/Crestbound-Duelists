@@ -35,6 +35,7 @@ from loaders import (
     load_entities,
     load_equipment,
     load_passives,
+    load_progression,
     load_items,
     load_starting_inventory,
     load_quick_battle_inventory,
@@ -70,6 +71,7 @@ DATASETS: dict[str, Callable[[], dict[str, Any]]] = {
     "passives": load_passives,
     "cast": load_cast,
     "quests": load_quests,
+    "progression": load_progression,
 }
 
 

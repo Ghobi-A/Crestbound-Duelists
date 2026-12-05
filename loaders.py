@@ -739,6 +739,9 @@ def _encounters() -> dict[str, dict]:
             or not isinstance(elsewhere.get("flags", []), list)
         ):
             raise DataValidationError(f"{where}: defeat_return needs location/spawn strings and a flags list.")
+        level = record.get("level", 1)
+        if not isinstance(level, int) or isinstance(level, bool) or not 1 <= level <= load_progression()["max_level"]:
+            raise DataValidationError(f"{where}: level must be an integer from 1 to progression max_level.")
         start = record.get("start_resonance", 0)
         if not isinstance(start, int) or not 0 <= start <= 100:
             raise DataValidationError(f"{where}: start_resonance must be an integer in [0, 100].")
@@ -752,11 +755,13 @@ def _encounters() -> dict[str, dict]:
 
 
 def validate_reward(where: str, reward: Any) -> None:
-    """Rewards: {crowns, items: {id: count}, equipment: [ids], unlocks: [move ids], flags, once, recover}."""
+    """Rewards: {crowns, xp, items: {id: count}, equipment: [ids], unlocks: [move ids], flags, once, recover}."""
     if not isinstance(reward, dict):
         raise DataValidationError(f"{where}: rewards must be a mapping.")
     if not isinstance(reward.get("crowns", 0), int) or reward.get("crowns", 0) < 0:
         raise DataValidationError(f"{where}: reward crowns must be a non-negative integer.")
+    if not isinstance(reward.get("xp", 0), int) or reward.get("xp", 0) < 0:
+        raise DataValidationError(f"{where}: reward xp must be a non-negative integer.")
     for item_id, count in (reward.get("items") or {}).items():
         if item_id not in _items() or not isinstance(count, int) or count < 1:
             raise DataValidationError(f"{where}: reward item '{item_id}' must exist with a positive count.")
@@ -797,6 +802,9 @@ def validate_build(where: str, build: dict) -> None:
     for stat_name, scale in (build.get("stat_scale") or {}).items():
         if stat_name not in STAT_KEYS or not isinstance(scale, (int, float)) or scale <= 0:
             raise DataValidationError(f"{where}: stat_scale entries must be positive numbers for {STAT_KEYS}.")
+    level = build.get("level", 1)
+    if not isinstance(level, int) or isinstance(level, bool) or level < 1:
+        raise DataValidationError(f"{where}: level must be a positive integer.")
     validate_affinity(where, build.get("affinity"))
     for phase in build.get("phases", []) or []:
         validate_affinity(where + " phase", phase.get("affinity"))
@@ -947,6 +955,56 @@ def _passives() -> dict[str, dict]:
                 if mod.get("stat") not in STAT_KEYS or not isinstance(mod.get("amount"), int):
                     raise DataValidationError(f"{where}: stat_mods need a stat from {STAT_KEYS} and an integer amount.")
     return records
+
+
+_GROWTH_STATS = ("hp", "atk", "mag", "def", "res", "spd")
+
+
+def load_progression() -> dict:
+    """Character level and class mastery (progression.yaml), validated."""
+    raw = _read_yaml("progression.yaml")
+    where = "progression.yaml"
+    if not isinstance(raw, dict):
+        raise DataValidationError(f"{where}: expected a mapping.")
+    max_level = raw.get("max_level")
+    curve = raw.get("xp_to_level")
+    if not isinstance(max_level, int) or max_level < 2:
+        raise DataValidationError(f"{where}: max_level must be an integer >= 2.")
+    if (not isinstance(curve, list) or len(curve) != max_level - 1
+            or any(not isinstance(x, int) or x < 1 for x in curve) or curve != sorted(set(curve))):
+        raise DataValidationError(f"{where}: xp_to_level needs {max_level - 1} rising positive integers.")
+    growth_rate = raw.get("enemy_growth")
+    if not isinstance(growth_rate, (int, float)) or not 0 <= growth_rate < 1:
+        raise DataValidationError(f"{where}: enemy_growth must be a number in [0, 1).")
+    classes = _classes()
+    growth = raw.get("growth")
+    if not isinstance(growth, dict) or set(growth) != set(classes) | {"unbonded"}:
+        raise DataValidationError(f"{where}: growth must list every class plus 'unbonded'.")
+    for class_id, stats in growth.items():
+        if not isinstance(stats, dict) or set(stats) != set(_GROWTH_STATS) or any(
+                not isinstance(v, int) or v < 0 for v in stats.values()):
+            raise DataValidationError(f"{where}: growth '{class_id}' needs non-negative integers for {_GROWTH_STATS}.")
+    mastery = raw.get("mastery")
+    if not isinstance(mastery, dict):
+        raise DataValidationError(f"{where}: mastery must be a mapping.")
+    ranks = mastery.get("rank_xp")
+    if (not isinstance(ranks, list) or not ranks or ranks[0] != 0
+            or any(not isinstance(x, int) for x in ranks) or ranks != sorted(set(ranks))):
+        raise DataValidationError(f"{where}: mastery.rank_xp must rise from 0.")
+    moves = _moves()
+    mastery_moves = mastery.get("moves")
+    if not isinstance(mastery_moves, dict) or set(mastery_moves) != set(classes):
+        raise DataValidationError(f"{where}: mastery.moves must list every class.")
+    for class_id, move_ids in mastery_moves.items():
+        if not isinstance(move_ids, list) or len(move_ids) != len(ranks):
+            raise DataValidationError(f"{where}: mastery.moves '{class_id}' needs one move per rank.")
+        for move_id in move_ids:
+            move = moves.get(move_id)
+            if move is None or move.get("class_id") != class_id or "awakened" in move.get("tags", []):
+                raise DataValidationError(f"{where}: mastery move '{move_id}' must be a {class_id} move (not Awakened).")
+            if move_id in classes[class_id]["move_ids"]:
+                raise DataValidationError(f"{where}: mastery move '{move_id}' is already in the {class_id} kit.")
+    return copy.deepcopy(raw)
 
 
 def load_passives() -> dict[str, dict]:

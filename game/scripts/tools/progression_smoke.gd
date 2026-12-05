@@ -1,7 +1,8 @@
 extends Node
 ## Progression, rewards and saves through the real autoloads: the story
 ## roster, cast builds, loadouts, charms, move unlocks, quests derived
-## from flags, one-time rewards, saves v3 (round trip and v2 migration),
+## from flags, one-time rewards, saves v4 (round trip, v2 and v3 migration),
+## levels and class mastery,
 ## Quick Battle never saving, retry snapshots, battle results by member
 ## id, encounter parties from data, and the Item command in battle.
 
@@ -23,6 +24,7 @@ func _ready() -> void:
 	check_battle_bookkeeping()
 	check_item_command()
 	check_debug_tools()
+	check_levels_and_mastery()
 	print("PROGRESSION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -179,3 +181,46 @@ func check_debug_tools() -> void:
 	check(not GameState.has_flag("class_stabilised"), "debug class swap leaves story flags alone")
 	GameState.start_quick_battle("mage")
 	check(int(GameState.inventory.get("potion", 0)) == 5 and int(GameState.inventory.get("hi_potion", 0)) == 1, "Quick Battle hands out 5 Potions and a Hi-Potion")
+
+
+func check_levels_and_mastery() -> void:
+	GameState.start_story()
+	var kai := GameState.member("kai")
+	var hp_1 := GameState.member_max_hp(kai)
+	var curve: Array = GameState.progression().get("xp_to_level", [])
+	var lines := GameState.apply_rewards({"xp": int(curve[0])})
+	check(GameState.level == 2 and lines.any(func(l): return str(l).begins_with("Level up")), "XP rewards raise Kai's level")
+	var growth: Dictionary = GameState.progression().growth.unbonded
+	check(GameState.member_max_hp(kai) == hp_1 + int(growth.hp), "an Unbonded level adds the unbonded growth")
+	check(int(GameState.member_build(kai).get("level", 0)) == 2, "Kai's battle build carries his level")
+	var encounter := GameData.get_encounter("court_protect_joey")
+	var builds := GameState.encounter_party(encounter)
+	var joey: Dictionary = builds.filter(func(b): return str(b.get("id", "")) == "joey")[0]
+	check(int(joey.get("level", 0)) == int(encounter.get("level", 1)), "companions fight at the encounter level")
+	# Mastery: taking a class teaches rank 1; class XP teaches the rest.
+	GameState.stabilise_class("warrior")
+	var moves := GameState.mastery_moves("warrior")
+	check(kai.unlocked_moves.has(moves[0]) and not kai.unlocked_moves.has(moves[1]), "a new class starts at mastery rank 1")
+	var ranks: Array = GameState.progression().mastery.rank_xp
+	lines = GameState.gain_xp(int(ranks[1]))
+	check(GameState.mastery_rank("warrior") == 2 and kai.unlocked_moves.has(moves[1]), "class XP raises mastery and teaches its move")
+	check(lines.any(func(l): return str(l).begins_with("Mastery rank 2")), "mastery rank-ups are announced")
+	GameState.debug_max_mastery()
+	check(moves.all(func(m): return kai.unlocked_moves.has(m)), "debug max mastery teaches every move")
+	var level_before := GameState.level
+	GameState.debug_level_up()
+	check(GameState.level == level_before + 1, "debug +1 level")
+	# Round trip, then a v3 save (no levels) earns the XP of fights it won.
+	GameState.class_xp["warrior"] = 77
+	check(SaveManager.save_game() and SaveManager.load_game(), "v4 save round trip")
+	check(GameState.level == level_before + 1 and int(GameState.class_xp.get("warrior", 0)) == 77, "level and mastery survive a save")
+	var v3 := GameState.to_save_dict()
+	for key in ["level", "xp", "class_xp"]:
+		v3.erase(key)
+	v3["flags"] = {"greymaw_den_rewarded": true, "route01_rowan_rewarded": true}
+	var file := FileAccess.open(SaveManager.SAVE_PATH, FileAccess.WRITE)
+	file.store_string(JSON.stringify({"save_version": 3, "state": v3}))
+	file.close()
+	var earned := int(GameData.get_encounter("greymaw_den").rewards.xp) + int(GameData.get_encounter("route01_rowan").rewards.xp)
+	check(SaveManager.load_game() and GameState.xp == earned and GameState.level == GameState.level_for_xp(earned), "v3 saves earn the XP of fights already won")
+	SaveManager.delete_save()

@@ -25,6 +25,8 @@ const DEBUG_ROWS := [
 	["clearwater", "+1 Clearwater"],
 	["class", "Kai's class"],
 	["resonance", "Full Resonance next battle"],
+	["level", "Kai: +1 level"],
+	["mastery", "Kai: max class mastery"],
 	["warp:greymere:approach", "Warp: Greymere"],
 	["warp:kai_house:bed", "Warp: Kai's house"],
 	["warp:court_stair:entrance", "Warp: Collapsed Stair"],
@@ -210,6 +212,15 @@ func _debug_action(action: String) -> void:
 		"resonance":
 			GameState.debug_full_resonance = true
 			status_text = "Next battle opens with a full gauge."
+		"level":
+			GameState.debug_level_up()
+			status_text = "Kai is level %d." % GameState.level
+		"mastery":
+			if GameState.player_class_id == "":
+				status_text = "Kai has no class yet."
+			else:
+				GameState.debug_max_mastery()
+				status_text = "%s mastery maxed: every move learned." % GameState.player_class_id.capitalize()
 		"warp":
 			close()
 			WorldCatalog.travel({"destination_location": parts[1], "destination_spawn": parts[2], "transition_type": "fade"})
@@ -368,7 +379,11 @@ func _draw_status() -> void:
 	var x := CONTENT.position.x + 8
 	var width := CONTENT.size.x - 16
 	var y := CONTENT.position.y + 26
-	_text(Vector2(x, y), "%s  ·  %s" % [_role(build), _crest_name(build)], 7, UiStyle.TEXT)
+	var level_tag := ""
+	if str(entry.get("id", "")) == "kai":
+		var next := GameState.xp_for_next_level()
+		level_tag = "Lv %d (%s)  ·  " % [GameState.level, "%d/%d XP" % [GameState.xp, next] if next > 0 else "max"]
+	_text(Vector2(x, y), "%s%s  ·  %s" % [level_tag, _role(build), _crest_name(build)], 7, UiStyle.TEXT)
 	UiStyle.draw_stat_profile(_page, Vector2(x, y + 7), width, stats)
 	# Affinities and the charm: one label column, one value column.
 	var rows_y := y + 54
@@ -401,7 +416,22 @@ func _draw_abilities() -> void:
 		var detail := "%s  ·  %s  ·  power %d" % [str(move.get("slot", "")).capitalize(), str(move.get("property", "")).capitalize(), int(move.get("power", 0))]
 		_text(band.position + Vector2(5, 16), detail, 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
 	var unlocked: Array = _member().get("unlocked_moves", [])
-	_text(Vector2(x, CONTENT.end.y - 14), "Brace is always ready.  %d moves learned." % unlocked.size(), 6, UiStyle.TEXT_DIM)
+	_text(Vector2(x, CONTENT.end.y - 22), "Brace is always ready.  %d moves learned." % unlocked.size(), 6, UiStyle.TEXT_DIM)
+	_text(Vector2(x, CONTENT.end.y - 13), _mastery_line(), 6, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
+
+
+func _mastery_line() -> String:
+	## Kai's class mastery: rank, and the next move it teaches.
+	var class_id := GameState.player_class_id
+	if str(_member().get("id", "")) != "kai" or class_id == "":
+		return ""
+	var rank := GameState.mastery_rank(class_id)
+	var moves := GameState.mastery_moves(class_id)
+	var ranks: Array = GameState.progression().get("mastery", {}).get("rank_xp", [])
+	var line := "%s mastery %d/%d" % [class_id.capitalize(), rank, moves.size()]
+	if rank < moves.size() and rank < ranks.size():
+		line += "  ·  %s at %d class XP (%d)" % [str(GameData.get_move(str(moves[rank])).get("name", moves[rank])), int(ranks[rank]), int(GameState.class_xp.get(class_id, 0))]
+	return line
 
 
 func _draw_crests() -> void:
@@ -589,11 +619,11 @@ func _draw_debug() -> void:
 	_heading("Debug (playtest)")
 	var x := CONTENT.position.x + 8
 	for i in DEBUG_ROWS.size():
-		var y := CONTENT.position.y + 22 + i * 7.5
+		var y := CONTENT.position.y + 22 + i * 7.0
 		var label := str(DEBUG_ROWS[i][1])
 		if str(DEBUG_ROWS[i][0]) == "class":
 			label += ":  < %s >" % CLASSES[_class_index()].capitalize()
 		var selected := in_content and i == row
 		if selected:
-			UiStyle.draw_selection_band(_page, Rect2(x - 3, y - 6.5, CONTENT.size.x - 10, 8), UiStyle.COMMAND)
+			UiStyle.draw_selection_band(_page, Rect2(x - 3, y - 6, CONTENT.size.x - 10, 7.5), UiStyle.COMMAND)
 		_text(Vector2(x, y), label, 6, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, CONTENT.size.x - 16, UiStyle.MEDIUM)

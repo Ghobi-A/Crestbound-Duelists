@@ -67,8 +67,14 @@ func build_units(player_builds: Array, enemy_builds: Array, game_data: Node) -> 
 		# Encounter start_resonance: the gauge a story beat hands the party. Mirrors Python.
 		if not player_units[-1].crest_record.is_empty():
 			player_units[-1].resonance = maxi(player_units[-1].resonance, int(encounter.get("start_resonance", 0)))
+	# Encounter level: foes scale to it unless their build sets its own. Mirrors Python.
+	var level := int(encounter.get("level", 1))
 	for i in enemy_builds.size():
-		enemy_units.append(BattleUnit.create(enemy_builds[i], "enemy", game_data, i))
+		var foe: Dictionary = enemy_builds[i]
+		if not foe.has("level"):
+			foe = foe.duplicate(true)
+			foe["level"] = level
+		enemy_units.append(BattleUnit.create(foe, "enemy", game_data, i))
 		enemy_units[-1].hp_hidden = bool(encounter.get("hide_hp", false))
 
 

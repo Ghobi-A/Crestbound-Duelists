@@ -194,8 +194,8 @@ cast:
   - id: the_rejected
     name: The Rejected
     class_id: neutral
-    # Re-tuned for Brace's half-damage guard (its telegraphs brace to a quarter).
-    stat_scale: {hp: 3.85, atk: 1.05, def: 1.15, mag: 1.2, res: 1.1, spd: 0.8}
+    # Tuned at encounter level 6 (x1.30 from enemy_growth) for Brace's half-damage guard.
+    stat_scale: {hp: 3.31, atk: 0.9, def: 0.99, mag: 1.03, res: 0.95, spd: 0.8}
     position: front
     sprite_key: the_rejected
     tags: [boss, hidden]

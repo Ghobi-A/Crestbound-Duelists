@@ -1,0 +1,131 @@
+{
+  "enemy_growth": 0.06,
+  "growth": {
+    "assassin": {
+      "atk": 4,
+      "def": 1,
+      "hp": 4,
+      "mag": 1,
+      "res": 1,
+      "spd": 2
+    },
+    "guardian": {
+      "atk": 2,
+      "def": 4,
+      "hp": 6,
+      "mag": 1,
+      "res": 3,
+      "spd": 1
+    },
+    "mage": {
+      "atk": 1,
+      "def": 2,
+      "hp": 3,
+      "mag": 3,
+      "res": 3,
+      "spd": 1
+    },
+    "neutral": {
+      "atk": 2,
+      "def": 2,
+      "hp": 4,
+      "mag": 2,
+      "res": 2,
+      "spd": 2
+    },
+    "sorcerer": {
+      "atk": 1,
+      "def": 1,
+      "hp": 2,
+      "mag": 4,
+      "res": 2,
+      "spd": 2
+    },
+    "unbonded": {
+      "atk": 2,
+      "def": 2,
+      "hp": 4,
+      "mag": 2,
+      "res": 2,
+      "spd": 1
+    },
+    "warrior": {
+      "atk": 3,
+      "def": 3,
+      "hp": 5,
+      "mag": 1,
+      "res": 2,
+      "spd": 1
+    }
+  },
+  "mastery": {
+    "moves": {
+      "assassin": [
+        "feint_cut",
+        "smoke_step",
+        "throat_strike",
+        "venom_blade",
+        "hollow_mark"
+      ],
+      "guardian": [
+        "guard_strike",
+        "shield_toss",
+        "earthbreaker",
+        "bulwark_hymn",
+        "tremor_bash"
+      ],
+      "mage": [
+        "stone_lance",
+        "binding_glyph",
+        "starfall",
+        "frost_bind",
+        "kindle_storm"
+      ],
+      "neutral": [
+        "steady_palm",
+        "mirror_stance",
+        "turning_point",
+        "tidal_palm",
+        "wayfinder_gale"
+      ],
+      "sorcerer": [
+        "shadow_lash",
+        "withering_curse",
+        "null_burst",
+        "stone_whisper",
+        "nightbloom"
+      ],
+      "warrior": [
+        "hilt_strike",
+        "rallying_roar",
+        "sundering_blow",
+        "battle_trance",
+        "iron_cleave"
+      ]
+    },
+    "rank_xp": [
+      0,
+      40,
+      100,
+      180,
+      300
+    ]
+  },
+  "max_level": 15,
+  "xp_to_level": [
+    20,
+    50,
+    90,
+    140,
+    200,
+    270,
+    350,
+    440,
+    540,
+    650,
+    770,
+    900,
+    1040,
+    1200
+  ]
+}

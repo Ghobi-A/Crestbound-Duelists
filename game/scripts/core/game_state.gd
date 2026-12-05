@@ -67,6 +67,9 @@ var player_facing := Vector2i(0,-1)
 var world_encounters: Dictionary = {} # saved cooldowns and RNG states by location
 var world_battle: Dictionary = {} # transient return context, never serialized
 var crowns := STARTING_CROWNS
+var level := 1                 # Kai's level (data/progression.yaml)
+var xp := 0                    # total experience
+var class_xp: Dictionary = {}  # class id -> mastery XP
 var inventory: Dictionary = {} # item id -> quantity
 var equipment_owned: Array = [] # charm ids, each wearable by one member
 var quests_rewarded: Array = [] # quest ids whose reward was granted
@@ -86,6 +89,9 @@ func _reset() -> void:
 	location_revision = 1
 	player_facing = Vector2i(0,-1)
 	crowns = STARTING_CROWNS
+	level = 1
+	xp = 0
+	class_xp = {}
 	inventory = {}
 	equipment_owned = []
 	tracked_quest_id = ""
@@ -237,6 +243,8 @@ func member_build(entry: Dictionary) -> Dictionary:
 		if entry.has(key) and (key == "current_hp" or str(entry[key]) != "" or not build.has(key)):
 			build[key] = entry[key]
 	build["id"] = str(entry.get("id", ""))
+	if build.id == "kai":
+		build["level"] = level
 	var loadout: Array = entry.get("loadout", [])
 	if not loadout.is_empty():
 		build["move_ids"] = loadout.duplicate()
@@ -264,6 +272,7 @@ func member_stats(entry: Dictionary) -> Dictionary:
 		if scale.has(stat):
 			value = floorf(value * float(scale[stat]))
 		result[stat] = int(value)
+	BattleUnit.apply_level(result, build, "player", GameData)
 	return result
 
 
@@ -301,10 +310,11 @@ func active_party(slots: int) -> Array:
 func encounter_party(encounter: Dictionary) -> Array:
 	## The player side of an encounter: its authored player_party (roster
 	## ids or cast ids) or, without one, the first player_slots members.
+	## Companions fight at the encounter's level; Kai at his own.
 	var authored: Array = encounter.get("player_party", [])
-	if authored.is_empty():
-		return active_party(int(encounter.get("player_slots", 3)))
 	var builds: Array = []
+	if authored.is_empty():
+		builds = active_party(int(encounter.get("player_slots", 3)))
 	for entry in authored:
 		if entry is Dictionary:
 			builds.append(entry.duplicate(true))
@@ -314,6 +324,9 @@ func encounter_party(encounter: Dictionary) -> Array:
 			var build := cast_build(str(entry))
 			build["id"] = str(entry)
 			builds.append(build)
+	for build in builds:
+		if str(build.get("id", "")) != "kai" and not build.has("level"):
+			build["level"] = int(encounter.get("level", 1))
 	return builds
 
 
@@ -366,7 +379,88 @@ func _apply_class(class_id: String) -> void:
 	kai["position"] = default_position_for(class_id)
 	kai["loadout"] = GameData.get_class_record(class_id).get("move_ids", []).duplicate()
 	kai["unlocked_moves"] = GameData.get_class_record(class_id).get("move_ids", []).duplicate()
+	class_xp[class_id] = int(class_xp.get(class_id, 0))
+	for move_id in mastery_moves_learned(class_id):
+		unlock_move("kai", str(move_id))
 	kai.erase("current_hp")
+
+
+# ── Level and class mastery (data/progression.yaml) ──────────────────
+
+func progression() -> Dictionary:
+	return GameData.datasets.get("progression", {})
+
+
+func level_for_xp(total: int) -> int:
+	var reached := 1
+	for needed in progression().get("xp_to_level", []):
+		if total >= int(needed):
+			reached += 1
+	return mini(reached, int(progression().get("max_level", 1)))
+
+
+func xp_for_next_level() -> int:
+	## Total XP for the next level, or -1 at the cap.
+	var curve: Array = progression().get("xp_to_level", [])
+	return int(curve[level - 1]) if level - 1 < curve.size() else -1
+
+
+func mastery_rank(class_id: String) -> int:
+	var rank := 0
+	for needed in progression().get("mastery", {}).get("rank_xp", []):
+		if int(class_xp.get(class_id, 0)) >= int(needed):
+			rank += 1
+	return rank
+
+
+func mastery_moves(class_id: String) -> Array:
+	return progression().get("mastery", {}).get("moves", {}).get(class_id, [])
+
+
+func mastery_moves_learned(class_id: String) -> Array:
+	return mastery_moves(class_id).slice(0, mastery_rank(class_id))
+
+
+func gain_xp(amount: int) -> Array:
+	## Experience for Kai (and mastery XP for his class). Returns reward lines.
+	var lines: Array = []
+	if amount <= 0:
+		return lines
+	xp += amount
+	lines.append("%d XP" % amount)
+	var reached := level_for_xp(xp)
+	if reached > level:
+		var kai := member("kai")
+		var before := member_max_hp(kai) if not kai.is_empty() else 0
+		level = reached
+		if not kai.is_empty() and kai.has("current_hp"):
+			kai["current_hp"] = int(kai.current_hp) + member_max_hp(kai) - before
+		lines.append("Level up: %s reached level %d" % [player_name, level])
+	if player_class_id != "" and story_stage != "legacy":
+		var rank := mastery_rank(player_class_id)
+		class_xp[player_class_id] = int(class_xp.get(player_class_id, 0)) + amount
+		var moves := mastery_moves(player_class_id)
+		for i in range(rank, mastery_rank(player_class_id)):
+			if i < moves.size() and unlock_move("kai", str(moves[i])):
+				lines.append("Mastery rank %d: learned %s" % [i + 1, str(GameData.get_move(str(moves[i])).get("name", moves[i]))])
+	return lines
+
+
+func debug_level_up() -> void:
+	## Debug only: Kai jumps to the next level.
+	var next := xp_for_next_level()
+	if next > 0:
+		gain_xp(next - xp)
+
+
+func debug_max_mastery() -> void:
+	## Debug only: the current class's mastery maxes out, teaching every move.
+	if player_class_id == "":
+		return
+	var ranks: Array = progression().get("mastery", {}).get("rank_xp", [0])
+	class_xp[player_class_id] = int(ranks[-1])
+	for move_id in mastery_moves(player_class_id):
+		unlock_move("kai", str(move_id))
 
 
 func unlock_move(member_id: String, move_id: String) -> bool:
@@ -476,6 +570,7 @@ func apply_rewards(reward: Dictionary) -> Array:
 	if int(reward.get("crowns", 0)) > 0:
 		crowns += int(reward.crowns)
 		lines.append("%d crowns" % int(reward.crowns))
+	lines.append_array(gain_xp(int(reward.get("xp", 0))))
 	for item_id in reward.get("items", {}):
 		var count := int(reward.items[item_id])
 		inventory[item_id] = int(inventory.get(item_id, 0)) + count
@@ -645,6 +740,9 @@ func to_save_dict() -> Dictionary:
 		"location_revision": location_revision,
 		"player_facing": [player_facing.x, player_facing.y],
 		"crowns": crowns,
+		"level": level,
+		"xp": xp,
+		"class_xp": class_xp,
 		"inventory": inventory,
 		"equipment_owned": equipment_owned,
 		"tracked_quest_id": tracked_quest_id,
@@ -697,6 +795,26 @@ func from_save_dict(data: Dictionary) -> void:
 	tracked_quest_id = str(data.get("tracked_quest_id", ""))
 	quests_rewarded = data.get("quests_rewarded", []) if data.get("quests_rewarded", []) is Array else []
 	checkpoint = data.get("checkpoint", {}) if data.get("checkpoint", {}) is Dictionary else {}
+	class_xp = {}
+	if data.has("xp"):
+		xp = maxi(0, int(data.get("xp", 0)))
+		var saved: Variant = data.get("class_xp", {})
+		if saved is Dictionary:
+			for class_id in saved:
+				class_xp[str(class_id)] = maxi(0, int(saved[class_id]))
+	else:
+		# Save v3 (before levels): Kai earns the XP of every fight already won.
+		xp = 0
+		for encounter_id in GameData.datasets.get("encounters", {}):
+			if has_flag("%s_rewarded" % encounter_id):
+				xp += int(GameData.get_encounter(str(encounter_id)).get("rewards", {}).get("xp", 0))
+		if player_class_id != "":
+			class_xp[player_class_id] = 0
+	level = level_for_xp(xp)
+	var kai := member("kai")
+	if player_class_id != "" and not kai.is_empty():
+		for move_id in mastery_moves_learned(player_class_id):
+			unlock_move("kai", str(move_id))
 
 
 # ── Field battles ────────────────────────────────────────────────────

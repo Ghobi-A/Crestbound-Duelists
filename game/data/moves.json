@@ -245,6 +245,44 @@
     "terrain_effects": [],
     "vfx_key": "avalanche_rocks"
   },
+  "battle_trance": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "buff"
+    ],
+    "animation_key": "buff",
+    "area_shape": "single",
+    "class_id": "warrior",
+    "cooldown_turns": 1,
+    "id": "battle_trance",
+    "is_buff_move": true,
+    "move_type": "physical",
+    "name": "Battle Trance",
+    "power": 0,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [
+      {
+        "amount": 10,
+        "stat": "atk"
+      },
+      {
+        "amount": 6,
+        "stat": "spd"
+      }
+    ],
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "buff",
+      "stance"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "focus_aura"
+  },
   "binding_glyph": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -361,6 +399,47 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "cripple_slash"
+  },
+  "bulwark_hymn": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "buff",
+      "heal"
+    ],
+    "animation_key": "buff",
+    "area_shape": "single",
+    "class_id": "guardian",
+    "cooldown_turns": 1,
+    "element": "light",
+    "heal_party": 0.12,
+    "id": "bulwark_hymn",
+    "is_buff_move": true,
+    "move_type": "magical",
+    "name": "Bulwark Hymn",
+    "power": 0,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [
+      {
+        "amount": 8,
+        "stat": "def"
+      },
+      {
+        "amount": 8,
+        "stat": "res"
+      }
+    ],
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "buff",
+      "heal"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "fortify_glow"
   },
   "bulwark_protocol": {
     "accuracy": 1.0,
@@ -1065,6 +1144,43 @@
     "terrain_effects": [],
     "vfx_key": "fortify_glow"
   },
+  "frost_bind": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "cast",
+    "area_shape": "single",
+    "class_id": "mage",
+    "cooldown_turns": 1,
+    "element": "ice",
+    "id": "frost_bind",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Frost Bind",
+    "power": 13,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "frostbound",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "ranged",
+      "debuff"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "wild_shimmer"
+  },
   "greymaw_feint": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -1454,6 +1570,45 @@
     "terrain_effects": [],
     "vfx_key": "shield_impact"
   },
+  "hollow_mark": {
+    "accuracy": 0.9,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "class_id": "assassin",
+    "cooldown_turns": 1,
+    "element": "wind",
+    "id": "hollow_mark",
+    "is_buff_move": false,
+    "low_hp_bonus": {
+      "amount": 0.6,
+      "threshold": 0.4
+    },
+    "move_type": "physical",
+    "name": "Hollow Mark",
+    "power": 18,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "debuff"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [
+      {
+        "amount": -8,
+        "stat": "def"
+      }
+    ],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
+  },
   "husk_grind": {
     "accuracy": 0.8,
     "ai_tags": [
@@ -1548,6 +1703,43 @@
     "terrain_effects": [],
     "vfx_key": "hybrid_spark"
   },
+  "iron_cleave": {
+    "accuracy": 0.85,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "class_id": "warrior",
+    "cooldown_turns": 1,
+    "element": "earth",
+    "id": "iron_cleave",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Iron Cleave",
+    "power": 24,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "speed": -10,
+    "status_effects": [
+      {
+        "duration": 3,
+        "status": "bleed",
+        "target": "enemy",
+        "value": 4
+      }
+    ],
+    "tags": [
+      "guard_break"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "armor_shatter"
+  },
   "kai_strike": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -1575,6 +1767,43 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "slash_arc"
+  },
+  "kindle_storm": {
+    "accuracy": 0.9,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "class_id": "mage",
+    "cooldown_turns": 1,
+    "element": "fire",
+    "id": "kindle_storm",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Kindle Storm",
+    "power": 15,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "speed": -10,
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "scorched",
+        "target": "enemy",
+        "value": 4
+      }
+    ],
+    "tags": [
+      "ranged"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "flame_burst"
   },
   "lethal_edge": {
     "accuracy": 0.7,
@@ -1745,6 +1974,44 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "wild_shimmer"
+  },
+  "nightbloom": {
+    "accuracy": 0.9,
+    "ai_tags": [
+      "damage",
+      "finisher"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "class_id": "sorcerer",
+    "cooldown_turns": 1,
+    "element": "dark",
+    "id": "nightbloom",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Nightbloom",
+    "per_debuff_bonus": 0.15,
+    "power": 22,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "speed": -10,
+    "status_effects": [
+      {
+        "duration": 4,
+        "status": "poison",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "ranged"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "hex_sigil"
   },
   "null_burst": {
     "accuracy": 0.75,
@@ -2719,6 +2986,43 @@
     "terrain_effects": [],
     "vfx_key": "avalanche_rocks"
   },
+  "stone_whisper": {
+    "accuracy": 0.9,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "curse",
+    "area_shape": "single",
+    "class_id": "sorcerer",
+    "cooldown_turns": 1,
+    "element": "earth",
+    "id": "stone_whisper",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Stone Whisper",
+    "power": 10,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 1,
+        "status": "petrified",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "ranged",
+      "debuff"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "hex_sigil"
+  },
   "sundering_blow": {
     "accuracy": 0.7,
     "ai_tags": [
@@ -2859,6 +3163,37 @@
     "terrain_effects": [],
     "vfx_key": "cripple_slash"
   },
+  "tidal_palm": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "heal"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "neutral",
+    "cooldown_turns": 1,
+    "element": "water",
+    "id": "tidal_palm",
+    "is_buff_move": false,
+    "lifesteal": 0.2,
+    "move_type": "hybrid",
+    "name": "Tidal Palm",
+    "power": 15,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "reliable"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "wild_shimmer"
+  },
   "tidewall": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -2896,6 +3231,43 @@
     ],
     "target_rule": "all_enemies",
     "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "shield_impact"
+  },
+  "tremor_bash": {
+    "accuracy": 0.9,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "bash",
+    "area_shape": "single",
+    "class_id": "guardian",
+    "cooldown_turns": 1,
+    "element": "earth",
+    "id": "tremor_bash",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Tremor Bash",
+    "power": 20,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "speed": -10,
+    "staggers": true,
+    "status_effects": [],
+    "tags": [
+      "debuff"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [
+      {
+        "amount": -8,
+        "stat": "spd"
+      }
+    ],
     "terrain_effects": [],
     "vfx_key": "shield_impact"
   },
@@ -3017,6 +3389,43 @@
     ],
     "terrain_effects": [],
     "vfx_key": "mind_shards"
+  },
+  "venom_blade": {
+    "accuracy": 0.95,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "assassin",
+    "cooldown_turns": 1,
+    "element": "dark",
+    "id": "venom_blade",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Venom Blade",
+    "power": 14,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "speed": 10,
+    "status_effects": [
+      {
+        "duration": 4,
+        "status": "poison",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "quick"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
   },
   "void_chain": {
     "accuracy": 1.0,
@@ -3140,6 +3549,37 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "quick_flash"
+  },
+  "wayfinder_gale": {
+    "accuracy": 0.9,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "cast_heavy",
+    "area_shape": "single",
+    "class_id": "neutral",
+    "cooldown_turns": 1,
+    "distinct_move_bonus": 0.1,
+    "element": "wind",
+    "id": "wayfinder_gale",
+    "is_buff_move": false,
+    "move_type": "hybrid",
+    "name": "Wayfinder Gale",
+    "power": 16,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "speed": -5,
+    "status_effects": [],
+    "tags": [
+      "ranged"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "wild_shimmer"
   },
   "wild_card": {
     "accuracy": 0.75,

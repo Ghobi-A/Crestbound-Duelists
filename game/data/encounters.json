@@ -70,6 +70,7 @@
     "enemy_slots": 1,
     "id": "civara_assessment_assassin",
     "intro_dialogue": "",
+    "level": 6,
     "location": "civara_hall",
     "name": "Combat Assessment",
     "objective": "defeat_all",
@@ -84,7 +85,8 @@
       "flags": [
         "civara_assessment_won"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 40
     },
     "victory_dialogue": ""
   },
@@ -116,6 +118,7 @@
     "enemy_slots": 1,
     "id": "civara_assessment_guardian",
     "intro_dialogue": "",
+    "level": 6,
     "location": "civara_hall",
     "name": "Combat Assessment",
     "objective": "defeat_all",
@@ -130,7 +133,8 @@
       "flags": [
         "civara_assessment_won"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 40
     },
     "victory_dialogue": ""
   },
@@ -162,6 +166,7 @@
     "enemy_slots": 1,
     "id": "civara_assessment_mage",
     "intro_dialogue": "",
+    "level": 6,
     "location": "civara_hall",
     "name": "Combat Assessment",
     "objective": "defeat_all",
@@ -176,7 +181,8 @@
       "flags": [
         "civara_assessment_won"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 40
     },
     "victory_dialogue": ""
   },
@@ -207,6 +213,7 @@
     "enemy_slots": 1,
     "id": "civara_assessment_neutral",
     "intro_dialogue": "",
+    "level": 6,
     "location": "civara_hall",
     "name": "Combat Assessment",
     "objective": "defeat_all",
@@ -221,7 +228,8 @@
       "flags": [
         "civara_assessment_won"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 40
     },
     "victory_dialogue": ""
   },
@@ -253,6 +261,7 @@
     "enemy_slots": 1,
     "id": "civara_assessment_sorcerer",
     "intro_dialogue": "",
+    "level": 6,
     "location": "civara_hall",
     "name": "Combat Assessment",
     "objective": "defeat_all",
@@ -267,7 +276,8 @@
       "flags": [
         "civara_assessment_won"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 40
     },
     "victory_dialogue": ""
   },
@@ -299,6 +309,7 @@
     "enemy_slots": 1,
     "id": "civara_assessment_warrior",
     "intro_dialogue": "",
+    "level": 6,
     "location": "civara_hall",
     "name": "Combat Assessment",
     "objective": "defeat_all",
@@ -313,7 +324,8 @@
       "flags": [
         "civara_assessment_won"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 40
     },
     "victory_dialogue": ""
   },
@@ -391,6 +403,7 @@
     "enemy_slots": 2,
     "id": "court_anchor",
     "intro_dialogue": "",
+    "level": 4,
     "location": "court_chamber",
     "music": "court_battle",
     "name": "The Anchor",
@@ -401,7 +414,9 @@
     "player_slots": 1,
     "pre_battle_positioning": false,
     "retry": true,
-    "rewards": {},
+    "rewards": {
+      "xp": 15
+    },
     "victory_dialogue": ""
   },
   "court_gallery_husk": {
@@ -445,6 +460,7 @@
     "enemy_slots": 1,
     "id": "court_gallery_husk",
     "intro_dialogue": "",
+    "level": 4,
     "location": "court_gallery",
     "music": "court_battle",
     "name": "A Riven Husk",
@@ -457,7 +473,8 @@
     "pre_battle_positioning": false,
     "retry": true,
     "rewards": {
-      "crowns": 8
+      "crowns": 8,
+      "xp": 14
     },
     "victory_dialogue": ""
   },
@@ -534,6 +551,7 @@
     "enemy_slots": 2,
     "id": "court_gallery_pair",
     "intro_dialogue": "",
+    "level": 4,
     "location": "court_gallery",
     "music": "court_battle",
     "name": "The Drowned Gallery",
@@ -549,7 +567,8 @@
       "crowns": 10,
       "items": {
         "clearwater": 1
-      }
+      },
+      "xp": 12
     },
     "victory_dialogue": ""
   },
@@ -657,6 +676,7 @@
     "enemy_slots": 3,
     "id": "court_protect_joey",
     "intro_dialogue": "",
+    "level": 4,
     "location": "court_chamber",
     "music": "court_battle",
     "name": "Hold the Line",
@@ -671,7 +691,9 @@
     "player_slots": 2,
     "pre_battle_positioning": false,
     "retry": true,
-    "rewards": {},
+    "rewards": {
+      "xp": 15
+    },
     "victory_dialogue": ""
   },
   "court_sealed_choir": {
@@ -864,6 +886,7 @@
     "enemy_slots": 1,
     "id": "court_sealed_choir",
     "intro_dialogue": "",
+    "level": 5,
     "location": "court_chamber",
     "music": "choir_boss",
     "name": "The Sealed Choir",
@@ -887,7 +910,8 @@
       "flags": [
         "choir_defeated"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 50
     },
     "start_resonance": 40,
     "victory_dialogue": ""
@@ -964,6 +988,7 @@
     "enemy_slots": 2,
     "id": "court_stair_pair",
     "intro_dialogue": "",
+    "level": 3,
     "location": "court_stair",
     "music": "court_battle",
     "name": "Riven Wisps",
@@ -978,7 +1003,8 @@
       "crowns": 8,
       "items": {
         "potion": 1
-      }
+      },
+      "xp": 12
     },
     "victory_dialogue": ""
   },
@@ -1022,6 +1048,7 @@
     "enemy_slots": 1,
     "id": "court_stair_wisp",
     "intro_dialogue": "",
+    "level": 3,
     "location": "court_stair",
     "music": "court_battle",
     "name": "A Riven Wisp",
@@ -1033,7 +1060,8 @@
     "pre_battle_positioning": false,
     "retry": true,
     "rewards": {
-      "crowns": 6
+      "crowns": 6,
+      "xp": 10
     },
     "victory_dialogue": ""
   },
@@ -1150,6 +1178,7 @@
     "enemy_slots": 1,
     "id": "greymaw_den",
     "intro_dialogue": "",
+    "level": 2,
     "location": "route_01",
     "music": "greymaw_boss",
     "name": "Old Greymaw",
@@ -1168,7 +1197,8 @@
       "flags": [
         "greymaw_den_won"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 30
     },
     "victory_dialogue": ""
   },
@@ -1196,6 +1226,7 @@
     "enemy_slots": 1,
     "id": "greymere_spar_danfor",
     "intro_dialogue": "",
+    "level": 3,
     "location": "greymere",
     "music": "danfor_spar",
     "name": "Sparring with Danfor",
@@ -1213,7 +1244,8 @@
       ],
       "items": {
         "potion": 1
-      }
+      },
+      "xp": 10
     },
     "tutorial": true,
     "victory_dialogue": ""
@@ -1296,6 +1328,7 @@
     "enemy_slots": 1,
     "id": "joey_wager",
     "intro_dialogue": "",
+    "level": 6,
     "location": "greymere",
     "music": "danfor_spar",
     "name": "Joey's Wager",
@@ -1307,7 +1340,8 @@
     "pre_battle_positioning": false,
     "retry": true,
     "rewards": {
-      "crowns": 10
+      "crowns": 10,
+      "xp": 15
     },
     "victory_dialogue": ""
   },
@@ -1340,6 +1374,7 @@
     "enemy_slots": 1,
     "id": "route01_challenger",
     "intro_dialogue": "",
+    "level": 1,
     "location": "route_01",
     "music": "danfor_spar",
     "name": "Wandering Challenger",
@@ -1350,7 +1385,8 @@
     "player_slots": 1,
     "pre_battle_positioning": false,
     "rewards": {
-      "crowns": 16
+      "crowns": 16,
+      "xp": 10
     },
     "victory_dialogue": ""
   },
@@ -1387,6 +1423,7 @@
     "enemy_slots": 2,
     "id": "route01_roadside",
     "intro_dialogue": "",
+    "level": 2,
     "location": "route_01",
     "music": "danfor_spar",
     "name": "Roadside Toughs",
@@ -1398,7 +1435,8 @@
     "pre_battle_positioning": false,
     "rewards": {
       "crowns": 8,
-      "once": false
+      "once": false,
+      "xp": 4
     },
     "victory_dialogue": ""
   },
@@ -1430,6 +1468,7 @@
     "enemy_slots": 1,
     "id": "route01_rowan",
     "intro_dialogue": "",
+    "level": 1,
     "location": "route_01",
     "music": "danfor_spar",
     "name": "Apprentice Rowan",
@@ -1440,7 +1479,8 @@
     "player_slots": 1,
     "pre_battle_positioning": false,
     "rewards": {
-      "crowns": 12
+      "crowns": 12,
+      "xp": 8
     },
     "victory_dialogue": ""
   },
@@ -1473,6 +1513,7 @@
     "enemy_slots": 1,
     "id": "route01_squire",
     "intro_dialogue": "",
+    "level": 1,
     "location": "route_01",
     "music": "danfor_spar",
     "name": "Travelling Squire",
@@ -1486,7 +1527,8 @@
       "crowns": 14,
       "items": {
         "potion": 1
-      }
+      },
+      "xp": 8
     },
     "victory_dialogue": ""
   },
@@ -1666,11 +1708,11 @@
         },
         "sprite_key": "the_rejected",
         "stat_scale": {
-          "atk": 1.05,
-          "def": 1.15,
-          "hp": 3.85,
-          "mag": 1.2,
-          "res": 1.1,
+          "atk": 0.9,
+          "def": 0.99,
+          "hp": 3.31,
+          "mag": 1.03,
+          "res": 0.95,
           "spd": 0.8
         },
         "status_resist": 0.25,
@@ -1686,6 +1728,7 @@
     "hide_hp": true,
     "id": "the_rejected",
     "intro_dialogue": "",
+    "level": 6,
     "location": "route_01",
     "music": "rejected_boss",
     "name": "???",
@@ -1706,7 +1749,8 @@
       "passives": [
         "defy_rejection"
       ],
-      "recover": true
+      "recover": true,
+      "xp": 120
     },
     "silent_result": true,
     "victory_dialogue": ""

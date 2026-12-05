@@ -625,11 +625,11 @@
     },
     "sprite_key": "the_rejected",
     "stat_scale": {
-      "atk": 1.05,
-      "def": 1.15,
-      "hp": 3.85,
-      "mag": 1.2,
-      "res": 1.1,
+      "atk": 0.9,
+      "def": 0.99,
+      "hp": 3.31,
+      "mag": 1.03,
+      "res": 0.95,
       "spd": 0.8
     },
     "status_resist": 0.25,

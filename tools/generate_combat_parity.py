@@ -172,6 +172,14 @@ def scenario_specs():
                   "enemies": [c("riven_anchor"), c("riven_wisp")], "objective": "defeat_target"})
     specs.append({"id": "gallery_pair", "seed": 1502, "players": [c("kai_unsettled"), c("almyra")],
                   "enemies": [c("riven_husk"), c("riven_wisp")]})
+    # Levels: a levelled Kai and companion against a foe scaled to the
+    # encounter level, plus a classless (unbonded growth) run at Greymaw.
+    specs.append({"id": "levels_party", "seed": 1530, "level": 5,
+                  "players": [_duelist("Kai", "assassin", level=7), c("almyra", level=5)],
+                  "enemies": [c("riven_husk"), c("riven_wisp")]})
+    specs.append({"id": "levels_unbonded", "seed": 1531, "level": 3,
+                  "players": [c("kai_unbonded", level=3)], "enemies": [c("greymaw")],
+                  "inventory": {"potion": 2}})
     # Range: back-row casters in ranged stance against melee bruisers, and a
     # thorned husk that answers close blows.
     for seed in range(2):
@@ -214,6 +222,8 @@ def record_scenario(spec):
         encounter["start_resonance"] = spec["start_resonance"]
     if spec.get("player_passives"):
         encounter["player_passives"] = spec["player_passives"]
+    if spec.get("level"):
+        encounter["level"] = spec["level"]
     dice = pc.Dice(spec["seed"])
     battle = pc.Battle(encounter, spec["players"], data, dice, spec.get("inventory", {}))
     commands, log = [], []

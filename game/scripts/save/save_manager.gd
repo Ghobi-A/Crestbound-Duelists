@@ -10,11 +10,13 @@ extends Node
 ## come from the class-first prototype story, which the slice replaced:
 ## they are migrated to a fresh chapter start that keeps crowns and items.
 ## Version-1 saves (grid-battle prototype) are ignored.
+## Save version 4 adds Kai's level, XP and class mastery XP; a version-3
+## save loads with the XP of every fight it had already won.
 ##
 ## Quick Battle (GameState.mode == "quick") never writes the save.
 
 const SAVE_PATH := "user://crestbound_save.json"
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 const BACKUP_PATH := SAVE_PATH + ".backup"
 const TEMP_PATH := SAVE_PATH + ".tmp"
 const BACKUP_TEMP_PATH := BACKUP_PATH + ".tmp"
@@ -89,8 +91,8 @@ func _read_file(path: String) -> Dictionary:
 	var state: Variant = payload.get("state")
 	if not state is Dictionary or state.is_empty():
 		return {}
-	if version == 2:
-		return payload
+	if version == 2 or version == 3:
+		return payload   # v2: migrate_v2; v3: from_save_dict fills in levels
 	if version != SAVE_VERSION:
 		push_warning("Save file is from an older prototype version — starting fresh.")
 		return {}

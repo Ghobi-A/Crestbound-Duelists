@@ -1,0 +1,44 @@
+# Crestbound Duelists — character level and class mastery (single source of
+# truth; combat audit part 1). Read by loaders.load_progression(), exported
+# to progression.json, and applied by both battle runtimes' create_unit.
+#
+# Level: Kai's experience level, 1..max_level. Encounters grant `xp`
+# (encounters.yaml rewards). xp_to_level[i] is the total XP needed to reach
+# level i + 2.
+#
+# Growth: stats a build gains per level above 1, by class (HP/ATK/MAG/DEF/
+# RES/SPD). Classless builds (Kai before Civara) use `unbonded`. Growth is
+# added after the build's stat_scale. Stats always follow the active class
+# at the current level; switching class recomputes them.
+#
+# Enemies don't level: an encounter's `level` scales every foe's stats
+# (except SPD) by 1 + enemy_growth per level above 1, so a fight keeps its
+# tuning when Kai arrives at the expected level, and gets easier or harder
+# when he is above or below it. Companions fight at the encounter level.
+#
+# Mastery: class XP is earned alongside XP while Kai holds a class. Each
+# rank (rank_xp[i] = class XP for rank i + 1) teaches the class's i-th
+# mastery move. Rank 1 needs 0 XP, so taking a class teaches its first.
+
+max_level: 15
+xp_to_level: [20, 50, 90, 140, 200, 270, 350, 440, 540, 650, 770, 900, 1040, 1200]
+enemy_growth: 0.06
+
+growth:
+  unbonded: {hp: 4, atk: 2, mag: 2, def: 2, res: 2, spd: 1}
+  warrior:  {hp: 5, atk: 3, mag: 1, def: 3, res: 2, spd: 1}
+  guardian: {hp: 6, atk: 2, mag: 1, def: 4, res: 3, spd: 1}
+  mage:     {hp: 3, atk: 1, mag: 3, def: 2, res: 3, spd: 1}
+  sorcerer: {hp: 2, atk: 1, mag: 4, def: 1, res: 2, spd: 2}
+  assassin: {hp: 4, atk: 4, mag: 1, def: 1, res: 1, spd: 2}
+  neutral:  {hp: 4, atk: 2, mag: 2, def: 2, res: 2, spd: 2}
+
+mastery:
+  rank_xp: [0, 40, 100, 180, 300]
+  moves:
+    warrior:  [hilt_strike, rallying_roar, sundering_blow, battle_trance, iron_cleave]
+    guardian: [guard_strike, shield_toss, earthbreaker, bulwark_hymn, tremor_bash]
+    mage:     [stone_lance, binding_glyph, starfall, frost_bind, kindle_storm]
+    sorcerer: [shadow_lash, withering_curse, null_burst, stone_whisper, nightbloom]
+    assassin: [feint_cut, smoke_step, throat_strike, venom_blade, hollow_mark]
+    neutral:  [steady_palm, mirror_stance, turning_point, tidal_palm, wayfinder_gale]

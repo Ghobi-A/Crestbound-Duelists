@@ -82,6 +82,27 @@ var survived_pending := false
 var hp_hidden := false   # presentation: the HUD shows ??? (encounter `hide_hp`)
 
 
+## Level growth (progression.json), after stat_scale. Players add their
+## class's per-level growth; foes scale by enemy_growth (not SPD). Mirrors
+## party_combat.apply_level.
+static func apply_level(base: Dictionary, build: Dictionary, team_: String, game_data: Node) -> void:
+	var levels := int(build.get("level", 1)) - 1
+	var progression: Dictionary = game_data.datasets.get("progression", {})
+	if levels <= 0 or progression.is_empty():
+		return
+	if team_ == "enemy":
+		var factor := 1.0 + float(progression.enemy_growth) * levels
+		for stat_name in base.keys():
+			if stat_name != "spd":
+				base[stat_name] = maxi(1, floori(float(base[stat_name]) * factor))
+		return
+	var growth_table: Dictionary = progression.growth
+	var class_key := str(build.get("class_id", ""))
+	var growth: Dictionary = growth_table.get(class_key if class_key != "" else "unbonded", growth_table.unbonded)
+	for stat_name in growth:
+		base[stat_name] = int(base.get(stat_name, 0)) + int(growth[stat_name]) * levels
+
+
 static func create(build: Dictionary, team_: String, game_data: Node, slot := 0) -> BattleUnit:
 	var unit := BattleUnit.new()
 	unit.display_name = str(build.get("name", "Duelist"))
@@ -109,6 +130,7 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 	var scale: Dictionary = build.get("stat_scale", {}) if build.get("stat_scale", {}) is Dictionary else {}
 	for stat_name in scale:
 		unit.base_stats[stat_name] = maxi(1, floori(float(unit.base_stats[stat_name]) * float(scale[stat_name])))
+	apply_level(unit.base_stats, build, team_, game_data)
 	var move_ids: Array = []
 	var explicit_moves: Variant = build.get("move_ids", null)
 	if explicit_moves is Array and not explicit_moves.is_empty():

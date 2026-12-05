@@ -10,7 +10,7 @@ const DATA_DIR := "res://data"
 const REQUIRED_DATASETS: Array[String] = [
 	"classes", "moves", "combat_config", "crests", "entities",
 	"terrain", "battle_objectives", "encounters", "items", "equipment",
-	"passives", "starting_inventory", "quick_battle_inventory", "cast", "quests",
+	"passives", "starting_inventory", "quick_battle_inventory", "cast", "quests", "progression",
 ]
 const OPTIONAL_DATASETS: Array[String] = ["characters", "locations", "manifest"]
 

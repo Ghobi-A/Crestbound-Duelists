@@ -53,6 +53,7 @@ class GameData:
     items: dict = field(default_factory=dict)
     equipment: dict = field(default_factory=dict)
     passives: dict = field(default_factory=dict)
+    progression: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls) -> GameData:
@@ -66,6 +67,7 @@ class GameData:
             items=loaders.load_items(),
             equipment=loaders.load_equipment(),
             passives=loaders.load_passives(),
+            progression=loaders.load_progression(),
         )
 
     def cfg(self, key: str) -> Any:
@@ -483,6 +485,7 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
     base = dict(build.get("stats") or class_record.get("base_stats", {}))
     for stat_name, scale in (build.get("stat_scale") or {}).items():
         base[stat_name] = max(1, math.floor(base[stat_name] * scale))
+    apply_level(base, build, team, data)
     crest = data.crests.get(str(build.get("crest_id", "") or ""), {})
     entity = data.entities.get(str(build.get("entity_id", "") or ""), {})
     equipment = data.equipment.get(str(build.get("equipment", "") or ""), {})
@@ -538,6 +541,24 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
     return unit
 
 
+def apply_level(base: dict, build: dict, team: str, data: GameData) -> None:
+    """Level growth (progression.yaml), after stat_scale. Players add their
+    class's per-level growth; foes scale by enemy_growth (not SPD)."""
+    levels = int(build.get("level", 1) or 1) - 1
+    if levels <= 0 or not data.progression:
+        return
+    if team == "enemy":
+        factor = 1.0 + float(data.progression["enemy_growth"]) * levels
+        for stat_name in base:
+            if stat_name != "spd":
+                base[stat_name] = max(1, math.floor(base[stat_name] * factor))
+        return
+    growth = data.progression["growth"].get(str(build.get("class_id", "")) or "unbonded",
+                                            data.progression["growth"]["unbonded"])
+    for stat_name, amount in growth.items():
+        base[stat_name] = int(base.get(stat_name, 0)) + int(amount) * levels
+
+
 def _enter_phase(unit: Unit, index: int, data: GameData, events: list) -> None:
     phase = unit.phases[index]
     unit.phase_index = index
@@ -590,7 +611,10 @@ class Battle:
         for unit in self.player_units:
             if unit.crest:
                 unit.resonance = max(unit.resonance, int(encounter.get("start_resonance", 0) or 0))
-        self.enemy_units = [create_unit(b, "enemy", i, data) for i, b in enumerate(encounter.get("enemy_party", []))]
+        # Encounter level: foes scale to it unless their build sets its own.
+        level = int(encounter.get("level", 1) or 1)
+        self.enemy_units = [create_unit(dict(b, level=b.get("level", level)), "enemy", i, data)
+                            for i, b in enumerate(encounter.get("enemy_party", []))]
         objective = data.objectives.get(encounter.get("objective", "defeat_all"), {})
         self.objective_type = str(objective.get("objective_type", "eliminate"))
         self.objective_params = dict(objective.get("params", {}))

@@ -78,15 +78,19 @@ def kai_builds(encounter_id: str) -> dict[str, dict]:
 
 
 def player_party(encounter: dict, kai: dict) -> list[dict]:
+    """The party on the curve: everyone at the encounter's tuned level."""
     cast = loaders.load_cast()
+    level = int(encounter.get("level", 1) or 1)
     builds = []
     for member in encounter.get("player_party") or ["kai"]:
         if isinstance(member, dict):
-            builds.append(member)
+            build = dict(member)
         elif member == "kai":
-            builds.append(dict(kai))
+            build = dict(kai)
         else:
-            builds.append({k: v for k, v in cast[member].items() if k != "id"})
+            build = {k: v for k, v in cast[member].items() if k != "id"}
+        build.setdefault("level", level)
+        builds.append(build)
     return builds
 
 

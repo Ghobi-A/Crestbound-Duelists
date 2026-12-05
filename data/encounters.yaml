@@ -7,6 +7,11 @@
 #
 # Resonance event names used by battlefield effects and crests are the
 # canonical runtime events listed in data/crests.yaml.
+#
+# level (default 1) is the party level the fight is tuned for: every foe's
+# stats (except SPD) scale by progression.yaml enemy_growth per level above
+# 1, and companions fight at it. rewards.xp is the experience it grants
+# (and, while Kai holds a class, the same class mastery XP).
 
 encounters:
   - id: hollow_court_battle
@@ -87,6 +92,7 @@ encounters:
 
   # ── Route 01: Kai fights alone (Unbonded) ─────────────────────────
   - id: route01_rowan
+    level: 1
     name: Apprentice Rowan
     location: route_01
     player_slots: 1
@@ -99,12 +105,13 @@ encounters:
     music: danfor_spar
     enemy_party:
       - {name: Apprentice Rowan, class_id: neutral, crest_id: "", entity_id: "", position: front, sprite_key: route01_rowan, ai_profile: legacy, stat_scale: {hp: 0.8, atk: 0.85, mag: 0.85}, affinity: {weak: [impact], resist: []}}
-    rewards: {crowns: 12}
+    rewards: {xp: 8, crowns: 12}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: route01_squire
+    level: 1
     name: Travelling Squire
     location: route_01
     player_slots: 1
@@ -117,12 +124,13 @@ encounters:
     music: danfor_spar
     enemy_party:
       - {name: Travelling Squire, class_id: guardian, crest_id: "", entity_id: "", position: front, sprite_key: route01_squire, ai_profile: defensive, stat_scale: {hp: 0.8, atk: 1.0}, affinity: {weak: [edge], resist: [impact]}}
-    rewards: {crowns: 14, items: {potion: 1}}
+    rewards: {xp: 8, crowns: 14, items: {potion: 1}}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: route01_challenger
+    level: 1
     name: Wandering Challenger
     location: route_01
     player_slots: 1
@@ -135,12 +143,13 @@ encounters:
     music: danfor_spar
     enemy_party:
       - {name: Wandering Challenger, class_id: warrior, crest_id: "", entity_id: "", position: front, sprite_key: route01_challenger, ai_profile: aggressive, stat_scale: {hp: 0.8, atk: 0.75}, affinity: {weak: [impact], resist: [edge]}}
-    rewards: {crowns: 16}
+    rewards: {xp: 10, crowns: 16}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: route01_roadside
+    level: 2
     name: Roadside Toughs
     location: route_01
     player_slots: 1
@@ -154,13 +163,14 @@ encounters:
     enemy_party:
       - {build: roadside_tough, name: Roadside Tough}
       - {build: roadside_tough, name: Roadside Lookout, position: back, class_id: neutral, ai_profile: disruptive, stat_scale: {hp: 0.3, atk: 0.42, mag: 0.42}}
-    rewards: {crowns: 8, once: false}
+    rewards: {xp: 4, crowns: 8, once: false}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   # ── Optional boss: Old Greymaw (docs/VERTICAL_SLICE_SPEC.md 4.9) ──
   - id: greymaw_den
+    level: 2
     name: Old Greymaw
     location: route_01
     player_slots: 1
@@ -179,13 +189,14 @@ encounters:
       - {build: greymaw}
     music: greymaw_boss
     retry: true
-    rewards: {crowns: 40, equipment: [greymaw_fang], flags: [greymaw_den_won], recover: true}
+    rewards: {xp: 30, crowns: 40, equipment: [greymaw_fang], flags: [greymaw_den_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   # ── Greymere: Danfor's sparring lesson (the tutorial) ─────────────
   - id: greymere_spar_danfor
+    level: 3
     name: Sparring with Danfor
     music: danfor_spar
     location: greymere
@@ -199,13 +210,14 @@ encounters:
       - {build: danfor}
     retry: true
     tutorial: true
-    rewards: {crowns: 10, items: {potion: 1}, flags: [spar_won]}
+    rewards: {xp: 10, crowns: 10, items: {potion: 1}, flags: [spar_won]}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   # ── The Hollow Court (Kai is still Unbonded until the Radial Chamber) ─
   - id: court_stair_wisp
+    level: 3
     name: A Riven Wisp
     location: court_stair
     player_slots: 1
@@ -218,12 +230,13 @@ encounters:
       - {build: riven_wisp}
     music: court_battle
     retry: true
-    rewards: {crowns: 6}
+    rewards: {xp: 10, crowns: 6}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: court_stair_pair
+    level: 3
     name: Riven Wisps
     location: court_stair
     player_slots: 1
@@ -237,12 +250,13 @@ encounters:
       - {build: riven_wisp, stat_scale: {hp: 0.27, mag: 0.39}}
     music: court_battle
     retry: true
-    rewards: {crowns: 8, items: {potion: 1}}
+    rewards: {xp: 12, crowns: 8, items: {potion: 1}}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: court_gallery_husk
+    level: 4
     name: A Riven Husk
     location: court_gallery
     player_slots: 2
@@ -255,12 +269,13 @@ encounters:
       - {build: riven_husk, stat_scale: {hp: 1.7, atk: 1.15}}
     music: court_battle
     retry: true
-    rewards: {crowns: 8}
+    rewards: {xp: 14, crowns: 8}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: court_gallery_pair
+    level: 4
     name: The Drowned Gallery
     location: court_gallery
     player_slots: 2
@@ -274,12 +289,13 @@ encounters:
       - {build: riven_wisp, stat_scale: {hp: 0.8, mag: 0.8}}
     music: court_battle
     retry: true
-    rewards: {crowns: 10, items: {clearwater: 1}}
+    rewards: {xp: 12, crowns: 10, items: {clearwater: 1}}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: court_protect_joey
+    level: 4
     name: Hold the Line
     location: court_chamber
     player_slots: 2
@@ -295,12 +311,13 @@ encounters:
       - {build: riven_wisp}
     music: court_battle
     retry: true
-    rewards: {}
+    rewards: {xp: 15}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: court_anchor
+    level: 4
     name: The Anchor
     location: court_chamber
     player_slots: 1
@@ -314,13 +331,14 @@ encounters:
       - {build: riven_wisp, stat_scale: {hp: 0.35, mag: 0.55}}
     music: court_battle
     retry: true
-    rewards: {}
+    rewards: {xp: 15}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   # ── The climax: Kai has bonded (Unsettled Crest) ──────────────────
   - id: court_sealed_choir
+    level: 5
     name: The Sealed Choir
     location: court_chamber
     player_slots: 3
@@ -341,7 +359,7 @@ encounters:
       - {build: sealed_choir}
     music: choir_boss
     retry: true
-    rewards: {flags: [choir_defeated], recover: true}
+    rewards: {xp: 50, flags: [choir_defeated], recover: true}
     return: {location: greymere, spawn: aftermath, flags: [hollow_court_cleared]}
     intro_dialogue: ""
     victory_dialogue: ""
@@ -349,6 +367,7 @@ encounters:
 
   # ── Joey's wager: the Wandering Challenger wants a rematch ────────
   - id: joey_wager
+    level: 6
     name: Joey's Wager
     location: greymere
     player_slots: 1
@@ -362,13 +381,14 @@ encounters:
     enemy_party:
       - {name: Wandering Challenger, class_id: warrior, crest_id: "", entity_id: "", position: front, sprite_key: route01_challenger, ai_profile: opportunistic, stat_scale: {hp: 0.85, atk: 0.8}, affinity: {weak: [impact], resist: [edge]}}
     retry: true
-    rewards: {crowns: 10}
+    rewards: {xp: 15, crowns: 10}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   # ── Civara: the combat assessment (same class, another build) ──
   - id: civara_assessment_warrior
+    level: 6
     name: Combat Assessment
     location: civara_hall
     player_slots: 1
@@ -380,12 +400,13 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: warrior, crest_id: crimson_crest, entity_id: iron_tortoise, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.85, atk: 0.8, mag: 0.85}, move_ids: [hilt_strike, rallying_roar, sundering_blow, bulwark_protocol]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
+    rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: civara_assessment_guardian
+    level: 6
     name: Combat Assessment
     location: civara_hall
     player_slots: 1
@@ -397,12 +418,13 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.9, atk: 0.85, mag: 0.85}, move_ids: [guard_strike, shield_toss, earthbreaker, prism_severance]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
+    rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: civara_assessment_mage
+    level: 6
     name: Combat Assessment
     location: civara_hall
     player_slots: 1
@@ -414,12 +436,13 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: mage, crest_id: ember_crest, entity_id: grave_stag, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.68, atk: 0.7, mag: 0.66}, move_ids: [stone_lance, binding_glyph, starfall, procession_of_antlers]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
+    rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: civara_assessment_sorcerer
+    level: 6
     name: Combat Assessment
     location: civara_hall
     player_slots: 1
@@ -431,12 +454,13 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: sorcerer, crest_id: eclipse_crest, entity_id: storm_lion, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.72, atk: 0.72, mag: 0.66}, move_ids: [shadow_lash, withering_curse, null_burst, lionfall_verdict]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
+    rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: civara_assessment_assassin
+    level: 6
     name: Combat Assessment
     location: civara_hall
     player_slots: 1
@@ -448,12 +472,13 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: assassin, crest_id: glass_crest, entity_id: mirror_fox, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.8, atk: 0.8, mag: 0.8}, move_ids: [feint_cut, smoke_step, throat_strike]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
+    rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
 
   - id: civara_assessment_neutral
+    level: 6
     name: Combat Assessment
     location: civara_hall
     player_slots: 1
@@ -465,7 +490,7 @@ encounters:
     enemy_party:
       - {name: Avelan Assessor, class_id: neutral, crest_id: verdant_crest, entity_id: ash_seraph, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.8, atk: 0.78, mag: 0.78}, move_ids: [steady_palm, mirror_stance, turning_point]}
     retry: true
-    rewards: {crowns: 30, flags: [civara_assessment_won], recover: true}
+    rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
     victory_dialogue: ""
     defeat_dialogue: ""
@@ -474,6 +499,7 @@ encounters:
   # Reached through the unmarked grave on Route 01 or, rarely, in place of a
   # wild encounter once the Hollow Court is sealed (WorldLocation).
   - id: the_rejected
+    level: 6
     name: ???
     location: route_01
     dialogue_file: the_rejected
@@ -493,7 +519,7 @@ encounters:
     silent_result: true
     retry: false
     defeat_return: {location: route_01, spawn: rejected_grave, flags: [rejected_woke]}
-    rewards: {passives: [defy_rejection], flags: [rejected_defeated], recover: true}
+    rewards: {xp: 120, passives: [defy_rejection], flags: [rejected_defeated], recover: true}
     intro_dialogue: ""
     epilogue_dialogue: rejected_last_words
     victory_dialogue: ""

@@ -2401,3 +2401,305 @@ moves:
     vfx_key: wild_shimmer
     sfx: choir_toll
     ai_tags: [damage, finisher]
+
+  # ── Mastery moves (data/progression.yaml): learned at class mastery
+  #    ranks 4 and 5, built only from existing effect fields. ─────────
+
+  - id: battle_trance
+    name: "Battle Trance"
+    class_id: warrior
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: self
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: [{stat: atk, amount: 10}, {stat: spd, amount: 6}]
+    status_effects: []
+    is_buff_move: true
+    terrain_effects: []
+    tags: [buff, stance]
+    animation_key: buff
+    vfx_key: focus_aura
+    ai_tags: [buff]
+
+  - id: iron_cleave
+    name: "Iron Cleave"
+    class_id: warrior
+    move_type: physical
+    property: edge
+    element: earth
+    slot: gambit
+    power: 24
+    accuracy: 0.85
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: bleed, duration: 3, value: 4, target: enemy}]
+    is_buff_move: false
+    terrain_effects: []
+    tags: [guard_break]
+    animation_key: heavy_slash
+    vfx_key: armor_shatter
+    ai_tags: [damage]
+    speed: -10
+
+  - id: bulwark_hymn
+    name: "Bulwark Hymn"
+    class_id: guardian
+    move_type: magical
+    property: arcane
+    element: light
+    slot: signature
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: self
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: [{stat: def, amount: 8}, {stat: res, amount: 8}]
+    status_effects: []
+    heal_party: 0.12
+    is_buff_move: true
+    terrain_effects: []
+    tags: [buff, heal]
+    animation_key: buff
+    vfx_key: fortify_glow
+    ai_tags: [buff, heal]
+
+  - id: tremor_bash
+    name: "Tremor Bash"
+    class_id: guardian
+    move_type: physical
+    property: impact
+    element: earth
+    slot: gambit
+    power: 20
+    accuracy: 0.9
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: [{stat: spd, amount: -8}]
+    self_stat_mods: []
+    status_effects: []
+    staggers: true
+    is_buff_move: false
+    terrain_effects: []
+    tags: [debuff]
+    animation_key: bash
+    vfx_key: shield_impact
+    ai_tags: [damage, debuff]
+    speed: -10
+
+  - id: frost_bind
+    name: "Frost Bind"
+    class_id: mage
+    move_type: magical
+    property: arcane
+    element: ice
+    slot: signature
+    power: 13
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: frostbound, duration: 2, target: enemy}]
+    is_buff_move: false
+    terrain_effects: []
+    tags: [ranged, debuff]
+    animation_key: cast
+    vfx_key: wild_shimmer
+    ai_tags: [damage, debuff]
+
+  - id: kindle_storm
+    name: "Kindle Storm"
+    class_id: mage
+    move_type: magical
+    property: arcane
+    element: fire
+    slot: gambit
+    power: 15
+    accuracy: 0.9
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: scorched, duration: 2, value: 4, target: enemy}]
+    is_buff_move: false
+    terrain_effects: []
+    tags: [ranged]
+    animation_key: cast_heavy
+    vfx_key: flame_burst
+    ai_tags: [damage]
+    speed: -10
+
+  - id: stone_whisper
+    name: "Stone Whisper"
+    class_id: sorcerer
+    move_type: magical
+    property: arcane
+    element: earth
+    slot: signature
+    power: 10
+    accuracy: 0.9
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: petrified, duration: 1, target: enemy}]
+    is_buff_move: false
+    terrain_effects: []
+    tags: [ranged, debuff]
+    animation_key: curse
+    vfx_key: hex_sigil
+    ai_tags: [damage, debuff]
+
+  - id: nightbloom
+    name: "Nightbloom"
+    class_id: sorcerer
+    move_type: magical
+    property: arcane
+    element: dark
+    slot: gambit
+    power: 22
+    accuracy: 0.9
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: poison, duration: 4, target: enemy}]
+    per_debuff_bonus: 0.15
+    is_buff_move: false
+    terrain_effects: []
+    tags: [ranged]
+    animation_key: cast_heavy
+    vfx_key: hex_sigil
+    ai_tags: [damage, finisher]
+    speed: -10
+
+  - id: venom_blade
+    name: "Venom Blade"
+    class_id: assassin
+    move_type: physical
+    property: edge
+    element: dark
+    slot: signature
+    power: 14
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: [{status: poison, duration: 4, target: enemy}]
+    is_buff_move: false
+    terrain_effects: []
+    tags: [quick]
+    animation_key: slash
+    vfx_key: quick_flash
+    ai_tags: [damage, debuff]
+    speed: 10
+
+  - id: hollow_mark
+    name: "Hollow Mark"
+    class_id: assassin
+    move_type: physical
+    property: edge
+    element: wind
+    slot: gambit
+    power: 18
+    accuracy: 0.9
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: [{stat: def, amount: -8}]
+    self_stat_mods: []
+    status_effects: []
+    low_hp_bonus: {threshold: 0.4, amount: 0.6}
+    is_buff_move: false
+    terrain_effects: []
+    tags: [debuff]
+    animation_key: heavy_slash
+    vfx_key: quick_flash
+    ai_tags: [damage, finisher]
+
+  - id: tidal_palm
+    name: "Tidal Palm"
+    class_id: neutral
+    move_type: hybrid
+    property: impact
+    element: water
+    slot: signature
+    power: 15
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    lifesteal: 0.2
+    is_buff_move: false
+    terrain_effects: []
+    tags: [reliable]
+    animation_key: slash
+    vfx_key: wild_shimmer
+    ai_tags: [damage, heal]
+
+  - id: wayfinder_gale
+    name: "Wayfinder Gale"
+    class_id: neutral
+    move_type: hybrid
+    property: arcane
+    element: wind
+    slot: gambit
+    power: 16
+    accuracy: 0.9
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    status_effects: []
+    distinct_move_bonus: 0.1
+    is_buff_move: false
+    terrain_effects: []
+    tags: [ranged]
+    animation_key: cast_heavy
+    vfx_key: wild_shimmer
+    ai_tags: [damage]
+    speed: -5
