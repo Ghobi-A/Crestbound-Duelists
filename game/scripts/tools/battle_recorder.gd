@@ -8,6 +8,7 @@ extends Node
 ##     --script=brace,strike,brace --out=/abs/dir [--profile=kai_unsettled] \
 ##     [--class=mage] [--stage=aftermath] [--every=1] [--max-frames=900] \
 ##     [--enemy-hp=1] [--player-hp=1] [--resonance=100] [--quick] [--touch]
+##     [--gear=iron_mace,ridge_mail]
 ##
 ## --script names menu labels (case-insensitive prefix) one per player turn,
 ## cycling; "auto" takes the default. Frames go to <out>/f_NNNNN.jpg.
@@ -62,6 +63,9 @@ func _seed() -> void:
 		if args.has("class"): GameState.stabilise_class(str(args["class"]))
 		for member in str(args.get("members", "")).split(",", false):
 			GameState.add_member(member, member)
+	for piece in str(args.get("gear", "")).split(",", false):   # --gear=iron_mace,ridge_mail
+		GameState.equipment_owned.append(piece)
+		GameState.equip("kai", piece)
 	GameState.set_flag("overworld_onboarding_seen")
 	GameState.set_flag("battle_onboarding_seen")
 	GameState.pending_encounter = str(args.get("encounter", "greymere_spar_danfor"))

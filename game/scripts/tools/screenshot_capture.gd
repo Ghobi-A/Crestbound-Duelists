@@ -254,6 +254,7 @@ func _drive_battle(scene: Node) -> void:
 
 
 var sweep_shot: Dictionary = {}
+var gear_ids: Array = []
 
 
 func _battle_shot() -> Dictionary:
@@ -277,6 +278,9 @@ func _parse_args() -> void:
 			sweep_shot["profile"] = arg.trim_prefix("--profile=")
 		elif arg.begins_with("--stage="):
 			sweep_shot["stage"] = arg.trim_prefix("--stage=")
+		# Equip Kai for any shot: --gear=iron_mace,ridge_mail
+		elif arg.begins_with("--gear="):
+			gear_ids = Array(arg.trim_prefix("--gear=").split(",", false))
 
 
 func _press_trade(panel: TradePanel) -> void:
@@ -295,6 +299,9 @@ func _seed_story(shot: Dictionary) -> void:
 		GameState.set_kai_profile(str(shot.profile))
 	if shot.has("class"):
 		GameState.stabilise_class(str(shot["class"]))
+	for piece in gear_ids:
+		GameState.equipment_owned.append(str(piece))
+		GameState.equip("kai", str(piece))
 	if shot.has("location"):
 		GameState.location_id = str(shot.location)
 		GameState.current_scene = str(WorldCatalog.location(GameState.location_id).scene)

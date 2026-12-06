@@ -70,6 +70,9 @@ const RIM_EVASIVE := Color(0.55, 1.0, 0.68, 0.8)
 const RIM_DEFLECT := Color(0.6, 0.85, 1.0, 1.0)
 var _aura_clock := 0.0   # awakened units shed rising motes (bounded, presentation only)
 var _rim: ShaderMaterial
+var _gear: Dictionary = {}       # GearLook.resolve(): the equipped weapon's look, or {}
+var _gear_item: Sprite2D         # an item drawn along the grip in place of the sheet's weapon
+var _gear_clock := 0.0
 var _rim_tween: Tween
 var _rim_kind := ""        # the steady rim now shown: "", "guard", "awake", "hex"
 var rim_strength := 0.0:
@@ -195,6 +198,7 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite.scale = Vector2.ONE * _display_scale
 	_sprite.position = -PresentationLayout.mirrored_anchor(_anchor, _frame_w, _sprite.flip_h) * _display_scale
 	_attach_rim()
+	_setup_gear(path)
 	_sprite_pivot = Node2D.new()
 	add_child(_sprite_pivot)
 	_sprite_pivot.add_child(_sprite)
@@ -229,6 +233,51 @@ func _attach_rim() -> void:
 	_rim.set_shader_parameter("rim_texels", clampf(1.1 / maxf(0.01, _display_scale), 1.0, 12.0))
 	_rim.set_shader_parameter("rim_strength", 0.0)
 	_sprite.material = _rim
+
+
+func _setup_gear(sheet_path: String) -> void:
+	## Equipped gear on Kai's sheet (GearLook): recolour or replace the weapon.
+	var worn: Array = []
+	for id in unit.equipment_id.split(",", false):
+		worn.append(id)
+	_gear = GearLook.resolve(sheet_path, worn)
+	if _gear.is_empty() or _rim == null:
+		return
+	var mask_path := str(_gear.sheet.get("mask", ""))
+	if not ResourceLoader.exists(mask_path):
+		push_error("DuelistSprite: gear mask missing: " + mask_path)
+		_gear = {}
+		return
+	_rim.set_shader_parameter("gear_on", true)
+	_rim.set_shader_parameter("gear_mask", load(mask_path))
+	_rim.set_shader_parameter("gear_hide", 1.0 if _gear.hide else 0.0)
+	var colors := GearLook.ramp(_gear.look)
+	for i in mini(4, colors.size()):
+		_rim.set_shader_parameter("gear_ramp_%d" % i, colors[i])
+	if _gear.hide and ResourceLoader.exists(str(_gear.look.get("image", ""))):
+		_gear_item = Sprite2D.new()
+		_gear_item.texture = load(str(_gear.look.image))
+		_gear_item.centered = false
+		_gear_item.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_sprite.add_child(_gear_item)
+
+
+func gear_look() -> Dictionary:
+	return _gear
+
+
+func gear_item() -> Sprite2D:
+	return _gear_item
+
+
+func _update_gear(index: int) -> void:
+	if _gear_item == null:
+		return
+	var frames: Array = _gear.sheet.get("frames", [])
+	var line = frames[index] if index >= 0 and index < frames.size() else null
+	_gear_item.visible = line != null
+	if line != null:
+		_gear_item.transform = GearLook.item_transform(_gear.look, line, _frame_w, _sprite.flip_h)
 
 
 func has_rim() -> bool:
@@ -473,6 +522,7 @@ func _apply_frame() -> void:
 	if _rim != null:
 		var r := _sprite.region_rect
 		_rim.set_shader_parameter("region", Vector4(r.position.x, r.position.y, r.size.x, r.size.y))
+	_update_gear(index)
 
 
 func _effective_state(name: String) -> Dictionary:
