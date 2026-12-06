@@ -63,6 +63,58 @@ static func make_texture(icon_name: String) -> AtlasTexture:
 	return atlas
 
 
+# ── Item art (gear and supplies) ─────────────────────────────────────
+# Full-colour icons, one per equipment or item id, packed by
+# tools/build_gpt_art.py. Drawn untinted at any size (the cells are 48 px,
+# 4x the 12 px they usually show at on the 320x180 canvas).
+
+const ITEM_ATLAS_PATH := "res://assets/ui/item_icons.png"
+const ITEM_MANIFEST_PATH := "res://assets/ui/item_icons.json"
+
+static var _item_manifest: Dictionary = {}
+static var _item_atlas: Texture2D
+static var _items_loaded := false
+
+
+static func _ensure_items_loaded() -> void:
+	if _items_loaded:
+		return
+	_items_loaded = true
+	if not ResourceLoader.exists(ITEM_ATLAS_PATH) or not FileAccess.file_exists(ITEM_MANIFEST_PATH):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(ITEM_MANIFEST_PATH))
+	if parsed is Dictionary:
+		_item_manifest = parsed
+		_item_atlas = load(ITEM_ATLAS_PATH)
+
+
+static func has_item(item_id: String) -> bool:
+	_ensure_items_loaded()
+	return _item_atlas != null and _item_manifest.get("icons", {}).has(item_id)
+
+
+static func _item_region(item_id: String) -> Rect2:
+	var cell: Array = _item_manifest["icons"][item_id]
+	var side := int(_item_manifest.get("icon_size", 48))
+	return Rect2(int(cell[0]) * side, int(cell[1]) * side, side, side)
+
+
+static func draw_item(canvas: CanvasItem, item_id: String, rect: Rect2, modulate := Color.WHITE) -> void:
+	## Draws an item's icon into rect; nothing for an id without art.
+	if not has_item(item_id):
+		return
+	canvas.draw_texture_rect_region(_item_atlas, rect, _item_region(item_id), modulate)
+
+
+static func item_texture(item_id: String) -> AtlasTexture:
+	if not has_item(item_id):
+		return null
+	var atlas := AtlasTexture.new()
+	atlas.atlas = _item_atlas
+	atlas.region = _item_region(item_id)
+	return atlas
+
+
 static func slot_icon(slot: String) -> String:
 	## Maps a move's data-defined slot onto its icon. Unknown slots fall
 	## back to the basic blade rather than drawing nothing.

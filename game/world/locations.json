@@ -526,14 +526,14 @@
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "eidros_stone",
           "tile": [
             31,
             8
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "eidros_stone",
           "tile": [
             6,
             31
@@ -3708,7 +3708,7 @@
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "eidros_stone",
           "tile": [
             11,
             6
@@ -4034,7 +4034,7 @@
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "eidros_stone",
           "tile": [
             9,
             5
@@ -4062,7 +4062,7 @@
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "eidros_stone",
           "tile": [
             12,
             13

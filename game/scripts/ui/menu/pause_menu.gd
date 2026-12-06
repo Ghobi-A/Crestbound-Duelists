@@ -488,11 +488,12 @@ func _draw_equip() -> void:
 		var selected := in_content and i == row
 		if selected:
 			UiStyle.draw_selection_band(_page, band)
-		_text(band.position + Vector2(5, 7), str(EQUIP_SLOTS[i][1]).to_upper(), 5, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-		_text(band.position + Vector2(5, 13.5), str(piece.get("name", "—")), 7, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, 100, UiStyle.SERIF_BOLD)
+		UiIcons.draw_item(_page, piece_id, Rect2(band.position + Vector2(2, 1), Vector2(13, 13)))
+		_text(band.position + Vector2(18, 7), str(EQUIP_SLOTS[i][1]).to_upper(), 5, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+		_text(band.position + Vector2(18, 13.5), str(piece.get("name", "—")), 7, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, 100, UiStyle.SERIF_BOLD)
 		var kind := str(piece.get("kind", ""))
 		if kind != "":
-			_text(band.position + Vector2(110, 13.5), kind.capitalize(), 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
+			_text(band.position + Vector2(123, 13.5), kind.capitalize(), 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
 	var focus_id := GameState.worn_in(entry, str(EQUIP_SLOTS[clampi(row, 0, EQUIP_SLOTS.size() - 1)][0])) if in_content else ""
 	var note := str(GameData.get_equipment(focus_id).get("description", "")) if focus_id != "" else "Gear is bought from traders; each piece suits certain classes."
 	var lines := UiStyle.wrap(note, CONTENT.size.x - 16, 6)
@@ -568,7 +569,8 @@ func _draw_inventory() -> void:
 		var band := Rect2(x - 3, CONTENT.position.y + 19 + (i - first) * 13, CONTENT.size.x - 10, 12)
 		if i == selected:
 			UiStyle.draw_selection_band(_page, band)
-		_text(band.position + Vector2(5, 8.5), "%s  ×%d" % [items[i].name, items[i].count], 7,
+		UiIcons.draw_item(_page, str(items[i].id), Rect2(band.position + Vector2(2, 0.5), Vector2(11, 11)))
+		_text(band.position + Vector2(16, 8.5), "%s  ×%d" % [items[i].name, items[i].count], 7,
 			UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT)
 	if not items.is_empty():
 		var lines := UiStyle.wrap(str(items[selected].text), CONTENT.size.x - 16, 7)

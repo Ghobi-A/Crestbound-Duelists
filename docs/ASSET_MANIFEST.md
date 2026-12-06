@@ -53,10 +53,17 @@ Townsfolk keys: `elder_woman`, `farmboy`, `farmhand_capped`, `guard_spear`,
 | `greymere-court-arch` | Navigation/story landmark | `game/assets/landmarks/greymere_court_arch.png` | 64×64 + sidecar anchor | sealed, open, cleared glow | missing (atlas stand-in) | P0 |
 | `hollow-court-node` | Battle/story focal landmark | `game/assets/landmarks/hollow_court_node.png` | 64×64 horizontal + sidecar | dormant pulse, responding, awakened | missing (background stand-in) | P0 |
 | `rejected-grave` | The unmarked grave, Route 01's old den clearing | `game/assets/route01/rejected_grave.png` (`rejected_grave` in `environment.json`) | 254×150, drawn 22 px wide | one state | PixelLab create_image_pro, 2026-11-30 | P2 |
+| `eidros-stone` | The carved Eidros stones (the five lore carvings in Greymere and the Hollow Court) | `game/assets/route01/eidros_stone.png` (`eidros_stone` in `environment.json`) | 128×182, drawn 14 px wide | one state | GPT Image (project owner), 2026-12-06; sliced from `tools/art_sources/gpt_image_2026-12-06.png` by `tools/build_gpt_art.py` | P2 |
 | `crest-awakening-cine` | Kai's hand as his Crest takes hold (the six Crest awakening cutscenes) | `game/assets/cinematics/opening/s5_crest.png`, timelines built by `tools/build_crest_awakening.py` | 688×384 | one plate, tinted per Crest in the timeline | PixelLab create_image_pro with the opening's style image, 2026-12-04 | P1 |
 | `greymere-lighting` | Atmosphere support | `game/assets/tiles/{glow,vignette}.png` | 48×48 and 320×180 | static modulation | support | P2 |
 
 ## VFX, UI and audio
+
+| Asset ID | Subject / purpose | Target path | Dimensions / layout | Required states | Status | Priority |
+| --- | --- | --- | --- | --- | --- | --- |
+| `item-icons` | Gear and supply icons: shop and bag, Equip and Inventory tabs, battle Items list | `game/assets/ui/item_icons.png` + `item_icons.json` (id → cell) | 48 px cells, 8 columns; drawn at 11–13 px | one per equipment and item id (32) | GPT Image (project owner), 2026-12-06; sliced from `tools/art_sources/gpt_image_2026-12-06.png` by `tools/build_gpt_art.py` (magenta key, grid-line cleanup, nearest fit) | P1 |
+| `minigame-goat-roundup` | Goat Round-Up: goat walk sheet, yard tile, pen fence | `game/assets/minigames/{goat,yard_tile,pen_fence}.png` | goat 4×4 frames of 64 (rows down, up, left, right; idle + 3 walk); yard 64×64; fence 4 cells of 64 | — | GPT Image (project owner), 2026-12-06; `tools/build_gpt_art.py`. Kai reuses his overworld sprite | P2 |
+| `minigame-spring-ripple` | The Spring's Ripple: basin, ripple marker, gold band | `game/assets/minigames/{spring_basin,ripple_marker,gold_band}.png` | 864×160, 48×96, 96×48 | — | GPT Image (project owner), 2026-12-06; `tools/build_gpt_art.py` | P2 |
 
 | Asset ID | Purpose | Target path | Dimensions / layout | Required states | Status | Priority |
 | --- | --- | --- | --- | --- | --- | --- |

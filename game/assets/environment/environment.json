@@ -716,6 +716,27 @@
         1
       ],
       "nearest": true
+    },
+    "eidros_stone": {
+      "sheet": "res://assets/route01/eidros_stone.png",
+      "region": [
+        0,
+        0,
+        128,
+        182
+      ],
+      "anchor": [
+        64,
+        174
+      ],
+      "width": 14,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "nearest": true
     }
   }
 }

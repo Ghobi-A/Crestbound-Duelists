@@ -21,6 +21,7 @@ var _funds: Label
 var _rows: Array[Label] = []
 var _prices: Array[Label] = []
 var _owned: Array[Label] = []
+var _icons: Array[TextureRect] = []
 var _scroll := 0
 var _hints: HintBar
 var _band: UiDecor
@@ -46,7 +47,15 @@ func _ready() -> void:
 	# Name, price and stock in aligned columns, one row each.
 	for i in VISIBLE_ROWS:
 		var y := LIST_TOP + i * ROW_HEIGHT
-		_rows.append(UiStyle.make_label(_panel, Rect2(16, y, 118, 10), "", 6, UiStyle.TEXT, UiStyle.MEDIUM))
+		var icon := TextureRect.new()
+		icon.position = Vector2(13, y - 0.5)
+		icon.size = Vector2(11, 11)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_panel.add_child(icon)
+		_icons.append(icon)
+		_rows.append(UiStyle.make_label(_panel, Rect2(26, y, 108, 10), "", 6, UiStyle.TEXT, UiStyle.MEDIUM))
 		var price := UiStyle.make_label(_panel, Rect2(134, y, 34, 10), "", 6, UiStyle.TEXT, UiStyle.MEDIUM)
 		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		_prices.append(price)
@@ -104,9 +113,11 @@ func _refresh() -> void:
 		_rows[i].visible = shown
 		_prices[i].visible = shown and shopping
 		_owned[i].visible = shown
+		_icons[i].visible = shown
 		if shown:
 			var item: Dictionary = _items[index]
 			var id := str(item.id)
+			_icons[i].texture = UiIcons.item_texture(id)
 			_rows[i].text = str(item.name)
 			_prices[i].text = "%d C" % int(item.price)
 			if item.get("gear", false):

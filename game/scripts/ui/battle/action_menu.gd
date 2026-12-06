@@ -306,7 +306,12 @@ func _draw() -> void:
 		if i == cursor and entry.enabled:
 			colour = UiStyle.GOLD_BRIGHT
 		var icon_colour := (UiStyle.GOLD_BRIGHT if i == cursor else UiStyle.GOLD) if entry.enabled else UiStyle.TEXT_FAINT
-		UiStyle.draw_glyph(self, glyph_for(entry), Vector2(row.position.x + 5.5, row.position.y + row.size.y / 2.0), 2.4, icon_colour)
+		if str(entry.get("kind", "")) == "item" and UiIcons.has_item(str(entry.get("item_id", ""))):
+			var side := minf(row.size.y - 1.0, 9.0)
+			UiIcons.draw_item(self, str(entry.item_id), Rect2(row.position.x + 5.5 - side / 2.0, row.position.y + (row.size.y - side) / 2.0, side, side),
+				Color.WHITE if entry.enabled else Color(1, 1, 1, 0.5))
+		else:
+			UiStyle.draw_glyph(self, glyph_for(entry), Vector2(row.position.x + 5.5, row.position.y + row.size.y / 2.0), 2.4, icon_colour)
 		var text_x := row.position.x + 12.0
 		var note_width := 0.0
 		if entry.note != "":

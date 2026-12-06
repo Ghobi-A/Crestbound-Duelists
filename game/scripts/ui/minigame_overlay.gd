@@ -16,6 +16,13 @@ signal finished(won: bool, lines: Array)
 const ARENA_RECT := Rect2(52, 34, 216, 112)   # canvas space; 320x180 base
 const RESULT_HOLD := 1.4
 const FENCE_SHY := 1.2   # tiles from the fence at which a loose goat veers back in
+const ART := "res://assets/minigames/"
+const GOAT_FRAME := 64          # goat.png: 4x4 frames; rows down, up, left, right; cols idle, walk 1-3
+const FENCE_CELL := 64          # pen_fence.png: rail, post, corner, gate
+const ART_SCALE := 0.25         # sheets are packed at 4x their canvas size
+const BASIN_SCALE := 0.36       # spring_basin.png fitted to the panel
+const BASIN_WATER := Rect2(222, 57, 425, 37)   # the basin's open water, in sheet pixels
+const WORLD_TILE := 16.0        # an overworld tile; Kai is drawn at the arena's tile scale
 
 var active := false
 var game: Dictionary = {}
@@ -42,6 +49,11 @@ var _status: Label
 var _canvas: Control
 var _hints: HintBar
 var _hold := 0.0
+var _art: Dictionary = {}       # name -> Texture2D, loaded once
+var _kai_node: Node2D
+var _kai_sprite: OverworldSprite
+var _kai_walk := 0.0            # tiles walked, drives Kai's stride
+var _kai_facing := Vector2i.DOWN
 
 
 func _ready() -> void:
@@ -71,6 +83,7 @@ func open(game_id: String, seed_value: int = -1) -> bool:
 		push_error("MiniGameOverlay: unknown mini-game " + game_id)
 		return false
 	start(game, seed_value if seed_value >= 0 else randi())
+	_attach_kai()
 	_title.text = str(game.name).to_upper()
 	_hints.set_items([["move", "Walk"], ["cancel", "Give up"]] if kind == "herd"
 		else [["interact", "Stop"], ["cancel", "Leave"]])
@@ -245,7 +258,10 @@ func _process(delta: float) -> void:
 		_refresh()
 		return
 	if kind == "herd":
-		step(delta, Input.get_vector("move_left", "move_right", "move_up", "move_down"))
+		var move := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+		var before := kai
+		step(delta, move)
+		_track_kai(kai - before)
 	else:
 		tick_ripple(delta)
 	_refresh()
@@ -282,30 +298,169 @@ func _to_screen(at: Vector2) -> Vector2:
 	return origin + at * scale
 
 
-func _draw_game() -> void:
-	if game.is_empty():
+func _texture(name: String) -> Texture2D:
+	if not _art.has(name):
+		var path := ART + name + ".png"
+		_art[name] = load(path) if ResourceLoader.exists(path) else null
+	return _art[name]
+
+
+func _tile_px() -> float:
+	return (_to_screen(Vector2.ONE) - _to_screen(Vector2.ZERO)).x
+
+
+func _attach_kai() -> void:
+	## Kai walks the yard in his own overworld sprite, at the arena's tile scale.
+	if _kai_node != null:
+		_kai_node.queue_free()
+		_kai_node = null
+		_kai_sprite = null
+	if kind != "herd":
 		return
-	if kind == "herd":
-		var arena := _arena_size()
-		_canvas.draw_rect(Rect2(_to_screen(Vector2.ZERO), _to_screen(arena) - _to_screen(Vector2.ZERO)), Color("33452c"))
-		var pen := pen_rect()
-		var pen_rect_screen := Rect2(_to_screen(pen.position), _to_screen(pen.end) - _to_screen(pen.position))
-		_canvas.draw_rect(pen_rect_screen, Color("5a4a2e"))
-		_canvas.draw_rect(pen_rect_screen, UiStyle.GOLD, false, 1.0)
-		for goat in goats:
-			var at := _to_screen(goat.pos)
+	_kai_node = Node2D.new()
+	_canvas.add_child(_kai_node)
+	_kai_sprite = OverworldSprite.new()
+	if _kai_sprite.attach(_kai_node, OverworldPlayer.sprite_key()):
+		_kai_node.scale = Vector2.ONE * (_tile_px() / WORLD_TILE)
+		_kai_sprite.set_facing(_kai_facing)
+	else:
+		_kai_sprite = null
+	_kai_walk = 0.0
+	_place_kai()
+
+
+func _track_kai(moved: Vector2) -> void:
+	if moved.length() > 0.001:
+		_kai_facing = Vector2i(int(signf(moved.x)), 0) if absf(moved.x) > absf(moved.y) else Vector2i(0, int(signf(moved.y)))
+		_kai_walk += moved.length()
+	elif _kai_sprite != null:
+		_kai_walk = 0.0
+		_kai_sprite.rest()
+	_place_kai()
+
+
+func _place_kai() -> void:
+	if _kai_node == null:
+		return
+	_kai_node.position = _to_screen(kai)
+	if _kai_sprite != null:
+		_kai_sprite.set_facing(_kai_facing)
+		if _kai_walk > 0.0:
+			_kai_sprite.set_walk_phase(fposmod(_kai_walk, 1.0), int(_kai_walk) % 2)
+
+
+func _goat_row(dir: Vector2) -> int:
+	if absf(dir.x) > absf(dir.y):
+		return 2 if dir.x < 0.0 else 3
+	return 1 if dir.y < 0.0 else 0
+
+
+func _draw_herd() -> void:
+	var arena := _arena_size()
+	var top_left := _to_screen(Vector2.ZERO)
+	var field := Rect2(top_left, _to_screen(arena) - top_left)
+	var yard := _texture("yard_tile")
+	if yard != null:
+		# One yard tile per two arena tiles, clipped at the arena's edge.
+		var step := yard.get_width() * ART_SCALE
+		var y := 0.0
+		while y < field.size.y:
+			var x := 0.0
+			while x < field.size.x:
+				var size := Vector2(minf(step, field.size.x - x), minf(step, field.size.y - y))
+				_canvas.draw_texture_rect_region(yard, Rect2(field.position + Vector2(x, y), size),
+					Rect2(Vector2.ZERO, size / ART_SCALE))
+				x += step
+			y += step
+	else:
+		_canvas.draw_rect(field, Color("33452c"))
+	var pen := pen_rect()
+	var pen_screen := Rect2(_to_screen(pen.position), _to_screen(pen.end) - _to_screen(pen.position))
+	_canvas.draw_rect(pen_screen, Color(0.24, 0.18, 0.1, 0.35))
+	_draw_fence(pen_screen)
+	# Back to front, so a goat lower in the yard overlaps one behind it.
+	var order := range(goats.size())
+	order.sort_custom(func(a, b): return goats[a].pos.y < goats[b].pos.y)
+	var sheet := _texture("goat")
+	var goat_px := GOAT_FRAME * ART_SCALE * _tile_px() / WORLD_TILE
+	for index in order:
+		var goat: Dictionary = goats[index]
+		var at := _to_screen(goat.pos)
+		if sheet == null:
 			_canvas.draw_circle(at, 3.0, Color("e9e4d6"))
-			_canvas.draw_circle(at + Vector2(2.2 * signf(goat.dir.x if absf(goat.dir.x) > 0.1 else 1.0), -1.5), 1.4, Color("cfc6b0"))
+			continue
+		var rate := 4.0 if goat.penned else 9.0
+		var phase := int(elapsed * rate + index * 1.7) % 3
+		var src := Rect2(Vector2((1 + phase) * GOAT_FRAME, _goat_row(goat.dir) * GOAT_FRAME), Vector2(GOAT_FRAME, GOAT_FRAME))
+		_canvas.draw_texture_rect_region(sheet, Rect2(at - Vector2(goat_px / 2.0, goat_px * 0.8), Vector2(goat_px, goat_px)), src)
+	if _kai_sprite == null:
 		var kai_at := _to_screen(kai)
 		_canvas.draw_circle(kai_at, 3.5, UiStyle.GOLD_BRIGHT)
 		_canvas.draw_circle(kai_at, 3.5, Color("2a2a33"), false, 1.0)
-	else:
+
+
+func _draw_fence(pen: Rect2) -> void:
+	## A rail fence round the pen, open on the yard side (left) where goats are driven in.
+	var fence := _texture("pen_fence")
+	if fence == null:
+		_canvas.draw_rect(pen, UiStyle.GOLD, false, 1.0)
+		return
+	var cell := FENCE_CELL * ART_SCALE * _tile_px() / WORLD_TILE
+	var rail := Rect2(0, 0, FENCE_CELL, FENCE_CELL)
+	var post := Rect2(FENCE_CELL, 0, FENCE_CELL, FENCE_CELL)
+	var lift := Vector2(0, cell * 0.6)   # fence sprites stand on their bottom edge
+	# Top and bottom rails.
+	for edge_y in [pen.position.y, pen.end.y]:
+		var x := pen.position.x
+		while x < pen.end.x - 0.5:
+			var w := minf(cell, pen.end.x - x)
+			_canvas.draw_texture_rect_region(fence, Rect2(Vector2(x, edge_y) - lift, Vector2(w, cell)), Rect2(rail.position, Vector2(w / cell * FENCE_CELL, FENCE_CELL)))
+			x += cell
+	# Sides: posts down both, with a gap in the middle of the left.
+	var mid := pen.position.y + pen.size.y / 2.0
+	for side_x in [pen.position.x, pen.end.x]:
+		var y := pen.position.y + cell * 0.5
+		while y < pen.end.y:
+			var is_gate: bool = side_x == pen.position.x and absf(y - mid) < cell * 0.5
+			if not is_gate:
+				_canvas.draw_texture_rect_region(fence, Rect2(Vector2(side_x - cell / 2.0, y) - lift, Vector2(cell, cell)), post)
+			y += cell * 0.5
+	for corner in [pen.position, Vector2(pen.end.x, pen.position.y), Vector2(pen.position.x, pen.end.y), pen.end]:
+		_canvas.draw_texture_rect_region(fence, Rect2(corner - Vector2(cell / 2.0, 0) - lift, Vector2(cell, cell)), post)
+
+
+func _draw_timing() -> void:
+	var basin := _texture("spring_basin")
+	var shimmer := _texture("gold_band")
+	var marker := _texture("ripple_marker")
+	var band := float(game.rounds[mini(round_index, game.rounds.size() - 1)].band)
+	if basin == null or shimmer == null or marker == null:
 		var bar := Rect2(ARENA_RECT.position.x, ARENA_RECT.get_center().y - 6, ARENA_RECT.size.x, 12)
-		_canvas.draw_rect(bar, Color("1d3442"))
-		var band := float(game.rounds[mini(round_index, game.rounds.size() - 1)].band)
-		_canvas.draw_rect(Rect2(bar.position.x + (band_center - band / 2.0) * bar.size.x, bar.position.y, band * bar.size.x, bar.size.y), Color(UiStyle.GOLD, 0.75))
 		var x := bar.position.x + ripple * bar.size.x
+		_canvas.draw_rect(bar, Color("1d3442"))
+		_canvas.draw_rect(Rect2(bar.position.x + (band_center - band / 2.0) * bar.size.x, bar.position.y, band * bar.size.x, bar.size.y), Color(UiStyle.GOLD, 0.75))
 		_canvas.draw_line(Vector2(x, bar.position.y - 5), Vector2(x, bar.end.y + 5), UiStyle.TEXT, 2.0)
 		_canvas.draw_rect(bar, UiStyle.GOLD_DIM, false, 1.0)
+		return
+	# The ripple runs along the basin's water; the stone lip frames it.
+	var basin_rect := Rect2(ARENA_RECT.get_center() - basin.get_size() * BASIN_SCALE / 2.0, basin.get_size() * BASIN_SCALE)
+	_canvas.draw_texture_rect(basin, basin_rect, false)
+	var water := Rect2(basin_rect.position + BASIN_WATER.position * BASIN_SCALE, BASIN_WATER.size * BASIN_SCALE)
+	_canvas.draw_texture_rect(shimmer, Rect2(water.position.x + (band_center - band / 2.0) * water.size.x, water.position.y, band * water.size.x, water.size.y), false)
+	var marker_size := marker.get_size() * BASIN_SCALE
+	var x := water.position.x + ripple * water.size.x
+	_canvas.draw_texture_rect(marker, Rect2(Vector2(x - marker_size.x / 2.0, water.get_center().y - marker_size.y / 2.0), marker_size), false)
+
+
+func _draw_game() -> void:
+	if game.is_empty():
+		return
+	if _kai_node != null:
+		_kai_node.visible = kind == "herd"
+		_place_kai()
+	if kind == "herd":
+		_draw_herd()
+	else:
+		_draw_timing()
 	if done:
 		UiStyle.draw_text(_canvas, Vector2(ARENA_RECT.position.x, ARENA_RECT.end.y + 4), result_text(), 6, UiStyle.TEXT)

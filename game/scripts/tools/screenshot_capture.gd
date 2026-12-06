@@ -94,6 +94,7 @@ const STORY_SHOTS := {
 	"story_spar": {"location": "greymere", "tile": [15, 21], "facing": [0, -1], "dialogue": "joey_talk"},
 	"story_cordon": {"location": "greymere", "tile": [17, 11], "facing": [0, -1], "stage": "cordon", "flags": ["almyra_arrived", "cordon_up", "seen_almyra_arrives"], "dialogue": "danfor_cordon"},
 	"story_greymaw_den": {"location": "route_01", "tile": [6, 28], "stage": "village", "facing": [1, 0]},
+	"story_waystone": {"location": "greymere", "tile": [33, 8], "stage": "village", "facing": [-1, 0]},
 	"story_court_stair": {"location": "court_stair", "spawn": "entrance", "stage": "incident"},
 	"story_court_gallery": {"location": "court_gallery", "spawn": "almyra", "stage": "incident", "flags": ["seen_court_stair_arrive"]},
 	"story_court_chamber": {"location": "court_chamber", "spawn": "entrance", "stage": "incident"},
@@ -192,6 +193,7 @@ func _ready() -> void:
 			for i in 60: scene._minigame.step(1.0 / 30.0, Vector2(1, -0.4))
 		else:
 			scene._minigame.tick_ripple(0.4)
+		scene._minigame._refresh()
 		scene._minigame.set_process(false)
 	elif target.begins_with("menu_"):
 		if target == "menu_lore":
@@ -202,6 +204,10 @@ func _ready() -> void:
 			for piece in ["emberbrand", "round_shield", "ridge_mail", "road_charm"]:
 				GameState.equipment_owned.append(piece)
 				GameState.equip("kai", piece)
+		if target == "menu_inventory":
+			# A stocked bag, so the item icons show.
+			for item_id in ["potion", "hi_potion", "clearwater", "resonance_tonic"]:
+				GameState.inventory[item_id] = int(GameState.inventory.get(item_id, 0)) + 2
 		scene.open_menu()
 		scene._pause.select_tab("Journal" if target == "menu_lore" else target.trim_prefix("menu_").capitalize())
 		if target == "menu_lore":
