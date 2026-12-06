@@ -79,3 +79,14 @@ commercial portfolio use, expressed in the game's own identity: dark fantasy,
 moonlit ruined stone, desaturated foliage, warm Crest gold, spectral violet
 manifestations, strong original silhouettes, restrained dramatic effects, and
 a cohesive late-16-bit presentation.
+
+## 3. Project concept art (owner-supplied)
+
+Kai concept art made by the project owner with GPT Image (2026-12-06).
+Reference only: nothing in the game loads these, and the shipped sprites
+remain the source of truth for how Kai looks in play.
+
+| File | Purpose |
+| --- | --- |
+| `kai_concept/kai_class_lineup.png` | Kai in all six class outfits (Warrior, Guardian, Mage, Sorcerer, Assassin, Neutral): silhouettes, palettes, weapons and Crest hand effects |
+| `kai_concept/kai_unbonded_turnaround.png` | Unbonded Kai, side and front: blue shirt, brown vest, belts, boots and sword; proportions and costume detail |
