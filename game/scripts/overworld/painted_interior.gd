@@ -77,52 +77,121 @@ func _ready() -> void:
 
 
 func _build_water() -> void:
-	## Keep the causeway and ledges readable, with a continuous painted pool
-	## and a cold highlight where water meets walkable stone.
+	## A painted pool. The depth gradient and the broken stone coping are baked
+	## once into an overlay; only the shimmer and drifting leaves redraw.
 	var water := Node2D.new()
 	water.z_as_relative = false
 	water.z_index = -17
 	var texture: Texture2D = preload("res://assets/environment/painted/water.png")
 	var source_step := texture.get_size() / 4.0
 	water.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	var cells: Array[Vector2i] = []
+	for y in rows.size():
+		for x in str(rows[y]).length():
+			if _water_at(Vector2i(x, y)):
+				cells.append(Vector2i(x, y))
+	if cells.is_empty():
+		return
+	var lo := cells[0]
+	var hi := cells[0]
+	for tile in cells:
+		lo = Vector2i(mini(lo.x, tile.x), mini(lo.y, tile.y))
+		hi = Vector2i(maxi(hi.x, tile.x), maxi(hi.y, tile.y))
+	var overlay := ImageTexture.create_from_image(_bake_pool(cells, lo, hi))
 	water.draw.connect(func() -> void:
-		for y in rows.size():
-			for x in str(rows[y]).length():
-				if not _water_at(Vector2i(x, y)):
-					continue
-				var cell := Rect2(Vector2(x, y) * TILE, Vector2.ONE * TILE)
-				var sample := Rect2(Vector2(x % 4, y % 4) * source_step, source_step)
-				water.draw_texture_rect_region(texture, cell, sample, Color(0.88, 1.0, 1.0))
-				water.draw_rect(cell, Color(0.14, 0.46, 0.56, 0.20))
-				for direction in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
-					if not _water_at(Vector2i(x, y) + direction):
-						_draw_water_edge(water, cell.get_center(), Vector2(direction), x + y)
-				if (x * 3 + y * 5) % 4 == 0:
-					var ripple := cell.position + Vector2(2 + (y % 3), 4 + (x % 7))
-					water.draw_line(ripple, ripple + Vector2(8, 0), Color(0.58, 0.83, 0.87, 0.35), 0.65)
+		var t := Time.get_ticks_msec() / 1000.0
+		for tile: Vector2i in cells:
+			var cell := Rect2(Vector2(tile) * TILE, Vector2.ONE * TILE)
+			var sample := Rect2(Vector2(tile.x % 4, tile.y % 4) * source_step, source_step)
+			water.draw_texture_rect_region(texture, cell, sample, Color(1.35, 1.7, 1.85))
+		# Shimmer: short highlight strokes drifting with the current.
+		for tile: Vector2i in cells:
+			var h := (tile.x * 7 + tile.y * 13) % 5
+			if h > 1:
+				continue
+			var cell_pos := Vector2(tile) * TILE
+			var drift := fmod(t * 3.0 + h * 5.0 + tile.x * 2.3, TILE - 8.0)
+			var y := 5.0 + float((tile.x * 5 + tile.y * 3) % 7)
+			var glow := 0.35 + 0.2 * sin(t * 1.7 + tile.x + tile.y * 2.0)
+			water.draw_line(cell_pos + Vector2(drift, y), cell_pos + Vector2(drift + 6.0, y), Color(0.85, 1.0, 1.0, glow), 0.9)
+		# A few leaves drift slowly along the pool.
+		var first := Vector2(lo) * TILE
+		var span := Vector2(hi - lo + Vector2i.ONE) * TILE
+		for i in 5:
+			var x := first.x + fmod(i * 61.0 + t * (1.5 + i * 0.4), span.x)
+			var y := first.y + 7.0 + fmod(i * 23.0, maxf(1.0, span.y - 14.0)) + sin(t * 0.8 + i) * 1.5
+			if not _water_at(Vector2i(int(x / TILE), int(y / TILE))):
+				continue
+			water.draw_circle(Vector2(x, y), 1.3, Color("8d9c50"), true, -1.0, true)
+			water.draw_circle(Vector2(x + 0.6, y - 0.4), 0.6, Color("c3cf7a"), true, -1.0, true)
+		water.draw_texture(overlay, Vector2(lo) * TILE)
+		_draw_causeway(water)
 	)
 	add_child(water)
+	get_tree().process_frame.connect(water.queue_redraw)
 
 
-func _draw_water_edge(water: Node2D, center: Vector2, outward: Vector2, seed: int) -> void:
-	var side := outward.orthogonal()
-	var edge := center + outward * 7.5
-	# Stone coping sits inside the non-walkable water cell. Keep the
-	# entire silhouette off the adjacent walkable bank.
-	for block in range(2):
-		var start := edge + side * (-8.0 + float(block) * 8.0)
-		var depth := 2.4 + float((seed + block * 3) % 4) * 0.65
-		var slab := PackedVector2Array([start, start + side * 7.6,
-			start + side * 7.0 - outward * depth, start + side * 0.8 - outward * (depth + 0.8)])
-		water.draw_colored_polygon(slab, Color("4a5357") if block == 0 else Color("586163"))
-		water.draw_line(slab[0], slab[1], Color("818a84"), 0.7)
-		water.draw_line(slab[2], slab[3], Color("222f3d"), 0.8)
-	var points := PackedVector2Array()
-	for i in range(5):
-		var inset := float((i * 3 + seed) % 4) * 0.6 if i % 4 != 0 else 0.0
-		points.append(edge + side * (i * 4.0 - 8.0) - outward * (5.0 + inset))
-	water.draw_polyline(points, Color("2d5561"), 2.0)
-	water.draw_polyline(points, Color("83a9a7"), 0.65)
+func _bake_pool(cells: Array[Vector2i], lo: Vector2i, hi: Vector2i) -> Image:
+	## Per pixel: distance to the nearest bank decides depth shade, and a
+	## ragged band of coping stones (with the odd missing stone) at the rim.
+	var size := (hi - lo + Vector2i.ONE) * TILE
+	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
+	for tile in cells:
+		for py in TILE:
+			for px in TILE:
+				var world := Vector2(tile * TILE) + Vector2(px + 0.5, py + 0.5)
+				var dist := 99.0
+				var along := 0.0
+				for oy in [-1, 0, 1]:
+					for ox in [-1, 0, 1]:
+						var other := tile + Vector2i(ox, oy)
+						if (ox == 0 and oy == 0) or _water_at(other):
+							continue
+						var r := Rect2(Vector2(other * TILE), Vector2.ONE * TILE)
+						var d := Vector2(maxf(maxf(r.position.x - world.x, 0.0), world.x - r.end.x),
+							maxf(maxf(r.position.y - world.y, 0.0), world.y - r.end.y)).length()
+						if d < dist:
+							dist = d
+							along = world.x if oy != 0 else world.y
+				var stone := int(floor(along / 5.0)) + (tile.x * 3 + tile.y * 5)
+				var width := 4.0 + float(abs(stone * 7) % 3)
+				var colour := Color(0, 0, 0, 0)
+				if dist < width and abs(stone * 13) % 9 != 0:
+					var shade := 0.82 + 0.06 * float(abs(stone * 5) % 4)
+					colour = Color(1.25 * shade, 1.1 * shade, 0.92 * shade, 1.0)
+					if dist < 0.9:
+						colour = Color(1.0, 0.96, 0.86, 1.0)
+					elif dist > width - 0.9 or fmod(along, 5.0) < 0.7:
+						colour = Color(0.30, 0.27, 0.25, 1.0)
+					if abs(stone * 11) % 7 == 1 and dist > 1.0 and dist < 2.0:
+						colour = Color(0.62, 0.80, 0.42, 1.0)
+				elif dist < width + 3.0:
+					colour = Color(0.55, 0.88, 0.85, 0.22 * (1.0 - (dist - width) / 3.0))
+				else:
+					var deep := clampf((dist - width - 3.0) / 28.0, 0.0, 1.0)
+					colour = Color(0.02, 0.06, 0.15, 0.08 + 0.42 * deep)
+				image.set_pixel(tile.x * TILE + px - lo.x * TILE, tile.y * TILE + py - lo.y * TILE, colour)
+	return image
+
+
+func _draw_causeway(water: Node2D) -> void:
+	## Walkable tiles with water on both sides along one axis read as wet slabs.
+	for y in rows.size():
+		for x in str(rows[y]).length():
+			var tile := Vector2i(x, y)
+			if _water_at(tile) or str(rows[y])[x] in ["#", "_"]:
+				continue
+			var across := (_water_at(tile + Vector2i.LEFT) or _water_at(tile + Vector2i(-2, 0))) \
+				and (_water_at(tile + Vector2i.RIGHT) or _water_at(tile + Vector2i(2, 0)))
+			if not across:
+				continue
+			var cell := Rect2(Vector2(tile) * TILE, Vector2.ONE * TILE)
+			for half in 2:
+				var slab := Rect2(cell.position + Vector2(1.0, 1.0 + half * 8.0), Vector2(TILE - 2.0, 6.5))
+				water.draw_rect(slab, Color("a9a596"))
+				water.draw_line(slab.position, slab.position + Vector2(slab.size.x, 0), Color("e0dccb"), 0.7)
+				water.draw_line(slab.position + Vector2(0, slab.size.y), slab.end, Color("23303a"), 0.9)
+				water.draw_rect(Rect2(slab.position + Vector2(0, slab.size.y - 1.2), Vector2(slab.size.x, 1.2)), Color(0.2, 0.45, 0.5, 0.35))
 
 
 func _water_at(tile: Vector2i) -> bool:

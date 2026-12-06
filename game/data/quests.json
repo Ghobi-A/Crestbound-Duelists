@@ -194,12 +194,13 @@
       {
         "flag": "ferris_ledger_found",
         "id": "find",
-        "text": "Find Ferris's ledger near the Route 01 sign."
+        "just outside Greymere's south gate.": null,
+        "text": "Find Ferris's ledger behind the stone by the first Route 01 signpost"
       },
       {
         "flag": "ferris_ledger_returned",
         "id": "return",
-        "text": "Bring the ledger back to Old Ferris."
+        "text": "Bring the ledger back to Old Ferris by Greymere's south gate."
       }
     ],
     "summary": "Old Ferris has kept the lamp-oil ledger for forty years and lost it once: on the road this morning, somewhere near the outskirts sign."
@@ -287,14 +288,9 @@
     "start_flag": "ferris_rumour_heard",
     "steps": [
       {
-        "flag": "greymaw_tracks_found",
-        "id": "tracks",
-        "text": "Follow the tracks off the Route 01 road."
-      },
-      {
         "flag": "greymaw_den_won",
         "id": "den",
-        "text": "Face Old Greymaw at its den."
+        "text": "Face Old Greymaw at its den south of the Route 01 road."
       }
     ],
     "summary": "Old Ferris swears Old Greymaw is walking the ridge path again, and that the wolf only comes down before the frost."
@@ -316,17 +312,18 @@
       {
         "flag": "joey_crates_restacked",
         "id": "crates",
-        "text": "Stack Danfor's practice crates back up by the guardhouse."
+        "near the stalls.": null,
+        "text": "Restack the tipped practice crates east of the square"
       },
       {
         "flag": "joey_blade_returned",
         "id": "blade",
-        "text": "Return the practice blade Joey borrowed to Danfor."
+        "text": "Talk to Danfor in the square to return Joey's borrowed practice blade."
       },
       {
         "flag": "joey_spar_won",
         "id": "spar",
-        "text": "Spar with Joey."
+        "text": "Talk to Joey in the square and spar with him."
       }
     ],
     "summary": "After the Court, Joey has decided he is never again going to be the one who needs rescuing. He has a plan. It has three parts."
@@ -373,7 +370,7 @@
       {
         "flag": "herbs_gathered",
         "id": "gather",
-        "text": "Gather marshwort by the pond on Route 01."
+        "text": "Gather marshwort from the reeds on the south edge of the Route 01 pond."
       },
       {
         "flag": "herbs_delivered",

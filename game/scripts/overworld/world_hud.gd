@@ -6,6 +6,8 @@ class_name WorldHud
 ## (GameState.quest_updated) show briefly under the location plate.
 const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 var location_label: Label
+var _place: Control
+var _place_tween: Tween
 var _objective: Label
 var _objective_plate: UiPanel
 var prompt: HintBar
@@ -37,10 +39,12 @@ func _ready() -> void:
 	# After WorldLocation (priority 10) has shown or hidden the HUD this frame.
 	process_priority = 20
 	var canvas := PresentationLayout.CANVAS
-	add_child(UiDecor.create("fade_left", Rect2(0, 0, 150, HUD_HEIGHT)))
+	# The place name shows on arrival, then fades so the world stays clean.
 	var plate := Control.new()
 	plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(plate)
+	_place = plate
+	plate.add_child(UiDecor.create("fade_left", Rect2(0, 0, 150, HUD_HEIGHT)))
 	var mark := UiDecor.create("rule", Rect2(3, HUD_HEIGHT / 2.0 - 2, 6, 4))
 	plate.add_child(mark)
 	location_label = UiStyle.make_label(plate, Rect2(12, 1.8, 136, 9), "", 6, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY, 1)
@@ -118,6 +122,17 @@ func _on_quest_updated(_quest_id: String, text: String) -> void:
 	# hold each line until the HUD is back, so it is seen and heard.
 	_pending_notices.append(text)
 	refresh_objective()
+
+
+func show_location(place_name: String) -> void:
+	## Arrival title: the place's name for a moment, then nothing.
+	location_label.text = place_name
+	if _place_tween:
+		_place_tween.kill()
+	_place.modulate.a = 1.0
+	_place_tween = create_tween()
+	_place_tween.tween_interval(2.5)
+	_place_tween.tween_property(_place, "modulate:a", 0.0, 0.8)
 
 
 func refresh_objective() -> void:

@@ -13,6 +13,7 @@ minigames:
   - id: goat_roundup
     name: Goat Round-Up
     kind: herd
+    instructions: Walk behind the goats. They run from you, so drive them into the pen.
     arena: {width: 15, height: 9}
     pen: {x: 11, y: 2, width: 3, height: 3}
     goats: 5
@@ -26,6 +27,7 @@ minigames:
   - id: fountain_ripple
     name: The Spring's Ripple
     kind: timing
+    instructions: Press to stop the ripple while it is inside the gold band.
     rounds:
       - {speed: 0.8, band: 0.24, flag: fountain_round_1, prize: {crowns: 10}}
       - {speed: 1.25, band: 0.16, flag: fountain_round_2, prize: {items: {potion: 1}}}

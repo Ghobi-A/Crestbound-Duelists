@@ -1,6 +1,7 @@
 {
   "fountain_ripple": {
     "id": "fountain_ripple",
+    "instructions": "Press to stop the ripple while it is inside the gold band.",
     "kind": "timing",
     "name": "The Spring's Ripple",
     "rounds": [
@@ -46,6 +47,7 @@
     "flee_speed": 3.6,
     "goats": 5,
     "id": "goat_roundup",
+    "instructions": "Walk behind the goats. They run from you, so drive them into the pen.",
     "kind": "herd",
     "name": "Goat Round-Up",
     "pen": {

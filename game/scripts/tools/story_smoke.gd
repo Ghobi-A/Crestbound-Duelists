@@ -117,7 +117,7 @@ func check_stair_exits() -> void:
 		var direction := WorldCatalog.tile(passage.direction)
 		stair._player.tile = edge
 		stair._player.facing = direction
-		check(stair.context_verb() == passage.verb, "The stair shows the outward passage interaction")
+		check(stair.context_verb().begins_with(str(passage.verb)), "The stair shows the outward passage interaction")
 		if direction == Vector2i.LEFT:
 			press(stair, "interact")
 		else:
@@ -143,14 +143,14 @@ func check_civara_road() -> void:
 	if civara != null:
 		civara._player.tile = Vector2i(15, 21)
 		civara._player.facing = Vector2i.DOWN
-		check(civara.is_walkable(civara._player.tile) and civara.context_verb() == "Return", "The south road is walkable and marked")
+		check(civara.is_walkable(civara._player.tile) and civara.context_verb().begins_with("Return"), "The south road is walkable and marked")
 		press(civara, "interact")
 		var greymere := await wait_for_world("greymere")
 		if greymere != null:
 			check(greymere._player.tile == Vector2i(17, 8), "The south road returns Kai to Greymere's north arch")
 			greymere._player.tile = Vector2i(17, 6)
 			greymere._player.facing = Vector2i.UP
-			check(greymere.context_verb() == "Travel", "The north arch offers travel back to Civara")
+			check(greymere.context_verb().begins_with("Travel"), "The north arch offers travel back to Civara")
 			press(greymere, "interact")
 			greymere._dialogue.complete_reveal()
 			greymere._dialogue.confirm()

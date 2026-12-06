@@ -26,6 +26,8 @@ const DEBUG_ROWS := [
 	["clearwater", "+1 Clearwater"],
 	["class", "Kai's class"],
 	["resonance", "Full Resonance next battle"],
+	["crowns", "+100 Crowns"],
+	["xp", "+50 XP"],
 	["level", "Kai: +1 level"],
 	["mastery", "Kai: max class mastery"],
 	["warp:greymere:approach", "Warp: Greymere"],
@@ -219,6 +221,12 @@ func _debug_action(action: String) -> void:
 		"resonance":
 			GameState.debug_full_resonance = true
 			status_text = "Next battle opens with a full gauge."
+		"crowns":
+			GameState.crowns += 100
+			status_text = "%d Crowns." % GameState.crowns
+		"xp":
+			GameState.gain_xp(50)
+			status_text = "Kai: level %d, %d XP." % [GameState.level, GameState.xp]
 		"level":
 			GameState.debug_level_up()
 			status_text = "Kai is level %d." % GameState.level
@@ -725,11 +733,11 @@ func _draw_debug() -> void:
 	_heading("Debug (playtest)")
 	var x := CONTENT.position.x + 8
 	for i in DEBUG_ROWS.size():
-		var y := CONTENT.position.y + 22 + i * 7.0
+		var y := CONTENT.position.y + 20 + i * 6.4
 		var label := str(DEBUG_ROWS[i][1])
 		if str(DEBUG_ROWS[i][0]) == "class":
 			label += ":  < %s >" % CLASSES[_class_index()].capitalize()
 		var selected := in_content and i == row
 		if selected:
-			UiStyle.draw_selection_band(_page, Rect2(x - 3, y - 6, CONTENT.size.x - 10, 7.5), UiStyle.COMMAND)
+			UiStyle.draw_selection_band(_page, Rect2(x - 3, y - 5.6, CONTENT.size.x - 10, 6.8), UiStyle.COMMAND)
 		_text(Vector2(x, y), label, 6, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, CONTENT.size.x - 16, UiStyle.MEDIUM)

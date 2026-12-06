@@ -148,8 +148,8 @@ cast:
   - id: sealed_choir
     name: The Sealed Choir
     class_id: neutral
-    # Re-tuned for Brace's half-damage guard (Requiem braced lands at a quarter).
-    stat_scale: {hp: 10.5, mag: 2.7, res: 1.1}
+    # Playtest round 3: shorter (about 12-19 tactical rounds, was 19-30); magic up a touch.
+    stat_scale: {hp: 6.5, mag: 3.4, res: 1.1}
     position: front
     sprite_key: sealed_choir
     # Crestless gauge: the Final Verse answers once it is full (Collapse only).

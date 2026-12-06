@@ -1041,7 +1041,7 @@ _MINIGAME_KINDS = ("herd", "timing")
 
 def load_minigames() -> dict[str, dict]:
     """Overworld mini-games (minigames.yaml), validated by kind."""
-    records = _load_records("minigames.yaml", "minigames", ("name", "kind", "win_flags"))
+    records = _load_records("minigames.yaml", "minigames", ("name", "kind", "instructions", "win_flags"))
     for game_id, record in records.items():
         where = f"minigames.yaml '{game_id}'"
         if record["kind"] not in _MINIGAME_KINDS:

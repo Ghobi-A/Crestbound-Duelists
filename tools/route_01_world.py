@@ -228,19 +228,6 @@ def add_route(locations):
                 "verb": "Read",
                 "text": "North road closed. The next region will open in a future chapter.",
             },
-            # Foreshadowing on the main road, then the trail itself.
-            {
-                "tile": [12, 21],
-                "verb": "Look",
-                "text": "Paw prints the size of a dinner plate, pressed deep into the mud. They head south, off the road.",
-                "flag": "greymaw_tracks_found",
-            },
-            {
-                "tile": [4, 22],
-                "verb": "Look",
-                "text": "Claw marks score the bank. Something heavy has been using this gap in the hedge.",
-                "flag": "greymaw_tracks_found",
-            },
             {
                 "tile": [5, 30],
                 "verb": "Search",

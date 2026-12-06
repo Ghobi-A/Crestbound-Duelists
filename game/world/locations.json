@@ -3435,24 +3435,6 @@
         },
         {
           "tile": [
-            12,
-            21
-          ],
-          "verb": "Look",
-          "text": "Paw prints the size of a dinner plate, pressed deep into the mud. They head south, off the road.",
-          "flag": "greymaw_tracks_found"
-        },
-        {
-          "tile": [
-            4,
-            22
-          ],
-          "verb": "Look",
-          "text": "Claw marks score the bank. Something heavy has been using this gap in the hedge.",
-          "flag": "greymaw_tracks_found"
-        },
-        {
-          "tile": [
             5,
             30
           ],
@@ -3473,19 +3455,6 @@
           "show_if": [
             "greymaw_den_defeated"
           ]
-        },
-        {
-          "tile": [
-            12,
-            21
-          ],
-          "verb": "Follow Tracks",
-          "show_if": [
-            "stage>=aftermath",
-            "heard_grave_legend",
-            "!rejected_defeated"
-          ],
-          "text": "The old tracks turn west through a gap in the hedge, then head south. The stranger said the grave was just north of the ruined camp."
         },
         {
           "tile": [
@@ -3545,6 +3514,35 @@
             "lena_herbs_asked",
             "!herbs_gathered"
           ],
+          "reeds": true,
+          "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."
+        },
+        {
+          "tile": [
+            28,
+            7
+          ],
+          "verb": "Gather",
+          "flag": "herbs_gathered",
+          "show_if": [
+            "lena_herbs_asked",
+            "!herbs_gathered"
+          ],
+          "reeds": true,
+          "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."
+        },
+        {
+          "tile": [
+            29,
+            7
+          ],
+          "verb": "Gather",
+          "flag": "herbs_gathered",
+          "show_if": [
+            "lena_herbs_asked",
+            "!herbs_gathered"
+          ],
+          "reeds": true,
           "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."
         }
       ],

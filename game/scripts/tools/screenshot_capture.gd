@@ -97,6 +97,7 @@ const STORY_SHOTS := {
 	"story_waystone": {"location": "greymere", "tile": [33, 8], "stage": "village", "facing": [-1, 0]},
 	"story_court_stair": {"location": "court_stair", "spawn": "entrance", "stage": "incident"},
 	"story_court_gallery": {"location": "court_gallery", "spawn": "almyra", "stage": "incident", "flags": ["seen_court_stair_arrive"]},
+	"story_court_water": {"location": "court_gallery", "tile": [16, 11], "facing": [0, -1], "stage": "incident", "flags": ["seen_court_stair_arrive", "seen_court_gallery_arrive", "court_gallery_husk_won", "court_gallery_pair_won"]},
 	"story_court_chamber": {"location": "court_chamber", "spawn": "entrance", "stage": "incident"},
 	"story_aftermath": {"location": "greymere", "spawn": "aftermath", "stage": "incident", "flags": ["court_sealed_choir_won", "kai_bonded"], "profile": "kai_unsettled"},
 	"story_civara": {"location": "civara_forecourt", "spawn": "entrance", "stage": "civara"},

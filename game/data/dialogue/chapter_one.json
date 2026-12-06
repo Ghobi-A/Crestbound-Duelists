@@ -399,7 +399,7 @@
   {
    "speaker": "Old Ferris",
    "lines": [
-    "West clearing, then south through the hedge where it's torn. You'll see his marks. You'll smell him first."
+    "West clearing, then south through the hedge where it's torn. You'll smell him before you see him."
    ],
    "portrait": "townsfolk/torch_bearer",
    "show_if": [
@@ -435,7 +435,7 @@
    "portrait": "townsfolk/torch_bearer",
    "lines": [
     "Before you go: you haven't seen a ledger, have you? Brown cover, lamp-oil stain like a map of the coast.",
-    "Forty years of oil and wick in that book. I set it down by the outskirts sign this morning and walked off without it."
+    "Forty years of oil and wick in that book. I set it down by the first signpost on Route 01, just out of the south gate, and walked off without it. Behind the stone, I'd wager."
    ],
    "effects": {
     "flags": [
@@ -586,7 +586,7 @@
   {
    "speaker": "Lena",
    "lines": [
-    "Marshwort. The reeds on Route 01, by the pond. You'll know."
+    "Marshwort. The reeds along the south edge of the Route 01 pond. Cut them from the shore."
    ],
    "portrait": "lena",
    "show_if": [
@@ -1835,7 +1835,7 @@
    "speaker": "Joey",
    "portrait": "joey",
    "lines": [
-    "Crates first. East of the square. Stack them like Danfor does, corners in."
+    "Crates first. East of the square, by the stalls. Stack them like Danfor does, corners in."
    ],
    "show_if": [
     "joey_training_asked",
@@ -1846,7 +1846,7 @@
    "speaker": "Joey",
    "portrait": "joey",
    "lines": [
-    "The blade. Danfor's by the square. Tell him it was a loan. A long loan."
+    "The blade. Go and talk to Danfor, he's on the east side of the square. Tell him it was a loan. A long loan."
    ],
    "show_if": [
     "joey_crates_restacked",
@@ -2833,7 +2833,7 @@
    "speaker": "Hooded Stranger",
    "portrait": "townsfolk/hooded_stranger",
    "lines": [
-    "Take the south road out of Greymere. Once you see the paw prints, follow the hedge west, then down into the old wolf’s clearing. The unmarked grave is just north of the ruined camp.",
+    "Take the south road out of Greymere. Past the pond, follow the hedge west, then down into the old wolf’s clearing. The unmarked grave is just north of the ruined camp.",
     "Said the earth wouldn't keep him."
    ],
    "show_if": [

@@ -66,7 +66,7 @@ func _ready() -> void:
 	_pause.closed.connect(_on_menu_closed)
 	_pause.save_requested.connect(_on_menu_save)
 	_pause.title_requested.connect(func() -> void: SceneTransition.change_scene("res://scenes/boot/boot.tscn"))
-	_hud.location_label.text = str(definition.get("hud_name", definition.name)).to_upper()
+	_hud.show_location(str(definition.get("hud_name", definition.name)).to_upper())
 	GameState.current_scene = str(definition.scene)
 	GameState.location_id = location_id
 	GameState.location_revision = 1
@@ -116,8 +116,7 @@ func _build_world() -> void:
 				_blocked[Vector2i(x,y)] = true
 	if definition.has("painted"):
 		PaintedDressing.build(self, definition.rows, _blocked)
-		if location_id == "route_01":
-			_add_greymaw_tracks()
+	_add_reeds()
 	for door in definition.doors:
 		var tile := WorldCatalog.tile(door.tile)
 		if not WorldCatalog.present(door):
@@ -133,7 +132,9 @@ func _build_world() -> void:
 			_exits[WorldCatalog.tile(edge)] = exit
 		if exit.get("marker", false) or definition.get("painted_interior", {}).get("style", "") == "court":
 			_add_exit_marker(exit)
-			_add_exit_threshold(exit)
+			# Painted rooms carry their own stair art (PaintedInterior).
+			if not definition.has("painted_interior"):
+				_add_exit_threshold(exit)
 	if definition.has("painted_interior"):
 		return
 	var atmosphere := WorldAtmosphere.new()
@@ -240,23 +241,23 @@ func _process(_delta: float) -> void:
 	_hud.visible = not (_dialogue.active or _menu_open)
 	_hud.show_context(context_verb())
 
-func _add_greymaw_tracks() -> void:
-	var tracks := Node2D.new()
-	tracks.z_index = -16
-	tracks.draw.connect(func() -> void:
-		for item in definition.interactions:
-			if str(item.get("flag", "")) != "greymaw_tracks_found":
-				continue
-			var center := (Vector2(WorldCatalog.tile(item.tile)) + Vector2(0.5, 0.5)) * TILE
-			for stamp in 3:
-				var at := center + Vector2(-stamp * 4.1, stamp * 5.2 - 5.0)
-				tracks.draw_circle(at, 2.2, Color("392921"), true, -1.0, true)
-				for toe in 3:
-					var point := at + Vector2(-3.0 + 1.7 * toe, 2.1 + 0.6 * (toe % 2))
-					tracks.draw_circle(point, 0.75, Color("2c2119"), true, -1.0, true)
-	)
-	add_child(tracks)
-
+func _add_reeds() -> void:
+	## Marshwort clumps on gatherable water tiles, so the spot reads at a glance.
+	for item in definition.interactions:
+		if not item.get("reeds", false) or not WorldCatalog.present(item):
+			continue
+		var clump := Node2D.new()
+		clump.z_index = -14
+		clump.position = Vector2(WorldCatalog.tile(item.tile) * TILE)
+		clump.draw.connect(func() -> void:
+			for i in 7:
+				var x := 2.0 + i * 2.0
+				var top := 3.0 + float((i * 5) % 6)
+				clump.draw_line(Vector2(x, 15), Vector2(x + (i % 3 - 1) * 1.5, top), Color("3f6b3a"), 1.2)
+				clump.draw_line(Vector2(x + 0.5, 15), Vector2(x + 0.5 + (i % 3 - 1), top + 2), Color("7fae5a"), 0.8)
+			for leaf in [Vector2(4, 9), Vector2(10, 7), Vector2(13, 11)]:
+				clump.draw_circle(leaf, 1.6, Color("9cc76a"), true, -1.0, true))
+		add_child(clump)
 
 func _add_exit_threshold(exit: Dictionary) -> void:
 	if not WorldCatalog.present(exit) or exit.tiles.is_empty():
@@ -300,22 +301,16 @@ func _add_exit_marker(exit: Dictionary) -> void:
 	marker.position = center - direction * (TILE if direction.y != 0.0 else 2.0)
 	var destination := WorldCatalog.location(str(exit.destination_location))
 	var destination_name := str(destination.get("hud_name", destination.name)).trim_prefix("THE ")
+	# A small gold chevron only; the destination is named in the prompt
+	# when Kai is at the exit, so no signboards float over the world.
 	marker.draw.connect(func():
-		var plate := Rect2(-40, -11, 80, 22)
-		UiStyle.draw_panel(marker, plate, UiStyle.NEUTRAL, false)
-		var arrow := Vector2(direction.x * 33.0, direction.y * 8.0)
-		var side := direction.orthogonal() * 3.0
-		marker.draw_colored_polygon(PackedVector2Array([
-			arrow + direction * 4.0,
-			arrow - direction + side,
-			arrow - direction - side,
-		]), UiStyle.GOLD_BRIGHT)
-		var text_x := -33.0 + (-5.0 * direction.x)
-		var text_y := -3.0 if direction.y > 0.0 else -1.0
-		UiStyle.draw_text(marker, Vector2(text_x, text_y), str(exit.verb), 7, UiStyle.GOLD_BRIGHT,
-			66.0, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SEMIBOLD)
-		UiStyle.draw_text(marker, Vector2(text_x, text_y + 7.0), destination_name, 5, UiStyle.TEXT,
-			66.0, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM)
+		var tip := direction * 6.0
+		var side := direction.orthogonal() * 4.0
+		var shade := Color(0.05, 0.06, 0.08, 0.55)
+		marker.draw_colored_polygon(PackedVector2Array([tip + Vector2(0.6, 0.8), -direction * 2.0 + side + Vector2(0.6, 0.8),
+			-direction * 2.0 - side + Vector2(0.6, 0.8)]), shade)
+		marker.draw_colored_polygon(PackedVector2Array([tip, -direction * 2.0 + side, -direction * 2.0 - side]),
+			UiStyle.GOLD_BRIGHT)
 	)
 	marker.visible = WorldCatalog.present(exit)
 	add_child(marker)
@@ -343,7 +338,9 @@ func context_verb() -> String:
 	if _player.is_moving() or _menu_open or _dialogue.active or (_trade.active or _minigame.active) or _engagement_busy: return ""
 	var exit := _exit_at(_player.tile, _player.facing)
 	if not exit.is_empty():
-		return str(exit.get("verb", "Travel"))
+		var destination := WorldCatalog.location(str(exit.destination_location))
+		var place := str(destination.get("hud_name", destination.get("name", ""))).trim_prefix("THE ").capitalize()
+		return "%s: %s" % [str(exit.get("verb", "Travel")), place] if place != "" else str(exit.get("verb", "Travel"))
 	var target := _player.tile + _player.facing
 	if _npc_tiles.has(target): return "Talk"
 	if _doors.has(target): return "Inspect" if _doors[target].locked else str(_doors[target].verb)

@@ -73,7 +73,7 @@ quests:
     summary: Lena needs marshwort from the reeds by the Route 01 pond.
     start_flag: lena_herbs_asked
     steps:
-      - {id: gather, text: Gather marshwort by the pond on Route 01., flag: herbs_gathered}
+      - {id: gather, text: Gather marshwort from the reeds on the south edge of the Route 01 pond., flag: herbs_gathered}
       - {id: deliver, text: Bring the marshwort to Lena., flag: herbs_delivered}
     reward: {crowns: 15, items: {clearwater: 2}}
 
@@ -109,8 +109,7 @@ quests:
       that the wolf only comes down before the frost.
     start_flag: ferris_rumour_heard
     steps:
-      - {id: tracks, text: Follow the tracks off the Route 01 road., flag: greymaw_tracks_found}
-      - {id: den, text: Face Old Greymaw at its den., flag: greymaw_den_won}
+      - {id: den, text: Face Old Greymaw at its den south of the Route 01 road., flag: greymaw_den_won}
     reward: {crowns: 20, flags: [greymaw_story_told]}
 
   # ── Side quests (combat audit pass: errands, lore and mini-games) ────
@@ -123,8 +122,8 @@ quests:
       once: on the road this morning, somewhere near the outskirts sign.
     start_flag: ferris_ledger_asked
     steps:
-      - {id: find, text: Find Ferris's ledger near the Route 01 sign., flag: ferris_ledger_found}
-      - {id: return, text: Bring the ledger back to Old Ferris., flag: ferris_ledger_returned}
+      - {id: find, text: Find Ferris's ledger behind the stone by the first Route 01 signpost, just outside Greymere's south gate., flag: ferris_ledger_found}
+      - {id: return, text: Bring the ledger back to Old Ferris by Greymere's south gate., flag: ferris_ledger_returned}
     reward: {xp: 10, crowns: 25, equipment: [road_charm]}
 
   - id: side_eidros_shards
@@ -178,9 +177,9 @@ quests:
       one who needs rescuing. He has a plan. It has three parts.
     start_flag: joey_training_asked
     steps:
-      - {id: crates, text: Stack Danfor's practice crates back up by the guardhouse., flag: joey_crates_restacked}
-      - {id: blade, text: Return the practice blade Joey borrowed to Danfor., flag: joey_blade_returned}
-      - {id: spar, text: Spar with Joey., flag: joey_spar_won}
+      - {id: crates, text: Restack the tipped practice crates east of the square, near the stalls., flag: joey_crates_restacked}
+      - {id: blade, text: Talk to Danfor in the square to return Joey's borrowed practice blade., flag: joey_blade_returned}
+      - {id: spar, text: Talk to Joey in the square and spar with him., flag: joey_spar_won}
     reward: {xp: 20, crowns: 20, items: {hi_potion: 1}}
 
   - id: side_almyra_report

@@ -152,9 +152,6 @@ def add_story(locations):
     route["rare_encounter"] = {"encounter": "the_rejected", "probability": 0.01,
                                "show_if": ["stage>=aftermath", "!rejected_defeated"]}
     route["interactions"] += [
-        {"tile": [12, 21], "verb": "Follow Tracks",
-         "show_if": ["stage>=aftermath", "heard_grave_legend", "!rejected_defeated"],
-         "text": "The old tracks turn west through a gap in the hedge, then head south. The stranger said the grave was just north of the ruined camp."},
         {"tile": [6, 29], "verb": "Look", "show_if": ["stage<aftermath"],
          "text": "A low mound of earth with no stone and no name. Wildflowers grow all around it, but not on it."},
         {"tile": [6, 29], "verb": "Inspect Grave", "show_if": ["stage>=aftermath", "!rejected_defeated"], "dialogue": "rejected_grave"},
@@ -163,7 +160,11 @@ def add_story(locations):
     ]
     _add_side_quests(locations)
     route["interactions"] += [
-        {"tile": [27, 7], "verb": "Gather", "flag": "herbs_gathered", "show_if": ["lena_herbs_asked", "!herbs_gathered"],
+        {"tile": [27, 7], "verb": "Gather", "flag": "herbs_gathered", "show_if": ["lena_herbs_asked", "!herbs_gathered"], "reeds": True,
+         "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."},
+        {"tile": [28, 7], "verb": "Gather", "flag": "herbs_gathered", "show_if": ["lena_herbs_asked", "!herbs_gathered"], "reeds": True,
+         "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."},
+        {"tile": [29, 7], "verb": "Gather", "flag": "herbs_gathered", "show_if": ["lena_herbs_asked", "!herbs_gathered"], "reeds": True,
          "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."},
     ]
 

@@ -46,6 +46,7 @@ var _scrim: ColorRect
 var _panel: UiPanel
 var _title: Label
 var _status: Label
+var _tip: Label
 var _canvas: Control
 var _hints: HintBar
 var _hold := 0.0
@@ -73,6 +74,8 @@ func _ready() -> void:
 	_canvas.size = PresentationLayout.CANVAS
 	_canvas.draw.connect(_draw_game)
 	add_child(_canvas)
+	_tip = UiStyle.make_label(_panel, Rect2(8, 134, 224, 8), "", 5, UiStyle.TEXT, UiStyle.MEDIUM)
+	_tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_hints = HintBar.create(_panel, Rect2(8, 143, 224, 10), [])
 	visible = false
 
@@ -85,6 +88,7 @@ func open(game_id: String, seed_value: int = -1) -> bool:
 	start(game, seed_value if seed_value >= 0 else randi())
 	_attach_kai()
 	_title.text = str(game.name).to_upper()
+	_tip.text = str(game.get("instructions", ""))
 	_hints.set_items([["move", "Walk"], ["cancel", "Give up"]] if kind == "herd"
 		else [["interact", "Stop"], ["cancel", "Leave"]])
 	active = true
