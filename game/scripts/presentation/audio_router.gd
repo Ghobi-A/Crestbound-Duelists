@@ -37,6 +37,8 @@ const MUSIC_FALLBACK := {
 	"court_battle": "battle",
 	"greymaw_boss": "battle",
 	"choir_boss": "battle",
+	"greymere_home": "greymere",
+	"greymere_battle": "danfor_spar",
 	"civara": "main_theme",
 	"victory": "battle",   # the battle track carries on under the results
 	"defeat": "battle",

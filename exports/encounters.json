@@ -1337,7 +1337,7 @@
     "intro_dialogue": "",
     "level": 5,
     "location": "greymere",
-    "music": "danfor_spar",
+    "music": "greymere_battle",
     "name": "Joey's Rematch",
     "objective": "defeat_all",
     "player_party": [
@@ -1383,7 +1383,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "greymere",
-    "music": "danfor_spar",
+    "music": "greymere_battle",
     "name": "Joey's Wager",
     "objective": "defeat_all",
     "player_party": [
@@ -1429,7 +1429,7 @@
     "intro_dialogue": "",
     "level": 1,
     "location": "route_01",
-    "music": "danfor_spar",
+    "music": "greymere_battle",
     "name": "Wandering Challenger",
     "objective": "defeat_all",
     "player_party": [
@@ -1478,7 +1478,7 @@
     "intro_dialogue": "",
     "level": 2,
     "location": "route_01",
-    "music": "danfor_spar",
+    "music": "greymere_battle",
     "name": "Roadside Toughs",
     "objective": "defeat_all",
     "player_party": [
@@ -1523,7 +1523,7 @@
     "intro_dialogue": "",
     "level": 1,
     "location": "route_01",
-    "music": "danfor_spar",
+    "music": "greymere_battle",
     "name": "Apprentice Rowan",
     "objective": "defeat_all",
     "player_party": [
@@ -1568,7 +1568,7 @@
     "intro_dialogue": "",
     "level": 1,
     "location": "route_01",
-    "music": "danfor_spar",
+    "music": "greymere_battle",
     "name": "Travelling Squire",
     "objective": "defeat_all",
     "player_party": [
