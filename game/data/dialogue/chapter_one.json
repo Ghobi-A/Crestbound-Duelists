@@ -178,7 +178,7 @@
    "show_if": [
     "greymere_spar_danfor_won",
     "!joey_wager_offered",
-    "stage<abnormal"
+    "stage<incident"
    ]
   },
   {
@@ -190,7 +190,7 @@
    "show_if": [
     "joey_wager_offered",
     "!route01_challenger_won",
-    "stage<abnormal"
+    "stage<incident"
    ]
   },
   {
@@ -214,7 +214,7 @@
     "joey_wager_offered",
     "route01_challenger_won",
     "!joey_wager_won",
-    "stage<abnormal"
+    "stage<incident"
    ]
   },
   {
@@ -226,7 +226,7 @@
    "portrait": "joey",
    "show_if": [
     "joey_wager_won",
-    "stage<abnormal"
+    "stage<incident"
    ]
   },
   {
@@ -1813,6 +1813,58 @@
     "Completely different person. You'll see. Tomorrow."
    ],
    "portrait": "joey"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "So. Funny thing. I may have bet a traveller that you could beat the Wandering Challenger.",
+    "Twice. In one day. On the south road.",
+    "He's very confident. I was more confident. Please don't make me a liar."
+   ],
+   "portrait": "joey",
+   "effects": {
+    "flags": [
+     "joey_wager_offered"
+    ]
+   },
+   "show_if": [
+    "greymere_spar_danfor_won",
+    "!joey_wager_offered"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "The Challenger's out on Route 01, east of the tall grass. Beat him once and I'll set up the rematch."
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "joey_wager_offered",
+    "!route01_challenger_won"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "You beat him! He wants a rematch, which, between us, is how I win the bet."
+   ],
+   "portrait": "joey",
+   "choices": [
+    {
+     "label": "Fine. One more.",
+     "effects": {
+      "battle": "joey_wager"
+     }
+    },
+    {
+     "label": "Not right now."
+    }
+   ],
+   "show_if": [
+    "joey_wager_offered",
+    "route01_challenger_won",
+    "!joey_wager_won"
+   ]
   },
   {
    "speaker": "Joey",

@@ -69,3 +69,20 @@ def test_bad_minigames_fail_clearly(monkeypatch):
     records["broken"].update(kind="timing", rounds=[{"speed": 1, "band": 0.2, "prize": {}}])
     with pytest.raises(DataValidationError, match="flag is required"):
         loaders.load_minigames()
+
+
+def test_joeys_wager_stays_open_after_the_road_turns_strange():
+    # The wager used to close at "abnormal", which a normal run reaches right
+    # after Danfor's spar; it must stay open while Joey is in the square and
+    # carry on after the Court.
+    def wager_entries(key):
+        return [e for e in CHAPTER[key]
+                if "joey_wager_offered" in e.get("show_if", []) or
+                any(c.get("effects", {}).get("battle") == "joey_wager" for c in e.get("choices", []))]
+
+    before = wager_entries("joey_talk")
+    assert before and all("stage<abnormal" not in e["show_if"] for e in before)
+    assert all("stage<incident" in e["show_if"] for e in before)
+    after = wager_entries("joey_aftermath")
+    assert any(c.get("effects", {}).get("battle") == "joey_wager"
+               for e in after for c in e.get("choices", []))
