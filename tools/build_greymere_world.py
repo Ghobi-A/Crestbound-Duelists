@@ -131,7 +131,7 @@ def compile_world():
         for x in (left + 1, left + inner - 2):
             if not occupied.intersection(((x, 10), (x, 11))):
                 furniture.append(prop("interior_plant", x, 11))
-        rooms[id]=dict(id=id,name=room["name"],subtitle=room["subtitle"],scene=f"res://scenes/overworld/{id}.tscn",rows=["".join(r) for r in grid],interior=True,music_id="greymere",ambience_id="interior",props=furniture,npcs=room["npcs"],spawn_points={"entrance":spawn(10,10,(0,-1))},
+        rooms[id]=dict(id=id,name=room["name"],subtitle=room["subtitle"],scene=f"res://scenes/overworld/{id}.tscn",rows=["".join(r) for r in grid],interior=True,music_id="greymere_home",ambience_id="interior",props=furniture,npcs=room["npcs"],spawn_points={"entrance":spawn(10,10,(0,-1))},
           doors=[dict(building_id=id,tile=[x,12],destination_location="greymere",destination_scene="res://scenes/overworld/greymere.tscn",destination_spawn=room["return_spawn"],return_spawn="entrance",locked=False,locked_dialogue_id="locked_door",transition_type="fade",verb="Leave") for x in (10, 11)],
           interactions=[dict(tile=list(tile),verb="Browse" if id == "gell_shop" and tile == (9,6) else "Inspect",text=text,
                              **({"kind":"shop"} if id == "gell_shop" and tile == (9,6) else {})) for tile,text in room["inspect"].items()],

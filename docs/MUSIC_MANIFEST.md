@@ -25,10 +25,12 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 |---|---|---|---|---|
 | `main_theme` | `music/main_theme.ogg` | 1:52 | title, Quick Battle, title-screen credits | yes |
 | `opening_theme` | `music/opening_theme.ogg` | 1:41 | *The Last Accord* | no (cinematic) |
-| `greymere` | `music/greymere.ogg` | 1:27 | Greymere and its homes | yes |
+| `greymere` | `music/greymere.ogg` | 3:35 | Greymere outdoors ("Silent Echoes") | yes |
+| `greymere_home` | `music/greymere_home.ogg` | 1:27 | inside Greymere's homes and shops (the original Greymere theme) | yes |
+| `greymere_battle` | `music/greymere_battle.ogg` | 3:12 | Greymere and Route 01 fights: Route 01 trainers, Joey's Wager and Joey's Rematch ("Silent Echoes Battle") | yes |
 | `greymere_route` | `music/greymere_route.ogg` | 1:24 | Route 01 | yes |
 | `battle` | `music/battle.ogg` | 2:39 | standard battles and the Sealed Choir fallback | yes |
-| `danfor_spar` | `music/danfor_spar.ogg` | 1:29 | Danfor’s tutorial spar, “Blades of the Apprentice” | yes |
+| `danfor_spar` | `music/danfor_spar.ogg` | 1:29 | Danfor’s tutorial spar, “Blades of the Apprentice”; fallback for `greymere_battle` | yes |
 | `hollow_court` | `music/hollow_court.ogg` | 3:10 | Hollow Court exploration | yes |
 | `court_battle` | `music/court_battle.ogg` | 3:02 | Riven fights in the Hollow Court | yes |
 | `greymaw_boss` | `music/greymaw_boss.ogg` | 3:25 | Old Greymaw | yes |

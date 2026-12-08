@@ -100,5 +100,6 @@ def test_crest_is_chosen_before_the_choir_and_civara_confirms_it():
 
 def test_greymere_fights_use_greymeres_battle_theme():
     encounters = loaders.load_encounters()
-    for encounter_id in ("route01_rowan", "route01_squire", "route01_challenger", "route01_roadside", "joey_wager"):
-        assert encounters[encounter_id]["music"] == "danfor_spar"
+    for encounter_id in ("route01_rowan", "route01_squire", "route01_challenger", "route01_roadside", "joey_wager", "joey_spar"):
+        assert encounters[encounter_id]["music"] == "greymere_battle"
+    assert encounters["greymere_spar_danfor"]["music"] == "danfor_spar"
