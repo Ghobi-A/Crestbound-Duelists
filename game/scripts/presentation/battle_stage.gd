@@ -5,6 +5,7 @@ extends Node2D
 const REJECTED_DISTORTION := preload("res://scripts/presentation/rejected_distortion.gdshader")
 var _court_floor := false
 var atmosphere: BattleAtmosphere
+var depth: BattleDepth
 
 
 func build_background(location: String) -> void:
@@ -12,6 +13,9 @@ func build_background(location: String) -> void:
 	atmosphere = BattleAtmosphere.new()
 	add_child(atmosphere)
 	atmosphere.build(self, location)
+	depth = BattleDepth.new()
+	add_child(depth)
+	depth.build(self, location)
 	var outdoor: Dictionary = WorldCatalog.location(location).get("battle_background", {})
 	if not outdoor.is_empty():
 		var place: Dictionary = WorldCatalog.location(location)
