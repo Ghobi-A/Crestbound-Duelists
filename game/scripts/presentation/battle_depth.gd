@@ -7,10 +7,11 @@ extends Node
 ## presentation already drives (the framing node's push-ins and the
 ## stage's shake) and never touches battle state. Gated by GraphicsSettings:
 ##   Low    — none
-##   Medium — depth of field, haze, foreground, light particles, parallax
-##   High   — Medium with the full particle count
+##   Medium — haze, foreground, light particles, parallax
+##   High   — Medium with depth of field and the full particle count
 
 const DEPTH := preload("res://scripts/presentation/battle_depth.gdshader")
+const HAZE := preload("res://scripts/presentation/battle_haze.gdshader")
 const PAINTED := "res://assets/environment/painted/"
 const DEPTH_Z := -18       # over the backdrop (-20) and props (-19), under the floor light (-16)
 const PARTICLES_Z := -14   # behind every combatant (z = home y)
@@ -53,12 +54,13 @@ func build(stage_: Node2D, location: String) -> void:
 
 func _build_depth() -> void:
 	_depth = ShaderMaterial.new()
-	_depth.shader = DEPTH
+	_depth.shader = DEPTH if GraphicsSettings.depth_of_field() else HAZE
 	_depth.set_shader_parameter("pad", BattleAtmosphere.PAD)
 	_depth.set_shader_parameter("canvas", PresentationLayout.CANVAS)
 	_depth.set_shader_parameter("far_y", _look.far_y)
 	_depth.set_shader_parameter("near_y", _look.near_y)
-	_depth.set_shader_parameter("blur_lod", _look.blur)
+	if GraphicsSettings.depth_of_field():
+		_depth.set_shader_parameter("blur_lod", _look.blur)
 	_depth.set_shader_parameter("haze", _look.haze)
 	_depth.set_shader_parameter("haze_strength", _look.haze_strength)
 	var rect := ColorRect.new()
