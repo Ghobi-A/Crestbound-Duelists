@@ -2,10 +2,28 @@
 
 ## Engine version
 
-**Godot 4.3 or newer** (standard build; no C#/Mono required). 4.3+ is
-required for the Web export's single-threaded variant
-(`variant/thread_support=false`, no COOP/COEP headers needed) used by
-`game/export_presets.cfg`. Download from https://godotengine.org/download.
+Use **Godot 4.7-stable** (standard build) and the matching export templates.
+The Web preset uses single-threaded templates (`variant/thread_support=false`)
+and requires no COOP/COEP headers. [Download Godot 4.7](https://godotengine.org/releases/4.7/).
+
+## Migration from Godot 4.3
+
+- **4.4** adds script and shader UID sidecars. Keep them with their source
+  files. Game saves use JSON under the existing project name and user-data path.
+  [Godot 4.4 migration guide](https://docs.godotengine.org/en/4.7/tutorials/migrating/upgrading_to_godot_4.4.html)
+- **4.5** changes TileMapLayer collision RID lookup and navigation updates.
+  The overworld uses authored collision geometry and scene transitions.
+  Desktop controller detection now uses SDL 3. The game uses Godot's standard
+  joypad buttons and axes.
+  [Godot 4.5 migration guide](https://docs.godotengine.org/en/4.7/tutorials/migrating/upgrading_to_godot_4.5.html)
+  [Godot controller documentation](https://docs.godotengine.org/en/4.5/tutorials/inputs/controllers_gamepads_joysticks.html)
+- **4.6** adds scene node IDs and reads the existing scene format. The project
+  explicitly uses GL Compatibility and its existing stretch settings.
+  [Godot 4.6 migration guide](https://docs.godotengine.org/en/4.7/tutorials/migrating/upgrading_to_godot_4.6.html)
+- **4.7** changes mouse and keyboard device IDs. The input router classifies
+  events by type. Committed font import settings retain their explicit
+  hinting values. Audio uses named buses through AudioRouter.
+  [Godot 4.7 migration guide](https://docs.godotengine.org/en/4.7/tutorials/migrating/upgrading_to_godot_4.7.html)
 
 ## Opening and running
 
@@ -89,7 +107,7 @@ tools/capture_screenshots.sh /tmp/candidate  # -> anywhere else
 python tools/compare_screenshots.py --dir-a docs/visual_refs --dir-b /tmp/candidate
 ```
 
-The script downloads a pinned **Godot 4.3-stable** into
+The script downloads a pinned **Godot 4.7-stable** into
 `~/.cache/crestbound-godot` (override with `CRESTBOUND_GODOT_CACHE`),
 verifies it against the official SHA-512 from the release's
 `SHA512-SUMS.txt`, and fails closed on any mismatch. Rendering needs a
@@ -113,12 +131,8 @@ The harness lives in `game/scripts/tools/screenshot_capture.gd` and
 `game/scenes/tools/screenshot_capture.tscn`. It is a capture-only entry
 point: no gameplay script is modified to support it.
 
-Note: running Godot's importer rewrites `game/project.godot` in the
-engine's own canonical form — it drops the file's header comments and
-adds `location:0` to each input event. The settings are unchanged, but
-the comments are worth keeping, so revert that file after capturing
-(`git checkout game/project.godot`) unless a project setting was
-genuinely meant to change.
+Review project and import metadata diffs after capturing. The editor can
+rewrite serialized defaults and formatting when it saves resources.
 
 ## Input map
 

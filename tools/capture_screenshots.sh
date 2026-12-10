@@ -15,12 +15,12 @@
 
 set -euo pipefail
 
-GODOT_VERSION="4.3-stable"
+GODOT_VERSION="4.7-stable"
 GODOT_ARCHIVE="Godot_v${GODOT_VERSION}_linux.x86_64.zip"
 GODOT_BINARY="Godot_v${GODOT_VERSION}_linux.x86_64"
 GODOT_URL="https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/${GODOT_ARCHIVE}"
-# Official SHA-512 from the 4.3-stable release SHA512-SUMS.txt.
-GODOT_SHA512="fd52bb4ba8acc30ca5accd1c566d470ad7282f891ccc0995dfafabcf92bcf76280ce182bf9d80ebd885f3ed2165d01e1fc3f2928436b15498dfbd98656c2a45a"
+# Official SHA-512 from the 4.7-stable release SHA512-SUMS.txt.
+GODOT_SHA512="b639ca9c1ddea39bb3df89bd5283a51ca6047467abe6b25e9436566f2b2082ede633025073989ecf39c7d5d3c2493d80ea13e3af6dd5e261bbf89e462d6d2214"
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CACHE_DIR="${CRESTBOUND_GODOT_CACHE:-$HOME/.cache/crestbound-godot}"

@@ -147,7 +147,7 @@ Run `python tools/materialize_overworld_v2.py` before opening Godot. This also
 applies the reviewed PixelLab side-walk source strips to the runtime atlases;
 CI and Web export run the same deterministic asset step.
 
-1. Install **Godot 4.3+** (https://godotengine.org/download).
+1. Install **Godot 4.7-stable** (https://godotengine.org/download).
 2. Open `game/project.godot` in the editor and press **F5**.
 
 **Web export:** `game/export_presets.cfg` defines a single "Web" export

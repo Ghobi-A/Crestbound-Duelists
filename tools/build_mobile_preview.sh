@@ -3,7 +3,7 @@ set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 repo_root="$PWD"
-godot_version=4.3
+godot_version=4.7
 version_tag="$godot_version-stable"
 editor_name="Godot_v${version_tag}_linux.x86_64"
 release="https://github.com/godotengine/godot/releases/download/$version_tag"

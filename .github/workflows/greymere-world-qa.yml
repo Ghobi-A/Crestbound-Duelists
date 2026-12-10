@@ -38,7 +38,7 @@ jobs:
         run: |
           set -o pipefail
           export XDG_DATA_HOME="$RUNNER_TEMP/qa-saves"
-          GODOT="$HOME/.cache/crestbound-godot/Godot_v4.3-stable_linux.x86_64"
+          GODOT="$HOME/.cache/crestbound-godot/Godot_v4.7-stable_linux.x86_64"
           timeout 90s "$GODOT" --headless --max-fps 120 --path game res://scenes/tools/world_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/world-qa/world.log"
           grep -q 'WORLD_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/world.log"
           timeout 90s "$GODOT" --headless --max-fps 120 --path game res://scenes/tools/presentation_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/world-qa/presentation.log"
@@ -57,11 +57,11 @@ jobs:
           grep -q 'REJECTED_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/rejected.log"
       - name: Export and exercise browser build
         run: |
-          curl -fsSL https://github.com/godotengine/godot/releases/download/4.3-stable/Godot_v4.3-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.zip"
+          curl -fsSL https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.zip"
           unzip -q "$RUNNER_TEMP/templates.zip" -d "$RUNNER_TEMP/export-templates"
-          mkdir -p "$HOME/.local/share/godot/export_templates/4.3.stable" build/web
-          cp "$RUNNER_TEMP/export-templates/templates/"web*.zip "$HOME/.local/share/godot/export_templates/4.3.stable/"
-          "$HOME/.cache/crestbound-godot/Godot_v4.3-stable_linux.x86_64" --headless --path game --export-release Web ../build/web/index.html
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.7.stable" build/web
+          cp "$RUNNER_TEMP/export-templates/templates/"web*.zip "$HOME/.local/share/godot/export_templates/4.7.stable/"
+          "$HOME/.cache/crestbound-godot/Godot_v4.7-stable_linux.x86_64" --headless --path game --export-release Web ../build/web/index.html
           npm install --no-save playwright
           npx playwright install --with-deps chromium
           python -m http.server 8765 --directory build/web > "$RUNNER_TEMP/web-server.log" 2>&1 &
