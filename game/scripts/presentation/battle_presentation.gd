@@ -16,8 +16,18 @@ var hud: BattleHud
 var sprites: Dictionary
 var floats: CombatFloatLayer
 var vfx: BattleVfx
-var _shake_tween: Tween
+# Camera shake: a damped oscillation along the blow's direction with a
+# little cross-jitter, driven per frame. Never awaited.
+const SHAKE_DECAY := 18.0      # amplitude falls to ~7% in 0.15 s
+const SHAKE_HZ := 21.0
+var _shake := 0.0
+var _shake_clock := 0.0
+var _shake_dir := Vector2.RIGHT
 var _shot_tween: Tween
+# Push-ins the pacing already waits on, versus the Art push-in added for
+# presentation only (its return is not waited on, so timing is unchanged).
+var _paced_shot := false
+var _art_shot := false
 var _framing: Node2D
 var _stage_shade: ColorRect
 var _threats: Dictionary = {}   # caster BattleUnit -> [reticle nodes] while a telegraph is pending
@@ -50,6 +60,8 @@ func play_events(action: Dictionary, events: Array) -> void:
 	var move_type := str(move.get("move_type", "physical"))
 	var impact_kind := "magic" if move_type == "magical" else "physical"
 	var played_damage := false
+	_paced_shot = false
+	_art_shot = false
 	for event in events:
 		match event.type:
 			"action_start":
@@ -102,10 +114,13 @@ func play_events(action: Dictionary, events: Array) -> void:
 				await play_extra_event(event)
 	for sprite in sprites.values(): sprite.refresh()
 	sync_threats()
-	if _framing.scale != Vector2.ONE or (_shot_tween != null and _shot_tween.is_running()):
+	var framed := _framing.scale != Vector2.ONE or (_shot_tween != null and _shot_tween.is_running())
+	if framed and (_paced_shot or not _art_shot):
 		_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
 		await _shot_tween.finished
 	else:
+		if framed:
+			_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
 		await get_tree().create_timer(RECOVERY).timeout
 
 
@@ -121,6 +136,7 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 	if decisive and GraphicsSettings.lighting() and hits.size() == 1 and sprites.has(hits[0].target):
 		# A decisive blow gets a brief push-in on the victim; routine hits do not.
 		_frame_shot((sprites[hits[0].target] as DuelistSprite).home_position + Vector2(0, -24), 1.09, 0.12, 0.06)
+		_paced_shot = true
 	var cascade := 0
 	for hit in hits:
 		var victim: BattleUnit = hit.target
@@ -161,7 +177,14 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 				_ground_ring(struck.position, tint, 0.28, 23.0, struck.z_index - 1)
 		_float(victim, "damage", str(hit.amount))
 	var clean_hit := hits.any(func(hit: Dictionary) -> bool: return not hit.target.is_braced())
-	shake((3.1 if decisive else 1.1) if clean_hit else 0.7)
+	var push := Vector2.RIGHT
+	if not hits.is_empty():
+		push = _reaction_offset(actor, hits[0].target, 1.0, 0.0)
+	shake((3.1 if decisive else 1.1) if clean_hit else 0.7, push + Vector2(0, 0.25))
+	if clean_hit and (decisive or weight != "basic") and not hits.is_empty() and sprites.has(hits[0].target):
+		var lit: DuelistSprite = sprites[hits[0].target]
+		var tint := palette_accent(actor) if actor != null else Color("e2bf78")
+		_light_floor(lit.home_position, tint.lightened(0.15), 0.32 if decisive else 0.2, 0.42 if decisive else 0.3)
 	await get_tree().create_timer(hold).timeout
 	for hit in hits:
 		var victim: BattleUnit = hit.target
@@ -215,13 +238,22 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			motion = Vector2(0, -7)
 	var move_id := actor.move_id_of(move)
 	var contact := _contact_timing(attacker, style, weight, move_id) + clampf((absf(motion.x) - 72.0) * 0.0012, 0.0, 0.12)
-	if attacker != null and weight != "basic" and GraphicsSettings.lighting():
+	var art := str(move.get("slot", "")) == "art"
+	if attacker != null and (weight != "basic" or art) and GraphicsSettings.lighting():
 		var point := attacker.home_position + Vector2(0, -22)
 		if defender != null and not area:
 			point = point.lerp(defender.home_position + Vector2(0, -22),
 				0.69 if impact_kind == "physical" else 0.35)
 		var zoom := 1.04 if area else (1.17 if weight == "gambit" else 1.08)
-		_frame_shot(point, zoom, 0.25 if weight == "gambit" else 0.13, minf(contact, 0.25))
+		var shade := 0.25 if weight == "gambit" else 0.13
+		if weight == "basic":
+			# A Resonance Art: a restrained push-in under its banner.
+			zoom = 1.05 if area else 1.1
+			shade = 0.18
+			_art_shot = true
+		else:
+			_paced_shot = true
+		_frame_shot(point, zoom, shade, minf(contact, 0.25))
 	var key := str(move.get("vfx_key", ""))
 	var effect_delay := BattleVfx.impact_delay(key) if not victims.is_empty() else 0.0
 	for event in events:
@@ -403,7 +435,8 @@ func _technique_fx(technique: String, source: DuelistSprite, target: DuelistSpri
 			_technique_trace(points, Color("b375ff"), 2.4, 0.24)
 			_technique_trace(PackedVector2Array([points[2], impact + Vector2(15, -52),
 				impact + Vector2(8, -44), impact + Vector2(24, -33)]), Color("7b43ca"), 1.7, 0.26)
-			shake(3.3)
+			shake(3.3, Vector2(0.25, 1.0))
+			_light_floor(target.home_position, Color("b375ff"), 0.38, 0.4)
 		"low_sweep":
 			await get_tree().create_timer(contact).timeout
 			if not is_instance_valid(target):
@@ -529,7 +562,10 @@ func _art_flourish(actor: BattleUnit, attacker: DuelistSprite, defender: Duelist
 				var struck: DuelistSprite = sprites[victim]
 				get_tree().create_timer(maxf(0.0, contact - 0.06)).timeout.connect(func() -> void:
 					if is_instance_valid(stage): SpellFx.lightning(stage, struck.effect_origin(), struck.home_position))
-			get_tree().create_timer(contact).timeout.connect(func() -> void: shake(3.2))
+			get_tree().create_timer(contact).timeout.connect(func() -> void:
+				shake(3.2, Vector2(0.25, 1.0))
+				for victim in victims:
+					if sprites.has(victim): _light_floor((sprites[victim] as DuelistSprite).home_position, Color("b375ff"), 0.4, 0.45))
 		"fireball":
 			SpellFx.gather(stage, hand, "fire", contact * 0.65, true)
 			if defender != null:
@@ -540,7 +576,8 @@ func _art_flourish(actor: BattleUnit, attacker: DuelistSprite, defender: Duelist
 				get_tree().create_timer(contact).timeout.connect(func() -> void:
 					if is_instance_valid(stage):
 						_ground_ring(defender.home_position, SpellFx.FIRE, 0.4, 22.0, defender.z_index - 1)
-						shake(2.6))
+						_light_floor(defender.home_position, SpellFx.FIRE, 0.42, 0.5)
+						shake(2.6, Vector2(0.25, 1.0)))
 		"siphon_edge":
 			for victim in victims:
 				var struck: DuelistSprite = sprites[victim]
@@ -613,6 +650,8 @@ func play_extra_event(event: Dictionary) -> void:
 				source.play("charge", Vector2.ZERO, 0.0, _boss_style(caster))
 				if GraphicsSettings.lighting():
 					_frame_shot(source.home_position + Vector2(0, -32), 1.15, 0.23, 0.20)
+					_paced_shot = true
+					_light_floor(source.home_position, palette_accent(caster), 0.18, 0.5)
 					_ground_ring(source.home_position, palette_accent(caster), 0.45, 24.0, source.z_index - 1)
 					for unit: BattleUnit in sprites:
 						if unit.team != caster.team and unit.is_alive() and str(event.get("move_name", "")) == "Requiem":
@@ -704,7 +743,9 @@ func play_extra_event(event: Dictionary) -> void:
 			AudioRouter.play_sfx("battle", "phase")
 			if banner != "":
 				AudioRouter.play_sfx("battle", "boss_phase", -2.0)
-			shake(2.5)
+			shake(2.5, Vector2(0.2, 1.0))
+			if sprites.has(unit):
+				_light_floor((sprites[unit] as DuelistSprite).home_position, Color(0.86, 0.32, 0.3), 0.3, 0.6)
 			await get_tree().create_timer(0.6).timeout
 		"summon":
 			summoned.emit(event.unit)
@@ -749,6 +790,7 @@ func play_awakening(unit: BattleUnit, banner: String, accent: Color) -> void:
 	if focus != null and GraphicsSettings.lighting():
 		_frame_shot(focus.home_position + Vector2(0, -28), 1.20, 0.35, 0.20)
 		_ground_ring(focus.home_position, accent, 0.45, 25.0, focus.z_index - 1)
+		_light_floor(focus.home_position, accent, 0.22, 0.4)
 		await _shot_tween.finished
 	hud.play_awakening_banner(banner, accent)
 	AudioRouter.play_sfx("battle", "awakening")
@@ -765,17 +807,40 @@ func play_awakening(unit: BattleUnit, banner: String, accent: Color) -> void:
 		var bearer_fx: DuelistSprite = sprites[unit]
 		SpellFx.burst(stage, bearer_fx.effect_origin(), accent.lightened(0.2))
 		_ground_ring(bearer_fx.home_position, accent, 0.5, 36.0, bearer_fx.z_index - 1)
-	shake(2.8)
+		_light_floor(bearer_fx.home_position, accent.lightened(0.2), 0.5, 0.7)
+	shake(2.8, Vector2(0.2, 1.0))
 	await get_tree().create_timer(0.22).timeout
 	if focus != null and GraphicsSettings.lighting():
 		_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
 		await _shot_tween.finished
 
 
-func shake(strength: float) -> void:
-	if _shake_tween != null and _shake_tween.is_valid():
-		_shake_tween.kill()
-	_shake_tween = create_tween()
-	_shake_tween.tween_property(stage, "position", Vector2(strength, -strength * 0.3), 0.03)
-	_shake_tween.tween_property(stage, "position", Vector2(-strength * 0.6, 0), 0.045)
-	_shake_tween.tween_property(stage, "position", Vector2.ZERO, 0.07)
+func shake(strength: float, direction := Vector2.RIGHT) -> void:
+	## Impact shake on the stage, first kicking along `direction` (the blow's
+	## travel), then ringing out. A new blow restarts it without stacking
+	## past the stronger of the two.
+	var current := _shake * exp(-_shake_clock * SHAKE_DECAY)
+	_shake = maxf(strength, current)
+	_shake_clock = 0.0
+	_shake_dir = direction.normalized() if direction != Vector2.ZERO else Vector2.RIGHT
+
+
+func _process(delta: float) -> void:
+	if _shake <= 0.0 or stage == null:
+		return
+	_shake_clock += delta
+	var amplitude := _shake * exp(-_shake_clock * SHAKE_DECAY)
+	if amplitude < 0.08:
+		_shake = 0.0
+		stage.position = Vector2.ZERO
+		return
+	var along := cos(_shake_clock * TAU * SHAKE_HZ) * amplitude
+	var across := sin(_shake_clock * TAU * SHAKE_HZ * 1.43) * amplitude * 0.3
+	stage.position = _shake_dir * along + _shake_dir.orthogonal() * across
+
+
+func _light_floor(at: Vector2, colour: Color, strength: float, seconds: float) -> void:
+	## Reactive environment light (Medium and High; see BattleAtmosphere).
+	var atmosphere: BattleAtmosphere = stage.get("atmosphere") if stage != null else null
+	if atmosphere != null:
+		atmosphere.flash(at, colour, strength, seconds)

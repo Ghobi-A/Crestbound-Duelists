@@ -31,6 +31,7 @@ const MOODS := {
 
 var mood := "outdoor"
 var _key: ShaderMaterial
+var _flash_tween: Tween
 
 
 static func mood_for(location: String) -> String:
@@ -65,6 +66,26 @@ func build(stage: Node2D, location: String) -> void:
 	grade.material = PaintedAtmosphere.grade_material(mood)
 	grade.material.set_shader_parameter("amount", look.grade)
 	layer.add_child(grade)
+
+
+func flash(at: Vector2, colour: Color, strength: float, seconds: float) -> void:
+	## Reactive light: a significant blow or awakening briefly lights the
+	## floor around `at` (stage coordinates) in its own colour. Not awaited
+	## by anything, so it never changes combat timing.
+	if _key == null:
+		return
+	if _flash_tween != null and _flash_tween.is_valid():
+		_flash_tween.kill()
+	var span := PresentationLayout.CANVAS + Vector2.ONE * PAD * 2.0
+	_key.set_shader_parameter("flash_uv", (at + Vector2.ONE * PAD) / span)
+	_key.set_shader_parameter("flash_color", colour)
+	_flash_tween = create_tween()
+	_flash_tween.tween_method(_set_flash, 0.0, strength, 0.05).set_ease(Tween.EASE_OUT)
+	_flash_tween.tween_method(_set_flash, strength, 0.0, seconds).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+func _set_flash(value: float) -> void:
+	_key.set_shader_parameter("flash", value)
 
 
 func light_fighter(sprite: DuelistSprite) -> void:
