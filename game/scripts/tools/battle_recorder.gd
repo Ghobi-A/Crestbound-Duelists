@@ -8,6 +8,12 @@ extends Node
 ##     --script=brace,strike,brace --out=/abs/dir [--profile=kai_unsettled] \
 ##     [--class=mage] [--stage=aftermath] [--every=1] [--max-frames=900] \
 ##     [--enemy-hp=1] [--player-hp=1] [--resonance=100] [--quick] [--touch]
+##     [--preset=high|medium|low] [--perf] [--shots=12,40,...] [--entity=storm_lion]
+##
+## --preset applies a graphics preset for this run only (never saved).
+## --every=0 saves no frames; --shots saves just the listed frame indices.
+## --perf samples frame, render and memory monitors into <out>/perf.json.
+## --entity bonds Kai to an Entity for this battle, as Quick Battle does.
 ##
 ## --script names menu labels (case-insensitive prefix) one per player turn,
 ## cycling; "auto" takes the default. Frames go to <out>/f_NNNNN.jpg.
@@ -21,6 +27,10 @@ var max_frames := 900
 var frame_index := 0
 var saved := 0
 var scene: Node
+var shots: Array = []
+var perf := false
+var _samples: Array = []
+var _last_usec := 0
 
 
 func _ready() -> void:
@@ -29,7 +39,11 @@ func _ready() -> void:
 		args[parts[0]] = parts[1] if parts.size() > 1 else "true"
 	out_dir = str(args.get("out", ""))
 	script_steps = str(args.get("script", "auto")).split(",")
-	every = maxi(1, int(args.get("every", "1")))
+	every = maxi(0, int(args.get("every", "1")))
+	for shot in str(args.get("shots", "")).split(",", false): shots.append(int(shot))
+	perf = args.has("perf")
+	if args.has("preset") and GraphicsSettings.PRESETS.has(str(args.preset)):
+		GraphicsSettings._preset = str(args.preset)   # this run only; not persisted
 	max_frames = int(args.get("max-frames", "900"))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	if args.has("touch"):
@@ -49,6 +63,10 @@ func _ready() -> void:
 	if args.has("player-hp"):
 		for unit in scene.runtime.player_units: unit.hp = mini(unit.hp, int(args["player-hp"]))
 	scene.hud.refresh_rows()
+	if perf:
+		# Uncapped frames: wall-clock frame time is then the real cost.
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
 	_drive()
 
 
@@ -62,6 +80,8 @@ func _seed() -> void:
 		if args.has("class"): GameState.stabilise_class(str(args["class"]))
 		for member in str(args.get("members", "")).split(",", false):
 			GameState.add_member(member, member)
+	if args.has("entity"):
+		GameState.member("kai")["entity_id"] = str(args.entity)
 	GameState.set_flag("overworld_onboarding_seen")
 	GameState.set_flag("battle_onboarding_seen")
 	GameState.pending_encounter = str(args.get("encounter", "greymere_spar_danfor"))
@@ -88,9 +108,11 @@ func _drive() -> void:
 	var settle := 0
 	while frame_index < max_frames:
 		await RenderingServer.frame_post_draw
-		if frame_index % every == 0:
-			get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [out_dir, saved], 0.88)
+		if (every > 0 and frame_index % every == 0) or shots.has(frame_index):
+			get_viewport().get_texture().get_image().save_jpg("%s/f_%05d.jpg" % [out_dir, frame_index if shots.size() > 0 else saved], 0.88)
 			saved += 1
+		if perf:
+			_sample()
 		frame_index += 1
 		if scene.dialogue.active:
 			if frame_index % 20 == 0: scene.dialogue._advance()
@@ -114,5 +136,42 @@ func _drive() -> void:
 				if settle >= 75: break
 			_:
 				settle = 0
+	if perf:
+		_write_perf()
 	print("BATTLE_RECORDER: %d frames to %s" % [saved, out_dir])
 	get_tree().quit()
+
+
+func _sample() -> void:
+	var rid := get_viewport().get_viewport_rid()
+	var now := Time.get_ticks_usec()
+	var frame_ms := (now - _last_usec) / 1000.0 if _last_usec > 0 else 0.0
+	_last_usec = now
+	_samples.append({
+		"frame_ms": frame_ms,
+		"process_ms": Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0,
+		"render_cpu_ms": RenderingServer.viewport_get_measured_render_time_cpu(rid),
+		"render_gpu_ms": RenderingServer.viewport_get_measured_render_time_gpu(rid),
+		"draw_calls": Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
+		"objects": Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME),
+		"nodes": Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
+		"video_mb": Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+		"texture_mb": Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0,
+		"static_mb": Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0,
+	})
+
+
+func _write_perf() -> void:
+	## Summaries skip the first second, while textures and shaders warm up.
+	var steady := _samples.slice(mini(30, _samples.size() - 1))
+	var summary := {"frames": steady.size(), "preset": GraphicsSettings.preset(),
+		"renderer": str(ProjectSettings.get_setting("rendering/renderer/rendering_method")),
+		"adapter": RenderingServer.get_video_adapter_name()}
+	for key in steady[0].keys():
+		var values: Array = steady.map(func(sample: Dictionary) -> float: return float(sample[key]))
+		values.sort()
+		var total := 0.0
+		for value in values: total += value
+		summary[key] = {"mean": total / values.size(), "p95": values[int(values.size() * 0.95)], "max": values[-1]}
+	var file := FileAccess.open(out_dir + "/perf.json", FileAccess.WRITE)
+	file.store_string(JSON.stringify(summary, "  "))

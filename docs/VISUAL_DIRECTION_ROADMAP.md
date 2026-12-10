@@ -54,8 +54,11 @@ re-render has to re-baseline its proportions in a reviewed commit.
 
 - **Resolution:** logical 320x180 at an integer window scale. UI is
   vector-font MSDF, never bitmap.
-- **Filtering:** sprites and props use linear filtering with mipmaps for
-  painted art. Nearest filtering is only for legacy tiny sheets.
+- **Filtering:** high-resolution painted art (sprites, props, battle sheets
+  and painted backdrops) uses linear filtering with imported mipmaps. Nearest
+  filtering is only for native pixel art at integer scale, such as legacy
+  tiny sheets. `docs/ART_BIBLE.md` ("Rendering and scale") is the rule both
+  documents follow.
 - **Camera:** follows the player with a look-ahead and integer rounding; no
   rotation and no zoom changes during play.
 - **Post-processing:** gated by preset (High, Medium, Low). Web builds

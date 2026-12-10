@@ -70,6 +70,7 @@ const RIM_EVASIVE := Color(0.55, 1.0, 0.68, 0.8)
 const RIM_DEFLECT := Color(0.6, 0.85, 1.0, 1.0)
 var _aura_clock := 0.0   # awakened units shed rising motes (bounded, presentation only)
 var _rim: ShaderMaterial
+var _shadow_texture: Texture2D   # soft contact shadow (see _draw_contact_shadow)
 var _rim_tween: Tween
 var _rim_kind := ""        # the steady rim now shown: "", "guard", "awake", "hex"
 var rim_strength := 0.0:
@@ -985,16 +986,53 @@ func _emit_done(state: String) -> void:
 func _draw_contact_shadow() -> void:
 	## Grounds every unit on the arena floor. Sized from the manifest's
 	## frame width rather than a fixed constant, so a future sprite-size
-	## migration (Phase 3B) does not require touching this.
+	## migration (Phase 3B) does not require touching this. Two soft layers:
+	## a wide penumbra cast away from the upper-left key light, and a
+	## tighter contact core under the feet.
 	var frame_w := float(_frame_w) * _display_scale
 	var half_w := frame_w * 0.4
 	var half_h := frame_w * 0.16
-	var feet_y := _feet_y  # roughly where the sprite's feet sit below home_position
-	var points := PackedVector2Array()
-	for i in 16:
-		var angle := TAU * float(i) / 16.0
-		points.append(Vector2(cos(angle) * half_w, feet_y + sin(angle) * half_h))
-	draw_colored_polygon(points, Color(0.025, 0.025, 0.055, 0.62))
+	var feet := Vector2(0.0, _feet_y)  # roughly where the sprite's feet sit below home_position
+	var soft := _soft_shadow_texture()
+	var cast := Vector2(half_w * 0.16, half_h * 0.22)
+	draw_texture_rect(soft, Rect2(feet + cast - Vector2(half_w * 1.18, half_h * 1.12),
+		Vector2(half_w * 2.36, half_h * 2.24)), false, Color(1, 1, 1, 0.74))
+	draw_texture_rect(soft, Rect2(feet - Vector2(half_w * 0.62, half_h * 0.55),
+		Vector2(half_w * 1.24, half_h * 1.1)), false, Color(1, 1, 1, 0.66))
+
+
+func _soft_shadow_texture() -> Texture2D:
+	if _shadow_texture == null:
+		var ramp := Gradient.new()
+		ramp.set_color(0, Color(0.02, 0.02, 0.05, 1.0))
+		ramp.set_color(1, Color(0.02, 0.02, 0.05, 0.0))
+		ramp.add_point(0.45, Color(0.02, 0.02, 0.05, 0.62))
+		var texture := GradientTexture2D.new()
+		texture.gradient = ramp
+		texture.fill = GradientTexture2D.FILL_RADIAL
+		texture.fill_from = Vector2(0.5, 0.5)
+		texture.fill_to = Vector2(1.0, 0.5)
+		texture.width = 64
+		texture.height = 32
+		_shadow_texture = texture
+	return _shadow_texture
+
+
+func set_key_light(color: Color, strength: float, shade: Color) -> void:
+	## The location's key light on this fighter's silhouette (see
+	## guard_rim.gdshader). Upper-left on screen, mirrored into texture
+	## space for a flipped sheet. Presentation only.
+	if _rim == null:
+		return
+	var toward := Vector2(-1.0, -1.0).normalized()
+	if _sprite.flip_h:
+		toward.x = -toward.x
+	_rim.set_shader_parameter("key_dir", toward)
+	_rim.set_shader_parameter("key_color", color)
+	_rim.set_shader_parameter("shade_color", shade)
+	_rim.set_shader_parameter("key_strength", strength)
+	# About one layout pixel, whatever the sheet's resolution.
+	_rim.set_shader_parameter("key_texels", clampf(1.0 / maxf(0.01, _display_scale), 1.0, 10.0))
 
 
 func _draw_ring(radius_scale: float, color: Color) -> void:
