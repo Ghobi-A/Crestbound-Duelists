@@ -11,12 +11,14 @@ signal animation_finished(state: String)
 
 const MANIFEST_PATH := "res://assets/battle/sheet_manifest.json"
 const KAI_ATTACK_PILOT := "res://assets/battle/candidates/kai_warrior_attack_r2.png"
+const KAI_MAELSTROM := "res://assets/battle/candidates/kai_sorcerer_maelstrom_r4.png"
 var unit: BattleUnit
 var home_position := Vector2.ZERO
 
 var _sprite: Sprite2D
 var _base_texture: Texture2D
 var _pilot_attack_texture: Texture2D
+var _maelstrom_texture: Texture2D
 var _sprite_pivot: Node2D   # animates around the character's feet; see _setup_sheet()
 var _entity_sprite: Sprite2D
 var _manifest: Dictionary = {}
@@ -193,6 +195,15 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_base_texture = _sprite.texture
+	if path == "res://assets/battle/cast/kai_sorcerer.png" and "--kai-maelstrom" in OS.get_cmdline_user_args():
+		var clip := VisualAsset.sidecar_for(KAI_MAELSTROM)
+		if not clip.is_empty() and ResourceLoader.exists(KAI_MAELSTROM):
+			_maelstrom_texture = load(KAI_MAELSTROM)
+			_states = _states.duplicate()
+			var cast: Dictionary = _states["voidfire"].duplicate()
+			cast.merge(clip)
+			cast["count"] = clip.durations_ms.size()
+			_states["voidfire"] = cast
 	if path == "res://assets/battle/cast/kai_warrior.png" and "--kai-attack-pilot" in OS.get_cmdline_user_args():
 		_pilot_attack_texture = load(KAI_ATTACK_PILOT)
 		if _pilot_attack_texture != null:
@@ -313,6 +324,10 @@ func has_frames(state: String) -> bool:
 
 func attack_state_for(move_id: String) -> String:
 	return move_id if move_id not in ["", "idle", "hit", "defeat"] and has_frames(move_id) else "attack"
+
+
+func uses_maelstrom(move_id: String) -> bool:
+	return move_id == "voidfire" and _maelstrom_texture != null
 
 
 func contact_time(move_id := "") -> float:
@@ -448,14 +463,18 @@ func _process(delta: float) -> void:
 	if state.is_empty():
 		return
 	_frame_clock += delta * _frame_rate_scale
-	var frame_step := 1.0 / maxf(1.0, float(state.get("fps", 4)))
-	if _frame_clock < frame_step:
+	var count := int(state.get("count", 1))
+	var previous := _frame
+	while _frame < count and _frame_clock >= _frame_step(state, _frame):
+		_frame_clock -= _frame_step(state, _frame)
+		_frame += 1
+	if _frame == previous:
 		return
-	_frame += floori(_frame_clock / frame_step)
-	_frame_clock = fmod(_frame_clock, frame_step)
-	if _frame >= int(state.get("count", 1)):
+	if _frame >= count:
 		if bool(state.get("loop", false)):
-			_frame %= int(state.get("count", 1))
+			var step := _frame_step(state, 0)
+			_frame = floori(_frame_clock / step) % count
+			_frame_clock = fmod(_frame_clock, step)
 		else:
 			_frame = int(state.get("count", 1)) - 1
 			if _state == "defeat":
@@ -473,6 +492,12 @@ func _process(delta: float) -> void:
 	_apply_frame()
 
 
+func _frame_step(state: Dictionary, frame: int) -> float:
+	if state.has("durations_ms"):
+		return float(state.durations_ms[frame]) / 1000.0
+	return 1.0 / maxf(1.0, float(state.get("fps", 4)))
+
+
 func _apply_frame() -> void:
 	if not _has_sheet:
 		return
@@ -481,7 +506,11 @@ func _apply_frame() -> void:
 		return
 	var state: Dictionary = _effective_state(_state)
 	var index := int(state.get("start", 0)) + _frame
-	if state.has("frames") and _pilot_attack_texture != null:
+	if state.has("durations_ms"):
+		var columns := int(state.columns)
+		_sprite.texture = _maelstrom_texture
+		_sprite.region_rect = Rect2((_frame % columns) * _frame_w, (_frame / columns) * _frame_h, _frame_w, _frame_h)
+	elif state.has("frames") and _pilot_attack_texture != null:
 		_sprite.texture = _pilot_attack_texture
 		_sprite.region_rect = Rect2(int(state.frames[_frame]) * _frame_w, 0, _frame_w, _frame_h)
 	elif _columns > 0:
@@ -634,6 +663,12 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 	_frame = 0
 	_frame_clock = 0.0
 	var authored_contact := contact_time(_attack_state) if state == "attack" else 0.0
+	var maelstrom := state == "attack" and uses_maelstrom(move_id)
+	if maelstrom:
+		var clip: Dictionary = _states["voidfire"]
+		authored_contact = 0.0
+		for frame in int(clip.release_frame):
+			authored_contact += _frame_step(clip, frame)
 	_frame_rate_scale = authored_contact / contact if authored_contact > 0.0 and contact > 0.0 else 1.0
 	_holding = false
 	if _tween != null and _tween.is_valid():
@@ -671,7 +706,10 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 		var lean := 1.0 if unit.team == "player" else -1.0   # attacks lean toward the enemy side
 		match state:
 			"attack":
-				_animate_attack(motion, contact, style, heavy)
+				if maelstrom:
+					position = home_position
+				else:
+					_animate_attack(motion, contact, style, heavy)
 			"hit":
 				var knockback := motion if motion != Vector2.ZERO else Vector2(-3.0 * lean, 0)
 				_tween = create_tween()

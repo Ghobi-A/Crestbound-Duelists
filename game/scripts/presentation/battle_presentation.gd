@@ -285,7 +285,10 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		if str(move.get("class_id", "")) == "enemy" and impact_kind == "magic":
 			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	elif attacker != null and impact_kind == "magic":
-		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
+		if attacker.uses_maelstrom(move_id):
+			_maelstrom_release(attacker, contact)
+		else:
+			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	var own_sfx := str(move.get("sfx", ""))
 	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
 	if effect_delay <= contact:
@@ -296,6 +299,19 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			await get_tree().create_timer(effect_delay).timeout
 	else:
 		await get_tree().create_timer(contact).timeout
+
+
+func _maelstrom_release(attacker: DuelistSprite, contact: float) -> void:
+	await get_tree().create_timer(contact).timeout
+	if not is_instance_valid(attacker) or not is_instance_valid(stage):
+		return
+	var facing := 1.0 if attacker.unit.team == "player" else -1.0
+	var orb := attacker.home_position + Vector2(facing * 19.0, -25.0)
+	var tint := Color("bb85ff")
+	SpellFx.release(stage, orb, "void")
+	SpellFx.burst(stage, orb, tint)
+	_light_floor(attacker.home_position + Vector2(facing * 13.0, 0.0), tint, 0.38, 0.42)
+	shake(1.7, Vector2(facing, -0.2))
 
 
 func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> String:
