@@ -195,15 +195,14 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_base_texture = _sprite.texture
-	if path == "res://assets/battle/cast/kai_sorcerer.png" and "--kai-maelstrom" in OS.get_cmdline_user_args():
+	if path == "res://assets/battle/cast/kai_sorcerer.png":
 		var clip := VisualAsset.sidecar_for(KAI_MAELSTROM)
 		if not clip.is_empty() and ResourceLoader.exists(KAI_MAELSTROM):
 			_maelstrom_texture = load(KAI_MAELSTROM)
 			_states = _states.duplicate()
-			var cast: Dictionary = _states["voidfire"].duplicate()
-			cast.merge(clip)
-			cast["count"] = clip.durations_ms.size()
-			_states["voidfire"] = cast
+			clip = clip.duplicate()
+			clip["count"] = clip.durations_ms.size()
+			_states["maelstrom"] = clip
 	if path == "res://assets/battle/cast/kai_warrior.png" and "--kai-attack-pilot" in OS.get_cmdline_user_args():
 		_pilot_attack_texture = load(KAI_ATTACK_PILOT)
 		if _pilot_attack_texture != null:
@@ -326,8 +325,8 @@ func attack_state_for(move_id: String) -> String:
 	return move_id if move_id not in ["", "idle", "hit", "defeat"] and has_frames(move_id) else "attack"
 
 
-func uses_maelstrom(move_id: String) -> bool:
-	return move_id == "voidfire" and _maelstrom_texture != null
+func uses_maelstrom(move: Dictionary) -> bool:
+	return _maelstrom_texture != null and move.get("slot") == "basic" and unit.awakening_active()
 
 
 func contact_time(move_id := "") -> float:
@@ -656,16 +655,17 @@ func contact_flash(duration: float) -> void:
 		_sprite.self_modulate = Color.WHITE
 
 
-func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false) -> void:
+func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false, maelstrom := false) -> void:
 	_attack_state = attack_state_for(move_id) if state == "attack" else "attack"
 	_play_serial += 1
 	_state = state
 	_frame = 0
 	_frame_clock = 0.0
 	var authored_contact := contact_time(_attack_state) if state == "attack" else 0.0
-	var maelstrom := state == "attack" and uses_maelstrom(move_id)
 	if maelstrom:
-		var clip: Dictionary = _states["voidfire"]
+		# Pace its release to the original attack's contact, independently of the sheet.
+		_attack_state = "maelstrom"
+		var clip: Dictionary = _states[_attack_state]
 		authored_contact = 0.0
 		for frame in int(clip.release_frame):
 			authored_contact += _frame_step(clip, frame)

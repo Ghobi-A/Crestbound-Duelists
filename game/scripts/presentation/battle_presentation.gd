@@ -6,6 +6,8 @@ extends Node
 ## stages its sprite and HUD before the sequence continues.
 signal summoned(unit: BattleUnit)
 
+const MaelstromFx := preload("res://scripts/presentation/maelstrom_fx.gd")
+
 # Hit-stop: attacker and victim freeze on contact before the reaction plays.
 const CONTACT_HOLD := 0.055
 const CONTACT_HOLD_HEAVY := 0.12
@@ -228,6 +230,7 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 	var attacker: DuelistSprite = sprites.get(actor)
 	var focus: BattleUnit = victims[0] if not victims.is_empty() else target
 	var defender: DuelistSprite = sprites.get(focus)
+	var maelstrom := attacker != null and attacker.uses_maelstrom(move)
 	var style := _attack_style(actor, move, impact_kind)
 	var technique := str(move.get("animation_key", ""))
 	var area := str(move.get("target_rule", "")) == "all_enemies"
@@ -263,13 +266,14 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			var step := (original.home_position - protector.home_position).limit_length(12.0)
 			protector.play("intercept", step, maxf(contact, effect_delay))
 			await get_tree().create_timer(0.13).timeout
-	# Start the longer wind-up first so the sprite and effect reach contact together.
+	# Keep the move's lead-in even when Maelstrom replaces its impact art.
 	if effect_delay > contact:
-		_start_impact_effects(victims, key, impact_kind, weight)
+		if not maelstrom:
+			_start_impact_effects(victims, key, impact_kind, weight)
 		await get_tree().create_timer(effect_delay - contact).timeout
 	if attacker != null:
-		attacker.play("attack", motion, contact, style, move_id, weight == "gambit")
-		if style in ["channel", "surge", "invoke"] and GraphicsSettings.lighting():
+		attacker.play("attack", motion, contact, style, move_id, weight == "gambit", maelstrom)
+		if not maelstrom and style in ["channel", "surge", "invoke"] and GraphicsSettings.lighting():
 			var accent := palette_accent(actor)
 			var radius := 11.0 if style == "channel" and weight != "gambit" else 18.0
 			_ground_ring(attacker.home_position, accent, contact, radius, attacker.z_index - 1)
@@ -284,34 +288,37 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		# A boss Art keeps its own spell staging under the banner.
 		if str(move.get("class_id", "")) == "enemy" and impact_kind == "magic":
 			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
+	elif maelstrom:
+		_maelstrom_windup(attacker, defender, contact, missed)
 	elif attacker != null and impact_kind == "magic":
-		if attacker.uses_maelstrom(move_id):
-			_maelstrom_release(attacker, contact)
-		else:
-			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
+		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	var own_sfx := str(move.get("sfx", ""))
 	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
 	if effect_delay <= contact:
 		if contact > effect_delay:
 			await get_tree().create_timer(contact - effect_delay).timeout
-		_start_impact_effects(victims, key, impact_kind, weight)
+		if not maelstrom:
+			_start_impact_effects(victims, key, impact_kind, weight)
 		if effect_delay > 0.0:
 			await get_tree().create_timer(effect_delay).timeout
 	else:
 		await get_tree().create_timer(contact).timeout
+	if maelstrom:
+		for event in events:
+			if event.type == "damage" and sprites.has(event.target):
+				var struck: DuelistSprite = sprites[event.target]
+				MaelstromFx.impact(stage, struck.effect_origin())
+				_light_floor(struck.home_position, MaelstromFx.TINT, 0.30, 0.17)
 
 
-func _maelstrom_release(attacker: DuelistSprite, contact: float) -> void:
-	await get_tree().create_timer(contact).timeout
-	if not is_instance_valid(attacker) or not is_instance_valid(stage):
-		return
+func _maelstrom_windup(attacker: DuelistSprite, defender: DuelistSprite, contact: float, missed: bool) -> void:
 	var facing := 1.0 if attacker.unit.team == "player" else -1.0
-	var orb := attacker.home_position + Vector2(facing * 19.0, -25.0)
-	var tint := Color("bb85ff")
-	SpellFx.release(stage, orb, "void")
-	SpellFx.burst(stage, orb, tint)
-	_light_floor(attacker.home_position + Vector2(facing * 13.0, 0.0), tint, 0.38, 0.42)
-	shake(1.7, Vector2(facing, -0.2))
+	var origin := attacker.home_position + Vector2(facing * 15.0, -24.0)
+	var destination := defender.effect_origin() if defender != null else origin + Vector2(facing * 35.0, 0.0)
+	if missed:
+		destination += Vector2(facing * 10.0, -14.0)
+	MaelstromFx.cast(stage, origin, destination, contact, facing)
+	_light_floor(attacker.home_position, MaelstromFx.TINT, 0.14, contact * 0.6)
 
 
 func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> String:

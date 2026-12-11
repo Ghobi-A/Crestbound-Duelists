@@ -80,3 +80,50 @@ disabled vsync. These are one-run wall-clock observations in milliseconds.
 
 Peak reported texture memory increased from 84.15 to 85.90 MB. ANGLE is a
 local compatibility check. Web export templates were unavailable.
+
+
+
+## Normal and awakened Kai animation map
+
+The cast-sidecar audit distinguishes the one-shot `awaken` transition
+from the looping `idle` pose. All six classes continue to use their own
+`idle` loop while awakened, with the active awakening rim and ambience
+on graphics presets that support them. The runtime swaps the command kit
+while awakening is active.
+
+| Kai class | Normal basic and clip | Awakened basic and clip |
+| --- | --- | --- |
+| Warrior | Power Slash · `attack` | Crimson Cleave · `attack` |
+| Guardian | Shield Bash · `shield_bash` | Tidewall · `attack` |
+| Mage | Arcane Bolt · `arcane_bolt` | Flame Lance · `attack` |
+| Assassin | Quick Strike · `attack` | Shatterstep · `attack` |
+| Neutral | Hybrid Strike · `attack` | Thornlash · `attack` |
+| Sorcerer | Flame · `attack` | Void Chain · 16-frame Maelstrom r4 |
+
+Warrior's separate opt-in attack pilot still applies to the generic Warrior
+attack in either state. Kai's Unbonded and Unsettled story kits use the
+Unbonded sheet's `attack` for Strike. Unbonded has no awakening, and
+Unsettled retains the same attack and idle clips with an active awakening.
+
+Sorcerer's Voidfire uses its authored `voidfire` clip, spell beats and
+Voidfire Pillar in both states. Other move-specific and Crest Art routes
+continue to follow the existing sidecars and presentation. Maelstrom
+uses Pixel Studio revision `rev_3f39a4bcd76b42cdacdcc8af9f6429be` with its
+original 16 source poses. The sprite compresses the original 986 ms of
+source timing to the selected basic's existing attack window, aligning
+frame 11 (zero-based) with its contact cue. A Flame command armed with
+Awaken can also use Maelstrom as soon as the Crest is active. Spiralling ribbons travel
+toward the resolved target, then an expanding ring refracts the scene
+and lights the ground on contact. On a miss the ribbons pass the target
+without lighting or distorting the impact point.
+
+### Recorder comparison
+
+Run both commands with the Godot 4.7.2 executable from the repository root.
+The awakened run starts with a full gauge, opens with Brace, then pairs
+Awaken with Brace before selecting Void Chain from the awakened kit.
+
+```text
+Godot --path game --fixed-fps 60 --resolution 1280x720 res://scenes/tools/battle_recorder.tscn -- --quick --class=sorcerer --encounter=civara_assessment_sorcerer --script=flame --every=2 --max-frames=230 --out=<normal-directory> --preset=medium
+Godot --path game --fixed-fps 60 --resolution 1280x720 res://scenes/tools/battle_recorder.tscn -- --quick --class=sorcerer --encounter=civara_assessment_sorcerer --resonance=100 --script=brace,awaken,brace,void,void --every=2 --max-frames=670 --out=<awakened-directory> --preset=medium
+```
