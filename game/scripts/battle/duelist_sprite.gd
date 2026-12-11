@@ -19,6 +19,8 @@ var _sprite: Sprite2D
 var _base_texture: Texture2D
 var _pilot_attack_texture: Texture2D
 var _maelstrom_texture: Texture2D
+var _awakened_pass := "--awakened-animation-pass" in OS.get_cmdline_user_args()
+var _authored_sheet_key := ""
 var _sprite_pivot: Node2D   # animates around the character's feet; see _setup_sheet()
 var _entity_sprite: Sprite2D
 var _manifest: Dictionary = {}
@@ -195,6 +197,7 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_base_texture = _sprite.texture
+	_authored_sheet_key = path.get_file().get_basename()
 	if path == "res://assets/battle/cast/kai_sorcerer.png":
 		var clip := VisualAsset.sidecar_for(KAI_MAELSTROM)
 		if not clip.is_empty() and ResourceLoader.exists(KAI_MAELSTROM):
@@ -202,6 +205,7 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 			_states = _states.duplicate()
 			clip = clip.duplicate()
 			clip["count"] = clip.durations_ms.size()
+			clip["texture"] = _maelstrom_texture
 			_states["maelstrom"] = clip
 	if path == "res://assets/battle/cast/kai_warrior.png" and "--kai-attack-pilot" in OS.get_cmdline_user_args():
 		_pilot_attack_texture = load(KAI_ATTACK_PILOT)
@@ -327,6 +331,36 @@ func attack_state_for(move_id: String) -> String:
 
 func uses_maelstrom(move: Dictionary) -> bool:
 	return _maelstrom_texture != null and move.get("slot") == "basic" and unit.awakening_active()
+
+
+func awakened_attack_for(move_id: String) -> String:
+	if not _awakened_pass or _authored_sheet_key.is_empty() or not unit.awakening_active():
+		return ""
+	var key := "awakened/" + move_id
+	if _states.has(key):
+		return key
+	var path := "res://assets/battle/candidates/%s_%s.png" % [_authored_sheet_key, move_id]
+	if not ResourceLoader.exists(path, "Texture2D"):
+		return ""
+	var sidecar := VisualAsset.sidecar_for(path)
+	var durations: Variant = sidecar.get("durations_ms")
+	if not durations is Array or durations.size() < 2:
+		return ""
+	if not durations.all(func(ms: Variant) -> bool: return (ms is int or ms is float) and ms > 0):
+		return ""
+	var columns := int(sidecar.get("columns", 0))
+	var release := int(sidecar.get("release_frame", -1))
+	if columns < 1 or columns > durations.size() or release < 1 or release >= durations.size():
+		return ""
+	var texture := ResourceLoader.load(path, "Texture2D") as Texture2D
+	if texture == null or texture.get_width() != columns * _frame_w:
+		return ""
+	if texture.get_height() != ceili(float(durations.size()) / columns) * _frame_h:
+		return ""
+	_states = _states.duplicate()
+	_states[key] = {"texture": texture, "columns": columns, "count": durations.size(),
+		"durations_ms": durations, "release_frame": release}
+	return key
 
 
 func contact_time(move_id := "") -> float:
@@ -507,7 +541,7 @@ func _apply_frame() -> void:
 	var index := int(state.get("start", 0)) + _frame
 	if state.has("durations_ms"):
 		var columns := int(state.columns)
-		_sprite.texture = _maelstrom_texture
+		_sprite.texture = state.texture
 		_sprite.region_rect = Rect2((_frame % columns) * _frame_w, (_frame / columns) * _frame_h, _frame_w, _frame_h)
 	elif state.has("frames") and _pilot_attack_texture != null:
 		_sprite.texture = _pilot_attack_texture
@@ -655,16 +689,16 @@ func contact_flash(duration: float) -> void:
 		_sprite.self_modulate = Color.WHITE
 
 
-func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false, maelstrom := false) -> void:
+func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false, attack_override := "") -> void:
 	_attack_state = attack_state_for(move_id) if state == "attack" else "attack"
 	_play_serial += 1
 	_state = state
 	_frame = 0
 	_frame_clock = 0.0
 	var authored_contact := contact_time(_attack_state) if state == "attack" else 0.0
-	if maelstrom:
-		# Pace its release to the original attack's contact, independently of the sheet.
-		_attack_state = "maelstrom"
+	if state == "attack" and _states.has(attack_override):
+		# Pace the release to the original attack's contact, independently of the sheet.
+		_attack_state = attack_override
 		var clip: Dictionary = _states[_attack_state]
 		authored_contact = 0.0
 		for frame in int(clip.release_frame):
@@ -706,7 +740,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 		var lean := 1.0 if unit.team == "player" else -1.0   # attacks lean toward the enemy side
 		match state:
 			"attack":
-				if maelstrom:
+				if _attack_state == "maelstrom":
 					position = home_position
 				else:
 					_animate_attack(motion, contact, style, heavy)

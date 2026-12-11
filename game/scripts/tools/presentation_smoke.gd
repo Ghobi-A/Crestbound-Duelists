@@ -27,6 +27,7 @@ func _ready() -> void:
 	await check_story_awakening()
 	await check_guard_and_spell_beats()
 	await check_maelstrom_routing()
+	await check_awakened_pass_routing()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -655,5 +656,37 @@ func check_maelstrom_routing() -> void:
 	hero.awakening_rounds_left = 0
 	check(not sprite.uses_maelstrom(flame), "Expired awakening must restore the original basic cast")
 	GraphicsSettings._preset = preset
+	scene.queue_free()
+	await get_tree().process_frame
+
+
+
+func check_awakened_pass_routing() -> void:
+	seed_party()
+	GameState.pending_encounter = "civara_assessment_warrior"
+	var scene: Node = load("res://scenes/battle/party_battle.tscn").instantiate()
+	add_child(scene)
+	await get_tree().process_frame
+	while scene.dialogue.active: scene.dialogue._advance()
+	var hero: BattleUnit = scene.runtime.player_units[0]
+	var target: BattleUnit = scene.runtime.enemy_units[0]
+	var sprite: DuelistSprite = scene.sprites[hero]
+	var move := GameData.get_move("crimson_cleave")
+	var presentation: BattlePresentation = scene.presentation
+	var contact := sprite.contact_time("crimson_cleave")
+	sprite._awakened_pass = true
+	check(sprite.awakened_attack_for("crimson_cleave").is_empty(), "A normal Warrior must use the original sprite sheet")
+	hero.awaken()
+	sprite._awakened_pass = false
+	check(sprite.awakened_attack_for("crimson_cleave").is_empty(), "An awakened Warrior without the opt-in flag must use the original sheet")
+	sprite._awakened_pass = true
+	check(sprite.awakened_attack_for("bloodrush").is_empty(), "An unavailable awakened move must fall back to its existing art")
+	await presentation._play_strike(hero, target, move, "physical", "basic", [{"type": "damage", "target": target}])
+	check(sprite._attack_state == "awakened/crimson_cleave" and sprite._sprite.texture != sprite._base_texture, "Crimson Cleave must draw its own candidate with the opt-in flag")
+	check(sprite.contact_time("crimson_cleave") == contact and absi(sprite._frame - 6) <= 1, "Crimson Cleave must align its release to the baseline contact time")
+	await get_tree().create_timer(0.42).timeout
+	check(sprite._state == "idle" and sprite._sprite.texture == sprite._base_texture, "Crimson Cleave must recover to the original idle")
+	hero.awakening_rounds_left = 0
+	check(sprite.awakened_attack_for("crimson_cleave").is_empty(), "Expired awakening must ignore even a loaded candidate")
 	scene.queue_free()
 	await get_tree().process_frame

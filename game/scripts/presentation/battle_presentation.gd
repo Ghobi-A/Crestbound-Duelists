@@ -240,6 +240,9 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		if style == "fracture" and impact_kind == "magic":
 			motion = Vector2(0, -7)
 	var move_id := actor.move_id_of(move)
+	var attack_override := ""
+	if attacker != null:
+		attack_override = "maelstrom" if maelstrom else attacker.awakened_attack_for(move_id)
 	var contact := _contact_timing(attacker, style, weight, move_id) + clampf((absf(motion.x) - 72.0) * 0.0012, 0.0, 0.12)
 	var art := str(move.get("slot", "")) == "art"
 	if attacker != null and (weight != "basic" or art) and GraphicsSettings.lighting():
@@ -272,7 +275,7 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			_start_impact_effects(victims, key, impact_kind, weight)
 		await get_tree().create_timer(effect_delay - contact).timeout
 	if attacker != null:
-		attacker.play("attack", motion, contact, style, move_id, weight == "gambit", maelstrom)
+		attacker.play("attack", motion, contact, style, move_id, weight == "gambit", attack_override)
 		if not maelstrom and style in ["channel", "surge", "invoke"] and GraphicsSettings.lighting():
 			var accent := palette_accent(actor)
 			var radius := 11.0 if style == "channel" and weight != "gambit" else 18.0
@@ -309,6 +312,21 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 				var struck: DuelistSprite = sprites[event.target]
 				MaelstromFx.impact(stage, struck.effect_origin())
 				_light_floor(struck.home_position, MaelstromFx.TINT, 0.30, 0.17)
+	elif attack_override != "" and events.any(func(event: Dictionary) -> bool: return event.type == "damage"):
+		_awakened_basic_impact(move_id, victims, actor.team)
+
+
+func _awakened_basic_impact(move_id: String, victims: Array[BattleUnit], team: String) -> void:
+	if move_id != "crimson_cleave" or victims.is_empty() or not GraphicsSettings.lighting():
+		return
+	var accent := Color("ff733a")
+	var facing := 1.0 if team == "player" else -1.0
+	for victim in victims:
+		var struck: DuelistSprite = sprites[victim]
+		_ground_ring(struck.home_position, accent, 0.18, 17.0, struck.z_index - 1)
+	var focus: DuelistSprite = sprites[victims[0]]
+	_light_floor(focus.home_position, accent, 0.28, 0.18)
+	shake(1.2, Vector2(facing, 0.25))
 
 
 func _maelstrom_windup(attacker: DuelistSprite, defender: DuelistSprite, contact: float, missed: bool) -> void:
