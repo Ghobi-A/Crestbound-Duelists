@@ -10,10 +10,13 @@ class_name DuelistSprite
 signal animation_finished(state: String)
 
 const MANIFEST_PATH := "res://assets/battle/sheet_manifest.json"
+const KAI_ATTACK_PILOT := "res://assets/battle/candidates/kai_warrior_attack_r2.png"
 var unit: BattleUnit
 var home_position := Vector2.ZERO
 
 var _sprite: Sprite2D
+var _base_texture: Texture2D
+var _pilot_attack_texture: Texture2D
 var _sprite_pivot: Node2D   # animates around the character's feet; see _setup_sheet()
 var _entity_sprite: Sprite2D
 var _manifest: Dictionary = {}
@@ -189,6 +192,17 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite = Sprite2D.new()
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_base_texture = _sprite.texture
+	if path == "res://assets/battle/cast/kai_warrior.png" and "--kai-attack-pilot" in OS.get_cmdline_user_args():
+		_pilot_attack_texture = load(KAI_ATTACK_PILOT)
+		if _pilot_attack_texture != null:
+			# Match the original wind-up and contact beat. The strip adds
+			# two recovery poses after contact, within the existing action.
+			_states = _states.duplicate()
+			var attack: Dictionary = _states["attack"].duplicate()
+			attack["frames"] = [0, 0, 1, 1, 1, 2, 2, 3, 4, 5]
+			attack["count"] = attack.frames.size()
+			_states["attack"] = attack
 	_sprite.region_enabled = true
 	_sprite.region_filter_clip_enabled = true
 	_sprite.centered = false
@@ -467,7 +481,11 @@ func _apply_frame() -> void:
 		return
 	var state: Dictionary = _effective_state(_state)
 	var index := int(state.get("start", 0)) + _frame
-	if _columns > 0:
+	if state.has("frames") and _pilot_attack_texture != null:
+		_sprite.texture = _pilot_attack_texture
+		_sprite.region_rect = Rect2(int(state.frames[_frame]) * _frame_w, 0, _frame_w, _frame_h)
+	elif _columns > 0:
+		_sprite.texture = _base_texture
 		_sprite.region_rect = Rect2((index % _columns) * _frame_w, (index / _columns) * _frame_h, _frame_w, _frame_h)
 	else:
 		_sprite.region_rect = Rect2(index * _frame_w, 0, _frame_w, _frame_h)
