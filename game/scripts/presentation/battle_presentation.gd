@@ -71,6 +71,8 @@ func play_events(action: Dictionary, events: Array) -> void:
 					continue
 				target = event.get("target", target)
 				hud.set_message("%s  ·  %s" % [actor.display_name, event.label])
+				if _opens_awakening(events, event):
+					continue
 				if not events.any(func(entry: Dictionary) -> bool: return entry.type == "falter"):
 					await _play_strike(actor, target, move, impact_kind, weight, events)
 			"brace":
@@ -124,6 +126,14 @@ func play_events(action: Dictionary, events: Array) -> void:
 		if framed:
 			_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
 		await get_tree().create_timer(RECOVERY).timeout
+
+
+static func _opens_awakening(events: Array, start: Dictionary) -> bool:
+	## An Awaken armed alongside a move resolves first with its own
+	## "Awaken" action_start (BattleResolver.execute). Only the move's own
+	## action_start plays the strike, after the transformation.
+	var at := events.find(start)
+	return at >= 0 and at + 1 < events.size() and str(events[at + 1].get("type", "")) in ["awaken", "fizzle"]
 
 
 func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: String, move_id := "") -> void:
@@ -240,9 +250,7 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		if style == "fracture" and impact_kind == "magic":
 			motion = Vector2(0, -7)
 	var move_id := actor.move_id_of(move)
-	var attack_override := ""
-	if attacker != null:
-		attack_override = "maelstrom" if maelstrom else attacker.awakened_attack_for(move_id)
+	var attack_override := "maelstrom" if maelstrom else ""
 	var contact := _contact_timing(attacker, style, weight, move_id) + clampf((absf(motion.x) - 72.0) * 0.0012, 0.0, 0.12)
 	var art := str(move.get("slot", "")) == "art"
 	if attacker != null and (weight != "basic" or art) and GraphicsSettings.lighting():
@@ -293,12 +301,8 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	elif maelstrom:
 		_maelstrom_windup(attacker, defender, contact, missed)
-	elif attack_override != "" and move_id == "flame_lance":
-		_awakened_basic_windup(move_id, attacker, defender, contact)
 	elif attacker != null and impact_kind == "magic":
 		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
-	elif attack_override != "":
-		_awakened_basic_windup(move_id, attacker, defender, contact)
 	var own_sfx := str(move.get("sfx", ""))
 	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
 	if effect_delay <= contact:
@@ -316,63 +320,6 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 				var struck: DuelistSprite = sprites[event.target]
 				MaelstromFx.impact(stage, struck.effect_origin())
 				_light_floor(struck.home_position, MaelstromFx.TINT, 0.30, 0.17)
-	elif attack_override != "" and events.any(func(event: Dictionary) -> bool: return event.type == "damage"):
-		_awakened_basic_impact(move_id, victims, actor.team)
-
-
-func _awakened_basic_windup(move_id: String, attacker: DuelistSprite, defender: DuelistSprite, contact: float) -> void:
-	match move_id:
-		"shatterstep":
-			var facing := 1.0 if attacker.unit.team == "player" else -1.0
-			get_tree().create_timer(contact * 0.68).timeout.connect(func() -> void:
-				if is_instance_valid(attacker):
-					attacker.echo_pose(Vector2(-facing * 6.0, 0.0), Color(0.48, 0.42, 0.69, 0.5), 0.14))
-		"flame_lance":
-			var facing := 1.0 if attacker.unit.team == "player" else -1.0
-			var origin := attacker.effect_origin() + Vector2(facing * 9.0, -4.0)
-			var release := contact * 0.56
-			SpellFx.sigil(stage, attacker.home_position, release)
-			SpellFx.gather(stage, origin, "fire", release, false)
-			get_tree().create_timer(release).timeout.connect(func() -> void:
-				if is_instance_valid(stage) and is_instance_valid(defender):
-					SpellFx.travel(stage, origin, defender.effect_origin(), "lance", contact - release, 1.0, SpellFx.FIRE))
-
-
-func _awakened_basic_impact(move_id: String, victims: Array[BattleUnit], team: String) -> void:
-	if victims.is_empty() or not GraphicsSettings.lighting():
-		return
-	var accent: Color
-	var radius := 0.0
-	var kick := 0.0
-	match move_id:
-		"crimson_cleave":
-			accent = Color("ff733a")
-			radius = 17.0
-			kick = 1.2
-		"tidewall":
-			accent = Color("67caff")
-			radius = 22.0
-			kick = 1.5
-		"flame_lance":
-			accent = SpellFx.FIRE
-		"thornlash":
-			accent = Color("e5eff8")
-			radius = 14.0
-		_:
-			return
-	var focus: DuelistSprite = sprites[victims[0]]
-	if radius > 0.0:
-		for victim in victims:
-			var struck: DuelistSprite = sprites[victim]
-			_ground_ring(struck.home_position, accent, 0.18, radius, struck.z_index - 1)
-	if move_id == "tidewall":
-		_ground_ring(focus.home_position, accent.lightened(0.4), 0.17, radius * 0.63, focus.z_index - 1)
-	elif move_id == "thornlash":
-		SpellFx.release(stage, focus.effect_origin(), "shard")
-	_light_floor(focus.home_position, accent, 0.28, 0.18)
-	if kick > 0.0:
-		var facing := 1.0 if team == "player" else -1.0
-		shake(kick, Vector2(facing, 0.25))
 
 
 func _maelstrom_windup(attacker: DuelistSprite, defender: DuelistSprite, contact: float, missed: bool) -> void:

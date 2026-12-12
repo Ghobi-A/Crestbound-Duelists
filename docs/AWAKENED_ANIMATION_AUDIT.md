@@ -1,6 +1,8 @@
 # Awakened animation audit
 
-The [Warrior and Maelstrom pilot](KAI_ANIMATION_PILOT.md) audited 28 cast sidecars and established the contact and floor-alignment constraints. The [character reference audit](rework/GREYMERE_CHARACTER_REFERENCE_AUDIT.md) identifies the approved identities and resolves conflicts with older designs. This pass uses `data/classes.yaml`, `data/moves.yaml`, `data/crests.yaml`, `data/cast.yaml`, and `data/encounters.yaml` for combat and roster definitions, and the battle sprite sidecars for available poses.
+**Status (2026-12-12):** the first-pass candidates from this queue were reviewed, and their routing was removed for now. Only Maelstrom ships, as the Kai Sorcerer awakened basic. The candidate strips remain in `game/assets/battle/candidates/`, unused, for a later pass. The tables below describe the shipped fallbacks.
+
+The [Maelstrom pilot](KAI_ANIMATION_PILOT.md) audited 28 cast sidecars and established the contact and floor-alignment constraints. The [character reference audit](rework/GREYMERE_CHARACTER_REFERENCE_AUDIT.md) identifies the approved identities and resolves conflicts with older designs. This pass uses `data/classes.yaml`, `data/moves.yaml`, `data/crests.yaml`, `data/cast.yaml`, and `data/encounters.yaml` for combat and roster definitions, and the battle sprite sidecars for available poses.
 
 ## Coverage
 
@@ -22,7 +24,7 @@ Clip names describe the current shipped fallback unless the table explicitly nam
 
 Almyra joins the party through authored dialogue. Hale is a player-side guest in the Hollow Court encounter. Joey is protected in his player-side encounter. His hostile spar build is a separate encounter role. The Unbonded sprite includes an `awaken` clip because the Unsettled story build uses the same sheet and gains the Unsettled Crest. Combat state distinguishes those builds.
 
-The normal art stays on the authored sheets. The separate six-pose Warrior pilot is useful as a motion reference. Its baked flame competes with procedural impact and its feet shift between poses. Maelstrom r4 (`rev_3f39a4bcd76b42cdacdcc8af9f6429be`) and its existing vortex are reusable. Voidfire retains its dedicated clip and pillar. Reuse the other seven existing transformations initially, then check the in-engine read against the new idles and auras.
+The normal art stays on the authored sheets. The unused six-pose Warrior pilot strip (`candidates/kai_warrior_attack_r2.png`) is useful as a motion reference. Its baked flame competes with procedural impact and its feet shift between poses. Maelstrom r4 (`rev_3f39a4bcd76b42cdacdcc8af9f6429be`) and its existing vortex are reusable. Voidfire retains its dedicated clip and pillar. Reuse the other seven existing transformations initially, then check the in-engine read against the new idles and auras.
 
 ## Awakened identity and integration work
 

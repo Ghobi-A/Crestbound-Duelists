@@ -145,9 +145,9 @@ static func release(parent: Node, at: Vector2, school_: String) -> void:
 	tween.tween_callback(flash.queue_free)
 
 
-static func travel(parent: Node, from: Vector2, to: Vector2, school_: String, flight: float, size := 1.0, tint_override := Color.TRANSPARENT) -> void:
+static func travel(parent: Node, from: Vector2, to: Vector2, school_: String, flight: float, size := 1.0) -> void:
 	## Beat 2b: the projectile. Arc height, speed and silhouette carry the school.
-	var tint := tint_override if tint_override.a > 0 else colour(school_)
+	var tint := colour(school_)
 	var arc: float = {"fire": 16.0, "growth": 10.0, "spark": 8.0, "riven": 6.0, "drain": 6.0}.get(school_, 0.0)
 	var head := Polygon2D.new()
 	match school_:

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c43apquxwwmi0"
-path="res://.godot/imported/kai_sorcerer_maelstrom_r4.png-fe8ba48ca36f25f3ddd37b4a3d8585b5.ctex"
+path="res://.godot/imported/kai_sorcerer_maelstrom.png-591ce3ea2d5ae981d80318c2920181e4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/battle/candidates/kai_sorcerer_maelstrom_r4.png"
-dest_files=["res://.godot/imported/kai_sorcerer_maelstrom_r4.png-fe8ba48ca36f25f3ddd37b4a3d8585b5.ctex"]
+source_file="res://assets/battle/clips/kai_sorcerer_maelstrom.png"
+dest_files=["res://.godot/imported/kai_sorcerer_maelstrom.png-591ce3ea2d5ae981d80318c2920181e4.ctex"]
 
 [params]
 

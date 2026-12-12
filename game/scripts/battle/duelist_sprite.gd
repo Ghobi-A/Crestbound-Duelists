@@ -10,19 +10,13 @@ class_name DuelistSprite
 signal animation_finished(state: String)
 
 const MANIFEST_PATH := "res://assets/battle/sheet_manifest.json"
-const KAI_ATTACK_PILOT := "res://assets/battle/candidates/kai_warrior_attack_r2.png"
-const KAI_MAELSTROM := "res://assets/battle/candidates/kai_sorcerer_maelstrom_r4.png"
+const KAI_MAELSTROM := "res://assets/battle/clips/kai_sorcerer_maelstrom.png"
 var unit: BattleUnit
 var home_position := Vector2.ZERO
 
 var _sprite: Sprite2D
 var _base_texture: Texture2D
-var _pilot_attack_texture: Texture2D
 var _maelstrom_texture: Texture2D
-var _awakened_pass := "--awakened-animation-pass" in OS.get_cmdline_user_args()
-var _authored_sheet_key := ""
-var _missing_awakened_clips: Dictionary = {}
-var _idle_clip_key := "idle"
 var _sprite_pivot: Node2D   # animates around the character's feet; see _setup_sheet()
 var _entity_sprite: Sprite2D
 var _manifest: Dictionary = {}
@@ -73,17 +67,6 @@ var _confirm_tween: Tween
 # surge, Hex's violet taint. One material per sprite; presentation only.
 const RIM_GUARD := Color(0.62, 0.82, 1.0, 0.95)
 const RIM_AWAKE := Color(1.0, 0.84, 0.42, 0.9)
-const AWAKENED_RIM := {
-	"kai_warrior": Color("ff854d"),
-	"kai_guardian": Color("84cafd"),
-	"kai_assassin": Color("c9b2ef"),
-	"kai_mage": Color("ffba68"),
-	"kai_sorcerer": Color("b884ff"),
-	"kai_neutral": Color("ebf3ff"),
-	"kai_unbonded": Color("e8bb7e"),
-	"almyra": Color("ade1ff"),
-	"hale": Color("a1a5f1"),
-}
 const RIM_HEX := Color(0.74, 0.48, 1.0, 0.75)
 const RIM_THREAT := Color(1.0, 0.42, 0.3, 0.9)
 const RIM_EVASIVE := Color(0.55, 1.0, 0.68, 0.8)
@@ -210,7 +193,6 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_base_texture = _sprite.texture
-	_authored_sheet_key = path.get_file().get_basename()
 	if path == "res://assets/battle/cast/kai_sorcerer.png":
 		var clip := VisualAsset.sidecar_for(KAI_MAELSTROM)
 		if not clip.is_empty() and ResourceLoader.exists(KAI_MAELSTROM):
@@ -220,16 +202,6 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 			clip["count"] = clip.durations_ms.size()
 			clip["texture"] = _maelstrom_texture
 			_states["maelstrom"] = clip
-	if path == "res://assets/battle/cast/kai_warrior.png" and "--kai-attack-pilot" in OS.get_cmdline_user_args():
-		_pilot_attack_texture = load(KAI_ATTACK_PILOT)
-		if _pilot_attack_texture != null:
-			# Match the original wind-up and contact beat. The strip adds
-			# two recovery poses after contact, within the existing action.
-			_states = _states.duplicate()
-			var attack: Dictionary = _states["attack"].duplicate()
-			attack["frames"] = [0, 0, 1, 1, 1, 2, 2, 3, 4, 5]
-			attack["count"] = attack.frames.size()
-			_states["attack"] = attack
 	_sprite.region_enabled = true
 	_sprite.region_filter_clip_enabled = true
 	_sprite.centered = false
@@ -251,7 +223,7 @@ func _shed_aura_mote() -> void:
 	var mote := Polygon2D.new()
 	var r := randf_range(0.8, 1.5)
 	mote.polygon = PackedVector2Array([Vector2(0, -r * 1.6), Vector2(r, 0), Vector2(0, r * 1.6), Vector2(-r, 0)])
-	mote.color = Color(_awakened_rim(), 0.9)
+	mote.color = Color(RIM_AWAKE, 0.9)
 	var material := CanvasItemMaterial.new()
 	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	mote.material = material
@@ -325,7 +297,7 @@ func sync_status_rim() -> void:
 	match kind:
 		"threat": _tween_rim(0.38, RIM_THREAT, 0.2, 1.1)
 		"guard": _tween_rim(0.4, RIM_GUARD, 0.18, 1.1 if was != "guard" else -1.0)
-		"awake": _tween_rim(0.4, _awakened_rim(), 0.25, 1.0)
+		"awake": _tween_rim(0.4, RIM_AWAKE, 0.25, 1.0)
 		"hex": _tween_rim(0.28, RIM_HEX, 0.25)
 		"deflect": _tween_rim(0.5, RIM_DEFLECT, 0.2, 1.2)
 		"evasive": _tween_rim(0.3, RIM_EVASIVE, 0.25, 0.8)
@@ -338,76 +310,12 @@ func has_frames(state: String) -> bool:
 	return _states.has(state) and int(_states[state].get("count", 1)) > 1
 
 
-func echo_pose(offset: Vector2, tint: Color, duration: float) -> void:
-	if _sprite == null:
-		return
-	var shadow := Sprite2D.new()
-	shadow.texture = _sprite.texture
-	shadow.region_enabled = _sprite.region_enabled
-	shadow.region_rect = _sprite.region_rect
-	shadow.offset = _sprite.offset
-	shadow.centered = _sprite.centered
-	shadow.flip_h = _sprite.flip_h
-	shadow.texture_filter = _sprite.texture_filter
-	shadow.modulate = tint
-	shadow.z_index = z_index - 1
-	get_parent().add_child(shadow)
-	shadow.global_transform = _sprite.global_transform
-	shadow.position += offset
-	var fade := shadow.create_tween()
-	fade.tween_property(shadow, "modulate:a", 0.0, duration)
-	fade.tween_callback(shadow.queue_free)
-
-
 func attack_state_for(move_id: String) -> String:
 	return move_id if move_id not in ["", "idle", "hit", "defeat"] and has_frames(move_id) else "attack"
 
 
 func uses_maelstrom(move: Dictionary) -> bool:
 	return _maelstrom_texture != null and move.get("slot") == "basic" and unit.awakening_active()
-
-
-func _awakened_rim() -> Color:
-	return AWAKENED_RIM.get(_authored_sheet_key, RIM_AWAKE) if _idle_clip_key != "idle" else RIM_AWAKE
-
-
-func awakened_attack_for(move_id: String) -> String:
-	return _awakened_clip(move_id, true)
-
-
-func _awakened_clip(clip_id: String, attack: bool, loop := false) -> String:
-	if not _awakened_pass or _authored_sheet_key.is_empty() or not unit.awakening_active():
-		return ""
-	var key := "awakened/" + clip_id
-	if _states.has(key):
-		return key
-	if _missing_awakened_clips.has(key):
-		return ""
-	var path := "res://assets/battle/candidates/%s_%s.png" % [_authored_sheet_key, clip_id]
-	if not ResourceLoader.exists(path, "Texture2D"):
-		_missing_awakened_clips[key] = true
-		return ""
-	var sidecar := VisualAsset.sidecar_for(path)
-	var durations: Variant = sidecar.get("durations_ms")
-	if not durations is Array or durations.size() < 2:
-		return ""
-	if not durations.all(func(ms: Variant) -> bool: return (ms is int or ms is float) and ms > 0):
-		return ""
-	var columns: Variant = sidecar.get("columns")
-	var release: Variant = sidecar.get("release_frame")
-	if not (columns is int or columns is float) or columns != int(columns) or columns < 1 or columns > durations.size():
-		return ""
-	if attack and (not (release is int or release is float) or release != int(release) or release < 1 or release >= durations.size()):
-		return ""
-	var texture := ResourceLoader.load(path, "Texture2D") as Texture2D
-	if texture == null or texture.get_width() != columns * _frame_w:
-		return ""
-	if texture.get_height() != ceili(float(durations.size()) / columns) * _frame_h:
-		return ""
-	_states = _states.duplicate()
-	_states[key] = {"texture": texture, "columns": columns, "count": durations.size(),
-		"durations_ms": durations, "release_frame": release, "loop": loop}
-	return key
 
 
 func contact_time(move_id := "") -> float:
@@ -552,19 +460,9 @@ func _process(delta: float) -> void:
 		return
 	if _frame >= count:
 		if bool(state.get("loop", false)):
-			if state.has("durations_ms"):
-				var cycle := 0.0
-				for frame in count:
-					cycle += _frame_step(state, frame)
-				_frame_clock = fmod(_frame_clock, cycle)
-				_frame = 0
-				while _frame_clock >= _frame_step(state, _frame):
-					_frame_clock -= _frame_step(state, _frame)
-					_frame += 1
-			else:
-				var step := _frame_step(state, 0)
-				_frame = floori(_frame_clock / step) % count
-				_frame_clock = fmod(_frame_clock, step)
+			var step := _frame_step(state, 0)
+			_frame = floori(_frame_clock / step) % count
+			_frame_clock = fmod(_frame_clock, step)
 		else:
 			_frame = int(state.get("count", 1)) - 1
 			if _state == "defeat":
@@ -600,9 +498,6 @@ func _apply_frame() -> void:
 		var columns := int(state.columns)
 		_sprite.texture = state.texture
 		_sprite.region_rect = Rect2((_frame % columns) * _frame_w, (_frame / columns) * _frame_h, _frame_w, _frame_h)
-	elif state.has("frames") and _pilot_attack_texture != null:
-		_sprite.texture = _pilot_attack_texture
-		_sprite.region_rect = Rect2(int(state.frames[_frame]) * _frame_w, 0, _frame_w, _frame_h)
 	elif _columns > 0:
 		_sprite.texture = _base_texture
 		_sprite.region_rect = Rect2((index % _columns) * _frame_w, (index / _columns) * _frame_h, _frame_w, _frame_h)
@@ -618,12 +513,6 @@ func _effective_state(name: String) -> Dictionary:
 	## sheet, say) falls back to "idle" for the rest, per
 	## docs/AUTHORED_ART_PIPELINE.md, rather than freezing on whatever
 	## frame happened to be on screen or erroring out.
-	if name == "idle":
-		return _states.get(_idle_clip_key, {})
-	if name == "awaken":
-		var candidate := _awakened_clip("awaken", false)
-		if not candidate.is_empty():
-			return _states[candidate]
 	if name == "attack" and _states.has(_attack_state):
 		return _states[_attack_state]
 	if _states.has(name):
@@ -632,15 +521,6 @@ func _effective_state(name: String) -> Dictionary:
 
 
 func refresh() -> void:
-	var next_idle := _awakened_clip("awake_idle", false, true) if unit != null else ""
-	if next_idle.is_empty():
-		next_idle = "idle"
-	if _idle_clip_key != next_idle:
-		_idle_clip_key = next_idle
-		if _state == "idle":
-			_frame = 0
-			_frame_clock = 0.0
-			_apply_frame()
 	visible = unit == null or unit.is_alive() or _state == "defeat"
 	if _state == "brace" and unit != null and not unit.is_braced():
 		_release_brace()
@@ -776,15 +656,6 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 		for frame in int(clip.release_frame):
 			authored_contact += _frame_step(clip, frame)
 	_frame_rate_scale = authored_contact / contact if authored_contact > 0.0 and contact > 0.0 else 1.0
-	if state == "awaken":
-		var candidate := _awakened_clip("awaken", false)
-		if not candidate.is_empty() and _states.has("awaken"):
-			var original: Dictionary = _states.awaken
-			var clip: Dictionary = _states[candidate]
-			var duration := 0.0
-			for frame in int(clip.count):
-				duration += _frame_step(clip, frame)
-			_frame_rate_scale = duration / (int(original.count) * _frame_step(original, 0))
 	_holding = false
 	if _tween != null and _tween.is_valid():
 		_tween.kill()
@@ -889,7 +760,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.10, 0.88), 0.13)
 					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, maxf(0.12, contact) + 0.18)
 			"awaken":
-				_tween_rim(0.4, _awakened_rim(), 0.45, 1.3)
+				_tween_rim(0.4, RIM_AWAKE, 0.45, 1.3)
 				_rim_kind = "awake"
 				var lifts := {"warrior": Vector2(0, -5), "guardian": Vector2(0, 1),
 					"assassin": Vector2(-6 * lean, -4), "mage": Vector2(0, -8),

@@ -14,6 +14,11 @@ extends Node
 ## --every=0 saves no frames; --shots saves just the listed frame indices.
 ## --perf samples frame, render and memory monitors into <out>/perf.json.
 ## --entity bonds Kai to an Entity for this battle, as Quick Battle does.
+## --rng-seed=N seeds the battle's dice (BattleDice) and the global RNG, so
+## two takes that differ only in presentation resolve identically.
+## --study=normal_basic|awakened_basic|normal_art|awakened_art|transform|awakened_idle
+## records one controlled take through the real battle resolver and presentation.
+## --member=kai selects the participant within an encounter's player party.
 ##
 ## --script names menu labels (case-insensitive prefix) one per player turn,
 ## cycling; "auto" takes the default. Frames go to <out>/f_NNNNN.jpg.
@@ -52,8 +57,14 @@ func _ready() -> void:
 		InputDevice._touch_checked = true
 		InputDevice._touch_pad = true
 	_seed()
+	if args.has("rng-seed"):
+		seed(int(args["rng-seed"]))
 	scene = load("res://scenes/battle/party_battle.tscn").instantiate()
 	add_child(scene)
+	if args.has("rng-seed"):
+		# Combat draws from the resolver's own dice, not the global RNG.
+		# Nothing has rolled yet: enemy plans and hits come after selection.
+		scene.resolver.dice = BattleDice.seeded(int(args["rng-seed"]))
 	await get_tree().process_frame
 	if args.has("enemy-hp"):
 		for unit in scene.runtime.enemy_units: unit.hp = mini(unit.hp, int(args["enemy-hp"]))
@@ -67,7 +78,57 @@ func _ready() -> void:
 		# Uncapped frames: wall-clock frame time is then the real cost.
 		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), true)
+	if args.has("study"):
+		while scene.dialogue.active:
+			scene.dialogue._advance()
+		scene.hud.action_menu.hide()
+		_study(str(args.study))
 	_drive()
+
+
+func _study(take: String) -> void:
+	var actor: BattleUnit
+	for unit: BattleUnit in scene.runtime.player_units:
+		if unit.member_id == str(args.get("member", "kai")):
+			actor = unit
+			break
+	if actor == null or take not in ["normal_basic", "awakened_basic", "normal_art", "awakened_art", "transform", "awakened_idle"]:
+		push_error("BATTLE_STUDY: unknown participant or take")
+		get_tree().quit(2)
+		return
+	var awaken := {"kind": "awaken", "actor": actor, "move": {}}
+	var starts_awake := take in ["awakened_basic", "awakened_idle"]
+	if take in ["normal_art", "awakened_art", "transform"] or starts_awake:
+		actor.resonance = actor.awakening_requirement()
+	if starts_awake:
+		scene.resolver.execute(awaken)
+		scene.sprites[actor].refresh()
+	scene.hud.refresh_rows()
+	await get_tree().create_timer(0.18).timeout
+	if take == "awakened_idle":
+		print("BATTLE_STUDY: %s %s %s" % [actor.member_id, take, actor.awakening_active()])
+		return
+	if take == "transform":
+		await scene.presentation.play_events(awaken, scene.resolver.execute(awaken))
+		print("BATTLE_STUDY: %s %s" % [actor.member_id, take])
+		return
+	var slot := "art" if take.ends_with("_art") else "basic"
+	var move: Dictionary
+	for command: Dictionary in actor.command_moves():
+		if command.get("slot") == slot:
+			move = command
+			break
+	if move.is_empty():
+		push_error("BATTLE_STUDY: participant has no " + slot)
+		get_tree().quit(2)
+		return
+	var target: BattleUnit = scene.runtime.living("enemy")[0]
+	var action := {"kind": "move", "actor": actor, "move": move, "target": target, "awaken": take == "awakened_art"}
+	var events: Array = scene.resolver.execute(action)
+	var sprite: DuelistSprite = scene.sprites[actor]
+	var route := "maelstrom" if sprite.uses_maelstrom(move) else sprite.attack_state_for(move.id)
+	print("BATTLE_STUDY: %s %s %s %s" % [actor.member_id, take, move.id, route])
+	await scene.presentation.play_events(action, events)
 
 
 func _seed() -> void:
@@ -114,6 +175,8 @@ func _drive() -> void:
 		if perf:
 			_sample()
 		frame_index += 1
+		if args.has("study"):
+			continue
 		if scene.dialogue.active:
 			if frame_index % 20 == 0: scene.dialogue._advance()
 			continue

@@ -27,7 +27,7 @@ func _ready() -> void:
 	await check_story_awakening()
 	await check_guard_and_spell_beats()
 	await check_maelstrom_routing()
-	await check_awakened_pass_routing()
+	await check_awaken_rider_order()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 
@@ -660,33 +660,42 @@ func check_maelstrom_routing() -> void:
 	await get_tree().process_frame
 
 
-
-func check_awakened_pass_routing() -> void:
+func check_awaken_rider_order() -> void:
+	## Awaken armed alongside a Crest Art: the transformation plays first,
+	## then the Art's strike plays exactly once.
 	seed_party()
 	GameState.pending_encounter = "civara_assessment_warrior"
 	var scene: Node = load("res://scenes/battle/party_battle.tscn").instantiate()
 	add_child(scene)
 	await get_tree().process_frame
 	while scene.dialogue.active: scene.dialogue._advance()
+	scene.resolver.dice = BattleDice.seeded(5)
 	var hero: BattleUnit = scene.runtime.player_units[0]
 	var target: BattleUnit = scene.runtime.enemy_units[0]
 	var sprite: DuelistSprite = scene.sprites[hero]
-	var move := GameData.get_move("crimson_cleave")
-	var presentation: BattlePresentation = scene.presentation
-	var contact := sprite.contact_time("crimson_cleave")
-	sprite._awakened_pass = true
-	check(sprite.awakened_attack_for("crimson_cleave").is_empty(), "A normal Warrior must use the original sprite sheet")
-	hero.awaken()
-	sprite._awakened_pass = false
-	check(sprite.awakened_attack_for("crimson_cleave").is_empty(), "An awakened Warrior without the opt-in flag must use the original sheet")
-	sprite._awakened_pass = true
-	check(sprite.awakened_attack_for("bloodrush").is_empty(), "An unavailable awakened move must fall back to its existing art")
-	await presentation._play_strike(hero, target, move, "physical", "basic", [{"type": "damage", "target": target}])
-	check(sprite._attack_state == "awakened/crimson_cleave" and sprite._sprite.texture != sprite._base_texture, "Crimson Cleave must draw its own candidate with the opt-in flag")
-	check(sprite.contact_time("crimson_cleave") == contact and absi(sprite._frame - 6) <= 1, "Crimson Cleave must align its release to the baseline contact time")
-	await get_tree().create_timer(0.42).timeout
-	check(sprite._state == "idle" and sprite._sprite.texture == sprite._base_texture, "Crimson Cleave must recover to the original idle")
-	hero.awakening_rounds_left = 0
-	check(sprite.awakened_attack_for("crimson_cleave").is_empty(), "Expired awakening must ignore even a loaded candidate")
+	var art: Dictionary = {}
+	for command: Dictionary in hero.command_moves():
+		if command.get("slot") == "art":
+			art = command
+	hero.resonance = hero.awakening_requirement()
+	var action := {"kind": "move", "actor": hero, "move": art, "target": target, "awaken": true}
+	var events: Array = scene.resolver.execute(action)
+	check(events.size() > 2 and BattlePresentation._opens_awakening(events, events[0]), "Awaken armed with a move must open with its own action_start")
+	check(not BattlePresentation._opens_awakening(events, events.filter(func(e: Dictionary) -> bool: return e.type == "action_start").back()), "The move's own action_start must still play its strike")
+	var states: Array[String] = []
+	var done := [false]
+	var play := func() -> void:
+		await scene.presentation.play_events(action, events)
+		done[0] = true
+	play.call()
+	for frame in 900:
+		if done[0]:
+			break
+		if states.is_empty() or states.back() != sprite._state:
+			states.append(sprite._state)
+		await get_tree().process_frame
+	check(done[0], "Awaken with an Art must finish presenting")
+	check(states.has("awaken") and states.has("attack") and states.find("awaken") < states.find("attack"), "The transformation must play before the Art's strike: %s" % [states])
+	check(states.count("attack") == 1, "The Art's strike must play once when Awaken rides on it: %s" % [states])
 	scene.queue_free()
 	await get_tree().process_frame
