@@ -10,10 +10,13 @@ class_name DuelistSprite
 signal animation_finished(state: String)
 
 const MANIFEST_PATH := "res://assets/battle/sheet_manifest.json"
+const KAI_MAELSTROM := "res://assets/battle/clips/kai_sorcerer_maelstrom.png"
 var unit: BattleUnit
 var home_position := Vector2.ZERO
 
 var _sprite: Sprite2D
+var _base_texture: Texture2D
+var _maelstrom_texture: Texture2D
 var _sprite_pivot: Node2D   # animates around the character's feet; see _setup_sheet()
 var _entity_sprite: Sprite2D
 var _manifest: Dictionary = {}
@@ -70,6 +73,7 @@ const RIM_EVASIVE := Color(0.55, 1.0, 0.68, 0.8)
 const RIM_DEFLECT := Color(0.6, 0.85, 1.0, 1.0)
 var _aura_clock := 0.0   # awakened units shed rising motes (bounded, presentation only)
 var _rim: ShaderMaterial
+var _shadow_texture: Texture2D   # soft contact shadow (see _draw_contact_shadow)
 var _rim_tween: Tween
 var _rim_kind := ""        # the steady rim now shown: "", "guard", "awake", "hex"
 var rim_strength := 0.0:
@@ -188,6 +192,16 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite = Sprite2D.new()
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_base_texture = _sprite.texture
+	if path == "res://assets/battle/cast/kai_sorcerer.png":
+		var clip := VisualAsset.sidecar_for(KAI_MAELSTROM)
+		if not clip.is_empty() and ResourceLoader.exists(KAI_MAELSTROM):
+			_maelstrom_texture = load(KAI_MAELSTROM)
+			_states = _states.duplicate()
+			clip = clip.duplicate()
+			clip["count"] = clip.durations_ms.size()
+			clip["texture"] = _maelstrom_texture
+			_states["maelstrom"] = clip
 	_sprite.region_enabled = true
 	_sprite.region_filter_clip_enabled = true
 	_sprite.centered = false
@@ -298,6 +312,10 @@ func has_frames(state: String) -> bool:
 
 func attack_state_for(move_id: String) -> String:
 	return move_id if move_id not in ["", "idle", "hit", "defeat"] and has_frames(move_id) else "attack"
+
+
+func uses_maelstrom(move: Dictionary) -> bool:
+	return _maelstrom_texture != null and move.get("slot") == "basic" and unit.awakening_active()
 
 
 func contact_time(move_id := "") -> float:
@@ -433,14 +451,18 @@ func _process(delta: float) -> void:
 	if state.is_empty():
 		return
 	_frame_clock += delta * _frame_rate_scale
-	var frame_step := 1.0 / maxf(1.0, float(state.get("fps", 4)))
-	if _frame_clock < frame_step:
+	var count := int(state.get("count", 1))
+	var previous := _frame
+	while _frame < count and _frame_clock >= _frame_step(state, _frame):
+		_frame_clock -= _frame_step(state, _frame)
+		_frame += 1
+	if _frame == previous:
 		return
-	_frame += floori(_frame_clock / frame_step)
-	_frame_clock = fmod(_frame_clock, frame_step)
-	if _frame >= int(state.get("count", 1)):
+	if _frame >= count:
 		if bool(state.get("loop", false)):
-			_frame %= int(state.get("count", 1))
+			var step := _frame_step(state, 0)
+			_frame = floori(_frame_clock / step) % count
+			_frame_clock = fmod(_frame_clock, step)
 		else:
 			_frame = int(state.get("count", 1)) - 1
 			if _state == "defeat":
@@ -458,6 +480,12 @@ func _process(delta: float) -> void:
 	_apply_frame()
 
 
+func _frame_step(state: Dictionary, frame: int) -> float:
+	if state.has("durations_ms"):
+		return float(state.durations_ms[frame]) / 1000.0
+	return 1.0 / maxf(1.0, float(state.get("fps", 4)))
+
+
 func _apply_frame() -> void:
 	if not _has_sheet:
 		return
@@ -466,7 +494,12 @@ func _apply_frame() -> void:
 		return
 	var state: Dictionary = _effective_state(_state)
 	var index := int(state.get("start", 0)) + _frame
-	if _columns > 0:
+	if state.has("durations_ms"):
+		var columns := int(state.columns)
+		_sprite.texture = state.texture
+		_sprite.region_rect = Rect2((_frame % columns) * _frame_w, (_frame / columns) * _frame_h, _frame_w, _frame_h)
+	elif _columns > 0:
+		_sprite.texture = _base_texture
 		_sprite.region_rect = Rect2((index % _columns) * _frame_w, (index / _columns) * _frame_h, _frame_w, _frame_h)
 	else:
 		_sprite.region_rect = Rect2(index * _frame_w, 0, _frame_w, _frame_h)
@@ -608,13 +641,20 @@ func contact_flash(duration: float) -> void:
 		_sprite.self_modulate = Color.WHITE
 
 
-func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false) -> void:
+func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false, attack_override := "") -> void:
 	_attack_state = attack_state_for(move_id) if state == "attack" else "attack"
 	_play_serial += 1
 	_state = state
 	_frame = 0
 	_frame_clock = 0.0
 	var authored_contact := contact_time(_attack_state) if state == "attack" else 0.0
+	if state == "attack" and _states.has(attack_override):
+		# Pace the release to the original attack's contact, independently of the sheet.
+		_attack_state = attack_override
+		var clip: Dictionary = _states[_attack_state]
+		authored_contact = 0.0
+		for frame in int(clip.release_frame):
+			authored_contact += _frame_step(clip, frame)
 	_frame_rate_scale = authored_contact / contact if authored_contact > 0.0 and contact > 0.0 else 1.0
 	_holding = false
 	if _tween != null and _tween.is_valid():
@@ -652,7 +692,10 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 		var lean := 1.0 if unit.team == "player" else -1.0   # attacks lean toward the enemy side
 		match state:
 			"attack":
-				_animate_attack(motion, contact, style, heavy)
+				if _attack_state == "maelstrom":
+					position = home_position
+				else:
+					_animate_attack(motion, contact, style, heavy)
 			"hit":
 				var knockback := motion if motion != Vector2.ZERO else Vector2(-3.0 * lean, 0)
 				_tween = create_tween()
@@ -985,16 +1028,53 @@ func _emit_done(state: String) -> void:
 func _draw_contact_shadow() -> void:
 	## Grounds every unit on the arena floor. Sized from the manifest's
 	## frame width rather than a fixed constant, so a future sprite-size
-	## migration (Phase 3B) does not require touching this.
+	## migration (Phase 3B) does not require touching this. Two soft layers:
+	## a wide penumbra cast away from the upper-left key light, and a
+	## tighter contact core under the feet.
 	var frame_w := float(_frame_w) * _display_scale
 	var half_w := frame_w * 0.4
 	var half_h := frame_w * 0.16
-	var feet_y := _feet_y  # roughly where the sprite's feet sit below home_position
-	var points := PackedVector2Array()
-	for i in 16:
-		var angle := TAU * float(i) / 16.0
-		points.append(Vector2(cos(angle) * half_w, feet_y + sin(angle) * half_h))
-	draw_colored_polygon(points, Color(0.025, 0.025, 0.055, 0.62))
+	var feet := Vector2(0.0, _feet_y)  # roughly where the sprite's feet sit below home_position
+	var soft := _soft_shadow_texture()
+	var cast := Vector2(half_w * 0.16, half_h * 0.22)
+	draw_texture_rect(soft, Rect2(feet + cast - Vector2(half_w * 1.18, half_h * 1.12),
+		Vector2(half_w * 2.36, half_h * 2.24)), false, Color(1, 1, 1, 0.74))
+	draw_texture_rect(soft, Rect2(feet - Vector2(half_w * 0.62, half_h * 0.55),
+		Vector2(half_w * 1.24, half_h * 1.1)), false, Color(1, 1, 1, 0.66))
+
+
+func _soft_shadow_texture() -> Texture2D:
+	if _shadow_texture == null:
+		var ramp := Gradient.new()
+		ramp.set_color(0, Color(0.02, 0.02, 0.05, 1.0))
+		ramp.set_color(1, Color(0.02, 0.02, 0.05, 0.0))
+		ramp.add_point(0.45, Color(0.02, 0.02, 0.05, 0.62))
+		var texture := GradientTexture2D.new()
+		texture.gradient = ramp
+		texture.fill = GradientTexture2D.FILL_RADIAL
+		texture.fill_from = Vector2(0.5, 0.5)
+		texture.fill_to = Vector2(1.0, 0.5)
+		texture.width = 64
+		texture.height = 32
+		_shadow_texture = texture
+	return _shadow_texture
+
+
+func set_key_light(color: Color, strength: float, shade: Color) -> void:
+	## The location's key light on this fighter's silhouette (see
+	## guard_rim.gdshader). Upper-left on screen, mirrored into texture
+	## space for a flipped sheet. Presentation only.
+	if _rim == null:
+		return
+	var toward := Vector2(-1.0, -1.0).normalized()
+	if _sprite.flip_h:
+		toward.x = -toward.x
+	_rim.set_shader_parameter("key_dir", toward)
+	_rim.set_shader_parameter("key_color", color)
+	_rim.set_shader_parameter("shade_color", shade)
+	_rim.set_shader_parameter("key_strength", strength)
+	# About one layout pixel, whatever the sheet's resolution.
+	_rim.set_shader_parameter("key_texels", clampf(1.0 / maxf(0.01, _display_scale), 1.0, 10.0))
 
 
 func _draw_ring(radius_scale: float, color: Color) -> void:

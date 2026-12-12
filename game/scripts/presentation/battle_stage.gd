@@ -4,10 +4,18 @@ extends Node2D
 
 const REJECTED_DISTORTION := preload("res://scripts/presentation/rejected_distortion.gdshader")
 var _court_floor := false
+var atmosphere: BattleAtmosphere
+var depth: BattleDepth
 
 
 func build_background(location: String) -> void:
 	_court_floor = location.begins_with("court_")
+	atmosphere = BattleAtmosphere.new()
+	add_child(atmosphere)
+	atmosphere.build(self, location)
+	depth = BattleDepth.new()
+	add_child(depth)
+	depth.build(self, location)
 	var outdoor: Dictionary = WorldCatalog.location(location).get("battle_background", {})
 	if not outdoor.is_empty():
 		var place: Dictionary = WorldCatalog.location(location)
@@ -39,11 +47,23 @@ func build_background(location: String) -> void:
 	background.texture = load(path)
 	PresentationLayout.texture_box(background, Rect2(Vector2.ZERO, PresentationLayout.CANVAS))
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.texture_filter = backdrop_filter(background.texture)
 	background.z_index = -20
 	# A busy painted plate can be dimmed so the combatants read first.
 	background.modulate = Color(str(WorldCatalog.location(location).get("battle_backdrop_tint", "#ffffff")))
 	add_child(background)
+
+
+static func backdrop_filter(texture: Texture2D) -> CanvasItem.TextureFilter:
+	## Native 320x180-multiple plates stay crisp. A painted backdrop at any
+	## other size is resampled to the canvas: nearest filtering would double
+	## an irregular set of its pixels (a 688 px plate shown at 1280 px) and
+	## shimmer when shrunk, so it is filtered, with mipmaps when downscaled.
+	var size := Vector2(texture.get_size())
+	var cover := maxf(PresentationLayout.CANVAS.x / size.x, PresentationLayout.CANVAS.y / size.y)
+	if is_equal_approx(cover, roundf(cover)):
+		return CanvasItem.TEXTURE_FILTER_NEAREST
+	return CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS if cover < 1.0 else CanvasItem.TEXTURE_FILTER_LINEAR
 
 
 func distort_background() -> void:
@@ -84,4 +104,6 @@ func add_combatant(unit: BattleUnit, count: int, opponent_count: int = 3) -> Due
 	var home := combatant_home(unit, count, opponent_count)
 	sprite.configure(unit, home)
 	sprite.z_index = int(home.y)
+	if atmosphere != null:
+		atmosphere.light_fighter(sprite)
 	return sprite

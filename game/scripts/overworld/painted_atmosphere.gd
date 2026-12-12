@@ -97,21 +97,27 @@ func _build_grade() -> void:
 	var rect := ColorRect.new()
 	rect.size = PresentationLayout.CANVAS
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rect.material = grade_material("court" if interior and cold else ("interior" if interior else "outdoor"))
+	layer.add_child(rect)
+
+
+static func grade_material(mood: String) -> ShaderMaterial:
+	## The screen grade for one mood; shared with battle staging so a place
+	## is graded the same whether the party walks it or fights in it.
 	var shader := ShaderMaterial.new()
 	shader.shader = GRADE
 	shader.set_shader_parameter("bloom_enabled", GraphicsSettings.bloom())
-	if interior and cold:
+	if mood == "court":
 		# The Hollow Court: cool stone with a soft vignette.
 		shader.set_shader_parameter("warm", Color(1.0, 0.96, 0.9))
 		shader.set_shader_parameter("cool", Color(0.72, 0.76, 1.05))
 		shader.set_shader_parameter("vignette", 0.32)
-	elif interior:
+	elif mood == "interior":
 		# Candle-lit rooms: warm highlights with clear edges.
 		shader.set_shader_parameter("warm", Color(1.04, 1.0, 0.91))
 		shader.set_shader_parameter("cool", Color(0.84, 0.86, 1.0))
 		shader.set_shader_parameter("vignette", 0.19)
-	rect.material = shader
-	layer.add_child(rect)
+	return shader
 
 
 func _process(delta: float) -> void:

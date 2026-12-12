@@ -54,8 +54,11 @@ re-render has to re-baseline its proportions in a reviewed commit.
 
 - **Resolution:** logical 320x180 at an integer window scale. UI is
   vector-font MSDF, never bitmap.
-- **Filtering:** sprites and props use linear filtering with mipmaps for
-  painted art. Nearest filtering is only for legacy tiny sheets.
+- **Filtering:** high-resolution painted art (sprites, props, battle sheets
+  and painted backdrops) uses linear filtering with imported mipmaps. Nearest
+  filtering is only for native pixel art at integer scale, such as legacy
+  tiny sheets. `docs/ART_BIBLE.md` ("Rendering and scale") is the rule both
+  documents follow.
 - **Camera:** follows the player with a look-ahead and integer rounding; no
   rotation and no zoom changes during play.
 - **Post-processing:** gated by preset (High, Medium, Low). Web builds
@@ -88,6 +91,27 @@ re-render has to re-baseline its proportions in a reviewed commit.
   middle third of the screen is reserved for combatants and VFX.
 - **Impact:** at least one authored strike pose plus hit-stop (2–3 frames),
   light flash on the target, and a screen shake proportional to the move.
+
+### Battle presentation layers (HD-2D)
+
+Battle staging stays 2D on the Compatibility renderer. From back to front:
+
+| Layer | What | Presets |
+| --- | --- | --- |
+| Backdrop | The location's painted plate, or the route's painted terrain and props | All |
+| Depth | Above each place's horizon: distance haze (Medium), plus a restrained screen-mip depth of field (High only; its mipmapped screen copy costs ~2.6 ms a frame on ANGLE) | Medium, High |
+| Floor light | The key light's pool and the far-side shade; reactive flashes on decisive blows, Gambits, Signatures, Arts' big beats, wind-ups, boss phases and awakenings | Medium, High |
+| Air | Ambient motes per place (route pollen and leaves, Court dust and Riven motes, hall dust); parallax 0.8 | Medium (half), High |
+| Fighters | Soft directional contact shadows (all presets), key-light rim and far-side shade on the sprite | Shadows all; light Medium, High |
+| Foreground | Pre-blurred occluders at the route's top corners only; parallax 1.35. None where the combat lane reaches the frame edge (the Court's 3v3) | Medium, High |
+| Grade | The overworld's screen grade for that place, eased in the Court so fighters keep their contrast | Medium, High (bloom) |
+
+Rules: nothing blurs or hazes a fighter or the HUD; parallax only moves
+layers that really are separate (shifting part of a single painted plate
+bends its architecture); push-ins, shakes and light flashes never add to
+an awaited duration, so contact frames, hit-stop and combat pacing are
+unchanged. The overworld camera rule above (no zoom during play) does not
+apply to battle push-ins.
 
 ## 6. UI and typography standards
 

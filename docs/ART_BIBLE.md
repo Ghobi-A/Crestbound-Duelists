@@ -8,13 +8,26 @@ are the first read, the landmark the second, and UI the quiet framing layer.
 
 ## Rendering and scale
 
-* Compose natively at **320×180**; display only at integer nearest-neighbour scales.
-  No subpixel sprite placement, filtered pixel art, mixed-resolution edges or
-  post-effects that soften silhouettes.
+* Lay out natively at **320×180** logical pixels and display at integer window
+  scales (`canvas_items` stretch, so the canvas is drawn at window resolution).
+* Two kinds of art share that canvas, and each has one filtering rule:
+  * **Native pixel art** (overworld tiles, legacy tiny sheets, plates authored
+    at 320×180 or a whole multiple) is drawn nearest-neighbour at integer scale,
+    with no subpixel placement.
+  * **High-resolution painted art** (authored battle sheets, painted backdrops,
+    portraits) is drawn smaller than its source, at its logical size, with
+    linear filtering and imported mipmaps so it never shimmers at small window
+    scales. Its detail comes from that source resolution, not from upscaling.
+    Never show it nearest-neighbour at a non-integer scale.
+  `BattleStage.backdrop_filter` applies this rule to battle backdrops.
+* Post-effects never soften a combatant's silhouette or face. Grading, light and
+  shadow passes are allowed; blur and haze are allowed only on background
+  layers behind the fighting plane.
 * Overworld tiles use a 16×16 base. Hero walkers target 24×32 frames, but may use
   20–32 px widths and 28–40 px heights when their sidecar anchor is exact.
-* Battle Duelists target 40×48 frames (32–56 wide, 40–64 tall allowed for silhouette).
-  Entity manifestations may exceed that footprint but must remain subordinate.
+* Battle Duelists occupy about 40×48 logical pixels (32–56 wide, 40–64 tall allowed
+  for silhouette; Kai's visible body is 39 px), drawn from high-resolution authored
+  sheets. Entity manifestations may exceed that footprint but must remain subordinate.
 * Portraits are 86×96 source crops displayed in a 38×40 dialogue window. Preserve
   one-pixel-safe facial features at the displayed crop; linear filtering is the
   intentional exception for painterly source portraits.
