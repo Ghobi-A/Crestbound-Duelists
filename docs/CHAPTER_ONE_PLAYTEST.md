@@ -88,6 +88,14 @@ Basic repeats the basic attack. Damage maximises estimated damage midpoint times
 
 **Prototype C · recovery.** At the existing Anchor confirmation, show current HP, potion count and the last visited recovery point. Keep both existing choices. Compare retreat rate and time to a viable second attempt. Do not grant free healing or change the checkpoint until this is tested.
 
+## Follow-up: Prototypes A–C built
+
+These were built on top of the fixes above. All three still need the blind playtest described in their acceptance tests.
+
+- **A · enemy intent.** `BattleResolver.pending_threats` is a read-only query over the existing pending telegraph. It reuses the resolver's own brace and telegraph multipliers. During planning, the message line names the move, its target, when it lands, the unbraced damage range and the share a Brace would take. The Brace row is flagged THREAT, and the caster's rail token gets the WIND-UP rim. When no threat is coiled, a ready Riposte is announced instead. No combat rules changed.
+- **B · second Gallery fight.** Only in `court_gallery_pair`, the Wisp opens normally and then telegraphs Undertow, a new all-party move. It lands in round 3 and every third round after. Husk HP ×0.65 and Wisp HP ×0.7 shorten the fight. A Python seeded run (5,000 sims, seed 42) moves the competent-policy median from 11 rounds to 7–8. The tactical win rate rises from 80% to 100%. The rest of the snapshot is unchanged. The new `gallery_undertow` replay passes in Godot.
+- **C · Anchor recovery.** The Anchor confirmation now shows Kai's HP, healing items and the last rest point (`"readiness": true` on the dialogue entry). It turns amber below half HP. Both choices, checkpoints and healing are unchanged.
+
 ## Vestige integration plan only
 
 Main already chooses and stabilises a class during chamber_choir, plays its awakening, and confirms classification at Civara. Older saves can still choose there. Moving the first selection to the Assessor would require a new pre-Choir kit, six timeline decisions and save migration. Keep that as a separate narrative review.

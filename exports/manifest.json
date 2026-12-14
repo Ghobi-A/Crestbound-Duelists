@@ -21,7 +21,7 @@
     "starting_inventory",
     "terrain"
   ],
-  "exported_at": "2026-12-12T21:20:50+00:00",
+  "exported_at": "2026-12-14T02:03:39+00:00",
   "record_counts": {
     "battle_objectives": 5,
     "cast": 13,
@@ -36,7 +36,7 @@
     "locations": 8,
     "lore": 5,
     "minigames": 2,
-    "moves": 108,
+    "moves": 109,
     "passives": 4,
     "progression": 5,
     "quests": 14,

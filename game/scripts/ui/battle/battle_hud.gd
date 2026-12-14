@@ -171,6 +171,13 @@ func _layout_rail() -> void:
 	_chrome.queue_redraw()
 
 
+func mark_threats(casters: Array) -> void:
+	## Rail tokens of units with a coiled telegraph carry the WIND-UP rim.
+	for token_unit in _tokens:
+		_tokens[token_unit].threat = casters.has(token_unit)
+		_tokens[token_unit].refresh()
+
+
 func highlight_enemy(unit: BattleUnit) -> void:
 	_target = unit
 	_refresh_card_highlights()

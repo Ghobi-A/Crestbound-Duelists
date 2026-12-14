@@ -17,6 +17,7 @@ const DETAIL_TOP := 6.0      # divider to the selected command's title
 const STAT_ROW := 8.0
 
 var awaken_armed := false   # Awaken rides on this unit's chosen action
+var brace_hint: Dictionary = {}   # IntentReadout.brace_hint: an incoming telegraph
 var entries: Array = []   # {label, kind, move, enabled, note, description}
 var cursor := 0
 var _heading := ""
@@ -73,8 +74,8 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 				"Free action at a full gauge: for 3 rounds your moves become your Awakened set, and every hit is stronger. Then choose this turn's move." if ready else CrestRuntime.progress_text(unit))),
 		})
 	entries.append({
-		"label": "Brace", "kind": "brace", "move": {}, "enabled": true, "note": "",
-		"description": "Halves hits this round; a telegraph lands at a quarter. A blocked hit readies Riposte: next attack +25%, +10 Resonance. Back-to-back Braces guard less.",
+		"label": "Brace", "kind": "brace", "move": {}, "enabled": true, "note": str(brace_hint.get("note", "")),
+		"description": ((str(brace_hint.description) + "\n") if brace_hint.has("description") else "") + "Halves hits this round; a telegraph lands at a quarter. A blocked hit readies Riposte: next attack +25%, +10 Resonance. Back-to-back Braces guard less.",
 	})
 	# Items: one entry that opens the bag (see build_items).
 	var usable := usable_items(inventory)

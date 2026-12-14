@@ -101,8 +101,46 @@ func defence_value(defender: BattleUnit, stat_name: String, ignore_brace: bool =
 
 func brace_damage_taken(defender: BattleUnit) -> float:
 	## Fraction of a hit a braced unit takes (Azure's bonus guards deeper).
-	var key := "brace_repeat_damage_multiplier" if defender.brace_repeat else "brace_damage_multiplier"
+	return _brace_fraction(defender, defender.brace_repeat)
+
+
+func _brace_fraction(defender: BattleUnit, repeat: bool) -> float:
+	var key := "brace_repeat_damage_multiplier" if repeat else "brace_damage_multiplier"
 	return maxf(0.1, float(cfg(key)) - defender.brace_multiplier_bonus())
+
+
+# ── Enemy intent (read-only queries for the planning HUD) ────────────
+
+func pending_threats(units: Array) -> Array:
+	## Every coiled telegraph, as the planning HUD should explain it:
+	## {caster, move, targets, rounds (0 = lands this round), hits: {target:
+	## Vector2i unbraced range}, guarded: {target: fraction taken if it
+	## Braces now}}. Mirrors the rules damage_base and brace() apply when the
+	## telegraph releases; nothing here changes state.
+	var threats: Array = []
+	for caster: BattleUnit in units:
+		if not caster.is_alive() or caster.pending.is_empty():
+			continue
+		var move: Dictionary = caster.pending.get("move", {})
+		var targets: Array = []
+		if str(move.get("target_rule", "")) == "all_enemies":
+			targets = units.filter(func(unit): return unit.is_alive() and unit.team != caster.team)
+		elif caster.pending.get("target") is BattleUnit and caster.pending.target.is_alive():
+			targets = [caster.pending.target]
+		var hits := {}
+		var guarded := {}
+		for target: BattleUnit in targets:
+			hits[target] = damage_range(caster, target, move)
+			# A Brace committed now is a repeat when the unit braced last round.
+			var ignore := _move_breaks_brace(move) or pierces_brace(caster, target, move)
+			var fraction := 1.0 if ignore else _brace_fraction(target, target.brace_streak > 0)
+			guarded[target] = fraction * cfg("telegraph_brace_multiplier")
+		threats.append({
+			"caster": caster, "move": move, "targets": targets,
+			"rounds": maxi(0, int(caster.pending.get("due_round", runtime.round_number)) - runtime.round_number),
+			"hits": hits, "guarded": guarded,
+		})
+	return threats
 
 
 func _move_breaks_brace(move: Dictionary) -> bool:

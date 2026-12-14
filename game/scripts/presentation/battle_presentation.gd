@@ -677,7 +677,14 @@ func play_extra_event(event: Dictionary) -> void:
 	match str(event.type):
 		"windup":
 			var caster: BattleUnit = event.actor
-			hud.set_message("%s is winding up %s!" % [caster.display_name, event.move_name])
+			var aimed: Variant = event.get("target")
+			var aimed_name := ""
+			if str(caster.pending.get("move", {}).get("target_rule", "")) == "all_enemies":
+				aimed_name = "everyone"
+			elif aimed is BattleUnit and aimed.team != caster.team:
+				aimed_name = aimed.display_name
+			hud.set_message(("%s winds up %s at %s. It lands next round." % [caster.display_name, event.move_name, aimed_name])
+				if aimed_name != "" else "%s is winding up %s! It lands next round." % [caster.display_name, event.move_name])
 			_float(caster, "status", "WIND-UP")
 			if sprites.has(caster):
 				var source: DuelistSprite = sprites[caster]

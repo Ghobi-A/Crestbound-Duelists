@@ -11,6 +11,7 @@ var unit: BattleUnit
 var selected := false   # target cursor (violet)
 var acting := false     # the Duelist being commanded (gold)
 var lead := false       # drawn large at the head of the rail
+var threat := false     # a telegraph is coiled: it releases this unit's next turn
 var _portrait: TextureRect
 
 
@@ -58,6 +59,8 @@ func rim_colour() -> Color:
 		return UiStyle.accent_color(UiStyle.TARGET)
 	if acting:
 		return UiStyle.GOLD_BRIGHT
+	if threat:
+		return UnitStatusPanel.tag_colour_for("WIND-UP")
 	if lead and unit.team == "player":
 		return Color("bfe0ff")
 	return Color("5f8fd0") if unit.team == "player" else Color("c24a4a")
@@ -72,7 +75,7 @@ func _draw() -> void:
 	var diamond := func(radius: float) -> PackedVector2Array:
 		return PackedVector2Array([c + Vector2(0, -radius), c + Vector2(radius, 0), c + Vector2(0, radius), c + Vector2(-radius, 0)])
 	var rim := rim_colour()
-	if lead or selected or acting:
+	if lead or selected or acting or threat:
 		# Light bleeding off the rim: stacked outlines fading outward.
 		var glow := Color("8fc2ff") if lead and unit.team == "player" and not selected else rim
 		for i in 6:

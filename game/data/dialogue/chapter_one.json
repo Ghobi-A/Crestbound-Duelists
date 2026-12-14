@@ -1341,6 +1341,7 @@
     "Stay down, Joey."
    ],
    "portrait": "player",
+   "readiness": true,
    "choices": [
     {
      "label": "Break the seal.",

@@ -284,9 +284,20 @@ encounters:
     pre_battle_positioning: true
     objective: defeat_all
     battlefield_effect: {}
+    # The second Gallery fight is shorter than the rescue and asks a
+    # different question: the Husk presses the front row while the Wisp
+    # opens normally, then telegraphs Undertow at the whole party (lands
+    # round 3, again every third round). Brace, burst the Wisp, or stagger it.
     enemy_party:
-      - {build: riven_husk, stat_scale: {hp: 0.95, atk: 0.95}}
-      - {build: riven_wisp, stat_scale: {hp: 0.8, mag: 0.8}}
+      - {build: riven_husk, stat_scale: {hp: 0.65, atk: 0.95}}
+      - build: riven_wisp
+        stat_scale: {hp: 0.7, mag: 0.8}
+        phases:
+          - name: Undertow
+            move_ids: [wisp_flicker, wisp_chill, wisp_undertow]
+            rotation:
+              - {pick: [wisp_flicker, wisp_chill]}
+              - {move: wisp_undertow}
     music: court_battle
     retry: true
     rewards: {xp: 12, crowns: 10, items: {clearwater: 1}}

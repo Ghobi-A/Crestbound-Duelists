@@ -172,6 +172,12 @@ def scenario_specs():
                   "enemies": [c("riven_anchor"), c("riven_wisp")], "objective": "defeat_target"})
     specs.append({"id": "gallery_pair", "seed": 1502, "players": [c("kai_unsettled"), c("almyra")],
                   "enemies": [c("riven_husk"), c("riven_wisp")]})
+    # The authored Drowned Gallery pair: a one-phase rotation that winds up
+    # Undertow (an all-party telegraph) after an ordinary opening.
+    gallery = loaders.load_encounters()["court_gallery_pair"]
+    specs.append({"id": "gallery_undertow", "seed": 1503, "level": gallery["level"],
+                  "players": [c("kai_unbonded"), c("almyra")],
+                  "enemies": [{k: v for k, v in b.items() if k != "build"} for b in gallery["enemy_party"]]})
     # Levels: a levelled Kai and companion against a foe scaled to the
     # encounter level, plus a classless (unbonded growth) run at Greymaw.
     specs.append({"id": "levels_party", "seed": 1530, "level": 5,

@@ -29,7 +29,9 @@ class_name DialogueBox
 ##              revealing the next variant early;
 ##   "effects"  StoryDirector effects, applied once its last line is read;
 ##   "choices"  [{"label", "next"?, "effects"?, "show_if"?}] offered under
-##              the last line; "next" continues with another conversation.
+##              the last line; "next" continues with another conversation;
+##   "readiness" true: above choices that start a battle, show the party's
+##              HP, healing items and last rest (BattleReadiness).
 
 signal dialogue_finished(key: String)
 signal choice_made(label: String)
@@ -75,6 +77,7 @@ var _speaker_key := ""
 var _choices: Array = []     # the offered choices while the player decides
 var _choice_index := 0
 var _choice_box: Control
+var _readiness: Dictionary = {}   # BattleReadiness.summary while choosing
 
 
 func _ready() -> void:
@@ -382,6 +385,13 @@ func _next_entry() -> void:
 
 func _open_choices(offered: Array) -> void:
 	_choices = offered
+	_readiness = {}
+	if bool(_entries[_entry_index].get("readiness", false)):
+		for choice in offered:
+			var battle := str(choice.get("effects", {}).get("battle", ""))
+			if battle != "":
+				_readiness = BattleReadiness.summary(battle)
+				break
 	_choice_index = 0
 	_advance_hint.visible = false
 	_choice_box.visible = true
@@ -394,6 +404,7 @@ func choose(index: int) -> void:
 		return
 	var choice: Dictionary = _choices[clampi(index, 0, _choices.size() - 1)]
 	_choices = []
+	_readiness = {}
 	_choice_box.visible = false
 	AudioRouter.play_sfx("ui", "confirm")
 	choice_made.emit(str(choice.get("label", "")))
@@ -425,12 +436,21 @@ func _draw_choices() -> void:
 	for label in labels:
 		width = maxf(width, UiStyle.text_width(label, 7, UiStyle.SERIF))
 	var row := 11.0
-	var box := Rect2(0, 0, width + 22.0, row * labels.size() + 6.0)
+	var status := str(_readiness.get("text", ""))
+	var status_height := 9.0 if status != "" else 0.0
+	if status != "":
+		width = maxf(width, UiStyle.text_width(status, 5, UiStyle.MEDIUM) - 8.0)
+	var box := Rect2(0, 0, width + 22.0, row * labels.size() + 6.0 + status_height)
 	var panel := _panel.get_rect()
 	_choice_box.position = Vector2(panel.end.x - box.size.x - 4.0, panel.position.y - box.size.y - (STORY_TAB_HEIGHT if staged else 3.0))
 	UiStyle.draw_panel(_choice_box, box, UiStyle.COMMAND, false)
+	if status != "":
+		# The party's condition before committing; amber when someone is hurt.
+		UiStyle.draw_text(_choice_box, Vector2(7, 8), status, 5,
+			UiStyle.HP_LOW.lightened(0.25) if bool(_readiness.get("low", false)) else UiStyle.TEXT_DIM,
+			box.size.x - 12, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 	for i in labels.size():
-		var band := Rect2(5, 3 + i * row, box.size.x - 9, row - 1)
+		var band := Rect2(5, 3 + status_height + i * row, box.size.x - 9, row - 1)
 		if i == _choice_index:
 			UiStyle.draw_selection_band(_choice_box, band)
 		UiStyle.draw_text(_choice_box, Vector2(9, band.position.y + 8), labels[i], 7,

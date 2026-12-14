@@ -422,6 +422,26 @@ func run_chapter() -> void:
 	check(WorldCatalog.present(WorldCatalog.location("court_gallery").exits[1]), "the way to the chamber opens")
 	expect_battle(play_arrival("court_chamber", "chamber_joey"), "court_protect_joey")
 	win("court_protect_joey")
+	# The Anchor confirmation shows the party's condition before committing.
+	var kai_entry := GameState.member("kai")
+	kai_entry["current_hp"] = 5
+	var ready := BattleReadiness.summary("court_anchor")
+	check(bool(ready.get("low", false)) and str(ready.get("text", "")).contains("Kai 5/"), "Anchor readiness reports Kai's HP: %s" % str(ready))
+	check(str(ready.get("text", "")).contains("Healing items") and (str(ready.text).contains("Last rest") or GameState.checkpoint.is_empty()), "Anchor readiness names supplies and rest")
+	dialogue.play("chamber_anchor")
+	var guard := 0
+	while dialogue.active and not dialogue.is_choosing() and guard < 200:
+		guard += 1
+		dialogue.complete_reveal()
+		dialogue.confirm()
+	check(dialogue.is_choosing() and dialogue._readiness.get("text", "") == ready.text, "Readiness shown with the choice")
+	dialogue.choose(1)
+	while dialogue.active and guard < 400:
+		guard += 1
+		dialogue.complete_reveal()
+		dialogue.confirm()
+	check(StoryDirector.take_pending().is_empty(), "Waiting keeps the battle unstarted")
+	kai_entry.erase("current_hp")
 	expect_battle(play_arrival("court_chamber", "chamber_anchor"), "court_anchor")
 	win("court_anchor")
 	next = play_arrival("court_chamber", "chamber_bond")

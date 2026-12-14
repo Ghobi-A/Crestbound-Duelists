@@ -1325,6 +1325,35 @@ moves:
     sfx: riven_hum
     ai_tags: [damage, debuff]
 
+  # Drowned Gallery only (court_gallery_pair): the Wisp advertises a wave a
+  # round ahead, so the pair asks for a choice — Brace, burst the Wisp down,
+  # or stagger it on a weakness to push the wave back.
+  - id: wisp_undertow
+    name: Undertow
+    class_id: enemy
+    move_type: magical
+    property: arcane
+    element: ice
+    slot: gambit
+    power: 30
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [riven, telegraph, area]
+    animation_key: burst
+    vfx_key: mind_shards
+    sfx: riven_hum
+    ai_tags: [damage]
+    telegraph: true
+
   - id: husk_slam
     name: Slam
     class_id: enemy

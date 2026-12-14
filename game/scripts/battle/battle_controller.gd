@@ -207,7 +207,15 @@ func _open_menu_for_current() -> void:
 	menu_mode = "commands"
 	pending_item = ""
 	hud.action_menu.awaken_armed = awaken_armed
+	# Enemy intent: the resolver's pending telegraphs, worded for this Duelist.
+	var threats := resolver.pending_threats(runtime.all_units())
+	hud.action_menu.brace_hint = IntentReadout.brace_hint(threats, unit)
 	hud.show_menu(unit, runtime.can_flee(), available_inventory())
+	var intent: String = IntentReadout.threat_line(threats, unit)
+	if intent == "":
+		intent = IntentReadout.riposte_line(unit, resolver.cfg("riposte_damage_bonus"))
+	hud.set_message(intent)
+	hud.mark_threats(threats.map(func(threat): return threat.caster))
 	var prompts := [["move_v", "Action"], ["interact", "Select"]]
 	if selection_index > 0:
 		prompts.append(["cancel", "Edit previous"])

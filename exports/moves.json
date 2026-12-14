@@ -3711,6 +3711,39 @@
     "terrain_effects": [],
     "vfx_key": "arcane_bolt"
   },
+  "wisp_undertow": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "burst",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "element": "ice",
+    "id": "wisp_undertow",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Undertow",
+    "power": 30,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "riven_hum",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "riven",
+      "telegraph",
+      "area"
+    ],
+    "target_rule": "all_enemies",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "mind_shards"
+  },
   "withering_curse": {
     "accuracy": 1.0,
     "ai_tags": [

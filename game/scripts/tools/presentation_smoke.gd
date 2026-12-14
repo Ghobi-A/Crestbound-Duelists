@@ -386,6 +386,27 @@ func check_battle_flow(force_defeat: bool) -> void:
 	scene._unhandled_input(input)
 	check(scene.state == scene.State.SELECT_MENU and scene.hud.action_menu.cursor == 1, "Back keeps the compared move")
 	scene.hud.action_menu.move_cursor(-1)
+	# Enemy intent: a coiled telegraph (test fixture on the real pending
+	# record) is named, timed and priced for the threatened Duelist.
+	var caster: BattleUnit = scene.runtime.enemy_units[0]
+	var viewer: BattleUnit = scene._current_unit()
+	caster.pending = {"move": GameData.get_move("danfor_shield_rush"), "target": viewer,
+		"due_round": scene.runtime.round_number, "delayed": false}
+	scene._open_menu_for_current()
+	var threat_text: String = scene.hud._message_label.text
+	check(threat_text.contains("Shield Rush") and threat_text.contains(viewer.display_name) and threat_text.contains("this round"), "Intent names move, target and timing: %s" % threat_text)
+	check(threat_text.contains("Brace takes 25%"), "Intent prices a fresh Brace from config: %s" % threat_text)
+	var brace_row: Array = scene.hud.action_menu.entries.filter(func(entry): return entry.kind == "brace")
+	check(not brace_row.is_empty() and brace_row[0].note == "THREAT", "Brace flags the incoming telegraph")
+	check(scene.hud._tokens[caster].threat, "Rail marks the winding-up caster")
+	caster.pending = {}
+	viewer.riposte_rounds = 1
+	scene._open_menu_for_current()
+	check(scene.hud._message_label.text.begins_with("Riposte ready"), "Ready counter is surfaced")
+	check(not scene.hud._tokens[caster].threat, "Released telegraph clears the rail mark")
+	viewer.riposte_rounds = 0
+	scene._open_menu_for_current()
+	check(scene.hud._message_label.text == "", "No intent, no message")
 	# Test-only health fixtures make both result screens deterministic while
 	# attacks, targeting, AI and damage still run through the actual runtime.
 	if force_defeat:

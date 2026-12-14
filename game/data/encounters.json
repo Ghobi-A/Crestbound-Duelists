@@ -512,7 +512,7 @@
         "sprite_key": "riven_husk",
         "stat_scale": {
           "atk": 0.95,
-          "hp": 0.95
+          "hp": 0.65
         }
       },
       {
@@ -540,10 +540,31 @@
           "wisp_chill"
         ],
         "name": "Riven Wisp",
+        "phases": [
+          {
+            "move_ids": [
+              "wisp_flicker",
+              "wisp_chill",
+              "wisp_undertow"
+            ],
+            "name": "Undertow",
+            "rotation": [
+              {
+                "pick": [
+                  "wisp_flicker",
+                  "wisp_chill"
+                ]
+              },
+              {
+                "move": "wisp_undertow"
+              }
+            ]
+          }
+        ],
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.8,
+          "hp": 0.7,
           "mag": 0.8
         }
       }
