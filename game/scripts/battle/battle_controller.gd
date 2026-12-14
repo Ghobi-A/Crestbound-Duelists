@@ -188,7 +188,7 @@ func _start_selection() -> void:
 	awaken_armed = false
 	for unit in runtime.player_units:
 		hud.mark_planned(unit, false)
-	hud.set_phase("ROUND %d — choose actions" % runtime.round_number)
+	hud.set_phase("ROUND %d" % runtime.round_number)
 	hud.set_message("")
 	hud.set_turn_order(resolver.projected_order(runtime.all_units()))
 	hud.refresh_rows()
@@ -208,6 +208,10 @@ func _open_menu_for_current() -> void:
 	pending_item = ""
 	hud.action_menu.awaken_armed = awaken_armed
 	hud.show_menu(unit, runtime.can_flee(), available_inventory())
+	var prompts := [["move_v", "Action"], ["interact", "Select"]]
+	if selection_index > 0:
+		prompts.append(["cancel", "Edit previous"])
+	hud.set_commands(prompts)
 	if sprites.has(unit):
 		sprites[unit].set_highlighted("selected")
 	queue_redraw()
@@ -274,6 +278,7 @@ func _open_preview() -> void:
 	hud.hide_menu()
 	hud.hide_info()
 	_clear_all_highlights()
+	hud.set_commands([["move_h", "Choose"], ["interact", "Confirm"], ["cancel", "Edit plan"]])
 	hud.round_preview.open(planned_actions)
 	queue_redraw()
 
@@ -342,8 +347,7 @@ func _menu_input(event: InputEvent) -> void:
 			hud.action_menu.move_cursor(keep - hud.action_menu.cursor)
 			return
 		if entry.kind == "items":
-			menu_mode = "items"
-			hud.action_menu.build_items(unit, available_inventory())
+			_open_bag()
 			return
 		if entry.kind == "back":
 			_open_menu_for_current()
@@ -372,6 +376,12 @@ func _menu_input(event: InputEvent) -> void:
 			queue_redraw()
 
 
+func _open_bag() -> void:
+	menu_mode = "items"
+	hud.action_menu.build_items(_current_unit(), available_inventory())
+	hud.set_commands([["move_v", "Item"], ["interact", "Select"], ["cancel", "Back"]])
+
+
 func _target_input(event: InputEvent) -> void:
 	if event.is_action_pressed("move_left") or event.is_action_pressed("move_up"):
 		target_selector.cycle(-1)
@@ -387,6 +397,7 @@ func _target_input(event: InputEvent) -> void:
 		queue_redraw()
 	elif event.is_action_pressed("cancel"):
 		AudioRouter.play_sfx("ui", "cancel")
+		var previous := hud.action_menu.cursor
 		hud.hide_info()
 		_clear_target_side()
 		if pending_item != "":
@@ -394,10 +405,11 @@ func _target_input(event: InputEvent) -> void:
 			pending_item = ""
 			state = State.SELECT_MENU
 			hud.show_menu(_current_unit(), runtime.can_flee(), available_inventory())
-			menu_mode = "items"
-			hud.action_menu.build_items(_current_unit(), available_inventory())
-			return
-		_open_menu_for_current()
+			_open_bag()
+		else:
+			_open_menu_for_current()
+		# Comparing targets should not lose the inspected move or item.
+		hud.action_menu.move_cursor(previous - hud.action_menu.cursor)
 	elif event.is_action_pressed("interact"):
 		AudioRouter.play_sfx("ui", "confirm")
 		var unit := _current_unit()
@@ -416,6 +428,10 @@ func _target_input(event: InputEvent) -> void:
 
 
 func _refresh_target_info() -> void:
+	var prompts := [["interact", "Confirm"], ["cancel", "Back"]]
+	if target_selector.targets.size() > 1:
+		prompts.push_front(["move_h", "Target"])
+	hud.set_commands(prompts)
 	if pending_item != "":
 		var target := target_selector.current()
 		var item := GameData.get_item(pending_item)

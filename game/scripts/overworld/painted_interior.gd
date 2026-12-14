@@ -334,8 +334,8 @@ func _build_chamber_inlay() -> void:
 		for i in 8:
 			var ray := Vector2.from_angle(TAU * i / 8.0)
 			var tangent := ray.orthogonal()
-			mosaic.draw_colored_polygon(PackedVector2Array([ray * 13, ray * 31,
-				ray * 22 + tangent * 3, ray * 18, ray * 22 - tangent * 3]), bronze)
+			mosaic.draw_colored_polygon(PackedVector2Array([ray * 13, ray * 22 + tangent * 3,
+				ray * 31, ray * 22 - tangent * 3]), bronze)
 	)
 	add_child(mosaic)
 

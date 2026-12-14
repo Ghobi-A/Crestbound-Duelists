@@ -113,7 +113,7 @@ func _refresh() -> void:
 
 	if _cursor < GameState.party.size():
 		var build: Dictionary = GameState.party[_cursor]
-		var class_record: Dictionary = GameData.get_class_record(build.get("class_id", ""))
+		var class_record: Dictionary = GameData.get_class_record(build.class_id) if build.get("class_id", "") != "" else {}
 		var crest: Dictionary = GameData.get_crest(build.get("crest_id", "")) if build.get("crest_id", "") else {}
 		var entity: Dictionary = GameData.get_entity(build.get("entity_id", "")) if build.get("entity_id", "") else {}
 		var details: Array[String] = []

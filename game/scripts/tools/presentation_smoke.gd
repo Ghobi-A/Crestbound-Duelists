@@ -375,6 +375,17 @@ func check_battle_flow(force_defeat: bool) -> void:
 	add_child(scene)
 	await get_tree().process_frame
 	while scene.dialogue.active: scene.dialogue._advance()
+	var input := InputEventAction.new()
+	input.pressed = true
+	input.action = "interact"
+	scene.hud.action_menu.move_cursor(1)
+	scene._unhandled_input(input)
+	check(scene.state == scene.State.SELECT_TARGET, "Second command enters targeting")
+	check(scene.hud._chrome.hints.items[0][1] == "Target", "Target cycling hint")
+	input.action = "cancel"
+	scene._unhandled_input(input)
+	check(scene.state == scene.State.SELECT_MENU and scene.hud.action_menu.cursor == 1, "Back keeps the compared move")
+	scene.hud.action_menu.move_cursor(-1)
 	# Test-only health fixtures make both result screens deterministic while
 	# attacks, targeting, AI and damage still run through the actual runtime.
 	if force_defeat:

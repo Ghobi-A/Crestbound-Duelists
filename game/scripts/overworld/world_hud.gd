@@ -138,8 +138,9 @@ func show_location(place_name: String) -> void:
 func refresh_objective() -> void:
 	var quest: Dictionary = GameData.datasets.get("quests", {}).get(GameState.tracked_quest_id, {})
 	_objective_plate.visible = not quest.is_empty() and GameState.quest_state(quest) == "active"
-	if _objective_plate.visible:
-		_objective.text = str(QuestMap.objective(quest).get("text", ""))
+	var objective := QuestMap.objective(quest) if _objective_plate.visible else QuestMap.story_hint()
+	_objective_plate.visible = not objective.is_empty()
+	_objective.text = str(objective.get("text", ""))
 	_notice.position.y = HUD_HEIGHT + (19 if _objective_plate.visible else 3)
 
 

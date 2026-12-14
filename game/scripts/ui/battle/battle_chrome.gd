@@ -12,7 +12,7 @@ var round_text := ""
 var objective := ""
 var footer_left := ""
 var footer_right := ""
-var prompts: Array = [["interact", "Confirm"], ["cancel", "Back"]]
+var hints: HintBar
 var rail_from := 6.0
 var rail_mid := 120.0
 var rail_to := 230.0
@@ -24,7 +24,8 @@ func _init() -> void:
 
 
 func _ready() -> void:
-	InputDevice.changed.connect(queue_redraw)
+	hints = HintBar.create(self, Rect2(8, PresentationLayout.FOOTER_TOP, 174, 7), [], HORIZONTAL_ALIGNMENT_LEFT)
+	hints.colour = UiStyle.TEXT
 
 
 func _draw() -> void:
@@ -81,13 +82,9 @@ func _draw() -> void:
 
 	# The floor darkens under the party cards instead of meeting a hard deck.
 	UiStyle.draw_vignette_band(self, Rect2(0, deck - 14, width, 180 - deck + 14), 0.0, 0.8, 14)
-	# Button prompts as key caps, then the sub-phase and battlefield effect.
-	var x := 8.0
-	for prompt in prompts:
-		x += UiStyle.draw_key_cap(self, Vector2(x, footer + 3.4), InputDevice.cap(str(prompt[0])), prompt[1], UiStyle.TEXT_DIM)
 	if footer_left != "":
-		UiStyle.draw_text(self, Vector2(x + 2.0, footer + 5.4), footer_left.to_upper(), 5, UiStyle.GOLD_DIM, 90, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 0.7)
-	UiStyle.draw_text(self, Vector2(width - 156, footer + 5.4), footer_right.to_upper(), 5, UiStyle.TEXT_FAINT, 148, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.DISPLAY)
+		UiStyle.draw_text(self, Vector2(8, footer + 5.4), footer_left.to_upper(), 5, UiStyle.GOLD_BRIGHT, 140, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 0.7)
+	UiStyle.draw_text(self, Vector2(width - 156, footer + 5.4), footer_right.to_upper(), 5, UiStyle.TEXT_DIM, 148, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.DISPLAY)
 
 
 func _draw_pip(at: Vector2, tint: Color) -> void:

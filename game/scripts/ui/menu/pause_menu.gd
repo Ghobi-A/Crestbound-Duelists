@@ -633,6 +633,8 @@ func _map_quest() -> Dictionary:
 			return quest
 		if quest.kind == "main" and main_quest.is_empty():
 			main_quest = quest
+	if not QuestMap.story_hint().is_empty():
+		return {}
 	return main_quest
 
 

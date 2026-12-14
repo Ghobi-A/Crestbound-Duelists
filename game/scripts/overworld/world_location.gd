@@ -12,6 +12,7 @@ var _last_trigger := ""  # the trigger whose line is playing or just played
 var _turn_back := Vector2i.ZERO  # its step_back, applied when the line closes
 var _trade: TradePanel
 var _minigame: MiniGameOverlay
+var _resident_stage := ""
 var _npc_tiles: Dictionary = {}
 var _blocked: Dictionary = {}
 var _doors: Dictionary = {}
@@ -124,9 +125,7 @@ func _build_world() -> void:
 			door["locked"] = true
 		_doors[tile] = door
 		_blocked[tile] = true
-	for item in definition.interactions:
-		if not WorldCatalog.present(item): continue
-		_interactions[WorldCatalog.tile(item.tile)] = item
+	_refresh_interactions()
 	for exit in definition.get("exits", []):
 		for edge in exit.tiles:
 			_exits[WorldCatalog.tile(edge)] = exit
@@ -153,7 +152,28 @@ func _build_dialogue() -> void:
 	_dialogue.dialogue_finished.connect(_on_dialogue_finished)
 	add_child(_dialogue)
 
+func _refresh_interactions() -> void:
+	_interactions.clear()
+	for item in definition.interactions:
+		if WorldCatalog.present(item):
+			_interactions[WorldCatalog.tile(item.tile)] = item
+
+
+func _refresh_story_state() -> void:
+	# A conversation can open a pickup or move the cordon without a map load.
+	_refresh_interactions()
+	if _resident_stage != GameState.story_stage:
+		for npc in _npc_tiles.values():
+			remove_child(npc)
+			npc.queue_free()
+		_npc_tiles.clear()
+		_trainers.clear()
+		_build_npcs()
+	_hud.refresh_objective()
+
+
 func _build_npcs() -> void:
+	_resident_stage = GameState.story_stage
 	for item in definition.npcs:
 		if not WorldCatalog.present(item): continue
 		var npc := OverworldNPC.new()
@@ -465,6 +485,7 @@ func _play_dialogue(key: String) -> void:
 func _on_dialogue_finished(_key: String) -> void:
 	_camera.offset = Vector2.ZERO
 	_player.movement_locked = false
+	_refresh_story_state()
 	# What the conversation set in motion (StoryDirector), once it has closed.
 	var next := StoryDirector.take_pending()
 	if next.has("battle"):

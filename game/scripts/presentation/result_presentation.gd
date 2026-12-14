@@ -12,7 +12,13 @@ const INSET := 12.0
 const CHOICE_TOP := 48.0
 const ROW_HEIGHT := 14.0
 const ROW_GAP := 3.0
-const RETRY_LABELS := ["Retry the battle", "Give up"]
+func _exit_label() -> String:
+	if GameState.mode == "quick":
+		return "Back to Quick Battle"
+	if not GameState.world_battle.is_empty() or not GameState.checkpoint.is_empty():
+		return "Retreat and recover"
+	return "Return to title"
+
 
 var _active := false
 var _choices: Array = []
@@ -56,7 +62,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 	_label(banner, Rect2(0, 7, WIDTH, 22), key.to_upper(), 15, ink, UiStyle.DISPLAY)
 	banner.with_divider(30)
 	if not victory:
-		_label(banner, Rect2(0, 34, WIDTH, 10), "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
+		_label(banner, Rect2(0, 34, WIDTH, 10), "Retry keeps your pre-battle HP and items." if can_retry else "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
 	if not reward_lines.is_empty():
 		_label(banner, Rect2(INSET, 34, WIDTH - INSET * 2, 10), "Rewards", 6, UiStyle.GOLD, UiStyle.SEMIBOLD, HORIZONTAL_ALIGNMENT_LEFT)
 		for i in reward_lines.size():
@@ -67,7 +73,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 		for i in _choices.size():
 			var row_y := CHOICE_TOP + i * (ROW_HEIGHT + ROW_GAP)
 			_choice_labels.append(_label(banner, Rect2(INSET + 6, row_y, WIDTH - INSET * 2 - 12, ROW_HEIGHT),
-				RETRY_LABELS[i], 9, UiStyle.TEXT, UiStyle.INTERFACE, HORIZONTAL_ALIGNMENT_LEFT))
+				"Retry the battle" if i == 0 else _exit_label(), 9, UiStyle.TEXT, UiStyle.INTERFACE, HORIZONTAL_ALIGNMENT_LEFT))
 		_refresh_choices()
 	var hints := [["move_v", "Choose"], ["interact", "Confirm"]] if _choices.size() > 1 else [["interact", "Continue"]]
 	var footer := HintBar.create(banner, Rect2(INSET, footer_y, WIDTH - INSET * 2, 14), hints)

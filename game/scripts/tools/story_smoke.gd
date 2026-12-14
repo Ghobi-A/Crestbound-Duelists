@@ -27,6 +27,7 @@ func check(ok: bool, message: String) -> void:
 func _ready() -> void:
 	await get_tree().process_frame
 	await check_real_arrival()
+	await check_cordon_refresh()
 	await check_stair_exits()
 	await check_civara_road()
 	dialogue = DialogueBox.new()
@@ -102,6 +103,55 @@ func check_closed_south_road() -> void:
 	# 31 is the grid distance itself; the old way round was 41.
 	check(steps > 0 and steps <= 32, "Kai's house to the square is a short walk (%d steps)" % steps)
 	town.queue_free()
+	await get_tree().process_frame
+
+
+func check_cordon_refresh() -> void:
+	var map := preload("res://scripts/ui/menu/quest_map.gd")
+	GameState.start_story()
+	GameState.advance_stage("village")
+	GameState.set_flag("talked_silas_ridge")
+	check(map.destination({}) == ["route_01", 11, 16], "Rowan bridges the village and inspection")
+	GameState.set_flag("route01_rowan_defeated")
+	check(map.destination({}) == ["greymere", 17, 15], "Return after Rowan")
+	GameState.advance_stage("abnormal")
+	var town: WorldLocation = load("res://scenes/overworld/greymere.tscn").instantiate()
+	add_child(town)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	town._player.tile = Vector2i(17, 15)
+	town._on_player_stepped(town._player.tile)
+	for i in 80:
+		if not town._dialogue.active: break
+		town._dialogue.complete_reveal()
+		town._dialogue.confirm()
+	var gate := Vector2i(17, 9)
+	check(GameState.story_stage == "cordon" and town._npc_tiles.has(gate), "Danfor arrives without reloading town")
+	check(not town._npc_tiles.has(Vector2i(20, 26)), "Old Danfor tile released")
+	check(map.destination({}) == ["greymere", 17, 9], "Cordon leads to Danfor")
+	town._player.tile = gate + Vector2i.DOWN
+	town._player.facing = Vector2i.UP
+	town._try_interact()
+	check(town._dialogue.active and town._dialogue._current_key == "danfor_cordon", "Cordon interaction works")
+	town.queue_free()
+	await get_tree().process_frame
+
+	GameState.start_story()
+	GameState.advance_stage("village")
+	var shop: WorldLocation = load("res://scenes/overworld/gell_shop.tscn").instantiate()
+	add_child(shop)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var delivery: Dictionary = GameData.datasets.quests.side_gell_crates
+	GameState.set_flag("gell_crates_asked")
+	shop._refresh_story_state()
+	check(shop._interactions.has(Vector2i(4, 10)) and map.destination(delivery) == ["gell_shop", 4, 10], "Crate available without re-entry")
+	GameState.set_flag("crates_picked")
+	shop._refresh_story_state()
+	check(not shop._interactions.has(Vector2i(4, 10)) and map.destination(delivery) == ["inn", 12, 4], "Deliver to Senna")
+	GameState.set_flag("crates_delivered")
+	check(map.destination(delivery).is_empty(), "Completed delivery clears marker")
+	shop.queue_free()
 	await get_tree().process_frame
 
 

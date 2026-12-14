@@ -218,10 +218,17 @@ func set_phase(text: String) -> void:
 	## "ROUND 2 — choose actions" puts the round top-right and the sub-phase
 	## in the footer; a bare word (VICTORY) takes the round slot.
 	var parts := text.split(" — ", false, 1)
+	_chrome.hints.set_items([])
 	_chrome.round_text = parts[0]
 	_subphase = parts[1] if parts.size() > 1 else ""
 	_refresh_footer()
 	_chrome.queue_redraw()
+
+
+func set_commands(items: Array) -> void:
+	_subphase = ""
+	_chrome.hints.set_items(items)
+	_refresh_footer()
 
 
 func set_objective(text: String) -> void:

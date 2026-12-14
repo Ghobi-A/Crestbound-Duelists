@@ -7,7 +7,7 @@ const DESTINATIONS := {
 		"goats": ["greymere", 15, 20], "spar": ["greymere", 20, 26],
 		"gell": ["gell_shop", 11, 5], "lena": ["lena_house", 6, 10], "silas": ["silas_study", 10, 9],
 	},
-	"main_inspection": {"arrival": ["greymere", 17, 15], "cordon": ["greymere", 17, 5]},
+	"main_inspection": {"arrival": ["greymere", 17, 15], "cordon": ["greymere", 17, 9]},
 	"main_hollow_court": {
 		"stair": ["court_stair", 23, 11], "almyra": ["court_gallery", 27, 12],
 		"joey": ["court_chamber", 19, 7], "seal": ["court_chamber", 12, 4], "choir": ["court_chamber", 12, 4],
@@ -16,7 +16,7 @@ const DESTINATIONS := {
 		"civara": ["civara_hall", 15, 7], "stabilise": ["civara_hall", 15, 7],
 		"assessment": ["civara_hall", 6, 6],
 	},
-	"side_gell_crates": {"deliver": ["gell_shop", 11, 5]},
+	"side_gell_crates": {"pickup": ["gell_shop", 4, 10], "deliver": ["inn", 12, 4]},
 	"side_grey_wolf": {"den": ["route_01", 10, 28]},
 	"side_joey_wager": {"first": ["route_01", 41, 24], "rematch": ["greymere", 15, 20]},
 	"side_ferris_ledger": {"find": ["route_01", 7, 15], "return": ["greymere", 14, 27]},
@@ -31,15 +31,35 @@ const TERRAIN := {
 }
 
 
+static func story_hint() -> Dictionary:
+	# Between journal entries, guide the player to the next story trigger.
+	# Never add a quest, reveal a secret or change the player's pinned quest.
+	match GameState.story_stage:
+		"village":
+			if GameState.has_flag("talked_silas_ridge"):
+				if not GameState.has_flag("route01_rowan_defeated"):
+					return {"text": "Face Rowan on the road south of Greymere.", "goal": ["route_01", 11, 16]}
+				return {"text": "Return to Greymere.", "goal": ["greymere", 17, 15]}
+		"cordon":
+			return {"text": "Find Danfor at the north arch.", "goal": ["greymere", 17, 9]}
+	return {}
+
+
 static func objective(quest: Dictionary) -> Dictionary:
+	if quest.is_empty():
+		return story_hint()
 	for step: Dictionary in quest.get("steps", []):
 		if not GameState.has_flag(str(step.flag)):
+			if quest.get("id") == "side_gell_crates" and not GameState.has_flag("crates_picked"):
+				return {"id": "pickup", "text": "Lift the crate in Gell’s shop, bottom left."}
 			return step
 	return {}
 
 
 static func destination(quest: Dictionary) -> Array:
 	var step := objective(quest)
+	if quest.is_empty():
+		return step.get("goal", [])
 	return DESTINATIONS.get(str(quest.get("id", "")), {}).get(str(step.get("id", "")), [])
 
 
