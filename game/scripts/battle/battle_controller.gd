@@ -32,6 +32,10 @@ const ONBOARDING_BODY := "Choose each Duelist's action and target.\nBrace acts f
 
 enum State { INTRO, SELECT_MENU, SELECT_TARGET, PREVIEW, RESOLVING, RESULT }
 
+var playtest_log := PackedStringArray()
+var prior_speed := 1.0
+var playtest_panel: Label
+var playtest_counts := {}
 var runtime: EncounterRuntime
 var resolver: BattleResolver
 var hud: BattleHud
@@ -64,7 +68,22 @@ func _ready() -> void:
 			if not unit.crest_record.is_empty():
 				unit.resonance = 100
 	GameState.snapshot_for_retry()
-	resolver = BattleResolver.new(runtime, GameData)
+	prior_speed = Engine.time_scale
+	if GameState.temporary_playtest:
+		var options := GameState.playtest_options
+		var kai: BattleUnit = runtime.player_units[0]
+		if options.has("hp"):
+			kai.hp = maxi(1, roundi(kai.max_hp * float(options.hp) / 100.0))
+		if options.has("gauge"):
+			kai.resonance = int(options.gauge)
+		if options.get("awakening") == "spent":
+			kai.awakened = true
+		Engine.time_scale = float(options.get("speed", 1))
+		var seed_value := int(options.get("seed", 0))
+		playtest_log.append("Encounter %s | seed %d" % [GameState.pending_encounter, seed_value])
+		resolver = BattleResolver.new(runtime, GameData, BattleDice.seeded(seed_value))
+	else:
+		resolver = BattleResolver.new(runtime, GameData)
 	var framing := Node2D.new()
 	add_child(framing)
 	stage = BattleStage.new()
@@ -204,6 +223,7 @@ func _open_menu_for_current() -> void:
 	_clear_all_highlights()
 	var unit := _current_unit()
 	hud.highlight_unit(unit)
+	hud.set_message(_incoming_telegraph_hint(unit))
 	menu_mode = "commands"
 	pending_item = ""
 	hud.action_menu.awaken_armed = awaken_armed
@@ -211,6 +231,21 @@ func _open_menu_for_current() -> void:
 	if sprites.has(unit):
 		sprites[unit].set_highlighted("selected")
 	queue_redraw()
+
+
+func _incoming_telegraph_hint(unit: BattleUnit) -> String:
+	for foe in runtime.living("enemy"):
+		var pending: Dictionary = foe.pending
+		if pending.is_empty() or int(pending.due_round) > runtime.round_number:
+			continue
+		var move: Dictionary = pending.move
+		if pending.target == unit or move.get("target_rule", "") == "all_enemies":
+			var name := str(move.get("name", "Charged attack"))
+			for effect in move.get("aftermath_self_statuses", []):
+				if effect.get("status") == "exposed":
+					return "%s lands now. Brace, then counter while it is Exposed." % name
+			return "%s lands this round. Brace reduces the hit." % name
+	return ""
 
 
 # ── Target highlighting (presentation only; target_selector.gd,
@@ -290,7 +325,47 @@ func _reopen_last_selection() -> void:
 	_open_menu_for_current()
 
 
+func _exit_tree() -> void:
+	if playtest_log.size() > 0:
+		Engine.time_scale = prior_speed
+
+
+func _record_playtest(events: Array) -> void:
+	if GameState.temporary_playtest:
+		for entry in events:
+			var actor = entry.get("actor", entry.get("unit", entry.get("target")))
+			var team := str(actor.team) if actor is BattleUnit else "battle"
+			var key := "%s %s" % [team, entry.type]
+			playtest_counts[key] = int(playtest_counts.get(key, 0)) + int(entry.get("amount", 1))
+			playtest_log.append("%d | %s" % [runtime.round_number, BattleResolver.canonical(entry)])
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if GameState.temporary_playtest and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F8:
+			if playtest_panel == null:
+				playtest_panel = Label.new()
+				hud.add_child(playtest_panel)
+				playtest_panel.position = Vector2(5, 5)
+				playtest_panel.add_theme_font_size_override("font_size", 7)
+				var box := StyleBoxFlat.new()
+				box.bg_color = Color(0.05, 0.05, 0.08, 0.95)
+				playtest_panel.add_theme_stylebox_override("normal", box)
+				playtest_panel.hide()
+			playtest_panel.visible = not playtest_panel.visible
+			var lines := PackedStringArray([playtest_log[0], "Round %d" % runtime.round_number])
+			for key in playtest_counts:
+				if str(key).get_slice(" ", 1) in ["damage", "heal", "lifesteal", "resonance_spent", "item_used", "awaken"]:
+					lines.append("%s: %d" % [key, playtest_counts[key]])
+			playtest_panel.text = "\n".join(lines)
+			return
+		if event.keycode == KEY_F7:
+			DisplayServer.clipboard_set("\n".join(playtest_log))
+			return
+		if event.keycode == KEY_F6 and state in [State.SELECT_MENU, State.PREVIEW, State.SELECT_TARGET]:
+			GameState.restore_retry_snapshot()
+			get_tree().reload_current_scene()
+			return
 	if onboarding != null and onboarding.active:
 		return
 	if dialogue != null and dialogue.active:
@@ -466,10 +541,12 @@ func _resolve_round() -> void:
 		if not action.actor.is_alive():
 			continue
 		var events := resolver.execute(action)
+		_record_playtest(events)
 		await presentation.play_events(action, events)
 		hud.refresh_rows()
 
 	var round_end := resolver.end_round()
+	_record_playtest(round_end)
 	await presentation.play_round_end(round_end)
 	_show_objective()
 	hud.refresh_rows()

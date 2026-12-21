@@ -198,7 +198,10 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 	if str(move.get("target_rule", "enemy")) == "all_enemies":
 		effects.append("Hits every enemy")
 	if float(move.get("lifesteal", 0.0)) > 0.0:
-		effects.append("Heals you for %d%% of the damage" % roundi(float(move.lifesteal) * 100))
+		if bool(move.get("lifesteal_requires_opening", false)):
+			effects.append("Drain %d%% if target is Exposed or stat-debuffed" % roundi(float(move.lifesteal) * 100))
+		else:
+			effects.append("Heals you for %d%% of the damage" % roundi(float(move.lifesteal) * 100))
 	if float(move.get("execute_bonus", 0.0)) > 0.0:
 		effects.append("Hits harder the more HP the target has lost (up to +%d%%)" % roundi(float(move.execute_bonus) * 100))
 	if move.get("low_hp_bonus", null) is Dictionary:

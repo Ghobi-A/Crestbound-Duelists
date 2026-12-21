@@ -81,6 +81,9 @@ var retry_snapshot: Dictionary = {} # transient: HP and items before a battle
 # ── New games ────────────────────────────────────────────────────────
 
 func _reset() -> void:
+	temporary_playtest = false
+	playtest_options.clear()
+	debug_full_resonance = false
 	player_name = DEFAULT_PLAYER_NAME
 	player_tile = Vector2i(11, 9)
 	flags = {}
@@ -344,6 +347,8 @@ func set_kai_profile(cast_id: String) -> void:
 			kai.unlocked_moves.append(move_id)
 
 
+var playtest_options := {}
+var temporary_playtest := false
 var debug_full_resonance := false   # debug menu: the next battle opens with a full gauge
 
 
@@ -358,6 +363,9 @@ static func debug_enabled() -> bool:
 
 
 func debug_set_class(class_id: String) -> void:
+	if not debug_enabled():
+		return
+	temporary_playtest = true
 	## Debug only: Kai takes another class's kit and Crest without touching
 	## story flags (Civara's classification still happens as written).
 	_apply_class(class_id)
@@ -860,6 +868,9 @@ func to_save_dict() -> Dictionary:
 
 
 func from_save_dict(data: Dictionary) -> void:
+	temporary_playtest = false
+	playtest_options.clear()
+	debug_full_resonance = false
 	world_battle = {}
 	last_rewards = []
 	retry_snapshot = {}

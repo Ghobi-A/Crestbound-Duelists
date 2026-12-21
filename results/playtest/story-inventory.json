@@ -1,0 +1,926 @@
+{
+  "warrior": {
+    "greymere_spar_danfor": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 3}": 200
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "route01_squire": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 4}": 195,
+        "{\"potion\": 3}": 5
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "greymaw_den": {
+      "arrivals": 200,
+      "wins": 122,
+      "inventory": {
+        "{\"potion\": 4}": 65,
+        "{\"potion\": 5}": 135
+      },
+      "kai_hp": {
+        "57": 25,
+        "51": 17,
+        "67": 2,
+        "55": 9,
+        "35": 11,
+        "33": 30,
+        "49": 18,
+        "56": 20,
+        "34": 17,
+        "45": 1,
+        "36": 3,
+        "50": 13,
+        "52": 6,
+        "54": 12,
+        "48": 5,
+        "69": 1,
+        "37": 3,
+        "39": 4,
+        "66": 1,
+        "38": 2
+      }
+    },
+    "court_stair_wisp": {
+      "arrivals": 122,
+      "wins": 122,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "94": 122
+      }
+    },
+    "court_stair_pair": {
+      "arrivals": 122,
+      "wins": 18,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "42": 20,
+        "43": 40,
+        "44": 32,
+        "45": 15,
+        "41": 6,
+        "56": 1,
+        "46": 3,
+        "40": 2,
+        "57": 1,
+        "55": 1,
+        "39": 1
+      }
+    },
+    "court_gallery_husk": {
+      "arrivals": 18,
+      "wins": 15,
+      "inventory": {
+        "{\"potion\": 1}": 18
+      },
+      "kai_hp": {
+        "1": 1,
+        "2": 2,
+        "6": 6,
+        "5": 4,
+        "7": 1,
+        "4": 1,
+        "17": 1,
+        "20": 1,
+        "3": 1
+      }
+    },
+    "court_protect_joey": {
+      "arrivals": 15,
+      "wins": 15,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "94": 15
+      }
+    },
+    "court_anchor": {
+      "arrivals": 15,
+      "wins": 5,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "39": 2,
+        "57": 1,
+        "51": 4,
+        "66": 1,
+        "67": 1,
+        "65": 2,
+        "54": 1,
+        "48": 1,
+        "35": 1,
+        "52": 1
+      }
+    },
+    "court_sealed_choir": {
+      "arrivals": 5,
+      "wins": 4,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "96": 5
+      }
+    },
+    "the_rejected": {
+      "arrivals": 4,
+      "wins": 0,
+      "inventory": {
+        "{}": 4
+      },
+      "kai_hp": {
+        "96": 4
+      }
+    }
+  },
+  "guardian": {
+    "greymere_spar_danfor": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 3}": 200
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "route01_squire": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 4}": 195,
+        "{\"potion\": 3}": 5
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "greymaw_den": {
+      "arrivals": 200,
+      "wins": 122,
+      "inventory": {
+        "{\"potion\": 4}": 65,
+        "{\"potion\": 5}": 135
+      },
+      "kai_hp": {
+        "57": 25,
+        "51": 17,
+        "67": 2,
+        "55": 9,
+        "35": 11,
+        "33": 30,
+        "49": 18,
+        "56": 20,
+        "34": 17,
+        "45": 1,
+        "36": 3,
+        "50": 13,
+        "52": 6,
+        "54": 12,
+        "48": 5,
+        "69": 1,
+        "37": 3,
+        "39": 4,
+        "66": 1,
+        "38": 2
+      }
+    },
+    "court_stair_wisp": {
+      "arrivals": 122,
+      "wins": 122,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "94": 122
+      }
+    },
+    "court_stair_pair": {
+      "arrivals": 122,
+      "wins": 18,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "42": 20,
+        "43": 40,
+        "44": 32,
+        "45": 15,
+        "41": 6,
+        "56": 1,
+        "46": 3,
+        "40": 2,
+        "57": 1,
+        "55": 1,
+        "39": 1
+      }
+    },
+    "court_gallery_husk": {
+      "arrivals": 18,
+      "wins": 15,
+      "inventory": {
+        "{\"potion\": 1}": 18
+      },
+      "kai_hp": {
+        "1": 1,
+        "2": 2,
+        "6": 6,
+        "5": 4,
+        "7": 1,
+        "4": 1,
+        "17": 1,
+        "20": 1,
+        "3": 1
+      }
+    },
+    "court_protect_joey": {
+      "arrivals": 15,
+      "wins": 15,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "94": 15
+      }
+    },
+    "court_anchor": {
+      "arrivals": 15,
+      "wins": 5,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "39": 2,
+        "57": 1,
+        "51": 4,
+        "66": 1,
+        "67": 1,
+        "65": 2,
+        "54": 1,
+        "48": 1,
+        "35": 1,
+        "52": 1
+      }
+    },
+    "court_sealed_choir": {
+      "arrivals": 5,
+      "wins": 4,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "104": 5
+      }
+    },
+    "the_rejected": {
+      "arrivals": 4,
+      "wins": 0,
+      "inventory": {
+        "{}": 4
+      },
+      "kai_hp": {
+        "104": 4
+      }
+    }
+  },
+  "mage": {
+    "greymere_spar_danfor": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 3}": 200
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "route01_squire": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 4}": 195,
+        "{\"potion\": 3}": 5
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "greymaw_den": {
+      "arrivals": 200,
+      "wins": 122,
+      "inventory": {
+        "{\"potion\": 4}": 65,
+        "{\"potion\": 5}": 135
+      },
+      "kai_hp": {
+        "57": 25,
+        "51": 17,
+        "67": 2,
+        "55": 9,
+        "35": 11,
+        "33": 30,
+        "49": 18,
+        "56": 20,
+        "34": 17,
+        "45": 1,
+        "36": 3,
+        "50": 13,
+        "52": 6,
+        "54": 12,
+        "48": 5,
+        "69": 1,
+        "37": 3,
+        "39": 4,
+        "66": 1,
+        "38": 2
+      }
+    },
+    "court_stair_wisp": {
+      "arrivals": 122,
+      "wins": 122,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "94": 122
+      }
+    },
+    "court_stair_pair": {
+      "arrivals": 122,
+      "wins": 18,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "42": 20,
+        "43": 40,
+        "44": 32,
+        "45": 15,
+        "41": 6,
+        "56": 1,
+        "46": 3,
+        "40": 2,
+        "57": 1,
+        "55": 1,
+        "39": 1
+      }
+    },
+    "court_gallery_husk": {
+      "arrivals": 18,
+      "wins": 15,
+      "inventory": {
+        "{\"potion\": 1}": 18
+      },
+      "kai_hp": {
+        "1": 1,
+        "2": 2,
+        "6": 6,
+        "5": 4,
+        "7": 1,
+        "4": 1,
+        "17": 1,
+        "20": 1,
+        "3": 1
+      }
+    },
+    "court_protect_joey": {
+      "arrivals": 15,
+      "wins": 15,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "94": 15
+      }
+    },
+    "court_anchor": {
+      "arrivals": 15,
+      "wins": 5,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "39": 2,
+        "57": 1,
+        "51": 4,
+        "66": 1,
+        "67": 1,
+        "65": 2,
+        "54": 1,
+        "48": 1,
+        "35": 1,
+        "52": 1
+      }
+    },
+    "court_sealed_choir": {
+      "arrivals": 5,
+      "wins": 5,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "96": 5
+      }
+    },
+    "the_rejected": {
+      "arrivals": 5,
+      "wins": 0,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "96": 5
+      }
+    }
+  },
+  "sorcerer": {
+    "greymere_spar_danfor": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 3}": 200
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "route01_squire": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 4}": 195,
+        "{\"potion\": 3}": 5
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "greymaw_den": {
+      "arrivals": 200,
+      "wins": 122,
+      "inventory": {
+        "{\"potion\": 4}": 65,
+        "{\"potion\": 5}": 135
+      },
+      "kai_hp": {
+        "57": 25,
+        "51": 17,
+        "67": 2,
+        "55": 9,
+        "35": 11,
+        "33": 30,
+        "49": 18,
+        "56": 20,
+        "34": 17,
+        "45": 1,
+        "36": 3,
+        "50": 13,
+        "52": 6,
+        "54": 12,
+        "48": 5,
+        "69": 1,
+        "37": 3,
+        "39": 4,
+        "66": 1,
+        "38": 2
+      }
+    },
+    "court_stair_wisp": {
+      "arrivals": 122,
+      "wins": 122,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "94": 122
+      }
+    },
+    "court_stair_pair": {
+      "arrivals": 122,
+      "wins": 18,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "42": 20,
+        "43": 40,
+        "44": 32,
+        "45": 15,
+        "41": 6,
+        "56": 1,
+        "46": 3,
+        "40": 2,
+        "57": 1,
+        "55": 1,
+        "39": 1
+      }
+    },
+    "court_gallery_husk": {
+      "arrivals": 18,
+      "wins": 15,
+      "inventory": {
+        "{\"potion\": 1}": 18
+      },
+      "kai_hp": {
+        "1": 1,
+        "2": 2,
+        "6": 6,
+        "5": 4,
+        "7": 1,
+        "4": 1,
+        "17": 1,
+        "20": 1,
+        "3": 1
+      }
+    },
+    "court_protect_joey": {
+      "arrivals": 15,
+      "wins": 15,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "94": 15
+      }
+    },
+    "court_anchor": {
+      "arrivals": 15,
+      "wins": 5,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "39": 2,
+        "57": 1,
+        "51": 4,
+        "66": 1,
+        "67": 1,
+        "65": 2,
+        "54": 1,
+        "48": 1,
+        "35": 1,
+        "52": 1
+      }
+    },
+    "court_sealed_choir": {
+      "arrivals": 5,
+      "wins": 5,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "94": 5
+      }
+    },
+    "the_rejected": {
+      "arrivals": 5,
+      "wins": 0,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "94": 5
+      }
+    }
+  },
+  "assassin": {
+    "greymere_spar_danfor": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 3}": 200
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "route01_squire": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 4}": 195,
+        "{\"potion\": 3}": 5
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "greymaw_den": {
+      "arrivals": 200,
+      "wins": 122,
+      "inventory": {
+        "{\"potion\": 4}": 65,
+        "{\"potion\": 5}": 135
+      },
+      "kai_hp": {
+        "57": 25,
+        "51": 17,
+        "67": 2,
+        "55": 9,
+        "35": 11,
+        "33": 30,
+        "49": 18,
+        "56": 20,
+        "34": 17,
+        "45": 1,
+        "36": 3,
+        "50": 13,
+        "52": 6,
+        "54": 12,
+        "48": 5,
+        "69": 1,
+        "37": 3,
+        "39": 4,
+        "66": 1,
+        "38": 2
+      }
+    },
+    "court_stair_wisp": {
+      "arrivals": 122,
+      "wins": 122,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "94": 122
+      }
+    },
+    "court_stair_pair": {
+      "arrivals": 122,
+      "wins": 18,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "42": 20,
+        "43": 40,
+        "44": 32,
+        "45": 15,
+        "41": 6,
+        "56": 1,
+        "46": 3,
+        "40": 2,
+        "57": 1,
+        "55": 1,
+        "39": 1
+      }
+    },
+    "court_gallery_husk": {
+      "arrivals": 18,
+      "wins": 15,
+      "inventory": {
+        "{\"potion\": 1}": 18
+      },
+      "kai_hp": {
+        "1": 1,
+        "2": 2,
+        "6": 6,
+        "5": 4,
+        "7": 1,
+        "4": 1,
+        "17": 1,
+        "20": 1,
+        "3": 1
+      }
+    },
+    "court_protect_joey": {
+      "arrivals": 15,
+      "wins": 15,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "94": 15
+      }
+    },
+    "court_anchor": {
+      "arrivals": 15,
+      "wins": 5,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "39": 2,
+        "57": 1,
+        "51": 4,
+        "66": 1,
+        "67": 1,
+        "65": 2,
+        "54": 1,
+        "48": 1,
+        "35": 1,
+        "52": 1
+      }
+    },
+    "court_sealed_choir": {
+      "arrivals": 5,
+      "wins": 3,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "94": 5
+      }
+    },
+    "the_rejected": {
+      "arrivals": 3,
+      "wins": 0,
+      "inventory": {
+        "{}": 3
+      },
+      "kai_hp": {
+        "94": 3
+      }
+    }
+  },
+  "neutral": {
+    "greymere_spar_danfor": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 3}": 200
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "route01_squire": {
+      "arrivals": 200,
+      "wins": 200,
+      "inventory": {
+        "{\"potion\": 4}": 195,
+        "{\"potion\": 3}": 5
+      },
+      "kai_hp": {
+        "94": 200
+      }
+    },
+    "greymaw_den": {
+      "arrivals": 200,
+      "wins": 122,
+      "inventory": {
+        "{\"potion\": 4}": 65,
+        "{\"potion\": 5}": 135
+      },
+      "kai_hp": {
+        "57": 25,
+        "51": 17,
+        "67": 2,
+        "55": 9,
+        "35": 11,
+        "33": 30,
+        "49": 18,
+        "56": 20,
+        "34": 17,
+        "45": 1,
+        "36": 3,
+        "50": 13,
+        "52": 6,
+        "54": 12,
+        "48": 5,
+        "69": 1,
+        "37": 3,
+        "39": 4,
+        "66": 1,
+        "38": 2
+      }
+    },
+    "court_stair_wisp": {
+      "arrivals": 122,
+      "wins": 122,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "94": 122
+      }
+    },
+    "court_stair_pair": {
+      "arrivals": 122,
+      "wins": 18,
+      "inventory": {
+        "{}": 113,
+        "{\"potion\": 1}": 8,
+        "{\"potion\": 2}": 1
+      },
+      "kai_hp": {
+        "42": 20,
+        "43": 40,
+        "44": 32,
+        "45": 15,
+        "41": 6,
+        "56": 1,
+        "46": 3,
+        "40": 2,
+        "57": 1,
+        "55": 1,
+        "39": 1
+      }
+    },
+    "court_gallery_husk": {
+      "arrivals": 18,
+      "wins": 15,
+      "inventory": {
+        "{\"potion\": 1}": 18
+      },
+      "kai_hp": {
+        "1": 1,
+        "2": 2,
+        "6": 6,
+        "5": 4,
+        "7": 1,
+        "4": 1,
+        "17": 1,
+        "20": 1,
+        "3": 1
+      }
+    },
+    "court_protect_joey": {
+      "arrivals": 15,
+      "wins": 15,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "94": 15
+      }
+    },
+    "court_anchor": {
+      "arrivals": 15,
+      "wins": 5,
+      "inventory": {
+        "{}": 15
+      },
+      "kai_hp": {
+        "39": 2,
+        "57": 1,
+        "51": 4,
+        "66": 1,
+        "67": 1,
+        "65": 2,
+        "54": 1,
+        "48": 1,
+        "35": 1,
+        "52": 1
+      }
+    },
+    "court_sealed_choir": {
+      "arrivals": 5,
+      "wins": 5,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "100": 5
+      }
+    },
+    "the_rejected": {
+      "arrivals": 5,
+      "wins": 0,
+      "inventory": {
+        "{}": 5
+      },
+      "kai_hp": {
+        "100": 5
+      }
+    }
+  }
+}

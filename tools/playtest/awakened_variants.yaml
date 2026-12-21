@@ -1,0 +1,25 @@
+# Audit experiment only. Base records and current Art overrides come from live YAML.
+power_slash: {tags: [reliable, guard_break]}
+armor_break: {status_effects: [{status: exposed, duration: 1, target: enemy}]}
+reckless_charge: {tags: [risky, charge, guard_break]}
+undercut_sweep: {target_rule: all_enemies}
+arcane_bolt: {target_rule: all_enemies}
+mind_pierce: {target_rule: all_enemies}
+overload: {target_rule: all_enemies, power: 18}
+fireball: {target_rule: all_enemies, power: 26}
+quick_strike: {accuracy: 1.0}
+cripple: {status_effects: [{status: exposed, duration: 1, target: enemy}]}
+lethal_edge: {accuracy: 1.0}
+siphon_edge: {lifesteal: 0.5}
+shield_bash: {tags: [reliable, adaptive, guard_break]}
+fortify: {status_effects: [{status: deflecting, duration: 1, target: self}]}
+avalanche: {target_rule: all_enemies, power: 17}
+aegis_rebuke: {target_rule: all_enemies, power: 18}
+flame: {status_effects: [{status: hexed, duration: 1, target: enemy}]}
+hex: {target_rule: all_enemies}
+voidfire: {status_effects: [{status: scorched, duration: 1, value: 4, target: enemy}]}
+black_lightning: {lifesteal: 0, status_effects: [{status: hexed, duration: 3, target: enemy}]}
+hybrid_strike: {property: edge}
+focus_shift: {property: arcane, status_effects: [{status: evasive, duration: 1, target: self}]}
+wild_card: {property: impact}
+wayfarers_bow: {move_type: adaptive}
