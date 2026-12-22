@@ -72,6 +72,12 @@ func _build_ui() -> void:
 	_detail_label = UiStyle.make_label(self, Rect2(192, 80, 62, 70), "", UiStyle.FONT_SIZE, UiStyle.TEXT_DIM)
 	_detail_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail_label.add_theme_constant_override("line_spacing", 1)
+	var hurt := GameState.party.slice(0, _slots).filter(func(e: Dictionary) -> bool: return GameState.badly_hurt(e, GameState.member_hp(e)))
+	if not hurt.is_empty() and GameState.mode == "story":
+		# Retry starts from this same HP, so the time to turn back is now.
+		var warning := UiStyle.make_label(self, Rect2(0, 17.5, 320, 8), "%s badly hurt. Back returns to the map, where you can rest or use an item." % (
+			str(hurt[0].get("name", "Kai")) + " is" if hurt.size() == 1 else "The party is"), 6, UiStyle.HP_LOW, UiStyle.MEDIUM)
+		warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	# Instructions sit on the screen's footer rule rather than in a box.
 	add_child(UiDecor.create("rule", Rect2(20, FOOTER_TOP + 2, 280, 4), UiStyle.NEUTRAL))
 	_hints = HintBar.create(self, Rect2(8, FOOTER_TOP + 6, 304, 12), [["move_v", "Select"], ["move_h", "Row"], ["interact", "Confirm"], ["cancel", "Back"]])
@@ -185,6 +191,10 @@ func _refresh_roster() -> void:
 		var row_label := UiStyle.make_label(card, Rect2(113, 5, 43, 8), row + " ROW", UiStyle.FONT_SIZE,
 			UiStyle.GOLD if row == "FRONT" else PlaceholderPalette.SPECTRAL_VIOLET, UiStyle.MEDIUM)
 		row_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		var hp := GameState.member_hp(build)
+		var hp_label := UiStyle.make_label(card, Rect2(96, 17, 60, 8), "HP %d / %d" % [hp, GameState.member_max_hp(build)], UiStyle.FONT_SIZE,
+			UiStyle.HP_LOW if GameState.badly_hurt(build, hp) else UiStyle.TEXT, UiStyle.MEDIUM)
+		hp_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	var begin_selected := _cursor == GameState.party.size()
 	var start_rect := Rect2(22, 135, 146, 11)
 	if begin_selected:

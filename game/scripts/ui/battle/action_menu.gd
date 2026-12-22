@@ -21,6 +21,7 @@ var entries: Array = []   # {label, kind, move, enabled, note, description}
 var cursor := 0
 var _heading := ""
 var _width := WIDTH
+var _tag_lines := PackedStringArray()
 var _pitch := ROW_PITCH
 var _body_size := 6
 var _details := PackedStringArray()
@@ -220,7 +221,19 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 		effects.append("Heals the party %d%% max HP" % roundi(float(move.heal_party) * 100))
 	if move.has("awakened"):
 		effects.append("Awaken with it: free and transformed")
-	return {"subtitle": "  ·  ".join(subtitle), "stats": stats, "effects": "  ·  ".join(effects)}
+	return {"tags": subtitle, "stats": stats, "effects": "  ·  ".join(effects)}
+
+
+static func _wrap_tags(tags: Array, width: float) -> PackedStringArray:
+	## Whole tags only: a line breaks between them, never inside a word.
+	var lines := PackedStringArray()
+	for tag in tags:
+		var joined := str(tag) if lines.is_empty() else lines[-1] + "  ·  " + str(tag)
+		if lines.is_empty() or UiStyle.text_width(joined, 5) > width:
+			lines.append(str(tag))
+		else:
+			lines[-1] = joined
+	return lines
 
 
 func move_cursor(delta: int) -> void:
@@ -242,7 +255,8 @@ func _refresh_layout() -> void:
 	# used right now) explains itself in words instead.
 	var text := str(_meta.get("effects", "")) if not _meta.is_empty() else str(entry.description)
 	_details = UiStyle.wrap(text, _width - 14.0, 5) if text != "" else PackedStringArray()
-	var fixed := DETAIL_TOP + 9.0 + (7.0 + STAT_ROW if not _meta.is_empty() else 0.0)
+	_tag_lines = _wrap_tags(_meta.get("tags", []), _width - 14.0)
+	var fixed := DETAIL_TOP + 9.0 + (7.0 + 6.0 * (_tag_lines.size() - 1) + STAT_ROW if not _meta.is_empty() else 0.0)
 	var available := 138.0 - position.y
 	if not entries.is_empty():
 		var max_pitch := (available - BANNER_HEIGHT - 7.0 - fixed - detail_pitch) / entries.size()
@@ -331,7 +345,9 @@ func _draw() -> void:
 		HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
 	if not _meta.is_empty():
 		y += 7.0
-		UiStyle.draw_text(self, Vector2(7, y), str(_meta.subtitle), 5, UiStyle.TEXT_DIM, _width - 14)
+		for i in _tag_lines.size():
+			y += 6.0 if i > 0 else 0.0
+			UiStyle.draw_text(self, Vector2(7, y), _tag_lines[i], 5, UiStyle.TEXT_DIM, _width - 14)
 		y += STAT_ROW
 		var x := 7.0
 		for stat in _meta.stats:

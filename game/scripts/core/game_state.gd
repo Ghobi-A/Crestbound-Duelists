@@ -757,6 +757,22 @@ func store_battle_results(units: Array, battle_inventory: Dictionary) -> void:
 			inventory.erase(item_id)
 
 
+func badly_hurt(entry: Dictionary, hp: int) -> bool:
+	## Low enough that a fight is likely lost before it starts (UI warnings only).
+	return hp * 5 <= member_max_hp(entry) * 2
+
+
+func weak_retry() -> Dictionary:
+	## The first Duelist whose last battle began badly hurt: {name, hp, max},
+	## or {}. Retry restores exactly that HP, so the results screen says so.
+	for entry in party:
+		if retry_snapshot.get("hp", {}).has(str(entry.id)):
+			var hp := int(retry_snapshot.hp[str(entry.id)])
+			if badly_hurt(entry, hp):
+				return {"name": str(entry.get("name", "")), "hp": hp, "max": member_max_hp(entry)}
+	return {}
+
+
 func recover_party() -> void:
 	## A recovery point: everyone back to full.
 	for entry in party:

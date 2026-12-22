@@ -118,8 +118,8 @@ func _build_ui() -> void:
 	add_child(_class_profile)
 
 	_settings = SettingsPanel.new()
-	_settings.position = Vector2(48, 64)
-	_settings.size = Vector2(224, 96)
+	_settings.position = Vector2(48, 60)
+	_settings.size = Vector2(224, 100)
 	add_child(_settings)
 
 	_preview = TextureRect.new()
@@ -217,8 +217,8 @@ func _refresh() -> void:
 			_hints.set_items([["move_h", "Class"], ["interact", "Begin"], ["cancel", "Back"]])
 			_update_preview(class_id)
 		Screen.SETTINGS:
-			_body_panel.custom_minimum_size = Vector2(240, 104)
-			_body_panel.size = Vector2(240, 104)
+			_body_panel.custom_minimum_size = Vector2(240, 106)
+			_body_panel.size = Vector2(240, 106)
 			_body_panel.position = Vector2(40, 56)
 			_list_label.text = ""
 			_detail_label.text = ""

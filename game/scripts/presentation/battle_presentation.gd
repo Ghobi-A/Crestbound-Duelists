@@ -854,7 +854,7 @@ func shake(strength: float, direction := Vector2.RIGHT) -> void:
 	## travel), then ringing out. A new blow restarts it without stacking
 	## past the stronger of the two.
 	var current := _shake * exp(-_shake_clock * SHAKE_DECAY)
-	_shake = maxf(strength, current)
+	_shake = maxf(strength * ComfortSettings.impact(), current)
 	_shake_clock = 0.0
 	_shake_dir = direction.normalized() if direction != Vector2.ZERO else Vector2.RIGHT
 

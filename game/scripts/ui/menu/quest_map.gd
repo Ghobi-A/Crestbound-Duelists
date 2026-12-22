@@ -45,6 +45,26 @@ static func story_hint() -> Dictionary:
 	return {}
 
 
+static func followed_quest() -> Dictionary:
+	## The quest the HUD and the map guide: the player's pin while it is
+	## active, or else the story itself, so a new game is never without a
+	## direction. The latest story quest wins (DESTINATIONS lists them in
+	## story order; the exported data is alphabetical), so an errand skipped
+	## in the morning never points Kai back out of the Court.
+	var quests: Dictionary = GameData.datasets.get("quests", {})
+	var pinned: Dictionary = quests.get(GameState.tracked_quest_id, {})
+	if not pinned.is_empty() and GameState.quest_state(pinned) == "active":
+		return pinned
+	if not story_hint().is_empty():
+		return {}
+	var story := {}
+	for id: String in DESTINATIONS:
+		var quest: Dictionary = quests.get(id, {})
+		if str(quest.get("kind", "")) == "main" and GameState.quest_state(quest) == "active":
+			story = quest
+	return story
+
+
 static func objective(quest: Dictionary) -> Dictionary:
 	if quest.is_empty():
 		return story_hint()
@@ -60,6 +80,8 @@ static func destination(quest: Dictionary) -> Array:
 	var step := objective(quest)
 	if quest.is_empty():
 		return step.get("goal", [])
+	if step.get("id") == "almyra" and not GameState.has_flag("court_gallery_husk_won"):
+		return ["court_gallery", 25, 5]   # she is pinned here; the Husk's tile is empty until she is free
 	return DESTINATIONS.get(str(quest.get("id", "")), {}).get(str(step.get("id", "")), [])
 
 

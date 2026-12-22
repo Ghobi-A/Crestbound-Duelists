@@ -9,6 +9,7 @@ extends Control
 ## conversation and the character manifest and never changes game state.
 
 const FEET_Y := 182.0          # the panel covers everything below the waist
+const CAST_BOTTOM := 175.0      # inside the panel's lower edge: no boots showing below it
 const BODY_DISPLAY := 140.0    # head-to-foot height on the 320x180 canvas
 const PLAYER_X := 70.0
 const RIGHT_SLOTS := {1: [240.0], 2: [166.0, 266.0]}
@@ -19,6 +20,7 @@ const SINK := 5.0              # listeners drop this far
 const EASE := 0.18
 
 var _backdrop: ColorRect
+var _cast: Control             # clips the figures at the panel's foot
 var _figures: Dictionary = {}  # record id -> Node2D (holder) with meta
 var _order: Array[String] = []
 
@@ -34,6 +36,11 @@ func _ready() -> void:
 	material.shader = load("res://scripts/ui/story_backdrop.gdshader")
 	_backdrop.material = material
 	add_child(_backdrop)
+	_cast = Control.new()
+	_cast.size = Vector2(PresentationLayout.CANVAS.x, CAST_BOTTOM)
+	_cast.clip_contents = true
+	_cast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_cast)
 	visible = false
 
 
@@ -124,7 +131,7 @@ func focus(portrait_key: String) -> void:
 	# The speaker stands in front. Tree order, not z_index: the figures must
 	# stay under the dialogue panel, which shares this canvas layer.
 	if _figures.has(speaker):
-		move_child(_figures[speaker], -1)
+		_cast.move_child(_figures[speaker], -1)
 
 
 func _add_figure(record: Dictionary, x: float, faces_left: bool, height: float, ensemble: bool) -> void:
@@ -156,7 +163,7 @@ func _add_figure(record: Dictionary, x: float, faces_left: bool, height: float, 
 	holder.modulate = Color(NARRATION, 0.0)
 	var entry_x := 0.0 if ensemble else (16.0 if faces_left else -16.0)
 	holder.position = home + Vector2(entry_x, SINK + 4.0)
-	add_child(holder)
+	_cast.add_child(holder)
 	_set_frame(holder, 0)
 	var id := str(record.canonical_id)
 	_figures[id] = holder

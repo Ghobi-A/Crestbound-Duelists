@@ -72,7 +72,8 @@ func flash(at: Vector2, colour: Color, strength: float, seconds: float) -> void:
 	## Reactive light: a significant blow or awakening briefly lights the
 	## floor around `at` (stage coordinates) in its own colour. Not awaited
 	## by anything, so it never changes combat timing.
-	if _key == null:
+	strength *= ComfortSettings.impact()
+	if _key == null or strength <= 0.0:
 		return
 	if _flash_tween != null and _flash_tween.is_valid():
 		_flash_tween.kill()

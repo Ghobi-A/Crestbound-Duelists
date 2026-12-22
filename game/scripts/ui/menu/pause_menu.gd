@@ -170,6 +170,10 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 			if vertical != 0:
 				row = wrapi(row + vertical, 0, maxi(1, items.size()))
 				AudioRouter.play_sfx("ui", "move", -6.0)
+			elif horizontal != 0:
+				member_index = wrapi(member_index + horizontal, 0, maxi(1, GameState.party.size()))
+				status_text = ""
+				AudioRouter.play_sfx("ui", "move", -6.0)
 			elif confirm and not items.is_empty():
 				status_text = GameState.use_item(str(items[clampi(row, 0, items.size() - 1)].id), clampi(member_index, 0, GameState.party.size() - 1))
 				AudioRouter.play_sfx("battle", "item", -6.0)
@@ -334,6 +338,14 @@ func _loadout() -> Array:
 	return [] if entry.is_empty() else GameState.equipped_moves(entry)
 
 
+## What fills the gauge, in the player's words (crests.yaml resonance_gain keys).
+const RESONANCE_EVENTS := {
+	"damage_taken": "Taking damage", "braced": "Bracing", "gambit_used": "Using a Gambit",
+	"gambit_hit": "Landing a Gambit", "status_applied": "Applying a status", "hit_landed": "Landing a hit",
+	"varied_move": "Changing moves", "ally_protected": "Protecting an ally", "low_hp_action": "Acting at low HP",
+	"hit_hexed_target": "Hitting a Hexed foe", "hit_debuffed_target": "Hitting a weakened foe",
+	"magical_hit": "Landing a spell",
+}
 const EQUIP_SLOTS := [["main_hand", "Main hand"], ["off_hand", "Off hand"], ["armour", "Armour"], ["accessory", "Charm"]]
 
 
@@ -424,6 +436,10 @@ func _refresh() -> void:
 			hints.remove_at(2)
 	elif in_content and current_tab() == "Map":
 		hints = [["move_h", "Area / Objective"], ["cancel", "Back"]]
+	elif in_content and current_tab() == "Inventory":
+		hints = [["move_v", "Item"], ["interact", "Use"], ["cancel", "Back"]]
+		if GameState.party.size() > 1:
+			hints.insert(1, ["move_h", "On whom"])
 	elif in_content:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
@@ -531,6 +547,13 @@ func _draw_abilities() -> void:
 		_text(band.position + Vector2(5, 8), str(move.get("name", loadout[i])), 7, UiStyle.GOLD_BRIGHT if in_content and i == row else UiStyle.TEXT, -1, UiStyle.SERIF_BOLD)
 		var detail := "%s  ·  %s  ·  power %d" % [str(move.get("slot", "")).capitalize(), str(move.get("property", "")).capitalize(), int(move.get("power", 0))]
 		_text(band.position + Vector2(5, 16), detail, 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
+	if in_content and not loadout.is_empty():
+		# What the focused move does, in the same words the battle menu uses.
+		var focused := GameData.get_move(str(loadout[clampi(row, 0, loadout.size() - 1)]))
+		var lines := UiStyle.wrap(str(ActionMenu._move_meta(focused).effects), CONTENT.size.x - 16, 6)
+		var top := CONTENT.position.y + 26 + loadout.size() * 20
+		for i in mini(maxi(0, floori((CONTENT.end.y - 28 - top) / 8.0)), lines.size()):
+			_text(Vector2(x, top + 8 * i), lines[i], 6, UiStyle.TEXT)
 	var unlocked: Array = _member().get("unlocked_moves", [])
 	_text(Vector2(x, CONTENT.end.y - 22), "Brace is always ready.  %d moves learned." % unlocked.size(), 6, UiStyle.TEXT_DIM)
 	_text(Vector2(x, CONTENT.end.y - 13), _mastery_line(), 6, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
@@ -608,7 +631,7 @@ func _draw_crests() -> void:
 	_text(Vector2(x, y), "Resonance from", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
 	var parts: Array = []
 	for event in gains:
-		parts.append("%s +%d" % [str(event).replace("_", " "), int(gains[event])])
+		parts.append("%s +%d" % [RESONANCE_EVENTS.get(str(event), str(event).replace("_", " ").capitalize()), int(gains[event])])
 	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, y + 9), ",  ".join(parts), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 3, UiStyle.TEXT_DIM)
 
 
@@ -652,8 +675,16 @@ func _draw_inventory() -> void:
 		var lines := UiStyle.wrap(str(items[selected].text), CONTENT.size.x - 16, 7)
 		for i in mini(3, lines.size()):
 			_text(Vector2(x, CONTENT.position.y + 91 + 9 * i), lines[i], 7, UiStyle.TEXT_DIM)
+		# Who receives it: never a guess, and always with their HP in view.
+		var entry := _member()
+		var hp := GameState.member_hp(entry)
+		var hp_max := GameState.member_max_hp(entry)
+		var name_text := ("Use on  ‹ %s ›" if GameState.party.size() > 1 else "Use on  %s") % str(entry.get("name", ""))
+		_text(Vector2(x, CONTENT.position.y + 119), name_text, 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+		UiStyle.draw_text(_page, Vector2(x, CONTENT.position.y + 119), "HP %d / %d" % [hp, hp_max], 6,
+			UiStyle.HP_LOW if hp * 2 <= hp_max else UiStyle.TEXT, CONTENT.size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
 	var charms: Array = GameState.equipment_owned
-	if not charms.is_empty():
+	if not charms.is_empty() and status_text == "":
 		var names: Array = charms.map(func(c): return str(GameData.get_equipment(str(c)).get("name", c)))
 		_text(Vector2(x, CONTENT.end.y - 6), "Charms: " + ", ".join(names), 6, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
 
@@ -693,17 +724,7 @@ func _draw_lore(entries: Array[Dictionary], x: float) -> void:
 
 
 func _map_quest() -> Dictionary:
-	var main_quest := {}
-	for quest: Dictionary in GameData.datasets.get("quests", {}).values():
-		if GameState.quest_state(quest) != "active":
-			continue
-		if quest.id == GameState.tracked_quest_id:
-			return quest
-		if quest.kind == "main" and main_quest.is_empty():
-			main_quest = quest
-	if not QuestMap.story_hint().is_empty():
-		return {}
-	return main_quest
+	return QuestMap.followed_quest()
 
 
 func _draw_journal() -> void:

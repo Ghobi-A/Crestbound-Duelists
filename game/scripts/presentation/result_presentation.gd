@@ -9,7 +9,6 @@ signal chose(choice: String)
 
 const WIDTH := 174.0
 const INSET := 12.0
-const CHOICE_TOP := 48.0
 const ROW_HEIGHT := 14.0
 const ROW_GAP := 3.0
 func _exit_label() -> String:
@@ -23,6 +22,7 @@ func _exit_label() -> String:
 var _active := false
 var _choices: Array = []
 var _cursor := 0
+var _choice_top := 48.0
 var _choice_labels: Array[Label] = []
 var _selection: UiDecor
 
@@ -37,6 +37,11 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 	add_child(shade)
 	var key := "victory" if victory else "defeat"
 	_choices = ["retry", "give_up"] if not victory and can_retry else ["continue"]
+	var weak := GameState.weak_retry() if _choices.size() > 1 else {}
+	if not weak.is_empty():
+		# Retrying from a sliver of HP repeats the loss: lead with recovery.
+		_choice_top = 58.0
+		_cursor = 1
 	var reward_lines := PackedStringArray()
 	if victory:
 		for reward in rewards:
@@ -45,7 +50,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 	if not reward_lines.is_empty():
 		footer_y = 45.0 + reward_lines.size() * 10.0
 	elif _choices.size() > 1:
-		footer_y = CHOICE_TOP + _choices.size() * (ROW_HEIGHT + ROW_GAP) + 1
+		footer_y = _choice_top + _choices.size() * (ROW_HEIGHT + ROW_GAP) + 1
 	elif not victory:
 		footer_y = 48.0
 	var size := Vector2(WIDTH, footer_y + 17)
@@ -63,15 +68,17 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 	banner.with_divider(30)
 	if not victory:
 		_label(banner, Rect2(0, 34, WIDTH, 10), "Retry keeps your pre-battle HP and items." if can_retry else "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
+	if not weak.is_empty():
+		_label(banner, Rect2(0, 44, WIDTH, 10), "%s began this fight at %d / %d HP." % [weak.name, weak.hp, weak.max], 7, UiStyle.HP_LOW, UiStyle.MEDIUM)
 	if not reward_lines.is_empty():
 		_label(banner, Rect2(INSET, 34, WIDTH - INSET * 2, 10), "Rewards", 6, UiStyle.GOLD, UiStyle.SEMIBOLD, HORIZONTAL_ALIGNMENT_LEFT)
 		for i in reward_lines.size():
 			_label(banner, Rect2(INSET, 44 + i * 10, WIDTH - INSET * 2, 10), reward_lines[i], 7, UiStyle.TEXT, UiStyle.MEDIUM, HORIZONTAL_ALIGNMENT_LEFT)
 	if _choices.size() > 1:
-		_selection = UiDecor.create("selection", Rect2(INSET, CHOICE_TOP, WIDTH - INSET * 2, ROW_HEIGHT))
+		_selection = UiDecor.create("selection", Rect2(INSET, _choice_top, WIDTH - INSET * 2, ROW_HEIGHT))
 		banner.add_child(_selection)
 		for i in _choices.size():
-			var row_y := CHOICE_TOP + i * (ROW_HEIGHT + ROW_GAP)
+			var row_y := _choice_top + i * (ROW_HEIGHT + ROW_GAP)
 			_choice_labels.append(_label(banner, Rect2(INSET + 6, row_y, WIDTH - INSET * 2 - 12, ROW_HEIGHT),
 				"Retry the battle" if i == 0 else _exit_label(), 9, UiStyle.TEXT, UiStyle.INTERFACE, HORIZONTAL_ALIGNMENT_LEFT))
 		_refresh_choices()
@@ -101,7 +108,7 @@ func _label(parent: Control, box: Rect2, text: String, font_size: int, colour: C
 
 
 func _refresh_choices() -> void:
-	_selection.position.y = CHOICE_TOP + _cursor * (ROW_HEIGHT + ROW_GAP)
+	_selection.position.y = _choice_top + _cursor * (ROW_HEIGHT + ROW_GAP)
 	for i in _choice_labels.size():
 		_choice_labels[i].add_theme_color_override("font_color", UiStyle.GOLD_BRIGHT if i == _cursor else UiStyle.TEXT)
 

@@ -39,7 +39,6 @@ const PORTRAIT_SIZE := Vector2(34, 38)
 const PORTRAIT_MARGIN := Vector2(4, 3)
 const TEXT_MARGIN_RIGHT := 6.0
 
-const REVEAL_RATE := 55.0       # characters per second
 const PUNCTUATION_PAUSE := 0.1  # extra seconds after . , ! ? ; : and dashes
 const STORY_PANEL_RECT := Rect2(8, 126, 304, 50)
 const STORY_TEXT_RECT := Rect2(10, 6, 284, 32)
@@ -59,6 +58,7 @@ var _pages: Array[String] = []
 var _page_index := 0
 
 var _panel: UiPanel
+var _panel_backing: ColorRect   # solid behind a staged panel, so the cast never ghosts through the words
 var _portrait: TextureRect
 var _portrait_frame: UiPanel
 var _nameplate: ColorRect
@@ -81,6 +81,13 @@ func _ready() -> void:
 	layer = 10
 	_panel = UiPanel.create(PresentationLayout.DIALOGUE_RECT.position, PresentationLayout.DIALOGUE_RECT.size, UiStyle.COMMAND)
 	_panel.clip_contents = true
+	_panel_backing = ColorRect.new()
+	_panel_backing.color = Color(UiStyle.SURFACE_INNER, 1.0)
+	_panel_backing.position = STORY_PANEL_RECT.position + Vector2.ONE
+	_panel_backing.size = STORY_PANEL_RECT.size - Vector2.ONE * 2.0
+	_panel_backing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_panel_backing.visible = false
+	add_child(_panel_backing)
 	add_child(_panel)
 
 	_portrait_frame = UiPanel.create(PresentationLayout.PORTRAIT_RECT.position - Vector2(1, 1), PresentationLayout.PORTRAIT_RECT.size + Vector2(2, 2), UiStyle.NEUTRAL, false)
@@ -184,6 +191,7 @@ func _layout(story: bool) -> void:
 	_panel.position = rect.position
 	_panel.size = rect.size
 	_panel.queue_redraw()
+	_panel_backing.visible = story
 	_nameplate.visible = not story
 	_speaker_label.visible = not story
 	_tab.visible = false
@@ -228,6 +236,8 @@ func _show_page(text: String) -> void:
 	_next_blip_character = 1
 	revealing = true
 	_advance_hint.visible = false
+	if is_inf(ComfortSettings.text_rate()):
+		complete_reveal()
 	# Narration reads as a quieter voice than a character's line.
 	_text_label.add_theme_color_override("font_color", UiStyle.TEXT if not _speaker_label.text.is_empty() else Color(UiStyle.TEXT, 0.82))
 
@@ -255,7 +265,7 @@ func _process(delta: float) -> void:
 		return
 	var total := _text_label.get_total_character_count()
 	var before := _text_label.visible_characters
-	_reveal += delta * REVEAL_RATE
+	_reveal += delta * ComfortSettings.text_rate()
 	var shown := mini(int(_reveal), total)
 	if shown > before:
 		_text_label.visible_characters = shown
@@ -265,7 +275,7 @@ func _process(delta: float) -> void:
 			_next_blip_character = shown + 8
 		# Let a clause land before the next begins.
 		if shown < total and character in [".", ",", "!", "?", ";", ":", "—"]:
-			_pause = PUNCTUATION_PAUSE
+			_pause = PUNCTUATION_PAUSE * minf(1.0, 55.0 / ComfortSettings.text_rate())
 			_reveal = float(shown)
 	if shown >= total:
 		complete_reveal()

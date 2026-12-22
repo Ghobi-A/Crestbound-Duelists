@@ -236,8 +236,10 @@ func tile_char(tile: Vector2i) -> String:
 	return definition.rows[tile.y][tile.x]
 
 func surface_at(tile: Vector2i) -> String:
-	## Footstep surface: boards indoors, cobbles on paved paths, dirt outside.
-	if bool(definition.get("interior", false)): return "wood"
+	## Footstep surface: boards in homes and shops, stone in the Court and
+	## the Hall, cobbles on paved paths, dirt outside.
+	if bool(definition.get("interior", false)):
+		return "cobble" if str(definition.get("painted_interior", {}).get("style", "")) in ["court", "classification"] else "wood"
 	var path_symbols := str(definition.get("painted", {}).get("path_symbols", ":"))
 	if tile_char(tile) in path_symbols:
 		return "cobble" if str(definition.get("painted", {}).get("path_material", "")) == "cobble" else "dirt"

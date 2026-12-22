@@ -80,6 +80,7 @@ func _ready() -> void:
 	_ambience.bus = bus_for("Ambience")
 	add_child(_ambience)
 	AudioSettings.apply()
+	ComfortSettings.apply_window()
 
 
 static func bus_for(name: String) -> StringName:

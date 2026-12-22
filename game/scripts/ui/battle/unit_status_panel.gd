@@ -142,17 +142,21 @@ func _draw() -> void:
 		name_size -= 1
 	UiStyle.draw_text(self, Vector2(x, 9), fit_text(name, name_size, UiStyle.SEMIBOLD, name_width), name_size,
 		accent if alive else ink, name_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
-	draw_line(Vector2(x, 11), Vector2(size.x - 3, 11), Color(accent, 0.3), 0.5)
+	draw_line(Vector2(x, 10.5 if wide else 11.0), Vector2(size.x - 3, 10.5 if wide else 11.0), Color(accent, 0.3), 0.5)
 
+	# Wide cards sit a little higher so the Resonance row clears the HP bar
+	# above it and the frame below it.
+	var hp_line := 18.0 if wide else 19.0
+	var rs_line := 26.5 if wide else 28.0
 	var health := unit.hp_text(" / ") if wide else unit.hp_text()
 	var value_size := 8 if wide else 6
 	while value_size > 4 and UiStyle.text_width(health, value_size) > column:
 		value_size -= 1   # narrow cards (3v3) shrink the value rather than cut it
 	if UiStyle.text_width(health, value_size) + 10 <= column:
-		UiStyle.draw_text(self, Vector2(x, 19), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
-	UiStyle.draw_text(self, Vector2(x, 19), health, value_size, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
+		UiStyle.draw_text(self, Vector2(x, hp_line), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
+	UiStyle.draw_text(self, Vector2(x, hp_line), health, value_size, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
 	var has_resonance := not unit.crest_record.is_empty() or not unit.resonance_gain.is_empty()
-	var bar := Rect2(x, 20.5, column, 3.5 if wide else 2.5)
+	var bar := Rect2(x, hp_line + 1.3 if wide else 20.5, column, 2.5)
 	if unit.hp_hidden:
 		draw_rect(bar, Color("313144"))
 	else:
@@ -169,9 +173,9 @@ func _draw() -> void:
 	if has_resonance:
 		var resonance := "%d%%" % unit.resonance
 		if column >= 32:
-			UiStyle.draw_text(self, Vector2(x, 28), "Resonance" if wide else "RS", 5, UiStyle.TEXT_DIM, column)
-		UiStyle.draw_text(self, Vector2(x, 28), resonance, 5, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
-		UiStyle.draw_bar(self, Rect2(x, 29, column, 1.5), unit.resonance / 100.0, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
+			UiStyle.draw_text(self, Vector2(x, rs_line), "Resonance" if wide else "RS", 5, UiStyle.TEXT_DIM, column)
+		UiStyle.draw_text(self, Vector2(x, rs_line), resonance, 5, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
+		UiStyle.draw_bar(self, Rect2(x, 27.2 if wide else 29.0, column, 1.5), unit.resonance / 100.0, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
 	if tag != "" and not wide:
 		var tag_colour := UiStyle.TEXT_FAINT if not alive else tag_colour_for(tag)
 		var tag_x := portrait.position.x if has_resonance and show_portrait else x
