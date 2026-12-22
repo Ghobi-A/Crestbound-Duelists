@@ -187,17 +187,17 @@ func check_story_dialogue() -> void:
 	check(box.staged and box._stage.has_figure("joey"), "Everyday talk should show a painted speaker")
 	while box.active:
 		box.confirm()
-	box.play("watchman_flavor")
+	box.play("stranger_flavor")   # narration, with no one to stand up
 	await get_tree().process_frame
 	check(not box.staged and not box._stage.visible and box._panel.size == PresentationLayout.DIALOGUE_RECT.size, "Incidental dialogue was staged")
 	while box.active:
 		box.confirm()
 	# A staged scene with a speaker who has no large art, and a long line.
 	var long_line := "The seal on the Hollow Court was laid by hands older than any banner in Greymere, and it has held. ".repeat(6)
-	box._dialogue_data["staged_test"] = [{"staging": "scene", "speaker": "Orrin", "portrait": "townsfolk/guard_spear", "lines": [long_line]}]
+	box._dialogue_data["staged_test"] = [{"staging": "scene", "speaker": "Clerk", "portrait": "townsfolk/elder_woman", "lines": [long_line]}]
 	box.play("staged_test")
 	await get_tree().process_frame
-	check(box.staged and not box._stage.has_figure("townsfolk/guard_spear"), "Speaker without art got a figure")
+	check(box.staged and not box._stage.has_figure("townsfolk/elder_woman"), "Speaker without art got a figure")
 	check(box._portrait.visible, "Speaker without large art lost their portrait")
 	check(box._pages.size() > 1, "Long staged line not paginated")
 	var font: Font = box._text_label.get_theme_font("font")

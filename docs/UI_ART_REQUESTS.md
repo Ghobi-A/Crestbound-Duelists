@@ -7,36 +7,26 @@ change. Until then the current art stays.
 Rules for sections 3 and 4: PNG, **transparent background**, no text, no
 frame, no drop shadow.
 
-## 1. ChatGPT: people in conversations (highest impact)
+## 1. People in conversations: done for Chapter One
 
 Conversations and the Party page use detailed paintings; battles keep the
-sprites. Done: Kai (all seven outfits), Almyra, Liora, Hale, Joey, Lena,
-Silas, Gell, Rowan, the Hooded Stranger and Ferris.
+sprites. All 24 figures are in: Kai (seven outfits), Almyra, Liora, Hale,
+Danfor, Joey, Lena, Silas, Gell, the Assessor, the three Route duelists,
+Senna, Tamsin, Orrin, the Hooded Stranger and Ferris. They are cut from three
+sheets in `docs/visual_refs/` by `tools/build_story_figures.py`.
 
-Seven need another pass. They are on `docs/visual_refs/regenerate_cast.png`
-with the change each one needs:
+**For new speakers** (Civara's Clerk, Registry Clerk, Provisioner, Stall
+Keeper, Waiting Courier and Visiting Duelist are the next ones), attach
+`docs/visual_refs/story_cast_sheet.png` and paste:
 
-- **Danfor, the Assessor, the Squire, the Challenger**: weapons put away.
-  The armed versions stand in until then.
-- **Senna** came out as two different women. The grey-haired one stands in.
-- **Tamsin and Orrin** came out as children. They keep the small portrait.
+> Draw these people as one new sheet, in exactly the style, line weight and
+> lighting of the attached image. [WHO THEY ARE.] Calm conversation poses,
+> weapons put away, three-quarter view facing right. Show each one from the
+> top of the hair to mid-thigh, cut off flat, so the figures are large. Flat
+> dark navy background, one single colour, no glow. Wide empty space between
+> the figures. No text, no frames.
 
-Attach that sheet and the finished character sheet, and paste:
-
-> Redraw these seven people as one new sheet, in exactly the style, line
-> weight and lighting of the second image, following the note under each
-> name. One figure per person. Grown adults with realistic proportions. Calm
-> conversation poses, three-quarter view facing right. Show each one only
-> from the top of the hair to mid-thigh, cut off flat, so the figures are
-> large. Four in the first row, three in the second. Flat dark navy
-> background, one single colour, no glow. Wide empty space between the
-> figures so none touch or overlap. No text, no labels, no frames.
-
-Send the sheet over; cutting it out is one step
-(`tools/build_story_figures.py`).
-
-Later, for Civara: the Clerk, Registry Clerk, Provisioner, Stall Keeper,
-Waiting Courier and Visiting Duelist all borrow Greymere villagers' sprites.
+Tamsin's small walking sprite is still Gell's; hers would come from PixelLab.
 
 ## 2. ChatGPT: new Hollow Court battle background
 

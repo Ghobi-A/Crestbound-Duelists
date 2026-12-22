@@ -39,7 +39,7 @@
  "fountain_tamsin": [
   {
    "speaker": "Tamsin",
-   "portrait": "townsfolk/farmhand_capped",
+   "portrait": "tamsin",
    "lines": [
     "You know the spring's ripple? Stop it on the gold line, three times running, and the water owes you a favour.",
     "That's the rule. I made it up, but it's still the rule."
@@ -55,7 +55,7 @@
   },
   {
    "speaker": "Tamsin",
-   "portrait": "townsfolk/farmhand_capped",
+   "portrait": "tamsin",
    "lines": [
     "Another go? I'll keep score."
    ],
@@ -76,7 +76,7 @@
   },
   {
    "speaker": "Tamsin",
-   "portrait": "townsfolk/farmhand_capped",
+   "portrait": "tamsin",
    "lines": [
     "Three on the line. The spring definitely owes you. I'll tell it."
    ],

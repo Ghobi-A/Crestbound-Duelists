@@ -97,6 +97,8 @@ const STORY_SHOTS := {
 	"talk_silas": {"location": "silas_study", "tile": [10, 10], "facing": [0, -1], "stage": "village", "dialogue": "silas_talk"},
 	"talk_gell": {"location": "gell_shop", "tile": [11, 7], "facing": [0, -1], "stage": "village", "dialogue": "gell_talk"},
 	"talk_senna": {"location": "inn", "tile": [12, 5], "facing": [0, -1], "stage": "village", "dialogue": "senna_talk"},
+	"talk_tamsin": {"location": "greymere", "tile": [23, 25], "facing": [1, 0], "stage": "village", "dialogue": "fountain_tamsin"},
+	"talk_orrin": {"location": "greymere", "tile": [20, 7], "facing": [0, -1], "stage": "village", "dialogue": "watchman_flavor"},
 	"talk_ferris": {"location": "greymere", "tile": [14, 28], "facing": [0, -1], "stage": "village", "dialogue": "ferris_talk"},
 	"talk_stranger": {"location": "greymere", "tile": [6, 28], "facing": [0, -1], "stage": "village", "dialogue": "stranger_talk"},
 	"talk_assessor": {"location": "civara_hall", "tile": [7, 6], "facing": [-1, 0], "stage": "aftermath", "dialogue": "assessor_hall"},
