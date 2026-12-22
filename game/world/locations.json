@@ -1234,7 +1234,7 @@
         },
         {
           "name": "Tamsin",
-          "sprite_key": "townsfolk/farmhand_capped",
+          "sprite_key": "tamsin",
           "dialogue": "fountain_tamsin",
           "tile": [
             24,
@@ -5181,7 +5181,7 @@
       "npcs": [
         {
           "name": "Avelan Clerk",
-          "sprite_key": "townsfolk/elder_woman",
+          "sprite_key": "clerk",
           "dialogue": "civara_clerk",
           "tile": [
             13,

@@ -655,6 +655,7 @@ func _result(scene: Node, id: String) -> void:
 		"level": GameState.level, "class": GameState.player_class_id})
 	await _wait(1.6, "reading")
 	await _shot(("won_" if won else "lost_") + id)
+	last_progress = clock   # a hard fight is not a stall; twelve losses to it still end the run
 	if not won:
 		losses[id] = int(losses.get(id, 0)) + 1
 		if int(losses[id]) >= 12:

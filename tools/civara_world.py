@@ -67,7 +67,7 @@ def add_civara(locations):
         + [prop("hedge", x, y) for x, y in [(5, 12), (5, 15), (25, 10)]]
         + [prop("tree", x, y) for x, y in [(3, 4), (27, 4), (3, 19), (27, 19)]],
         "npcs": [
-            npc("Avelan Clerk", "townsfolk/elder_woman", "civara_clerk", 13, 8, (0, 1)),
+            npc("Avelan Clerk", "clerk", "civara_clerk", 13, 8, (0, 1)),
             dict(npc("Warden Almyra", "elara", "almyra_civara", 18, 9, (-1, 0)), show_if=["!civara_assessment_won"]),
             npc("Stall Keeper", "townsfolk/farmhand_capped", "civara_stall", 22, 13, (-1, 0)),
         ],

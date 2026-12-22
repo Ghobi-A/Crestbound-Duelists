@@ -169,19 +169,30 @@ def run_job(job: dict, out: Path, opening: float) -> str:
             body[field] = {"image": encode(path), "size": {"width": image.width, "height": image.height}}
             if job.get("usage"):
                 body[field]["usage_description"] = job["usage"]
+    # Subject references: a list of [file, what to take from it].
+    for source, use in job.get("references", []):
+        path = Path(source) if Path(source).is_absolute() else ROOT / source
+        with Image.open(path) as image:
+            body.setdefault("reference_images", []).append(
+                {"image": encode(path), "size": {"width": image.width, "height": image.height}, "usage_description": use})
     reserve(cost, opening)
     try:
+        status, deadline = {}, time.time() + JOB_TIMEOUT
         if job_id is None:
             submitted = call(job["endpoint"], body)
             job_id = submitted.get("background_job_id") or submitted.get("job_id")
-            record({"name": name, "job_id": job_id, "status": "submitted"})
-        status, deadline = {}, time.time() + JOB_TIMEOUT
-        while time.time() < deadline:
+            if job_id is None:
+                # The small endpoints (pixen, pixflux) answer with the picture itself.
+                status = {"status": "completed", "usage": submitted.get("usage"), "last_response": submitted}
+            else:
+                record({"name": name, "job_id": job_id, "status": "submitted"})
+        while job_id is not None and time.time() < deadline:
             time.sleep(POLL_SECONDS)
             status = call(f"background-jobs/{job_id}")
             if status.get("status") in ("completed", "failed"):
                 break
-        sources = {**job.get("images", {}), **job.get("sized_images", {})}
+        sources = {**job.get("images", {}), **job.get("sized_images", {}),
+                   **{f"reference_{i}": source for i, (source, _use) in enumerate(job.get("references", []))}}
         entry = {"name": name, "endpoint": job["endpoint"], "job_id": job_id, "status": status.get("status", "timeout"),
                  "usage": status.get("usage"), "images": {k: "/".join(Path(v).parts[-3:]) for k, v in sources.items()},
                  "body": job.get("body", {}), "at": time.strftime("%Y-%m-%d %H:%M", time.gmtime())}

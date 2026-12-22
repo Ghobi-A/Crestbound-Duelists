@@ -50,10 +50,9 @@ STATES = {
 }
 # Idle loops that leave out a reviewed-bad frame: PixelLab drew a stray spell
 # burst, a white flash or a different orb into one pose, and a loop shows it
-# every second or two (Hale struck his own face while talking). Each tuple is
+# every second or two. Each tuple is
 # the whole loop, as source frame numbers.
 IDLE_TAKES = {
-    "hale": (0, 1, 2, 1),
     "assessor": (0, 1, 2, 3, 2, 1),
     "kai_mage": (1, 2, 3, 4, 3, 2),
     "kai_neutral": (1, 2, 3, 4, 3, 2),
@@ -64,8 +63,6 @@ IDLE_TAKES = {
 # Hit recoils whose frames are not in playing order: a lean, the blow, the
 # body doubling over, then back up. Source frame numbers, first and last alike.
 HIT_TAKES = {
-    "joey": (2, 1, 3, 4, 3, 2),
-    "kai_unbonded": (2, 1, 3, 4, 3, 2),
     "the_rejected": (2, 1, 3, 4, 3, 2),
 }
 # Optional states, built when their source frames exist (PixelLab poses
@@ -82,6 +79,7 @@ OPTIONAL_STATES = {
 ART_TAKES = {
     "kai_warrior": "undercut_sweep", "kai_sorcerer": "black_lightning", "kai_mage": "fireball",
     "kai_assassin": "siphon_edge", "kai_neutral": "wayfarers_bow", "kai_guardian": "aegis_rebuke",
+    "rin": "rin_change_hands",
 }
 ART_CONTACT = {"wayfarers_bow": 0.85, "aegis_rebuke": 0.8, "black_lightning": 0.65}   # default 0.6
 # The attack frame where the blow or spell lands, picked by eye from the
@@ -92,7 +90,7 @@ CONTACT = {
     "kai_assassin": 4, "kai_neutral": 3, "almyra": 4, "liora": 5,
     "riven_raider": 7, "unbound_mercenary": 6, "hexbound_adept": 3,
     "route01_rowan": 7, "route01_squire": 3, "route01_challenger": 7,
-    "kai_unbonded": 4, "danfor": 4, "hale": 2, "assessor": 5,
+    "kai_unbonded": 4, "danfor": 4, "hale": 4, "assessor": 5, "rin": 3, "garrick": 3, "marek": 4,
     "greymaw": 6, "riven_wisp": 4, "riven_husk": 4, "riven_anchor": 3, "sealed_choir": 3,
     "the_rejected": 5,
 }
@@ -116,8 +114,12 @@ NEW_RECORDS = {
     "lena": {"display_name": "Lena", "battle_side": "enemy"},
     "silas": {"display_name": "Elder Silas", "battle_side": "enemy"},
     "gell": {"display_name": "Gell", "battle_side": "enemy"},
-    "hale": {"display_name": "Specialist Hale", "battle_side": "player", "class_id": "sorcerer", "overworld": "person"},
-    "assessor": {"display_name": "Assessor", "battle_side": "enemy", "overworld": "person"},
+    "hale": {"display_name": "Specialist Hale", "battle_side": "player", "class_id": "sorcerer"},
+    "assessor": {"display_name": "Assessor", "battle_side": "enemy"},
+    # Chapter Two (docs/CHAPTER_02_STORY.md).
+    "rin": {"display_name": "Rin", "battle_side": "enemy"},
+    "garrick": {"display_name": "Marshal Garrick", "battle_side": "enemy"},
+    "marek": {"display_name": "Marek", "battle_side": "player"},
     "greymaw": {"display_name": "Old Greymaw", "battle_side": "enemy", "size": 1.25, "overworld": 20},
     "riven_wisp": {"display_name": "Riven Wisp", "battle_side": "enemy", "size": 0.8, "overworld": 18},
     "riven_husk": {"display_name": "Riven Husk", "battle_side": "enemy", "size": 1.15, "overworld": 26},

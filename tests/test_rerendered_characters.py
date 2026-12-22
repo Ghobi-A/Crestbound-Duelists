@@ -12,6 +12,10 @@ spec.loader.exec_module(rerender)
 AUTHORED = json.loads((ROOT / "game/assets/overworld/authored.json").read_text())["entries"]
 CHARACTERS = json.loads((ROOT / "game/assets/rework/characters.json").read_text())["characters"]
 NAMES = sorted(p.name for p in SOURCES.iterdir() if p.is_dir())
+# People who walk beside the player, or are the player: four frames per facing.
+WALKERS = {"kai_unbonded", "almyra", "hale", "liora"}
+CIVARA = {"rin", "garrick", "lucien", "severin", "rusk", "tamsin", "clerk", "assessor", "marek", "dagny", "sorrel",
+          "evander"}
 
 
 def _outputs():
@@ -22,7 +26,16 @@ def _outputs():
 
 def test_townsfolk_and_trainers_are_rerendered():
     assert set(NAMES) == {"joey", "lena", "senna", "silas", "gell", "danfor", "orrin", "ferris", "stranger",
-                          "rowan", "squire", "challenger"}
+                          "rowan", "squire", "challenger"} | WALKERS | CIVARA
+
+
+def test_people_who_walk_have_four_different_strides():
+    for name in WALKERS:
+        rows = rerender._rows(SOURCES / name)
+        for facing, frames in rows.items():
+            still = rerender._small(frames[0])
+            assert abs(rerender._small(frames[1]) - still).mean() > 1, (name, facing)
+            assert abs(rerender._small(frames[1]) - rerender._small(frames[3])).mean() > 0.2, (name, facing)
 
 
 def test_sheets_rebuild_identically_from_sources(rebuilds_identically):
@@ -54,6 +67,11 @@ def test_every_facing_matches_the_front_view_height():
     # scales each facing uniformly so the body does not grow when turning.
     for name in NAMES:
         folder = SOURCES / name
+        if name in WALKERS:
+            rows = rerender._rows(folder)
+            heights = [rerender.body_extent(frames[0]) for frames in rows.values()]
+            assert max(heights) - min(heights) <= 3, (name, heights)
+            continue
         rot = {f: rerender._load(folder / f"rot_{f}.png") for f in ("south", "north", "east", "west")}
         matched, _ = rerender.match_facings(rot)
         target = rerender.body_extent(matched["south"])

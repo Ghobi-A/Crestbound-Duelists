@@ -327,8 +327,10 @@ encounters:
     objective: defeat_target
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_anchor, position: front, stat_scale: {hp: 0.6, mag: 0.7, spd: 0.6}}
-      - {build: riven_wisp, stat_scale: {hp: 0.35, mag: 0.55}}
+      # Audit item 1: even rested, a player who split damage between the two lost
+      # this about half the time. Softer hits; the Anchor is still the one to break.
+      - {build: riven_anchor, position: front, stat_scale: {hp: 0.6, mag: 0.6, spd: 0.6}}
+      - {build: riven_wisp, stat_scale: {hp: 0.35, mag: 0.35}}
     music: court_battle
     retry: true
     rewards: {xp: 15}

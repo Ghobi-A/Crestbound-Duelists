@@ -8,7 +8,11 @@ alignment and keying.
 * Authored NPCs -> game/assets/overworld/<name>.png, the 4x4 magenta-keyed
   layout build_overworld_metadata.py reads: rows down, up, east, west;
   columns idle, left contact, idle, right contact (front and back rows
-  repeat the idle pose: NPCs only ever stand).
+  repeat the idle pose: NPCs only ever stand). A character without side
+  walks stands in every column.
+* People who walk beside the player (Kai, Almyra, Hale, Liora) instead bring
+  full rows: row_<down|up|east|west>_<n>.png, four frames each, used as they
+  are.
 * Route trainers -> game/assets/route01/<name>_overworld.png, a 1x4 alpha
   strip (down, up, east, west), with characters.json frame size and foot
   anchor updated to match.
@@ -32,6 +36,7 @@ CHARACTERS = ROOT / "game/assets/rework/characters.json"
 TRAINERS = {"rowan": "route01_rowan", "squire": "route01_squire", "challenger": "route01_challenger"}
 FOOT_MARGIN = 12
 MAGENTA = (255, 0, 255)
+FACINGS = ("down", "up", "east", "west")
 
 
 def _load(path: Path) -> np.ndarray:
@@ -91,9 +96,23 @@ def match_facings(rot: dict, walks: dict | None = None) -> tuple[dict, dict]:
     return rot, walks
 
 
+def _rows(folder: Path) -> dict:
+    """Four walking frames per facing. Each row is scaled as one to the
+    front view's standing height, so the stride keeps its own rise and fall."""
+    rows = {facing: [_load(folder / f"row_{facing}_{i}.png") for i in range(4)] for facing in FACINGS}
+    target = body_extent(rows["down"][0])
+    return {facing: [_rescale(frame, target / body_extent(frames[0])) for frame in frames]
+            for facing, frames in rows.items()}
+
+
 def _frames(name: str) -> dict:
     folder = SOURCES / name
+    if (folder / "row_down_0.png").exists():
+        return _rows(folder)
     rot = {facing: _load(folder / f"rot_{facing}.png") for facing in ("south", "north", "east", "west")}
+    if not (folder / "walk_east_0.png").exists():
+        rot, _ = match_facings(rot)
+        return {row: [rot[facing]] * 4 for row, facing in zip(FACINGS, ("south", "north", "east", "west"))}
     walks = {side: [_load(folder / f"walk_{side}_{i}.png") for i in range(4)] for side in ("east", "west")}
     rot, walks = match_facings(rot, walks)
     picked = {side: _contacts(rot[side], walks[side]) for side in ("east", "west")}
@@ -134,14 +153,17 @@ def _cell(frames) -> int:
     for image in frames:
         ys, xs = np.nonzero(image[:, :, 3] >= 128)
         extent = max(extent, xs.max() - xs.min() + 24, ys.max() - ys.min() + FOOT_MARGIN + 24)
-    return int(max(256, np.ceil(extent / 8) * 8))
+    cell = int(np.ceil(extent / 8) * 8)
+    # The first renders share one 256 px cell; figures drawn smaller get a cell
+    # that fits, so every body fills its frame the way Kai's does.
+    return 256 if 232 < cell < 256 else cell
 
 
 def build_authored(name: str) -> None:
     frames = _frames(name)
     cell = _cell([f for row in frames.values() for f in row])
     sheet = np.zeros((cell * 4, cell * 4, 4), np.uint8)
-    for row, facing in enumerate(("down", "up", "east", "west")):
+    for row, facing in enumerate(FACINGS):
         for column, image in enumerate(frames[facing]):
             sheet[row * cell:(row + 1) * cell, column * cell:(column + 1) * cell] = _place(cell, image)
     # Hard alpha onto the magenta key the authored sheets and shader use.

@@ -22,6 +22,7 @@ ALIASES = {
     "ferris": ["townsfolk/torch_bearer", "torch_bearer", "ferris"],
     # Hale walks the map on Kai's proportions; his battle figure stays separate.
     "hale": ["hale"],
+    # Civara and Chapter Two: everyone else answers to their own name.
 }
 MAX_ROW_GAP = 4  # empty rows that separate a spark from the body
 

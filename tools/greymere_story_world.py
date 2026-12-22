@@ -176,7 +176,7 @@ def _add_side_quests(locations):
         prop("eidros_stone", 31, 8),   # the waystone at the north lane
         prop("eidros_stone", 6, 31),   # the offering stone by the pond
     ]
-    town["npcs"].append(_story_npc("Tamsin", "townsfolk/farmhand_capped", "fountain_tamsin", 24, 25, (-1, 0),
+    town["npcs"].append(_story_npc("Tamsin", "tamsin", "fountain_tamsin", 24, 25, (-1, 0),
                                    ["stage>=village"]))
     town["interactions"] += [
         {"tile": [31, 8], "verb": "Read", "kind": "lore", "lore": "shard_waystone", "show_if": STORY,

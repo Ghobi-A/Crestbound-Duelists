@@ -360,7 +360,7 @@
         "sprite_key": "riven_anchor",
         "stat_scale": {
           "hp": 0.6,
-          "mag": 0.7,
+          "mag": 0.6,
           "spd": 0.6
         },
         "tags": [
@@ -396,7 +396,7 @@
         "sprite_key": "riven_wisp",
         "stat_scale": {
           "hp": 0.35,
-          "mag": 0.55
+          "mag": 0.35
         }
       }
     ],
