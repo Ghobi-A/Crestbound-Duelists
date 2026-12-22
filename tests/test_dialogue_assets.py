@@ -17,6 +17,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DIALOGUE_DIR = REPO_ROOT / "game" / "data" / "dialogue"
 PORTRAITS_DIR = REPO_ROOT / "game" / "assets" / "portraits"
+PAINTINGS_DIR = REPO_ROOT / "game/assets/ui/art/characters"  # UiArt "characters"
 EXPRESSIONS = {"neutral", "determined", "injured", "surprised", "intense"}
 
 DIALOGUE_FILES = sorted(DIALOGUE_DIR.glob("*.json"))
@@ -53,9 +54,10 @@ def _record_portrait(portrait: str) -> bool:
 
 @pytest.mark.parametrize("file_name,key,portrait", _portrait_references())
 def test_dialogue_portrait_asset_exists(file_name: str, key: str, portrait: str) -> None:
-    assert _record_portrait(portrait) or (PORTRAITS_DIR / portrait / "neutral.png").is_file(), (
+    painted = (PAINTINGS_DIR / f"{portrait}.png").is_file()   # StoryStage stands them up large
+    assert painted or _record_portrait(portrait) or (PORTRAITS_DIR / portrait / "neutral.png").is_file(), (
         f"{file_name}:{key} references portrait '{portrait}', "
-        f"but {PORTRAITS_DIR / portrait / 'neutral.png'} does not exist"
+        f"but it has no painting, no character record and no portraits/ folder"
     )
 
 

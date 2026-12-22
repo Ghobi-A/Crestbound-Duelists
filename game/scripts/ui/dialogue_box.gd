@@ -18,9 +18,10 @@ class_name DialogueBox
 ## A conversation whose first entry sets "staging": "scene" is an authored
 ## story scene: StoryStage softens the location into a backdrop and stands
 ## the speakers up large (Kai left, the others right, facing him), and the
-## panel grows into a nameplate tab over a wider serif text box. Speakers
-## without large art keep their small portrait inside the panel, and
-## incidental conversations keep the compact box.
+## panel grows into a nameplate tab over a wider serif text box. Everyday
+## talk is staged the same way as soon as its speaker has a painting.
+## Speakers without large art keep their small portrait inside the panel;
+## signs, narration and unpainted passers-by keep the compact box.
 ##
 ## Story entries may also carry (Chapter One, StoryDirector):
 ##   "show_if"  conditions (WorldCatalog.condition_met), checked when the
@@ -179,11 +180,15 @@ func play(key: String) -> void:
 		return
 	active = true
 	visible = true
-	staged = str((_entries[0] as Dictionary).get("staging", "")) == "scene"
+	var scene := str((_entries[0] as Dictionary).get("staging", "")) == "scene"
+	staged = scene or _entries.any(func(entry: Dictionary) -> bool:
+		var who := str(entry.get("portrait", ""))
+		return who != StoryStage.PLAYER and StoryStage.painted(who))
 	_layout(staged)
 	if staged:
 		_stage.begin(_entries)
-		AudioRouter.duck(true)
+		if scene:
+			AudioRouter.duck(true)
 	_show_current_line()
 
 

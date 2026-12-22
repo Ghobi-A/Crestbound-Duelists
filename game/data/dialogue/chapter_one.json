@@ -372,7 +372,7 @@
     "Someone's got to keep the lamps lit and walk the rounds. Forty years now, give or take.",
     "Quiet town, Greymere. I intend to keep it that way as long as this torch holds out."
    ],
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "show_if": [
     "stage<morning"
    ]
@@ -384,7 +384,7 @@
     "Old Greymaw's walking again. Grey wolf, older than the road. Comes down off the ridge before the frost.",
     "Eyes like lamp-glass this year. Never seen him bold like this."
    ],
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "effects": {
     "flags": [
      "ferris_rumour_heard"
@@ -401,7 +401,7 @@
    "lines": [
     "West clearing, then south through the hedge where it's torn. You'll smell him before you see him."
    ],
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "show_if": [
     "ferris_rumour_heard",
     "!greymaw_den_won",
@@ -414,7 +414,7 @@
     "You did WHAT?",
     "...Well. Keep that fang. It remembers the ridge, that one. So will you."
    ],
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "show_if": [
     "greymaw_den_won"
    ]
@@ -424,7 +424,7 @@
    "lines": [
     "Lamps are lit. Not that it helps, some nights."
    ],
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "show_if": [
     "stage>=incident",
     "!greymaw_den_won"
@@ -432,7 +432,7 @@
   },
   {
    "speaker": "Old Ferris",
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "lines": [
     "Before you go: you haven't seen a ledger, have you? Brown cover, lamp-oil stain like a map of the coast.",
     "Forty years of oil and wick in that book. I set it down by the first signpost on Route 01, just out of the south gate, and walked off without it. Behind the stone, I'd wager."
@@ -449,7 +449,7 @@
   },
   {
    "speaker": "Old Ferris",
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "lines": [
     "The ledger's by the Route 01 sign, if the road hasn't eaten it. I'd go myself, but the lamps won't light themselves."
    ],
@@ -460,7 +460,7 @@
   },
   {
    "speaker": "Old Ferris",
-   "portrait": "townsfolk/torch_bearer",
+   "portrait": "ferris",
    "lines": [
     "That's it! That's the one. Every pint of oil since the year the bell cracked.",
     "Here. That charm's kept me on my feet on the road longer than I've a right to be. Your turn."
@@ -873,7 +873,7 @@
     "Silas's told you the arch story already, hasn't he. He tells everyone the arch story.",
     "It's a good story. Doesn't mean it's the whole one."
    ],
-   "portrait": "townsfolk/elder_woman",
+   "portrait": "senna",
    "show_if": [
     "stage<morning"
    ]
@@ -884,7 +884,7 @@
     "Gell's oil! Carried by somebody who isn't Gell. That's a first.",
     "Here, for your trouble. Don't tell him I paid you more than he would."
    ],
-   "portrait": "townsfolk/elder_woman",
+   "portrait": "senna",
    "effects": {
     "flags": [
      "crates_delivered"
@@ -900,7 +900,7 @@
    "lines": [
     "Breakfast's gone, lunch isn't ready, and Ferris has been telling the wolf story again."
    ],
-   "portrait": "townsfolk/elder_woman",
+   "portrait": "senna",
    "show_if": [
     "stage>=morning",
     "!crates_picked"
@@ -911,7 +911,7 @@
    "lines": [
     "Lamps are full, thanks to you. Ferris says I'm wasting oil. Ferris can sit in the dark."
    ],
-   "portrait": "townsfolk/elder_woman",
+   "portrait": "senna",
    "show_if": [
     "crates_delivered"
    ]
@@ -2810,7 +2810,7 @@
  "stranger_talk": [
   {
    "speaker": "Hooded Stranger",
-   "portrait": "townsfolk/hooded_stranger",
+   "portrait": "stranger",
    "lines": [
     "..."
    ],
@@ -2820,7 +2820,7 @@
   },
   {
    "speaker": "Hooded Stranger",
-   "portrait": "townsfolk/hooded_stranger",
+   "portrait": "stranger",
    "lines": [
     "You went beneath the hill, didn't you?"
    ],
@@ -2831,7 +2831,7 @@
   },
   {
    "speaker": "Hooded Stranger",
-   "portrait": "townsfolk/hooded_stranger",
+   "portrait": "stranger",
    "lines": [
     "Take the south road out of Greymere. Past the pond, follow the hedge west, then down into the old wolf’s clearing. The unmarked grave is just north of the ruined camp.",
     "Said the earth wouldn't keep him."
@@ -2843,7 +2843,7 @@
   },
   {
    "speaker": "Hooded Stranger",
-   "portrait": "townsfolk/hooded_stranger",
+   "portrait": "stranger",
    "lines": [
     "I thought it was just a story. Until last night.",
     "If you find the grave... leave it alone."
@@ -2860,7 +2860,7 @@
   },
   {
    "speaker": "Hooded Stranger",
-   "portrait": "townsfolk/hooded_stranger",
+   "portrait": "stranger",
    "lines": [
     "Strange. For the first time in years, the hill feels quiet."
    ],

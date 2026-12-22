@@ -93,6 +93,13 @@ const SCENE_PATHS := {
 # Chapter One in its real story state: the place, the stage and flags that
 # put the right people there, and where Kai stands (arrival scenes play).
 const STORY_SHOTS := {
+	"talk_lena": {"location": "lena_house", "tile": [6, 11], "facing": [0, -1], "stage": "village", "dialogue": "lena_talk"},
+	"talk_silas": {"location": "silas_study", "tile": [10, 10], "facing": [0, -1], "stage": "village", "dialogue": "silas_talk"},
+	"talk_gell": {"location": "gell_shop", "tile": [11, 7], "facing": [0, -1], "stage": "village", "dialogue": "gell_talk"},
+	"talk_senna": {"location": "inn", "tile": [12, 5], "facing": [0, -1], "stage": "village", "dialogue": "senna_talk"},
+	"talk_ferris": {"location": "greymere", "tile": [14, 28], "facing": [0, -1], "stage": "village", "dialogue": "ferris_talk"},
+	"talk_stranger": {"location": "greymere", "tile": [6, 28], "facing": [0, -1], "stage": "village", "dialogue": "stranger_talk"},
+	"talk_assessor": {"location": "civara_hall", "tile": [7, 6], "facing": [-1, 0], "stage": "aftermath", "dialogue": "assessor_hall"},
 	"story_kai_house": {"location": "kai_house", "spawn": "bed"},
 	"story_spar": {"location": "greymere", "tile": [15, 21], "facing": [0, -1], "dialogue": "joey_talk"},
 	"story_cordon": {"location": "greymere", "tile": [17, 11], "facing": [0, -1], "stage": "cordon", "flags": ["almyra_arrived", "cordon_up", "seen_almyra_arrives"], "dialogue": "danfor_cordon"},

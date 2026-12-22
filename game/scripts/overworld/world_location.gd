@@ -411,7 +411,7 @@ func _try_interact() -> void:
 		if _trainers.has(target):
 			var trainer: Dictionary = _trainers[target]
 			if GameState.has_flag(str(trainer.id) + "_defeated"):
-				_show_text(str(trainer.after), str(trainer.name))
+				_show_text(str(trainer.after), str(trainer.name), str(trainer.get("sprite_key", "")))
 			else: _engage_trainer(trainer, false)
 		elif location_id == "gell_shop" and _npc_tiles[target].npc_name == "Gell" \
 				and (GameState.story_stage == "legacy" or GameState.has_flag("talked_gell_story")):
@@ -576,9 +576,12 @@ func _on_player_stepped(tile: Vector2i) -> void:
 func encounters_allowed() -> bool:
 	return not (_dialogue.active or _menu_open or (_trade.active or _minigame.active) or _engagement_busy or SceneTransition._busy or not GameState.world_battle.is_empty())
 
-func _show_text(text: String, speaker: String = "") -> void:
+func _show_text(text: String, speaker: String = "", sprite_key: String = "") -> void:
 	var event_key := "world_event"
-	_dialogue._dialogue_data[event_key] = [{"speaker": speaker, "lines": [text]}]
+	var entry := {"speaker": speaker, "lines": [text]}
+	if StoryStage.painted(sprite_key):
+		entry["portrait"] = sprite_key
+	_dialogue._dialogue_data[event_key] = [entry]
 	_play_dialogue(event_key)
 
 func _engage_trainer(trainer: Dictionary, alerted: bool) -> void:
@@ -598,7 +601,7 @@ func _engage_trainer(trainer: Dictionary, alerted: bool) -> void:
 		await get_tree().create_timer(0.45).timeout
 		if not is_inside_tree(): return
 		marker.queue_free()
-	_show_text(str(trainer.intro), str(trainer.name))
+	_show_text(str(trainer.intro), str(trainer.name), str(trainer.get("sprite_key", "")))
 
 func _location_started() -> void:
 	pass

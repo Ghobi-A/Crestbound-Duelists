@@ -66,12 +66,20 @@ static func resolve(portrait_key: String) -> String:
 	return player_key() if portrait_key == PLAYER else portrait_key
 
 
+static func painted(portrait_key: String) -> bool:
+	## Whether a speaker has a detailed painting (UiArt "characters").
+	var key := resolve(portrait_key)
+	return UiArt.picture("characters", str(CharacterPresentation.record_for(key).get("canonical_id", key))) != null
+
+
 static func figure_record(portrait_key: String) -> Dictionary:
-	## The manifest record whose battle sheet can stand in a story scene, or
-	## {} when the speaker has no large art (townsfolk keep their portrait).
-	var record := CharacterPresentation.record_for(resolve(portrait_key))
-	if UiArt.picture("characters", str(record.get("canonical_id", ""))) != null:
-		return record
+	## Who can stand in a conversation: anyone painted, or with a battle
+	## sheet. {} when the speaker has no large art (they keep their portrait).
+	var key := resolve(portrait_key)
+	var record := CharacterPresentation.record_for(key)
+	if painted(portrait_key):
+		# Townsfolk are painted without ever fighting, so without a record.
+		return record if not record.is_empty() else {"canonical_id": key}
 	var path := str(record.get("battle_sheet", ""))
 	if path == "" or not ResourceLoader.exists(path) or VisualAsset.sidecar_for(path).is_empty():
 		return {}
@@ -109,7 +117,7 @@ func begin(entries: Array) -> void:
 		_add_figure(player, 59.0 if ensemble else PLAYER_X, false, height, ensemble)
 	var slots: Array = RIGHT_SLOTS.get(cast.size(), [])
 	for i in cast.size():
-		_add_figure(CharacterPresentation.record_for(cast[i]), float(slots[i]), true, height, ensemble)
+		_add_figure(figure_record(cast[i]), float(slots[i]), true, height, ensemble)
 	var material := _backdrop.material as ShaderMaterial
 	material.set_shader_parameter("fade", 0.0)
 	create_tween().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v), 0.0, 1.0, 0.25)

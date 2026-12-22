@@ -22,24 +22,44 @@ from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "game/assets/ui/art/characters"
-SHEET = ROOT / "docs/visual_refs/story_cast_sheet.png"
+PARTY = ROOT / "docs/visual_refs/story_cast_sheet.png"
+TOWN = ROOT / "docs/visual_refs/story_townsfolk_sheet.png"
+HEIGHT = 350         # about what a conversation shows at 1280x720
 
-NEAR = 11            # this close to the backdrop's colour may be backdrop
+NEAR = 14            # this close to the backdrop's colour may be backdrop
 GAP = 120            # an enclosed area this large and this flat is a gap
 FLAT = 6.0           # between arm and body, not dark cloth
 SCRAP = 14           # smaller loose specks are dropped
 
-# id: (search box, bottom edge of the painting)
+# sheet: {id: (search box, bottom edge of the painting)}
 FIGURES = {
-    "almyra": ((8, 0, 440, 368), 364),
-    "kai_assassin": ((440, 0, 780, 368), 364),
-    "kai_guardian": ((900, 0, 1260, 368), 364),
-    "kai_mage": ((8, 366, 440, 720), 715),
-    "kai_neutral": ((470, 366, 880, 720), 715),
-    "kai_sorcerer": ((890, 366, 1440, 720), 715),
-    "kai_unbonded": ((40, 722, 220, 1078), 1074),
-    "kai_warrior": ((225, 722, 660, 1078), 1074),
-    "liora": ((810, 720, 1250, 1078), 1074),
+    PARTY: {
+        "almyra": ((8, 0, 440, 368), 364),
+        "kai_assassin": ((440, 0, 780, 368), 364),
+        "kai_guardian": ((900, 0, 1260, 368), 364),
+        "kai_mage": ((8, 366, 440, 720), 715),
+        "kai_neutral": ((470, 366, 880, 720), 715),
+        "kai_sorcerer": ((890, 366, 1440, 720), 715),
+        "kai_unbonded": ((40, 722, 220, 1078), 1074),
+        "kai_warrior": ((225, 722, 660, 1078), 1074),
+        "liora": ((810, 720, 1250, 1078), 1074),
+    },
+    # Drawn head to foot: cut at mid-thigh here.
+    TOWN: {
+        "hale": ((66, 2, 318, 340), 222),
+        "danfor": ((324, 2, 585, 340), 222),
+        "joey": ((625, 2, 822, 340), 222),
+        "lena": ((905, 6, 1085, 340), 224),
+        "silas": ((1150, 4, 1390, 340), 226),
+        "gell": ((66, 378, 280, 754), 618),
+        "assessor": ((288, 378, 588, 754), 618),
+        "route01_rowan": ((552, 378, 840, 754), 618),
+        "route01_squire": ((878, 378, 1124, 754), 618),
+        "route01_challenger": ((1120, 378, 1422, 754), 618),
+        "senna": ((14, 800, 156, 1038), 966),
+        "stranger": ((438, 800, 566, 1038), 958),
+        "ferris": ((704, 800, 866, 1038), 962),
+    },
 }
 
 
@@ -65,7 +85,7 @@ def cut(sheet: np.ndarray, box: tuple, bottom: int) -> Image.Image:
     label, count = ndimage.label(solid, structure=np.ones((3, 3)))
     sizes = np.bincount(label.ravel(), minlength=count + 1)
     keep = sizes > SCRAP
-    keep[label[0]] = False
+    keep[np.unique(np.concatenate([label[0], label[:, 0], label[:, -1]]))] = False
     keep[int(np.argmax(np.where(np.arange(count + 1) > 0, sizes, 0)))] = True
     keep[0] = False
     body = keep[label]
@@ -78,20 +98,24 @@ def cut(sheet: np.ndarray, box: tuple, bottom: int) -> Image.Image:
     # The head: the widest thing just under the highest hair of the body.
     main = label == int(np.argmax(np.where(np.arange(count + 1) > 0, sizes, 0)))
     crown = int(np.nonzero(main.any(axis=1))[0][0])
-    head = int(np.median(np.nonzero(main[crown: crown + 45])[1]))
+    head = int(np.median(np.nonzero(main[crown: crown + 30])[1]))
     out = out[crown:]
     spare = out.shape[1] - 2 * head
     out = np.pad(out, ((0, 0), (max(0, spare), max(0, -spare)), (0, 0)))
-    return Image.fromarray(out)
+    image = Image.fromarray(out)
+    if image.height < HEIGHT * 0.9:
+        image = image.resize((round(image.width * HEIGHT / image.height), HEIGHT), Image.LANCZOS)
+    return image
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    sheet = np.asarray(Image.open(SHEET).convert("RGB")).astype(np.float32)
-    for name, (box, bottom) in FIGURES.items():
-        image = cut(sheet, box, bottom)
-        image.save(OUT / f"{name}.png", optimize=True)
-        print(name, image.size)
+    for source, figures in FIGURES.items():
+        sheet = np.asarray(Image.open(source).convert("RGB")).astype(np.float32)
+        for name, (box, bottom) in figures.items():
+            image = cut(sheet, box, bottom)
+            image.save(OUT / f"{name}.png", optimize=True)
+            print(name, image.size)
 
 
 if __name__ == "__main__":
