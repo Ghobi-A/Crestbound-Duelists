@@ -23,7 +23,7 @@ const ART_SCALE := 0.25         # sheets are packed at 4x their canvas size
 const BASIN_SCALE := 0.36       # spring_basin.png fitted to the panel
 const BASIN_WATER := Rect2(222, 57, 425, 37)   # the basin's open water, in sheet pixels
 const GROUND := preload("res://assets/environment/painted/grass.png")
-const GROUND_SIZE := 64.0       # logical px one painted tile covers
+const GROUND_SIZE := 128.0      # logical px one painted tile covers
 const WORLD_TILE := 16.0        # an overworld tile; Kai is drawn at the arena's tile scale
 
 var active := false

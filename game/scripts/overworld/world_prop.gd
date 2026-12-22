@@ -27,6 +27,8 @@ static func create(item: Dictionary) -> WorldProp:
 	# Variants reuse another building's art until authored art exists: they
 	# may be mirrored and re-roofed (see environment.json "placeholder").
 	sprite.flip_h = bool(data.get("flip_h", false))
+	if data.has("tint"):
+		sprite.modulate = Color(str(data.tint))
 	if data.has("roof"):
 		var roof := ShaderMaterial.new()
 		roof.shader = ROOF_SHADER
@@ -36,9 +38,12 @@ static func create(item: Dictionary) -> WorldProp:
 	if item.asset == "bridge": sprite.z_index = -9
 	if item.get("disturbed_soil", false):
 		var soil := Sprite2D.new()
-		soil.texture = preload("res://assets/environment/painted/dirt.png")
 		soil.material = ShaderMaterial.new()
 		soil.material.shader = preload("res://scripts/overworld/soil_edge.gdshader")
+		# A small patch at the ground's own scale; the shader rounds it off.
+		soil.texture = AtlasTexture.new()
+		soil.texture.atlas = preload("res://assets/environment/painted/dirt.png")
+		soil.texture.region = Rect2(0, 0, 171, 101)
 		soil.scale = Vector2(32.0, 19.0) / soil.texture.get_size() / factor
 		soil.position.y = 2.0 / factor
 		soil.show_behind_parent = true

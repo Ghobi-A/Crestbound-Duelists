@@ -28,7 +28,7 @@ def civic_interior(location_id, title, return_spawn, props, npcs, interactions):
         "music_id": "civara",
         "ambience_id": "interior",
         "painted_interior": {"style": "candlelit"},
-        "props": props,
+        "props": [item if item["asset"] == "interior_plant" else dict(item, align_to_footprint=True) for item in props],
         "npcs": npcs,
         "spawn_points": {"entrance": spawn(10, 10, (0, -1))},
         "doors": [exit_door],
@@ -118,7 +118,7 @@ def add_civara(locations):
         "music_id": "civara",
         "ambience_id": "interior",
         "painted_interior": {"style": "classification"},
-        "props": [prop("counter", 10, 5), prop("books", 4, 5), prop("books", 17, 5), prop("table", 15, 9), prop("desk", 5, 9)],
+        "props": [prop("desk", 10, 5), prop("books", 4, 4), prop("books", 17, 4), prop("table", 15, 9), prop("desk", 5, 9)],
         "npcs": [
             npc("Liora Sen", "mira", "liora_hall", 15, 7, (-1, 0)),
             dict(npc("Assessor", "assessor", "assessor_hall", 6, 6, (1, 0)), show_if=["!civara_assessment_won"]),
@@ -131,7 +131,7 @@ def add_civara(locations):
         "interactions": [
             {"tile": [5, 9], "verb": "Rest", "kind": "recovery", "spawn": "entrance",
              "text": "A bench for registrants. You sit. Nobody tells you to stand."},
-            {"tile": [17, 5], "verb": "Read",
+            {"tile": [17, 4], "verb": "Read",
              "text": "Six resonance patterns, six columns in a ledger. In every row but one, a single column is ticked."},
         ],
         "lights": [{"tile": [5, 4], "color": "warm"}, {"tile": [15, 8], "color": "warm"}],
@@ -151,8 +151,8 @@ def add_civara(locations):
 
     locations["civara_registry"] = civic_interior(
         "civara_registry", "PUBLIC REGISTRY", "registry_return",
-        [prop("counter", 10, 5), prop("books", 5, 5), prop("books", 16, 5),
-         prop("desk", 5, 9), prop("table", 15, 9)],
+        [prop("books", 4, 4), prop("books", 14, 4), prop("books", 17, 4), prop("interior_plant", 6, 3), prop("desk", 10, 5), prop("desk", 5, 9),
+         prop("table", 15, 9), prop("interior_plant", 3, 11), prop("interior_plant", 18, 11)],
         [npc("Registry Clerk", "townsfolk/elder_woman", "civara_registry_clerk", 10, 7),
          npc("Waiting Courier", "townsfolk/farmhand_capped", "civara_registry_courier", 15, 7, (-1, 0))],
         [{"tile": [5, 9], "verb": "Read",
@@ -160,8 +160,8 @@ def add_civara(locations):
     )
     locations["civara_provisioner"] = civic_interior(
         "civara_provisioner", "PROVISIONER", "provisioner_return",
-        [prop("counter", 10, 5), prop("crates", 5, 5), prop("jars", 16, 5),
-         prop("table", 15, 9)],
+        [prop("crates", 4, 4), prop("crates", 7, 4), prop("counter", 10, 5), prop("jars", 14, 4), prop("jars", 17, 4), prop("table", 15, 9),
+         prop("chest", 4, 8), prop("crates", 4, 11), prop("interior_plant", 18, 11)],
         [npc("Provisioner", "townsfolk/herbalist_woman", "civara_provisioner_keeper", 10, 7),
          npc("Visiting Duelist", "townsfolk/guard_sword", "civara_provisioner_duelist", 15, 7, (-1, 0))],
         [{"tile": [12, 5], "verb": "Browse", "kind": "shop", "shop_title": "CIVARA PROVISIONER"},

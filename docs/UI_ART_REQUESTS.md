@@ -10,36 +10,31 @@ frame, no drop shadow.
 ## 1. People in conversations: done for Chapter One
 
 Conversations and the Party page use detailed paintings; battles keep the
-sprites. All 24 figures are in: Kai (seven outfits), Almyra, Liora, Hale,
-Danfor, Joey, Lena, Silas, Gell, the Assessor, the three Route duelists,
-Senna, Tamsin, Orrin, the Hooded Stranger and Ferris. They are cut from three
-sheets in `docs/visual_refs/` by `tools/build_story_figures.py`.
+sprites. All 25 figures are in, cut from the sheets in `docs/visual_refs/` by
+`tools/build_story_figures.py`. Kai, Joey, Lena, Tamsin and the Clerk come from
+the newest one, `story_standard_sheet.png`, which is the style to match.
 
-**For new speakers** (Civara's Clerk, Registry Clerk, Provisioner, Stall
-Keeper, Waiting Courier and Visiting Duelist are the next ones), attach
-`docs/visual_refs/story_cast_sheet.png` and paste:
+**For new speakers** (Civara's Registry Clerk, Provisioner, Stall Keeper,
+Waiting Courier and Visiting Duelist are next), attach
+`docs/visual_refs/story_standard_sheet.png` and paste:
 
-> Draw these people as one new sheet, in exactly the style, line weight and
-> lighting of the attached image. [WHO THEY ARE.] Calm conversation poses,
-> weapons put away, body to the front and face turned slightly to the right. Show each one from the
-> top of the hair to mid-thigh, cut off flat, so the figures are large. Flat
-> dark navy background, one single colour, no glow. Wide empty space between
-> the figures. No text, no frames.
+> Draw these people as one new sheet, in exactly the style, line weight,
+> colours and warm edge light of the attached image. [WHO THEY ARE.] Calm
+> conversation poses, weapons put away, body to the front and face turned
+> slightly to the right. Full figure, head to boots. Flat dark navy
+> background, one single colour, no glow. Wide empty space between the
+> figures. No text, no frames.
 
-The Clerk matters most: an older woman, white hair in a bun, brown waistcoat
-over a white blouse, the official who reads Kai's class. She is the only
-person left in a story scene with a pixel thumbnail.
+**Walking sprites (PixelLab): Tamsin and the Clerk.** The town still shows
+Gell in Tamsin's place, and Senna in the Clerk's.
 
-**Tamsin's walking sprite (PixelLab).** The town still shows Gell in her
-place. Upload `docs/visual_refs/tamsin_reference.png` as the reference.
-
-- One 1024x1024 PNG, transparent, 4 columns by 4 rows of 256x256 cells.
+- One 1024x1024 PNG each, transparent, 4 columns by 4 rows of 256x256 cells.
 - Rows: facing down, up, east, west. Each row: standing, step, standing, other step.
 - Body 210 px tall, feet at x 128, y 245 in every cell.
-- Look: long wavy auburn hair with a gold flower, cream puff-sleeve blouse,
-  burgundy laced bodice, brown belt and pouch, dark green skirt with gold trim
-  over a cream underskirt, brown boots.
-- Save as `game/assets/overworld/tamsin.png`.
+- Tamsin: `docs/visual_refs/tamsin_reference.png`, saved as
+  `game/assets/overworld/tamsin.png`.
+- Clerk: front, side and back views are on `docs/visual_refs/clerk_sheet.png`,
+  saved as `game/assets/overworld/clerk.png`.
 
 ## 2. ChatGPT: new Hollow Court battle background
 
@@ -106,6 +101,20 @@ These need frames that match the 256x224 battle sprites. Sources live in
 4. `riven_wisp` attack and defeat (loses its colour, never dissolves)
 5. `almyra` attack and `danfor` attack and defeat (the shield changes shape)
 6. `kai_neutral` attack (hardly a swing); a victory pose for the party
+
+## 6. PixelLab: furniture and places
+
+The homes are laid out as homes now, but they share nine pieces of furniture.
+Same style, light and view as `game/assets/environment/furniture.png`,
+transparent, 418x418 per piece:
+
+1. A kitchen range with a pot, a washstand, a wardrobe, a low dresser
+2. A single chair and a bench; a reading chair for Silas
+3. A sofa or settle for the inn, and a narrow staircase going up
+4. A clerk's front desk with ledgers and a bell, for the Registry and the Hall
+
+Places: a tall Civara facade for behind the forecourt, and for the Hollow Court
+a stone basin (it borrows the town fountain), a broken statue and fallen stone.
 
 The Awakened animations and astral loot have their own workflow and are not
 listed here.

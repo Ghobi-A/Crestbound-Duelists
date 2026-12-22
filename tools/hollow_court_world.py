@@ -43,14 +43,16 @@ def _exit(tiles, direction, location, spawn_id, verb):
     }
 
 
-def _riven(name, key, encounter, x, y, facing, sight=3, show_if=()):
+def _riven(name, key, encounter, x, y, facing, sight=3, show_if=(),
+           intro="The light knots itself into something that turns toward you.",
+           after="Only cold air where it was."):
     return dict(
         npc(name, key, "", x, y, facing),
         id=encounter,
         encounter=encounter,
         sight=sight,
-        intro="The light knots itself into something that turns toward you.",
-        after="Only cold air where it was.",
+        intro=intro,
+        after=after,
         show_if=[f"!{encounter}_defeated", *show_if],
     )
 
@@ -95,7 +97,9 @@ def add_court(locations):
                 {"tile": [26, 12], "color": "violet"}],
         npcs=[
             _riven("Riven Wisp", "riven_wisp", "court_stair_wisp", 10, 9, (0, 1)),
-            _riven("Riven Wisps", "riven_wisp", "court_stair_pair", 23, 11, (-1, 0)),
+            _riven("Riven Wisps", "riven_wisp", "court_stair_pair", 23, 11, (-1, 0),
+                   intro="Two lights drift apart until you are standing between them.",
+                   after="The dark closes over the place they were."),
         ],
         spawn_points={
             "entrance": spawn(4, 4, (0, 1)),
@@ -140,8 +144,10 @@ def add_court(locations):
                 {"tile": [28, 12], "color": "gold"}],
         npcs=[
             dict(npc("Warden Almyra", "elara", "", 25, 5, (-1, 0)), show_if=["!court_gallery_husk_won"]),
-            _riven("Riven Husk", "riven_husk", "court_gallery_pair", 27, 12, (-1, 0),
-                   show_if=["court_gallery_husk_won"]),
+            _riven("Riven Husk", "riven_husk", "court_gallery_pair", 25, 12, (-1, 0),
+                   show_if=["court_gallery_husk_won"],
+                   intro="The statue finds its feet. The light off the water climbs it like ivy.",
+                   after="Broken stone, and the water going still."),
         ],
         spawn_points={
             "entrance": spawn(3, 4, (1, 0)),
@@ -168,6 +174,8 @@ def add_court(locations):
              "show_if": ["!court_gallery_husk_won"]},
             {"id": "gallery_almyra_freed", "dialogue": "gallery_almyra_freed",
              "show_if": ["court_gallery_husk_won"]},
+            # Almyra patches the party up before the fight for Joey.
+            {"id": "gallery_almyra_rest", "dialogue": "gallery_almyra_rest", "show_if": ["court_gallery_pair_won"]},
         ],
     )
 

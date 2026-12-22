@@ -14,15 +14,16 @@ const WALL_ROWS := 2
 const WIDTHS := {"window": 20.0, "banner": 11.0, "sconce": 9.0,
 	"court_pillar": 30.0, "court_brazier": 9.0, "court_rubble": 18.0, "court_rubble_b": 18.0, "court_stair": 40.0}
 
+## Rugs per room: [centre in tiles, width in tiles, texture].
 const RUGS := {
-	"kai_house": [Vector2(0.51, 0.48), 0.41, Color("9fb2e3")],
-	"lena_house": [Vector2(0.31, 0.56), 0.28, Color("d5ad9d")],
-	"joey_home": [Vector2(0.51, 0.60), 0.32, Color("ceb58b")],
-	"inn": [Vector2(0.49, 0.55), 0.48, Color("d2888c")],
-	"gell_shop": [Vector2(0.42, 0.34), 0.30, Color("b6c599")],
-	"silas_study": [Vector2(0.40, 0.48), 0.37, Color("a898c6")],
-	"civara_registry": [Vector2(0.50, 0.44), 0.38, Color("a4cbd8")],
-	"civara_provisioner": [Vector2(0.50, 0.37), 0.24, Color("d1b79d")],
+	"kai_house": [[Vector2(7.5, 8.2), 5.0, "rug"], [Vector2(13.7, 7.0), 2.5, "rug"]],
+	"lena_house": [[Vector2(9.5, 8.2), 5.0, "rug_green"], [Vector2(15.4, 7.0), 2.7, "rug_green"]],
+	"joey_home": [[Vector2(8.5, 8.2), 5.0, "rug_red"], [Vector2(15.4, 7.0), 2.7, "rug_red"]],
+	"inn": [[Vector2(6.5, 7.6), 8.2, "rug_red"]],
+	"gell_shop": [[Vector2(9.0, 8.5), 5.0, "rug_green"]],
+	"silas_study": [[Vector2(6.5, 8.4), 5.6, "rug"]],
+	"civara_registry": [[Vector2(11.0, 7.6), 6.0, "rug"]],
+	"civara_provisioner": [[Vector2(11.0, 7.6), 5.0, "rug_red"]],
 }
 var location_id := ""
 var rows: Array = []
@@ -54,6 +55,8 @@ func _ready() -> void:
 	var room := ShaderMaterial.new()
 	room.shader = ROOM
 	room.set_shader_parameter("floor_tex", load(DIRECTORY + ("wood_floor.png" if style == "candlelit" else "cobble.png")))
+	room.set_shader_parameter("floor_span", Vector2(8, 4) if style == "candlelit" else Vector2(4, 4))
+	room.set_shader_parameter("doormat", 1.0 if style == "candlelit" else 0.0)
 	room.set_shader_parameter("wall_tex", load(DIRECTORY + "stone_wall.png"))
 	room.set_shader_parameter("stone_tex", load(DIRECTORY + "cobble.png"))
 	room.set_shader_parameter("noise_tex", load(DIRECTORY + "noise.png"))
@@ -73,6 +76,7 @@ func _ready() -> void:
 		_dress_back_wall()
 		if style == "candlelit":
 			_dress_floor()
+	_ground_furniture()
 	if GraphicsSettings.lighting():
 		_build_light()
 
@@ -306,19 +310,44 @@ func _dress_court() -> void:
 
 
 func _dress_floor() -> void:
-	# The rug sits under the room's centre, below the furniture.
-	var rug_tex: Texture2D = load(DIRECTORY + "rug.png")
-	var rug := Sprite2D.new()
-	rug.texture = rug_tex
-	rug.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var layout: Array = RUGS.get(location_id, [Vector2(0.5, 0.55), 0.42, Color.WHITE])
-	var width := minf(floor_rect.size.x * float(layout[1]), 8.5) * TILE
-	rug.scale = Vector2.ONE * width / rug_tex.get_width()
-	rug.position = (Vector2(floor_rect.position) + Vector2(floor_rect.size) * Vector2(layout[0])) * TILE
-	rug.modulate = layout[2]
-	rug.z_as_relative = false
-	rug.z_index = -18
-	add_child(rug)
+	for layout: Array in RUGS.get(location_id, []):
+		var rug := Sprite2D.new()
+		rug.texture = load(DIRECTORY + str(layout[2]) + ".png")
+		rug.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		rug.scale = Vector2.ONE * float(layout[1]) * TILE / rug.texture.get_width()
+		rug.position = Vector2(layout[0]) * TILE
+		rug.z_as_relative = false
+		rug.z_index = -18
+		add_child(rug)
+
+
+func _ground_furniture() -> void:
+	## A soft pool of shade under each piece, so nothing floats on the boards.
+	var fall := Gradient.new()
+	fall.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
+	fall.colors = PackedColorArray([Color(0.03, 0.02, 0.04, 0.62), Color(0.03, 0.02, 0.04, 0.42), Color(0.03, 0.02, 0.04, 0.0)])
+	var shade := GradientTexture2D.new()
+	shade.gradient = fall
+	shade.width = 64
+	shade.height = 32
+	shade.fill = GradientTexture2D.FILL_RADIAL
+	shade.fill_from = Vector2(0.5, 0.5)
+	shade.fill_to = Vector2(1.0, 0.5)
+	for item in props:
+		if not WorldCatalog.present(item) or str(item.asset) == "partition":
+			continue
+		var footprint := WorldCatalog.footprint(item)
+		var wide := float(WorldCatalog.asset(str(item.asset)).width)
+		var pool := Sprite2D.new()
+		pool.texture = shade
+		pool.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		pool.scale = Vector2(wide * 1.16, clampf(wide * 0.36, 7.0, 17.0)) / Vector2(64, 32)
+		pool.position = Vector2(WorldCatalog.tile(item.tile) * TILE) + Vector2(8, 6)
+		if item.get("align_to_footprint", false):
+			pool.position.x = (footprint.position.x + footprint.size.x * 0.5) * TILE
+		pool.z_as_relative = false
+		pool.z_index = -17
+		add_child(pool)
 
 
 func _build_chamber_inlay() -> void:

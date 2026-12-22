@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "game/assets/ui/art/characters"
 PARTY = ROOT / "docs/visual_refs/story_cast_sheet.png"
 TOWN = ROOT / "docs/visual_refs/story_townsfolk_sheet.png"
+STANDARD = ROOT / "docs/visual_refs/story_standard_sheet.png"
 GUESTS = ROOT / "docs/visual_refs/story_guests_sheet.png"
 HEIGHT = 350         # about what a conversation shows at 1280x720
 
@@ -42,17 +43,14 @@ FIGURES = {
         "kai_mage": ((8, 366, 440, 720), 715),
         "kai_neutral": ((470, 366, 880, 720), 715),
         "kai_sorcerer": ((890, 366, 1440, 720), 715),
-        "kai_unbonded": ((40, 722, 220, 1078), 1074),
         "kai_warrior": ((225, 722, 660, 1078), 1074),
         "liora": ((810, 720, 1250, 1078), 1074),
     },
     # Drawn head to foot: cut at mid-thigh here.
     TOWN: {
         "hale": ((66, 2, 318, 340), 222),
-        "joey": ((625, 2, 822, 340), 222),
-        "lena": ((905, 6, 1085, 340), 224),
-        "silas": ((1150, 4, 1390, 340), 226),
         "gell": ((66, 378, 280, 754), 618),
+        "silas": ((1150, 4, 1390, 340), 226),
         "route01_rowan": ((552, 378, 840, 754), 618),
         "stranger": ((438, 800, 566, 1038), 958),
         "ferris": ((704, 800, 866, 1038), 962),
@@ -63,8 +61,14 @@ FIGURES = {
         "route01_squire": ((740, 2, 1000, 517), 356),
         "route01_challenger": ((1060, 2, 1390, 517), 354),
         "senna": ((55, 575, 250, 1005), 835),
-        "tamsin": ((500, 565, 700, 1005), 830),
         "orrin": ((1005, 550, 1185, 1005), 835),
+    },
+    STANDARD: {
+        "kai_unbonded": ((60, 2, 400, 660), 420),
+        "clerk": ((480, 2, 745, 660), 420),
+        "tamsin": ((800, 2, 1140, 660), 420),
+        "lena": ((1180, 2, 1505, 660), 420),
+        "joey": ((1560, 2, 1935, 660), 420),      # the sheet labels him Gell
     },
 }
 
@@ -85,12 +89,30 @@ def backdrop(away: np.ndarray, near: int) -> np.ndarray:
     return empty
 
 
-def cut(sheet: np.ndarray, box: tuple, bottom: int, near: int = NEAR) -> Image.Image:
+def navy(rgb: np.ndarray) -> np.ndarray:
+    """STANDARD's backdrop by hue: ink there is warm, only the empty sheet is
+    dark blue, so gaps in hair and under arms show even when they are small."""
+    dark = rgb.max(axis=2) < 62
+    blue = rgb[..., 2] - rgb[..., 0]
+    empty = ndimage.binary_opening(dark & (blue > 9), iterations=1)
+    label, count = ndimage.label(empty)
+    sizes = np.bincount(label.ravel(), minlength=count + 1)
+    # Shaded cloth is as dark, but blacker or uneven; the sheet is neither.
+    ids = np.arange(count + 1)
+    gap = (sizes > 100) & (ndimage.mean(rgb[..., 2], label, ids) >= 29.5)
+    gap &= ndimage.standard_deviation(rgb[..., 2], label, ids) < 6.0
+    gap[np.unique(np.concatenate([label[0], label[:, 0], label[:, -1]]))] = True
+    gap[0] = False
+    empty = gap[label]
+    return ndimage.binary_dilation(empty, iterations=2, mask=dark & (blue > 3)) | empty
+
+
+def cut(sheet: np.ndarray, box: tuple, bottom: int, near: int = NEAR, by_hue: bool = False) -> Image.Image:
     x0, y0, x1, y1 = box
     rgb = sheet[y0:y1, x0:x1].copy()
     paper = np.median(sheet[1:4].reshape(-1, 3), axis=0)
     away = np.abs(rgb - paper).max(axis=2)
-    solid = ~backdrop(away, near)
+    solid = ~(navy(rgb) if by_hue else backdrop(away, near))
     label, count = ndimage.label(solid, structure=np.ones((3, 3)))
     sizes = np.bincount(label.ravel(), minlength=count + 1)
     keep = sizes > SCRAP
@@ -112,7 +134,7 @@ def cut(sheet: np.ndarray, box: tuple, bottom: int, near: int = NEAR) -> Image.I
     spare = out.shape[1] - 2 * head
     out = np.pad(out, ((0, 0), (max(0, spare), max(0, -spare)), (0, 0)))
     image = Image.fromarray(out)
-    if image.height < HEIGHT * 0.9:
+    if not HEIGHT * 0.9 <= image.height <= HEIGHT * 1.1:
         image = image.resize((round(image.width * HEIGHT / image.height), HEIGHT), Image.LANCZOS)
     return image
 
@@ -122,7 +144,7 @@ def main() -> None:
     for source, figures in FIGURES.items():
         sheet = np.asarray(Image.open(source).convert("RGB")).astype(np.float32)
         for name, (box, bottom) in figures.items():
-            image = cut(sheet, box, bottom, HALO.get(source, NEAR))
+            image = cut(sheet, box, bottom, HALO.get(source, NEAR), source == STANDARD)
             image.save(OUT / f"{name}.png", optimize=True)
             print(name, image.size)
 

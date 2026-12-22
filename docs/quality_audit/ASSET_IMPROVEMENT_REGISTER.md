@@ -17,7 +17,9 @@ backlog.
 | A8 | Kai, Sorcerer | `…/kai_sorcerer.png` | Idle has no orb, though the attack does | Idle | PixelLab | P3 |
 | A9 | Party | `…/kai_*.png`, `almyra`, `liora` | No victory pose | One short loop each | PixelLab | P2 |
 | A10 | Hit frames | assessor, joey, danfor, kai_unbonded, the_rejected | White flash painted into the frame, on top of the engine's own | Clean hit frame | PixelLab | P3 |
-| A11 | The Clerk, then five more Civara people | `story_classification`, `talk_assessor` | Pixel thumbnail beside painted figures | Paintings; prompt in `docs/UI_ART_REQUESTS.md` | ChatGPT | P1 |
+| A11 | The Clerk's walking sprite | `townsfolk/elder_woman`, drawn as Senna | Her painting is in; the small figure is another person | Same specification as A17 | PixelLab | P1 |
+| A18 | Five more Civara people | Registry Clerk, Provisioner, Stall Keeper, Courier, Duelist | No paintings yet | Prompt in `docs/UI_ART_REQUESTS.md` | ChatGPT | P2 |
+| A19 | Furniture | `game/assets/environment/furniture.png` | Nine pieces serve every home, shop and office | List in `docs/UI_ART_REQUESTS.md` section 6 | PixelLab | P2 |
 | A17 | Tamsin's walking sprite | `townsfolk/farmhand_capped`, drawn as Gell | You redesigned her; the town still shows Gell's sprite | 4 directions, 4 frames; specification in `docs/UI_ART_REQUESTS.md` | PixelLab | P1 |
 | A12 | Hollow Court battle background | `game/assets/rework/hollow_court.png` | You asked for a new one with the same lighting | Prompt in `UI_ART_REQUESTS.md` | ChatGPT | P2 |
 | A13 | Crest stones, items | `game/assets/ui/art/crests`, `items` | Drawn in code, or enlarged icons | Prompts in `UI_ART_REQUESTS.md` | ChatGPT | P2 |
@@ -29,11 +31,7 @@ backlog.
 
 | # | Problem | Evidence | Files | Priority |
 | --- | --- | --- | --- | --- |
-| B1 | Furniture floats, rugs sit off-centre | `kai_house`, `inn`, `silas_study` | `painted_interior.gd`, `locations.json` | P2 |
-| B2 | All interiors share one layout kit | same | `locations.json` | P2 |
-| B3 | Hard rectangles of tall grass, tufts on a grid | `route_grass`, `town_square` | painted terrain shader, `locations.json` | P2 |
 | B4 | Blue trees in Greymere, green on the Route, with no reason given | `overworld`, `route_01` | `locations.json` | P3 |
-| B5 | Husk stands over the stairs and Kai | `story_court_gallery` | `locations.json` | P3 |
 | B6 | Large empty cobbles in the square | `town_square` | `locations.json` | P3 |
 
 ## C. Separate workflow: requirements only
@@ -55,5 +53,8 @@ than that need a design decision.
 
 Paintings for Kai (seven outfits), Almyra, Liora, Hale, Danfor, Joey, Lena,
 Silas, Gell, the Assessor, Rowan, the Squire, the Challenger, Senna, Tamsin,
-Orrin, the Stranger and Ferris. Idle loops cleaned of flashes and ghosted legs. Court
+Orrin, the Stranger, Ferris and the Clerk; Kai, Joey, Lena, Tamsin and the
+Clerk use your standardised sheet. Ground, floor and wall textures rebuilt
+without ghosted seams, moss only beside grass, homes laid out with kitchens and
+separate bedrooms, furniture grounded, fallen stone in the square. Idle loops cleaned of flashes and ghosted legs. Court
 tint and time of day.

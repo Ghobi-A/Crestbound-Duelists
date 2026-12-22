@@ -75,62 +75,64 @@ def compile_world():
     rooms={}
     # Interiors share the 22x14 canvas; each room sets its own wall box so
     # a cottage reads smaller than a shop. The doormat and exit stay at x=10.
+    # Laid out as homes: hearth and shelves on the back wall, a table on its
+    # rug (PaintedInterior.RUGS), and the bed behind a partition.
     full=(1,20)
     definitions=[
       dict(id="lena_house",name="LENA'S HOUSE",subtitle="Herbs, hearth and home",return_spawn="lena_return",walls=(3,16),
-           props=[prop("hearth",5,5),prop("jars",15,5),prop("workbench",5,8),prop("bed",15,8),prop("chest",16,10),prop("table",8,7)],
+           props=[prop("hearth",5,4), prop("workbench",9,4), prop("table",9,8), prop("jars",5,8), prop("partition",12,7), prop("bed",14,5),
+                  prop("bed",17,5), prop("interior_plant",15,4), prop("chest",17,9), prop("interior_plant",4,11), prop("interior_plant",17,11), prop("interior_plant",11,3)],
            npcs=[npc("Lena","townsfolk/herbalist_woman","wren_flavor",6,10)],
-           inspect={(5,8):"Dried herbs hang above clean bottles. Everything is within easy reach."},
-           lights=[(5,4),(15,8)]),
+           inspect={(9,4):"Dried herbs hang above clean bottles. Everything is within easy reach."},
+           lights=[(5,4),(9,3),(9,7),(15,6)]),
       dict(id="inn",name="GREYMERE INN",subtitle="Warmth along the road",return_spawn="inn_return",walls=full,
-           props=[prop("hearth",5,4),prop("counter",14,6),prop("jars",18,4),prop("table",5,9),prop("table",14,10),prop("crates",18,10),prop("table",8,6)],
+           props=[prop("hearth",5,4), prop("table",4,7), prop("table",8,7), prop("table",4,10), prop("table",15,10), prop("counter",14,6),
+                  prop("jars",15,3), prop("jars",18,3), prop("crates",19,11), prop("interior_plant",9,3), prop("interior_plant",2,11)],
            npcs=[npc("Goodwife Senna","townsfolk/elder_woman","senna_flavor",12,4),npc("Joey","townsfolk/farmboy","toby_flavor",7,10),npc("Old Ferris","townsfolk/torch_bearer","ferris_flavor",18,8,(-1,0))],
            inspect={(14,6):"The timber smells of smoke and spilled ale. Someone has set out fresh mugs."},
-           lights=[(5,4),(15,8)]),
+           lights=[(5,4),(14,5),(8,6),(4,9),(15,9)]),
       dict(id="silas_study",name="SILAS'S STUDY",subtitle="Old papers. Older questions.",return_spawn="silas_return",walls=full,
-           props=[prop("books",5,5),prop("books",10,5),prop("books",15,5),prop("desk",8,8),prop("bed",17,8),prop("chest",4,11),prop("jars",15,10)],
+           props=[prop("books",3,4), prop("books",6,4), prop("hearth",9,4), prop("books",12,4), prop("desk",6,8), prop("partition",14,7),
+                  prop("jars",16,4), prop("bed",19,5), prop("chest",19,7), prop("table",17,10), prop("interior_plant",2,11), prop("interior_plant",2,6),
+                  prop("interior_plant",19,11)],
            npcs=[npc("Elder Silas","townsfolk/village_elder","kassian_flavor",10,9)],
-           inspect={(8,8):"Old maps lie beneath fresh notes. Several passages have been carefully covered."},
-           lights=[(5,4),(15,8)]),
+           inspect={(6,8):"Old maps lie beneath fresh notes. Several passages have been carefully covered."},
+           lights=[(9,4),(6,7),(17,9)]),
       dict(id="gell_shop",name="GELL'S SHOP",subtitle="Goods from everywhere, says Gell",return_spawn="gell_return",walls=full,
-           props=[prop("counter",9,6),prop("books",4,5),prop("books",16,5),prop("jars",15,9),prop("crates",4,9),prop("crates",18,9),prop("chest",6,10)],
+           props=[prop("jars",4,4), prop("jars",7,3), prop("jars",12,3), prop("counter",9,6), prop("crates",4,9), prop("chest",3,7),
+                  prop("partition",14,7), prop("books",16,4), prop("crates",19,4), prop("jars",18,7), prop("crates",16,11), prop("crates",19,11),
+                  prop("interior_plant",2,11), prop("interior_plant",10,3)],
            npcs=[npc("Gell","townsfolk/farmhand_capped","pell_flavor",11,5)],
            inspect={(9,6):"Gell's ledger lies open beside a stack of Civara broadsheets he insists are recent.",
-                    (15,9):"Lamp oil, salt, needles and thread, each priced in Gell's careful hand.",
-                    (16,5):"Wares from passing merchants. Gell can say where each one was made, accurately or not."},
-           lights=[(9,4),(15,7)]),
+                    (18,7):"Lamp oil, salt, needles and thread, each priced in Gell's careful hand.",
+                    (16,4):"Wares from passing merchants. Gell can say where each one was made, accurately or not."},
+           lights=[(9,5),(4,3),(18,6)]),
       dict(id="joey_home",name="JOEY'S HOME",subtitle="Never quite tidy",return_spawn="joey_return",walls=(3,16),
-           props=[prop("hearth",6,4),prop("bed",13,5),prop("bed",15,5),prop("table",10,8),prop("chest",5,10),prop("crates",16,10),prop("jars",6,8)],
+           props=[prop("hearth",6,4), prop("jars",10,4), prop("table",8,8), prop("crates",5,11), prop("partition",12,7), prop("bed",14,5),
+                  prop("bed",17,5), prop("interior_plant",15,4), prop("chest",17,9), prop("crates",17,11)],
            npcs=[],
-           inspect={(10,8):"A deck of cards, a half-finished wager slip and three mugs nobody has washed.",
-                    (5,10):"The lid won't quite close over the things Joey swears he found.",
+           inspect={(8,8):"A deck of cards, a half-finished wager slip and three mugs nobody has washed.",
+                    (17,9):"The lid won't quite close over the things Joey swears he found.",
                     (6,4):"The fire is banked low. Joey's ma keeps a pot on it whatever the hour."},
-           lights=[(6,3),(12,7)]),
+           lights=[(6,3),(8,7),(15,6)]),
       dict(id="kai_house",name="KAI'S HOUSE",subtitle="Home",return_spawn="kai_return",walls=(4,14),
-           props=[prop("hearth",7,4),prop("bed",14,5),prop("table",10,7),prop("chest",15,9),prop("books",6,9),prop("workbench",12,10)],
+           props=[prop("hearth",6,4), prop("workbench",9,4), prop("table",7,8), prop("crates",6,11), prop("partition",11,7), prop("books",13,4),
+                  prop("bed",16,5), prop("chest",16,7), prop("interior_plant",16,11), prop("interior_plant",12,5)],
            npcs=[],
-           inspect={(14,5):"Your bed. Made this morning, mostly.",
-                    (15,9):"Work gloves, a spare shirt and the rope from yesterday's job.",
-                    (10,7):"Bread, a knife and a note in Lena's hand: EAT SOMETHING.",
-                    (12,10):"Tools for tomorrow's work, laid out the way you like them."},
-           lights=[(7,3),(12,7)])]
-    assets = json.loads((ROOT / "game/assets/environment/environment.json").read_text())["assets"]
+           inspect={(16,5):"Your bed. Made this morning, mostly.",
+                    (16,7):"Work gloves, a spare shirt and the rope from yesterday's job.",
+                    (7,8):"Bread, a knife and a note in Lena's hand: EAT SOMETHING.",
+                    (9,4):"Tools for tomorrow's work, laid out the way you like them."},
+           lights=[(6,3),(7,7),(9,3)])]
     for room in definitions:
         id=room["id"]
         left,inner=room["walls"]
         grid=[["_" for _ in range(22)] for _ in range(14)]
         rect(grid,left,1,inner,12,"#");rect(grid,left+1,3,inner-2,9,"w")
         rect(grid,10,11,2,1,":")
-        furniture = [dict(item, align_to_footprint=True) for item in room["props"]]
-        occupied = set()
-        for item in furniture:
-            x, y = item["tile"]
-            dx, dy, w, h = assets[item["asset"]]["collision"]
-            occupied.update((px, py) for px in range(x + dx, x + dx + w)
-                            for py in range(y + dy, y + dy + h))
-        for x in (left + 1, left + inner - 2):
-            if not occupied.intersection(((x, 10), (x, 11))):
-                furniture.append(prop("interior_plant", x, 11))
+        # Plants and the dividing wall stand on their own tile, not a footprint.
+        furniture = [item if item["asset"] in ("interior_plant", "partition") else dict(item, align_to_footprint=True)
+                     for item in room["props"]]
         rooms[id]=dict(id=id,name=room["name"],subtitle=room["subtitle"],scene=f"res://scenes/overworld/{id}.tscn",rows=["".join(r) for r in grid],interior=True,music_id="greymere_home",ambience_id="interior",props=furniture,npcs=room["npcs"],spawn_points={"entrance":spawn(10,10,(0,-1))},
           doors=[dict(building_id=id,tile=[x,12],destination_location="greymere",destination_scene="res://scenes/overworld/greymere.tscn",destination_spawn=room["return_spawn"],return_spawn="entrance",locked=False,locked_dialogue_id="locked_door",transition_type="fade",verb="Leave") for x in (10, 11)],
           interactions=[dict(tile=list(tile),verb="Browse" if id == "gell_shop" and tile == (9,6) else "Inspect",text=text,

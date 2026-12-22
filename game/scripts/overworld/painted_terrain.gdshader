@@ -8,13 +8,16 @@ uniform sampler2D fields : filter_linear, repeat_disable;     // R path, G water
 uniform sampler2D noise_tex : filter_linear, repeat_enable;   // tileable fBm: R broad, G medium, B fine
 uniform sampler2D grass_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D path_tex : filter_linear_mipmap, repeat_enable;
+uniform sampler2D moss_tex : filter_linear_mipmap, repeat_enable;   // the same cobbles with moss between them
 uniform sampler2D water_tex : filter_linear_mipmap, repeat_enable;
 uniform sampler2D tall_tex : filter_linear_mipmap, repeat_enable;
 uniform vec2 map_tiles = vec2(60.0, 35.0);
-uniform float texture_tiles = 2.0;      // tiles covered by one material texture
+uniform float texture_tiles = 6.0;      // tiles covered by one ground texture
+uniform float path_tiles = 6.0;         // and by the path's
 uniform float edge_warp = 0.16;         // field units of noise added at edges
 uniform float detail = 1.0;             // 0 on the Low preset: no water animation
 uniform float time_scale = 1.0;
+uniform float mossy = 0.0;              // 1 for cobbles: moss creeps in from the grass
 uniform vec3 forest_tint : source_color = vec3(0.10, 0.17, 0.09);
 
 varying vec2 tile_pos;
@@ -24,12 +27,11 @@ void vertex() {
 }
 
 vec3 sample_bombed(sampler2D tex, vec2 tiles, float variation) {
-	// Two decorrelated lookups (rotated, scaled, offset) blended by broad
-	// noise hide the material repeat without per-tile seams.
+	// Two lookups at different offsets hide the repeat. They trade places
+	// over a narrow band, so no area shows both at once as a ghost.
 	vec2 uv = tiles / texture_tiles;
-	const mat2 turn = mat2(vec2(0.799, 0.602), vec2(-0.602, 0.799));
-	vec2 uv2 = turn * (uv * 0.83) + vec2(0.37, 0.71);
-	float mix_t = smoothstep(0.35, 0.65, variation);
+	vec2 uv2 = uv + vec2(0.37, 0.61);
+	float mix_t = smoothstep(0.47, 0.53, variation);
 	return mix(texture(tex, uv).rgb, texture(tex, uv2).rgb, mix_t);
 }
 
@@ -54,19 +56,33 @@ void fragment() {
 
 	// Meadow base with a gentle broad tonal drift (sunlit / shaded patches).
 	vec3 ground = sample_bombed(grass_tex, tile_pos, n_broad.r);
+	float quiet = texture(noise_tex, tile_pos / 13.0 + vec2(0.17, 0.53)).r;
 	// Sunlit meadow: lift and warm the grass toward the reference's yellow-green.
 	ground = ground * vec3(1.22, 1.20, 0.98) + vec3(0.025, 0.03, 0.0);
 	ground *= mix(0.88, 1.12, n_broad.g);
 
 	// Tall encounter grass: denser, darker blades, still clearly grass.
-	float tall = edge(f.a, 0.5, warp * 0.6, 0.08);
-	vec3 tall_col = sample_bombed(tall_tex, tile_pos * 1.15, n_broad.g) * 0.92;
+	// Its edge wanders and breaks into clumps, never the encounter grid's line.
+	vec2 stray = (texture(noise_tex, tile_pos / 7.0 + vec2(0.63, 0.21)).rg - 0.5) * 3.4;
+	f.a = texture(fields, (tile_pos + stray) / map_tiles).a;
+	float tall = edge(f.a, 0.5, warp * 1.6, 0.10);
+	vec3 tall_col = sample_bombed(tall_tex, tile_pos, n_broad.g) * vec3(1.08, 1.05, 0.85);
+	tall_col *= mix(0.84, 1.14, quiet);
+	float skirt = edge(f.a, 0.34, warp * 1.6, 0.12) * (1.0 - tall);
+	ground = mix(ground, ground * vec3(0.74, 0.80, 0.70), skirt * 0.8);
 	ground = mix(ground, tall_col, tall);
 
 	// Path (dirt or cobbles) with a darker verge where it meets grass.
 	float path = edge(f.r, 0.5, warp, 0.035);
 	float verge = edge(f.r, 0.42, warp, 0.05) * (1.0 - path);
-	vec3 dirt = sample_bombed(path_tex, tile_pos, n_broad.b) * mix(0.92, 1.06, n_broad.r);
+	vec2 path_uv = tile_pos / path_tiles;
+	vec3 dirt = texture(path_tex, path_uv).rgb;
+	// Moss keeps to the stones beside the grass.
+	float damp = (1.0 - smoothstep(0.56, 0.86, f.r + (n_fine.r - 0.5) * 0.3)) * mossy;
+	dirt = mix(dirt, texture(moss_tex, path_uv).rgb, damp);
+	dirt *= mix(0.92, 1.06, n_broad.r);
+	// Wide paving wears unevenly: walked pale in places, damp in others.
+	dirt *= mix(0.86, 1.12, smoothstep(0.25, 0.75, texture(noise_tex, tile_pos / 29.0 + vec2(0.41, 0.09)).r));
 	ground = mix(ground, ground * vec3(0.66, 0.62, 0.48), verge * 0.7);
 	ground = mix(ground, dirt, path);
 

@@ -95,3 +95,18 @@ def test_court_passages_can_be_reached_from_every_room_spawn():
                 destination = LOCATIONS[passage["destination_location"]]
                 assert passage["destination_spawn"] in destination["spawn_points"]
                 assert (ROOT / "game" / destination["scene"].removeprefix("res://")).is_file()
+
+def test_almyra_tends_the_party_before_the_fight_for_joey():
+    gallery=LOCATIONS["court_gallery"]
+    rest=next(x for x in gallery["triggers"] if x["id"]=="gallery_almyra_rest")
+    assert "court_gallery_pair_won" in rest["show_if"]
+    lines=json.loads((ROOT/"game/data/dialogue/chapter_one.json").read_text(encoding="utf-8"))["gallery_almyra_rest"]
+    assert '"recover": true' in json.dumps(lines)
+
+def test_gallery_marker_points_at_the_husk():
+    # Moving the Husk without its marker leaves the player without guidance.
+    import re
+    husk=next(x for x in LOCATIONS["court_gallery"]["npcs"] if x.get("id")=="court_gallery_pair")
+    source=(ROOT/"game/scripts/ui/menu/quest_map.gd").read_text(encoding="utf-8")
+    marker=re.search(r'"almyra": \["court_gallery", (\d+), (\d+)\]',source)
+    assert [int(marker[1]),int(marker[2])]==husk["tile"]

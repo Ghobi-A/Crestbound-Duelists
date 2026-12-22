@@ -4,7 +4,28 @@ Every run here is an input driver playing the real game at a set skill level.
 It reads at a normal pace, walks to the marker, chooses its own moves and
 retries when it loses. **No person has playtested this build.**
 
-## Final build, eight complete attempts
+## Current build, with Almyra's healing: ten attempts, all finished
+
+| Class | Skill | Minutes | Protect Joey losses | Anchor losses | Other losses |
+| --- | --- | --- | --- | --- | --- |
+| Warrior | steady | 30.5 | 0 | 5 | Gallery pair 2 |
+| Guardian | steady | 29.4 | 0 | 1 | Gallery pair 1 |
+| Mage | steady | 26.4 | 0 | 1 | Assessment 2 |
+| Neutral | steady | 25.6 | 0 | 1 | |
+| Sorcerer | steady | 30.4 | 0 | 8 | Assessment 2 |
+| Assassin | steady | 28.7 | 1 | 3 | Assessment 1 |
+| Warrior | novice | 28.7 | 0 | 4 | Stair pair 4 |
+| Neutral | novice | 29.9 | 0 | 6 | Stair pair 4 |
+| Sorcerer | novice | 30.9 | 1 | 5 | Rowan 1, stair pair 1, assessment 2 |
+| Assassin | novice | 32.7 | 0 | 4 | Stair pair 3, Choir 1 |
+
+*Protect Joey* is won first time in 8 of 10 runs; before the healing it was 0
+of 8. The Anchor is still lost at least once in all ten. In the steady runs Kai
+came out of Joey's fight with 29 to 53 of 102 HP and no potions, and the Anchor
+follows at once. The driver then walks back to the stair shrine, rests, and
+wins or gets close.
+
+## Before the healing, eight attempts
 
 | Class | Skill | Side quests | Minutes | Level | Protect Joey losses | Anchor losses | Other losses |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -20,8 +41,6 @@ retries when it loses. **No person has playtested this build.**
 The driver gives up after 12 losses to one fight. In the last run it had
 rested in between and still lost with the Anchor nearly broken, using novice
 play. A person could get past it. Many would put the game down first.
-
-Conversation art changed after these runs; the rules of play did not.
 
 ## Baseline for comparison
 

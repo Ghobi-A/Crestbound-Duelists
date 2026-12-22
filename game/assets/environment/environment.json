@@ -737,6 +737,47 @@
         1
       ],
       "nearest": true
+    },
+    "rubble": {
+      "sheet": "res://assets/environment/painted/court_rubble.png",
+      "region": [
+        0,
+        0,
+        94,
+        54
+      ],
+      "anchor": [
+        47,
+        46
+      ],
+      "width": 26,
+      "collision": [
+        -1,
+        0,
+        2,
+        1
+      ],
+      "tint": "c2a48c"
+    },
+    "partition": {
+      "sheet": "res://assets/environment/painted/partition.png",
+      "region": [
+        0,
+        0,
+        66,
+        448
+      ],
+      "anchor": [
+        20,
+        416
+      ],
+      "width": 16.5,
+      "collision": [
+        0,
+        -4,
+        1,
+        5
+      ]
     }
   }
 }

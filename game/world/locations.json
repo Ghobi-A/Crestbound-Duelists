@@ -526,6 +526,56 @@
           ]
         },
         {
+          "asset": "rubble",
+          "tile": [
+            8,
+            13
+          ],
+          "show_if": [
+            "stage>=aftermath"
+          ]
+        },
+        {
+          "asset": "rubble",
+          "tile": [
+            21,
+            18
+          ],
+          "show_if": [
+            "stage>=aftermath"
+          ]
+        },
+        {
+          "asset": "rubble",
+          "tile": [
+            24,
+            14
+          ],
+          "show_if": [
+            "stage>=aftermath"
+          ]
+        },
+        {
+          "asset": "rubble",
+          "tile": [
+            14,
+            11
+          ],
+          "show_if": [
+            "stage>=aftermath"
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            10,
+            14
+          ],
+          "show_if": [
+            "stage>=aftermath"
+          ]
+        },
+        {
           "asset": "eidros_stone",
           "tile": [
             31,
@@ -1453,20 +1503,28 @@
           "asset": "hearth",
           "tile": [
             5,
-            5
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "jars",
-          "tile": [
-            15,
-            5
+            4
           ],
           "align_to_footprint": true
         },
         {
           "asset": "workbench",
+          "tile": [
+            9,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
+            9,
+            8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "jars",
           "tile": [
             5,
             8
@@ -1474,26 +1532,40 @@
           "align_to_footprint": true
         },
         {
+          "asset": "partition",
+          "tile": [
+            12,
+            7
+          ]
+        },
+        {
           "asset": "bed",
           "tile": [
-            15,
-            8
+            14,
+            5
           ],
           "align_to_footprint": true
+        },
+        {
+          "asset": "bed",
+          "tile": [
+            17,
+            5
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            15,
+            4
+          ]
         },
         {
           "asset": "chest",
           "tile": [
-            16,
-            10
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "table",
-          "tile": [
-            8,
-            7
+            17,
+            9
           ],
           "align_to_footprint": true
         },
@@ -1509,6 +1581,13 @@
           "tile": [
             17,
             11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            11,
+            3
           ]
         }
       ],
@@ -1574,8 +1653,8 @@
       "interactions": [
         {
           "tile": [
-            5,
-            8
+            9,
+            4
           ],
           "verb": "Inspect",
           "text": "Dried herbs hang above clean bottles. Everything is within easy reach."
@@ -1591,8 +1670,22 @@
         },
         {
           "tile": [
+            9,
+            3
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            9,
+            7
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
             15,
-            8
+            6
           ],
           "color": "warm"
         }
@@ -1635,6 +1728,38 @@
           "align_to_footprint": true
         },
         {
+          "asset": "table",
+          "tile": [
+            4,
+            7
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
+            8,
+            7
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
+            4,
+            10
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
+            15,
+            10
+          ],
+          "align_to_footprint": true
+        },
+        {
           "asset": "counter",
           "tile": [
             14,
@@ -1645,54 +1770,38 @@
         {
           "asset": "jars",
           "tile": [
+            15,
+            3
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "jars",
+          "tile": [
             18,
-            4
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "table",
-          "tile": [
-            5,
-            9
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "table",
-          "tile": [
-            14,
-            10
+            3
           ],
           "align_to_footprint": true
         },
         {
           "asset": "crates",
           "tile": [
-            18,
-            10
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "table",
-          "tile": [
-            8,
-            6
+            19,
+            11
           ],
           "align_to_footprint": true
         },
         {
           "asset": "interior_plant",
           "tile": [
-            2,
-            11
+            9,
+            3
           ]
         },
         {
           "asset": "interior_plant",
           "tile": [
-            19,
+            2,
             11
           ]
         }
@@ -1808,8 +1917,29 @@
         },
         {
           "tile": [
+            14,
+            5
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            8,
+            6
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            4,
+            9
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
             15,
-            8
+            9
           ],
           "color": "warm"
         }
@@ -1846,55 +1976,78 @@
         {
           "asset": "books",
           "tile": [
-            5,
-            5
+            3,
+            4
           ],
           "align_to_footprint": true
         },
         {
           "asset": "books",
           "tile": [
-            10,
-            5
+            6,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "hearth",
+          "tile": [
+            9,
+            4
           ],
           "align_to_footprint": true
         },
         {
           "asset": "books",
           "tile": [
-            15,
-            5
+            12,
+            4
           ],
           "align_to_footprint": true
         },
         {
           "asset": "desk",
           "tile": [
-            8,
+            6,
             8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "partition",
+          "tile": [
+            14,
+            7
+          ]
+        },
+        {
+          "asset": "jars",
+          "tile": [
+            16,
+            4
           ],
           "align_to_footprint": true
         },
         {
           "asset": "bed",
           "tile": [
-            17,
-            8
+            19,
+            5
           ],
           "align_to_footprint": true
         },
         {
           "asset": "chest",
           "tile": [
-            4,
-            11
+            19,
+            7
           ],
           "align_to_footprint": true
         },
         {
-          "asset": "jars",
+          "asset": "table",
           "tile": [
-            15,
+            17,
             10
           ],
           "align_to_footprint": true
@@ -1904,6 +2057,13 @@
           "tile": [
             2,
             11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            2,
+            6
           ]
         },
         {
@@ -1976,7 +2136,7 @@
       "interactions": [
         {
           "tile": [
-            8,
+            6,
             8
           ],
           "verb": "Inspect",
@@ -1986,15 +2146,22 @@
       "lights": [
         {
           "tile": [
-            5,
+            9,
             4
           ],
           "color": "warm"
         },
         {
           "tile": [
-            15,
-            8
+            6,
+            7
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            17,
+            9
           ],
           "color": "warm"
         }
@@ -2029,6 +2196,30 @@
       "ambience_id": "interior",
       "props": [
         {
+          "asset": "jars",
+          "tile": [
+            4,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "jars",
+          "tile": [
+            7,
+            3
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "jars",
+          "tile": [
+            12,
+            3
+          ],
+          "align_to_footprint": true
+        },
+        {
           "asset": "counter",
           "tile": [
             9,
@@ -2037,41 +2228,9 @@
           "align_to_footprint": true
         },
         {
-          "asset": "books",
-          "tile": [
-            4,
-            5
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "books",
-          "tile": [
-            16,
-            5
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "jars",
-          "tile": [
-            15,
-            9
-          ],
-          "align_to_footprint": true
-        },
-        {
           "asset": "crates",
           "tile": [
             4,
-            9
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "crates",
-          "tile": [
-            18,
             9
           ],
           "align_to_footprint": true
@@ -2079,8 +2238,55 @@
         {
           "asset": "chest",
           "tile": [
-            6,
-            10
+            3,
+            7
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "partition",
+          "tile": [
+            14,
+            7
+          ]
+        },
+        {
+          "asset": "books",
+          "tile": [
+            16,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            19,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "jars",
+          "tile": [
+            18,
+            7
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            16,
+            11
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            19,
+            11
           ],
           "align_to_footprint": true
         },
@@ -2094,8 +2300,8 @@
         {
           "asset": "interior_plant",
           "tile": [
-            19,
-            11
+            10,
+            3
           ]
         }
       ],
@@ -2170,8 +2376,8 @@
         },
         {
           "tile": [
-            15,
-            9
+            18,
+            7
           ],
           "verb": "Inspect",
           "text": "Lamp oil, salt, needles and thread, each priced in Gell's careful hand."
@@ -2179,7 +2385,7 @@
         {
           "tile": [
             16,
-            5
+            4
           ],
           "verb": "Inspect",
           "text": "Wares from passing merchants. Gell can say where each one was made, accurately or not."
@@ -2202,14 +2408,21 @@
         {
           "tile": [
             9,
-            4
+            5
           ],
           "color": "warm"
         },
         {
           "tile": [
-            15,
-            7
+            4,
+            3
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            18,
+            6
           ],
           "color": "warm"
         }
@@ -2252,59 +2465,74 @@
           "align_to_footprint": true
         },
         {
-          "asset": "bed",
+          "asset": "jars",
           "tile": [
-            13,
-            5
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "bed",
-          "tile": [
-            15,
-            5
+            10,
+            4
           ],
           "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
-            10,
+            8,
             8
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "chest",
-          "tile": [
-            5,
-            10
           ],
           "align_to_footprint": true
         },
         {
           "asset": "crates",
           "tile": [
-            16,
-            10
+            5,
+            11
           ],
           "align_to_footprint": true
         },
         {
-          "asset": "jars",
+          "asset": "partition",
           "tile": [
-            6,
-            8
+            12,
+            7
+          ]
+        },
+        {
+          "asset": "bed",
+          "tile": [
+            14,
+            5
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "bed",
+          "tile": [
+            17,
+            5
           ],
           "align_to_footprint": true
         },
         {
           "asset": "interior_plant",
           "tile": [
+            15,
+            4
+          ]
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            17,
+            9
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "crates",
+          "tile": [
             17,
             11
-          ]
+          ],
+          "align_to_footprint": true
         }
       ],
       "npcs": [],
@@ -2355,7 +2583,7 @@
       "interactions": [
         {
           "tile": [
-            10,
+            8,
             8
           ],
           "verb": "Inspect",
@@ -2363,8 +2591,8 @@
         },
         {
           "tile": [
-            5,
-            10
+            17,
+            9
           ],
           "verb": "Inspect",
           "text": "The lid won't quite close over the things Joey swears he found."
@@ -2388,8 +2616,15 @@
         },
         {
           "tile": [
-            12,
+            8,
             7
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            15,
+            6
           ],
           "color": "warm"
         }
@@ -2426,7 +2661,46 @@
         {
           "asset": "hearth",
           "tile": [
+            6,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "workbench",
+          "tile": [
+            9,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
             7,
+            8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            6,
+            11
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "partition",
+          "tile": [
+            11,
+            7
+          ]
+        },
+        {
+          "asset": "books",
+          "tile": [
+            13,
             4
           ],
           "align_to_footprint": true
@@ -2434,55 +2708,31 @@
         {
           "asset": "bed",
           "tile": [
-            14,
+            16,
             5
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "table",
-          "tile": [
-            10,
-            7
           ],
           "align_to_footprint": true
         },
         {
           "asset": "chest",
           "tile": [
-            15,
-            9
+            16,
+            7
           ],
           "align_to_footprint": true
-        },
-        {
-          "asset": "books",
-          "tile": [
-            6,
-            9
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "workbench",
-          "tile": [
-            12,
-            10
-          ],
-          "align_to_footprint": true
-        },
-        {
-          "asset": "interior_plant",
-          "tile": [
-            5,
-            11
-          ]
         },
         {
           "asset": "interior_plant",
           "tile": [
             16,
             11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            12,
+            5
           ]
         }
       ],
@@ -2544,7 +2794,7 @@
       "interactions": [
         {
           "tile": [
-            14,
+            16,
             5
           ],
           "verb": "Inspect",
@@ -2552,16 +2802,16 @@
         },
         {
           "tile": [
-            15,
-            9
+            16,
+            7
           ],
           "verb": "Inspect",
           "text": "Work gloves, a spare shirt and the rope from yesterday's job."
         },
         {
           "tile": [
-            10,
-            7
+            7,
+            8
           ],
           "verb": "Inspect",
           "text": "Bread, a knife and a note in Lena's hand: EAT SOMETHING.",
@@ -2569,8 +2819,8 @@
         },
         {
           "tile": [
-            12,
-            10
+            9,
+            4
           ],
           "verb": "Inspect",
           "text": "Tools for tomorrow's work, laid out the way you like them."
@@ -2603,15 +2853,22 @@
       "lights": [
         {
           "tile": [
-            7,
+            6,
             3
           ],
           "color": "warm"
         },
         {
           "tile": [
-            12,
+            7,
             7
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            9,
+            3
           ],
           "color": "warm"
         }
@@ -3822,8 +4079,8 @@
           "id": "court_stair_pair",
           "encounter": "court_stair_pair",
           "sight": 3,
-          "intro": "The light knots itself into something that turns toward you.",
-          "after": "Only cold air where it was.",
+          "intro": "Two lights drift apart until you are standing between them.",
+          "after": "The dark closes over the place they were.",
           "show_if": [
             "!court_stair_pair_defeated"
           ]
@@ -4119,7 +4376,7 @@
           "sprite_key": "riven_husk",
           "dialogue": "",
           "tile": [
-            27,
+            25,
             12
           ],
           "facing": [
@@ -4129,8 +4386,8 @@
           "id": "court_gallery_pair",
           "encounter": "court_gallery_pair",
           "sight": 3,
-          "intro": "The light knots itself into something that turns toward you.",
-          "after": "Only cold air where it was.",
+          "intro": "The statue finds its feet. The light off the water climbs it like ivy.",
+          "after": "Broken stone, and the water going still.",
           "show_if": [
             "!court_gallery_pair_defeated",
             "court_gallery_husk_won"
@@ -4271,6 +4528,13 @@
           "dialogue": "gallery_almyra_freed",
           "show_if": [
             "court_gallery_husk_won"
+          ]
+        },
+        {
+          "id": "gallery_almyra_rest",
+          "dialogue": "gallery_almyra_rest",
+          "show_if": [
+            "court_gallery_pair_won"
           ]
         }
       ]
@@ -5056,7 +5320,7 @@
       },
       "props": [
         {
-          "asset": "counter",
+          "asset": "desk",
           "tile": [
             10,
             5
@@ -5066,14 +5330,14 @@
           "asset": "books",
           "tile": [
             4,
-            5
+            4
           ]
         },
         {
           "asset": "books",
           "tile": [
             17,
-            5
+            4
           ]
         },
         {
@@ -5165,7 +5429,7 @@
         {
           "tile": [
             17,
-            5
+            4
           ],
           "verb": "Read",
           "text": "Six resonance patterns, six columns in a ledger. In every row but one, a single column is ticked."
@@ -5249,38 +5513,72 @@
       },
       "props": [
         {
-          "asset": "counter",
+          "asset": "books",
+          "tile": [
+            4,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "books",
+          "tile": [
+            14,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "books",
+          "tile": [
+            17,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            6,
+            3
+          ]
+        },
+        {
+          "asset": "desk",
           "tile": [
             10,
             5
-          ]
-        },
-        {
-          "asset": "books",
-          "tile": [
-            5,
-            5
-          ]
-        },
-        {
-          "asset": "books",
-          "tile": [
-            16,
-            5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "desk",
           "tile": [
             5,
             9
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             15,
             9
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            3,
+            11
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            18,
+            11
           ]
         }
       ],
@@ -5401,31 +5699,74 @@
       },
       "props": [
         {
-          "asset": "counter",
+          "asset": "crates",
           "tile": [
-            10,
-            5
-          ]
+            4,
+            4
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "crates",
           "tile": [
-            5,
+            7,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "counter",
+          "tile": [
+            10,
             5
-          ]
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "jars",
           "tile": [
-            16,
-            5
-          ]
+            14,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "jars",
+          "tile": [
+            17,
+            4
+          ],
+          "align_to_footprint": true
         },
         {
           "asset": "table",
           "tile": [
             15,
             9
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            4,
+            8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            4,
+            11
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            18,
+            11
           ]
         }
       ],

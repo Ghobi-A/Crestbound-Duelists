@@ -74,6 +74,8 @@ def add_story(locations):
         dict(prop("route_rock", 13, 17), show_if=["stage>=aftermath"]),
         dict(prop("route_rock", 22, 15), show_if=["stage>=aftermath"]),
         dict(prop("route_stone", 19, 18), show_if=["stage>=aftermath"]),
+        *(dict(prop("rubble", x, y), show_if=["stage>=aftermath"]) for x, y in [(8, 13), (21, 18), (24, 14), (14, 11)]),
+        dict(prop("crates", 10, 14), show_if=["stage>=aftermath"]),
     ]
     town["interactions"] += [
         {"tile": [17, 5], "verb": "Look", "show_if": ["stage>=morning", "stage<cordon"],
@@ -114,7 +116,7 @@ def add_story(locations):
     house["spawn_points"]["bed"] = spawn(14, 6, (0, 1))
     house["triggers"] = [{"id": "morning_wake", "dialogue": "morning_wake", "show_if": STORY}]
     house["interactions"] = [
-        dict(item, dialogue="kai_note") if item["tile"] == [10, 7] else item
+        dict(item, dialogue="kai_note") if item["tile"] == [7, 8] else item
         for item in house["interactions"]
     ]
     house["interactions"] += [
@@ -122,10 +124,7 @@ def add_story(locations):
          "text": "You lie down for a moment. It helps more than you expected."},
     ]
     # One bed interaction per tile: the story's rest replaces the inspection.
-    house["interactions"] = [
-        item for item in house["interactions"]
-        if not (item["tile"] == [15, 5] and item.get("kind") != "recovery")
-    ] + [{"tile": [15, 5], "verb": "Inspect", "text": "Your bed. Made this morning, mostly.", "show_if": LEGACY}]
+    house["interactions"] += [{"tile": [15, 5], "verb": "Inspect", "text": "Your bed. Made this morning, mostly.", "show_if": LEGACY}]
 
     for room_id, dialogue in [("lena_house", "lena_talk"), ("silas_study", "silas_talk"), ("gell_shop", "gell_talk")]:
         for resident in locations[room_id]["npcs"]:

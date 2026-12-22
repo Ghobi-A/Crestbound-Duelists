@@ -22,7 +22,9 @@ float pools(vec2 p, float time) {
 
 float shafts(vec2 p, float time) {
 	float total = 0.0;
-	vec2 dir = normalize(shaft_dir);
+	// The sun comes from whichever side keeps the beam in the room.
+	float lean = windows[0] > mix(floor_rect.x, floor_rect.z, 0.66) ? -1.0 : 1.0;
+	vec2 dir = normalize(shaft_dir * vec2(lean, 1.0));
 	vec2 across = vec2(dir.y, -dir.x);
 	for (int i = 0; i < window_count; i++) {
 		vec2 origin = vec2(windows[i], floor_rect.y);
@@ -34,7 +36,8 @@ float shafts(vec2 p, float time) {
 		float motes = smoothstep(0.82, 0.95, texture(noise_tex, p / 1.2 + vec2(time * 0.02, -time * 0.035)).b);
 		total += beam * (1.0 + motes * 0.4);
 	}
-	return total;
+	float walls = smoothstep(floor_rect.x - 0.1, floor_rect.x + 0.3, p.x) * (1.0 - smoothstep(floor_rect.z - 0.3, floor_rect.z + 0.1, p.x));
+	return total * walls;
 }
 
 vec4 interior_light(vec2 p, float time, bool additive) {

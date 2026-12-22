@@ -27,6 +27,10 @@ func _ready() -> void:
 	shader.set_shader_parameter("path_tex", load(DIRECTORY + path_material + ".png"))
 	shader.set_shader_parameter("tall_tex", load(DIRECTORY + "tall_grass.png"))
 	shader.set_shader_parameter("map_tiles", map_tiles())
+	if path_material == "cobble":
+		shader.set_shader_parameter("moss_tex", load(DIRECTORY + "cobble_moss.png"))
+		shader.set_shader_parameter("mossy", 1.0)
+		shader.set_shader_parameter("path_tiles", 3.4)
 	shader.set_shader_parameter("detail", GraphicsSettings.terrain_detail())
 	material = shader
 

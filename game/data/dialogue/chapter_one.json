@@ -1264,6 +1264,25 @@
    }
   }
  ],
+ "gallery_almyra_rest": [
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Stop. Sit. You're no use to Joey bleeding on his boots."
+   ],
+   "portrait": "elara",
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She works fast, by the light off the water, and does your bandages before her own."
+   ],
+   "effects": {
+    "recover": true
+   }
+  }
+ ],
  "chamber_joey": [
   {
    "speaker": "Joey",
@@ -1939,6 +1958,7 @@
  "civara_clerk": [
   {
    "speaker": "Clerk",
+   "portrait": "clerk",
    "lines": [
     "Registrants through the arch. Resonance testing in order of arrival.",
     "You're the Greymere case? Then you're in order of arrival and also a memo."
@@ -2065,7 +2085,7 @@
  "civara_classification": [
   {
    "speaker": "Clerk",
-   "portrait": "townsfolk/elder_woman",
+   "portrait": "clerk",
    "lines": [
     "Hand on the plate, please. Breathe normally. It will tell us which pattern your Crest settles into."
    ],
@@ -2080,7 +2100,7 @@
   },
   {
    "speaker": "Clerk",
-   "portrait": "townsfolk/elder_woman",
+   "portrait": "clerk",
    "lines": [
     "...That's a fault. Again, please."
    ]

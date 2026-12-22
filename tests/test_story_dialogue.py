@@ -60,8 +60,8 @@ def test_staged_speakers_have_large_art_or_an_explicit_portrait_fallback():
             if not portrait:
                 continue  # narration
             sheet = _battle_sheet(portrait)
-            if portrait == "townsfolk/elder_woman":
-                assert (GAME / "assets/portraits/townsfolk/elder_woman/neutral.png").is_file()
+            if portrait == "clerk":  # never fights, so she has a painting only
+                assert (GAME / "assets/ui/art/characters/clerk.png").is_file()
                 continue
             assert sheet, f"{key}: {portrait} has no battle sheet to stage"
             png = GAME / sheet.removeprefix("res://")
