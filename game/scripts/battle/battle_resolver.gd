@@ -105,7 +105,7 @@ func brace_damage_taken(defender: BattleUnit) -> float:
 	return maxf(0.1, float(cfg(key)) - defender.brace_multiplier_bonus())
 
 
-func _move_breaks_brace(move: Dictionary) -> bool:
+func move_breaks_brace(move: Dictionary) -> bool:
 	var tags: Array = move.get("tags", [])
 	return tags.has("guard_break") or tags.has("resistance_break")
 
@@ -232,7 +232,7 @@ func melee_taken_factor(defender: BattleUnit) -> float:
 
 func damage_base(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, previous_move_id: String = "", release := false) -> float:
 	var resolved := resolve_move_type(move, attacker, defender)
-	var ignore := _move_breaks_brace(move) or pierces_brace(attacker, defender, move)
+	var ignore := move_breaks_brace(move) or pierces_brace(attacker, defender, move)
 	var ratio := 0.0
 	if str(move.get("move_type", "")) == "hybrid":
 		var phys := offence_ratio(attacker, defender, "physical", ignore)
@@ -538,7 +538,7 @@ func _spend_riposte(actor: BattleUnit, move: Dictionary) -> void:
 func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous_move_id: String, release: bool, events: Array) -> void:
 	var was_debuffed := target.has_debuff()
 	var affinity := affinity_of(target, move)
-	var pierced := pierces_brace(actor, target, move) and not _move_breaks_brace(move)
+	var pierced := pierces_brace(actor, target, move) and not move_breaks_brace(move)
 	var was_braced := target.is_braced()
 	var base := damage_base(actor, target, move, previous_move_id, release)
 	var damage := roll_damage(base)
@@ -552,7 +552,8 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 	})
 	_resolve_survival(target, events)
 	var drained := int(damage * float(move.get("lifesteal", 0.0)))
-	if drained > 0 and actor.is_alive():
+	var opening := was_debuffed or target.has_status("exposed")
+	if drained > 0 and actor.is_alive() and (opening or not bool(move.get("lifesteal_requires_opening", false))):
 		actor.heal(drained)
 		events.append({"type": "lifesteal", "actor": actor, "amount": drained})
 	var drain := int(move.get("resonance_drain", 0))
@@ -577,7 +578,7 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 		# but thorns never fell the striker.
 		actor.take_damage(spines)
 		events.append({"type": "counter", "actor": target, "target": actor, "amount": spines, "ko": false, "source": "thorns"})
-	var guarded := was_braced and not pierced and not _move_breaks_brace(move)
+	var guarded := was_braced and not pierced and not move_breaks_brace(move)
 	if guarded and target.is_alive() and target.riposte_eligible:
 		# The guard held: the next attack is a Riposte. Mirrors Python.
 		target.riposte_eligible = false
@@ -642,7 +643,7 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 func _build_stagger(target: BattleUnit, move: Dictionary, affinity: String, events: Array) -> void:
 	## Fill an enemy's stagger gauge; at 100 it Breaks. Mirrors Python.
 	var gain := cfg("stagger_weak" if affinity == "weak" else "stagger_hit")
-	if bool(move.get("staggers", false)) or _move_breaks_brace(move):
+	if bool(move.get("staggers", false)) or move_breaks_brace(move):
 		gain = maxf(gain, cfg("stagger_break"))
 	if target.tags.has("boss"):
 		gain *= cfg("stagger_boss_rate")

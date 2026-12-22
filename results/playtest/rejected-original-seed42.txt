@@ -1,0 +1,58 @@
+== the_rejected
+  unsettled/tactical     win 0%  rounds 10.0  hp 0.00  top Strike 46%
+  unsettled/greedy       win 0%  rounds 10.0  hp 0.00  top Overflow 53%
+  unsettled/setup        win 0%  rounds 10.0  hp 0.00  top Strike 46%
+  unsettled/random       win 0%  rounds  9.0  hp 0.00  top Strike 20%
+  warrior/tactical       win 1%  rounds 11.0  hp 0.01  top Power Slash 30%
+  warrior/greedy         win 0%  rounds  9.0  hp 0.00  top Power Slash 39%
+  warrior/setup          win 1%  rounds 11.0  hp 0.01  top Power Slash 30%
+  warrior/random         win 0%  rounds 11.0  hp 0.00  top Power Slash 23%
+  guardian/tactical      win 0%  rounds 16.0  hp 0.00  top Avalanche 33%
+  guardian/greedy        win 0%  rounds 10.0  hp 0.00  top Avalanche 53%
+  guardian/setup         win 0%  rounds 16.0  hp 0.00  top Avalanche 33%
+  guardian/random        win 0%  rounds 13.0  hp 0.00  top Shield Bash 23%
+  mage/tactical          win 0%  rounds 10.0  hp 0.00  top Overload 42%
+  mage/greedy            win 0%  rounds  8.0  hp 0.00  top Overload 51%
+  mage/setup             win 0%  rounds 10.0  hp 0.00  top Overload 42%
+  mage/random            win 0%  rounds  9.0  hp 0.00  top Arcane Bolt 24%
+  sorcerer/tactical      win 5%  rounds 15.0  hp 0.01  top Voidfire 24%
+  sorcerer/greedy        win 0%  rounds  8.0  hp 0.00  top Voidfire 50%
+  sorcerer/setup         win 5%  rounds 15.0  hp 0.01  top Voidfire 24%
+  sorcerer/random        win 0%  rounds  9.0  hp 0.00  top Flame 24%
+  assassin/tactical      win 19%  rounds 17.0  hp 0.14  top Lethal Edge 32%
+  assassin/greedy        win 4%  rounds 13.0  hp 0.02  top Lethal Edge 46%
+  assassin/setup         win 19%  rounds 17.0  hp 0.14  top Lethal Edge 32%
+  assassin/random        win 1%  rounds 11.0  hp 0.41  top Quick Strike 24%
+  neutral/tactical       win 1%  rounds 14.0  hp 0.01  top Hybrid Strike 29%
+  neutral/greedy         win 2%  rounds 11.0  hp 0.01  top Hybrid Strike 44%
+  neutral/setup          win 1%  rounds 14.0  hp 0.01  top Hybrid Strike 29%
+  neutral/random         win 0%  rounds 10.0  hp 0.00  top Hybrid Strike 23%
+== the_rejected  (supplies {'potion': 3, 'hi_potion': 1, 'clearwater': 1})
+  unsettled/tactical     win 8%  rounds 23.0  hp 0.01  top Overflow 26%
+  unsettled/greedy       win 0%  rounds 10.0  hp 0.00  top Overflow 53%
+  unsettled/setup        win 8%  rounds 23.0  hp 0.01  top Overflow 26%
+  unsettled/random       win 0%  rounds  9.0  hp 0.00  top Strike 20%
+  warrior/tactical       win 78%  rounds 23.0  hp 0.08  top Reckless Charge 22%
+  warrior/greedy         win 0%  rounds  9.0  hp 0.00  top Power Slash 39%
+  warrior/setup          win 78%  rounds 23.0  hp 0.08  top Reckless Charge 22%
+  warrior/random         win 0%  rounds 11.0  hp 0.00  top Power Slash 23%
+  guardian/tactical      win 71%  rounds 33.0  hp 0.04  top Avalanche 32%
+  guardian/greedy        win 0%  rounds 10.0  hp 0.00  top Avalanche 53%
+  guardian/setup         win 71%  rounds 33.0  hp 0.04  top Avalanche 32%
+  guardian/random        win 0%  rounds 13.0  hp 0.00  top Shield Bash 23%
+  mage/tactical          win 90%  rounds 21.0  hp 0.01  top Overload 32%
+  mage/greedy            win 0%  rounds  8.0  hp 0.00  top Overload 51%
+  mage/setup             win 90%  rounds 21.0  hp 0.01  top Overload 32%
+  mage/random            win 0%  rounds  9.0  hp 0.00  top Arcane Bolt 24%
+  sorcerer/tactical      win 48%  rounds 24.0  hp 0.01  top Brace 23%
+  sorcerer/greedy        win 0%  rounds  8.0  hp 0.00  top Voidfire 50%
+  sorcerer/setup         win 48%  rounds 24.0  hp 0.01  top Brace 23%
+  sorcerer/random        win 0%  rounds  9.0  hp 0.00  top Flame 24%
+  assassin/tactical      win 99%  rounds 23.5  hp 0.59  top Lethal Edge 26%
+  assassin/greedy        win 4%  rounds 13.0  hp 0.02  top Lethal Edge 46%
+  assassin/setup         win 99%  rounds 23.5  hp 0.59  top Lethal Edge 26%
+  assassin/random        win 1%  rounds 11.0  hp 0.41  top Quick Strike 24%
+  neutral/tactical       win 65%  rounds 27.0  hp 0.13  top Brace 22%
+  neutral/greedy         win 2%  rounds 11.0  hp 0.01  top Hybrid Strike 44%
+  neutral/setup          win 65%  rounds 27.0  hp 0.13  top Brace 22%
+  neutral/random         win 0%  rounds 10.0  hp 0.00  top Hybrid Strike 23%

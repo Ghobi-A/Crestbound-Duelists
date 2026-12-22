@@ -1,0 +1,799 @@
+[
+  {
+    "build": "unsettled",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 100
+    },
+    "median_rounds": 10.0,
+    "win_ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "unsettled",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "defeat": 100
+    },
+    "median_rounds": 10.0,
+    "win_ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "unsettled",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 88,
+      "victory": 12
+    },
+    "median_rounds": 22.5,
+    "win_ci95": [
+      0.07,
+      0.1981
+    ]
+  },
+  {
+    "build": "unsettled",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "defeat": 88,
+      "victory": 12
+    },
+    "median_rounds": 22.5,
+    "win_ci95": [
+      0.07,
+      0.1981
+    ]
+  },
+  {
+    "build": "unsettled",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 46,
+      "defeat": 54
+    },
+    "median_rounds": 27.0,
+    "win_ci95": [
+      0.3656,
+      0.5574
+    ]
+  },
+  {
+    "build": "unsettled",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 46,
+      "defeat": 54
+    },
+    "median_rounds": 27.0,
+    "win_ci95": [
+      0.3656,
+      0.5574
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 98,
+      "victory": 2
+    },
+    "median_rounds": 11.0,
+    "win_ci95": [
+      0.0055,
+      0.07
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "defeat": 98,
+      "victory": 2
+    },
+    "median_rounds": 11.0,
+    "win_ci95": [
+      0.0055,
+      0.07
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "empty",
+    "policy": "miss_half_braces",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 99,
+      "victory": 1
+    },
+    "median_rounds": 11.5,
+    "win_ci95": [
+      0.0018,
+      0.0545
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "empty",
+    "policy": "delay_until_round_16",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 99,
+      "victory": 1
+    },
+    "median_rounds": 12.0,
+    "win_ci95": [
+      0.0018,
+      0.0545
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "empty",
+    "policy": "one_in_four_random",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 97,
+      "victory": 3
+    },
+    "median_rounds": 12.0,
+    "win_ci95": [
+      0.0103,
+      0.0845
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "empty",
+    "policy": "never_awaken",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 99,
+      "victory": 1
+    },
+    "median_rounds": 12.0,
+    "win_ci95": [
+      0.0018,
+      0.0545
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 87,
+      "defeat": 13
+    },
+    "median_rounds": 23.0,
+    "win_ci95": [
+      0.7902,
+      0.9224
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 87,
+      "defeat": 13
+    },
+    "median_rounds": 23.0,
+    "win_ci95": [
+      0.7902,
+      0.9224
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "legacy_fixture",
+    "policy": "miss_half_braces",
+    "cap": 40,
+    "outcomes": {
+      "victory": 79,
+      "defeat": 21
+    },
+    "median_rounds": 21.0,
+    "win_ci95": [
+      0.7002,
+      0.8583
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "legacy_fixture",
+    "policy": "delay_until_round_16",
+    "cap": 40,
+    "outcomes": {
+      "victory": 84,
+      "defeat": 16
+    },
+    "median_rounds": 23.0,
+    "win_ci95": [
+      0.7558,
+      0.899
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "legacy_fixture",
+    "policy": "one_in_four_random",
+    "cap": 40,
+    "outcomes": {
+      "victory": 52,
+      "defeat": 48
+    },
+    "median_rounds": 23.0,
+    "win_ci95": [
+      0.4232,
+      0.6154
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "legacy_fixture",
+    "policy": "never_awaken",
+    "cap": 40,
+    "outcomes": {
+      "victory": 87,
+      "defeat": 13
+    },
+    "median_rounds": 23.0,
+    "win_ci95": [
+      0.7902,
+      0.9224
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 98,
+      "defeat": 2
+    },
+    "median_rounds": 26.0,
+    "win_ci95": [
+      0.93,
+      0.9945
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 98,
+      "defeat": 2
+    },
+    "median_rounds": 26.0,
+    "win_ci95": [
+      0.93,
+      0.9945
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "quick",
+    "policy": "miss_half_braces",
+    "cap": 40,
+    "outcomes": {
+      "victory": 94,
+      "defeat": 6
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.8752,
+      0.9722
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "quick",
+    "policy": "delay_until_round_16",
+    "cap": 40,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 26.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "quick",
+    "policy": "one_in_four_random",
+    "cap": 40,
+    "outcomes": {
+      "victory": 70,
+      "defeat": 30
+    },
+    "median_rounds": 26.0,
+    "win_ci95": [
+      0.6042,
+      0.7811
+    ]
+  },
+  {
+    "build": "warrior",
+    "inventory": "quick",
+    "policy": "never_awaken",
+    "cap": 40,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 26.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "guardian",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 100
+    },
+    "median_rounds": 16.0,
+    "win_ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "guardian",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "defeat": 100
+    },
+    "median_rounds": 16.0,
+    "win_ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "guardian",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 72,
+      "defeat": 28
+    },
+    "median_rounds": 33.0,
+    "win_ci95": [
+      0.6251,
+      0.7986
+    ]
+  },
+  {
+    "build": "guardian",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 72,
+      "defeat": 28
+    },
+    "median_rounds": 33.0,
+    "win_ci95": [
+      0.6251,
+      0.7986
+    ]
+  },
+  {
+    "build": "guardian",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 85,
+      "defeat": 6,
+      "timeout": 9
+    },
+    "median_rounds": 37.0,
+    "win_ci95": [
+      0.7672,
+      0.9069
+    ]
+  },
+  {
+    "build": "guardian",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 93,
+      "defeat": 7
+    },
+    "median_rounds": 37.0,
+    "win_ci95": [
+      0.8625,
+      0.9657
+    ]
+  },
+  {
+    "build": "mage",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 95,
+      "victory": 5
+    },
+    "median_rounds": 14.0,
+    "win_ci95": [
+      0.0215,
+      0.1118
+    ]
+  },
+  {
+    "build": "mage",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "defeat": 95,
+      "victory": 5
+    },
+    "median_rounds": 14.0,
+    "win_ci95": [
+      0.0215,
+      0.1118
+    ]
+  },
+  {
+    "build": "mage",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 97,
+      "defeat": 3
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.9155,
+      0.9897
+    ]
+  },
+  {
+    "build": "mage",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 97,
+      "defeat": 3
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.9155,
+      0.9897
+    ]
+  },
+  {
+    "build": "mage",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "mage",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 99,
+      "victory": 1
+    },
+    "median_rounds": 17.0,
+    "win_ci95": [
+      0.0018,
+      0.0545
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "defeat": 99,
+      "victory": 1
+    },
+    "median_rounds": 17.0,
+    "win_ci95": [
+      0.0018,
+      0.0545
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 95,
+      "defeat": 5
+    },
+    "median_rounds": 28.0,
+    "win_ci95": [
+      0.8882,
+      0.9785
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 95,
+      "defeat": 5
+    },
+    "median_rounds": 28.0,
+    "win_ci95": [
+      0.8882,
+      0.9785
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 99,
+      "defeat": 1
+    },
+    "median_rounds": 28.0,
+    "win_ci95": [
+      0.9455,
+      0.9982
+    ]
+  },
+  {
+    "build": "sorcerer",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 99,
+      "defeat": 1
+    },
+    "median_rounds": 28.0,
+    "win_ci95": [
+      0.9455,
+      0.9982
+    ]
+  },
+  {
+    "build": "assassin",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 23,
+      "defeat": 77
+    },
+    "median_rounds": 17.5,
+    "win_ci95": [
+      0.1584,
+      0.3215
+    ]
+  },
+  {
+    "build": "assassin",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 23,
+      "defeat": 77
+    },
+    "median_rounds": 17.5,
+    "win_ci95": [
+      0.1584,
+      0.3215
+    ]
+  },
+  {
+    "build": "assassin",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "assassin",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 100
+    },
+    "median_rounds": 24.0,
+    "win_ci95": [
+      0.963,
+      1
+    ]
+  },
+  {
+    "build": "neutral",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "defeat": 100
+    },
+    "median_rounds": 14.0,
+    "win_ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "neutral",
+    "inventory": "empty",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "defeat": 100
+    },
+    "median_rounds": 14.0,
+    "win_ci95": [
+      0.0,
+      0.037
+    ]
+  },
+  {
+    "build": "neutral",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 70,
+      "defeat": 30
+    },
+    "median_rounds": 27.0,
+    "win_ci95": [
+      0.6042,
+      0.7811
+    ]
+  },
+  {
+    "build": "neutral",
+    "inventory": "legacy_fixture",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 70,
+      "defeat": 30
+    },
+    "median_rounds": 27.0,
+    "win_ci95": [
+      0.6042,
+      0.7811
+    ]
+  },
+  {
+    "build": "neutral",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 40,
+    "outcomes": {
+      "victory": 94,
+      "defeat": 6
+    },
+    "median_rounds": 29.0,
+    "win_ci95": [
+      0.8752,
+      0.9722
+    ]
+  },
+  {
+    "build": "neutral",
+    "inventory": "quick",
+    "policy": "tactical",
+    "cap": 80,
+    "outcomes": {
+      "victory": 94,
+      "defeat": 6
+    },
+    "median_rounds": 29.0,
+    "win_ci95": [
+      0.8752,
+      0.9722
+    ]
+  }
+]

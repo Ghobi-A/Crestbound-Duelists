@@ -51,8 +51,10 @@ func estimate_text(attacker: BattleUnit, move: Dictionary, resolver: BattleResol
 	match resolver.affinity_of(target, move):
 		"weak": extras.push_front("WEAK %s" % str(move.get("property", "")).to_upper())
 		"resist": extras.push_front("RESISTS %s" % str(move.get("property", "")).to_upper())
+	if bool(move.get("lifesteal_requires_opening", false)):
+		extras.append("DRAIN READY" if target.has_debuff() or target.has_status("exposed") else "NO DRAIN")
 	if target.is_braced():
-		extras.append("BRACED")
+		extras.append("BREAKS GUARD" if resolver.move_breaks_brace(move) else "BRACED")
 	if not extras.is_empty():
 		lines.append(" ".join(extras))
 	return "\n".join(lines)
