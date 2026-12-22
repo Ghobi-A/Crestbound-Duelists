@@ -12,6 +12,8 @@ const MaelstromFx := preload("res://scripts/presentation/maelstrom_fx.gd")
 const CONTACT_HOLD := 0.055
 const CONTACT_HOLD_HEAVY := 0.12
 const RECOVERY := 0.14
+# How long the party's victory pose is seen before the result covers it.
+const CELEBRATE_SECONDS := 1.1
 
 var stage: Node2D
 var hud: BattleHud
@@ -677,7 +679,9 @@ func play_extra_event(event: Dictionary) -> void:
 	match str(event.type):
 		"windup":
 			var caster: BattleUnit = event.actor
-			hud.set_message("%s is winding up %s!" % [caster.display_name, event.move_name])
+			var call := str(event.get("call", ""))
+			hud.set_message("%s: %s" % [caster.display_name, call] if call != ""
+				else "%s is winding up %s!" % [caster.display_name, event.move_name])
 			_float(caster, "status", "WIND-UP")
 			if sprites.has(caster):
 				var source: DuelistSprite = sprites[caster]
@@ -794,6 +798,18 @@ func play_round_end(events: Array) -> void:
 		await play_extra_event(event)
 	for sprite in sprites.values(): sprite.refresh()
 	sync_threats()
+
+
+func celebrate(party: Array) -> void:
+	## The party's victory pose, before the result screen covers the field.
+	## Whoever is down stays down; art without the pose simply holds idle.
+	var posed := false
+	for unit: BattleUnit in party:
+		if unit.is_alive() and sprites.has(unit) and (sprites[unit] as DuelistSprite).has_frames("victory"):
+			(sprites[unit] as DuelistSprite).play("victory")
+			posed = true
+	if posed:
+		await get_tree().create_timer(CELEBRATE_SECONDS).timeout
 
 
 func _float(unit: BattleUnit, kind: String, value: String) -> void:

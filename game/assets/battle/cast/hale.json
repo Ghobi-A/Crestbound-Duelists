@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 36,
+  "frame_count": 47,
   "anchor": [
     138.8,
     216
@@ -31,20 +31,26 @@
     },
     "defeat": {
       "start": 19,
-      "count": 6,
+      "count": 12,
       "fps": 9,
       "loop": false
     },
     "brace": {
-      "start": 25,
+      "start": 31,
       "count": 4,
       "fps": 14,
       "loop": false
     },
     "awaken": {
-      "start": 29,
+      "start": 35,
       "count": 7,
       "fps": 12,
+      "loop": false
+    },
+    "victory": {
+      "start": 42,
+      "count": 5,
+      "fps": 9,
       "loop": false
     }
   }

@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 29,
+  "frame_count": 34,
   "anchor": [
     147.0,
     216
@@ -32,6 +32,12 @@
     "defeat": {
       "start": 23,
       "count": 6,
+      "fps": 9,
+      "loop": false
+    },
+    "victory": {
+      "start": 29,
+      "count": 5,
       "fps": 9,
       "loop": false
     }

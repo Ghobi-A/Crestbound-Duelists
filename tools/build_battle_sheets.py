@@ -26,6 +26,7 @@ also names its contact frame.
 from __future__ import annotations
 
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -60,12 +61,21 @@ IDLE_TAKES = {
     "riven_husk": (0, 0, 1, 1),
     "sealed_choir": (0, 1, 2, 2, 1),
 }
+# Hit recoils whose frames are not in playing order: a lean, the blow, the
+# body doubling over, then back up. Source frame numbers, first and last alike.
+HIT_TAKES = {
+    "joey": (2, 1, 3, 4, 3, 2),
+    "kai_unbonded": (2, 1, 3, 4, 3, 2),
+    "the_rejected": (2, 1, 3, 4, 3, 2),
+}
 # Optional states, built when their source frames exist (PixelLab poses
 # reviewed for this pass): Brace plants and raises the guard, then holds its
-# last frame while Brace lasts; Awaken rises into the Crest's surge.
+# last frame while Brace lasts; Awaken rises into the Crest's surge; Victory
+# plays once when the battle is won and holds its last frame.
 OPTIONAL_STATES = {
     "brace": (0, 14, False, False),
     "awaken": (0, 12, False, False),
+    "victory": (0, 9, False, False),
 }
 # Resonance Art takes (PixelLab, reviewed): the class's Art plays its own
 # frames; contact lands at this fraction of the take.
@@ -79,11 +89,11 @@ ART_CONTACT = {"wayfarers_bow": 0.85, "aegis_rebuke": 0.8, "black_lightning": 0.
 # damage, hit-stop and the lunge on it rather than during the wind-up.
 CONTACT = {
     "kai_warrior": 7, "kai_guardian": 6, "kai_mage": 5, "kai_sorcerer": 4,
-    "kai_assassin": 4, "kai_neutral": 3, "almyra": 2, "liora": 5,
+    "kai_assassin": 4, "kai_neutral": 3, "almyra": 4, "liora": 5,
     "riven_raider": 7, "unbound_mercenary": 6, "hexbound_adept": 3,
     "route01_rowan": 7, "route01_squire": 3, "route01_challenger": 7,
-    "kai_unbonded": 4, "danfor": 5, "hale": 2, "assessor": 5,
-    "greymaw": 4, "riven_wisp": 3, "riven_husk": 4, "riven_anchor": 3, "sealed_choir": 3,
+    "kai_unbonded": 4, "danfor": 4, "hale": 2, "assessor": 5,
+    "greymaw": 6, "riven_wisp": 4, "riven_husk": 4, "riven_anchor": 3, "sealed_choir": 3,
     "the_rejected": 5,
 }
 # Reviewed move-specific takes. Each tuple lists frame indices and the
@@ -169,6 +179,9 @@ def build(name: str) -> dict:
             sequence += sequence[-2:0:-1] if loop else sequence[-2::-1]
         if state == "idle" and name in IDLE_TAKES:
             sequence = [idle[index] for index in IDLE_TAKES[name]]
+        if state == "hit" and name in HIT_TAKES:
+            recoil = _frames(folder, state)
+            sequence = [recoil[index] for index in HIT_TAKES[name]]
         fx, fy = feet(sequence[0])
         dx, dy = round(anchor_x - fx), anchor_y - fy
         states[state] = {"start": len(frames), "count": len(sequence), "fps": fps, "loop": loop}
@@ -215,6 +228,12 @@ def build(name: str) -> dict:
         sidecar["size"] = NEW_RECORDS[name]["size"]
     (OUT / f"{name}.json").write_text(json.dumps(sidecar, indent=2) + "\n")
     return sidecar
+
+
+def build_all(names) -> None:
+    """Every record's sheet. Records are independent, and PNG encoding runs outside the GIL."""
+    with ThreadPoolExecutor() as pool:
+        list(pool.map(build, names))
 
 
 def measured_height(rgba: np.ndarray, foot_y: int) -> int:
@@ -269,8 +288,9 @@ def overworld_strip(name: str, display) -> dict:
 
 def main() -> None:
     characters = json.loads(CHARACTERS.read_text())
-    for folder in sorted(p for p in SOURCES.iterdir() if p.is_dir()):
-        build(folder.name)
+    folders = sorted(p for p in SOURCES.iterdir() if p.is_dir())
+    build_all([folder.name for folder in folders])
+    for folder in folders:
         sheet = f"res://assets/battle/cast/{folder.name}.png"
         meta = NEW_RECORDS.get(folder.name)
         if meta is not None:
