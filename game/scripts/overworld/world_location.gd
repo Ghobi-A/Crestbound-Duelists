@@ -532,6 +532,11 @@ func _on_dialogue_finished(_key: String) -> void:
 
 func _on_minigame_finished(_won: bool, lines: Array) -> void:
 	_player.movement_locked = false
+	var after := str(_minigame.game.get("after_dialogue", ""))
+	if after != "":
+		# A story game hands back to the story, whatever the result.
+		_play_dialogue(after)
+		return
 	SaveManager.save_game()
 	var text := _minigame.result_text()
 	if not lines.is_empty():

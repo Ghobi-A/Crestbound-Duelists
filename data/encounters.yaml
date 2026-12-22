@@ -285,8 +285,8 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_husk, stat_scale: {hp: 0.95, atk: 0.95}}
-      - {build: riven_wisp, stat_scale: {hp: 0.8, mag: 0.8}}
+      - {build: riven_husk, stat_scale: {hp: 0.6, atk: 0.95}}
+      - {build: riven_wisp, stat_scale: {hp: 0.55, mag: 0.8}}
     music: court_battle
     retry: true
     rewards: {xp: 12, crowns: 10, items: {clearwater: 1}}

@@ -12,6 +12,7 @@
 #                   (optional; checked against weak_elements / resist_elements)
 #   speed           initiative modifier for this move (−20..+20)
 #   telegraph       true: one round winding up, released the next round
+#   call            what the attacker shouts as a telegraph winds up (display only)
 #   target_rule     enemy (default) | all_enemies | self
 #   resonance_bonus Resonance the user gains when the move is used
 #   dispel_buffs    true: strips the target's positive modifiers
@@ -1528,7 +1529,7 @@ moves:
     move_type: physical
     property: impact
     slot: gambit
-    power: 18
+    power: 42
     accuracy: 1.0
     cooldown_turns: 1
     range: 1
@@ -1545,6 +1546,10 @@ moves:
     vfx_key: shield_impact
     ai_tags: [damage]
     telegraph: true
+    call: Heavy one coming. Guard up!
+    # The lesson: ignored, it takes a third of Kai's health; Braced, it lands at
+    # a quarter of that and leaves him open.
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
 
   # ── Enemies: The Rejected (hidden superboss; docs/rework/CHAPTER_ONE_PROVISIONAL_CANON.md) ──
 

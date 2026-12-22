@@ -136,8 +136,8 @@ def add_story(locations):
             resident["dialogue"] = "senna_talk"
     shop = locations["gell_shop"]
     shop["interactions"] += [
-        {"tile": [4, 10], "verb": "Lift", "flag": "crates_picked", "show_if": ["gell_crates_asked", "!crates_picked"],
-         "text": "A crate of lamp oil, labelled INN in Gell's careful hand. It is heavier than Gell said."},
+        *({"tile": [x, 9], "verb": "Lift", "flag": "crates_picked", "show_if": ["gell_crates_asked", "!crates_picked"],
+           "text": "A crate of lamp oil, labelled INN in Gell's careful hand. It is heavier than Gell said."} for x in (3, 4)),
     ]
 
     route = locations["route_01"]

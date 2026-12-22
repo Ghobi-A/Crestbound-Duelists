@@ -37,12 +37,34 @@ def test_the_shard_quest_steps_are_the_lore_flags():
 
 def test_minigames_are_reached_from_dialogue_and_feed_quests():
     games = loaders.load_minigames()
-    started = {choice["effects"]["minigame"] for entries in SIDE.values() for entry in entries
-               for choice in entry.get("choices", []) if "minigame" in choice.get("effects", {})}
+    started = {part["effects"]["minigame"] for entries in [*SIDE.values(), *CHAPTER.values()] for entry in entries
+               for part in [entry, *entry.get("choices", [])] if "minigame" in part.get("effects", {})}
     assert started == set(games)
     step_flags = {step["flag"] for quest in loaders.load_quests().values() for step in quest["steps"]}
     assert "goats_penned" in step_flags
     assert {r["flag"] for r in games["fountain_ripple"]["rounds"]} <= step_flags
+
+
+def test_the_story_round_up_hands_back_to_the_story_whatever_the_result():
+    game = loaders.load_minigames()["orchard_roundup"]
+    after = CHAPTER[game["after_dialogue"]]
+    won, lost = after[0], after[1]
+    assert won["show_if"] == game["win_flags"] and lost["show_if"] == ["!" + game["win_flags"][0]]
+    # Both openings round up the goats, so losing or giving up never blocks Danfor's lesson.
+    assert won["effects"] == lost["effects"] == {"flags": ["goats_rounded"]}
+    assert [c["effects"]["battle"] for c in after[-1]["choices"] if "effects" in c] == ["greymere_spar_danfor"]
+
+
+def test_gells_crate_is_lifted_from_the_crate_itself():
+    env = json.loads((ROOT / "game/assets/environment/environment.json").read_text())["assets"]
+    shop = LOCATIONS["gell_shop"]
+    crate = next(p for p in shop["props"] if p["asset"] == "crates" and p["tile"] == [4, 9])
+    x, y, w, h = env["crates"]["collision"]
+    solid = {(crate["tile"][0] + x + dx, crate["tile"][1] + y + dy) for dx in range(w) for dy in range(h)}
+    lifts = {tuple(i["tile"]) for i in shop["interactions"] if i.get("flag") == "crates_picked"}
+    assert lifts and lifts <= solid
+    steps = loaders.load_quests()["side_gell_crates"]["steps"]
+    assert [s["flag"] for s in steps] == ["crates_picked", "crates_delivered"]
 
 
 def test_timing_rounds_get_faster_and_narrower():
@@ -65,6 +87,9 @@ def test_bad_minigames_fail_clearly(monkeypatch):
                           "wander_speed": 1}}
     monkeypatch.setattr(loaders, "_load_records", lambda *a, **k: records)
     with pytest.raises(DataValidationError, match="pen must sit inside"):
+        loaders.load_minigames()
+    records["broken"]["pen"]["x"] = 1
+    with pytest.raises(DataValidationError, match="win_text is required"):
         loaders.load_minigames()
     records["broken"].update(kind="timing", rounds=[{"speed": 1, "band": 0.2, "prize": {}}])
     with pytest.raises(DataValidationError, match="flag is required"):

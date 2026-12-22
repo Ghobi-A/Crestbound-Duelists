@@ -98,58 +98,10 @@
    "show_if": [
     "stage>=morning",
     "!goats_rounded"
-   ]
-  },
-  {
-   "speaker": "",
-   "lines": [
-    "It takes the better part of an hour. Joey is enthusiastic and almost no help. The last goat surrenders under the pear tree."
    ],
    "effects": {
-    "flags": [
-     "goats_rounded"
-    ]
-   },
-   "show_if": [
-    "stage>=morning",
-    "!goats_rounded"
-   ]
-  },
-  {
-   "speaker": "Danfor",
-   "lines": [
-    "Joey. Kai. Goats.",
-    "Three things I didn't want to see before breakfast."
-   ],
-   "portrait": "danfor",
-   "show_if": [
-    "stage>=morning",
-    "!goats_rounded"
-   ]
-  },
-  {
-   "speaker": "Danfor",
-   "lines": [
-    "Since you're both up and already out of breath: lesson. Kai first. Joey, you're holding the goats.",
-    "Guard up. If you two are going to be stupid, you'll be stupid with your guard up."
-   ],
-   "portrait": "danfor",
-   "choices": [
-    {
-     "label": "Ready when you are.",
-     "effects": {
-      "battle": "greymere_spar_danfor"
-     }
-    },
-    {
-     "label": "Give me a minute.",
-     "next": "spar_later"
-    }
-   ],
-   "show_if": [
-    "stage>=morning",
-    "!goats_rounded"
-   ]
+    "minigame": "orchard_roundup"
+   }
   },
   {
    "speaker": "Joey",
@@ -250,6 +202,67 @@
    "portrait": "joey",
    "show_if": [
     "stage>=cordon"
+   ]
+  }
+ ],
+ "goats_gathered": [
+  {
+   "speaker": "",
+   "lines": [
+    "Five goats, one pen, one shut gate. Joey was enthusiastic throughout and almost no help."
+   ],
+   "staging": "scene",
+   "effects": {
+    "flags": [
+     "goats_rounded"
+    ]
+   },
+   "show_if": [
+    "orchard_goats_penned"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "It takes the better part of an hour. Joey is enthusiastic and almost no help. The last goat surrenders under the pear tree."
+   ],
+   "staging": "scene",
+   "effects": {
+    "flags": [
+     "goats_rounded"
+    ]
+   },
+   "show_if": [
+    "!orchard_goats_penned"
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Joey. Kai. Goats.",
+    "Three things I didn't want to see before breakfast."
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Since you're both up and already out of breath: lesson. Kai first. Joey, you're holding the goats.",
+    "Guard up. If you two are going to be stupid, you'll be stupid with your guard up.",
+    "There's one I'll call out before I swing it. When I call it, Brace. Don't be brave. Brace."
+   ],
+   "portrait": "danfor",
+   "choices": [
+    {
+     "label": "Ready when you are.",
+     "effects": {
+      "battle": "greymere_spar_danfor"
+     }
+    },
+    {
+     "label": "Give me a minute.",
+     "next": "spar_later"
+    }
    ]
   }
  ],
@@ -1339,6 +1352,22 @@
    ],
    "portrait": "joey",
    "staging": "scene"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Sit down before you fall down. Both of you. I have one roll of bandage left and no patience."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She checks Joey's eyes, then your ribs, then her own shield arm, in that order. When you stand up again, your legs agree to it."
+   ],
+   "effects": {
+    "recover": true
+   }
   },
   {
    "speaker": "Warden Almyra",

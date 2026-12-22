@@ -16,7 +16,7 @@ const DESTINATIONS := {
 		"civara": ["civara_hall", 15, 7], "stabilise": ["civara_hall", 15, 7],
 		"assessment": ["civara_hall", 6, 6],
 	},
-	"side_gell_crates": {"pickup": ["gell_shop", 4, 10], "deliver": ["inn", 12, 4]},
+	"side_gell_crates": {"pickup": ["gell_shop", 4, 9], "deliver": ["inn", 12, 4]},
 	"side_grey_wolf": {"den": ["route_01", 10, 28]},
 	"side_joey_wager": {"first": ["route_01", 41, 24], "rematch": ["greymere", 15, 20]},
 	"side_ferris_ledger": {"find": ["route_01", 7, 15], "return": ["greymere", 14, 27]},
@@ -70,8 +70,6 @@ static func objective(quest: Dictionary) -> Dictionary:
 		return story_hint()
 	for step: Dictionary in quest.get("steps", []):
 		if not GameState.has_flag(str(step.flag)):
-			if quest.get("id") == "side_gell_crates" and not GameState.has_flag("crates_picked"):
-				return {"id": "pickup", "text": "Lift the crate in Gell’s shop, bottom left."}
 			return step
 	return {}
 

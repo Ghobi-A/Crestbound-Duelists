@@ -745,18 +745,25 @@
   },
   "danfor_shield_rush": {
     "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
     "ai_tags": [
       "damage"
     ],
     "animation_key": "charge",
     "area_shape": "single",
+    "call": "Heavy one coming. Guard up!",
     "class_id": "enemy",
     "cooldown_turns": 1,
     "id": "danfor_shield_rush",
     "is_buff_move": false,
     "move_type": "physical",
     "name": "Shield Rush",
-    "power": 18,
+    "power": 42,
     "property": "impact",
     "range": 1,
     "resource_cost": 0,

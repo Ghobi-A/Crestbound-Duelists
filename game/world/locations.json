@@ -2490,8 +2490,21 @@
         },
         {
           "tile": [
+            3,
+            9
+          ],
+          "verb": "Lift",
+          "flag": "crates_picked",
+          "show_if": [
+            "gell_crates_asked",
+            "!crates_picked"
+          ],
+          "text": "A crate of lamp oil, labelled INN in Gell's careful hand. It is heavier than Gell said."
+        },
+        {
+          "tile": [
             4,
-            10
+            9
           ],
           "verb": "Lift",
           "flag": "crates_picked",

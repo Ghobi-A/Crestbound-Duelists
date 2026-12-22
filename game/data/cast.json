@@ -27,7 +27,7 @@
     "position": "front",
     "sprite_key": "danfor",
     "stat_scale": {
-      "hp": 0.85
+      "hp": 0.7
     }
   },
   "greymaw": {

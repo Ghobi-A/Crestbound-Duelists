@@ -84,6 +84,7 @@ quests:
     summary: Gell owes the inn a crate of lamp oil and would rather not walk.
     start_flag: gell_crates_asked
     steps:
+      - {id: pickup, text: "Lift the crate in Gell's shop, bottom left.", flag: crates_picked}
       - {id: deliver, text: Carry the lamp oil to the inn., flag: crates_delivered}
     reward: {crowns: 30}
 

@@ -70,7 +70,7 @@ cast:
     name: Danfor
     class_id: guardian
     move_ids: [shield_bash, fortify, danfor_shield_rush]
-    stat_scale: {hp: 0.85}
+    stat_scale: {hp: 0.7}
     ai_profile: defensive
     position: front
     sprite_key: danfor

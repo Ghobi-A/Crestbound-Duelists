@@ -328,6 +328,9 @@ def _moves() -> dict[str, dict]:
         bonus = record.get("resonance_bonus", 0)
         if not isinstance(bonus, int) or not 0 <= bonus <= 100:
             raise DataValidationError(f"{where}: resonance_bonus must be an integer in [0, 100].")
+        call = record.get("call")
+        if call is not None and not (isinstance(call, str) and call.strip() and record.get("telegraph", False)):
+            raise DataValidationError(f"{where}: call is the line spoken as a telegraph winds up; it needs telegraph: true and some text.")
         sfx = record.get("sfx")
         if sfx is not None and (not isinstance(sfx, str) or not re.fullmatch(r"[a-z0-9_]+", sfx)):
             raise DataValidationError(f"{where}: sfx must be a battle sound cue name (lowercase, e.g. beast_roar).")
@@ -1050,6 +1053,9 @@ def load_minigames() -> dict[str, dict]:
             raise DataValidationError(f"{where}: kind must be one of {_MINIGAME_KINDS}.")
         if not isinstance(record["win_flags"], list) or not record["win_flags"]:
             raise DataValidationError(f"{where}: win_flags must be a non-empty list.")
+        after = record.get("after_dialogue")
+        if after is not None and not (isinstance(after, str) and after):
+            raise DataValidationError(f"{where}: after_dialogue must name a conversation.")
         if record["kind"] == "herd":
             arena, pen = record.get("arena", {}), record.get("pen", {})
             for key in ("goats", "time_limit"):
@@ -1061,6 +1067,9 @@ def load_minigames() -> dict[str, dict]:
             if not (0 <= pen.get("x", -1) and pen.get("x", 0) + pen.get("width", 0) <= arena.get("width", 0)
                     and 0 <= pen.get("y", -1) and pen.get("y", 0) + pen.get("height", 0) <= arena.get("height", 0)):
                 raise DataValidationError(f"{where}: the pen must sit inside the arena.")
+            for key in ("win_text", "lose_text"):
+                if not isinstance(record.get(key), str) or not record[key].strip():
+                    raise DataValidationError(f"{where}: {key} is required.")
         else:
             rounds = record.get("rounds")
             if not isinstance(rounds, list) or not rounds:

@@ -155,9 +155,10 @@ def scenario_specs():
         specs.append({"id": f"greymaw_{seed}", "seed": 1300 + seed, "players": [c("kai_unbonded", **extra)],
                       "enemies": [c("greymaw")], "inventory": {"potion": 2, "hi_potion": 1, "clearwater": 1},
                       "policy": "setup" if seed == 1 else "tactical"})
-    specs.append({"id": "fang_vs_brace", "seed": 1310,
+    specs.append({"id": "fang_vs_brace", "seed": 1411,
                   "players": [c("kai_unbonded", equipment="greymaw_fang", move_ids=["kai_strike", "wild_swing"])],
-                  "enemies": [c("danfor")]})
+                  # His own HP scale, so tuning the story's spar never ends this before he Braces.
+                  "enemies": [c("danfor", stat_scale={"hp": 0.85})]})
     specs.append({"id": "dispel_buffs", "seed": 1311,
                   "players": [_duelist("Kai", "sorcerer", move_ids=["null_burst", "shadow_lash"])],
                   "enemies": [_duelist("Showboat", "warrior", crest=False, move_ids=["rallying_roar"], ai_profile="legacy")]})

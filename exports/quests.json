@@ -245,6 +245,11 @@
     "start_flag": "gell_crates_asked",
     "steps": [
       {
+        "flag": "crates_picked",
+        "id": "pickup",
+        "text": "Lift the crate in Gell's shop, bottom left."
+      },
+      {
         "flag": "crates_delivered",
         "id": "deliver",
         "text": "Carry the lamp oil to the inn."
