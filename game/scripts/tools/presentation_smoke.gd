@@ -168,6 +168,7 @@ func check_story_dialogue() -> void:
 	await get_tree().create_timer(0.3).timeout
 	var almyra: Node2D = box._stage._figures["almyra"]
 	var liora: Node2D = box._stage._figures["liora"]
+	check((almyra.get_meta("sheet") as Dictionary).has("painting"), "Conversation should use the detailed painting, not the battle sheet")
 	check(almyra.modulate.r > 0.95 and liora.modulate.r < 0.7 and almyra.get_index() > liora.get_index(), "Active speaker not emphasised")
 	check(box._tab.visible and box._tab_label.text == "WARDEN ALMYRA", "Nameplate missing for the speaker")
 	check(is_equal_approx(box._tab.get_rect().get_center().x, box._stage.figure_x("almyra")), "Nameplate not aligned with the speaking figure")
@@ -428,6 +429,12 @@ func check_quest_tracking() -> void:
 	var menu := PauseMenu.new()
 	add_child(menu)
 	menu.open()
+	check(menu._landing.visible and not menu._page.visible, "The field menu should open on its landing")
+	menu.tab = menu.tabs.find("Inventory")
+	await press(pad_event(JOY_BUTTON_A))
+	check(menu.paged and menu.in_content and menu._page.visible and not menu._landing.visible, "Confirm should open the chosen page")
+	await press(pad_event(JOY_BUTTON_B))
+	check(menu.visible and not menu.paged and menu._landing.visible, "Back should return to the landing")
 	menu.select_tab("Journal")
 	menu.in_content = true
 	menu._content_input(0, 0, true)

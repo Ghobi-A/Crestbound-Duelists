@@ -1,9 +1,10 @@
 extends CanvasLayer
 class_name PauseMenu
-## The field menu: Party, Status, Abilities, Crests, Entities, Inventory,
-## Journal, Settings, Save and Title on one full-screen page. Up/Down picks
-## a tab; Confirm steps into it where there is something to change
-## (Abilities, Inventory, Settings, Save, Title); Back steps out, then closes.
+## The field menu. It opens on PauseLanding, over the live world: Up/Down
+## picks an entry and Confirm opens its page, stepping straight in where there
+## is something to change (Abilities, Inventory, Settings, Save, Title).
+## Back always returns to the landing, then closes. On a page with nothing to
+## change, Up/Down turns to the neighbouring pages.
 ## Presentation and intent only: every change goes through GameState,
 ## AudioSettings or GraphicsSettings, and the owner saves (save_requested).
 
@@ -15,7 +16,7 @@ const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 const FILTERS := ["Main", "Side", "Completed", "Lore"]
 const LORE_FILTER := 3
 const TABS := ["Party", "Status", "Abilities", "Equip", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
-const ENTERABLE := ["Abilities", "Equip", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
+const ENTERABLE := ["Party", "Abilities", "Equip", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
 const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 ## The playtest debug tab (GameState.debug_enabled: ?debug=1 on the web).
 ## Every row goes through GameState or the normal travel and battle paths.
@@ -55,6 +56,13 @@ const ART := Rect2(120, 12, 118, 128)      # inside CONTENT; bleeds off the righ
 const TEXT_COLUMN := 146.0                 # what a page may use beside the illustration
 const ART_TABS := ["Status", "Abilities", "Equip"]
 const PARTY_CARDS := 4
+## The Party page is one full-width spread: who, their painting, their numbers,
+## and their Crest and loadout along the foot.
+const WHO := Rect2(6, 21, 66, 106)
+const PAINTING := Rect2(73, 20, 148, 107)   # head at its middle; feet run behind the foot panel
+const NUMBERS := Rect2(222, 21, 92, 106)
+const FOOT := Rect2(6, 129, 308, 32)
+const WHO_PITCH := 25.0
 const TAB_TOP := 22.0
 const TAB_PITCH := 12.5
 
@@ -62,15 +70,19 @@ var tab := 0
 var tabs: Array = TABS.duplicate()
 var debug_class := 0
 var debug_choices := {}
+var paged := false             # a page is open; else the landing shows
 var in_content := false
 var row := 0
 var member_index := 0
 var status_text := ""
 var journal_filter := 0
 var show_destination := false
+var _landing: PauseLanding
+var _backdrop: UiBackdrop
 var _page: Control
 var _frame: Control             # panels, under the illustration
 var _art: TextureRect           # the page's Duelist, large, at the right
+var _painting: TextureRect      # the Party page's Duelist
 var _portraits: Array[TextureRect] = []
 var _hints: HintBar
 var _settings: SettingsPanel
@@ -80,7 +92,8 @@ func _ready() -> void:
 	layer = 12
 	if GameState.debug_enabled():
 		tabs.append("Debug")
-	UiBackdrop.create(self, 0.74)
+	_backdrop = UiBackdrop.create(self, 0.74)
+	_landing = PauseLanding.create(self)
 	_frame = Control.new()
 	_frame.size = PresentationLayout.CANVAS
 	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -95,6 +108,14 @@ func _ready() -> void:
 	_art = TextureRect.new()
 	PresentationLayout.texture_box(_art, ART)
 	window.add_child(_art)
+	var stand := Control.new()
+	stand.position = PAINTING.position
+	stand.size = PAINTING.size
+	stand.clip_contents = true
+	stand.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(stand)
+	_painting = TextureRect.new()
+	stand.add_child(_painting)
 	_page = Control.new()
 	_page.size = PresentationLayout.CANVAS
 	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -102,7 +123,7 @@ func _ready() -> void:
 	add_child(_page)
 	for i in PARTY_CARDS:
 		var portrait := TextureRect.new()
-		PresentationLayout.texture_box(portrait, Rect2(CONTENT.position + Vector2(9, 21 + i * 28), Vector2(20, 22)))
+		PresentationLayout.texture_box(portrait, Rect2(_who_card(i).position + Vector2(1.5, 1.5), Vector2(18, 20)))
 		add_child(portrait)
 		_portraits.append(portrait)
 	_hints = HintBar.create(self, Rect2(0, 166, 320, 12), [])
@@ -117,9 +138,12 @@ func _ready() -> void:
 func open() -> void:
 	visible = true
 	show_destination = false
+	paged = false
 	in_content = false
 	row = 0
 	status_text = ""
+	_landing.modulate.a = 0.0
+	create_tween().tween_property(_landing, "modulate:a", 1.0, 0.12)
 	AudioRouter.play_sfx("ui", "confirm", -4.0)
 	_refresh()
 
@@ -137,6 +161,7 @@ func current_tab() -> String:
 func select_tab(name: String) -> void:
 	## Jump to a tab (tools and screenshots).
 	tab = maxi(0, tabs.find(name))
+	paged = true
 	in_content = false
 	row = 0
 	_refresh()
@@ -151,7 +176,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var vertical := int(event.is_action_pressed("move_down")) - int(event.is_action_pressed("move_up"))
 	var horizontal := int(event.is_action_pressed("move_right")) - int(event.is_action_pressed("move_left"))
 	if event.is_action_pressed("cancel"):
-		if in_content:
+		if paged:
+			paged = false
 			in_content = false
 			status_text = ""
 			AudioRouter.play_sfx("ui", "cancel", -6.0)
@@ -163,7 +189,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			tab = wrapi(tab + vertical, 0, tabs.size())
 			status_text = ""
 			AudioRouter.play_sfx("ui", "move", -6.0)
-		elif horizontal != 0 and current_tab() in ["Status", "Abilities", "Equip", "Crests", "Entities"]:
+		elif event.is_action_pressed("interact") and not paged:
+			paged = true
+			in_content = current_tab() in ENTERABLE
+			row = 0
+			AudioRouter.play_sfx("ui", "confirm", -6.0)
+		elif horizontal != 0 and paged and current_tab() in ["Party", "Status", "Abilities", "Equip", "Crests", "Entities"]:
 			member_index = wrapi(member_index + horizontal, 0, maxi(1, GameState.party.size()))
 			AudioRouter.play_sfx("ui", "move", -6.0)
 		elif event.is_action_pressed("interact") and current_tab() in ENTERABLE:
@@ -179,6 +210,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 	match current_tab():
+		"Party":
+			if vertical + horizontal != 0:
+				member_index = wrapi(member_index + signi(vertical + horizontal), 0, maxi(1, GameState.party.size()))
+				AudioRouter.play_sfx("ui", "move", -6.0)
 		"Abilities":
 			var slots := _loadout().size()
 			if vertical != 0:
@@ -458,7 +493,20 @@ func _affinity(build: Dictionary) -> Dictionary:
 # ── Drawing ──────────────────────────────────────────────────────────
 
 func _refresh() -> void:
-	var hints: Array = [["move_v", "Tab"], ["cancel", "Close"]]
+	_landing.visible = not paged
+	for part in [_backdrop, _frame, _art, _painting, _page]:
+		part.visible = paged
+	_hints.align = HORIZONTAL_ALIGNMENT_CENTER if paged else HORIZONTAL_ALIGNMENT_LEFT
+	_hints.position.x = 0.0 if paged else 9.0
+	if not paged:
+		_hints.set_items([["move_v", "Choose"], ["interact", "Open"], ["cancel", "Close"]])
+		_landing.refresh(tabs, tab)
+		_settings.visible = false
+		_settings.active = false
+		for portrait in _portraits:
+			portrait.visible = false
+		return
+	var hints: Array = [["move_v", "Tab"], ["cancel", "Back"]]
 	if in_content and current_tab() == "Journal":
 		hints = [["move_h", "Filter"], ["move_v", "Quest"], ["interact", "Track"], ["cancel", "Back"]]
 		if journal_filter == LORE_FILTER:
@@ -471,12 +519,14 @@ func _refresh() -> void:
 		hints = [["move_v", "Item"], ["interact", "Use"], ["cancel", "Back"]]
 		if GameState.party.size() > 1:
 			hints.insert(1, ["move_h", "On whom"])
+	elif in_content and current_tab() == "Party":
+		hints = [["move_v", "Duelist"], ["cancel", "Back"]]
 	elif in_content:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
-		hints = [["move_v", "Tab"], ["interact", "Open"], ["cancel", "Close"]]
+		hints = [["move_v", "Tab"], ["interact", "Choose" if current_tab() == "Party" else "Open"], ["cancel", "Back"]]
 	elif current_tab() in ["Status", "Abilities", "Equip", "Crests", "Entities"] and GameState.party.size() > 1:
-		hints = [["move_v", "Tab"], ["move_h", "Duelist"], ["cancel", "Close"]]
+		hints = [["move_v", "Tab"], ["move_h", "Duelist"], ["cancel", "Back"]]
 	_hints.set_items(hints)
 	_settings.visible = current_tab() == "Settings"
 	_settings.active = in_content and current_tab() == "Settings"
@@ -489,6 +539,9 @@ func _refresh() -> void:
 func _refresh_art() -> void:
 	## The Duelist this page is about stands beside it, half in shadow.
 	_art.visible = false
+	_painting.visible = false
+	if current_tab() == "Party" and not _member().is_empty():
+		_show_painting(str(GameState.member_build(_member()).get("sprite_key", "")))
 	if current_tab() in ART_TABS and not _member().is_empty():
 		UiArt.apply_figure(_art, str(GameState.member_build(_member()).get("sprite_key", "")))
 		_art.modulate = Color(0.72, 0.76, 0.88, 0.85)
@@ -502,16 +555,45 @@ func _text(at: Vector2, text: String, size := 7, colour := UiStyle.TEXT, width :
 	UiStyle.draw_text(_page, at, text, size, colour, width, HORIZONTAL_ALIGNMENT_LEFT, weight)
 
 
+func _show_painting(sprite_key: String) -> void:
+	## Head in the middle of the stand, whatever the figure holds out to the
+	## side; a Duelist without a painting stands there as in battle.
+	var picture := UiArt.picture("characters", str(CharacterPresentation.record_for(sprite_key).get("canonical_id", "")))
+	if picture == null:
+		PresentationLayout.texture_box(_painting, Rect2(Vector2(8, 2), PAINTING.size - Vector2(16, 4)))
+		UiArt.apply_figure(_painting, sprite_key)
+		return
+	_painting.texture = picture
+	_painting.material = null
+	_painting.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var width := picture.get_width() * PAINTING.size.y / picture.get_height()
+	PresentationLayout.texture_box(_painting, Rect2((PAINTING.size.x - width) / 2.0 - 14.0, 1, width, PAINTING.size.y))
+	_painting.visible = true
+
+
+func _who_card(index: int) -> Rect2:
+	return Rect2(WHO.position + Vector2(3, 3 + index * WHO_PITCH), Vector2(WHO.size.x - 6, 23))
+
+
 func _draw_frame() -> void:
+	if current_tab() == "Party":
+		UiStyle.draw_panel(_frame, WHO, UiStyle.NEUTRAL, false)
+		UiStyle.draw_panel(_frame, NUMBERS, UiStyle.COMMAND)
+		# The great Crest behind the Duelist.
+		UiStyle.draw_crest(_frame, Vector2(104, 58), 30.0, Color(UiStyle.GOLD, 0.13))
+		return
 	UiStyle.draw_panel(_frame, Rect2(6, 20, 76, 138), UiStyle.NEUTRAL, false)
 	UiStyle.draw_panel(_frame, CONTENT, UiStyle.COMMAND)
 
 
 func _draw_page() -> void:
-	UiStyle.draw_heading(_page, Vector2(9, 13), "Field Menu", 100, 8)
+	UiStyle.draw_heading(_page, Vector2(9, 13), "Party" if current_tab() == "Party" else "Field Menu", 100, 8)
 	var purse := "%d Crowns" % GameState.crowns
 	UiStyle.draw_text(_page, Vector2(0, 13), purse, 6, UiStyle.TEXT, 310, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 	UiStyle.draw_glyph(_page, "coin", Vector2(310 - UiStyle.text_width(purse, 6, UiStyle.INTERFACE) - 6, 11), 3.0, UiStyle.GOLD)
+	if current_tab() == "Party":
+		_draw_party()
+		return
 	var pitch := minf(TAB_PITCH, 132.0 / tabs.size())
 	for i in tabs.size():
 		var band := Rect2(10, TAB_TOP + 1 + i * pitch, 68, pitch - 1.0)
@@ -547,24 +629,90 @@ func _member_heading(label: String) -> Dictionary:
 
 
 func _draw_party() -> void:
-	_heading("Party")
 	for i in mini(PARTY_CARDS, GameState.party.size()):
-		var entry: Dictionary = GameState.party[i]
-		var build := GameState.member_build(entry)
-		var hp := GameState.member_hp(entry)
-		var hp_max := GameState.member_max_hp(entry)
-		var card := Rect2(CONTENT.position + Vector2(7, 19 + i * 28), Vector2(CONTENT.size.x - 14, 26))
-		UiStyle.draw_button(_page, card, false)
-		UiStyle.draw_portrait_frame(_page, Rect2(card.position + Vector2(1.5, 1.5), Vector2(21, 23)))
-		var x := card.position.x + 28
-		_text(Vector2(x, card.position.y + 10), str(build.get("name", entry.id)), 8, UiStyle.TEXT, 100, UiStyle.INTERFACE)
-		_text(Vector2(x, card.position.y + 19), "%s  ·  %s" % [_role(build), _crest_name(build)], 6, UiStyle.TEXT_DIM, 104)
-		var front := str(build.get("position", "front")) == "front"
-		UiStyle.draw_tag(_page, Vector2(card.end.x - 5, card.position.y + 9), "FRONT" if front else "BACK", UiStyle.GOLD if front else PlaceholderPalette.SPECTRAL_VIOLET, true)
-		var low := GameState.badly_hurt(entry, hp)
-		UiStyle.draw_text(_page, Vector2(card.position.x + 130, card.position.y + 18), "HP %d / %d" % [hp, hp_max], 6, UiStyle.HP_LOW if low else UiStyle.TEXT, card.size.x - 135, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
-		UiStyle.draw_bar(_page, Rect2(card.position.x + 135, card.position.y + 20.5, card.size.x - 140, 2.0), float(hp) / maxf(1.0, hp_max),
-			UiStyle.HP_LOW if low else UiStyle.HP_FILL, UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
+		var card := _who_card(i)
+		var here := i == clampi(member_index, 0, GameState.party.size() - 1)
+		UiStyle.draw_button(_page, card, here)
+		UiStyle.draw_portrait_frame(_page, Rect2(card.position + Vector2(1.5, 1.5), Vector2(18, 20)))
+		var at := GameState.member_build(GameState.party[i])
+		var first := str(at.get("name", "")).trim_prefix("Warden ").get_slice(" ", 0)
+		_text(card.position + Vector2(23, 10), first, 7, UiStyle.GOLD_BRIGHT if here else UiStyle.TEXT, -1, UiStyle.INTERFACE)
+		_text(card.position + Vector2(23, 18), "Front row" if str(at.get("position", "front")) == "front" else "Back row", 5, UiStyle.TEXT_DIM)
+	var entry := _member()
+	if entry.is_empty():
+		return
+	var build := GameState.member_build(entry)
+	var right := 217.0
+	var name_ := str(build.get("name", "")).trim_prefix("Warden ").get_slice(" ", 0).to_upper()
+	var line := func(y: float, text: String, size: int, ink: Color, face: String, spacing := 0.0) -> void:
+		UiStyle.draw_text(_page, Vector2(right - UiStyle.text_width(text, size, face, spacing), y), text, size, ink, -1, HORIZONTAL_ALIGNMENT_LEFT, face, spacing)
+	line.call(31.0, _role(build).to_upper(), 5, UiStyle.TEXT_DIM, UiStyle.DISPLAY, 1.0)
+	line.call(45.0, name_, 13, UiStyle.TEXT, UiStyle.DISPLAY, 0.5)
+	UiStyle.draw_fade(_page, Vector2(right, 50), -66, UiStyle.GOLD)
+	var tag := _crest_name(build)
+	if str(entry.get("id", "")) == "kai":
+		tag = "Lv %d  ·  %s" % [GameState.level, tag]
+	line.call(59.0, tag, 6, UiStyle.GOLD_BRIGHT, UiStyle.INTERFACE)
+	_draw_numbers(entry, build)
+	_draw_foot(build)
+
+
+func _draw_numbers(entry: Dictionary, build: Dictionary) -> void:
+	var x := NUMBERS.position.x + 7
+	var width := NUMBERS.size.x - 14
+	var y := NUMBERS.position.y + 10
+	var hp := GameState.member_hp(entry)
+	var hp_max := GameState.member_max_hp(entry)
+	var low := GameState.badly_hurt(entry, hp)
+	UiStyle.draw_glyph(_page, "health", Vector2(x + 3, y - 2.2), 2.6, UiStyle.HP_FILL_LIGHT)
+	_text(Vector2(x + 10, y), "HP", 6, UiStyle.TEXT, -1, UiStyle.INTERFACE)
+	UiStyle.draw_text(_page, Vector2(x, y), "%d / %d" % [hp, hp_max], 7, UiStyle.HP_LOW if low else UiStyle.TEXT, width, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+	UiStyle.draw_bar(_page, Rect2(x, y + 3, width, 2.5), float(hp) / maxf(1.0, hp_max),
+		UiStyle.HP_LOW if low else UiStyle.HP_FILL, UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
+	var stats := GameState.member_stats(entry)
+	var shown := 0
+	for stat in UiStyle.STAT_COLUMNS:
+		if str(stat[0]) == "hp":
+			continue
+		var at := Vector2(x + (shown % 2) * (width / 2.0 + 2.0), y + 18 + floorf(shown / 2.0) * 11)
+		UiStyle.draw_glyph(_page, stat[2], at + Vector2(3, -2.2), 2.6, stat[3])
+		_text(at + Vector2(9, 0), str(stat[0]).to_upper(), 6, UiStyle.TEXT_DIM, -1, UiStyle.INTERFACE)
+		UiStyle.draw_text(_page, at, str(int(stats.get(stat[0], 0))), 7, UiStyle.TEXT, width / 2.0 - 3.0, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+		shown += 1
+	y += 57
+	UiStyle.draw_fade(_page, Vector2(x, y - 5), width, Color(UiStyle.GOLD, 0.4))
+	var affinity := _affinity(build)
+	var worn: Array = []
+	for slot in EQUIP_SLOTS:
+		var piece := GameState.worn_in(entry, slot[0])
+		if piece != "":
+			worn.append(str(GameData.get_equipment(piece).get("name", piece)))
+	var rows := [["Weak to", ", ".join(affinity.get("weak", [])).capitalize()], ["Resists", ", ".join(affinity.get("resist", [])).capitalize()],
+		["Wearing", worn[0] if worn.size() == 1 else ("%d pieces" % worn.size() if not worn.is_empty() else "")]]
+	for i in rows.size():
+		_text(Vector2(x, y + 4 + i * 10), rows[i][0], 6, UiStyle.GOLD, -1, UiStyle.INTERFACE)
+		_text(Vector2(x + 32, y + 4 + i * 10), rows[i][1] if rows[i][1] != "" else "Nothing", 6, UiStyle.TEXT, width - 32, UiStyle.INTERFACE)
+
+
+func _draw_foot(build: Dictionary) -> void:
+	UiStyle.draw_panel(_page, FOOT, UiStyle.COMMAND)
+	var y := FOOT.position.y
+	var crest := GameData.get_crest(str(build.get("crest_id", ""))) if str(build.get("crest_id", "")) != "" else {}
+	UiStyle.draw_crest(_page, Vector2(20, y + 16), 9.0, UiStyle.GOLD_BRIGHT if not crest.is_empty() else UiStyle.TEXT_DIM)
+	_text(Vector2(34, y + 10), str(crest.get("name", "No Crest")), 7, UiStyle.GOLD_BRIGHT, 80, UiStyle.INTERFACE)
+	var about := UiStyle.wrap(str(crest.get("description", "")).get_slice(".", 0) + ("." if not crest.is_empty() else ""), 80, 5)
+	for i in mini(2, about.size()):
+		_text(Vector2(34, y + 18 + i * 7), about[i], 5, UiStyle.TEXT_DIM)
+	UiStyle.draw_shade(_page, Rect2(119, y + 5, 0.5, FOOT.size.y - 10), Color(UiStyle.GOLD, 0.5), Color(UiStyle.GOLD, 0.15))
+	var moves := _loadout()
+	for i in moves.size():
+		var move := GameData.get_move(str(moves[i]))
+		var cell := Rect2(Vector2(124 + (i % 2) * 94, y + 3.5 + floorf(i / 2.0) * 13), Vector2(91, 12))
+		UiStyle.draw_button(_page, cell, false)
+		UiStyle.draw_glyph(_page, ActionMenu.glyph_for({"kind": "move", "move": move}), cell.position + Vector2(8, 6), 3.2, UiStyle.GOLD)
+		_text(cell.position + Vector2(16, 8.4), str(move.get("name", moves[i])), 6, UiStyle.TEXT, 58, UiStyle.INTERFACE)
+		if int(move.get("power", 0)) > 0:
+			UiStyle.draw_text(_page, cell.position + Vector2(0, 8.4), str(int(move.power)), 6, UiStyle.TEXT_DIM, cell.size.x - 5, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 
 
 func _draw_status() -> void:

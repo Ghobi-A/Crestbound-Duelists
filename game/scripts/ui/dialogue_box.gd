@@ -44,6 +44,7 @@ const STORY_PANEL_RECT := Rect2(8, 126, 304, 50)
 const STORY_TEXT_RECT := Rect2(10, 6, 284, 32)
 const STORY_FONT_SIZE := 8
 const STORY_TAB_HEIGHT := 11.0
+const TAB_MARK := 13.0         # the crest at the nameplate's left
 
 var active := false
 var staged := false
@@ -122,7 +123,8 @@ func _ready() -> void:
 	_tab = UiPanel.create(Vector2.ZERO, Vector2(60, STORY_TAB_HEIGHT), UiStyle.COMMAND, false)
 	_tab.visible = false
 	add_child(_tab)
-	_tab_label = UiStyle.make_label(_tab, Rect2(0, 1, 60, STORY_TAB_HEIGHT - 2), "", 7, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY)
+	_tab.add_child(UiDecor.create("mark", Rect2(4, 2, 7, 7)))
+	_tab_label = UiStyle.make_label(_tab, Rect2(TAB_MARK, 1, 60, STORY_TAB_HEIGHT - 2), "", 7, UiStyle.GOLD_BRIGHT, UiStyle.DISPLAY)
 	_tab_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_tab_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_choice_box = Control.new()
@@ -287,10 +289,10 @@ func _place_tab(speaker: String) -> void:
 	if speaker.is_empty():
 		return
 	var label := speaker.to_upper()
-	var width := clampf(UiStyle.text_width(label, 7, UiStyle.DISPLAY, 0.0) + 14.0, 40.0, 150.0)
+	var width := clampf(UiStyle.text_width(label, 7, UiStyle.DISPLAY, 0.0) + 8.0 + TAB_MARK, 40.0, 150.0)
 	_tab.custom_minimum_size = Vector2(width, STORY_TAB_HEIGHT)
 	_tab.size = _tab.custom_minimum_size
-	_tab_label.size.x = width
+	_tab_label.size.x = width - TAB_MARK - 5.0
 	_tab_label.text = label
 	_tab_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	var x := _stage.figure_x(_speaker_key)

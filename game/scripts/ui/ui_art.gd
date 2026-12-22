@@ -4,7 +4,7 @@ extends RefCounted
 ## a screen asks for its picture and falls back to art the game already has
 ## until the file is delivered (docs/UI_ART_REQUESTS.md lists them).
 ##   res://assets/ui/art/crests/<crest_id>.png
-##   res://assets/ui/art/characters/<canonical character id>.png
+##   res://assets/ui/art/characters/<canonical character id>.png  (conversations)
 ##   res://assets/ui/art/items/<item_id>.png
 
 const ROOT := "res://assets/ui/art/"
@@ -16,14 +16,14 @@ static func picture(kind: String, id: String) -> Texture2D:
 
 
 static func apply_figure(node: TextureRect, sprite_key: String) -> void:
-	## A Duelist's illustration, else their full battle figure.
+	## A Duelist's full battle figure (menus). The "characters" paintings stop
+	## at mid-thigh and belong to conversations (StoryStage).
 	var record := CharacterPresentation.record_for(sprite_key)
 	node.texture = null
 	node.material = null
 	node.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if not record.is_empty():
-		node.texture = picture("characters", str(record.canonical_id))
-		if node.texture == null and record.has("battle_rect"):
+		if record.has("battle_rect"):
 			var crop := AtlasTexture.new()
 			crop.atlas = CharacterPresentation.atlas(record)
 			crop.region = CharacterPresentation.rect(record.battle_rect)

@@ -2,7 +2,8 @@ class_name StoryStage
 extends Control
 ## The staging behind an authored story conversation (DialogueBox with
 ## "staging": "scene"): the live location softened into a backdrop, and the
-## cast drawn large from their battle sheets. Kai stands on the left facing
+## cast drawn large: the detailed painting of a character when there is one
+## (UiArt "characters"), else their battle sheet. Kai stands on the left facing
 ## right; the other speakers stand on the right facing him, so every line
 ## has an eyeline. The active speaker steps forward in full light and the
 ## listeners sink back into shadow. Presentation only: it reads the
@@ -18,6 +19,7 @@ const LISTENER := Color(0.4, 0.43, 0.55)
 const NARRATION := Color(0.62, 0.65, 0.74)
 const SINK := 5.0              # listeners drop this far
 const EASE := 0.18
+const BUST := 0.64              # a painting shows this much of the body, hair to mid-thigh
 
 var _backdrop: ColorRect
 var _cast: Control             # clips the figures at the panel's foot
@@ -36,6 +38,19 @@ func _ready() -> void:
 	material.shader = load("res://scripts/ui/story_backdrop.gdshader")
 	_backdrop.material = material
 	add_child(_backdrop)
+	var place := Control.new()
+	place.size = PresentationLayout.CANVAS
+	place.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	place.draw.connect(func() -> void:
+		var name_ := str(WorldCatalog.location(str(GameState.location_id)).get("name", "")).to_upper()
+		if name_ == "":
+			return
+		var width := UiStyle.text_width(name_, 6, UiStyle.DISPLAY, 1.0)
+		UiStyle.draw_text(place, Vector2(310 - width, 11), name_, 6, UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 1.0)
+		UiStyle.draw_ornament(place, Vector2(304 - width, 9), 1.8, UiStyle.GOLD_BRIGHT)
+		UiStyle.draw_fade(place, Vector2(310, 15), -width - 30.0, UiStyle.GOLD))
+	add_child(place)
+	visibility_changed.connect(place.queue_redraw)
 	_cast = Control.new()
 	_cast.size = Vector2(PresentationLayout.CANVAS.x, CAST_BOTTOM)
 	_cast.clip_contents = true
@@ -55,6 +70,8 @@ static func figure_record(portrait_key: String) -> Dictionary:
 	## The manifest record whose battle sheet can stand in a story scene, or
 	## {} when the speaker has no large art (townsfolk keep their portrait).
 	var record := CharacterPresentation.record_for(resolve(portrait_key))
+	if UiArt.picture("characters", str(record.get("canonical_id", ""))) != null:
+		return record
 	var path := str(record.get("battle_sheet", ""))
 	if path == "" or not ResourceLoader.exists(path) or VisualAsset.sidecar_for(path).is_empty():
 		return {}
@@ -135,9 +152,20 @@ func focus(portrait_key: String) -> void:
 
 
 func _add_figure(record: Dictionary, x: float, faces_left: bool, height: float, ensemble: bool) -> void:
+	var sprite := Sprite2D.new()
+	var painting := UiArt.picture("characters", str(record.canonical_id))
+	if painting != null:
+		# Painted facing right, head in the middle of the picture.
+		sprite.texture = painting
+		sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		sprite.flip_h = faces_left
+		sprite.centered = false
+		sprite.scale = Vector2.ONE * (height * BUST / painting.get_height())
+		sprite.position = Vector2(-painting.get_width() / 2.0 * sprite.scale.x, -height)
+		_place(sprite, record, x, faces_left, ensemble, {"painting": sprite.scale.y, "sprite": sprite, "foot": -height * (1.0 - BUST)})
+		return
 	var path := str(record.battle_sheet)
 	var sidecar: Dictionary = VisualAsset.sidecar_for(path)
-	var sprite := Sprite2D.new()
 	sprite.texture = load(path)
 	if str(record.canonical_id) == "almyra":
 		var matte := ShaderMaterial.new()
@@ -154,17 +182,23 @@ func _add_figure(record: Dictionary, x: float, faces_left: bool, height: float, 
 	sprite.scale = Vector2.ONE * scale_factor
 	var anchor := Vector2(float(sidecar.anchor[0]), float(sidecar.anchor[1]))
 	sprite.position = -PresentationLayout.mirrored_anchor(anchor, frame.x, flip) * scale_factor
+	_place(sprite, record, x, faces_left, ensemble, {"sprite": sprite, "frame": frame, "columns": int(sidecar.get("columns", 0)),
+		"idle": sidecar.get("states", {}).get("idle", {"start": 0, "count": 1, "fps": 1})})
+
+
+func _place(sprite: Sprite2D, record: Dictionary, x: float, faces_left: bool, ensemble: bool, sheet: Dictionary) -> void:
 	var holder := Node2D.new()
 	holder.add_child(sprite)
 	var home := Vector2(x, 167.0 if ensemble else FEET_Y)
 	holder.set_meta("home", home)
-	holder.set_meta("sheet", {"sprite": sprite, "frame": frame, "columns": int(sidecar.get("columns", 0)),
-		"idle": sidecar.get("states", {}).get("idle", {"start": 0, "count": 1, "fps": 1}), "time": 0.55 * _order.size()})
+	sheet.time = 0.55 * _order.size()
+	holder.set_meta("sheet", sheet)
 	holder.modulate = Color(NARRATION, 0.0)
 	var entry_x := 0.0 if ensemble else (16.0 if faces_left else -16.0)
 	holder.position = home + Vector2(entry_x, SINK + 4.0)
 	_cast.add_child(holder)
-	_set_frame(holder, 0)
+	if not sheet.has("painting"):
+		_set_frame(holder, 0)
 	var id := str(record.canonical_id)
 	_figures[id] = holder
 	_order.append(id)
@@ -189,5 +223,11 @@ func _process(delta: float) -> void:
 		var holder: Node2D = _figures[id]
 		var sheet: Dictionary = holder.get_meta("sheet")
 		sheet.time += delta
+		if sheet.has("painting"):
+			# A slow breath, rising from the waist.
+			var breath := 1.0 + 0.006 * sin(float(sheet.time) * 1.9)
+			(sheet.sprite as Sprite2D).scale.y = float(sheet.painting) * breath
+			(sheet.sprite as Sprite2D).position.y = float(sheet.foot) - (sheet.sprite as Sprite2D).texture.get_height() * float(sheet.painting) * breath
+			continue
 		var count := maxi(1, int(sheet.idle.get("count", 1)))
 		_set_frame(holder, int(sheet.time * float(sheet.idle.get("fps", 5))) % count)

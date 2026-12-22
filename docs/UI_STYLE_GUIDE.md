@@ -40,11 +40,18 @@ owner's mockup of 2026-12-22, used as a reference.)
 - **Battle screen.** Encounter title top left; the turn order top centre in
   true projected order with both teams together, the commanded Duelist large
   in their own place; commands on the right; one card per combatant below.
-- **Results.** The battle HUD hides. Victory keeps the party in view;
-  defeat sinks the field into crimson haze (off when Screen shake and
-  flashes is Off).
+- **Results.** The battle HUD hides and the outcome takes the frame: blue
+  silk and gold motes for a victory, with the rewards on a rail between two
+  gilt rules; crimson cloud for a defeat (`result_backdrop.gdshader`, held
+  still when Screen shake and flashes is Off).
+- **Field menu.** `PauseLanding` opens over the live world: icon menu left,
+  followed quest above it, map and party health right, purse and Crest along
+  the foot. Confirm opens a page; Back always returns to the landing.
+- **Characters.** Conversations and the Party page use the detailed
+  paintings in `assets/ui/art/characters/` (weapons away); battles and the
+  other menu pages use the battle figures.
 - **Illustrations.** `UiArt` looks for optional large art and falls back to
-  existing sprites. See `UI_ART_REQUESTS.md`.
+  existing art. See `UI_ART_REQUESTS.md`.
 
 ## Accent grammar
 

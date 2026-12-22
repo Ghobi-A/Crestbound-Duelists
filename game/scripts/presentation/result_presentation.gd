@@ -11,6 +11,12 @@ const WIDTH := 174.0
 const INSET := 12.0
 const ROW_HEIGHT := 15.0
 const ROW_GAP := 3.0
+const CONTINUE_WIDTH := 100.0
+const REWARD_ROW := 13.0
+const REWARD_WIDTH := 250.0
+const REWARD_ICON := 13.0       # room for the icon left of its words
+const REWARD_GAP := 16.0
+
 func _exit_label() -> String:
 	if GameState.mode == "quick":
 		return "Back to Quick Battle"
@@ -31,30 +37,26 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 	## `silent`: no result music or sting (encounters with `silent_result`).
 	layer = 20
 	_active = true
-	var shade := UiBackdrop.create(self, 0.8, 0.0 if victory or ComfortSettings.impact() <= 0.0 else 1.0, victory)
+	var shade := _backdrop(victory)
 	var key := "victory" if victory else "defeat"
 	_choices = ["retry", "give_up"] if not victory and can_retry else ["continue"]
 	var weak := GameState.weak_retry() if _choices.size() > 1 else {}
-	var reward_lines := PackedStringArray()
-	if victory:
-		for reward in rewards:
-			reward_lines.append_array(UiStyle.wrap(str(reward), WIDTH - INSET * 2, 7, UiStyle.MEDIUM))
 	_choice_top = 66.0
 	if not weak.is_empty():
 		# Retrying from a sliver of HP repeats the loss: lead with recovery.
 		_choice_top = 76.0
 		_cursor = 1
 	var footer_y := 58.0
-	if not reward_lines.is_empty():
-		footer_y = 76.0 + reward_lines.size() * 10.0
+	var rows := _reward_rows(rewards) if victory else []
+	if victory:
+		_choice_top = 62.0 + (rows.size() * REWARD_ROW + 14.0 if not rows.is_empty() else 0.0)
+		footer_y = _choice_top + ROW_HEIGHT
 	elif _choices.size() > 1:
 		footer_y = _choice_top + _choices.size() * (ROW_HEIGHT + ROW_GAP) + 4
 	elif not victory:
 		footer_y = 68.0
 	var size := Vector2(WIDTH, footer_y + 14)
 	var origin := ((PresentationLayout.CANVAS - size) / 2.0).round()
-	if victory:
-		origin.y = minf(origin.y, 8.0)   # the party stays in view beneath the words
 	# The words stand in open space: the mark, the outcome, then the choice.
 	var banner := Control.new()
 	banner.position = origin
@@ -85,10 +87,10 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 		_label(banner, Rect2(0, 51, WIDTH, 10), "Retry keeps your pre-battle HP and items." if can_retry else "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
 	if not weak.is_empty():
 		_label(banner, Rect2(0, 62, WIDTH, 10), "%s began this fight at %d / %d HP." % [weak.name, weak.hp, weak.max], 7, UiStyle.HP_LOW, UiStyle.MEDIUM)
-	if not reward_lines.is_empty():
-		_label(banner, Rect2(0, 53, WIDTH, 10), "Rewards", 6, UiStyle.GOLD, UiStyle.MEDIUM, HORIZONTAL_ALIGNMENT_CENTER, 1)
-		for i in reward_lines.size():
-			_label(banner, Rect2(INSET, 66 + i * 10, WIDTH - INSET * 2, 10), reward_lines[i], 7, UiStyle.TEXT, UiStyle.MEDIUM)
+	if victory:
+		_add_rewards(banner, rows)
+		var plate := Rect2((WIDTH - CONTINUE_WIDTH) / 2.0, _choice_top, CONTINUE_WIDTH, ROW_HEIGHT)
+		banner.add_child(UiDecor.create("selection", plate))
 	if _choices.size() > 1:
 		for i in _choices.size():
 			banner.add_child(UiDecor.create("button", Rect2(INSET, _choice_top + i * (ROW_HEIGHT + ROW_GAP), WIDTH - INSET * 2, ROW_HEIGHT)))
@@ -101,7 +103,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 				"Retry the battle" if i == 0 else _exit_label(), 8, UiStyle.TEXT, UiStyle.INTERFACE, HORIZONTAL_ALIGNMENT_LEFT))
 		_refresh_choices()
 	var hints := [["move_v", "Choose"], ["interact", "Confirm"]] if _choices.size() > 1 else [["interact", "Continue"]]
-	var footer := HintBar.create(banner, Rect2(INSET, footer_y, WIDTH - INSET * 2, 14), hints)
+	var footer := HintBar.create(banner, Rect2(INSET, _choice_top + 0.5 if victory else footer_y, WIDTH - INSET * 2, 14), hints)
 	footer.colour = UiStyle.TEXT
 	shade.modulate.a = 0.0
 	banner.modulate.a = 0.0
@@ -116,6 +118,74 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 		AudioRouter.play_music(key, 0.2)
 		if not AudioRouter.has_cue("music", key):
 			AudioRouter.play_sfx("battle", key)
+
+
+func _backdrop(victory: bool) -> ColorRect:
+	## Blue silk or crimson cloud; still when shake and flashes are off, and a
+	## plain shade on the Low preset.
+	var shade := ColorRect.new()
+	shade.size = PresentationLayout.CANVAS
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.color = Color(UiStyle.OBSIDIAN, 1.0) if victory else Color("1a0a10")
+	if GraphicsSettings.preset() != GraphicsSettings.LOW:
+		var look := ShaderMaterial.new()
+		look.shader = preload("res://scripts/presentation/result_backdrop.gdshader")
+		look.set_shader_parameter("victory", victory)
+		look.set_shader_parameter("drift", 0.0 if ComfortSettings.impact() <= 0.0 else 1.0)
+		shade.material = look
+	add_child(shade)
+	return shade
+
+
+func _reward_rows(rewards: Array) -> Array:
+	## Rewards side by side, wrapped to the rail: [[{text, width}], ...].
+	var rows: Array = []
+	var used := 0.0
+	for reward in rewards:
+		var text := str(reward)
+		var width := UiStyle.text_width(text, 8, UiStyle.INTERFACE) + REWARD_ICON
+		if rows.is_empty() or used + width > REWARD_WIDTH:
+			rows.append([])
+			used = 0.0
+		rows[-1].append({"text": text, "width": width})
+		used += width + REWARD_GAP
+	return rows
+
+
+func _add_rewards(banner: Control, rows: Array) -> void:
+	if rows.is_empty():
+		return
+	var rail := Control.new()
+	rail.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rail.draw.connect(func() -> void:
+		var middle := WIDTH / 2.0
+		for y in [56.0, 62.0 + rows.size() * REWARD_ROW]:
+			for side in [-1.0, 1.0]:
+				UiStyle.draw_fade(rail, Vector2(middle, y), side * 118.0, Color(UiStyle.GOLD, 0.75))
+		for i in rows.size():
+			var span := -REWARD_GAP
+			for entry in rows[i]:
+				span += float(entry.width) + REWARD_GAP
+			var x := middle - span / 2.0
+			var y := 59.0 + i * REWARD_ROW
+			for entry in rows[i]:
+				_draw_reward_icon(rail, str(entry.text), Vector2(x + 5.0, y + REWARD_ROW / 2.0))
+				UiStyle.draw_text(rail, Vector2(x + REWARD_ICON, y + REWARD_ROW / 2.0 + 3.0), str(entry.text), 8, UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+				x += float(entry.width) + REWARD_GAP)
+	banner.add_child(rail)
+
+
+func _draw_reward_icon(canvas: Control, text: String, at: Vector2) -> void:
+	for item in ItemCatalog.all():
+		if text.begins_with(str(item.get("name", "?")) + " ×"):
+			UiIcons.draw_item(canvas, str(item.id), Rect2(at - Vector2(6, 6), Vector2(12, 12)))
+			return
+	if text.ends_with(" crowns"):
+		UiStyle.draw_glyph(canvas, "coin", at, 4.0, UiStyle.GOLD_BRIGHT)
+	elif text == "Party fully restored":
+		UiStyle.draw_glyph(canvas, "health", at, 3.6, UiStyle.HP_FILL_LIGHT)
+	else:
+		UiStyle.draw_crest(canvas, at, 4.4, UiStyle.GOLD_BRIGHT)
 
 
 func _label(parent: Control, box: Rect2, text: String, font_size: int, colour: Color, weight: String, alignment := HORIZONTAL_ALIGNMENT_CENTER, spacing := 0) -> Label:

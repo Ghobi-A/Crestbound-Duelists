@@ -22,6 +22,7 @@ extends Node
 ##   party_formation — party setup with a reordered, all-front formation.
 ##   dialogue_long — the longest Greymere line with a portrait.
 ##   dialogue_scene — a staged story scene with two speakers (post_battle).
+##   victory_rewards — the result screen with a full set of reward lines.
 ##   victory / defeat — result screens via test-only health fixtures.
 ##   class_<id>    — Greymere town square as each of Kai's six classes.
 ##   gell_shop / joey_home / kai_house — the explorable homes and shop.
@@ -58,6 +59,7 @@ const SCENE_PATHS := {
 	"pause_menu": "res://scenes/overworld/greymere.tscn",
 	# menu_<tab>: the field menu open on one tab (PauseMenu.TABS).
 	"menu_party": "res://scenes/overworld/greymere.tscn",
+	"menu_party_mage": "res://scenes/overworld/greymere.tscn",
 	"menu_status": "res://scenes/overworld/greymere.tscn",
 	"menu_abilities": "res://scenes/overworld/greymere.tscn",
 	"menu_equip": "res://scenes/overworld/greymere.tscn",
@@ -83,6 +85,7 @@ const SCENE_PATHS := {
 	"party_formation": "res://scenes/ui/party_setup.tscn",
 	"victory": "res://scenes/battle/party_battle.tscn",
 	"defeat": "res://scenes/battle/party_battle.tscn",
+	"victory_rewards": "res://scenes/battle/party_battle.tscn",
 	"battle_1v1": "res://scenes/battle/party_battle.tscn",
 	"battle_2v2": "res://scenes/battle/party_battle.tscn",
 	"battle_3v1": "res://scenes/battle/party_battle.tscn",
@@ -185,6 +188,11 @@ func _ready() -> void:
 		if target == "inventory_used": GameState.party[0]["current_hp"] = 30
 		scene._trade.open(false)
 		if target == "inventory_used": _press_trade(scene._trade)
+	elif target == "victory_rewards":
+		scene.hud.visible = false
+		var result := ResultPresentation.new()
+		scene.add_child(result)
+		result.show_result(true, ["Party fully restored", "10 crowns", "12 XP", "Level up: Kai reached level 3", "Clearwater × 1"])
 	elif target == "pause_menu":
 		scene.open_menu()
 	elif target.begins_with("minigame_"):
@@ -210,6 +218,9 @@ func _ready() -> void:
 			for item_id in ["potion", "hi_potion", "clearwater", "resonance_tonic"]:
 				GameState.inventory[item_id] = int(GameState.inventory.get(item_id, 0)) + 2
 		scene.open_menu()
+		if target == "menu_party_mage":
+			scene._pause.member_index = 2
+			target = "menu_party"
 		scene._pause.select_tab("Journal" if target == "menu_lore" else target.trim_prefix("menu_").capitalize())
 		if target == "menu_lore":
 			scene._pause.in_content = true

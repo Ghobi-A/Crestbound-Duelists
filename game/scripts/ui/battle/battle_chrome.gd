@@ -33,7 +33,7 @@ func _draw() -> void:
 	var footer := float(PresentationLayout.FOOTER_TOP)
 
 	# A soft sky shade keeps the title and turn order legible over bright art.
-	UiStyle.draw_vignette_band(self, Rect2(0, 0, width, 42), 0.7, 0.0, 12)
+	UiStyle.draw_vignette_band(self, Rect2(0, 0, width, 42), 0.7, 0.0)
 
 	# The encounter: the crest mark, its name, the round and the objective.
 	UiStyle.draw_crest(self, Vector2(11, 11), 7.0, UiStyle.GOLD)
@@ -63,7 +63,7 @@ func _draw() -> void:
 		UiStyle.draw_pointer(self, rail[-1] + Vector2(TurnToken.LEAD / 2.0 + 3.0, 0), thread, 2.2)
 
 	# The floor darkens under the party cards instead of meeting a hard deck.
-	UiStyle.draw_vignette_band(self, Rect2(0, deck - 14, width, 180 - deck + 14), 0.0, 0.8, 14)
+	UiStyle.draw_vignette_band(self, Rect2(0, deck - 14, width, 180 - deck + 14), 0.0, 0.8)
 	if footer_left != "":
 		UiStyle.draw_text(self, Vector2(8, footer + 5.4), footer_left.to_upper(), 5, UiStyle.GOLD_BRIGHT, 140, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 0.7)
 	UiStyle.draw_text(self, Vector2(width - 156, footer + 5.4), footer_right.to_upper(), 5, UiStyle.TEXT_DIM, 148, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.DISPLAY)

@@ -353,30 +353,6 @@ static func draw_header_underline(canvas: CanvasItem, rect: Rect2, role := COMMA
 	canvas.draw_rect(Rect2(Vector2(rect.position.x, rect.end.y - HAIR), Vector2(rect.size.x, HAIR)), accent_color(role))
 
 
-static func draw_glow_frame(canvas: CanvasItem, rect: Rect2, colour: Color, reach := 3.0, strength := 0.35) -> void:
-	## Soft light around a frame: concentric hairline frames fading outward,
-	## so lit HUD elements read as gilded glass rather than flat boxes.
-	var steps := maxi(2, int(reach / HAIR))
-	for i in steps:
-		var t := float(i + 1) / float(steps)
-		draw_frame(canvas, rect.grow(i * HAIR + HAIR), Color(colour, strength * (1.0 - t) * (1.0 - t)), HAIR)
-
-
-static func draw_gilded_band(canvas: CanvasItem, rect: Rect2, colour := GOLD_BRIGHT) -> void:
-	## The focused command row: a warm vertical gradient, a bright double
-	## frame, a light sweep along the top edge and an outer glow.
-	var steps := 8
-	for i in steps:
-		var t := float(i) / float(steps - 1)
-		canvas.draw_rect(Rect2(rect.position + Vector2(0, rect.size.y * i / steps), Vector2(rect.size.x, rect.size.y / steps + 0.05)),
-			Color(colour.darkened(0.55), lerpf(0.42, 0.16, t)))
-	canvas.draw_rect(Rect2(rect.position + Vector2(1, 0.6), Vector2(rect.size.x - 2, 0.6)), Color(1, 0.95, 0.8, 0.22))
-	draw_glow_frame(canvas, rect, colour, 2.5, 0.45)
-	draw_frame(canvas, rect, colour)
-	draw_frame(canvas, rect.grow(-1.0), Color(colour, 0.25))
-	draw_pointer(canvas, Vector2(rect.position.x - 1.2, rect.position.y + rect.size.y / 2.0), colour)
-
-
 static func draw_key_cap(canvas: CanvasItem, at: Vector2, key: String, label: String, colour := TEXT_DIM) -> float:
 	## A button prompt: a rounded key cap with its letter, then the action in
 	## the interface face (functional text is never ornate). `at` is the cap's left/vertical centre; returns the width used.
@@ -428,14 +404,19 @@ static func draw_portrait_frame(canvas: CanvasItem, rect: Rect2, active := false
 	draw_frame(canvas, rect, (GOLD if active else Color("3a4458")))
 
 
-static func draw_vignette_band(canvas: CanvasItem, rect: Rect2, top_alpha: float, bottom_alpha: float, steps := 12) -> void:
+static func draw_vignette_band(canvas: CanvasItem, rect: Rect2, top_alpha: float, bottom_alpha: float) -> void:
 	## Vertical gradient of the outer surface colour, used to fade the
-	## battlefield into the HUD and the title bar into the sky.
-	var h := rect.size.y / float(steps)
-	for i in steps:
-		var t := (float(i) + 0.5) / float(steps)
-		canvas.draw_rect(Rect2(rect.position + Vector2(0, i * h), Vector2(rect.size.x, h + 0.05)),
-			Color(0.02, 0.03, 0.05, lerpf(top_alpha, bottom_alpha, t)))
+	## battlefield into the HUD and the title bar into the sky. One shaded
+	## quad: stacked strips showed their seams at uneven window scales.
+	draw_shade(canvas, rect, Color(0.02, 0.03, 0.05, top_alpha), Color(0.02, 0.03, 0.05, bottom_alpha))
+
+
+static func draw_shade(canvas: CanvasItem, rect: Rect2, from: Color, to: Color, horizontal := false) -> void:
+	## A square-cornered wash from one colour to another.
+	var a := rect.position
+	var b := rect.end
+	canvas.draw_polygon(PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)]),
+		PackedColorArray([from, to, to, from] if horizontal else [from, from, to, to]))
 
 
 static func draw_glyph(canvas: CanvasItem, glyph: String, centre: Vector2, radius := 2.4, colour := GOLD) -> void:
