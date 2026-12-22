@@ -63,7 +63,8 @@ func _ready() -> void:
 	room.set_shader_parameter("wall_warmth", 0.15 if style == "court" else 1.0)
 	material = room
 	if style == "court":
-		modulate = COURT_TINT
+		modulate = COURT_TINT   # the decor; the room itself takes it as a uniform
+		room.set_shader_parameter("tint", Vector3(COURT_TINT.r, COURT_TINT.g, COURT_TINT.b))
 		_build_water()
 		_dress_court()
 		if location_id == "court_chamber":

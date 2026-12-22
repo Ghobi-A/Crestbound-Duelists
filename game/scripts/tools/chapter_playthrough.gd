@@ -293,9 +293,7 @@ func _guidance() -> Dictionary:
 		for id in GameData.datasets.get("quests", {}):
 			if str(id).begins_with("main_") and GameState.quest_state(GameData.datasets.quests[id]) == "active":
 				GameState.tracked_quest_id = str(id)
-	var quest: Dictionary = GameData.datasets.get("quests", {}).get(GameState.tracked_quest_id, {})
-	if quest.is_empty() or GameState.quest_state(quest) != "active":
-		quest = {}
+	var quest := QuestMap.followed_quest()
 	return {"text": str(QuestMap.objective(quest).get("text", "")), "goal": QuestMap.destination(quest)}
 
 
@@ -663,7 +661,8 @@ func _result(scene: Node, id: String) -> void:
 			note("hopeless_battle", {"encounter": id})
 			ended = true
 			return
-		if int(losses[id]) % 4 == 0 and scene.result_presentation._choices.size() > 1:
+		# Otherwise take whichever choice the screen opens on.
+		if int(losses[id]) % 4 == 0 and scene.result_presentation._choices.size() > 1 and scene.result_presentation._cursor == 0:
 			await _press("move_down", "reading")   # give up this time and recover
 	await _press("interact", "reading")
 	await _wait(0.4, "transition")

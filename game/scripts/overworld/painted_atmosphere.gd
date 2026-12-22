@@ -22,6 +22,20 @@ var interior := false   # rooms bring their own light
 var cold := false       # the Hollow Court's grade instead of candlelight
 var map_tiles := Vector2.ONE
 var props: Array = []
+## The hour outdoors, from the story: the survey goes down at dusk, and
+## Greymere wakes to "grey morning light". Other stages are plain day.
+const HOURS := {
+	"cordon": {"warm": Color(1.10, 0.96, 0.78), "cool": Color(0.88, 0.84, 0.98), "vignette": 0.16, "sun": 0.62, "halo": 1.35},
+	"incident": {"warm": Color(0.86, 0.70, 0.74), "cool": Color(0.50, 0.54, 0.86), "vignette": 0.30, "sun": 0.10, "halo": 2.6},
+	"aftermath": {"warm": Color(0.93, 0.95, 0.97), "cool": Color(0.78, 0.86, 0.98), "vignette": 0.16, "sun": 0.12, "halo": 0.8},
+}
+const DAY := {"warm": Color(1.04, 1.01, 0.92), "cool": Color(0.86, 0.95, 1.06), "vignette": 0.12, "sun": 0.48, "halo": 1.0}
+const HOUR_PLACES := ["greymere", "route_01"]
+const HOUR_CHANGE := 2.5   # seconds for the light to turn after a story beat
+var _hour := ""
+var _grade: ShaderMaterial
+var _sun: ShaderMaterial
+var _halo_gain := 1.0
 var _halos: Array[Sprite2D] = []
 var _clock := 0.0
 
@@ -42,12 +56,43 @@ func _ready() -> void:
 		shader.set_shader_parameter("noise_tex", load(DIRECTORY + "noise.png"))
 		shader.set_shader_parameter("map_tiles", map_tiles)
 		if i == 1:
-			shader.set_shader_parameter("strength", 0.48)
+			shader.set_shader_parameter("strength", hour_look(location_id).sun)
+			_sun = shader
 		pass_node.material = shader
 		pass_node.draw.connect(func(): pass_node.draw_rect(Rect2(Vector2.ZERO, map_tiles * TILE), Color.WHITE))
 		add_child(pass_node)
 	_build_prop_lights()
 	_build_grade()
+	_hour = hour()
+	_halo_gain = hour_look(location_id).halo
+
+
+static func hour() -> String:
+	## Morning comes with the Choir's fall, a conversation before the story
+	## stage itself moves on to the aftermath.
+	if GameState.story_stage == "incident" and GameState.has_flag("court_sealed_choir_won"):
+		return "aftermath"
+	return GameState.story_stage
+
+
+static func hour_look(place: String) -> Dictionary:
+	if GameState.mode != "story" or not HOUR_PLACES.has(place):
+		return DAY
+	return HOURS.get(hour(), DAY)
+
+
+func _turn_hour() -> void:
+	## A story beat moved the clock while Kai stands here: let the light turn.
+	_hour = hour()
+	if _grade == null:
+		return
+	var look := hour_look(location_id)
+	var tween := create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	for key in ["warm", "cool", "vignette"]:
+		tween.tween_property(_grade, "shader_parameter/" + key, look[key], HOUR_CHANGE)
+	if _sun != null:
+		tween.tween_property(_sun, "shader_parameter/strength", look.sun, HOUR_CHANGE)
+	tween.tween_property(self, "_halo_gain", look.halo, HOUR_CHANGE)
 
 
 func _build_prop_lights() -> void:
@@ -97,11 +142,13 @@ func _build_grade() -> void:
 	var rect := ColorRect.new()
 	rect.size = PresentationLayout.CANVAS
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rect.material = grade_material("court" if interior and cold else ("interior" if interior else "outdoor"))
+	rect.material = grade_material("court" if interior and cold else ("interior" if interior else "outdoor"), location_id)
+	if not interior:
+		_grade = rect.material
 	layer.add_child(rect)
 
 
-static func grade_material(mood: String) -> ShaderMaterial:
+static func grade_material(mood: String, place := "") -> ShaderMaterial:
 	## The screen grade for one mood; shared with battle staging so a place
 	## is graded the same whether the party walks it or fights in it.
 	var shader := ShaderMaterial.new()
@@ -117,11 +164,17 @@ static func grade_material(mood: String) -> ShaderMaterial:
 		shader.set_shader_parameter("warm", Color(1.04, 1.0, 0.91))
 		shader.set_shader_parameter("cool", Color(0.84, 0.86, 1.0))
 		shader.set_shader_parameter("vignette", 0.19)
+	elif mood == "outdoor":
+		var look := hour_look(place)
+		for key in ["warm", "cool", "vignette"]:
+			shader.set_shader_parameter(key, look[key])
 	return shader
 
 
 func _process(delta: float) -> void:
 	_clock += delta
+	if _hour != "" and _hour != hour():
+		_turn_hour()
 	for i in _halos.size():
 		# Slow candle-like flicker, desynchronised per lantern.
-		_halos[i].modulate.a = 0.82 + 0.12 * sin(_clock * 2.3 + i * 1.9) + 0.06 * sin(_clock * 5.1 + i)
+		_halos[i].modulate.a = _halo_gain * (0.82 + 0.12 * sin(_clock * 2.3 + i * 1.9) + 0.06 * sin(_clock * 5.1 + i))

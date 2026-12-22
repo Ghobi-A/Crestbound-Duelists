@@ -63,7 +63,7 @@ func build(stage: Node2D, location: String) -> void:
 	var grade := ColorRect.new()
 	grade.size = PresentationLayout.CANVAS
 	grade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	grade.material = PaintedAtmosphere.grade_material(mood)
+	grade.material = PaintedAtmosphere.grade_material(mood, GameState.location_id)
 	grade.material.set_shader_parameter("amount", look.grade)
 	layer.add_child(grade)
 

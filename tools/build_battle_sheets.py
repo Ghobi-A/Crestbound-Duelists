@@ -37,7 +37,8 @@ OUT = ROOT / "game/assets/battle/cast"
 CHARACTERS = ROOT / "game/assets/rework/characters.json"
 COLUMNS = 8
 # State: (first source frame, fps, loop, ping-pong). Idle keeps frame 00 (the
-# authored pose) so the loop starts and ends on the approved art. Breathing
+# authored pose) so the loop starts and ends on the approved art, unless
+# IDLE_TAKES names a reviewed loop. Breathing
 # and recoil play forward then back, so they return to their first pose
 # instead of popping from the last generated frame.
 STATES = {
@@ -45,6 +46,19 @@ STATES = {
     "attack": (1, 14, False, False),
     "hit": (1, 12, False, True),
     "defeat": (1, 9, False, False),
+}
+# Idle loops that leave out a reviewed-bad frame: PixelLab drew a stray spell
+# burst, a white flash or a different orb into one pose, and a loop shows it
+# every second or two (Hale struck his own face while talking). Each tuple is
+# the whole loop, as source frame numbers.
+IDLE_TAKES = {
+    "hale": (0, 1, 2, 1),
+    "assessor": (0, 1, 2, 3, 2, 1),
+    "kai_mage": (1, 2, 3, 4, 3, 2),
+    "kai_neutral": (1, 2, 3, 4, 3, 2),
+    "kai_sorcerer": (1, 2, 3, 4, 3, 2),
+    "riven_husk": (0, 0, 1, 1),
+    "sealed_choir": (0, 1, 2, 2, 1),
 }
 # Optional states, built when their source frames exist (PixelLab poses
 # reviewed for this pass): Brace plants and raises the guard, then holds its
@@ -153,6 +167,8 @@ def build(name: str) -> dict:
         if ping_pong:
             # A loop wraps back to its first frame itself; a one-shot ends on it.
             sequence += sequence[-2:0:-1] if loop else sequence[-2::-1]
+        if state == "idle" and name in IDLE_TAKES:
+            sequence = [idle[index] for index in IDLE_TAKES[name]]
         fx, fy = feet(sequence[0])
         dx, dy = round(anchor_x - fx), anchor_y - fy
         states[state] = {"start": len(frames), "count": len(sequence), "fps": fps, "loop": loop}

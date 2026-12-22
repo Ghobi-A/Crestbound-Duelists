@@ -79,6 +79,20 @@ def test_idle_loop_does_not_bob_or_slide():
         assert max(feet) - min(feet) <= 1.0, (name, feet)
 
 
+def test_idle_loop_carries_no_stray_flash():
+    # A generated spell burst or white-out in one idle pose repeats every
+    # second or two (IDLE_TAKES). Lights may flicker; a flash may not.
+    for name in ANIMATED:
+        sidecar, image = _sheet(name)
+        idle = sidecar["states"]["idle"]
+        shares = []
+        for i in range(idle["start"], idle["start"] + idle["count"]):
+            frame = _frame(sidecar, image, i)
+            opaque = frame[:, :, 3] >= 128
+            shares.append(float((frame[:, :, :3].min(axis=2) > 215)[opaque].mean()))
+        assert max(shares) - min(shares) <= 0.015, (name, shares)
+
+
 def test_runtime_prefers_animated_sheets_and_keeps_tweens_secondary():
     source = (ROOT / "game/scripts/battle/duelist_sprite.gd").read_text()
     assert "if _setup_animated_sprite(record):" in source

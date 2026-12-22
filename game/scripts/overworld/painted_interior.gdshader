@@ -13,6 +13,9 @@ uniform vec4 door_rect = vec4(10.0, 11.0, 12.0, 12.0);
 uniform float wall_rows = 2.0;
 // Court rooms: the warm brick is desaturated toward cold stone (1.0 = as painted).
 uniform float wall_warmth = 1.0;
+// The room's light colour. A shader that writes COLOR replaces the node's
+// modulate, so a tint has to come in here to reach the floor and walls.
+uniform vec3 tint = vec3(1.0);
 
 varying vec2 tile_pos;
 
@@ -62,5 +65,5 @@ void fragment() {
 		float edge = min(min(abs(p.x - floor_rect.x), abs(p.x - floor_rect.z)), abs(p.y - floor_rect.w));
 		col += vec3(0.16, 0.11, 0.06) * wall_warmth * (1.0 - smoothstep(0.0, 0.15, edge));
 	}
-	COLOR = vec4(col, 1.0);
+	COLOR = vec4(col * tint, 1.0);
 }
