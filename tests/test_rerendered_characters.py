@@ -25,10 +25,9 @@ def test_townsfolk_and_trainers_are_rerendered():
                           "rowan", "squire", "challenger"}
 
 
-def test_sheets_rebuild_identically_from_sources():
-    before = {path: path.read_bytes() for path in _outputs()}
-    rerender.main()
-    assert {path: path.read_bytes() for path in _outputs()} == before
+def test_sheets_rebuild_identically_from_sources(rebuilds_identically):
+    kai = [ROOT / f"game/assets/overworld/kai_{name}.png" for name in ("assassin", "warrior")]
+    rebuilds_identically([*_outputs(), *kai], rerender.main)
 
 
 def test_rerendered_bodies_fill_the_frame_like_kai():

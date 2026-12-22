@@ -55,11 +55,8 @@ def test_cues_are_documented_for_the_audio_team():
         assert name in doc, cue["id"]
 
 
-def test_assets_rebuild_identically():
-    paths = sorted(ASSETS.glob("*.png")) + sorted(ASSETS.glob("*.json"))
-    before = {p: p.read_bytes() for p in paths}
-    builder.main()
-    assert {p: p.read_bytes() for p in paths} == before
+def test_assets_rebuild_identically(rebuilds_identically):
+    rebuilds_identically(sorted(ASSETS.glob("*.png")) + sorted(ASSETS.glob("*.json")), builder.main)
 
 
 def test_movie_is_presentation_only_and_wired_into_the_boot_flow():

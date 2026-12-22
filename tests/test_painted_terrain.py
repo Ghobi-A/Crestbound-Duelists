@@ -26,11 +26,8 @@ def test_greymere_town_and_outskirts_are_painted():
         assert not location["interior"]
 
 
-def test_painted_inputs_are_reproducible():
-    before = {path.name: path.read_bytes() for path in PAINTED.glob("*.png")}
-    builder.main()
-    after = {path.name: path.read_bytes() for path in PAINTED.glob("*.png")}
-    assert before == after
+def test_painted_inputs_are_reproducible(rebuilds_identically):
+    rebuilds_identically(PAINTED.glob("*.png"), builder.main)
 
 
 def test_fields_match_map_size():

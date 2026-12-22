@@ -34,12 +34,9 @@ def test_every_battle_record_is_animated_and_referenced():
         assert CHARACTERS[name]["battle_sheet"] == f"res://assets/battle/cast/{name}.png"
 
 
-def test_sheets_rebuild_identically():
+def test_sheets_rebuild_identically(rebuilds_identically):
     paths = [builder.OUT / f"{n}.{ext}" for n in ANIMATED for ext in ("png", "json")]
-    before = {p: p.read_bytes() for p in paths}
-    for name in ANIMATED:
-        builder.build(name)
-    assert {p: p.read_bytes() for p in paths} == before
+    rebuilds_identically(paths, lambda: [builder.build(name) for name in ANIMATED])
 
 
 def test_every_state_fits_its_sheet_and_frames_are_not_empty():

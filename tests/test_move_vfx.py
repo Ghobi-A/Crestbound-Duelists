@@ -37,11 +37,8 @@ def test_every_move_crest_and_brace_has_an_authored_effect_and_source():
     assert builder.out_dir("brace").name == "actions"
 
 
-def test_effects_rebuild_identically():
-    paths = sorted(builder.VFX.glob("*/*.png")) + sorted(builder.VFX.glob("*/*.json"))
-    before = {p: p.read_bytes() for p in paths}
-    builder.main()
-    assert {p: p.read_bytes() for p in paths} == before
+def test_effects_rebuild_identically(rebuilds_identically):
+    rebuilds_identically(sorted(builder.VFX.glob("*/*.png")) + sorted(builder.VFX.glob("*/*.json")), builder.main)
 
 
 def test_layers_share_frames_and_fit_the_runtime_contract():

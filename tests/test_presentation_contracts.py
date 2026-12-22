@@ -104,10 +104,12 @@ def test_scene_changes_use_semantic_transition_gateway() -> None:
 
 
 def test_ui_uses_the_licensed_vector_face_at_a_readable_size() -> None:
-    """The interface face is IBM Plex Mono (OFL), rendered as MSDF.
+    """The interface face is IBM Plex Sans (OFL), rasterised at output size.
 
-    The layout is drawn at 2x-6x of 320x180, so a vector face stays crisp at
-    every output size. UiStyle clamps every size to MIN_FONT_SIZE (5 logical
+    The layout is drawn at 2x-6x of 320x180. Godot re-rasterises dynamic
+    fonts at the stretched size, so they stay crisp at every output. MSDF is
+    off on purpose: these variable faces have overlapping contours, which it
+    drew as stray marks and stepped edges (see the title in the audit). UiStyle clamps every size to MIN_FONT_SIZE (5 logical
     px = 10 physical px at the smallest supported 640x360 output); direct
     theme overrides must respect the same floor.
     """
@@ -116,12 +118,12 @@ def test_ui_uses_the_licensed_vector_face_at_a_readable_size() -> None:
     assert (GAME / "assets/ui/fonts/OFL.txt").read_text(encoding="utf-8").startswith("Copyright")
     for weight in ("Regular", "Medium", "SemiBold"):
         imported = (GAME / f"assets/ui/fonts/IBMPlexSans-{weight}.ttf.import").read_text(encoding="utf-8")
-        assert "multichannel_signed_distance_field=true" in imported
-    # Serif display faces (titles, commands) are OFL and also MSDF.
+        assert "multichannel_signed_distance_field=false" in imported
+    # Serif display faces (titles, commands) are OFL, and rasterised too.
     for face in ("Cinzel", "EBGaramond"):
         assert (GAME / f"assets/ui/fonts/display/OFL-{face}.txt").read_text(encoding="utf-8").startswith("Copyright")
         imported = (GAME / f"assets/ui/fonts/display/{face}.ttf.import").read_text(encoding="utf-8")
-        assert "multichannel_signed_distance_field=true" in imported
+        assert "multichannel_signed_distance_field=false" in imported
     style = source("scripts/ui/ui_style.gd")
     floor = int(re.search(r"const MIN_FONT_SIZE := (\d+)", style).group(1))
     assert floor >= 5
