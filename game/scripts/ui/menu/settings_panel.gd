@@ -66,17 +66,20 @@ func _draw() -> void:
 		var track_x := band.position.x + band.size.x * 0.48
 		if selected:
 			UiStyle.draw_selection_band(self, band)
-			UiStyle.draw_frame(self, band, UiStyle.GOLD)
 		UiStyle.draw_text(self, Vector2(band.position.x + 5, baseline), str(rows[i][1]), 7,
 			UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 		if CHOICES.has(key):
 			var choice := GraphicsSettings.preset().capitalize() if key == "graphics" else ComfortSettings.label(key)
-			UiStyle.draw_text(self, Vector2(value_end - 58, baseline), "‹  %s  ›" % choice if selected else choice, 7,
-				UiStyle.TEXT, 58, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+			# Same arrows on every row: they say "this changes left and right".
+			var middle := value_end - 26.0
+			var arrows := UiStyle.GOLD_BRIGHT if selected else UiStyle.GOLD_DIM
+			UiStyle.draw_text(self, Vector2(middle - 24, baseline), choice, 7, UiStyle.TEXT, 48, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.INTERFACE)
+			UiStyle.draw_pointer(self, Vector2(middle + 28, baseline - 2.4), arrows, 2.0)
+			draw_colored_polygon(PackedVector2Array([Vector2(middle - 28, baseline - 2.4), Vector2(middle - 26, baseline - 4.0), Vector2(middle - 26, baseline - 0.8)]), arrows)
 		else:
 			var level := AudioSettings.level(key)
-			UiStyle.draw_bar(self, Rect2(track_x, band.position.y + band.size.y / 2.0 - 2.0, value_end - track_x - 17, 4),
-				float(level) / AudioSettings.MAX_LEVEL, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
+			UiStyle.draw_slider(self, Rect2(track_x, band.position.y + band.size.y / 2.0 - 2.0, value_end - track_x - 17, 4),
+				float(level) / AudioSettings.MAX_LEVEL, selected)
 			UiStyle.draw_text(self, Vector2(value_end - 14, baseline), str(level), 7, UiStyle.TEXT, 14,
 				HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 	if note != "":

@@ -112,9 +112,6 @@ func _draw() -> void:
 	var labels := ["CONFIRM ROUND", "BACK"]
 	for b in 2:
 		var rect: Rect2 = buttons[b]
-		if cursor == b:
-			UiStyle.draw_selection_band(self, rect, UiStyle.COMMAND)
-		else:
-			UiStyle.draw_frame(self, rect, Color("3b4459"))
+		UiStyle.draw_button(self, rect, cursor == b)
 		UiStyle.draw_text(self, Vector2(rect.position.x, rect.position.y + 5.8), labels[b], 5,
 			UiStyle.GOLD_BRIGHT if cursor == b else UiStyle.TEXT_DIM, rect.size.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM, 0.6)

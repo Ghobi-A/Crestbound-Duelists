@@ -51,6 +51,10 @@ const DEBUG_ROWS := [
 	["fight:the_rejected", "Fight: The Rejected"],
 ]
 const CONTENT := Rect2(86, 20, 226, 136)
+const ART := Rect2(120, 12, 118, 128)      # inside CONTENT; bleeds off the right edge
+const TEXT_COLUMN := 146.0                 # what a page may use beside the illustration
+const ART_TABS := ["Status", "Abilities", "Equip"]
+const PARTY_CARDS := 4
 const TAB_TOP := 22.0
 const TAB_PITCH := 12.5
 
@@ -65,6 +69,9 @@ var status_text := ""
 var journal_filter := 0
 var show_destination := false
 var _page: Control
+var _frame: Control             # panels, under the illustration
+var _art: TextureRect           # the page's Duelist, large, at the right
+var _portraits: Array[TextureRect] = []
 var _hints: HintBar
 var _settings: SettingsPanel
 
@@ -73,11 +80,31 @@ func _ready() -> void:
 	layer = 12
 	if GameState.debug_enabled():
 		tabs.append("Debug")
+	UiBackdrop.create(self, 0.74)
+	_frame = Control.new()
+	_frame.size = PresentationLayout.CANVAS
+	_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame.draw.connect(_draw_frame)
+	add_child(_frame)
+	var window := Control.new()
+	window.position = CONTENT.position + Vector2.ONE
+	window.size = CONTENT.size - Vector2.ONE * 2.0
+	window.clip_contents = true
+	window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(window)
+	_art = TextureRect.new()
+	PresentationLayout.texture_box(_art, ART)
+	window.add_child(_art)
 	_page = Control.new()
 	_page.size = PresentationLayout.CANVAS
 	_page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_page.draw.connect(_draw_page)
 	add_child(_page)
+	for i in PARTY_CARDS:
+		var portrait := TextureRect.new()
+		PresentationLayout.texture_box(portrait, Rect2(CONTENT.position + Vector2(9, 21 + i * 28), Vector2(20, 22)))
+		add_child(portrait)
+		_portraits.append(portrait)
 	_hints = HintBar.create(self, Rect2(0, 166, 320, 12), [])
 	_settings = SettingsPanel.new()
 	_settings.position = CONTENT.position + Vector2(5, 19)
@@ -346,6 +373,10 @@ const RESONANCE_EVENTS := {
 	"hit_hexed_target": "Hitting a Hexed foe", "hit_debuffed_target": "Hitting a weakened foe",
 	"magical_hit": "Landing a spell",
 }
+const CREST_HUES := {
+	"crimson": Color("c8394a"), "azure": Color("3f82d8"), "verdant": Color("3f9e63"), "ember": Color("e0762f"),
+	"glass": Color("9fd6e6"), "eclipse": Color("7a55c4"), "unsettled": Color("a99cc9"),
+}
 const EQUIP_SLOTS := [["main_hand", "Main hand"], ["off_hand", "Off hand"], ["armour", "Armour"], ["accessory", "Charm"]]
 
 
@@ -450,33 +481,62 @@ func _refresh() -> void:
 	_settings.visible = current_tab() == "Settings"
 	_settings.active = in_content and current_tab() == "Settings"
 	_settings.queue_redraw()
+	_refresh_art()
+	_frame.queue_redraw()
 	_page.queue_redraw()
+
+
+func _refresh_art() -> void:
+	## The Duelist this page is about stands beside it, half in shadow.
+	_art.visible = false
+	if current_tab() in ART_TABS and not _member().is_empty():
+		UiArt.apply_figure(_art, str(GameState.member_build(_member()).get("sprite_key", "")))
+		_art.modulate = Color(0.72, 0.76, 0.88, 0.85)
+	for i in _portraits.size():
+		_portraits[i].visible = false
+		if current_tab() == "Party" and i < GameState.party.size():
+			CharacterPresentation.apply_portrait(_portraits[i], str(GameState.member_build(GameState.party[i]).get("sprite_key", "")))
 
 
 func _text(at: Vector2, text: String, size := 7, colour := UiStyle.TEXT, width := -1.0, weight := UiStyle.REGULAR) -> void:
 	UiStyle.draw_text(_page, at, text, size, colour, width, HORIZONTAL_ALIGNMENT_LEFT, weight)
 
 
+func _draw_frame() -> void:
+	UiStyle.draw_panel(_frame, Rect2(6, 20, 76, 138), UiStyle.NEUTRAL, false)
+	UiStyle.draw_panel(_frame, CONTENT, UiStyle.COMMAND)
+
+
 func _draw_page() -> void:
-	_page.draw_rect(Rect2(Vector2.ZERO, PresentationLayout.CANVAS), Color(0.03, 0.035, 0.05, 0.9))
-	UiStyle.draw_text(_page, Vector2(10, 13), "FIELD MENU", 8, UiStyle.GOLD_BRIGHT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 1.5)
-	UiStyle.draw_text(_page, Vector2(0, 13), "%d crowns" % GameState.crowns, 6, UiStyle.GOLD, 310, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
-	UiStyle.draw_panel(_page, Rect2(6, 18, 76, 140), UiStyle.COMMAND, false)
-	var pitch := minf(TAB_PITCH, 134.0 / tabs.size())
+	UiStyle.draw_heading(_page, Vector2(9, 13), "Field Menu", 100, 8)
+	var purse := "%d Crowns" % GameState.crowns
+	UiStyle.draw_text(_page, Vector2(0, 13), purse, 6, UiStyle.TEXT, 310, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+	UiStyle.draw_glyph(_page, "coin", Vector2(310 - UiStyle.text_width(purse, 6, UiStyle.INTERFACE) - 6, 11), 3.0, UiStyle.GOLD)
+	var pitch := minf(TAB_PITCH, 132.0 / tabs.size())
 	for i in tabs.size():
-		var band := Rect2(10, TAB_TOP + i * pitch, 68, pitch - 1.5)
+		var band := Rect2(10, TAB_TOP + 1 + i * pitch, 68, pitch - 1.0)
 		if i == tab:
 			UiStyle.draw_selection_band(_page, band, UiStyle.COMMAND)
-		_text(band.position + Vector2(5, minf(8.0, pitch - 3.5)), tabs[i], 8, UiStyle.GOLD_BRIGHT if i == tab else UiStyle.TEXT, -1, UiStyle.INTERFACE)
-	UiStyle.draw_panel(_page, CONTENT, UiStyle.NEUTRAL, false)
+		_text(Vector2(band.position.x + 7, band.position.y + band.size.y / 2.0 + 2.6), tabs[i], 7, UiStyle.GOLD_BRIGHT if i == tab else (UiStyle.TEXT_DIM if in_content else UiStyle.TEXT), -1, UiStyle.INTERFACE)
+	if _art.visible:
+		# The page's words sit on a shade that thins out toward the figure.
+		var deep := Color(UiStyle.OBSIDIAN, 0.92)
+		var clear := Color(UiStyle.OBSIDIAN, 0.0)
+		for span in [[40.0, 122.0, clear, deep], [122.0, 192.0, deep, clear]]:
+			var shade := Rect2(CONTENT.position + Vector2(span[0], 1), Vector2(span[1] - span[0], CONTENT.size.y - 2))
+			_page.draw_polygon(PackedVector2Array([shade.position, Vector2(shade.end.x, shade.position.y), shade.end, Vector2(shade.position.x, shade.end.y)]),
+				PackedColorArray([span[2], span[3], span[3], span[2]]))
+		var foot := Rect2(CONTENT.position.x + 1, CONTENT.end.y - 44, CONTENT.size.x - 2, 43)
+		_page.draw_polygon(PackedVector2Array([foot.position, Vector2(foot.end.x, foot.position.y), foot.end, Vector2(foot.position.x, foot.end.y)]),
+			PackedColorArray([clear, clear, deep, deep]))
 	call("_draw_" + current_tab().to_lower())
 	if status_text != "":
-		_text(Vector2(CONTENT.position.x + 6, CONTENT.end.y - 4), status_text, 6, UiStyle.GOLD, CONTENT.size.x - 12, UiStyle.MEDIUM)
+		_text(Vector2(CONTENT.position.x + 8, CONTENT.end.y - 4), status_text, 6, UiStyle.GOLD_BRIGHT, CONTENT.size.x - 14, UiStyle.MEDIUM)
 
 
 func _heading(text: String) -> void:
-	UiStyle.draw_text(_page, CONTENT.position + Vector2(6, 11), text.to_upper(), 6, UiStyle.GOLD, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM, 1.0)
-	UiStyle.draw_divider(_page, CONTENT.position + Vector2(6, 14), CONTENT.size.x - 12, Color(UiStyle.GOLD, 0.4), false)
+	UiStyle.draw_text(_page, CONTENT.position + Vector2(8, 11.5), text.to_upper(), 6, UiStyle.GOLD_BRIGHT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 1.0)
+	UiStyle.draw_fade(_page, CONTENT.position + Vector2(8, 15), CONTENT.size.x - 16, Color(UiStyle.GOLD, 0.6))
 
 
 func _member_heading(label: String) -> Dictionary:
@@ -488,18 +548,23 @@ func _member_heading(label: String) -> Dictionary:
 
 func _draw_party() -> void:
 	_heading("Party")
-	var y := CONTENT.position.y + 26
-	for entry in GameState.party:
+	for i in mini(PARTY_CARDS, GameState.party.size()):
+		var entry: Dictionary = GameState.party[i]
 		var build := GameState.member_build(entry)
 		var hp := GameState.member_hp(entry)
 		var hp_max := GameState.member_max_hp(entry)
-		var card := Rect2(CONTENT.position.x + 6, y - 8, CONTENT.size.x - 12, 22)
-		UiStyle.draw_panel(_page, card, UiStyle.NEUTRAL, false)
-		_text(Vector2(CONTENT.position.x + 10, y + 1), str(build.get("name", entry.id)), 9, UiStyle.GOLD_BRIGHT, 120, UiStyle.INTERFACE)
-		_text(Vector2(CONTENT.position.x + 10, y + 10), "%s  ·  %s  ·  %s row" % [_role(build), _crest_name(build), str(build.get("position", "front"))], 6, UiStyle.TEXT_DIM)
-		UiStyle.draw_bar(_page, Rect2(CONTENT.position.x + 140, y - 3, 69, 4), float(hp) / maxf(1.0, hp_max), UiStyle.HP_FILL, UiStyle.HP_FILL_LIGHT)
-		_text(Vector2(CONTENT.position.x + 140, y + 7), "HP %d / %d" % [hp, hp_max], 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
-		y += 26
+		var card := Rect2(CONTENT.position + Vector2(7, 19 + i * 28), Vector2(CONTENT.size.x - 14, 26))
+		UiStyle.draw_button(_page, card, false)
+		UiStyle.draw_portrait_frame(_page, Rect2(card.position + Vector2(1.5, 1.5), Vector2(21, 23)))
+		var x := card.position.x + 28
+		_text(Vector2(x, card.position.y + 10), str(build.get("name", entry.id)), 8, UiStyle.TEXT, 100, UiStyle.INTERFACE)
+		_text(Vector2(x, card.position.y + 19), "%s  ·  %s" % [_role(build), _crest_name(build)], 6, UiStyle.TEXT_DIM, 104)
+		var front := str(build.get("position", "front")) == "front"
+		UiStyle.draw_tag(_page, Vector2(card.end.x - 5, card.position.y + 9), "FRONT" if front else "BACK", UiStyle.GOLD if front else PlaceholderPalette.SPECTRAL_VIOLET, true)
+		var low := GameState.badly_hurt(entry, hp)
+		UiStyle.draw_text(_page, Vector2(card.position.x + 130, card.position.y + 18), "HP %d / %d" % [hp, hp_max], 6, UiStyle.HP_LOW if low else UiStyle.TEXT, card.size.x - 135, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
+		UiStyle.draw_bar(_page, Rect2(card.position.x + 135, card.position.y + 20.5, card.size.x - 140, 2.0), float(hp) / maxf(1.0, hp_max),
+			UiStyle.HP_LOW if low else UiStyle.HP_FILL, UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
 
 
 func _draw_status() -> void:
@@ -509,17 +574,17 @@ func _draw_status() -> void:
 	var entry := _member()
 	var stats := GameState.member_stats(entry)
 	var x := CONTENT.position.x + 8
-	var width := CONTENT.size.x - 16
+	var width := TEXT_COLUMN
 	var y := CONTENT.position.y + 26
 	var level_tag := ""
 	if str(entry.get("id", "")) == "kai":
 		var next := GameState.xp_for_next_level()
 		level_tag = "Lv %d (%s)  ·  " % [GameState.level, "%d/%d XP" % [GameState.xp, next] if next > 0 else "max"]
-	_text(Vector2(x, y), "%s%s  ·  %s" % [level_tag, _role(build), _crest_name(build)], 7, UiStyle.TEXT)
+	_text(Vector2(x, y), "%s%s  ·  %s" % [level_tag, _role(build), _crest_name(build)], 6, UiStyle.TEXT, CONTENT.size.x - 16)
 	UiStyle.draw_stat_profile(_page, Vector2(x, y + 7), width, stats)
 	# Affinities and the charm: one label column, one value column.
 	var rows_y := y + 54
-	UiStyle.draw_divider(_page, Vector2(x, rows_y - 6), width, Color(UiStyle.GOLD, 0.25), false)
+	UiStyle.draw_fade(_page, Vector2(x, rows_y - 6), width, Color(UiStyle.GOLD, 0.4))
 	var affinity := _affinity(build)
 	var weak: Array = affinity.get("weak", [])
 	var resist: Array = affinity.get("resist", [])
@@ -541,16 +606,20 @@ func _draw_abilities() -> void:
 	var x := CONTENT.position.x + 8
 	for i in loadout.size():
 		var move := GameData.get_move(str(loadout[i]))
-		var band := Rect2(x - 3, CONTENT.position.y + 19 + i * 20, CONTENT.size.x - 10, 18)
-		if in_content and i == row:
+		var focused_row := in_content and i == row
+		var band := Rect2(x - 1, CONTENT.position.y + 19 + i * 20, TEXT_COLUMN + 4, 18.5)
+		if focused_row:
 			UiStyle.draw_selection_band(_page, band)
-		_text(band.position + Vector2(5, 8), str(move.get("name", loadout[i])), 7, UiStyle.GOLD_BRIGHT if in_content and i == row else UiStyle.TEXT, -1, UiStyle.SERIF_BOLD)
-		var detail := "%s  ·  %s  ·  power %d" % [str(move.get("slot", "")).capitalize(), str(move.get("property", "")).capitalize(), int(move.get("power", 0))]
-		_text(band.position + Vector2(5, 16), detail, 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
+		var tile := Rect2(band.position + Vector2(3.5, 2.25), Vector2(14, 14))
+		UiStyle.draw_button(_page, tile, false)
+		UiStyle.draw_glyph(_page, ActionMenu.glyph_for({"kind": "move", "move": move}), tile.get_center(), 4.0, UiStyle.GOLD_BRIGHT if focused_row else UiStyle.GOLD)
+		_text(band.position + Vector2(22, 8.6), str(move.get("name", loadout[i])), 7, UiStyle.GOLD_BRIGHT if focused_row else UiStyle.TEXT, 86, UiStyle.INTERFACE)
+		_text(band.position + Vector2(22, 15.8), "%s  ·  %s" % [str(move.get("slot", "")).capitalize(), str(move.get("property", "")).capitalize()], 5, UiStyle.TEXT_DIM)
+		UiStyle.draw_text(_page, band.position + Vector2(0, 8.6), "Power %d" % int(move.get("power", 0)), 6, UiStyle.TEXT, band.size.x - 5, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 	if in_content and not loadout.is_empty():
 		# What the focused move does, in the same words the battle menu uses.
 		var focused := GameData.get_move(str(loadout[clampi(row, 0, loadout.size() - 1)]))
-		var lines := UiStyle.wrap(str(ActionMenu._move_meta(focused).effects), CONTENT.size.x - 16, 6)
+		var lines := UiStyle.wrap(str(ActionMenu._move_meta(focused).effects), TEXT_COLUMN + 14, 6)
 		var top := CONTENT.position.y + 26 + loadout.size() * 20
 		for i in mini(maxi(0, floori((CONTENT.end.y - 28 - top) / 8.0)), lines.size()):
 			_text(Vector2(x, top + 8 * i), lines[i], 6, UiStyle.TEXT)
@@ -583,19 +652,19 @@ func _draw_equip() -> void:
 		var slot := str(EQUIP_SLOTS[i][0])
 		var piece_id := GameState.worn_in(entry, slot)
 		var piece := GameData.get_equipment(piece_id) if piece_id != "" else {}
-		var band := Rect2(x - 3, CONTENT.position.y + 19 + i * 17, CONTENT.size.x - 10, 15)
+		var band := Rect2(x - 3, CONTENT.position.y + 19 + i * 17, TEXT_COLUMN + 8, 15.5)
 		var selected := in_content and i == row
 		if selected:
 			UiStyle.draw_selection_band(_page, band)
 		UiIcons.draw_item(_page, piece_id, Rect2(band.position + Vector2(2, 1), Vector2(13, 13)))
 		_text(band.position + Vector2(18, 7), str(EQUIP_SLOTS[i][1]).to_upper(), 5, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-		_text(band.position + Vector2(18, 13.5), str(piece.get("name", "—")), 7, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, 100, UiStyle.SERIF_BOLD)
+		_text(band.position + Vector2(18, 13.5), str(piece.get("name", "—")), 7, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, 100, UiStyle.INTERFACE)
 		var kind := str(piece.get("kind", ""))
 		if kind != "":
 			_text(band.position + Vector2(123, 13.5), kind.capitalize(), 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
 	var focus_id := GameState.worn_in(entry, str(EQUIP_SLOTS[clampi(row, 0, EQUIP_SLOTS.size() - 1)][0])) if in_content else ""
 	var note := str(GameData.get_equipment(focus_id).get("description", "")) if focus_id != "" else "Gear is bought from traders; each piece suits certain classes."
-	var lines := UiStyle.wrap(note, CONTENT.size.x - 16, 6)
+	var lines := UiStyle.wrap(note, TEXT_COLUMN, 6)
 	for i in mini(2, lines.size()):
 		_text(Vector2(x, CONTENT.position.y + 99 + 8 * i), lines[i], 6, UiStyle.TEXT_DIM)
 	var stats := GameState.member_stats(entry)
@@ -621,18 +690,28 @@ func _draw_crests() -> void:
 		_text(Vector2(x, CONTENT.position.y + 28), "No Crest. Greymere has never had much use for them.", 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
 		return
 	var crest := GameData.get_crest(crest_id)
-	UiStyle.draw_selection_band(_page, Rect2(x - 3, CONTENT.position.y + 19, CONTENT.size.x - 10, 14))
-	UiStyle.draw_glyph(_page, "slot_gambit", Vector2(x + 4, CONTENT.position.y + 26), 3.0, UiStyle.GOLD)
-	_text(Vector2(x + 13, CONTENT.position.y + 29), str(crest.get("name", crest_id)), 8, UiStyle.GOLD_BRIGHT, -1, UiStyle.INTERFACE)
-	var lines := UiStyle.font(UiStyle.REGULAR).get_multiline_string_size(str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6)
-	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 40), str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 4, UiStyle.TEXT)
+	var hue: Color = CREST_HUES.get(str(crest.get("visual_theme", {}).get("palette", "")), CREST_HUES.get(crest_id.trim_suffix("_crest"), UiStyle.GOLD))
+	var picture := UiArt.picture("crests", crest_id)
+	if picture != null:
+		var room := Vector2(74, 106)
+		var fitted := picture.get_size() * minf(room.x / picture.get_width(), room.y / picture.get_height())
+		_page.draw_texture_rect(picture, Rect2(CONTENT.position + Vector2(CONTENT.size.x - 41, 74) - fitted / 2.0, fitted), false)
+	else:
+		UiStyle.draw_gem(_page, CONTENT.position + Vector2(CONTENT.size.x - 41, 74), 38.0, hue)
+	var tile := Rect2(Vector2(x, CONTENT.position.y + 20), Vector2(15, 15))
+	UiStyle.draw_gradient(_page, tile, Color(hue, 0.4), Color(hue, 0.12), false, 4.0)
+	UiStyle.draw_edge(_page, tile, UiStyle.GOLD_BRIGHT, Color(UiStyle.GOLD, 0.6), false, 4.0)
+	UiStyle.draw_crest(_page, tile.get_center(), 4.6, UiStyle.GOLD_BRIGHT)
+	_text(Vector2(x + 20, CONTENT.position.y + 30.5), str(crest.get("name", crest_id)), 9, UiStyle.TEXT, -1, UiStyle.INTERFACE)
+	var lines := UiStyle.font(UiStyle.REGULAR).get_multiline_string_size(str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, TEXT_COLUMN - 8, 6)
+	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 45), str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, TEXT_COLUMN - 8, 6, 6, UiStyle.TEXT)
 	var gains: Dictionary = crest.get("resonance_gain", {})
-	var y := CONTENT.position.y + 46 + lines.y
+	var y := CONTENT.position.y + 52 + lines.y
 	_text(Vector2(x, y), "Resonance from", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-	var parts: Array = []
 	for event in gains:
-		parts.append("%s +%d" % [RESONANCE_EVENTS.get(str(event), str(event).replace("_", " ").capitalize()), int(gains[event])])
-	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, y + 9), ",  ".join(parts), HORIZONTAL_ALIGNMENT_LEFT, CONTENT.size.x - 16, 6, 3, UiStyle.TEXT_DIM)
+		y += 9.0
+		_text(Vector2(x, y), str(RESONANCE_EVENTS.get(str(event), str(event).replace("_", " ").capitalize())), 6, UiStyle.TEXT_DIM, 100)
+		UiStyle.draw_text(_page, Vector2(x, y), "+%d" % int(gains[event]), 6, UiStyle.TEXT, 112, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 
 
 func _draw_entities() -> void:
@@ -656,37 +735,60 @@ func _draw_entities() -> void:
 		_text(Vector2(x + 34, CONTENT.end.y - 24), str(GameData.get_move(granted).get("name", granted)), 7)
 
 
+const LIST_WIDTH := 122.0
+const LIST_ROWS := 7
+
 func _draw_inventory() -> void:
 	_heading("Inventory")
 	var items := _items()
 	var x := CONTENT.position.x + 8
+	var top := CONTENT.position.y + 19
 	if items.is_empty():
-		_text(Vector2(x, CONTENT.position.y + 28), "Nothing in the bag.", 7, UiStyle.TEXT_DIM)
+		_text(Vector2(x, top + 9), "Nothing in the bag.", 7, UiStyle.TEXT_DIM)
 	var selected := clampi(row if in_content else 0, 0, maxi(0, items.size() - 1))
-	var first := clampi(selected - 2, 0, maxi(0, items.size() - 5))
-	for i in range(first, mini(first + 5, items.size())):
-		var band := Rect2(x - 3, CONTENT.position.y + 19 + (i - first) * 13, CONTENT.size.x - 10, 12)
+	var first := clampi(selected - LIST_ROWS + 2, 0, maxi(0, items.size() - LIST_ROWS))
+	for i in range(first, mini(first + LIST_ROWS, items.size())):
+		var band := Rect2(x - 1, top + (i - first) * 13.5, LIST_WIDTH, 12.5)
 		if i == selected:
 			UiStyle.draw_selection_band(_page, band)
-		UiIcons.draw_item(_page, str(items[i].id), Rect2(band.position + Vector2(2, 0.5), Vector2(11, 11)))
-		_text(band.position + Vector2(16, 8.5), "%s  ×%d" % [items[i].name, items[i].count], 7,
-			UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT)
+		UiIcons.draw_item(_page, str(items[i].id), Rect2(band.position + Vector2(4, 0.75), Vector2(11, 11)))
+		var ink := UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT
+		_text(band.position + Vector2(19, 8.8), items[i].name, 7, ink, LIST_WIDTH - 40, UiStyle.INTERFACE)
+		UiStyle.draw_text(_page, band.position + Vector2(0, 8.8), "×%d" % items[i].count, 7, ink, LIST_WIDTH - 5, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 	if not items.is_empty():
-		var lines := UiStyle.wrap(str(items[selected].text), CONTENT.size.x - 16, 7)
-		for i in mini(3, lines.size()):
-			_text(Vector2(x, CONTENT.position.y + 91 + 9 * i), lines[i], 7, UiStyle.TEXT_DIM)
-		# Who receives it: never a guess, and always with their HP in view.
+		# The focused item, large, with what it does and who receives it:
+		# never a guess, and always with their HP in view.
+		var column := Rect2(x + LIST_WIDTH + 8, top, CONTENT.end.x - x - LIST_WIDTH - 15, 0)
+		_page.draw_rect(Rect2(column.position.x - 5, top, UiStyle.HAIR, 108), Color(UiStyle.GOLD, 0.22))
+		var middle := Vector2(column.position.x + column.size.x / 2.0, top + 21)
+		for i in 6:
+			_page.draw_circle(middle, 23.0 - i * 3.2, Color(UiStyle.GOLD, 0.025))
+		var picture := UiArt.picture("items", str(items[selected].id))
+		var box := Rect2(middle - Vector2(20, 20), Vector2(40, 40))
+		if picture != null:
+			_page.draw_texture_rect(picture, box, false)
+		else:
+			UiIcons.draw_item(_page, str(items[selected].id), box)
+		var y := top + 50.0
+		_text(Vector2(column.position.x, y), str(items[selected].name), 8, UiStyle.TEXT, column.size.x, UiStyle.INTERFACE)
+		UiStyle.draw_fade(_page, Vector2(column.position.x, y + 3.5), column.size.x, Color(UiStyle.GOLD, 0.6))
+		var lines := UiStyle.wrap(str(items[selected].text), column.size.x, 6)
+		for i in mini(4, lines.size()):
+			_text(Vector2(column.position.x, y + 12 + 7.5 * i), lines[i], 6, UiStyle.TEXT_DIM)
 		var entry := _member()
 		var hp := GameState.member_hp(entry)
 		var hp_max := GameState.member_max_hp(entry)
-		var name_text := ("Use on  ‹ %s ›" if GameState.party.size() > 1 else "Use on  %s") % str(entry.get("name", ""))
-		_text(Vector2(x, CONTENT.position.y + 119), name_text, 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-		UiStyle.draw_text(_page, Vector2(x, CONTENT.position.y + 119), "HP %d / %d" % [hp, hp_max], 6,
-			UiStyle.HP_LOW if hp * 2 <= hp_max else UiStyle.TEXT, CONTENT.size.x - 16, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
+		var target := Rect2(column.position.x, top + 88, column.size.x, 20)
+		UiStyle.draw_button(_page, target, false)
+		_text(target.position + Vector2(5, 8), "Use on", 5, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+		UiStyle.draw_text(_page, target.position + Vector2(0, 8), "%d / %d" % [hp, hp_max], 5,
+			UiStyle.HP_LOW if hp * 2 <= hp_max else UiStyle.TEXT_DIM, target.size.x - 5, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.MEDIUM)
+		UiStyle.draw_text(_page, target.position + Vector2(5, 16.5), ("‹ %s ›" if GameState.party.size() > 1 else "%s") % UnitStatusPanel.fit_text(str(entry.get("name", "")), 7, UiStyle.INTERFACE, target.size.x - 18), 7,
+			UiStyle.TEXT, target.size.x - 10, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	var charms: Array = GameState.equipment_owned
 	if not charms.is_empty() and status_text == "":
 		var names: Array = charms.map(func(c): return str(GameData.get_equipment(str(c)).get("name", c)))
-		_text(Vector2(x, CONTENT.end.y - 6), "Charms: " + ", ".join(names), 6, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
+		_text(Vector2(x, CONTENT.end.y - 4), "Gear: " + ", ".join(names), 5, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
 
 
 func _journal_entries() -> Array[Dictionary]:
@@ -712,7 +814,7 @@ func _draw_lore(entries: Array[Dictionary], x: float) -> void:
 		var y := CONTENT.position.y + 37 + (i - start) * 14
 		if i == selected:
 			UiStyle.draw_selection_band(_page, Rect2(x, y, 92, 13))
-		_text(Vector2(x + 3, y + 9), str(entries[i].title), 6, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
+		_text(Vector2(x + 5, y + 9), str(entries[i].title), 6, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
 	var entry := entries[selected]
 	var detail_x := x + 100.0
 	var y := CONTENT.position.y + 42
@@ -755,9 +857,9 @@ func _draw_journal() -> void:
 			UiStyle.draw_selection_band(_page, Rect2(x, y, 92, 13))
 		var title := str(quest.name)
 		if quest.id == GameState.tracked_quest_id:
-			UiIcons.draw_icon(_page, "objective", Vector2(x + 2, y + 2), UiStyle.GOLD_BRIGHT)
+			UiIcons.draw_icon(_page, "objective", Vector2(x + 4, y + 2.5), UiStyle.GOLD_BRIGHT)
 			title = "     " + title
-		_text(Vector2(x + 3, y + 9), title, 7, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
+		_text(Vector2(x + 5, y + 9), title, 7, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
 	var quest := entries[selected]
 	var detail_x := x + 100.0
 	var y := CONTENT.position.y + 46

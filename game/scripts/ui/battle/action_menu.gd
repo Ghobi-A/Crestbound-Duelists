@@ -303,22 +303,17 @@ func _draw() -> void:
 	# the focused command's details directly beneath the list.
 	var frame := Rect2(Vector2.ZERO, size)
 	UiStyle.draw_panel(self, frame, UiStyle.COMMAND, true)
-	draw_rect(Rect2(1, 1, _width - 2, BANNER_HEIGHT - 1), Color(0.05, 0.07, 0.12, 0.96))
-	draw_rect(Rect2(1, BANNER_HEIGHT, _width - 2, UiStyle.HAIR), Color(UiStyle.GOLD, 0.6))
-	UiStyle.draw_text(self, Vector2(6, 8.2), _heading, 7, UiStyle.TEXT, _width - 12, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
+	UiStyle.draw_text(self, Vector2(6, 8.4), _heading.to_upper(), 6, UiStyle.GOLD_BRIGHT, _width - 12, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, 0.9)
+	UiStyle.draw_fade(self, Vector2(6, BANNER_HEIGHT), _width - 12, Color(UiStyle.GOLD, 0.6))
 	for i in entries.size():
 		var entry: Dictionary = entries[i]
 		var row := Rect2(4, BANNER_HEIGHT + 1.5 + i * _pitch, _width - 8, _pitch - 1.2)
 		if i == cursor and entry.enabled:
 			UiStyle.draw_selection_band(self, row)
-			UiStyle.draw_frame(self, row, Color(UiStyle.GOLD_BRIGHT, 0.75), UiStyle.HAIR)
 		elif i == cursor:
 			# Focused but unavailable: a muted frame, never the gold band.
-			draw_rect(row, Color(1, 1, 1, 0.04))
-			UiStyle.draw_frame(self, row, Color(UiStyle.TEXT_FAINT, 0.9))
-			UiStyle.draw_pointer(self, Vector2(row.position.x - 1.2, row.position.y + row.size.y / 2.0), UiStyle.TEXT_FAINT)
-		elif i < entries.size() - 1:
-			draw_rect(Rect2(row.position.x + 3, row.end.y + 0.5, row.size.x - 6, UiStyle.HAIR), Color(1, 1, 1, 0.06))
+			UiStyle.draw_gradient(self, row, Color(1, 1, 1, 0.09), Color(1, 1, 1, 0.02), true, 2.0)
+			UiStyle.draw_edge(self, row, UiStyle.TEXT_FAINT, Color(UiStyle.TEXT_FAINT, 0.35), true, 2.0)
 		var colour := UiStyle.TEXT if entry.enabled else UiStyle.TEXT_FAINT
 		if i == cursor and entry.enabled:
 			colour = UiStyle.GOLD_BRIGHT
@@ -339,10 +334,10 @@ func _draw() -> void:
 		UiStyle.draw_text(self, Vector2(text_x, row.position.y + row.size.y / 2.0 + 2.2), str(entry.label), _body_size, colour,
 			row.end.x - text_x - 2.0 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 4.0
-	UiStyle.draw_divider(self, Vector2(6, footer_y), _width - 12, UiStyle.GOLD, true)
+	UiStyle.draw_fade(self, Vector2(6, footer_y), _width - 12, Color(UiStyle.GOLD, 0.6))
 	var y := footer_y + DETAIL_TOP + 3.0
-	UiStyle.draw_text(self, Vector2(7, y), str(current_entry().label), 7, UiStyle.GOLD_BRIGHT, _width - 14,
-		HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SERIF)
+	UiStyle.draw_text(self, Vector2(7, y), str(current_entry().label), 7, UiStyle.TEXT, _width - 14,
+		HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	if not _meta.is_empty():
 		y += 7.0
 		for i in _tag_lines.size():

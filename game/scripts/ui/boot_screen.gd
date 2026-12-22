@@ -80,7 +80,8 @@ func _build_ui() -> void:
 	# The identity floats in open atmosphere; only the actionable menu is framed.
 	_body_panel = UiPanel.create(Vector2(14, 70), Vector2(118, 58), UiStyle.NEUTRAL)
 	add_child(_body_panel)
-	add_child(UiDecor.create("rule", Rect2(92, 44, 136, 4)))
+	add_child(UiDecor.create("rule", Rect2(82, 44, 156, 4)))
+	add_child(UiDecor.create("mark", Rect2(150, 2, 20, 17)))
 
 	# Added after the panel and before the labels, so the band layers
 	# correctly: panel, band, text.
@@ -118,8 +119,8 @@ func _build_ui() -> void:
 	add_child(_class_profile)
 
 	_settings = SettingsPanel.new()
-	_settings.position = Vector2(48, 60)
-	_settings.size = Vector2(224, 100)
+	_settings.position = Vector2(48, 63)
+	_settings.size = Vector2(224, 101)
 	add_child(_settings)
 
 	_preview = TextureRect.new()
@@ -166,6 +167,7 @@ func _refresh() -> void:
 		for row in _menu_rows:
 			row.visible = false
 	_detail_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_detail_label.position.y = 96
 	_detail_label.size.x = 260
 	_detail_label.add_theme_font_size_override("font_size", 6)
 	_detail_label.add_theme_color_override("font_color", UiStyle.TEXT_DIM)
@@ -193,9 +195,9 @@ func _refresh() -> void:
 			_update_preview("", "kai_unbonded")
 			_hints.set_items([["move_v", "Choose"], ["interact", "Confirm"]])
 		Screen.CLASS_SELECT:
-			_body_panel.custom_minimum_size = Vector2(296, 98)
-			_body_panel.size = Vector2(296, 98)
-			_body_panel.position = Vector2(12, 56)
+			_body_panel.custom_minimum_size = Vector2(296, 96)
+			_body_panel.size = Vector2(296, 96)
+			_body_panel.position = Vector2(12, 59.5)
 			PresentationLayout.texture_box(_preview, Rect2(222, 80, 80, 70))
 			_detail_label.size.x = 190
 			_detail_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -217,18 +219,20 @@ func _refresh() -> void:
 			_hints.set_items([["move_h", "Class"], ["interact", "Begin"], ["cancel", "Back"]])
 			_update_preview(class_id)
 		Screen.SETTINGS:
-			_body_panel.custom_minimum_size = Vector2(240, 106)
-			_body_panel.size = Vector2(240, 106)
-			_body_panel.position = Vector2(40, 56)
+			_body_panel.custom_minimum_size = Vector2(240, 101)
+			_body_panel.size = Vector2(240, 101)
+			_body_panel.position = Vector2(40, 59.5)
 			_list_label.text = ""
 			_detail_label.text = ""
 			_preview.visible = false
 			_hints.set_items([["move_v", "Choose"], ["move_h", "Change"], ["cancel", "Back"]])
 		Screen.CONTROLS:
-			_body_panel.custom_minimum_size = Vector2(296, 98)
-			_body_panel.size = Vector2(296, 98)
-			_body_panel.position = Vector2(12, 56)
+			_body_panel.custom_minimum_size = Vector2(296, 96)
+			_body_panel.size = Vector2(296, 96)
+			_body_panel.position = Vector2(12, 59.5)
+			_list_label.position.y = 65
 			_list_label.text = "Controls"
+			_detail_label.position.y = 82
 			_detail_label.text = TOUCH_CONTROLS_TEXT if InputDevice.touch_pad() else CONTROLS_TEXT
 			_detail_label.tab_stops = PackedFloat32Array(CONTROLS_TABS)
 			_detail_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT

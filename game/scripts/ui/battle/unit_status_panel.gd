@@ -11,6 +11,9 @@ var _portrait: TextureRect
 
 
 var targeted := false
+var _hp := -1.0       # the gauge as drawn, easing toward the unit's HP
+var _hp_trail := -1.0 # where it was before the last hit
+var _rs := -1.0
 
 
 func _init() -> void:
@@ -41,6 +44,24 @@ func refresh() -> void:
 		_portrait.size = frame.size
 		_portrait.visible = size.x >= 44
 		_portrait.modulate = Color.WHITE if unit.is_alive() else Color(0.45, 0.45, 0.5)
+	if _hp < 0.0:   # a new card opens on the true values
+		_hp = unit.hp_ratio()
+		_hp_trail = _hp
+		_rs = unit.resonance / 100.0
+	set_process(true)
+	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	## Gauges move to their new value instead of jumping; numbers never lag.
+	var hp := unit.hp_ratio()
+	var resonance := unit.resonance / 100.0
+	if is_equal_approx(_hp, hp) and is_equal_approx(_hp_trail, hp) and is_equal_approx(_rs, resonance):
+		set_process(false)
+		return
+	_hp = move_toward(_hp, hp, delta * 3.2)
+	_hp_trail = maxf(_hp, move_toward(_hp_trail, hp, delta * 0.55))
+	_rs = move_toward(_rs, resonance, delta * 1.6)
 	queue_redraw()
 
 
@@ -106,11 +127,14 @@ func _draw() -> void:
 	var card := Rect2(Vector2.ZERO, size)
 	var enemy := unit.team != "player"
 	var accent := ENEMY_ACCENT if enemy else UiStyle.GOLD_BRIGHT
-	UiStyle.draw_panel(self, card, UiStyle.NEUTRAL, true)
+	UiStyle.draw_gradient(self, card, Color(UiStyle.SLATE, 0.82), Color(UiStyle.OBSIDIAN, 0.86))
+	UiStyle.draw_edge(self, card, Color(accent, 0.3), Color(accent, 0.12))
 	if highlighted:
-		var outline := PlaceholderPalette.SPECTRAL_VIOLET if targeted else accent
-		UiStyle.draw_glow_frame(self, card.grow(-0.5), outline, 2.0, 0.5)
-		UiStyle.draw_frame(self, card, outline)
+		var outline := PlaceholderPalette.SPECTRAL_VIOLET.lightened(0.2) if targeted else accent
+		UiStyle.draw_gradient(self, card, Color(outline, 0.02), Color(outline, 0.16))
+		for i in 3:
+			UiStyle.draw_edge(self, card.grow(0.5 + i * 0.6), Color(outline, 0.3 - i * 0.09), Color(outline, 0.3 - i * 0.09))
+		UiStyle.draw_edge(self, card, outline, Color(outline, 0.7))
 	var portrait := _portrait_frame()
 	var show_portrait := size.x >= 44
 	if show_portrait:
@@ -142,7 +166,6 @@ func _draw() -> void:
 		name_size -= 1
 	UiStyle.draw_text(self, Vector2(x, 9), fit_text(name, name_size, UiStyle.SEMIBOLD, name_width), name_size,
 		accent if alive else ink, name_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.SEMIBOLD)
-	draw_line(Vector2(x, 10.5 if wide else 11.0), Vector2(size.x - 3, 10.5 if wide else 11.0), Color(accent, 0.3), 0.5)
 
 	# Wide cards sit a little higher so the Resonance row clears the HP bar
 	# above it and the frame below it.
@@ -161,8 +184,8 @@ func _draw() -> void:
 		draw_rect(bar, Color("313144"))
 	else:
 		var low := unit.hp_ratio() <= 0.25
-		UiStyle.draw_bar(self, bar, unit.hp_ratio(), UiStyle.HP_LOW if low else UiStyle.HP_FILL,
-			UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT)
+		UiStyle.draw_bar(self, bar, _hp, UiStyle.HP_LOW if low else UiStyle.HP_FILL,
+			UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT, _hp_trail)
 	if unit.team == "enemy" and alive:
 		# Stagger gauge: a hairline under HP; it flares gold while Broken.
 		var gauge := Rect2(x, bar.end.y + 0.5, column, 1.0)
@@ -175,7 +198,7 @@ func _draw() -> void:
 		if column >= 32:
 			UiStyle.draw_text(self, Vector2(x, rs_line), "Resonance" if wide else "RS", 5, UiStyle.TEXT_DIM, column)
 		UiStyle.draw_text(self, Vector2(x, rs_line), resonance, 5, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
-		UiStyle.draw_bar(self, Rect2(x, 27.2 if wide else 29.0, column, 1.5), unit.resonance / 100.0, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
+		UiStyle.draw_bar(self, Rect2(x, 27.2 if wide else 29.0, column, 1.5), _rs, UiStyle.RS_FILL, UiStyle.RS_FILL_LIGHT)
 	if tag != "" and not wide:
 		var tag_colour := UiStyle.TEXT_FAINT if not alive else tag_colour_for(tag)
 		var tag_x := portrait.position.x if has_resonance and show_portrait else x

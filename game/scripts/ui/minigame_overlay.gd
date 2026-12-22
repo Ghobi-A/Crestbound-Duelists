@@ -22,6 +22,8 @@ const FENCE_CELL := 64          # pen_fence.png: rail, post, corner, gate
 const ART_SCALE := 0.25         # sheets are packed at 4x their canvas size
 const BASIN_SCALE := 0.36       # spring_basin.png fitted to the panel
 const BASIN_WATER := Rect2(222, 57, 425, 37)   # the basin's open water, in sheet pixels
+const GROUND := preload("res://assets/environment/painted/grass.png")
+const GROUND_SIZE := 64.0       # logical px one painted tile covers
 const WORLD_TILE := 16.0        # an overworld tile; Kai is drawn at the arena's tile scale
 
 var active := false
@@ -363,17 +365,17 @@ func _draw_herd() -> void:
 	var arena := _arena_size()
 	var top_left := _to_screen(Vector2.ZERO)
 	var field := Rect2(top_left, _to_screen(arena) - top_left)
-	var yard := _texture("yard_tile")
+	var yard: Texture2D = GROUND
 	if yard != null:
-		# One yard tile per two arena tiles, clipped at the arena's edge.
-		var step := yard.get_width() * ART_SCALE
+		# The town's own painted grass, clipped at the arena's edge.
+		var step := GROUND_SIZE
 		var y := 0.0
 		while y < field.size.y:
 			var x := 0.0
 			while x < field.size.x:
 				var size := Vector2(minf(step, field.size.x - x), minf(step, field.size.y - y))
 				_canvas.draw_texture_rect_region(yard, Rect2(field.position + Vector2(x, y), size),
-					Rect2(Vector2.ZERO, size / ART_SCALE))
+					Rect2(Vector2.ZERO, size * yard.get_width() / step), Color(0.82, 0.86, 0.8))
 				x += step
 			y += step
 	else:

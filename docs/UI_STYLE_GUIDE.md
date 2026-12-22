@@ -15,35 +15,36 @@ Both render through the same helpers, so the two paths cannot drift.
 `UiDecor` (`game/scripts/ui/ui_decor.gd`) is the node form of the
 ornaments (rules, selection frames, portrait wells, fading plates).
 
-## Visual language (2026 rework)
+## Visual language: obsidian and gilt
 
-The interface follows the "moonlit ledger" direction of the Hollow Court
-art-direction reference: deep navy glass panels, gold hairline frames
-with small corner brackets and star-cross ornaments, and letter-spaced
-capitals for titles.
+Dark glass with cut corners, lit from above, and thin gold edges that fade
+away. Gold is kept for what the player can act on. (Direction: the project
+owner's mockup of 2026-12-22, used as a reference.)
 
-- **Type.** IBM Plex Sans (SIL OFL, `game/assets/ui/fonts/OFL.txt`; IBM's
-  `@ibm/plex-sans` 2.0.0, converted from WOFF) for body copy and numbers, in
-  Regular, Medium and SemiBold, with Cinzel for titles and EB Garamond for
-  command lists. Monospace (Plex Mono) is retired from the interface: it
-  read as unfinished mixed with the serif faces. Plex Sans is imported as MSDF so it stays sharp at
-  every integer output scale. Body copy is 5 logical px (10 physical px
-  at 640x360, 20-30 at 720p-1080p); `UiStyle.MIN_FONT_SIZE` is the floor
-  and every helper clamps to it. Spaced capitals use fractional
-  `tracking` in `UiStyle.draw_text`, not whole-pixel font spacing.
-- **Lines.** Hairlines are `UiStyle.HAIR` (0.5 logical px, ~2-3
-  physical px). Project-wide vertex snapping is off so fractional glyph
-  and hairline geometry is not rounded to the logical grid; transform
-  snapping stays on for sprites.
-- **Battle screen.** Title bar (objective, encounter title between
-  ornaments, round), a 136px battlefield, a 36px command deck with one
-  portrait card per active Duelist (HP and RS values with gauges, one
-  status tag under the portrait), a framed command list with vector
-  glyphs and a pointer, a description panel, and a footer carrying the
-  sub-phase, controls and battlefield effect.
-- **Other screens.** Title, party setup, exploration HUD, pause menu,
-  dialogue, onboarding, round plan and results use the same panels,
-  selection frame, portrait wells and type scale.
+- **Palette.** `OBSIDIAN 0b1019`, `SLATE 17212e`, `GOLD c8a66b`,
+  `TEXT e8e5dd` (ivory) and `CRIMSON a93d49`, all in `UiStyle`.
+- **Type.** Cinzel for titles and place names, EB Garamond for staged
+  dialogue, Barlow Semi Condensed (`INTERFACE`) for commands, names and
+  values, IBM Plex Sans for body copy. Fonts are imported without MSDF:
+  MSDF drew stray marks and stepped edges on the variable faces.
+  `UiStyle.MIN_FONT_SIZE` is the floor and every helper clamps to it.
+- **Surfaces.** `draw_panel` is the only framed surface. Corners are cut by
+  `CHAMFER`; never draw a square box next to one. Full-screen pages stand on
+  `UiBackdrop`, the live scene blurred into obsidian.
+- **Focus.** `draw_selection_band` marks focus on every screen: lit from the
+  left, a gilt outline and a diamond. `draw_button` is its unfocused plate.
+- **Gauges.** `draw_bar` for HP and Resonance (cards ease to the new value
+  and leave a pale trail showing the damage), `draw_slider` for settings.
+- **The mark.** `draw_crest` is the blade between two crescents. It heads
+  pages, the encounter title and results.
+- **Battle screen.** Encounter title top left; the turn order top centre in
+  true projected order with both teams together, the commanded Duelist large
+  in their own place; commands on the right; one card per combatant below.
+- **Results.** The battle HUD hides. Victory keeps the party in view;
+  defeat sinks the field into crimson haze (off when Screen shake and
+  flashes is Off).
+- **Illustrations.** `UiArt` looks for optional large art and falls back to
+  existing sprites. See `UI_ART_REQUESTS.md`.
 
 ## Accent grammar
 
@@ -84,16 +85,9 @@ saves and any external reference to the constant keep resolving.
 
 ## Panels
 
-`UiStyle.draw_panel(canvas, rect, role, ornate)` draws, in order:
-
-1. `MOON_SLATE` fill
-2. a one-pixel `MOON_INDIGO` top bevel, inset by 1px
-3. a border in the role accent, darkened 40%
-4. corner marks in the full-strength accent (when `ornate`)
-
-Corner marks are `UiStyle.CORNER_LENGTH` = **3px**. This is a hard
-ceiling, not a preference: at 320x180 a longer mark stops reading as a
-flourish and starts reading as a broken border.
+`UiStyle.draw_panel(canvas, rect, role, ornate)` draws a soft shadow, a
+slate-to-obsidian fill, a cut-corner edge in the role accent that fades
+downward and, when `ornate`, a gilt cap along the top.
 
 For node-based screens use `UiPanel.create(pos, size, role)`, and
 `.with_divider(y)` when the panel has a title that needs separating from
@@ -102,8 +96,8 @@ its body.
 ## Selection state
 
 A selected row is **never** indicated by a cursor glyph alone. Use
-`UiStyle.draw_selection_band(canvas, rect, role)`, which fills the row
-with `MOON_INDIGO` and puts a 1px accent tick on its leading edge.
+`UiStyle.draw_selection_band(canvas, rect, role)`, which lights the
+row from its leading edge, outlines it and marks it with a diamond.
 Unselected rows drop to `TEXT_DIM`.
 
 This applies to the battle action menu and the boot menu alike.

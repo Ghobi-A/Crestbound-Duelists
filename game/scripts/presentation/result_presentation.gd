@@ -9,7 +9,7 @@ signal chose(choice: String)
 
 const WIDTH := 174.0
 const INSET := 12.0
-const ROW_HEIGHT := 14.0
+const ROW_HEIGHT := 15.0
 const ROW_GAP := 3.0
 func _exit_label() -> String:
 	if GameState.mode == "quick":
@@ -31,56 +31,74 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 	## `silent`: no result music or sting (encounters with `silent_result`).
 	layer = 20
 	_active = true
-	var shade := ColorRect.new()
-	shade.color = Color(0.025, 0.031, 0.048, 0.85)
-	shade.size = PresentationLayout.CANVAS
-	add_child(shade)
+	var shade := UiBackdrop.create(self, 0.8, 0.0 if victory or ComfortSettings.impact() <= 0.0 else 1.0, victory)
 	var key := "victory" if victory else "defeat"
 	_choices = ["retry", "give_up"] if not victory and can_retry else ["continue"]
 	var weak := GameState.weak_retry() if _choices.size() > 1 else {}
-	if not weak.is_empty():
-		# Retrying from a sliver of HP repeats the loss: lead with recovery.
-		_choice_top = 58.0
-		_cursor = 1
 	var reward_lines := PackedStringArray()
 	if victory:
 		for reward in rewards:
 			reward_lines.append_array(UiStyle.wrap(str(reward), WIDTH - INSET * 2, 7, UiStyle.MEDIUM))
-	var footer_y := 33.0
+	_choice_top = 66.0
+	if not weak.is_empty():
+		# Retrying from a sliver of HP repeats the loss: lead with recovery.
+		_choice_top = 76.0
+		_cursor = 1
+	var footer_y := 58.0
 	if not reward_lines.is_empty():
-		footer_y = 45.0 + reward_lines.size() * 10.0
+		footer_y = 76.0 + reward_lines.size() * 10.0
 	elif _choices.size() > 1:
-		footer_y = _choice_top + _choices.size() * (ROW_HEIGHT + ROW_GAP) + 1
+		footer_y = _choice_top + _choices.size() * (ROW_HEIGHT + ROW_GAP) + 4
 	elif not victory:
-		footer_y = 48.0
-	var size := Vector2(WIDTH, footer_y + 17)
+		footer_y = 68.0
+	var size := Vector2(WIDTH, footer_y + 14)
 	var origin := ((PresentationLayout.CANVAS - size) / 2.0).round()
-	var banner := UiPanel.create(origin, size, UiStyle.COMMAND if victory else UiStyle.NEUTRAL)
+	if victory:
+		origin.y = minf(origin.y, 8.0)   # the party stays in view beneath the words
+	# The words stand in open space: the mark, the outcome, then the choice.
+	var banner := Control.new()
+	banner.position = origin
+	banner.size = size
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(banner)
 	var ink := UiStyle.GOLD_BRIGHT if victory else UiStyle.TEXT
+	var accent := UiStyle.GOLD if victory else UiStyle.CRIMSON.lightened(0.15)
+	# An authored ornament, when there is one, takes the drawn mark's place.
 	var path := "res://assets/ui/results/%s.png" % key
-	if ResourceLoader.exists(path):
+	var authored := ResourceLoader.exists(path)
+	if authored:
 		var ornament := TextureRect.new()
 		ornament.texture = load(path)
-		PresentationLayout.texture_box(ornament, Rect2(INSET, 8, 17, 17))
+		PresentationLayout.texture_box(ornament, Rect2(WIDTH / 2.0 - 11, -1, 22, 22))
 		banner.add_child(ornament)
-	_label(banner, Rect2(0, 7, WIDTH, 22), key.to_upper(), 15, ink, UiStyle.DISPLAY)
-	banner.with_divider(30)
+	banner.draw.connect(func() -> void:
+		var middle := WIDTH / 2.0
+		for i in 6:
+			banner.draw_circle(Vector2(middle, 10), 20.0 - i * 2.6, Color(accent, 0.03))
+		if not authored:
+			UiStyle.draw_crest(banner, Vector2(middle, 10), 11.0, UiStyle.GOLD if victory else accent.lightened(0.15))
+		for side in [-1.0, 1.0]:
+			UiStyle.draw_fade(banner, Vector2(middle, 47), side * 82.0, accent)
+		UiStyle.draw_ornament(banner, Vector2(middle, 47), 2.4, accent.lightened(0.3)))
+	_label(banner, Rect2(0, 21, WIDTH, 26), key.to_upper(), 20, ink, UiStyle.DISPLAY, HORIZONTAL_ALIGNMENT_CENTER, 3)
 	if not victory:
-		_label(banner, Rect2(0, 34, WIDTH, 10), "Retry keeps your pre-battle HP and items." if can_retry else "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
+		_label(banner, Rect2(0, 51, WIDTH, 10), "Retry keeps your pre-battle HP and items." if can_retry else "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
 	if not weak.is_empty():
-		_label(banner, Rect2(0, 44, WIDTH, 10), "%s began this fight at %d / %d HP." % [weak.name, weak.hp, weak.max], 7, UiStyle.HP_LOW, UiStyle.MEDIUM)
+		_label(banner, Rect2(0, 62, WIDTH, 10), "%s began this fight at %d / %d HP." % [weak.name, weak.hp, weak.max], 7, UiStyle.HP_LOW, UiStyle.MEDIUM)
 	if not reward_lines.is_empty():
-		_label(banner, Rect2(INSET, 34, WIDTH - INSET * 2, 10), "Rewards", 6, UiStyle.GOLD, UiStyle.SEMIBOLD, HORIZONTAL_ALIGNMENT_LEFT)
+		_label(banner, Rect2(0, 53, WIDTH, 10), "Rewards", 6, UiStyle.GOLD, UiStyle.MEDIUM, HORIZONTAL_ALIGNMENT_CENTER, 1)
 		for i in reward_lines.size():
-			_label(banner, Rect2(INSET, 44 + i * 10, WIDTH - INSET * 2, 10), reward_lines[i], 7, UiStyle.TEXT, UiStyle.MEDIUM, HORIZONTAL_ALIGNMENT_LEFT)
+			_label(banner, Rect2(INSET, 66 + i * 10, WIDTH - INSET * 2, 10), reward_lines[i], 7, UiStyle.TEXT, UiStyle.MEDIUM)
 	if _choices.size() > 1:
+		for i in _choices.size():
+			banner.add_child(UiDecor.create("button", Rect2(INSET, _choice_top + i * (ROW_HEIGHT + ROW_GAP), WIDTH - INSET * 2, ROW_HEIGHT)))
 		_selection = UiDecor.create("selection", Rect2(INSET, _choice_top, WIDTH - INSET * 2, ROW_HEIGHT))
 		banner.add_child(_selection)
 		for i in _choices.size():
 			var row_y := _choice_top + i * (ROW_HEIGHT + ROW_GAP)
-			_choice_labels.append(_label(banner, Rect2(INSET + 6, row_y, WIDTH - INSET * 2 - 12, ROW_HEIGHT),
-				"Retry the battle" if i == 0 else _exit_label(), 9, UiStyle.TEXT, UiStyle.INTERFACE, HORIZONTAL_ALIGNMENT_LEFT))
+			banner.add_child(UiDecor.create("glyph:" + ("retry" if i == 0 else "home"), Rect2(INSET + 7, row_y, 8, ROW_HEIGHT)))
+			_choice_labels.append(_label(banner, Rect2(INSET + 22, row_y, WIDTH - INSET * 2 - 28, ROW_HEIGHT),
+				"Retry the battle" if i == 0 else _exit_label(), 8, UiStyle.TEXT, UiStyle.INTERFACE, HORIZONTAL_ALIGNMENT_LEFT))
 		_refresh_choices()
 	var hints := [["move_v", "Choose"], ["interact", "Confirm"]] if _choices.size() > 1 else [["interact", "Continue"]]
 	var footer := HintBar.create(banner, Rect2(INSET, footer_y, WIDTH - INSET * 2, 14), hints)
@@ -100,8 +118,8 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 			AudioRouter.play_sfx("battle", key)
 
 
-func _label(parent: Control, box: Rect2, text: String, font_size: int, colour: Color, weight: String, alignment := HORIZONTAL_ALIGNMENT_CENTER) -> Label:
-	var label := UiStyle.make_label(parent, box, text, font_size, colour, weight)
+func _label(parent: Control, box: Rect2, text: String, font_size: int, colour: Color, weight: String, alignment := HORIZONTAL_ALIGNMENT_CENTER, spacing := 0) -> Label:
+	var label := UiStyle.make_label(parent, box, text, font_size, colour, weight, spacing)
 	label.horizontal_alignment = alignment
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return label

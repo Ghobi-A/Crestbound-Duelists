@@ -16,6 +16,7 @@ const CHALLENGES := [
 	["The Sealed Choir", "court_sealed_choir", "Kai, Warden Almyra and Specialist Hale, 3v1"],
 	["Hollow Court skirmish", "hollow_court_battle", "Kai, Almyra and Liora against raiders, 3v3"],
 ]
+const SCENERY := preload("res://assets/rework/hollow_court.png")
 const ROWS := ["Class", "Bonded Entity", "Challenge", "Fight"]
 
 static var class_index := 0
@@ -72,7 +73,8 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, PresentationLayout.CANVAS), Color(0.035, 0.04, 0.055))
+	draw_rect(Rect2(Vector2.ZERO, PresentationLayout.CANVAS), UiStyle.OBSIDIAN)
+	draw_texture_rect(SCENERY, Rect2(Vector2(0, -10), Vector2(320, 320.0 * SCENERY.get_height() / SCENERY.get_width())), false, Color(0.28, 0.33, 0.44))
 	UiStyle.draw_text(self, Vector2(0, 22), "QUICK BATTLE", 12, UiStyle.GOLD_BRIGHT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.DISPLAY, 2.0)
 	UiStyle.draw_text(self, Vector2(0, 34), "Any class, any Entity. Never touches your story save.", 6, UiStyle.TEXT_DIM, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.REGULAR)
 	UiStyle.draw_panel(self, Rect2(30, 42, 260, 118), UiStyle.NEUTRAL, false)

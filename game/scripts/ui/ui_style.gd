@@ -4,8 +4,8 @@ extends RefCounted
 ##
 ## Every player-facing screen draws its chrome through here so the title,
 ## exploration HUD, dialogue, party setup, battle HUD and results read as
-## one designed system. The look is "moonlit ledger": deep navy glass
-## panels, gold hairline frames with small star-cross ornaments, a
+## one designed system. The look is "obsidian and gilt": dark glass with
+## cut corners, lit from above, thin gold edges that fade away, a
 ## sans-serif face (IBM Plex Sans, OFL) for values and body
 ## copy, and serif display faces (Cinzel, EB Garamond; OFL) for titles and
 ## commands. All are vector faces, crisp at every integer output scale.
@@ -52,18 +52,22 @@ const DISPLAY_FACES := {
 }
 
 # Surfaces: layered navy glass, lighter as it rises toward the player.
+const OBSIDIAN := Color("0b1019")
+const SLATE := Color("17212e")
+const CRIMSON := Color("a93d49")
+const CHAMFER := 3.0   # the cut corner every framed surface shares
 const SURFACE_OUTER := Color(0.027, 0.039, 0.067, 0.94)
-const SURFACE_INNER := Color(0.047, 0.063, 0.102, 0.92)
+const SURFACE_INNER := Color(0.043, 0.063, 0.098, 0.92)
 const SURFACE_RAISED := Color(0.086, 0.106, 0.157, 0.95)
 const SURFACE_LINE := Color("3b4459")
-const GOLD := Color("c9a55a")
-const GOLD_BRIGHT := Color("f0d38c")
+const GOLD := Color("c8a66b")
+const GOLD_BRIGHT := Color("f3dca4")
 const GOLD_DIM := Color("7d6a44")
-const TEXT := Color("e9e4d6")
+const TEXT := Color("e8e5dd")
 const TEXT_DIM := Color("9a9aa6")
 const TEXT_FAINT := Color("646a7a")
-const HP_FILL := Color("c33a3a")
-const HP_FILL_LIGHT := Color("e2605a")
+const HP_FILL := Color("a93d49")
+const HP_FILL_LIGHT := Color("e8707a")
 const HP_LOW := Color("e0943a")
 const RS_FILL := Color("6f53c9")
 const RS_FILL_LIGHT := Color("9c84ec")
@@ -177,15 +181,139 @@ static func draw_frame(canvas: CanvasItem, rect: Rect2, colour: Color, width := 
 	canvas.draw_rect(Rect2(rect.position + Vector2(rect.size.x - width, 0), Vector2(width, rect.size.y)), colour)
 
 
+static func chamfered(rect: Rect2, corner := CHAMFER) -> PackedVector2Array:
+	## An eight-sided outline: the rectangle with its corners cut.
+	var c := clampf(corner, 0.05, minf(rect.size.x, rect.size.y) / 2.0 - 0.05)
+	var a := rect.position
+	var b := rect.end
+	return PackedVector2Array([
+		Vector2(a.x + c, a.y), Vector2(b.x - c, a.y), Vector2(b.x, a.y + c), Vector2(b.x, b.y - c),
+		Vector2(b.x - c, b.y), Vector2(a.x + c, b.y), Vector2(a.x, b.y - c), Vector2(a.x, a.y + c)])
+
+
+static func draw_gradient(canvas: CanvasItem, rect: Rect2, from: Color, to: Color, horizontal := false, corner := CHAMFER) -> void:
+	## A cut-corner surface shaded from one colour to another.
+	var points := chamfered(rect, corner)
+	var colours := PackedColorArray()
+	for p in points:
+		var t := (p.x - rect.position.x) / rect.size.x if horizontal else (p.y - rect.position.y) / rect.size.y
+		colours.append(from.lerp(to, t))
+	canvas.draw_polygon(points, colours)
+
+
+static func draw_edge(canvas: CanvasItem, rect: Rect2, from: Color, to: Color, horizontal := false, corner := CHAMFER, width := HAIR) -> void:
+	## The hairline around a cut-corner surface, fading along one axis.
+	var points := chamfered(rect.grow(-width / 2.0), corner)
+	points.append(points[0])
+	var colours := PackedColorArray()
+	for p in points:
+		var t := (p.x - rect.position.x) / rect.size.x if horizontal else (p.y - rect.position.y) / rect.size.y
+		colours.append(from.lerp(to, clampf(t, 0.0, 1.0)))
+	canvas.draw_polyline_colors(points, colours, width, true)
+
+
 static func draw_panel(canvas: CanvasItem, rect: Rect2, role := NEUTRAL, ornate := true) -> void:
-	## Quiet surfaces keep the field art visible and reserve gold for focus.
+	## Obsidian glass, lit from above. The accent edge fades downward, so a
+	## panel has a head and a foot; ornate panels add a gilt cap.
 	var accent := accent_color(role)
-	canvas.draw_rect(Rect2(rect.position + Vector2(0, 1), rect.size), Color(0, 0, 0, 0.3))
-	canvas.draw_rect(rect, SURFACE_INNER)
-	draw_frame(canvas, rect, Color(accent, 0.55 if ornate else 0.32))
-	canvas.draw_rect(Rect2(rect.position, Vector2(rect.size.x, HAIR)), Color(accent, 0.82 if ornate else 0.42))
+	for i in 3:
+		draw_gradient(canvas, Rect2(rect.position + Vector2(0, 0.8), rect.size).grow(1.6 - i * 0.6), Color(0, 0, 0, 0.07), Color(0, 0, 0, 0.16), false, CHAMFER + 1.0)
+	draw_gradient(canvas, rect, Color(SLATE, 0.9), Color(OBSIDIAN, 0.94))
+	draw_edge(canvas, rect, Color(accent, 0.8 if ornate else 0.42), Color(accent, 0.3 if ornate else 0.16))
 	if ornate:
-		draw_corner_marks(canvas, rect, Color(accent, 0.75))
+		var reach := minf(rect.size.x * 0.32, 46.0)
+		var middle := rect.position.x + rect.size.x / 2.0
+		draw_fade(canvas, Vector2(middle, rect.position.y + HAIR), reach, accent.lightened(0.25))
+		draw_fade(canvas, Vector2(middle, rect.position.y + HAIR), -reach, accent.lightened(0.25))
+
+
+static func draw_fade(canvas: CanvasItem, from: Vector2, length: float, colour: Color, width := HAIR) -> void:
+	## A rule that starts solid and dissolves; a negative length runs left.
+	var h := width / 2.0
+	var clear := Color(colour, 0.0)
+	canvas.draw_polygon(PackedVector2Array([from + Vector2(0, -h), from + Vector2(length, -h), from + Vector2(length, h), from + Vector2(0, h)]),
+		PackedColorArray([colour, clear, clear, colour]))
+
+
+static func draw_crest(canvas: CanvasItem, centre: Vector2, radius := 5.0, colour := GOLD) -> void:
+	## The Crestbound mark: an upright blade held between two crescents.
+	var place := func(points: Array, mirror := 1.0) -> PackedVector2Array:
+		var out := PackedVector2Array()
+		for p in points:
+			out.append(centre + Vector2(p[0] * mirror, p[1]) * radius)
+		return out
+	canvas.draw_colored_polygon(place.call([[0.0, -1.0], [0.15, -0.3], [0.1, 0.5], [0.0, 0.95], [-0.1, 0.5], [-0.15, -0.3]]), colour)
+	for side in [-1.0, 1.0]:
+		canvas.draw_colored_polygon(place.call([[0.62, -0.78], [0.78, -0.2], [0.66, 0.25], [0.2, 0.68], [0.22, 0.44], [0.48, 0.1], [0.55, -0.25]], side), colour)
+		canvas.draw_colored_polygon(place.call([[0.3, -0.46], [0.42, -0.12], [0.24, 0.22], [0.25, -0.1]], side), Color(colour, colour.a * 0.75))
+
+
+static func draw_gem(canvas: CanvasItem, centre: Vector2, radius: float, colour: Color) -> void:
+	## A cut Crest stone: lit facets around a bright spine, with a soft halo.
+	for i in 7:
+		canvas.draw_circle(centre, radius * (1.25 - i * 0.12), Color(colour, 0.028))
+	var top := centre + Vector2(0.06, -1.0) * radius
+	var foot := centre + Vector2(-0.04, 1.05) * radius
+	var left := [centre + Vector2(-0.46, -0.5) * radius, centre + Vector2(-0.52, 0.3) * radius]
+	var right := [centre + Vector2(0.5, -0.42) * radius, centre + Vector2(0.44, 0.38) * radius]
+	var spine := [centre + Vector2(-0.08, -0.34) * radius, centre + Vector2(0.06, 0.42) * radius]
+	var dark := colour.darkened(0.62)
+	for facet in [
+		[[top, left[0], spine[0]], colour.lightened(0.18)], [[top, spine[0], right[0]], colour.darkened(0.12)],
+		[[left[0], left[1], spine[1], spine[0]], colour.darkened(0.3)], [[spine[0], spine[1], right[1], right[0]], colour.darkened(0.45)],
+		[[left[1], foot, spine[1]], dark], [[spine[1], foot, right[1]], colour.darkened(0.52)],
+	]:
+		canvas.draw_colored_polygon(PackedVector2Array(facet[0]), facet[1])
+	var lit := Color(colour.lightened(0.62), 0.75)
+	for line in [[top, spine[0]], [spine[0], spine[1]], [spine[1], foot], [spine[0], left[0]], [spine[0], right[0]], [spine[1], left[1]], [spine[1], right[1]]]:
+		canvas.draw_line(line[0], line[1], lit, HAIR * 0.7, true)
+	canvas.draw_polyline(PackedVector2Array([top, right[0], right[1], foot, left[1], left[0], top]), Color(colour.lightened(0.35), 0.9), HAIR, true)
+	for shard in [[Vector2(-0.95, -0.35), 0.13], [Vector2(0.92, 0.1), 0.17], [Vector2(-0.8, 0.72), 0.1], [Vector2(0.72, -0.85), 0.09]]:
+		var at: Vector2 = centre + shard[0] * radius
+		var r: float = shard[1] * radius
+		canvas.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r), at + Vector2(r * 0.5, 0), at + Vector2(0, r), at + Vector2(-r * 0.5, 0)]), Color(colour, 0.75))
+
+
+static func draw_heading(canvas: CanvasItem, at: Vector2, text: String, width: float, size := 7) -> void:
+	## A page title: the crest mark, spaced capitals and a dissolving rule.
+	draw_crest(canvas, at + Vector2(3.5, -2.4), 4.4, GOLD)
+	draw_text(canvas, at + Vector2(11, 0), text.to_upper(), size, GOLD_BRIGHT, width - 11, HORIZONTAL_ALIGNMENT_LEFT, DISPLAY, 1.2)
+	draw_fade(canvas, at + Vector2(0, 4.0), width, Color(GOLD, 0.7))
+
+
+static func draw_slider(canvas: CanvasItem, rect: Rect2, ratio: float, focused := false) -> void:
+	## A setting's level: a thin gilt track with a diamond handle.
+	var y := rect.position.y + rect.size.y / 2.0
+	var knob := Vector2(rect.position.x + rect.size.x * clampf(ratio, 0.0, 1.0), y)
+	canvas.draw_rect(Rect2(rect.position.x, y - 0.5, rect.size.x, 1.0), Color(1, 1, 1, 0.12))
+	var fill := Rect2(rect.position.x, y - 0.7, knob.x - rect.position.x, 1.4)
+	if fill.size.x > 0.2:
+		canvas.draw_polygon(PackedVector2Array([fill.position, Vector2(fill.end.x, fill.position.y), fill.end, Vector2(fill.position.x, fill.end.y)]),
+			PackedColorArray([GOLD_DIM, GOLD, GOLD, GOLD_DIM]))
+	var r := 2.9 if focused else 2.3
+	for ring in [[r, GOLD_BRIGHT if focused else GOLD], [r - 1.0, OBSIDIAN]]:
+		canvas.draw_colored_polygon(PackedVector2Array([knob + Vector2(0, -ring[0]), knob + Vector2(ring[0], 0), knob + Vector2(0, ring[0]), knob + Vector2(-ring[0], 0)]), ring[1])
+
+
+static func draw_button(canvas: CanvasItem, rect: Rect2, focused: bool) -> void:
+	## A pressable plate; the focused one is lit gold.
+	if focused:
+		draw_selection_band(canvas, rect)
+		return
+	draw_gradient(canvas, rect, Color(SLATE, 0.75), Color(OBSIDIAN, 0.75), false, 2.0)
+	draw_edge(canvas, rect, Color(1, 1, 1, 0.2), Color(1, 1, 1, 0.08), false, 2.0)
+
+
+static func draw_tag(canvas: CanvasItem, at: Vector2, text: String, colour: Color, align_right := false) -> float:
+	## A small outlined label (FRONT, BACK). `at` is its left (or right)
+	## edge on the text baseline; returns the width used.
+	var width := text_width(text, 5, MEDIUM) + 6.0
+	var rect := Rect2(at.x - (width if align_right else 0.0), at.y - 5.6, width, 7.4)
+	draw_gradient(canvas, rect, Color(colour, 0.2), Color(colour, 0.08), false, 1.4)
+	draw_edge(canvas, rect, Color(colour, 0.8), Color(colour, 0.45), false, 1.4)
+	draw_text(canvas, Vector2(rect.position.x + 3.0, at.y), text, 5, colour.lightened(0.25), -1, HORIZONTAL_ALIGNMENT_LEFT, MEDIUM)
+	return width
+
 
 static func draw_corner_marks(canvas: CanvasItem, rect: Rect2, colour: Color) -> void:
 	## Short brackets at each corner, drawn just inside the frame.
@@ -260,11 +388,16 @@ static func draw_key_cap(canvas: CanvasItem, at: Vector2, key: String, label: St
 
 
 static func draw_selection_band(canvas: CanvasItem, rect: Rect2, role := COMMAND) -> void:
-	## An accent edge and a tinted surface mark keyboard and pad focus.
+	## Focus, everywhere: a surface lit from the left edge, a gilt outline
+	## that fades with it and a small diamond where the eye should land.
 	var accent := accent_color(role)
-	canvas.draw_rect(rect, Color(accent, 0.16))
-	canvas.draw_rect(Rect2(rect.position, Vector2(1, rect.size.y)), accent.lightened(0.18))
-	draw_pointer(canvas, Vector2(rect.position.x - 1.2, rect.position.y + rect.size.y / 2.0), accent.lightened(0.2))
+	var corner := minf(2.0, rect.size.y * 0.3)
+	draw_gradient(canvas, rect, Color(accent, 0.36), Color(accent, 0.05), true, corner)
+	draw_edge(canvas, rect, accent.lightened(0.3), Color(accent, 0.28), true, corner)
+	var r := 1.7
+	var at := Vector2(rect.position.x + HAIR / 2.0, rect.position.y + rect.size.y / 2.0)
+	canvas.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r), at + Vector2(r, 0), at + Vector2(0, r), at + Vector2(-r, 0)]), accent.lightened(0.45))
+
 
 static func draw_pointer(canvas: CanvasItem, tip: Vector2, colour := GOLD_BRIGHT, size := 2.4) -> void:
 	## Right-pointing triangle whose tip sits at `tip`.
@@ -272,22 +405,27 @@ static func draw_pointer(canvas: CanvasItem, tip: Vector2, colour := GOLD_BRIGHT
 		tip, tip + Vector2(-size, -size * 0.8), tip + Vector2(-size, size * 0.8)]), colour)
 
 
-static func draw_bar(canvas: CanvasItem, rect: Rect2, ratio: float, fill: Color, fill_light: Color) -> void:
-	## A gauge: dark track, lit two-tone fill and a hairline frame.
-	canvas.draw_rect(rect, Color(0, 0, 0, 0.55))
-	var filled := Rect2(rect.position, Vector2(rect.size.x * clampf(ratio, 0.0, 1.0), rect.size.y))
-	if filled.size.x > 0.0:
-		canvas.draw_rect(filled, fill)
-		canvas.draw_rect(Rect2(filled.position, Vector2(filled.size.x, rect.size.y * 0.4)), fill_light)
-	draw_frame(canvas, rect, Color(1, 1, 1, 0.16), HAIR * 0.8)
+static func draw_bar(canvas: CanvasItem, rect: Rect2, ratio: float, fill: Color, fill_light: Color, trail := 0.0) -> void:
+	## A gauge that brightens toward its tip. `trail` marks where the value
+	## was a moment ago, so a hit shows how much it took.
+	canvas.draw_rect(rect, Color(0.0, 0.01, 0.03, 0.62))
+	canvas.draw_rect(Rect2(rect.position + Vector2(0, rect.size.y - 0.25), Vector2(rect.size.x, 0.25)), Color(1, 1, 1, 0.14))
+	var width := rect.size.x * clampf(ratio, 0.0, 1.0)
+	if trail > ratio:
+		canvas.draw_rect(Rect2(rect.position + Vector2(width, 0), Vector2(rect.size.x * clampf(trail, 0.0, 1.0) - width, rect.size.y)), Color(1.0, 0.93, 0.8, 0.75))
+	if width <= 0.0:
+		return
+	var a := rect.position
+	var b := a + Vector2(width, rect.size.y)
+	canvas.draw_polygon(PackedVector2Array([a, Vector2(b.x, a.y), b, Vector2(a.x, b.y)]), PackedColorArray([fill, fill_light, fill_light, fill]))
+	canvas.draw_rect(Rect2(a, Vector2(width, rect.size.y * 0.3)), Color(1, 1, 1, 0.16))
+	canvas.draw_rect(Rect2(b.x - minf(0.6, width), a.y, minf(0.6, width), rect.size.y), Color(1, 1, 1, 0.55))
 
 
 static func draw_portrait_frame(canvas: CanvasItem, rect: Rect2, active := false) -> void:
-	## Recessed well behind a portrait with a hairline frame; brighter for
-	## the acting unit.
+	## Recessed well behind a portrait; gilt for the acting unit.
 	canvas.draw_rect(rect, Color(0.02, 0.025, 0.04, 1.0))
-	draw_frame(canvas, rect, (GOLD if active else Color("4a5266")))
-	draw_frame(canvas, rect.grow(-1.0), Color(0, 0, 0, 0.5), HAIR)
+	draw_frame(canvas, rect, (GOLD if active else Color("3a4458")))
 
 
 static func draw_vignette_band(canvas: CanvasItem, rect: Rect2, top_alpha: float, bottom_alpha: float, steps := 12) -> void:
@@ -337,6 +475,19 @@ static func draw_glyph(canvas: CanvasItem, glyph: String, centre: Vector2, radiu
 				centre + Vector2(-r * 0.45, -r), centre + Vector2(0, -r * 0.45), centre + Vector2(r * 0.45, -r),
 				centre + Vector2(r, -r * 0.6), centre + Vector2(r, 0), centre + Vector2(0, r)
 			]), colour, w)
+		"retry":
+			# A turning arrow.
+			canvas.draw_arc(centre, r * 0.8, -0.9, PI * 1.35, 16, colour, w, true)
+			var tip := centre + Vector2.from_angle(-0.9) * r * 0.8
+			canvas.draw_colored_polygon(PackedVector2Array([tip + Vector2(-r * 0.55, -r * 0.1), tip + Vector2(r * 0.35, -r * 0.5), tip + Vector2(r * 0.25, r * 0.45)]), colour)
+		"home":
+			canvas.draw_polyline(PackedVector2Array([centre + Vector2(-r, 0), centre + Vector2(0, -r), centre + Vector2(r, 0)]), colour, w, true)
+			canvas.draw_polyline(PackedVector2Array([centre + Vector2(-r * 0.68, -r * 0.1), centre + Vector2(-r * 0.68, r * 0.85),
+				centre + Vector2(r * 0.68, r * 0.85), centre + Vector2(r * 0.68, -r * 0.1)]), colour, w, true)
+		"coin":
+			canvas.draw_circle(centre, r, Color(colour, 0.28))
+			canvas.draw_arc(centre, r, 0.0, TAU, 20, colour, w, true)
+			draw_crest(canvas, centre, r * 0.6, colour)
 		"speed":
 			canvas.draw_polyline(PackedVector2Array([
 				centre + Vector2(r * 0.3, -r), centre + Vector2(-r * 0.8, 0.2),

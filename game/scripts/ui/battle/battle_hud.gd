@@ -1,15 +1,16 @@
 extends CanvasLayer
 class_name BattleHud
-## Battle UI composition over a full-bleed battlefield: a turn-order rail
-## of portrait diamonds (top left), the encounter title box and command
-## list (top right), a resolution caption, and a bottom deck for both teams.
+## Battle UI composition over a full-bleed battlefield: the encounter
+## title (top left), the turn order as a thread of portrait diamonds (top
+## centre), the command list (right), a resolution caption, and a bottom
+## deck for both teams.
 
 const CARD_AREA := Rect2(8, 0, 304, 31)
 const CARD_GAP := 3.0
 const TEAM_GAP := 8.0
-const MENU_TOP := 25.0
+const MENU_TOP := 8.0
 const INFO_RECT := Rect2(220, -109, 94, 42)
-const RAIL := Rect2(6, 3, 222, 26)
+const RAIL := Rect2(108, 2, 112, 26)   # clear of the title and the command list
 
 var action_menu: ActionMenu
 var round_preview: RoundPreview
@@ -147,27 +148,21 @@ func set_turn_order(order: Array) -> void:
 
 
 func _layout_rail() -> void:
-	## Allies run left from the lead diamond, enemies sit right-aligned on
-	## the far side of the round marker; each side keeps projected order.
+	## The round as it will play out, left to right, both sides together.
+	## The Duelist being commanded is drawn large in their own place.
 	var lead: BattleUnit = _acting if _acting != null and _tokens.has(_acting) else null
+	var order := _turn_order.filter(func(unit): return _tokens.has(unit))
 	for unit in _tokens:
 		_tokens[unit].set_lead(unit == lead)
-	if lead != null:
-		_tokens[lead].position = RAIL.position + Vector2(0, 1)
-	var allies := _turn_order.filter(func(unit): return unit != lead and unit.team == "player")
-	var enemies := _turn_order.filter(func(unit): return unit.team != "player")
-	var stride := TurnToken.SMALL + 5.0
-	var start := RAIL.position.x + TurnToken.LEAD + 6.0
-	var y := RAIL.position.y + 6.5
-	for i in allies.size():
-		_tokens[allies[i]].position = Vector2(roundf(start + i * stride), y)
-	var enemy_start := RAIL.end.x - TurnToken.SMALL - maxf(0.0, enemies.size() - 1.0) * stride
-	for i in enemies.size():
-		_tokens[enemies[i]].position = Vector2(roundf(enemy_start + i * stride), y)
-	var ally_end := start + maxf(0.0, allies.size() - 1.0) * stride + TurnToken.SMALL
-	_chrome.rail_from = RAIL.position.x + (TurnToken.LEAD if lead != null else 0.0)
-	_chrome.rail_mid = roundf((ally_end + enemy_start) / 2.0)
-	_chrome.rail_to = RAIL.end.x + 3.0
+	var width := order.size() * TurnToken.SMALL + (TurnToken.LEAD - TurnToken.SMALL if lead != null else 0.0)
+	var gap := clampf((RAIL.size.x - width) / maxf(1.0, order.size() - 1.0), 1.0, 5.0)
+	var x := RAIL.position.x + maxf(0.0, (RAIL.size.x - width - gap * (order.size() - 1)) / 2.0)
+	_chrome.rail = []
+	for unit in order:
+		var token: TurnToken = _tokens[unit]
+		token.position = Vector2(x, RAIL.position.y + (TurnToken.LEAD - token.size.x) / 2.0)
+		_chrome.rail.append(token.centre())
+		x += token.size.x + gap
 	_chrome.queue_redraw()
 
 

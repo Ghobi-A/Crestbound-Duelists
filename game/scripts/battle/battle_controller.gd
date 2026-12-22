@@ -636,6 +636,7 @@ func _finish(player_won: bool) -> void:
 	# Story battles offer Retry unless data says otherwise; field battles only
 	# when they opt in (an optional boss), so roadside losses still send you home.
 	var can_retry := not player_won and bool(runtime.encounter.get("retry", GameState.world_battle.is_empty()))
+	hud.visible = false   # the result speaks alone, over the field
 	result_presentation = ResultPresentation.new()
 	add_child(result_presentation)
 	result_presentation.chose.connect(_after_result.bind(player_won))

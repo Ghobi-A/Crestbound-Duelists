@@ -1,6 +1,6 @@
 extends Control
 class_name TurnToken
-## One unit on the turn-order rail: a portrait diamond rimmed in its side's
+## One unit in the turn order: a portrait diamond rimmed in its side's
 ## colour, with a thin HP gauge for enemies. The BattleUnit remains the
 ## only HP/status source; the rail only chooses where tokens sit.
 
@@ -10,7 +10,7 @@ const LEAD := 24.0
 var unit: BattleUnit
 var selected := false   # target cursor (violet)
 var acting := false     # the Duelist being commanded (gold)
-var lead := false       # drawn large at the head of the rail
+var lead := false       # drawn large, in its own place in the order
 var _portrait: TextureRect
 
 
