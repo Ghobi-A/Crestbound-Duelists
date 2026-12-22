@@ -21,12 +21,25 @@ Keeper, Waiting Courier and Visiting Duelist are the next ones), attach
 
 > Draw these people as one new sheet, in exactly the style, line weight and
 > lighting of the attached image. [WHO THEY ARE.] Calm conversation poses,
-> weapons put away, three-quarter view facing right. Show each one from the
+> weapons put away, body to the front and face turned slightly to the right. Show each one from the
 > top of the hair to mid-thigh, cut off flat, so the figures are large. Flat
 > dark navy background, one single colour, no glow. Wide empty space between
 > the figures. No text, no frames.
 
-Tamsin's small walking sprite is still Gell's; hers would come from PixelLab.
+The Clerk matters most: an older woman, white hair in a bun, brown waistcoat
+over a white blouse, the official who reads Kai's class. She is the only
+person left in a story scene with a pixel thumbnail.
+
+**Tamsin's walking sprite (PixelLab).** The town still shows Gell in her
+place. Upload `docs/visual_refs/tamsin_reference.png` as the reference.
+
+- One 1024x1024 PNG, transparent, 4 columns by 4 rows of 256x256 cells.
+- Rows: facing down, up, east, west. Each row: standing, step, standing, other step.
+- Body 210 px tall, feet at x 128, y 245 in every cell.
+- Look: long wavy auburn hair with a gold flower, cream puff-sleeve blouse,
+  burgundy laced bodice, brown belt and pouch, dark green skirt with gold trim
+  over a cream underskirt, brown boots.
+- Save as `game/assets/overworld/tamsin.png`.
 
 ## 2. ChatGPT: new Hollow Court battle background
 
