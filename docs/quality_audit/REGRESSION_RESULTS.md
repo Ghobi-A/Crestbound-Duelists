@@ -4,7 +4,7 @@ Run on the build with the standardised figures, rebuilt textures and new rooms.
 
 | Check | Result |
 | --- | --- |
-| Python tests | 646 passed, 0 failed (baseline: 636 passed, 5 failed) |
+| Python tests | 647 passed, 0 failed (baseline: 636 passed, 5 failed) |
 | Project validator | Passed: 101 scripts, 40 scenes, 134 JSON files |
 | Presentation, story, world, side quest, route, cinematic, progression, shop, Rejected checks | 0 failures in all nine |
 | Playthroughs | 10 of 10 finished (6 steady, 4 novice) |

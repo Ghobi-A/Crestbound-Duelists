@@ -110,3 +110,22 @@ def test_gallery_marker_points_at_the_husk():
     source=(ROOT/"game/scripts/ui/menu/quest_map.gd").read_text(encoding="utf-8")
     marker=re.search(r'"almyra": \["court_gallery", (\d+), (\d+)\]',source)
     assert [int(marker[1]),int(marker[2])]==husk["tile"]
+
+
+def test_every_house_chest_opens_once_and_holds_real_items():
+    items = json.loads((ROOT / "game/data/items.json").read_text())
+    flags = []
+    for location in LOCATIONS.values():
+        for item in location["props"]:
+            if item["asset"] != "chest":
+                continue
+            assert item["collected_asset"] == "chest_open", location["id"]
+            finds = [i for i in location["interactions"] if i.get("flag") == item["collected_flag"]]
+            x, y = item["tile"]
+            # Either half of the chest opens it, for the same single find.
+            assert [i["tile"] for i in finds] == [[x - 1, y], [x, y]], location["id"]
+            assert finds[0]["kind"] == "chest" and finds[0]["loot"] == finds[1]["loot"]
+            assert finds[0]["loot"].get("crowns", 0) > 0 or finds[0]["loot"]["items"]
+            assert all(key in items and n > 0 for key, n in finds[0]["loot"].get("items", {}).items())
+            flags.append(item["collected_flag"])
+    assert len(flags) == 6 and len(set(flags)) == 6

@@ -835,6 +835,12 @@ func collect_world_item(item: Dictionary) -> String:
 	var id := str(item.get("item", ""))
 	var quantity := int(item.get("quantity", 1))
 	if has_flag(flag): return "Nothing else here." if str(item.get("text", "")) != "" else "The chest is empty."
+	if item.has("loot") and flag != "":
+		# A chest of several things: money, items, charms (same shape as rewards).
+		var finds := apply_rewards(item.loot)
+		set_flag(flag)
+		SaveManager.save_game()
+		return "%s\nFound: %s." % [str(item.get("text", "")), ", ".join(PackedStringArray(finds))]
 	if str(item.get("equipment", "")) != "" and flag != "":
 		var charm_id := str(item.equipment)
 		var charm := GameData.get_equipment(charm_id)

@@ -1562,14 +1562,6 @@
           ]
         },
         {
-          "asset": "chest",
-          "tile": [
-            17,
-            9
-          ],
-          "align_to_footprint": true
-        },
-        {
           "asset": "interior_plant",
           "tile": [
             4,
@@ -1589,6 +1581,16 @@
             11,
             3
           ]
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            17,
+            9
+          ],
+          "collected_asset": "chest_open",
+          "collected_flag": "lena_chest_opened",
+          "align_to_footprint": true
         }
       ],
       "npcs": [
@@ -1658,6 +1660,38 @@
           ],
           "verb": "Inspect",
           "text": "Dried herbs hang above clean bottles. Everything is within easy reach."
+        },
+        {
+          "tile": [
+            16,
+            9
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "lena_chest_opened",
+          "text": "Folded linen, and a parcel with a note in Lena's hand: KAI. TAKE THESE. DON'T ARGUE.",
+          "loot": {
+            "items": {
+              "potion": 1,
+              "clearwater": 1
+            }
+          }
+        },
+        {
+          "tile": [
+            17,
+            9
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "lena_chest_opened",
+          "text": "Folded linen, and a parcel with a note in Lena's hand: KAI. TAKE THESE. DON'T ARGUE.",
+          "loot": {
+            "items": {
+              "potion": 1,
+              "clearwater": 1
+            }
+          }
         }
       ],
       "lights": [
@@ -2037,14 +2071,6 @@
           "align_to_footprint": true
         },
         {
-          "asset": "chest",
-          "tile": [
-            19,
-            7
-          ],
-          "align_to_footprint": true
-        },
-        {
           "asset": "table",
           "tile": [
             17,
@@ -2072,6 +2098,16 @@
             19,
             11
           ]
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            19,
+            7
+          ],
+          "collected_asset": "chest_open",
+          "collected_flag": "silas_chest_opened",
+          "align_to_footprint": true
         }
       ],
       "npcs": [
@@ -2141,6 +2177,36 @@
           ],
           "verb": "Inspect",
           "text": "Old maps lie beneath fresh notes. Several passages have been carefully covered."
+        },
+        {
+          "tile": [
+            18,
+            7
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "silas_chest_opened",
+          "text": "Winter blankets and candle ends. A stoppered bottle is tucked between them, with a tag: FOR WHOEVER NEEDS IT.",
+          "loot": {
+            "items": {
+              "resonance_tonic": 1
+            }
+          }
+        },
+        {
+          "tile": [
+            19,
+            7
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "silas_chest_opened",
+          "text": "Winter blankets and candle ends. A stoppered bottle is tucked between them, with a tag: FOR WHOEVER NEEDS IT.",
+          "loot": {
+            "items": {
+              "resonance_tonic": 1
+            }
+          }
         }
       ],
       "lights": [
@@ -2236,14 +2302,6 @@
           "align_to_footprint": true
         },
         {
-          "asset": "chest",
-          "tile": [
-            3,
-            7
-          ],
-          "align_to_footprint": true
-        },
-        {
           "asset": "partition",
           "tile": [
             14,
@@ -2303,6 +2361,16 @@
             10,
             3
           ]
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            3,
+            7
+          ],
+          "collected_asset": "chest_open",
+          "collected_flag": "gell_chest_opened",
+          "align_to_footprint": true
         }
       ],
       "npcs": [
@@ -2389,6 +2457,36 @@
           ],
           "verb": "Inspect",
           "text": "Wares from passing merchants. Gell can say where each one was made, accurately or not."
+        },
+        {
+          "tile": [
+            2,
+            7
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "gell_chest_opened",
+          "text": "Odds and ends Gell never got round to pricing. A card on top says: NEIGHBOURS, HELP YOURSELVES.",
+          "loot": {
+            "items": {
+              "smelling_salts": 1
+            }
+          }
+        },
+        {
+          "tile": [
+            3,
+            7
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "gell_chest_opened",
+          "text": "Odds and ends Gell never got round to pricing. A card on top says: NEIGHBOURS, HELP YOURSELVES.",
+          "loot": {
+            "items": {
+              "smelling_salts": 1
+            }
+          }
         },
         {
           "tile": [
@@ -2519,19 +2617,21 @@
           ]
         },
         {
-          "asset": "chest",
-          "tile": [
-            17,
-            9
-          ],
-          "align_to_footprint": true
-        },
-        {
           "asset": "crates",
           "tile": [
             17,
             11
           ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            17,
+            9
+          ],
+          "collected_asset": "chest_open",
+          "collected_flag": "joey_chest_opened",
           "align_to_footprint": true
         }
       ],
@@ -2591,19 +2691,37 @@
         },
         {
           "tile": [
-            17,
-            9
-          ],
-          "verb": "Inspect",
-          "text": "The lid won't quite close over the things Joey swears he found."
-        },
-        {
-          "tile": [
             6,
             4
           ],
           "verb": "Inspect",
           "text": "The fire is banked low. Joey's ma keeps a pot on it whatever the hour."
+        },
+        {
+          "tile": [
+            16,
+            9
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "joey_chest_opened",
+          "text": "The lid won't quite close over the things Joey swears he found. One of them is your own coin purse.",
+          "loot": {
+            "crowns": 12
+          }
+        },
+        {
+          "tile": [
+            17,
+            9
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "joey_chest_opened",
+          "text": "The lid won't quite close over the things Joey swears he found. One of them is your own coin purse.",
+          "loot": {
+            "crowns": 12
+          }
         }
       ],
       "lights": [
@@ -2714,14 +2832,6 @@
           "align_to_footprint": true
         },
         {
-          "asset": "chest",
-          "tile": [
-            16,
-            7
-          ],
-          "align_to_footprint": true
-        },
-        {
           "asset": "interior_plant",
           "tile": [
             16,
@@ -2734,6 +2844,16 @@
             12,
             5
           ]
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            16,
+            7
+          ],
+          "collected_asset": "chest_open",
+          "collected_flag": "kai_chest_opened",
+          "align_to_footprint": true
         }
       ],
       "npcs": [],
@@ -2802,14 +2922,6 @@
         },
         {
           "tile": [
-            16,
-            7
-          ],
-          "verb": "Inspect",
-          "text": "Work gloves, a spare shirt and the rope from yesterday's job."
-        },
-        {
-          "tile": [
             7,
             8
           ],
@@ -2824,6 +2936,38 @@
           ],
           "verb": "Inspect",
           "text": "Tools for tomorrow's work, laid out the way you like them."
+        },
+        {
+          "tile": [
+            15,
+            7
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "kai_chest_opened",
+          "text": "Work gloves, a spare shirt and the rope from yesterday's job. Your savings are where you left them.",
+          "loot": {
+            "crowns": 15,
+            "items": {
+              "potion": 1
+            }
+          }
+        },
+        {
+          "tile": [
+            16,
+            7
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "kai_chest_opened",
+          "text": "Work gloves, a spare shirt and the rope from yesterday's job. Your savings are where you left them.",
+          "loot": {
+            "crowns": 15,
+            "items": {
+              "potion": 1
+            }
+          }
         },
         {
           "tile": [
@@ -5747,14 +5891,6 @@
           "align_to_footprint": true
         },
         {
-          "asset": "chest",
-          "tile": [
-            4,
-            8
-          ],
-          "align_to_footprint": true
-        },
-        {
           "asset": "crates",
           "tile": [
             4,
@@ -5768,6 +5904,16 @@
             18,
             11
           ]
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            4,
+            8
+          ],
+          "collected_asset": "chest_open",
+          "collected_flag": "provisioner_chest_opened",
+          "align_to_footprint": true
         }
       ],
       "npcs": [
@@ -5844,6 +5990,36 @@
           ],
           "verb": "Inspect",
           "text": "Padded cases for glass tonic bottles, with an extra slot for a signed travel permit."
+        },
+        {
+          "tile": [
+            3,
+            8
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "provisioner_chest_opened",
+          "text": "Supplies set aside for travelling duelists. The label says: ONE EACH.",
+          "loot": {
+            "items": {
+              "hi_potion": 1
+            }
+          }
+        },
+        {
+          "tile": [
+            4,
+            8
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "provisioner_chest_opened",
+          "text": "Supplies set aside for travelling duelists. The label says: ONE EACH.",
+          "loot": {
+            "items": {
+              "hi_potion": 1
+            }
+          }
         }
       ],
       "lights": [

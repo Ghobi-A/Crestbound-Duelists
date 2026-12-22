@@ -16,7 +16,7 @@ Chapter Two work has begun.
 - Story, quests, flags, saves and scene changes: every steady run on the current build finished, none hit a crash or a lost objective, and 146 earlier quit-and-continue cycles lost nothing.
 - Interface system and guide (`docs/UI_STYLE_GUIDE.md`): new screens need no new styling.
 - Conversations: a new speaker needs one picture and no code.
-- Tests: 646 automated tests, 9 in-game checks, a whole-chapter driver and a performance probe.
+- Tests: 647 automated tests, 9 in-game checks, a whole-chapter driver and a performance probe.
 
 ## Will not scale as it is
 

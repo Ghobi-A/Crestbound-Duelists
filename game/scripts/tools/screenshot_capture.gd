@@ -100,6 +100,8 @@ const STORY_SHOTS := {
 	"talk_tamsin": {"location": "greymere", "tile": [23, 25], "facing": [1, 0], "stage": "village", "dialogue": "fountain_tamsin"},
 	"talk_orrin": {"location": "greymere", "tile": [20, 7], "facing": [0, -1], "stage": "village", "dialogue": "watchman_flavor"},
 	"aftermath_square": {"location": "greymere", "tile": [17, 15], "facing": [0, -1], "stage": "aftermath", "flags": ["seen_aftermath", "kai_bonded"]},
+	"chest_shut": {"location": "kai_house", "tile": [15, 8], "facing": [0, -1], "stage": "village", "flags": ["seen_morning_wake"]},
+	"chest_opened": {"location": "kai_house", "tile": [15, 8], "facing": [0, -1], "stage": "village", "flags": ["seen_morning_wake", "kai_chest_opened"]},
 	"room_registry": {"location": "civara_registry", "tile": [10, 10], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
 	"room_provisioner": {"location": "civara_provisioner", "tile": [10, 10], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
 	"talk_clerk": {"location": "civara_forecourt", "tile": [13, 9], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"], "dialogue": "civara_clerk"},

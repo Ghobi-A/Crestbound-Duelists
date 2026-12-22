@@ -87,6 +87,16 @@ func _ready() -> void:
 	world._try_interact()
 	close_dialogue()
 	check(GameState.inventory.get("potion",0) == 2, "chest cannot duplicate rewards")
+	# A house chest pays money and items together, and only once.
+	var house_chest := {}
+	for entry in WorldCatalog.location("kai_house").interactions:
+		if entry.get("flag", "") == "kai_chest_opened": house_chest = entry
+	var purse := GameState.crowns
+	var found := GameState.collect_world_item(house_chest)
+	check(GameState.crowns == purse + int(house_chest.loot.crowns) and GameState.inventory.get("potion",0) == 3, "house chest pays crowns and a potion")
+	check("15 crowns" in found and "Potion" in found, "house chest names what was found: %s" % found)
+	check(GameState.collect_world_item(house_chest) == "Nothing else here." and GameState.crowns == purse + 15, "house chest pays once")
+	GameState.inventory["potion"] = 2
 	# Actual step handler performs LOS alert, dialogue and party setup.
 	world._player.tile = Vector2i(11,18)
 	world._encounter_state.cooldown = 0

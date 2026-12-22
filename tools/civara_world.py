@@ -6,7 +6,7 @@ where Kai's Crest answers all six patterns, the player stabilises one, and
 an Avelan assessor of the same class tests it. The southern road leads back to Greymere.
 """
 
-from build_greymere_world import entrance, npc, prop, rect, spawn
+from build_greymere_world import entrance, house_chest, npc, prop, rect, spawn
 
 CLASSES = ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 
@@ -161,10 +161,14 @@ def add_civara(locations):
     locations["civara_provisioner"] = civic_interior(
         "civara_provisioner", "PROVISIONER", "provisioner_return",
         [prop("crates", 4, 4), prop("crates", 7, 4), prop("counter", 10, 5), prop("jars", 14, 4), prop("jars", 17, 4), prop("table", 15, 9),
-         prop("chest", 4, 8), prop("crates", 4, 11), prop("interior_plant", 18, 11)],
+         prop("crates", 4, 11), prop("interior_plant", 18, 11)],
         [npc("Provisioner", "townsfolk/herbalist_woman", "civara_provisioner_keeper", 10, 7),
          npc("Visiting Duelist", "townsfolk/guard_sword", "civara_provisioner_duelist", 15, 7, (-1, 0))],
         [{"tile": [12, 5], "verb": "Browse", "kind": "shop", "shop_title": "CIVARA PROVISIONER"},
          {"tile": [15, 9], "verb": "Inspect",
           "text": "Padded cases for glass tonic bottles, with an extra slot for a signed travel permit."}],
     )
+    store = locations["civara_provisioner"]
+    house_chest(store["props"], store["interactions"], 4, 8, "provisioner_chest_opened",
+                "Supplies set aside for travelling duelists. The label says: ONE EACH.", {"items": {"hi_potion": 1}})
+    store["props"][-1]["align_to_footprint"] = True

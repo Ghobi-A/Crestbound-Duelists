@@ -13,6 +13,12 @@ def rect(grid, x, y, w, h, char):
 def prop(asset, x, y, **kwargs):
     return dict(asset=asset, tile=[x, y], **kwargs)
 
+def house_chest(props, interactions, x, y, flag, text, loot):
+    """A chest that opens once: its find, and the open lid it keeps after."""
+    props.append(prop("chest", x, y, collected_asset="chest_open", collected_flag=flag))
+    # The chest is two tiles wide and opens from either half.
+    interactions += [dict(tile=[i, y], verb="Open", kind="chest", flag=flag, text=text, loot=loot) for i in (x - 1, x)]
+
 def npc(name, key, dialogue, x, y, facing=(0, 1)):
     return dict(name=name, sprite_key=key, dialogue=dialogue, tile=[x,y], facing=list(facing))
 
@@ -81,8 +87,9 @@ def compile_world():
     definitions=[
       dict(id="lena_house",name="LENA'S HOUSE",subtitle="Herbs, hearth and home",return_spawn="lena_return",walls=(3,16),
            props=[prop("hearth",5,4), prop("workbench",9,4), prop("table",9,8), prop("jars",5,8), prop("partition",12,7), prop("bed",14,5),
-                  prop("bed",17,5), prop("interior_plant",15,4), prop("chest",17,9), prop("interior_plant",4,11), prop("interior_plant",17,11), prop("interior_plant",11,3)],
+                  prop("bed",17,5), prop("interior_plant",15,4), prop("interior_plant",4,11), prop("interior_plant",17,11), prop("interior_plant",11,3)],
            npcs=[npc("Lena","townsfolk/herbalist_woman","wren_flavor",6,10)],
+           chest=(17,9,"lena_chest_opened","Folded linen, and a parcel with a note in Lena's hand: KAI. TAKE THESE. DON'T ARGUE.",{"items":{"potion":1,"clearwater":1}}),
            inspect={(9,4):"Dried herbs hang above clean bottles. Everything is within easy reach."},
            lights=[(5,4),(9,3),(9,7),(15,6)]),
       dict(id="inn",name="GREYMERE INN",subtitle="Warmth along the road",return_spawn="inn_return",walls=full,
@@ -93,34 +100,36 @@ def compile_world():
            lights=[(5,4),(14,5),(8,6),(4,9),(15,9)]),
       dict(id="silas_study",name="SILAS'S STUDY",subtitle="Old papers. Older questions.",return_spawn="silas_return",walls=full,
            props=[prop("books",3,4), prop("books",6,4), prop("hearth",9,4), prop("books",12,4), prop("desk",6,8), prop("partition",14,7),
-                  prop("jars",16,4), prop("bed",19,5), prop("chest",19,7), prop("table",17,10), prop("interior_plant",2,11), prop("interior_plant",2,6),
+                  prop("jars",16,4), prop("bed",19,5), prop("table",17,10), prop("interior_plant",2,11), prop("interior_plant",2,6),
                   prop("interior_plant",19,11)],
            npcs=[npc("Elder Silas","townsfolk/village_elder","kassian_flavor",10,9)],
+           chest=(19,7,"silas_chest_opened","Winter blankets and candle ends. A stoppered bottle is tucked between them, with a tag: FOR WHOEVER NEEDS IT.",{"items":{"resonance_tonic":1}}),
            inspect={(6,8):"Old maps lie beneath fresh notes. Several passages have been carefully covered."},
            lights=[(9,4),(6,7),(17,9)]),
       dict(id="gell_shop",name="GELL'S SHOP",subtitle="Goods from everywhere, says Gell",return_spawn="gell_return",walls=full,
-           props=[prop("jars",4,4), prop("jars",7,3), prop("jars",12,3), prop("counter",9,6), prop("crates",4,9), prop("chest",3,7),
+           props=[prop("jars",4,4), prop("jars",7,3), prop("jars",12,3), prop("counter",9,6), prop("crates",4,9),
                   prop("partition",14,7), prop("books",16,4), prop("crates",19,4), prop("jars",18,7), prop("crates",16,11), prop("crates",19,11),
                   prop("interior_plant",2,11), prop("interior_plant",10,3)],
            npcs=[npc("Gell","townsfolk/farmhand_capped","pell_flavor",11,5)],
+           chest=(3,7,"gell_chest_opened","Odds and ends Gell never got round to pricing. A card on top says: NEIGHBOURS, HELP YOURSELVES.",{"items":{"smelling_salts":1}}),
            inspect={(9,6):"Gell's ledger lies open beside a stack of Civara broadsheets he insists are recent.",
                     (18,7):"Lamp oil, salt, needles and thread, each priced in Gell's careful hand.",
                     (16,4):"Wares from passing merchants. Gell can say where each one was made, accurately or not."},
            lights=[(9,5),(4,3),(18,6)]),
       dict(id="joey_home",name="JOEY'S HOME",subtitle="Never quite tidy",return_spawn="joey_return",walls=(3,16),
            props=[prop("hearth",6,4), prop("jars",10,4), prop("table",8,8), prop("crates",5,11), prop("partition",12,7), prop("bed",14,5),
-                  prop("bed",17,5), prop("interior_plant",15,4), prop("chest",17,9), prop("crates",17,11)],
+                  prop("bed",17,5), prop("interior_plant",15,4), prop("crates",17,11)],
            npcs=[],
+           chest=(17,9,"joey_chest_opened","The lid won't quite close over the things Joey swears he found. One of them is your own coin purse.",{"crowns":12}),
            inspect={(8,8):"A deck of cards, a half-finished wager slip and three mugs nobody has washed.",
-                    (17,9):"The lid won't quite close over the things Joey swears he found.",
                     (6,4):"The fire is banked low. Joey's ma keeps a pot on it whatever the hour."},
            lights=[(6,3),(8,7),(15,6)]),
       dict(id="kai_house",name="KAI'S HOUSE",subtitle="Home",return_spawn="kai_return",walls=(4,14),
            props=[prop("hearth",6,4), prop("workbench",9,4), prop("table",7,8), prop("crates",6,11), prop("partition",11,7), prop("books",13,4),
-                  prop("bed",16,5), prop("chest",16,7), prop("interior_plant",16,11), prop("interior_plant",12,5)],
+                  prop("bed",16,5), prop("interior_plant",16,11), prop("interior_plant",12,5)],
            npcs=[],
+           chest=(16,7,"kai_chest_opened","Work gloves, a spare shirt and the rope from yesterday's job. Your savings are where you left them.",{"crowns":15,"items":{"potion":1}}),
            inspect={(16,5):"Your bed. Made this morning, mostly.",
-                    (16,7):"Work gloves, a spare shirt and the rope from yesterday's job.",
                     (7,8):"Bread, a knife and a note in Lena's hand: EAT SOMETHING.",
                     (9,4):"Tools for tomorrow's work, laid out the way you like them."},
            lights=[(6,3),(7,7),(9,3)])]
@@ -130,13 +139,15 @@ def compile_world():
         grid=[["_" for _ in range(22)] for _ in range(14)]
         rect(grid,left,1,inner,12,"#");rect(grid,left+1,3,inner-2,9,"w")
         rect(grid,10,11,2,1,":")
+        found=[]
+        if "chest" in room: house_chest(room["props"],found,*room["chest"])
         # Plants and the dividing wall stand on their own tile, not a footprint.
         furniture = [item if item["asset"] in ("interior_plant", "partition") else dict(item, align_to_footprint=True)
                      for item in room["props"]]
         rooms[id]=dict(id=id,name=room["name"],subtitle=room["subtitle"],scene=f"res://scenes/overworld/{id}.tscn",rows=["".join(r) for r in grid],interior=True,music_id="greymere_home",ambience_id="interior",props=furniture,npcs=room["npcs"],spawn_points={"entrance":spawn(10,10,(0,-1))},
           doors=[dict(building_id=id,tile=[x,12],destination_location="greymere",destination_scene="res://scenes/overworld/greymere.tscn",destination_spawn=room["return_spawn"],return_spawn="entrance",locked=False,locked_dialogue_id="locked_door",transition_type="fade",verb="Leave") for x in (10, 11)],
           interactions=[dict(tile=list(tile),verb="Browse" if id == "gell_shop" and tile == (9,6) else "Inspect",text=text,
-                             **({"kind":"shop"} if id == "gell_shop" and tile == (9,6) else {})) for tile,text in room["inspect"].items()],
+                             **({"kind":"shop"} if id == "gell_shop" and tile == (9,6) else {})) for tile,text in room["inspect"].items()]+found,
           lights=[dict(tile=list(tile),color="warm") for tile in room["lights"]],
           painted_interior=dict(style="candlelit"))
     from route_01_world import add_route
