@@ -175,6 +175,15 @@ func _ready() -> void:
 	check(world._player.tile == Vector2i(17,7), "battle return spawn")
 	while world._dialogue.active: world._dialogue._advance()
 	Engine.time_scale = 1
+	# A room must own every node it builds: a dry interior used to leave its
+	# water node behind on each visit.
+	for id in ["inn", "court_stair", "court_gallery", "court_chamber"]:
+		var strays := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+		var room := PaintedInterior.new()
+		room.setup(WorldCatalog.location(id))
+		add_child(room)
+		room.free()
+		check(int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT)) <= strays, "%s leaves nodes behind" % id)
 	print("WORLD_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
 

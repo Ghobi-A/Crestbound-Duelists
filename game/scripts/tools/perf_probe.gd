@@ -101,3 +101,5 @@ func _laps() -> void:
 			"resources": int(Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT)),
 			"memory_mb": snappedf(Performance.get_monitor(Performance.MEMORY_STATIC) / 1048576.0, 0.1),
 			"texture_mb": snappedf(Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED) / 1048576.0, 0.1)}))
+	# Nodes nobody owns any more: name them, so a leak has an address.
+	print_orphan_nodes()

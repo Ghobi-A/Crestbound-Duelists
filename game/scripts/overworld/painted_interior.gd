@@ -80,19 +80,19 @@ func _ready() -> void:
 func _build_water() -> void:
 	## A painted pool. The depth gradient and the broken stone coping are baked
 	## once into an overlay; only the shimmer and drifting leaves redraw.
-	var water := Node2D.new()
-	water.z_as_relative = false
-	water.z_index = -17
-	var texture: Texture2D = preload("res://assets/environment/painted/water.png")
-	var source_step := texture.get_size() / 4.0
-	water.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var cells: Array[Vector2i] = []
 	for y in rows.size():
 		for x in str(rows[y]).length():
 			if _water_at(Vector2i(x, y)):
 				cells.append(Vector2i(x, y))
 	if cells.is_empty():
-		return
+		return   # before the node exists: a dry room must not leave one behind
+	var water := Node2D.new()
+	water.z_as_relative = false
+	water.z_index = -17
+	var texture: Texture2D = preload("res://assets/environment/painted/water.png")
+	var source_step := texture.get_size() / 4.0
+	water.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var lo := cells[0]
 	var hi := cells[0]
 	for tile in cells:
