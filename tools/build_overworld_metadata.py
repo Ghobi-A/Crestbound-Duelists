@@ -24,6 +24,9 @@ ALIASES = {
     "hale": ["hale"],
     # Civara and Chapter Two: everyone else answers to their own name.
 }
+# Everyone is drawn 24 px tall but the children, who stand shorter.
+DISPLAY_HEIGHT = 24
+SHORTER = {"child": 19, "card_child": 19}
 MAX_ROW_GAP = 4  # empty rows that separate a spark from the body
 
 for class_name in ("warrior", "guardian", "mage", "sorcerer", "assassin"):
@@ -80,8 +83,10 @@ def main():
     for key, entry in entries.items():
         if "body_height" in previous.get(key, {}):
             entry["body_height"] = previous[key]["body_height"]
+        if key in SHORTER:
+            entry["display_height"] = SHORTER[key]
     aliases = {alias: key for key in entries for alias in ALIASES.get(key, [key])}
-    manifest = {"schema_version": 1, "display_height": 24, "entries": entries, "aliases": aliases}
+    manifest = {"schema_version": 1, "display_height": DISPLAY_HEIGHT, "entries": entries, "aliases": aliases}
     (DIRECTORY / "authored.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
 if __name__ == "__main__":

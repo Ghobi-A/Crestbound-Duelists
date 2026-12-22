@@ -550,3 +550,238 @@ encounters:
     victory_dialogue: ""
     defeat_dialogue: ""
 
+  # ── Chapter Two, Phase 0: the Trial's practicals ──────────────────
+  # `concludes: true`: win or lose, the bout is marked and the story goes on
+  # (`return` and `defeat_return` both lead back to the yard). `assessment` is
+  # the examiner's sheet: what is measured is listed in loaders.py, judged by
+  # battle_marks.gd, and never changes a rule or an outcome.
+  - id: trial_practical_garrick
+    level: 5
+    name: Practical One
+    location: trial_yard
+    player_slots: 1
+    player_party: [kai]
+    enemy_slots: 1
+    pre_battle_positioning: false
+    objective: survive_assault
+    objective_params: {turns_required: 6}
+    battlefield_effect: {}
+    enemy_party:
+      - {build: garrick}
+    music: danfor_spar
+    concludes: true
+    assessment:
+      title: PRACTICAL ONE, FUNDAMENTALS
+      examiner: Marshal Garrick
+      remark: "Again tomorrow you would be better. That is the only thing I look for."
+      marks:
+        - id: objective
+          label: Objective
+          measure: rounds
+          good: 6
+          fair: 4
+          lines: {good: "Stood the full count.", fair: "Stood most of the count.", poor: "Down before the count."}
+        - id: control
+          label: Control
+          measure: calls_braced
+          good: 1
+          fair: 0.5
+          lines: {good: "Heard the call. Guarded it.", fair: "Heard one call out of two.", poor: "I called it. You watched it land."}
+        - id: method
+          label: Method
+          measure: damage_dealt
+          good: 0.11
+          fair: 0.05
+          lines: {good: "Struck back every time there was room.", fair: "Struck back when it was safe.", poor: "Hid behind a good guard."}
+      commendation:
+        good_marks: 3
+        flag: garrick_commended
+        line: "Somebody taught you that guard. Thank them."
+    return: {location: trial_yard, spawn: ring, flags: [practical_one_done]}
+    defeat_return: {location: trial_yard, spawn: ring, flags: [practical_one_done]}
+    rewards: {xp: 25, recover: true}
+    intro_dialogue: ""
+    victory_dialogue: ""
+    defeat_dialogue: ""
+
+  # The Road: Marek cannot walk, the bell is five rounds away, and the biggest
+  # thing on the field is not the problem.
+  - id: trial_practical_road
+    level: 6
+    name: Practical Two
+    location: trial_yard
+    player_slots: 2
+    player_party: [kai, marek]
+    enemy_slots: 3
+    pre_battle_positioning: false
+    objective: survive_assault
+    objective_params: {turns_required: 5}
+    battlefield_effect: {}
+    enemy_party:
+      - {build: sealed_husk}
+      - {build: sealed_wisp}
+      - {build: sealed_wisp}
+    music: court_battle
+    concludes: true
+    assessment:
+      title: PRACTICAL TWO, THE ROAD
+      examiner: Marshal Garrick
+      remark: "Winning a duel and finishing a job are different skills."
+      marks:
+        - id: people
+          label: People
+          measure: ally_hp
+          good: 0.27
+          fair: 0.01
+          lines: {good: "The casualty came home in one piece.", fair: "The casualty came home. Barely.", poor: "The casualty did not come home."}
+        - id: objective
+          label: Objective
+          measure: won
+          good: 1
+          fair: 1
+          lines: {good: "Held until the bell.", fair: "Held until the bell.", poor: "The bell rang for somebody else."}
+        - id: method
+          label: Method
+          measure: focus
+          good: 0.75
+          fair: 0.45
+          lines: {good: "Dealt with what was hurting him.", fair: "Half an eye on the wrong enemy.", poor: "Fought the big one. It was never coming for him."}
+      commendation:
+        good_marks: 3
+        flag: road_commended
+        line: "You looked at him before you looked at them. Good."
+    return: {location: trial_yard, spawn: ring, flags: [practical_two_done]}
+    defeat_return: {location: trial_yard, spawn: ring, flags: [practical_two_done]}
+    rewards: {xp: 30, recover: true}
+    intro_dialogue: ""
+    victory_dialogue: ""
+    defeat_dialogue: ""
+
+  # Rin wins the match whatever happens here; this is the first bout of it. A
+  # player who takes the bout has earned something the story remembers. Each
+  # class meets Rin at its own measure (as with the Assessor), so that good play
+  # makes him change hands with all six and takes the bout about one time in
+  # five: tools/trial_balance.py.
+  - &rin_duel
+    id: trial_duel_rin_warrior
+    level: 6
+    name: Rin
+    location: trial_yard
+    player_slots: 1
+    player_party: [kai]
+    enemy_slots: 1
+    pre_battle_positioning: false
+    objective: defeat_all
+    battlefield_effect: {}
+    enemy_party:
+      - {build: rin, stat_scale: {hp: 1.98, atk: 1.4, mag: 3.5}}
+    music: battle
+    concludes: true
+    assessment:
+      id: trial_duel_rin
+      title: TRAINING ASSESSMENT, FIRST BOUT
+      examiner: Marshal Garrick
+      remark: "He is better than you. You noticed. Most of them do not."
+      marks:
+        - id: endurance
+          label: Endurance
+          measure: rounds
+          good: 7
+          fair: 5
+          lines: {good: "Still standing when it stopped being polite.", fair: "Longer than most.", poor: "Short."}
+        - id: control
+          label: Control
+          measure: calls_braced
+          good: 1
+          fair: 0.5
+          lines: {good: "He warned you. You listened.", fair: "Believed him once.", poor: "He told you it would sting."}
+        - id: method
+          label: Method
+          measure: phase
+          good: 2
+          fair: 2
+          lines: {good: "Made him change hands.", fair: "Made him change hands.", poor: "He never had to change hands."}
+        - id: bout
+          label: The bout
+          measure: won
+          good: 1
+          fair: 1
+          lines: {good: "Yours. Nobody in the yard expected that.", fair: "Yours.", poor: "His."}
+      commendation:
+        good_marks: 3
+        flag: rin_impressed
+        line: "I have watched that boy fight for a week. That was his real hand."
+    return: {location: trial_yard, spawn: ring, flags: [rin_bout_done, rin_bout_taken]}
+    defeat_return: {location: trial_yard, spawn: ring, flags: [rin_bout_done]}
+    rewards: {xp: 40, recover: true}
+    intro_dialogue: ""
+    victory_dialogue: ""
+    defeat_dialogue: ""
+
+  - <<: *rin_duel
+    id: trial_duel_rin_guardian
+    enemy_party:
+      - {build: rin, stat_scale: {hp: 1.1, atk: 1.15, mag: 2.88}}
+
+  - <<: *rin_duel
+    id: trial_duel_rin_mage
+    enemy_party:
+      - {build: rin, stat_scale: {hp: 1.22, atk: 1.0, mag: 2.5}}
+
+  - <<: *rin_duel
+    id: trial_duel_rin_sorcerer
+    enemy_party:
+      - {build: rin, stat_scale: {hp: 1.12, atk: 0.8, mag: 2.0}}
+
+  - <<: *rin_duel
+    id: trial_duel_rin_assassin
+    enemy_party:
+      - {build: rin, stat_scale: {hp: 1.88, atk: 1.5, mag: 3.75}}
+
+  - <<: *rin_duel
+    id: trial_duel_rin_neutral
+    enemy_party:
+      - {build: rin, stat_scale: {hp: 1.3, atk: 0.9, mag: 2.25}}
+
+  # Optional: the seep under the laundry steps in Lower Civara, with Liora. If
+  # Kai gives her the ten seconds she asks for, a second wisp comes through.
+  - id: lower_civara_seep
+    level: 6
+    name: The Laundry Steps
+    location: lower_civara
+    player_slots: 2
+    player_party: [kai, liora]
+    enemy_slots: 2
+    pre_battle_positioning: false
+    objective: defeat_target
+    battlefield_effect: {}
+    enemy_party:
+      - {build: seep_heart}
+      - {build: riven_wisp, position: front}
+    music: court_battle
+    retry: true
+    rewards: {xp: 25, crowns: 25, flags: [seep_closed], recover: true}
+    intro_dialogue: ""
+    victory_dialogue: ""
+    defeat_dialogue: ""
+
+  - id: lower_civara_seep_open
+    level: 6
+    name: The Laundry Steps
+    location: lower_civara
+    player_slots: 2
+    player_party: [kai, liora]
+    enemy_slots: 3
+    pre_battle_positioning: false
+    objective: defeat_target
+    battlefield_effect: {}
+    enemy_party:
+      - {build: seep_heart}
+      - {build: riven_wisp, position: front}
+      - {build: riven_wisp}
+    music: court_battle
+    retry: true
+    rewards: {xp: 30, crowns: 25, flags: [seep_closed, seep_watched], recover: true}
+    intro_dialogue: ""
+    victory_dialogue: ""
+    defeat_dialogue: ""

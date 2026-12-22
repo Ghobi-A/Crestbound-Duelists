@@ -175,6 +175,11 @@ def run_job(job: dict, out: Path, opening: float) -> str:
         with Image.open(path) as image:
             body.setdefault("reference_images", []).append(
                 {"image": encode(path), "size": {"width": image.width, "height": image.height}, "usage_description": use})
+    # Style references for generate-with-style-v2: the picture comes back at their size.
+    for source in job.get("style_images", []):
+        path = Path(source) if Path(source).is_absolute() else ROOT / source
+        with Image.open(path) as image:
+            body.setdefault("style_images", []).append({"image": encode(path), "width": image.width, "height": image.height})
     reserve(cost, opening)
     try:
         status, deadline = {}, time.time() + JOB_TIMEOUT
@@ -192,7 +197,8 @@ def run_job(job: dict, out: Path, opening: float) -> str:
             if status.get("status") in ("completed", "failed"):
                 break
         sources = {**job.get("images", {}), **job.get("sized_images", {}),
-                   **{f"reference_{i}": source for i, (source, _use) in enumerate(job.get("references", []))}}
+                   **{f"reference_{i}": source for i, (source, _use) in enumerate(job.get("references", []))},
+                   **{f"style_{i}": source for i, source in enumerate(job.get("style_images", []))}}
         entry = {"name": name, "endpoint": job["endpoint"], "job_id": job_id, "status": status.get("status", "timeout"),
                  "usage": status.get("usage"), "images": {k: "/".join(Path(v).parts[-3:]) for k, v in sources.items()},
                  "body": job.get("body", {}), "at": time.strftime("%Y-%m-%d %H:%M", time.gmtime())}

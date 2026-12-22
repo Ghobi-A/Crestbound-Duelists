@@ -11,11 +11,16 @@ const PASSES := [preload("res://scripts/overworld/painted_shade.gdshader"), prel
 const GRADE := preload("res://scripts/presentation/screen_grade.gdshader")
 const FOUNTAIN := preload("res://scripts/overworld/fountain_shimmer.gdshader")
 # Where the lit parts of authored props sit relative to the prop's tile
-# origin (measured from the source art): the lamp's lantern, the spring's
-# basin (centre and half-size) and its spout column.
-const LANTERN := Vector2(11.8, -5.7)
-const BASIN := Rect2(Vector2(-16.5, -14.0), Vector2(50, 18))
-const SPOUT := Rect2(Vector2(6.5, -39.0), Vector2(3, 24))
+# origin (measured from the source art): each lamp's lantern and its light,
+# and each fountain's basin (corner and size) and spout column.
+const LANTERNS := {
+	"lamp": [Vector2(11.8, -5.7), Color(1.0, 0.78, 0.42), 0.32],
+	"crest_lamp": [Vector2(16.4, -20.6), Color(0.42, 0.74, 1.0), 0.40],
+}
+const BASINS := {
+	"spring": [Rect2(Vector2(-16.5, -14.0), Vector2(50, 18)), Rect2(Vector2(6.5, -39.0), Vector2(3, 24))],
+	"fountain": [Rect2(Vector2(-20.5, -21.0), Vector2(57, 22)), Rect2()],
+}
 const TILE := 16
 var location_id := ""
 var interior := false   # rooms bring their own light
@@ -96,32 +101,27 @@ func _turn_hour() -> void:
 
 
 func _build_prop_lights() -> void:
-	## Warm halos on lanterns and moving light on the fountain basin.
-	var halo := GradientTexture2D.new()
-	halo.fill = GradientTexture2D.FILL_RADIAL
-	halo.fill_from = Vector2(0.5, 0.5)
-	halo.fill_to = Vector2(1.0, 0.5)
-	halo.width = 64
-	halo.height = 64
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1.0, 0.78, 0.42, 0.23))
-	ramp.set_color(1, Color(1.0, 0.6, 0.25, 0.0))
-	ramp.add_point(0.35, Color(1.0, 0.72, 0.36, 0.07))
-	halo.gradient = ramp
+	## Halos on lanterns and moving light on fountain basins.
 	var additive := CanvasItemMaterial.new()
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	for item in props:
+		var asset := str(item.asset)
+		if not WorldCatalog.present(item):
+			continue
 		var origin := Vector2(WorldCatalog.tile(item.tile) * TILE)
-		if str(item.asset) == "lamp":
+		if LANTERNS.has(asset):
+			var lantern: Array = LANTERNS[asset]
 			var sprite := Sprite2D.new()
-			sprite.texture = halo
+			sprite.texture = _halo(lantern[1])
 			sprite.material = additive
-			sprite.position = origin + LANTERN
-			sprite.scale = Vector2.ONE * 0.32
+			sprite.position = origin + lantern[0]
+			sprite.scale = Vector2.ONE * float(lantern[2])
 			sprite.z_index = 32
 			add_child(sprite)
 			_halos.append(sprite)
-		elif str(item.asset) == "spring":
+		elif BASINS.has(asset):
+			var basin: Array = BASINS[asset]
+			var glow := _halo(Color(1.0, 0.78, 0.42))
 			var shimmer := Node2D.new()
 			var shader := ShaderMaterial.new()
 			shader.shader = FOUNTAIN
@@ -130,9 +130,26 @@ func _build_prop_lights() -> void:
 			shimmer.position = origin
 			shimmer.z_index = 32
 			shimmer.draw.connect(func():
-				shimmer.draw_texture_rect(halo, BASIN, false)
-				shimmer.draw_rect(SPOUT, Color(1, 1, 1, 0.12)))
+				shimmer.draw_texture_rect(glow, basin[0], false)
+				if basin[1].has_area():
+					shimmer.draw_rect(basin[1], Color(1, 1, 1, 0.12)))
 			add_child(shimmer)
+
+
+static func _halo(light: Color) -> GradientTexture2D:
+	## A lantern's glow: its own colour near the flame, deeper at the edge.
+	var halo := GradientTexture2D.new()
+	halo.fill = GradientTexture2D.FILL_RADIAL
+	halo.fill_from = Vector2(0.5, 0.5)
+	halo.fill_to = Vector2(1.0, 0.5)
+	halo.width = 64
+	halo.height = 64
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(light, 0.23))
+	ramp.set_color(1, Color(light.r, light.g * 0.77, light.b * 0.6 if light.r > light.b else light.b, 0.0))
+	ramp.add_point(0.35, Color(light.r, light.g * 0.92, light.b * 0.86 if light.r > light.b else light.b, 0.07))
+	halo.gradient = ramp
+	return halo
 
 
 func _build_grade() -> void:

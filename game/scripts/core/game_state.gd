@@ -723,6 +723,20 @@ func grant_encounter_rewards(encounter: Dictionary) -> Array:
 	return last_rewards
 
 
+func record_marks(sheet: Dictionary) -> void:
+	## An examiner's marks become story flags, <sheet id>_<mark>_<grade>, and so
+	## does a commendation. A repeated examination replaces the old marks.
+	for row in sheet.get("rows", []):
+		for grade in ["good", "fair", "poor"]:
+			var flag_name := "%s_%s_%s" % [sheet.id, row.id, grade]
+			if grade == str(row.grade):
+				set_flag(flag_name)
+			elif has_flag(flag_name):
+				set_flag(flag_name, false)
+	if str(sheet.get("commendation_flag", "")) != "":
+		set_flag(str(sheet.commendation_flag), bool(sheet.commended))
+
+
 # ── Battle bookkeeping ───────────────────────────────────────────────
 
 func snapshot_for_retry() -> void:

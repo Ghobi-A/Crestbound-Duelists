@@ -3,6 +3,8 @@ import importlib.util
 import json
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "tools/overworld_sources"
 spec = importlib.util.spec_from_file_location("rerender", ROOT / "tools/rerender_overworld_sheets.py")
@@ -15,11 +17,13 @@ NAMES = sorted(p.name for p in SOURCES.iterdir() if p.is_dir())
 # People who walk beside the player, or are the player: four frames per facing.
 WALKERS = {"kai_unbonded", "almyra", "hale", "liora"}
 CIVARA = {"rin", "garrick", "lucien", "severin", "rusk", "tamsin", "clerk", "assessor", "marek", "dagny", "sorrel",
-          "evander"}
+          "evander", "seller", "merchant", "registrar", "provisioner", "city_guard", "child"}
+# Drawn from one of the figures above in other hair and clothes.
+VISITORS = set(rerender.DRESSED)
 
 
 def _outputs():
-    paths = [ROOT / "game/assets/overworld" / f"{name}.png" for name in NAMES if name not in rerender.TRAINERS]
+    paths = [ROOT / "game/assets/overworld" / f"{name}.png" for name in [*NAMES, *VISITORS] if name not in rerender.TRAINERS]
     paths += [ROOT / "game" / CHARACTERS[key]["overworld"]["atlas"].removeprefix("res://") for key in rerender.TRAINERS.values()]
     return paths + [rerender.CHARACTERS]
 
@@ -27,6 +31,18 @@ def _outputs():
 def test_townsfolk_and_trainers_are_rerendered():
     assert set(NAMES) == {"joey", "lena", "senna", "silas", "gell", "danfor", "orrin", "ferris", "stranger",
                           "rowan", "squire", "challenger"} | WALKERS | CIVARA
+
+
+def test_festival_visitors_are_redressed_not_repeated():
+    # A visitor keeps the drawing and changes hair and clothes enough that
+    # the two never read as the same person.
+    for name, (base, _steps) in rerender.DRESSED.items():
+        assert base in NAMES, name
+        for facing, (dressed, plain) in {f: (rerender._frames(name)[f][0], rerender._frames(base)[f][0]) for f in rerender.FACINGS}.items():
+            assert (dressed[:, :, 3] == plain[:, :, 3]).all(), (name, facing)
+            body = plain[:, :, 3] >= 128
+            changed = np.abs(dressed[:, :, :3].astype(int) - plain[:, :, :3].astype(int)).max(axis=2)[body] > 24
+            assert changed.mean() > 0.22, (name, facing, round(float(changed.mean()), 2))
 
 
 def test_people_who_walk_have_four_different_strides():

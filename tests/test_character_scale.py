@@ -12,6 +12,10 @@ audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 
 
+# The only people drawn shorter than Kai.
+CHILDREN = {"child", "card_child"}
+
+
 @pytest.fixture(scope="module")
 def rows():
     return [row for row in audit.audit() if "manifest" in row]
@@ -40,7 +44,10 @@ def test_scaled_heights_match_kai(rows):
     kai_height = kai["display_height"] * kai["body_height"] / _stored(kai)
     for row in rows:
         visible = row["display_height"] * row["body_height"] / _stored(row)
-        assert abs(visible - kai_height) <= 1.0, row["name"]
+        if row["name"] in CHILDREN:
+            assert 0.75 <= visible / kai_height <= 0.85, row["name"]
+        else:
+            assert abs(visible - kai_height) <= 1.0, row["name"]
 
 
 def test_measurements_are_deterministic(rows):

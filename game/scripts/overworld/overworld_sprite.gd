@@ -247,7 +247,8 @@ func _attach_authored(parent: Node2D, entry: Dictionary, registry: Dictionary) -
 	_sprite.region_enabled = true
 	_sprite.region_filter_clip_enabled = true
 	_sprite.centered = false
-	_sprite.scale = body_scale(registry.display_height, entry.get("body_height"), entry.native_body_height)
+	# Children carry a height of their own; everyone else shares Kai's.
+	_sprite.scale = body_scale(entry.get("display_height", registry.display_height), entry.get("body_height"), entry.native_body_height)
 	parent.add_child(contact_shadow())
 	parent.add_child(_sprite)
 	_apply()

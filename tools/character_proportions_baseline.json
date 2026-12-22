@@ -7,6 +7,10 @@
     "head_ratio": 0.267,
     "width_ratio": 0.528
   },
+  "card_child": {
+    "head_ratio": 0.247,
+    "width_ratio": 0.536
+  },
   "cassian": {
     "head_ratio": 0.378,
     "width_ratio": 0.689
@@ -14,6 +18,14 @@
   "cassian_clave": {
     "head_ratio": 0.378,
     "width_ratio": 0.689
+  },
+  "child": {
+    "head_ratio": 0.247,
+    "width_ratio": 0.536
+  },
+  "city_guard": {
+    "head_ratio": 0.284,
+    "width_ratio": 0.534
   },
   "clerk": {
     "head_ratio": 0.379,
@@ -99,9 +111,17 @@
     "head_ratio": 0.293,
     "width_ratio": 0.655
   },
+  "merchant": {
+    "head_ratio": 0.309,
+    "width_ratio": 0.601
+  },
   "orrin": {
     "head_ratio": 0.295,
     "width_ratio": 0.648
+  },
+  "provisioner": {
+    "head_ratio": 0.309,
+    "width_ratio": 0.567
   },
   "record:route01_challenger": {
     "head_ratio": 0.293,
@@ -114,6 +134,10 @@
   "record:route01_squire": {
     "head_ratio": 0.268,
     "width_ratio": 0.77
+  },
+  "registrar": {
+    "head_ratio": 0.331,
+    "width_ratio": 0.528
   },
   "rin": {
     "head_ratio": 0.33,
@@ -130,6 +154,10 @@
   "rusk": {
     "head_ratio": 0.332,
     "width_ratio": 0.527
+  },
+  "seller": {
+    "head_ratio": 0.273,
+    "width_ratio": 0.642
   },
   "senna": {
     "head_ratio": 0.299,
@@ -158,5 +186,25 @@
   "unbound_mercenary": {
     "head_ratio": 0.222,
     "width_ratio": 0.733
+  },
+  "visitor_duelist": {
+    "head_ratio": 0.272,
+    "width_ratio": 0.562
+  },
+  "visitor_lad": {
+    "head_ratio": 0.295,
+    "width_ratio": 0.59
+  },
+  "visitor_lady": {
+    "head_ratio": 0.312,
+    "width_ratio": 0.568
+  },
+  "visitor_lass": {
+    "head_ratio": 0.327,
+    "width_ratio": 0.577
+  },
+  "visitor_trader": {
+    "head_ratio": 0.309,
+    "width_ratio": 0.601
   }
 }

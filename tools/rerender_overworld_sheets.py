@@ -16,6 +16,8 @@ alignment and keying.
 * Route trainers -> game/assets/route01/<name>_overworld.png, a 1x4 alpha
   strip (down, up, east, west), with characters.json frame size and foot
   anchor updated to match.
+* Festival visitors (DRESSED) -> the same 4x4 sheets, each one of the figures
+  above in other hair and clothes, so a crowd is not made of Greymere's own.
 
 Then run build_overworld_metadata.py and audit_character_scale.py --write.
 
@@ -29,6 +31,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from recolour import dress
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "tools/overworld_sources"
 AUTHORED = ROOT / "game/assets/overworld"
@@ -37,6 +41,34 @@ TRAINERS = {"rowan": "route01_rowan", "squire": "route01_squire", "challenger": 
 FOOT_MARGIN = 12
 MAGENTA = (255, 0, 255)
 FACINGS = ("down", "up", "east", "west")
+
+
+def _hair(rows: tuple, hue: float, sat: float, value: float) -> dict:
+    """Brown and red hair, which skin of the same hue is paler than."""
+    return dict(rows=rows, hues=(2, 29), sats=(0.62, 1.0), values=(0.05, 0.78), new_hue=hue, sat=sat, value=value)
+
+
+def _cloth(hues: tuple, hue: float, sat: float, value: float, rows: tuple = (0.0, 1.0), sats: tuple = (0.28, 1.0)) -> dict:
+    return dict(rows=rows, hues=hues, sats=sats, values=(0.06, 1.0), new_hue=hue, sat=sat, value=value)
+
+
+# Name -> (the figure it is drawn from, what is recoloured).
+DRESSED = {
+    "visitor_lady": ("tamsin", [_hair((0.0, 0.62), 26, 0.42, 0.52), _cloth((95, 150), 288, 0.95, 1.12),
+                                _cloth((345, 8), 214, 0.85, 1.15, (0.36, 0.70), (0.55, 1.0))]),
+    "visitor_lad": ("gell", [_hair((0.08, 0.36), 38, 0.80, 1.62), _cloth((84, 130), 22, 1.10, 0.92, (0.0, 0.17)),
+                             _cloth((44, 66), 350, 1.05, 0.88, (0.34, 0.66), (0.42, 1.0)),
+                             _cloth((84, 160), 216, 0.62, 1.05, (0.58, 0.92), (0.15, 1.0)),
+                             _cloth((44, 130), 350, 1.05, 0.88, (0.30, 0.42), (0.30, 1.0))]),
+    "visitor_lass": ("lena", [_hair((0.0, 0.44), 41, 0.78, 1.52), _cloth((84, 155), 206, 1.15, 1.12)]),
+    "visitor_duelist": ("rowan", [_hair((0.0, 0.38), 24, 0.34, 0.50), _cloth((178, 222), 350, 1.0, 1.35, sats=(0.35, 1.0))]),
+    "visitor_trader": ("merchant", [_cloth((170, 222), 342, 0.95, 1.18, sats=(0.40, 1.0)),
+                                    _cloth((12, 48), 40, 0.24, 1.16, (0.0, 0.17), (0.50, 1.0)),
+                                    _cloth((29, 48), 40, 0.24, 1.16, (0.17, 0.31), (0.55, 1.0))]),
+    "card_child": ("child", [_cloth((340, 18), 206, 0.80, 1.10, (0.0, 0.17), (0.50, 1.0)),
+                             _cloth((340, 18), 206, 0.80, 1.10, (0.39, 0.70), (0.55, 1.0)),
+                             dict(rows=(0.05, 0.42), hues=(8, 40), sats=(0.30, 0.90), values=(0.04, 0.42), new_hue=30, sat=1.15, value=2.4)]),
+}
 
 
 def _load(path: Path) -> np.ndarray:
@@ -106,6 +138,10 @@ def _rows(folder: Path) -> dict:
 
 
 def _frames(name: str) -> dict:
+    if name in DRESSED:
+        base, steps = DRESSED[name]
+        return {row: [np.asarray(dress(Image.fromarray(frame, "RGBA"), steps)) for frame in frames]
+                for row, frames in _frames(base).items()}
     folder = SOURCES / name
     if (folder / "row_down_0.png").exists():
         return _rows(folder)
@@ -189,6 +225,8 @@ def main() -> None:
             build_trainer(folder.name, characters["characters"][TRAINERS[folder.name]]["overworld"])
         else:
             build_authored(folder.name)
+    for name in DRESSED:
+        build_authored(name)
     CHARACTERS.write_text(json.dumps(characters, indent=2) + "\n")
 
 

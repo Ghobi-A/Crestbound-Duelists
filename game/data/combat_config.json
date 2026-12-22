@@ -26,6 +26,17 @@
       "self_move": 6,
       "status": 8
     },
+    "challenger": {
+      "awaken": 1,
+      "damage": 1.0,
+      "debuff": 2,
+      "finisher": 4,
+      "ko": 1000,
+      "noise": 2,
+      "self_move": 4,
+      "status": 3,
+      "target_protected": -60
+    },
     "defensive": {
       "awaken": 1,
       "brace_below_hp": 0.35,
@@ -49,6 +60,16 @@
       "self_move": 6,
       "status": 14,
       "target_resonance": 0.12
+    },
+    "hunter": {
+      "awaken": 1,
+      "damage": 0.6,
+      "debuff": 2,
+      "ko": 800,
+      "noise": 2,
+      "self_move": 4,
+      "status": 3,
+      "target_protected": 30
     },
     "legacy": {
       "awaken": 1,

@@ -2709,3 +2709,200 @@ moves:
     vfx_key: wild_shimmer
     ai_tags: [damage]
     speed: -5
+
+  # ── Chapter Two, Phase 0: the Trial's examiners ───────────────────
+  # Marshal Garrick examines with the sword still in its scabbard. Two
+  # measured blows, then a called one: the lesson Danfor started.
+  - id: garrick_measure
+    name: Measured Tap
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: basic
+    power: 14
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [reliable, practical]
+    animation_key: slash
+    vfx_key: shield_impact
+    ai_tags: [damage]
+
+  - id: garrick_turn_aside
+    name: Turned Aside
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 11
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: [{stat: def, amount: -6}]
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [debuff, practical]
+    animation_key: slash
+    vfx_key: shield_impact
+    ai_tags: [damage, debuff]
+
+  - id: garrick_weight
+    name: The Weight of It
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: gambit
+    power: 40
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, practical]
+    animation_key: heavy_slash
+    vfx_key: armor_shatter
+    ai_tags: [damage]
+    telegraph: true
+    call: High, and slow. Guard.
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  # Rin of Belgrave. He opens with the wrong hand and says so only after
+  # somebody has earned it (cast.yaml: rin, second phase).
+  - id: rin_open_guard
+    name: Open Guard
+    class_id: enemy
+    move_type: adaptive
+    property: edge
+    slot: basic
+    power: 13
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [reliable]
+    animation_key: slash
+    vfx_key: quick_flash
+    ai_tags: [damage]
+    speed: 10
+
+  - id: rin_last_courtesy
+    name: Last Courtesy
+    class_id: enemy
+    move_type: adaptive
+    property: edge
+    slot: gambit
+    power: 56
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph]
+    animation_key: heavy_slash
+    vfx_key: quick_flash
+    ai_tags: [damage]
+    telegraph: true
+    call: This one is going to sting.
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: rin_true_edge
+    name: True Edge
+    class_id: enemy
+    move_type: adaptive
+    property: edge
+    slot: basic
+    power: 36
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [reliable]
+    animation_key: slash
+    vfx_key: quick_flash
+    ai_tags: [damage]
+    speed: 10
+
+  - id: rin_riposte
+    name: Riposte
+    class_id: enemy
+    move_type: adaptive
+    property: edge
+    slot: signature
+    power: 30
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: bleed, duration: 2, value: 4, target: enemy}]
+    terrain_effects: []
+    tags: [bleed]
+    animation_key: slash
+    vfx_key: quick_flash
+    ai_tags: [damage]
+
+  - id: rin_change_hands
+    name: Change of Hands
+    class_id: enemy
+    move_type: physical
+    property: edge
+    slot: signature
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: self
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: [{stat: atk, amount: 8}, {stat: mag, amount: 8}, {stat: spd, amount: 8}]
+    is_buff_move: true
+    status_effects: []
+    terrain_effects: []
+    tags: [buff]
+    animation_key: buff
+    vfx_key: quick_flash
+    ai_tags: [buff]

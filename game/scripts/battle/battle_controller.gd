@@ -55,8 +55,10 @@ var stage: Node2D                 # background + unit sprites (shakeable)
 var onboarding: OnboardingPanel
 var presentation: BattlePresentation
 var result_presentation: ResultPresentation
+var mark_sheet: MarkSheet
 var _rejected_revealed := false
 var _epilogue_played := false   # an encounter's `epilogue_dialogue` runs once, before the result
+var marks := BattleMarks.new()  # what an examiner notes down (an encounter's `assessment`)
 
 
 func _ready() -> void:
@@ -557,11 +559,13 @@ func _resolve_round() -> void:
 		if not action.actor.is_alive():
 			continue
 		var events := resolver.execute(action)
+		marks.observe(action, events, runtime)
 		_record_playtest(events)
 		await presentation.play_events(action, events)
 		hud.refresh_rows()
 
 	var round_end := resolver.end_round()
+	marks.observe({}, round_end, runtime)
 	_record_playtest(round_end)
 	await presentation.play_round_end(round_end)
 	_show_objective()
@@ -627,18 +631,29 @@ func _finish(player_won: bool) -> void:
 				create_tween().tween_property(sprites[unit], "modulate:a", 0.0, 2.4).set_delay(0.8)
 		dialogue.play(epilogue)
 		return
-	hud.set_phase("VICTORY" if player_won else "DEFEAT")
+	# An examined bout concludes: it is marked, not won or lost, and the story
+	# goes on either way (`concludes` and `assessment` in encounters.yaml).
+	var concludes := bool(runtime.encounter.get("concludes", false))
+	var sheet := marks.evaluate(runtime, player_won)
+	GameState.record_marks(sheet)
+	hud.set_phase("CONCLUDED" if concludes else "VICTORY" if player_won else "DEFEAT")
 	hud.set_message("")
 	var rewards: Array = []
-	if player_won:
+	if player_won or concludes:
 		GameState.store_battle_results(runtime.player_units, runtime.inventory)
 		rewards = GameState.grant_encounter_rewards(runtime.encounter)
 	# Story battles offer Retry unless data says otherwise; field battles only
 	# when they opt in (an optional boss), so roadside losses still send you home.
-	var can_retry := not player_won and bool(runtime.encounter.get("retry", GameState.world_battle.is_empty()))
+	var can_retry := not player_won and not concludes and bool(runtime.encounter.get("retry", GameState.world_battle.is_empty()))
 	hud.visible = false   # the result speaks alone, over the field
 	if player_won and not bool(runtime.encounter.get("silent_result", false)):
 		await presentation.celebrate(runtime.player_units)
+	if not sheet.is_empty():
+		mark_sheet = MarkSheet.new()
+		add_child(mark_sheet)
+		mark_sheet.chose.connect(_after_result.bind(player_won))
+		mark_sheet.show_sheet(sheet, rewards)
+		return
 	result_presentation = ResultPresentation.new()
 	add_child(result_presentation)
 	result_presentation.chose.connect(_after_result.bind(player_won))
@@ -659,7 +674,8 @@ func _after_result(choice: String, player_won: bool) -> void:
 		if player_won:
 			_leave_after_victory()
 		else:
-			SceneTransition.change_scene(GameState.finish_world_battle("defeat"), "defeat")
+			var concluded := bool(runtime.encounter.get("concludes", false))
+			SceneTransition.change_scene(GameState.finish_world_battle("defeat"), "fade" if concluded else "defeat")
 		return
 	var key: String = runtime.encounter.get("victory_dialogue" if player_won else "defeat_dialogue", "")
 	if key != "" and dialogue.has_key(key):

@@ -24,6 +24,9 @@ const RUGS := {
 	"silas_study": [[Vector2(6.5, 8.4), 5.6, "rug"]],
 	"civara_registry": [[Vector2(11.0, 7.6), 6.0, "rug"]],
 	"civara_provisioner": [[Vector2(11.0, 7.6), 5.0, "rug_red"]],
+	"registry_room": [[Vector2(10.6, 7.4), 3.6, "rug"]],
+	"accord_hall": [[Vector2(13.0, 10.4), 6.4, "rug"], [Vector2(13.0, 13.4), 2.6, "rug"]],
+	"candidates_lodge": [[Vector2(7.5, 7.7), 5.6, "rug_red"], [Vector2(17.0, 7.2), 3.4, "rug"]],
 }
 var location_id := ""
 var rows: Array = []
@@ -34,8 +37,9 @@ var floor_rect := Rect2i()
 var door_rect := Rect2i()
 var windows: Array[float] = []
 var sconces: Array[Vector2] = []
-## "candlelit" (Greymere homes) or "court": the Hollow Court's cold
-## underground stone with still water on "~" tiles.
+## "candlelit" (homes and shops), "classification" (cobbles), "civic"
+## (Civara's halls, paved like its squares) or "court": the Hollow Court's
+## cold underground stone with still water on "~" tiles.
 var style := "candlelit"
 const COURT_TINT := Color(0.50, 0.58, 0.73)
 
@@ -54,11 +58,13 @@ func setup(location: Dictionary) -> void:
 func _ready() -> void:
 	var room := ShaderMaterial.new()
 	room.shader = ROOM
-	room.set_shader_parameter("floor_tex", load(DIRECTORY + ("wood_floor.png" if style == "candlelit" else "cobble.png")))
-	room.set_shader_parameter("floor_span", Vector2(8, 4) if style == "candlelit" else Vector2(4, 4))
+	var floors := {"candlelit": ["wood_floor.png", Vector2(8, 4)], "civic": ["paving.png", Vector2(6.8, 6.8)]}
+	var boards: Array = floors.get(style, ["cobble.png", Vector2(4, 4)])
+	room.set_shader_parameter("floor_tex", load(DIRECTORY + str(boards[0])))
+	room.set_shader_parameter("floor_span", boards[1])
 	room.set_shader_parameter("doormat", 1.0 if style == "candlelit" else 0.0)
 	room.set_shader_parameter("wall_tex", load(DIRECTORY + "stone_wall.png"))
-	room.set_shader_parameter("stone_tex", load(DIRECTORY + "cobble.png"))
+	room.set_shader_parameter("stone_tex", load(DIRECTORY + ("paving.png" if style == "civic" else "cobble.png")))
 	room.set_shader_parameter("noise_tex", load(DIRECTORY + "noise.png"))
 	room.set_shader_parameter("floor_rect", _vec4(floor_rect))
 	room.set_shader_parameter("door_rect", _vec4(door_rect))
@@ -74,7 +80,7 @@ func _ready() -> void:
 			_build_chamber_inlay()
 	else:
 		_dress_back_wall()
-		if style == "candlelit":
+		if style in ["candlelit", "civic"]:
 			_dress_floor()
 	_ground_furniture()
 	if GraphicsSettings.lighting():
@@ -226,9 +232,10 @@ static func _vec4(r: Rect2i) -> Vector4:
 func _wall_columns_in_use() -> Dictionary:
 	## Columns hidden behind furniture standing against the back wall.
 	var used := {}
+	var near := 1 if style == "civic" else 2   # a hall is deeper than a home
 	for item in props:
 		var footprint := WorldCatalog.footprint(item)
-		if footprint.position.y > floor_rect.position.y + 2:
+		if footprint.position.y > floor_rect.position.y + near:
 			continue
 		for x in range(footprint.position.x, footprint.end.x):
 			used[x] = true
@@ -334,7 +341,7 @@ func _ground_furniture() -> void:
 	shade.fill_from = Vector2(0.5, 0.5)
 	shade.fill_to = Vector2(1.0, 0.5)
 	for item in props:
-		if not WorldCatalog.present(item) or str(item.asset) == "partition":
+		if not WorldCatalog.present(item) or str(item.asset) in ["partition", "wall_door"]:
 			continue
 		var footprint := WorldCatalog.footprint(item)
 		var wide := float(WorldCatalog.asset(str(item.asset)).width)
