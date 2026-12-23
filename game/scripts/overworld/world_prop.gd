@@ -33,6 +33,8 @@ static func create(item: Dictionary) -> WorldProp:
 	sprite.flip_h = bool(data.get("flip_h", false))
 	if data.has("tint"):
 		sprite.modulate = Color(str(data.tint))
+	if item.has("shade"):
+		sprite.modulate *= Color(str(item.shade))   # further back, in the shade of what stands in front
 	if data.has("roof"):
 		var roof := ShaderMaterial.new()
 		roof.shader = ROOF_SHADER

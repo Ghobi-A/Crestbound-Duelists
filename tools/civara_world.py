@@ -9,6 +9,21 @@ East of the forecourt the Grand Forum opens in Chapter Two (civara_trial_world.p
 
 from build_greymere_world import entrance, house_chest, npc, prop, rect, spawn
 
+# "%" is paved ground nobody walks: the yards behind a street front.
+CITY_BLOCKED = ["#", "~", "_", "%"]
+
+
+def terrace(grid, x, width, depth, back, y, gap=()):
+    """The city goes on behind the street: paved yards, a second row of
+    houses that fills the gaps in the shade of the first, and the roofs of a
+    third behind those."""
+    rect(grid, x, 0, width, depth, "%")
+    names = ["house_dusk", "house_cream", "house_ochre_m", "house_sky_m", "house_chalk", "house_rose_m"]
+    far = [prop(names[i % len(names)], at, y - 2, shade="#4c526c")
+           for i, at in enumerate(range(x + 1, x + width - 1, 3)) if at not in gap]
+    return far + [prop(name, at, y, shade="#79809c") for name, at in back]
+
+
 CLASSES = ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 
 
@@ -51,6 +66,7 @@ def add_civara(locations):
     rect(grid, 4, 8, 22, 14, ":")
     rect(grid, 14, 21, 3, 3, ":")
     rect(grid, 26, 11, 4, 3, ":")
+    behind = terrace(grid, 5, 20, 8, [("house_cream", 5), ("house_dusk_m", 11), ("house_sky_m", 19), ("house_sage", 25)], 6)
     lamps = [(5, 11), (12, 10), (18, 10), (25, 10), (6, 19), (24, 19)]
     forecourt = {
         "id": "civara_forecourt",
@@ -61,9 +77,10 @@ def add_civara(locations):
         "music_id": "civara",
         "ambience_id": "civara",
         "interior": False,
-        "painted": {"path_symbols": ":", "path_material": "paving"},
+        "painted": {"path_symbols": ":%", "path_material": "paving"},
+        "blocked_symbols": CITY_BLOCKED,
         "facades": 8,
-        "props": [prop("classification_hall", 15, 8), prop("house_rose", 8, 8), prop("house_ochre_m", 22, 8),
+        "props": behind + [prop("classification_hall", 15, 8), prop("house_rose", 8, 8), prop("house_ochre_m", 22, 8),
                   prop("notice", 9, 12), prop("stall_crimson", 22, 16), prop("barrels", 26, 9), prop("barrels", 4, 9)]
         + [prop("crest_lamp", x, y) for x, y in lamps]
         + [prop("standard", x, 9) for x in (11, 19)]
@@ -127,7 +144,7 @@ def add_civara(locations):
              "show_if": ["!seen_ch2_forecourt"], "step_back": [-1, 0]},
         ],
         "battle_background": {
-            "rows": ["." * 20] * 2 + [":" * 20] * 7,
+            "rows": [":" * 20] * 9,
             "props": [prop("classification_hall", 10, 3), prop("house_rose", 3, 3), prop("house_ochre_m", 15, 3)]
             + [prop("crest_lamp", x, 4) for x in (6, 14)],
         },

@@ -11,7 +11,7 @@ const PASSES := [preload("res://scripts/overworld/painted_interior_shade.gdshade
 const TILE := 16
 const WALL_ROWS := 2
 # Display widths (logical px) of decor, scaled from their source art.
-const WIDTHS := {"window": 20.0, "banner": 11.0, "sconce": 9.0,
+const WIDTHS := {"window": 16.0, "banner": 11.0, "sconce": 9.0,
 	"court_pillar": 30.0, "court_brazier": 9.0, "court_rubble": 18.0, "court_rubble_b": 18.0, "court_stair": 40.0}
 
 ## Rugs per room: [centre in tiles, width in tiles, texture].
@@ -25,7 +25,7 @@ const RUGS := {
 	"civara_registry": [[Vector2(11.0, 7.6), 6.0, "rug"]],
 	"civara_provisioner": [[Vector2(11.0, 7.6), 5.0, "rug_red"]],
 	"registry_room": [[Vector2(10.6, 7.4), 3.6, "rug"]],
-	"accord_hall": [[Vector2(13.0, 10.4), 6.4, "rug"], [Vector2(13.0, 13.4), 2.6, "rug"]],
+	"accord_hall": [[Vector2(13.0, 10.2), 4.6, "rug"], [Vector2(13.0, 13.5), 2.4, "rug"]],
 	"candidates_lodge": [[Vector2(7.5, 7.7), 5.6, "rug_red"], [Vector2(17.0, 7.2), 3.4, "rug"]],
 }
 var location_id := ""

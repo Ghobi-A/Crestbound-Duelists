@@ -8,8 +8,9 @@ game/data/dialogue/chapter_two.json.
 """
 
 from build_greymere_world import entrance, house_chest, npc, prop, rect, spawn
+from civara_world import CITY_BLOCKED, terrace
 
-PAVED = {"path_symbols": ":^", "path_material": "paving"}
+PAVED = {"path_symbols": ":^%", "path_material": "paving"}
 CREST = "crest"
 REST = {"location": "candidates_lodge", "spawn": "entrance"}
 
@@ -167,6 +168,8 @@ def _forum():
     rect(grid, 1, 8, 37, 1, ":")
     rect(grid, 2, 9, 36, 16, ":")
     rect(grid, 0, 11, 40, 3, ":")
+    behind = terrace(grid, 1, 37, 8, [("house_dusk", 2), ("house_rose", 7), ("house_ochre_m", 12), ("house_sage", 26),
+                                      ("house_chalk", 31), ("house_rose_m", 38)], 6)
     # Planted beds either side of the fountain.
     for x in (11, 25):
         rect(grid, x, 16, 4, 5, ".")
@@ -179,8 +182,8 @@ def _forum():
               ("house_sky", 28), ("house_dusk", 33), ("house_cream", 36)]
     return _place(
         "civara_forum", "GRAND FORUM", "Civara, in Trial week", grid,
-        painted=dict(PAVED), facades=9,
-        props=[prop(name, x, 8) for name, x in houses]
+        painted=dict(PAVED), facades=9, blocked_symbols=CITY_BLOCKED,
+        props=behind + [prop(name, x, 8) for name, x in houses]
         + [prop("accord_hall", 19, 9), prop("tree", 14, 8), prop("tree", 25, 8)]
         + [prop("fountain", 19, 18), prop("stall_badges", 7, 15), prop("stall_green", 7, 20), prop("stall_crimson", 32, 19),
            prop("odds_board", 31, 13), prop("notice", 28, 12)]
@@ -261,6 +264,7 @@ def _trial_yard():
     grid = _grid(38, 28)
     rect(grid, 2, 8, 34, 18, ":")
     rect(grid, 0, 11, 38, 3, ":")
+    behind = terrace(grid, 2, 34, 8, [("house_sage", 3), ("house_cream", 13), ("house_ochre", 20), ("house_sky", 35)], 6)
     # Planted corners behind the ring, where the crowd stands.
     for x in (2, 31):
         rect(grid, x, 21, 5, 4, ".")
@@ -268,15 +272,15 @@ def _trial_yard():
     before_night = ["stage<lodge_night"]
     return _place(
         "trial_yard", "TRIAL YARD", "Duelist Quarter", grid,
-        painted=dict(PAVED), facades=8,
-        props=[prop("candidates_lodge", 8, 8), prop("house_chalk", 16, 8), prop("crown_arena", 25, 8), prop("house_rose_m", 32, 8),
+        painted=dict(PAVED), facades=8, blocked_symbols=CITY_BLOCKED,
+        props=behind + [prop("candidates_lodge", 8, 8), prop("house_chalk", 16, 8), prop("crown_arena", 25, 8), prop("house_rose_m", 32, 8),
                prop("tree", 19, 7), prop("trial_ring", 19, 19)]
         + [prop("weapon_rack", 11, 11), prop("weapon_rack", 32, 14)]
-        + [prop("training_dummy", x, y) for x, y in [(5, 16), (8, 16), (5, 20), (8, 20)]]
+        + [prop("training_dummy", x, y) for x, y in [(5, 15), (8, 15), (5, 19), (8, 19)]]
         + [prop("standard", x, y) for x, y in [(12, 15), (26, 15), (12, 23), (26, 23), (20, 10), (30, 10)]]
         + [prop("balustrade", x, 25) for x in range(3, 35, 3)]
         + [prop("tree", 5, 24), prop("tree", 33, 24), prop("hedge", 9, 24), prop("hedge", 29, 24)]
-        + [prop("barrels", x, y) for x, y in [(12, 9), (35, 8), (35, 18)]] + [prop("crates", 34, 18)]
+        + [prop("barrels", x, y) for x, y in [(12, 9), (35, 18)]] + [prop("crates", 34, 18)]
         + [prop("bunting", 16, 4), prop("bunting_short", 32, 4)]
         + lamps,
         npcs=[
@@ -286,7 +290,7 @@ def _trial_yard():
             dict(npc("Lucien Voss", "lucien", "ch2_lucien", 24, 12, (-1, 0)), show_if=before_night),
             dict(npc("Severin", "severin", "ch2_severin", 29, 11, (0, -1)), show_if=before_night),
             dict(npc("Marek", "marek", "ch2_marek", 10, 18, (-1, 0)), show_if=before_night),
-            dict(npc("Dagny", "dagny", "ch2_dagny", 6, 18, (0, 1)), show_if=before_night),
+            dict(npc("Dagny", "dagny", "ch2_dagny", 6, 17, (0, 1)), show_if=before_night),
             dict(npc("Sorrel", "sorrel", "ch2_sorrel", 30, 21, (0, -1)), show_if=before_night),
             dict(npc("Evander Loring", "evander", "ch2_evander", 29, 16, (1, 0)), show_if=before_night),
             dict(npc("Liora Sen", "mira", "ch2_liora_yard", 16, 11, (0, 1)), show_if=["seep_closed", *before_night]),
@@ -313,8 +317,8 @@ def _trial_yard():
              "text": "A school for young Duelists. Ages six to eleven. The motto over the door is STAND WHERE THEY CAN SEE YOU."},
             {"tile": [11, 11], "verb": "Inspect",
              "text": "Practice blades, blunt and honest. Someone has scratched a tally of broken wrists into the rack. It is not a short tally."},
-            {"tile": [5, 16], "verb": "Inspect", "dialogue": "ch2_dummy"},
-            {"tile": [8, 16], "verb": "Inspect", "dialogue": "ch2_dummy"},
+            {"tile": [5, 15], "verb": "Inspect", "dialogue": "ch2_dummy"},
+            {"tile": [8, 15], "verb": "Inspect", "dialogue": "ch2_dummy"},
         ],
         lights=lights,
         triggers=[
@@ -379,6 +383,7 @@ def _crossing_gate():
 def _lower_civara():
     grid = _grid(34, 27)
     rect(grid, 2, 9, 30, 5, ":")
+    behind = terrace(grid, 2, 30, 9, [("house_cream", 4), ("house_rose", 10), ("house_sky", 18), ("house_dusk", 24), ("house_rose_m", 28)], 7, gap=range(10, 18))
     rect(grid, 11, 0, 2, 10, "#")
     rect(grid, 16, 0, 1, 10, "#")
     rect(grid, 13, 0, 3, 11, "^")
@@ -391,8 +396,8 @@ def _lower_civara():
     lamps, lights = _lamps([(11, 11), (17, 11), (31, 12)])
     return _place(
         "lower_civara", "LOWER CIVARA", "Locks, kitchens, laundries", grid,
-        painted=dict(PAVED), facades=9,
-        props=[prop("house_dusk", 6, 9), prop("house_sky_m", 8, 9), prop("house_ochre", 20, 9), prop("house_sage_m", 22, 9),
+        painted=dict(PAVED), facades=9, blocked_symbols=CITY_BLOCKED,
+        props=behind + [prop("house_dusk", 6, 9), prop("house_sky_m", 8, 9), prop("house_ochre", 20, 9), prop("house_sage_m", 22, 9),
                prop("house_chalk_m", 25, 9), prop("tree", 30, 8), prop("washing", 7, 5), prop("washing_b", 23, 5)]
         + [prop("crates", x, y) for x, y in [(4, 12), (16, 20), (31, 20)]]
         + [prop("barrels", x, y) for x, y in [(10, 10), (3, 13), (13, 23), (14, 23), (29, 10), (22, 23)]]
@@ -432,8 +437,9 @@ def _lower_civara():
         lights=lights + [{"tile": [26, 15], "color": "violet", "show_if": ["!seep_closed"]}],
         triggers=[{"id": "ch2_seep_after", "dialogue": "ch2_seep_after", "show_if": ["seep_closed"]}],
         battle_background={
-            "rows": ["." * 20] * 3 + [":" * 20] * 6,
-            "props": [prop("house_dusk", 3, 3), prop("house_sky_m", 6, 3), prop("house_ochre", 13, 3), prop("house_sage_m", 15, 3),
+            "rows": [":" * 20] * 9,
+            "props": [prop(name, x, 2, shade="#79809c") for name, x in [("house_cream", 1), ("house_rose", 4), ("house_sky", 9), ("house_dusk", 12), ("house_cream", 18)]]
+            + [prop("house_dusk", 3, 3), prop("house_sky_m", 6, 3), prop("house_ochre", 13, 3), prop("house_sage_m", 15, 3),
                       prop("washing", 4, 1), prop("washing_b", 14, 1), prop("crest_lamp", 10, 4)],
         })
 

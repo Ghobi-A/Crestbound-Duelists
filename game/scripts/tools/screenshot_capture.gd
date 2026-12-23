@@ -90,8 +90,9 @@ const SCENE_PATHS := {
 	"battle_2v2": "res://scenes/battle/party_battle.tscn",
 	"battle_3v1": "res://scenes/battle/party_battle.tscn",
 }
-# Chapter One in its real story state: the place, the stage and flags that
-# put the right people there, and where Kai stands (arrival scenes play).
+# The story in its real state: the place, the stage and flags that put the
+# right people there, and where Kai stands (arrival scenes play). `line` reads
+# on that many lines first; `class` dresses Kai.
 const STORY_SHOTS := {
 	"talk_lena": {"location": "lena_house", "tile": [6, 11], "facing": [0, -1], "stage": "village", "dialogue": "lena_talk"},
 	"talk_silas": {"location": "silas_study", "tile": [10, 10], "facing": [0, -1], "stage": "village", "dialogue": "silas_talk"},
@@ -104,8 +105,8 @@ const STORY_SHOTS := {
 	"chest_opened": {"location": "kai_house", "tile": [15, 8], "facing": [0, -1], "stage": "village", "flags": ["seen_morning_wake", "kai_chest_opened"]},
 	"room_registry": {"location": "civara_registry", "tile": [10, 10], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
 	"room_provisioner": {"location": "civara_provisioner", "tile": [10, 10], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
-	"talk_clerk": {"location": "civara_forecourt", "tile": [13, 9], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"], "dialogue": "civara_clerk"},
-	"civara_square": {"location": "civara_forecourt", "tile": [15, 12], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
+	"talk_clerk": {"location": "civara_forecourt", "tile": [13, 11], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"], "dialogue": "civara_clerk"},
+	"civara_square": {"location": "civara_forecourt", "tile": [15, 14], "facing": [0, -1], "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
 	"talk_ferris": {"location": "greymere", "tile": [14, 28], "facing": [0, -1], "stage": "village", "dialogue": "ferris_talk"},
 	"talk_stranger": {"location": "greymere", "tile": [6, 28], "facing": [0, -1], "stage": "village", "dialogue": "stranger_talk"},
 	"talk_assessor": {"location": "civara_hall", "tile": [7, 6], "facing": [-1, 0], "stage": "aftermath", "dialogue": "assessor_hall"},
@@ -122,6 +123,17 @@ const STORY_SHOTS := {
 	"story_civara": {"location": "civara_forecourt", "spawn": "entrance", "stage": "civara"},
 	"story_rejected_grave": {"location": "route_01", "tile": [7, 29], "stage": "aftermath", "facing": [-1, 0], "profile": "kai_unsettled"},
 	"story_classification": {"location": "civara_hall", "spawn": "entrance", "stage": "civara", "flags": ["arrived_civara", "seen_civara_arrive"]},
+	# Chapter Two's opening.
+	"two_borrowed_room": {"location": "registry_room", "spawn": "bed", "stage": "festival", "class": "warrior", "flags": ["seen_ch2_wake"]},
+	"two_forecourt": {"location": "civara_forecourt", "spawn": "registry_return", "stage": "festival", "class": "warrior", "flags": ["seen_ch2_wake"]},
+	"two_forum": {"location": "civara_forum", "tile": [19, 22], "facing": [0, -1], "stage": "festival", "class": "warrior", "flags": ["seen_ch2_forum"]},
+	"two_accord_hall": {"location": "accord_hall", "tile": [13, 10], "facing": [0, -1], "stage": "registration", "class": "warrior", "flags": ["seen_ch2_answering"]},
+	"two_rusk": {"location": "accord_hall", "tile": [18, 10], "facing": [0, -1], "stage": "registration", "class": "warrior", "flags": ["seen_ch2_answering", "registered"], "dialogue": "ch2_rusk", "line": 1},
+	"two_yard": {"location": "trial_yard", "tile": [19, 15], "facing": [0, -1], "stage": "practicals", "class": "warrior", "flags": ["seen_ch2_yard", "medical_done", "garrick_met", "arena_watched"]},
+	"two_arena": {"location": "trial_yard", "tile": [25, 9], "facing": [0, -1], "stage": "candidates", "class": "warrior", "flags": ["seen_ch2_yard", "medical_done", "garrick_met"], "dialogue": "ch2_arena", "line": 2},
+	"two_lodge": {"location": "candidates_lodge", "tile": [9, 9], "facing": [0, -1], "stage": "lodge_night", "class": "warrior", "flags": ["seen_ch2_night"]},
+	"two_gate": {"location": "crossing_gate", "tile": [15, 15], "facing": [0, -1], "stage": "crossing", "class": "warrior", "flags": ["seen_ch2_gate"]},
+	"two_lower_civara": {"location": "lower_civara", "tile": [24, 13], "facing": [1, 0], "stage": "candidates", "class": "warrior", "flags": ["medical_done", "seep_heard"]},
 }
 # Chapter One battles as the story fights them (round-1 command menu).
 const STORY_BATTLES := {
@@ -137,6 +149,10 @@ const STORY_BATTLES := {
 	"battle_kai_assassin": {"encounter": "civara_assessment_assassin", "class": "assassin"},
 	"battle_kai_neutral": {"encounter": "civara_assessment_neutral", "class": "neutral"},
 	"battle_rejected": {"encounter": "the_rejected", "profile": "kai_unsettled", "stage": "aftermath"},
+	"battle_practical_garrick": {"encounter": "trial_practical_garrick", "class": "warrior", "stage": "practicals"},
+	"battle_practical_road": {"encounter": "trial_practical_road", "class": "warrior", "stage": "practicals"},
+	"battle_duel_rin": {"encounter": "trial_duel_rin_warrior", "class": "warrior", "stage": "duel"},
+	"battle_seep": {"encounter": "lower_civara_seep_open", "class": "warrior", "stage": "candidates"},
 }
 const LOGICAL := Vector2i(320, 180)
 
@@ -151,7 +167,7 @@ var out_dir := ""
 func _ready() -> void:
 	_parse_args()
 	if not SCENE_PATHS.has(target) and not (target.begins_with("class_") and target.trim_prefix("class_") in REVIEW_CLASSES) \
-			and not STORY_SHOTS.has(target) and _battle_shot().is_empty() or out_dir == "":
+			and _story_shot().is_empty() and _battle_shot().is_empty() or out_dir == "":
 		push_error("Usage: -- --target=<%s> --out=<dir>" % "|".join(SCENE_PATHS.keys()))
 		get_tree().quit(2)
 		return
@@ -159,8 +175,8 @@ func _ready() -> void:
 	_seed_state()
 	await get_tree().process_frame
 	var scene_path: String = str(SCENE_PATHS.get(target, SCENE_PATHS.town_square))
-	if STORY_SHOTS.has(target):
-		scene_path = str(WorldCatalog.location(str(STORY_SHOTS[target].location)).scene)
+	if not _story_shot().is_empty():
+		scene_path = str(WorldCatalog.location(str(_story_shot().location)).scene)
 	elif not _battle_shot().is_empty():
 		scene_path = SCENE_PATHS.battle
 	var scene: Node = load(scene_path).instantiate()
@@ -242,11 +258,16 @@ func _ready() -> void:
 			scene._pause.in_content = true
 			scene._pause.journal_filter = scene._pause.LORE_FILTER
 			scene._pause._refresh()
-	if STORY_SHOTS.has(target) and STORY_SHOTS[target].has("dialogue"):
-		scene._play_dialogue(str(STORY_SHOTS[target].dialogue))
+	if _story_shot().has("dialogue"):
+		scene._play_dialogue(str(_story_shot().dialogue))
 	await _frames(SETTLE_FRAMES)
 	# A story scene is shown with its line fully revealed.
-	if STORY_SHOTS.has(target) and scene._dialogue.active:
+	if not _story_shot().is_empty() and scene._dialogue.active:
+		for _line in int(_story_shot().get("line", 0)):
+			scene._dialogue.complete_reveal()
+			scene._dialogue.confirm()
+			await _frames(2)
+		await _frames(SETTLE_FRAMES)
 		scene._dialogue.complete_reveal()
 		await _frames(4)
 	await _capture("baseline_%s" % target)
@@ -282,6 +303,11 @@ func _drive_battle(scene: Node) -> void:
 
 
 var sweep_shot: Dictionary = {}
+var written_shot: Dictionary = {}   # --shot=<a STORY_SHOTS record as JSON>
+
+
+func _story_shot() -> Dictionary:
+	return written_shot if not written_shot.is_empty() else STORY_SHOTS.get(target, {})
 
 
 func _battle_shot() -> Dictionary:
@@ -296,6 +322,9 @@ func _parse_args() -> void:
 			target = arg.trim_prefix("--target=")
 		elif arg.begins_with("--out="):
 			out_dir = arg.trim_prefix("--out=")
+		# Any place in the story: --target=<name> --shot='{"location": ..., "tile": ..., "stage": ...}'
+		elif arg.begins_with("--shot="):
+			written_shot = JSON.parse_string(arg.trim_prefix("--shot="))
 		# Sweep any encounter: --target=battle_sweep --encounter=<id> [--class=<id>] [--profile=<id>] [--stage=<id>]
 		elif arg.begins_with("--encounter="):
 			sweep_shot["encounter"] = arg.trim_prefix("--encounter=")
@@ -316,7 +345,11 @@ func _press_trade(panel: TradePanel) -> void:
 
 func _seed_story(shot: Dictionary) -> void:
 	GameState.start_story()
-	GameState.advance_stage(str(shot.get("stage", "morning")))
+	var stage := str(shot.get("stage", "morning"))
+	if GameState.stage_index(stage) >= GameState.stage_index("festival"):
+		for past in GameState.STORY_STAGES.slice(0, GameState.stage_index(stage)):
+			GameState.advance_stage(past)
+	GameState.advance_stage(stage)
 	for flag in shot.get("flags", []):
 		GameState.set_flag(str(flag))
 	if shot.has("profile"):
@@ -336,8 +369,8 @@ func _seed_story(shot: Dictionary) -> void:
 
 
 func _seed_state() -> void:
-	if STORY_SHOTS.has(target) or not _battle_shot().is_empty():
-		_seed_story(STORY_SHOTS.get(target, _battle_shot()))
+	if not _story_shot().is_empty() or not _battle_shot().is_empty():
+		_seed_story(_story_shot() if not _story_shot().is_empty() else _battle_shot())
 		GameState.set_flag("overworld_onboarding_seen")
 		GameState.set_flag("battle_onboarding_seen")
 		return

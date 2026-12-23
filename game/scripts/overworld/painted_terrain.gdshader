@@ -75,8 +75,10 @@ void fragment() {
 
 	// Path (dirt or cobbles) with a darker verge where it meets grass.
 	float path_warp = warp * (1.0 - formal * 0.92);
-	float path = edge(f.r, 0.5, path_warp, 0.035);
-	float verge = edge(f.r, 0.42, path_warp, 0.05) * (1.0 - path);
+	// Along a canal the kerb runs right out to the quay, with no grass between.
+	float street_end = 0.15 * formal * smoothstep(0.12, 0.24, f.g);
+	float path = edge(f.r, 0.5 - street_end, path_warp, 0.035);
+	float verge = edge(f.r, 0.42 - street_end, path_warp, 0.05) * (1.0 - path);
 	vec2 path_uv = tile_pos / path_tiles;
 	vec3 dirt = texture(path_tex, path_uv).rgb;
 	// Moss keeps to the stones beside the grass.
