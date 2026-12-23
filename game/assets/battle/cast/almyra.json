@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 49,
+  "frame_count": 80,
   "anchor": [
     146.2,
     216
@@ -52,6 +52,30 @@
       "count": 8,
       "fps": 9,
       "loop": false
+    },
+    "aegis_rebuke": {
+      "start": 49,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 3
+    },
+    "fortify": {
+      "start": 59,
+      "count": 11,
+      "fps": 13,
+      "loop": false,
+      "contact": 3
+    },
+    "avalanche": {
+      "start": 70,
+      "count": 10,
+      "fps": 13,
+      "loop": false,
+      "contact": 4
     }
+  },
+  "aliases": {
+    "lionfall_verdict": "avalanche"
   }
 }

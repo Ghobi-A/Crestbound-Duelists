@@ -568,7 +568,7 @@ encounters:
     battlefield_effect: {}
     enemy_party:
       - {build: garrick}
-    music: danfor_spar
+    music: trial_battle
     concludes: true
     assessment:
       title: PRACTICAL ONE, FUNDAMENTALS
@@ -621,7 +621,7 @@ encounters:
       - {build: sealed_husk}
       - {build: sealed_wisp}
       - {build: sealed_wisp}
-    music: court_battle
+    music: trial_battle
     concludes: true
     assessment:
       title: PRACTICAL TWO, THE ROAD
@@ -675,7 +675,7 @@ encounters:
     battlefield_effect: {}
     enemy_party:
       - {build: rin, stat_scale: {hp: 1.98, atk: 1.4, mag: 3.5}}
-    music: battle
+    music: rin_duel
     concludes: true
     assessment:
       id: trial_duel_rin

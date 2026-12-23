@@ -126,7 +126,7 @@ func _study(take: String) -> void:
 	var action := {"kind": "move", "actor": actor, "move": move, "target": target, "awaken": take == "awakened_art"}
 	var events: Array = scene.resolver.execute(action)
 	var sprite: DuelistSprite = scene.sprites[actor]
-	var route := "maelstrom" if sprite.uses_maelstrom(move) else sprite.attack_state_for(move.id)
+	var route := sprite.attack_state_for(move.id)
 	print("BATTLE_STUDY: %s %s %s %s" % [actor.member_id, take, move.id, route])
 	await scene.presentation.play_events(action, events)
 

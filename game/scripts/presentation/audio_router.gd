@@ -30,7 +30,7 @@ const JITTER := {"world/step_": [0.06, 1.5], "ui/move": [0.03, 0.0], "battle/hit
 
 ## A cue with no file plays this instead; "" means no music (the
 ## location's ambience carries it). Each entry is listed with its Suno
-## prompt in docs/MUSIC_MANIFEST.md.
+## prompt in docs/MUSIC_MANIFEST.md or docs/MUSIC_CHAPTER_02.md.
 const MUSIC_FALLBACK := {
 	"hollow_court": "",
 	"bond_memory": "hollow_court",   # pre-Choir memory (its own track ships; this covers a missing file)
@@ -44,6 +44,17 @@ const MUSIC_FALLBACK := {
 	"defeat": "battle",
 	"incident": "",
 	"chapter_ending": "main_theme",
+	# Chapter Two (prompts in docs/MUSIC_CHAPTER_02.md).
+	"festival_morning": "civara",
+	"civara_festival": "civara",
+	"accord_hall": "civara",
+	"trial_yard": "civara",
+	"lodge_night": "greymere_home",
+	"lower_civara": "civara",
+	"trial_battle": "danfor_spar",
+	"rin_duel": "battle",
+	"awakening_warrior": "", "awakening_guardian": "", "awakening_assassin": "",
+	"awakening_mage": "", "awakening_sorcerer": "", "awakening_neutral": "",
 }
 const CROSSFADE := 0.8
 const DUCK_DB := -7.0

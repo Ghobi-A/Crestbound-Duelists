@@ -26,7 +26,7 @@ func _ready() -> void:
 	await check_battle_choreography()
 	await check_story_awakening()
 	await check_guard_and_spell_beats()
-	await check_maelstrom_routing()
+	await check_awakened_form()
 	await check_awaken_rider_order()
 	print("PRESENTATION_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
@@ -642,7 +642,10 @@ func check_guard_and_spell_beats() -> void:
 
 
 
-func check_maelstrom_routing() -> void:
+func check_awakened_form() -> void:
+	## The Awakened form is a sheet of its own: it goes on with the
+	## transformation, keeps to its own clips, stages its spells across the
+	## field, and comes off when the awakening ends.
 	var preset := GraphicsSettings._preset
 	GraphicsSettings._preset = "medium"
 	GameState.start_new_game("sorcerer")
@@ -657,11 +660,9 @@ func check_maelstrom_routing() -> void:
 	var sprite: DuelistSprite = scene.sprites[hero]
 	var presentation: BattlePresentation = scene.presentation
 	var flame := GameData.get_move("flame")
-	var voidfire := GameData.get_move("voidfire")
 	var void_chain := GameData.get_move("void_chain")
 	var impact := [{"type": "damage", "target": target}]
-	var chain_contact := presentation._contact_timing(sprite, "channel", "basic", "void_chain")
-	check(not sprite.uses_maelstrom(flame), "Normal Flame must use the original cast")
+	check(not sprite.is_awakened_form(), "Nobody opens a battle in the Awakened form")
 	presentation._play_strike(hero, target, flame, "magic", "basic", impact)
 	for frame in 60:
 		await get_tree().process_frame
@@ -670,24 +671,25 @@ func check_maelstrom_routing() -> void:
 	check(sprite._state == "attack" and sprite._attack_state == "attack" and sprite._sprite.texture == sprite._base_texture, "Normal Flame must draw Kai's base attack")
 	await get_tree().create_timer(0.65).timeout
 	hero.awaken()
-	check(sprite.uses_maelstrom(flame), "A Flame command armed with Awaken must use Maelstrom")
-	check(hero.command_moves().has(void_chain) and sprite.uses_maelstrom(void_chain), "The awakened kit must route Void Chain to Maelstrom")
-	check(not sprite.uses_maelstrom(voidfire) and sprite.attack_state_for("voidfire") == "voidfire", "Awakened Voidfire must keep the authored clip")
-	check(not sprite.uses_maelstrom({"slot": "art"}), "Resonance Arts must keep their own presentation")
-	check(presentation._contact_timing(sprite, "channel", "basic", "void_chain") == chain_contact, "Maelstrom must retain Void Chain's contact timing")
+	sprite.play("awaken")
+	check(sprite.is_awakened_form() and sprite._sprite.texture == sprite._awake_texture, "The transformation must put on the Awakened sheet")
+	check(sprite.clip_contact("awaken") > 0.5, "The transformation must name the frame where the light breaks")
+	check(sprite.attack_state_for("flame") == "void_chain", "A Flame armed with Awaken must play the awakened basic")
+	check(sprite.attack_state_for("voidfire") == "event_horizon", "An ordinary gambit must keep to the Awakened sheet")
+	sprite.play("idle")
 	var nodes_before: int = scene.stage.get_child_count()
 	await presentation._play_strike(hero, target, void_chain, "magic", "basic", impact)
-	check(sprite._attack_state == "maelstrom" and sprite._sprite.texture == sprite._maelstrom_texture, "Void Chain must draw the Maelstrom texture")
-	check(sprite._states.maelstrom.count == 16 and absi(sprite._frame - 11) <= 1, "Maelstrom release must meet Void Chain's contact")
-	check(scene.stage.get_child_count() > nodes_before, "Maelstrom contact must create an impact effect")
-	await get_tree().create_timer(0.30).timeout
-	check(sprite._state == "idle" and sprite._sprite.texture == sprite._base_texture, "Void Chain must promptly return to the original idle")
-	check(scene.stage.get_child_count() <= nodes_before, "Maelstrom effects must clean up within recovery")
-	await presentation._play_strike(hero, target, void_chain, "magic", "basic", [{"type": "miss", "target": target}])
-	await get_tree().create_timer(0.05).timeout
-	check(scene.stage.get_child_count() <= nodes_before, "A Maelstrom miss must not create an impact effect")
+	var clip: Dictionary = sprite.state_frames("void_chain")
+	check(sprite._attack_state == "void_chain" and sprite._sprite.texture == sprite._awake_texture, "Void Chain must draw its own Awakened clip")
+	check(absi(sprite._frame - int(clip.contact)) <= 1, "Void Chain's contact frame must meet the blow")
+	check(scene.stage.get_child_count() > nodes_before, "Void Chain must reach across the field")
+	await get_tree().create_timer(1.2).timeout
+	check(sprite._state == "idle" and sprite._sprite.texture == sprite._awake_texture, "An awakened fighter must rest in the Awakened form")
+	check(scene.stage.get_child_count() <= nodes_before, "Awakened effects must clean up after themselves")
 	hero.awakening_rounds_left = 0
-	check(not sprite.uses_maelstrom(flame), "Expired awakening must restore the original basic cast")
+	sprite.refresh()
+	check(not sprite.is_awakened_form() and sprite._sprite.texture == sprite._base_texture, "Expired awakening must restore the ordinary form")
+	check(sprite.attack_state_for("flame") == "attack", "Expired awakening must restore the ordinary moves")
 	GraphicsSettings._preset = preset
 	scene.queue_free()
 	await get_tree().process_frame

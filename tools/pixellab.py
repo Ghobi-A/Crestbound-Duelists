@@ -50,8 +50,8 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 API = "https://api.pixellab.ai/v2"
 LEDGER = ROOT / "tools/art_candidates/ledger.jsonl"
-BUDGET = 1000            # generations the owner approved for this body of work
-WORKERS = 6
+BUDGET = 1700            # generations the owner approved: 1,000 for Chapter Two, then 700 more
+WORKERS = 8
 POLL_SECONDS = 6
 JOB_TIMEOUT = 900
 

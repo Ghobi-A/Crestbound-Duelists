@@ -363,6 +363,35 @@ static func debug_enabled() -> bool:
 	return false
 
 
+func debug_chapter_two(stage: String) -> void:
+	## Debug only: a story save at a point of Chapter Two, with a class, a
+	## level and every earlier objective done. Saving is off from here.
+	if not debug_enabled():
+		return
+	var class_id := player_class_id if player_class_id != "" else "warrior"
+	if mode != "story":
+		start_story()
+	temporary_playtest = true
+	_apply_class(class_id)
+	level = maxi(level, 5)
+	story_stage = stage
+	for reached: String in STORY_STAGES.slice(0, stage_index(stage) + 1):
+		flags["stage_" + reached] = true
+	flags.erase("south_road_closed")
+	for flag in ["chapter_one_complete", "court_sealed_choir_won", "kai_bonded", "overworld_onboarding_seen", "battle_onboarding_seen"]:
+		flags[flag] = true
+	# The first objective still to do at each point; everything before it is done.
+	var next: String = {"festival": "seen_ch2_forecourt", "registration": "registered", "practicals": "practical_one_done",
+		"lodge_night": "seen_ch2_night", "crossing": "chapter_two_opening_complete"}.get(stage, "")
+	var quests: Dictionary = GameData.datasets.get("quests", {})
+	for id in ["main_greymere_day", "main_inspection", "main_hollow_court", "main_classification",
+			"main_registration", "main_practicals", "main_first_bell"]:
+		for step: Dictionary in quests.get(id, {}).get("steps", []):
+			if str(step.flag) == next:
+				return
+			flags[str(step.flag)] = true
+
+
 func debug_set_class(class_id: String) -> void:
 	if not debug_enabled():
 		return

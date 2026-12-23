@@ -6,6 +6,8 @@ extends Node
 ## Quick Battle never saving, retry snapshots, battle results by member
 ## id, encounter parties from data, and the Item command in battle.
 
+const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
+
 var failures: Array[String] = []
 
 
@@ -172,8 +174,18 @@ func check_debug_tools() -> void:
 	var normal := FileAccess.get_file_as_string(SaveManager.SAVE_PATH)
 	var menu := PauseMenu.new()
 	add_child(menu)
-	for option in ["encounter", "seed", "hp", "gauge", "awakening", "speed", "item", "quantity"]:
+	for option in ["encounter", "seed", "hp", "gauge", "awakening", "speed", "item", "quantity", "scene"]:
 		check(not menu._debug_values(option).is_empty(), "debug choices for " + option)
+	for debug_row: Array in PauseMenu.DEBUG_ROWS:
+		var parts := str(debug_row[0]).split(":")
+		match parts[0]:
+			"warp": check(WorldCatalog.location(parts[1]).get("spawn_points", {}).has(parts[2]), "debug warp leads somewhere: " + str(debug_row[0]))
+			"fight": check(parts[1] == "rin" or GameData.datasets.encounters.has(parts[1]), "debug fight exists: " + str(debug_row[0]))
+			"story":
+				check(WorldCatalog.location(parts[2]).get("spawn_points", {}).has(parts[3]), "debug story point leads somewhere: " + str(debug_row[0]))
+				GameState.debug_chapter_two(parts[1])
+				var goal: Array = QuestMap.destination(QuestMap.followed_quest())
+				check(GameState.story_stage == parts[1] and not goal.is_empty(), "Chapter Two has an objective at " + parts[1])
 	menu._debug_action("stock")
 	GameState.debug_set_class("assassin")
 	check(GameState.temporary_playtest and GameState.player_class_id == "assassin", "debug changes only the temporary party")

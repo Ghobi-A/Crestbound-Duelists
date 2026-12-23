@@ -21,6 +21,13 @@ const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutra
 ## The playtest debug tab (GameState.debug_enabled: ?debug=1 on the web).
 ## Every row goes through GameState or the normal travel and battle paths.
 const DEBUG_ROWS := [
+	["preview", "Move preview (every fighter, every move)"],
+	["scene", "Watch a cutscene"],
+	["story:festival:registry_room:bed", "Chapter Two: the festival morning"],
+	["story:registration:accord_hall:entrance", "Chapter Two: registration"],
+	["story:practicals:trial_yard:entrance", "Chapter Two: the practicals"],
+	["story:lodge_night:candidates_lodge:entrance", "Chapter Two: Lodge night"],
+	["story:crossing:crossing_gate:road", "Chapter Two: the Crossing gate"],
 	["encounter", "Encounter"],
 	["seed", "Battle seed"],
 	["hp", "Kai starting HP (%)"],
@@ -46,10 +53,18 @@ const DEBUG_ROWS := [
 	["warp:kai_house:bed", "Warp: Kai's house"],
 	["warp:court_stair:entrance", "Warp: Collapsed Stair"],
 	["warp:court_chamber:entrance", "Warp: Choir chamber"],
+	["warp:court_gallery:entrance", "Warp: Drowned Gallery"],
 	["warp:route_01:rejected_grave", "Warp: the unmarked grave"],
+	["warp:civara_forecourt:entrance", "Warp: Civara forecourt"],
+	["warp:civara_forum:entrance", "Warp: Civara Forum"],
+	["warp:lower_civara:entrance", "Warp: Lower Civara"],
 	["fight:greymaw_den", "Fight: Old Greymaw"],
 	["fight:court_sealed_choir", "Fight: The Sealed Choir"],
 	["fight:the_rejected", "Fight: The Rejected"],
+	["fight:trial_practical_garrick", "Fight: Garrick, the Second Practical"],
+	["fight:trial_practical_road", "Fight: the Road"],
+	["fight:rin", "Fight: Rin, the duel"],
+	["fight:lower_civara_seep", "Fight: the seep in Lower Civara"],
 ]
 const CONTENT := Rect2(86, 20, 226, 136)
 const ART := Rect2(120, 12, 118, 128)      # inside CONTENT; bleeds off the right edge
@@ -297,6 +312,11 @@ func _debug_values(key: String) -> Array:
 		"item": return GameData.datasets["items"].keys()
 		"quantity": return range(100)
 		"loadout": return ["Open Abilities"]
+		"scene":
+			var scenes := []
+			for file in ResourceLoader.list_directory("res://data/cinematics"):
+				if file.ends_with(".json"): scenes.append(file.get_basename())
+			return scenes
 		"stock": return ["empty", "story start", "Quick Battle"]
 		"crest":
 			var compatible := []
@@ -319,6 +339,11 @@ func _debug_action(action: String) -> void:
 				if GameState.begin_world_battle(str(value), ""):
 					close()
 					SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "spectral")
+			"scene":
+				close()
+				CinematicPlayer.play_next(str(value))
+				SceneTransition.change_scene("res://scenes/cinematics/opening.tscn")
+				return
 			"item":
 				GameState.playtest_options["item"] = value
 			"quantity":
@@ -374,8 +399,19 @@ func _debug_action(action: String) -> void:
 			close()
 			WorldCatalog.travel({"destination_location": parts[1], "destination_spawn": parts[2], "transition_type": "fade"})
 			return
+		"preview":
+			close()
+			SceneTransition.change_scene("res://scenes/ui/move_preview.tscn")
+			return
+		"story":
+			close()
+			GameState.debug_chapter_two(parts[1])
+			WorldCatalog.travel({"destination_location": parts[2], "destination_spawn": parts[3], "transition_type": "fade"})
+			return
 		"fight":
 			close()
+			if parts[1] == "rin":
+				parts[1] = "trial_duel_rin_" + (GameState.player_class_id if GameState.player_class_id != "" else "warrior")
 			if GameState.begin_world_battle(parts[1], ""):
 				SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "spectral")
 			return

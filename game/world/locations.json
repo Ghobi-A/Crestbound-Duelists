@@ -1498,7 +1498,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "greymere_home",
+      "music_id": "greymere",
       "ambience_id": "interior",
       "props": [
         {
@@ -1752,7 +1752,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "greymere_home",
+      "music_id": "greymere",
       "ambience_id": "interior",
       "props": [
         {
@@ -2006,7 +2006,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "greymere_home",
+      "music_id": "greymere",
       "ambience_id": "interior",
       "props": [
         {
@@ -2260,7 +2260,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "greymere_home",
+      "music_id": "greymere",
       "ambience_id": "interior",
       "props": [
         {
@@ -2566,7 +2566,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "greymere_home",
+      "music_id": "greymere",
       "ambience_id": "interior",
       "props": [
         {
@@ -2799,7 +2799,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "greymere_home",
+      "music_id": "greymere",
       "ambience_id": "interior",
       "props": [
         {
@@ -6532,7 +6532,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "civara",
+      "music_id": "lodge_night",
       "ambience_id": "interior",
       "props": [
         {
@@ -6730,7 +6730,7 @@
         "__________________________"
       ],
       "interior": true,
-      "music_id": "civara",
+      "music_id": "accord_hall",
       "ambience_id": "interior",
       "props": [
         {
@@ -7087,7 +7087,7 @@
         "______________________"
       ],
       "interior": true,
-      "music_id": "civara",
+      "music_id": "lodge_night",
       "ambience_id": "interior",
       "props": [
         {
@@ -7451,7 +7451,7 @@
         "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^~~~~~~~"
       ],
       "interior": false,
-      "music_id": "civara",
+      "music_id": "civara_festival",
       "ambience_id": "civara",
       "props": [
         {
@@ -8618,7 +8618,7 @@
         "######################################"
       ],
       "interior": false,
-      "music_id": "civara",
+      "music_id": "trial_yard",
       "ambience_id": "civara",
       "props": [
         {
@@ -9596,7 +9596,7 @@
         "##############:::#############"
       ],
       "interior": false,
-      "music_id": "civara",
+      "music_id": "lower_civara",
       "ambience_id": "route",
       "props": [
         {
@@ -10039,7 +10039,7 @@
         "##################################"
       ],
       "interior": false,
-      "music_id": "civara",
+      "music_id": "lower_civara",
       "ambience_id": "civara",
       "props": [
         {

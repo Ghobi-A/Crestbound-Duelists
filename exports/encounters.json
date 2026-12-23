@@ -2176,7 +2176,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "trial_yard",
-    "music": "battle",
+    "music": "rin_duel",
     "name": "Rin",
     "objective": "defeat_all",
     "player_party": [
@@ -2341,7 +2341,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "trial_yard",
-    "music": "battle",
+    "music": "rin_duel",
     "name": "Rin",
     "objective": "defeat_all",
     "player_party": [
@@ -2506,7 +2506,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "trial_yard",
-    "music": "battle",
+    "music": "rin_duel",
     "name": "Rin",
     "objective": "defeat_all",
     "player_party": [
@@ -2671,7 +2671,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "trial_yard",
-    "music": "battle",
+    "music": "rin_duel",
     "name": "Rin",
     "objective": "defeat_all",
     "player_party": [
@@ -2836,7 +2836,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "trial_yard",
-    "music": "battle",
+    "music": "rin_duel",
     "name": "Rin",
     "objective": "defeat_all",
     "player_party": [
@@ -3001,7 +3001,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "trial_yard",
-    "music": "battle",
+    "music": "rin_duel",
     "name": "Rin",
     "objective": "defeat_all",
     "player_party": [
@@ -3126,7 +3126,7 @@
     "intro_dialogue": "",
     "level": 5,
     "location": "trial_yard",
-    "music": "danfor_spar",
+    "music": "trial_battle",
     "name": "Practical One",
     "objective": "survive_assault",
     "objective_params": {
@@ -3312,7 +3312,7 @@
     "intro_dialogue": "",
     "level": 6,
     "location": "trial_yard",
-    "music": "court_battle",
+    "music": "trial_battle",
     "name": "Practical Two",
     "objective": "survive_assault",
     "objective_params": {

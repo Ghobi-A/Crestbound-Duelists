@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 66,
+  "frame_count": 77,
   "anchor": [
     135.9,
     216
@@ -66,6 +66,19 @@
       "fps": 14,
       "loop": false,
       "contact": 5
+    },
+    "focus_shift": {
+      "start": 66,
+      "count": 11,
+      "fps": 14,
+      "loop": false,
+      "contact": 3
     }
+  },
+  "aliases": {
+    "tidal_palm": "focus_shift",
+    "mirror_stance": "focus_shift",
+    "turning_point": "wild_card",
+    "wayfinder_gale": "wild_card"
   }
 }

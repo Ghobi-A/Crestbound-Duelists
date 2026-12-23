@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 61,
+  "frame_count": 80,
   "anchor": [
     142.4,
     216
@@ -66,6 +66,27 @@
       "fps": 14,
       "loop": false,
       "contact": 3
+    },
+    "mind_pierce": {
+      "start": 61,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "overload": {
+      "start": 71,
+      "count": 9,
+      "fps": 14,
+      "loop": false,
+      "contact": 6
     }
+  },
+  "aliases": {
+    "stone_lance": "arcane_bolt",
+    "binding_glyph": "mind_pierce",
+    "frost_bind": "mind_pierce",
+    "starfall": "overload",
+    "kindle_storm": "overload"
   }
 }

@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 54,
+  "frame_count": 74,
   "anchor": [
     138.8,
     216
@@ -52,6 +52,24 @@
       "count": 6,
       "fps": 9,
       "loop": false
+    },
+    "hex": {
+      "start": 54,
+      "count": 11,
+      "fps": 16,
+      "loop": false,
+      "contact": 9
+    },
+    "voidfire": {
+      "start": 65,
+      "count": 9,
+      "fps": 13,
+      "loop": false,
+      "contact": 3
     }
+  },
+  "aliases": {
+    "procession_of_antlers": "voidfire",
+    "black_lightning": "voidfire"
   }
 }

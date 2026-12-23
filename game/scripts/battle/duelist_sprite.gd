@@ -10,13 +10,21 @@ class_name DuelistSprite
 signal animation_finished(state: String)
 
 const MANIFEST_PATH := "res://assets/battle/sheet_manifest.json"
-const KAI_MAELSTROM := "res://assets/battle/clips/kai_sorcerer_maelstrom.png"
+# Styles whose clip already turns, leaps or vanishes with the whole body.
+const WHOLE_BODY_STYLES := ["whirl", "flurry", "descend", "blink", "glint", "ascend"]
 var unit: BattleUnit
 var home_position := Vector2.ZERO
 
 var _sprite: Sprite2D
 var _base_texture: Texture2D
-var _maelstrom_texture: Texture2D
+# The awakened form's own sheet (<record>_awakened.png), worn while the
+# awakening lasts. Fighters without one keep their ordinary art and the rim.
+var _awake_texture: Texture2D
+var _awake_states: Dictionary = {}
+var _awake_slots: Dictionary = {}   # move slot -> the clip a move outside the kit plays
+var _aliases: Dictionary = {}   # move id -> the clip that stands in for it
+var _awake_form := false
+var trail_tint := Color(1.0, 0.84, 0.42)   # the Crest's colour, for awakened afterimages
 var _sprite_pivot: Node2D   # animates around the character's feet; see _setup_sheet()
 var _entity_sprite: Sprite2D
 var _manifest: Dictionary = {}
@@ -101,6 +109,7 @@ func configure(unit_: BattleUnit, home: Vector2) -> void:
 	_load_manifest()
 	_setup_sheet()
 	_setup_entity()
+	trail_tint = BattlePresentation.palette_accent(unit)
 	refresh()
 
 
@@ -193,15 +202,15 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_sprite.texture = load(path)
 	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_base_texture = _sprite.texture
-	if path == "res://assets/battle/cast/kai_sorcerer.png":
-		var clip := VisualAsset.sidecar_for(KAI_MAELSTROM)
-		if not clip.is_empty() and ResourceLoader.exists(KAI_MAELSTROM):
-			_maelstrom_texture = load(KAI_MAELSTROM)
-			_states = _states.duplicate()
-			clip = clip.duplicate()
-			clip["count"] = clip.durations_ms.size()
-			clip["texture"] = _maelstrom_texture
-			_states["maelstrom"] = clip
+	_aliases = sidecar.get("aliases", {})
+	var awake_path := path.replace(".png", "_awakened.png")
+	var awake := VisualAsset.sidecar_for(awake_path)
+	if not awake.is_empty() and ResourceLoader.exists(awake_path):
+		_awake_texture = load(awake_path)
+		_awake_states = awake.states.duplicate(true)
+		for state: Dictionary in _awake_states.values():
+			state["awakened"] = true
+		_awake_slots = awake.get("slots", {})
 	_sprite.region_enabled = true
 	_sprite.region_filter_clip_enabled = true
 	_sprite.centered = false
@@ -223,7 +232,7 @@ func _shed_aura_mote() -> void:
 	var mote := Polygon2D.new()
 	var r := randf_range(0.8, 1.5)
 	mote.polygon = PackedVector2Array([Vector2(0, -r * 1.6), Vector2(r, 0), Vector2(0, r * 1.6), Vector2(-r, 0)])
-	mote.color = Color(RIM_AWAKE, 0.9)
+	mote.color = Color(trail_tint.lightened(0.35) if _awake_form else RIM_AWAKE, 0.9)
 	var material := CanvasItemMaterial.new()
 	material.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	mote.material = material
@@ -266,6 +275,11 @@ func _tween_rim(target: float, color: Color, seconds: float, peak := -1.0) -> vo
 	_rim_tween.tween_property(self, "rim_strength", target, seconds).set_trans(Tween.TRANS_SINE)
 
 
+func _awake_rim() -> Color:
+	## The transformed body already shines: its rim takes the Crest's colour.
+	return Color(trail_tint.lightened(0.3), 0.9) if _awake_form else RIM_AWAKE
+
+
 func guard_contact() -> void:
 	## A blow lands on Brace: a hard bright flash along the silhouette.
 	_tween_rim(0.45 if _rim_kind == "guard" else 0.0, RIM_GUARD, 0.22, 1.35)
@@ -297,34 +311,68 @@ func sync_status_rim() -> void:
 	match kind:
 		"threat": _tween_rim(0.38, RIM_THREAT, 0.2, 1.1)
 		"guard": _tween_rim(0.4, RIM_GUARD, 0.18, 1.1 if was != "guard" else -1.0)
-		"awake": _tween_rim(0.4, RIM_AWAKE, 0.25, 1.0)
+		"awake": _tween_rim(0.22 if _awake_form else 0.4, _awake_rim(), 0.25, 1.0)
 		"hex": _tween_rim(0.28, RIM_HEX, 0.25)
 		"deflect": _tween_rim(0.5, RIM_DEFLECT, 0.2, 1.2)
 		"evasive": _tween_rim(0.3, RIM_EVASIVE, 0.25, 0.8)
-		_: _tween_rim(0.0, RIM_GUARD if was == "guard" else (RIM_AWAKE if was == "awake" else RIM_HEX), 0.22)
+		_: _tween_rim(0.0, RIM_GUARD if was == "guard" else (_awake_rim() if was == "awake" else RIM_HEX), 0.22)
+
+
+func state_frames(state: String) -> Dictionary:
+	## The frames of `state` in the form now worn: the awakened sheet first
+	## while Awakened, then the fighter's own.
+	if _awake_form and _awake_states.has(state):
+		return _awake_states[state]
+	return _states.get(state, {})
 
 
 func has_frames(state: String) -> bool:
 	## True when the art itself animates this state; tweens then only add
 	## secondary motion (lunge, knockback, flash), never squash or topple.
-	return _states.has(state) and int(_states[state].get("count", 1)) > 1
+	return int(state_frames(state).get("count", 1)) > 1
 
 
 func attack_state_for(move_id: String) -> String:
-	return move_id if move_id not in ["", "idle", "hit", "defeat"] and has_frames(move_id) else "attack"
+	## A move's own clip; else the clip its sheet names for it; else "attack".
+	## The awakened form keeps to its own clips, so it never changes clothes.
+	if _awake_form:
+		if _awake_states.has(move_id) and move_id not in ["", "idle", "hit"]:
+			return move_id
+		var slot := str(GameData.get_move(move_id).get("slot", "basic")) if GameData.has_move(move_id) else "basic"
+		return str(_awake_slots.get(slot, _awake_slots.get("basic", "attack")))
+	for name: String in [move_id, str(_aliases.get(move_id, ""))]:
+		if name not in ["", "idle", "hit", "defeat"] and has_frames(name):
+			return name
+	return "attack"
 
 
-func uses_maelstrom(move: Dictionary) -> bool:
-	return _maelstrom_texture != null and move.get("slot") == "basic" and unit.awakening_active()
+func is_awakened_form() -> bool:
+	return _awake_form
+
+
+func set_awakened_form(on: bool) -> void:
+	## Swap to (or from) the awakened sheet. The transformation clip turns it
+	## on; refresh() turns it off when the awakening lapses.
+	on = on and not _awake_states.is_empty()
+	if on == _awake_form:
+		return
+	_awake_form = on
+	_frame = 0
+	_frame_clock = 0.0
+	if _has_sheet:
+		_apply_frame()
 
 
 func contact_time(move_id := "") -> float:
 	## Seconds from the start of "attack" to the frame where the blow lands
 	## (0 for art without authored attack frames).
-	var state := attack_state_for(move_id)
+	return clip_contact(attack_state_for(move_id))
+
+
+func clip_contact(state: String) -> float:
 	if not has_frames(state):
 		return 0.0
-	var attack: Dictionary = _states[state]
+	var attack := state_frames(state)
 	return float(attack.get("contact", 0)) / maxf(1.0, float(attack.get("fps", 12)))
 
 
@@ -453,14 +501,14 @@ func _process(delta: float) -> void:
 	_frame_clock += delta * _frame_rate_scale
 	var count := int(state.get("count", 1))
 	var previous := _frame
-	while _frame < count and _frame_clock >= _frame_step(state, _frame):
-		_frame_clock -= _frame_step(state, _frame)
+	while _frame < count and _frame_clock >= _frame_step(state):
+		_frame_clock -= _frame_step(state)
 		_frame += 1
 	if _frame == previous:
 		return
 	if _frame >= count:
 		if bool(state.get("loop", false)):
-			var step := _frame_step(state, 0)
+			var step := _frame_step(state)
 			_frame = floori(_frame_clock / step) % count
 			_frame_clock = fmod(_frame_clock, step)
 		else:
@@ -483,9 +531,7 @@ func _process(delta: float) -> void:
 	_apply_frame()
 
 
-func _frame_step(state: Dictionary, frame: int) -> float:
-	if state.has("durations_ms"):
-		return float(state.durations_ms[frame]) / 1000.0
+func _frame_step(state: Dictionary) -> float:
 	return 1.0 / maxf(1.0, float(state.get("fps", 4)))
 
 
@@ -497,12 +543,8 @@ func _apply_frame() -> void:
 		return
 	var state: Dictionary = _effective_state(_state)
 	var index := int(state.get("start", 0)) + _frame
-	if state.has("durations_ms"):
-		var columns := int(state.columns)
-		_sprite.texture = state.texture
-		_sprite.region_rect = Rect2((_frame % columns) * _frame_w, (_frame / columns) * _frame_h, _frame_w, _frame_h)
-	elif _columns > 0:
-		_sprite.texture = _base_texture
+	if _columns > 0:
+		_sprite.texture = _awake_texture if state.has("awakened") else _base_texture
 		_sprite.region_rect = Rect2((index % _columns) * _frame_w, (index / _columns) * _frame_h, _frame_w, _frame_h)
 	else:
 		_sprite.region_rect = Rect2(index * _frame_w, 0, _frame_w, _frame_h)
@@ -516,17 +558,19 @@ func _effective_state(name: String) -> Dictionary:
 	## sheet, say) falls back to "idle" for the rest, per
 	## docs/AUTHORED_ART_PIPELINE.md, rather than freezing on whatever
 	## frame happened to be on screen or erroring out.
-	if name == "attack" and _states.has(_attack_state):
-		return _states[_attack_state]
-	if _states.has(name):
-		return _states[name]
-	return _states.get("idle", {})
+	if name == "attack" and not state_frames(_attack_state).is_empty():
+		return state_frames(_attack_state)
+	if not state_frames(name).is_empty():
+		return state_frames(name)
+	return state_frames("idle")
 
 
 func refresh() -> void:
 	visible = unit == null or unit.is_alive() or _state == "defeat"
 	if _state == "brace" and unit != null and not unit.is_braced():
 		_release_brace()
+	if _state in ["idle", "brace"] and unit != null:
+		set_awakened_form(unit.awakening_active())
 	sync_status_rim()
 	queue_redraw()
 
@@ -644,20 +688,15 @@ func contact_flash(duration: float) -> void:
 		_sprite.self_modulate = Color.WHITE
 
 
-func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false, attack_override := "") -> void:
+func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false) -> void:
+	if state == "awaken":
+		set_awakened_form(true)   # its clip begins in the old clothes
 	_attack_state = attack_state_for(move_id) if state == "attack" else "attack"
 	_play_serial += 1
 	_state = state
 	_frame = 0
 	_frame_clock = 0.0
-	var authored_contact := contact_time(_attack_state) if state == "attack" else 0.0
-	if state == "attack" and _states.has(attack_override):
-		# Pace the release to the original attack's contact, independently of the sheet.
-		_attack_state = attack_override
-		var clip: Dictionary = _states[_attack_state]
-		authored_contact = 0.0
-		for frame in int(clip.release_frame):
-			authored_contact += _frame_step(clip, frame)
+	var authored_contact := contact_time(move_id) if state == "attack" else 0.0
 	_frame_rate_scale = authored_contact / contact if authored_contact > 0.0 and contact > 0.0 else 1.0
 	_holding = false
 	if _tween != null and _tween.is_valid():
@@ -672,7 +711,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 	if state == "guard_impact" and has_frames("brace") and unit != null and unit.is_braced():
 		# A blow on a held guard keeps the raised-guard pose on screen.
 		_state = "brace"
-		_frame = int(_states.brace.get("count", 1)) - 1
+		_frame = int(state_frames("brace").get("count", 1)) - 1
 		_holding = true
 	if state == "defeat":
 		sync_status_rim()   # whatever was lit goes dark with the unit
@@ -695,10 +734,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 		var lean := 1.0 if unit.team == "player" else -1.0   # attacks lean toward the enemy side
 		match state:
 			"attack":
-				if _attack_state == "maelstrom":
-					position = home_position
-				else:
-					_animate_attack(motion, contact, style, heavy)
+				_animate_attack(motion, contact, style, heavy)
 			"hit":
 				var knockback := motion if motion != Vector2.ZERO else Vector2(-3.0 * lean, 0)
 				_tween = create_tween()
@@ -763,7 +799,7 @@ func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strik
 					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2(1.10, 0.88), 0.13)
 					_pivot_tween.tween_property(_sprite_pivot, "scale", Vector2.ONE, maxf(0.12, contact) + 0.18)
 			"awaken":
-				_tween_rim(0.4, RIM_AWAKE, 0.45, 1.3)
+				_tween_rim(0.22 if _awake_form else 0.4, _awake_rim(), 0.45, 1.3)
 				_rim_kind = "awake"
 				var lifts := {"warrior": Vector2(0, -5), "guardian": Vector2(0, 1),
 					"assassin": Vector2(-6 * lean, -4), "mage": Vector2(0, -8),
@@ -900,6 +936,67 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 			motion = Vector2(-facing * 4.0, 0)
 			follow = Vector2(-facing * 2.0, 0)
 			recovery = 0.22
+		"whirl":
+			# Runs in and turns the whole body through the line.
+			anticipation = 0.24
+			load_pose = Vector2(-facing * 8.0, 2)
+			waypoint = motion * 0.58
+			follow = Vector2(facing * 12.0, 0)
+			recovery = 0.40
+		"flurry":
+			# In at once, then the cuts land on the spot, creeping forward.
+			anticipation = 0.16
+			load_pose = Vector2(-facing * 6.0, 2)
+			waypoint = motion * 0.88
+			follow = Vector2(facing * 7.0, 0)
+			recovery = 0.38
+		"descend":
+			# The clip carries the leap; the arc carries it across the field.
+			anticipation = 0.30
+			load_pose = Vector2(-facing * 9.0, 2)
+			waypoint = motion * 0.66 + Vector2(0, -26)
+			follow = Vector2(0, 2)
+			recovery = 0.44
+		"blink":
+			# Stands, is gone, and is already there.
+			anticipation = 0.46
+			load_pose = Vector2(facing * 7.0, 0)
+			waypoint = motion * 0.96
+			follow = Vector2(facing * 6.0, 0)
+			recovery = 0.32
+		"glint":
+			# A held breath, then one line through the target.
+			anticipation = 0.74
+			load_pose = Vector2(-facing * 7.0, 0)
+			waypoint = motion * 0.55
+			follow = Vector2(facing * 5.0, 0)
+			recovery = 0.46
+		"bulwark":
+			anticipation = 0.44
+			load_pose = Vector2(-facing * 6.0, 0)
+			waypoint = motion * 0.62
+			follow = Vector2(facing * 4.0, 0)
+			recovery = 0.40
+		"ascend":
+			# Lifts off the floor, hangs, and throws from there.
+			anticipation = 0.62
+			load_pose = Vector2(0, -14)
+			waypoint = Vector2(-facing * 4.0, -17)
+			follow = Vector2(-facing * 4.0, 3)
+			recovery = 0.48
+		"lash":
+			anticipation = 0.42
+			load_pose = Vector2(-facing * 7.0, 0)
+			waypoint = motion * 0.5
+			follow = Vector2(-facing * 3.0, 0)
+			recovery = 0.34
+		"counter":
+			# Out of the guard: no wind-up to speak of, all of it forward.
+			anticipation = 0.12
+			load_pose = Vector2(-facing * 2.0, 3)
+			waypoint = motion * 0.82
+			follow = Vector2(facing * 8.0, -3)
+			recovery = 0.30
 		"invoke":
 			anticipation = 0.48
 			load_pose = Vector2(-facing * 2.0, -3)
@@ -918,17 +1015,14 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 		_tween.tween_callback(_raise_attack_pose)
 	_tween.tween_property(self, "position", home_position + load_pose, load_time).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, "position", home_position + waypoint, approach).set_ease(Tween.EASE_IN)
-	if style == "dash" and GraphicsSettings.lighting():
-		_tween.parallel().tween_callback(_trail_echo).set_delay(approach * 0.45)
 	_tween.tween_property(self, "position", home_position + motion, release).set_ease(Tween.EASE_OUT)
-	if style == "dash" and GraphicsSettings.lighting():
-		_tween.parallel().tween_callback(_trail_echo).set_delay(release * 0.45)
 	_tween.tween_property(self, "position", home_position + motion + follow, 0.055).set_ease(Tween.EASE_OUT)
 	_tween.tween_property(self, "position", home_position, recovery).set_ease(Tween.EASE_IN_OUT)
 	if _sprite_pivot != null:
 		_tween.tween_callback(_restore_pose_depth)
 	if _sprite_pivot == null:
 		return
+	_queue_trail(style, heavy, load_time, approach + release)
 	var profiles := {
 		"sweep": [Vector2(1.13, 0.77), -17.0, Vector2(1.16, 0.82), 22.0, 15.0],
 		"bow": [Vector2(0.94, 1.05), -12.0, Vector2(1.08, 0.96), 4.0, -6.0],
@@ -947,10 +1041,12 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 	# Existing pose frames still lead. Heavier attacks exaggerate the body
 	# silhouette, and static sheets use the full range of motion.
 	var intensity := 1.0 if heavy or not has_frames(_attack_state) else 0.57
+	if style in WHOLE_BODY_STYLES:
+		intensity = 0.0   # the clip turns, leaps or vanishes by itself; tilting it would fight that
 	_pivot_tween = create_tween().set_trans(Tween.TRANS_QUAD)
 	_queue_body_pose(Vector2.ONE.lerp(profile[0], intensity), profile[1] * facing * intensity, load_time)
 	_queue_body_pose(Vector2.ONE.lerp(profile[2], intensity), profile[3] * facing * intensity, approach + release)
-	_queue_body_pose(Vector2(1.04, 0.96), profile[4] * facing * intensity, 0.055)
+	_queue_body_pose(Vector2.ONE.lerp(Vector2(1.04, 0.96), minf(1.0, intensity * 2.0)), profile[4] * facing * intensity, 0.055)
 	_queue_body_pose(Vector2.ONE, 0.0, recovery)
 
 
@@ -997,6 +1093,25 @@ func _restore_pose_depth() -> void:
 	_sprite_pivot.z_index = 0
 
 
+func _queue_trail(style: String, heavy: bool, delay: float, travel: float) -> void:
+	## Afterimages while the body is moving fast: a pair for the quick styles,
+	## a full ribbon in the Crest's colour for an awakened attack.
+	if not GraphicsSettings.lighting():
+		return
+	var count := 0
+	if _awake_form:
+		count = 6 if style in ["blink", "glint", "flurry", "whirl", "descend"] else 4
+	elif style in ["dash", "counter"]:
+		count = 3
+	elif heavy or style in ["rush", "sweep", "vault"]:
+		count = 2
+	for i in count:
+		var at := delay + travel * (0.25 + 0.75 * float(i) / float(maxi(1, count)))
+		var serial := _play_serial
+		get_tree().create_timer(at).timeout.connect(func() -> void:
+			if is_instance_valid(self) and is_inside_tree() and serial == _play_serial: _trail_echo())
+
+
 func _trail_echo() -> void:
 	if _sprite == null:
 		return
@@ -1005,9 +1120,9 @@ func _trail_echo() -> void:
 	get_parent().add_child(echo)
 	echo.global_transform = pose
 	echo.z_index = z_index - 1
-	echo.modulate = Color(0.58, 0.67, 1.0, 0.27)
+	echo.modulate = Color(trail_tint.lightened(0.2), 0.42) if _awake_form else Color(0.58, 0.67, 1.0, 0.27)
 	var fade := echo.create_tween()
-	fade.tween_property(echo, "modulate:a", 0.0, 0.14)
+	fade.tween_property(echo, "modulate:a", 0.0, 0.24 if _awake_form else 0.14)
 	fade.tween_callback(echo.queue_free)
 
 

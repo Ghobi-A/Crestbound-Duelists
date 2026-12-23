@@ -1,0 +1,73 @@
+{
+  "frame_width": 256,
+  "frame_height": 224,
+  "columns": 8,
+  "frame_count": 69,
+  "anchor": [
+    144.8,
+    216
+  ],
+  "body_height": 167,
+  "native_facing": "right",
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 8,
+      "fps": 9,
+      "loop": true
+    },
+    "hit": {
+      "start": 8,
+      "count": 4,
+      "fps": 14,
+      "loop": false
+    },
+    "brace": {
+      "start": 12,
+      "count": 4,
+      "fps": 14,
+      "loop": false
+    },
+    "awaken": {
+      "start": 16,
+      "count": 13,
+      "fps": 13,
+      "loop": false,
+      "contact": 10
+    },
+    "void_chain": {
+      "start": 29,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 3
+    },
+    "unweave": {
+      "start": 39,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 3
+    },
+    "event_horizon": {
+      "start": 49,
+      "count": 11,
+      "fps": 14,
+      "loop": false,
+      "contact": 8
+    },
+    "black_lightning": {
+      "start": 60,
+      "count": 9,
+      "fps": 13,
+      "loop": false,
+      "contact": 3
+    }
+  },
+  "slots": {
+    "basic": "void_chain",
+    "signature": "unweave",
+    "gambit": "event_horizon",
+    "art": "black_lightning"
+  }
+}

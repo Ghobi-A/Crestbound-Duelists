@@ -1,54 +1,90 @@
-# Awakened animation audit
+# Combat animation audit
 
-**Status (2026-12-12):** the first-pass candidates from this queue were reviewed, and their routing was removed for now. Only Maelstrom ships, as the Kai Sorcerer awakened basic. The candidate strips remain in `game/assets/battle/candidates/`, unused, for a later pass. The tables below describe the shipped fallbacks.
+**Status: 2026-12-23.** Every Crest bearer now fights in a different form while Awakened, with a
+clip of its own for every awakened move. Most ordinary moves that used to share the basic swing have
+their own clip too. This page replaces the 2026-12-12 queue.
 
-The [Maelstrom pilot](KAI_ANIMATION_PILOT.md) audited 28 cast sidecars and established the contact and floor-alignment constraints. The [character reference audit](rework/GREYMERE_CHARACTER_REFERENCE_AUDIT.md) identifies the approved identities and resolves conflicts with older designs. This pass uses `data/classes.yaml`, `data/moves.yaml`, `data/crests.yaml`, `data/cast.yaml`, and `data/encounters.yaml` for combat and roster definitions, and the battle sprite sidecars for available poses.
+## What was wrong
 
-## Coverage
+* Awakened fighters wore their everyday clothes. Only the Sorcerer's Void Chain had a clip of its own; the
+  other 17 awakened moves replayed the basic attack or the class Art with a coloured rim.
+* Two or three ordinary moves per class shared one swing.
+* Almyra, Hale and Liora had one attack each for almost everything.
+* Beams and falling spells stopped at the edge of the caster's sprite.
 
-Clip names describe the current shipped fallback unless the table explicitly names Maelstrom. The six class Arts retain their move IDs. Their existing awakened overrides resolve when Awakening is armed alongside the Art. Once the class kit swaps, the command menu presents the awakened kit. Almyra's Lionfall Verdict and Hale's Procession of Antlers are Entity signatures. The Crest Arts for these two characters come from their classes.
+## The Awakened form
 
-| Character / class | Normal basic / clip | Awakened basic / clip | Normal Crest Art / clip | Awakened Crest Art / clip | Transformation | Awakened idle | Missing bespoke clips |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Kai Warrior | Power Slash / attack | Crimson Cleave / attack | Undercut Sweep / undercut_sweep | Undercut Sweep / undercut_sweep | 6-frame awaken | 8-frame idle + rim | Basic, Art, idle |
-| Kai Guardian | Shield Bash / shield_bash | Tidewall / attack | Aegis Rebuke / aegis_rebuke | Aegis Rebuke / aegis_rebuke | 6-frame awaken | 8-frame idle + rim | Basic, Art, idle, transformation refinement |
-| Kai Assassin | Quick Strike / attack | Shatterstep / attack | Siphon Edge / siphon_edge | Siphon Edge / siphon_edge | 6-frame awaken | 8-frame idle + rim | Basic, Art, idle |
-| Kai Mage | Arcane Bolt / arcane_bolt | Flame Lance / attack | Fireball / fireball | Fireball / fireball | 7-frame awaken | 8-frame idle + rim | Basic, Art, idle |
-| Kai Sorcerer | Flame / attack | Void Chain / Maelstrom r4, 16 frames | Black Lightning / black_lightning | Black Lightning / black_lightning | 7-frame awaken | 8-frame idle + rim | Art, idle |
-| Kai Neutral | Hybrid Strike / attack | Thornlash / attack | Wayfarer's Bow / wayfarers_bow | Wayfarer's Bow / wayfarers_bow | 7-frame awaken | 8-frame idle + rim | Basic, Art, idle, transformation refinement |
-| Kai Unbonded | Strike / attack | N/A | N/A | N/A | N/A | N/A | None. No Crest or Awakening command. |
-| Kai Unsettled, shared Unbonded sprite | Strike / attack | Strike / attack | N/A | N/A | 7-frame awaken | 8-frame idle + rim | Basic, idle |
-| Warden Almyra / Guardian | Shield Bash / attack | Tidewall / attack | Aegis Rebuke / attack | Aegis Rebuke / attack | 7-frame awaken | 8-frame idle + rim | Basic, Art, idle |
-| Specialist Corwen Hale / Sorcerer | Flame / attack | Void Chain / attack | Black Lightning / attack | Black Lightning / attack | 7-frame awaken | 8-frame idle + rim | Basic, Art, idle |
-| Joey / protected story participant | No authored attacking move in the player-party build | N/A | N/A | N/A | N/A | N/A | None. No Crest. |
+Each bearer has a second sheet, `game/assets/battle/cast/<record>_awakened.png`, with an idle loop, a hit, a
+Brace, the transformation itself (ordinary clothes to the new form) and one clip per move. `DuelistSprite`
+puts it on with the transformation and takes it off when the awakening ends. Victory and defeat use the
+ordinary sheet.
 
-Almyra joins the party through authored dialogue. Hale is a player-side guest in the Hollow Court encounter. Joey is protected in his player-side encounter. His hostile spar build is a separate encounter role. The Unbonded sprite includes an `awaken` clip because the Unsettled story build uses the same sheet and gains the Unsettled Crest. Combat state distinguishes those builds.
+| Fighter | The form | Clips of their own |
+|---|---|---|
+| Kai, Warrior | Cape and hair of ember, a blade of red heat | Crimson Cleave, Bloodrush, Headsman's Leap, Undercut Sweep |
+| Kai, Guardian | A mantle of tide-light, the shield doubled in blue | Tidewall, Aegis Tide, Seawall Crash, Aegis Rebuke |
+| Kai, Assassin | Ribbons of pale glass and a second, glass blade | Shatterstep, Mirror Flurry, Final Glint, Siphon Edge |
+| Kai, Mage | Robes edged in fire, a flame in each hand | Flame Lance, Ember Rain, Sunfall, Fireball |
+| Kai, Sorcerer | Torn violet wings and lit gauntlets | Void Chain, Unweave, Event Horizon, Black Lightning |
+| Kai, Neutral | Leaf-light at the hem, a living blade | Thornlash, Regrowth, Worldroot Verdict, Wayfarer's Bow |
+| Kai, Unsettled Crest | A sword of raw gold light; nothing has settled yet | Strike, Shoulder Check, Crest Flare, Overflow |
+| Almyra | White hair loose, sword and shield in storm blue | Tidewall, Aegis Tide, Seawall Crash, Aegis Rebuke |
+| Hale | A violet sigil at the hand, coat edged in light | Void Chain, Unweave, Event Horizon, Black Lightning |
+| Liora | Pages and sparks in orbit, the book alight | Flame Lance, Ember Rain, Sunfall |
 
-The normal art stays on the authored sheets. The unused six-pose Warrior pilot strip (`candidates/kai_warrior_attack_r2.png`) is useful as a motion reference. Its baked flame competes with procedural impact and its feet shift between poses. Maelstrom r4 (`rev_3f39a4bcd76b42cdacdcc8af9f6429be`) and its existing vortex are reusable. Voidfire retains its dedicated clip and pillar. Reuse the other seven existing transformations initially, then check the in-engine read against the new idles and auras.
+An ordinary move used while Awakened plays the awakened clip of its slot, so nobody changes clothes in the middle of
+a fight.
 
-## Awakened identity and integration work
+## New ordinary clips
 
-| Character | Basic movement and effects | Art, idle and transformation |
-| --- | --- | --- |
-| Kai Warrior | A planted, heavy rotational sword cut. Time a single fiery blade trail and low ground burst to the existing release. | Undercut Sweep reads low to high with a distinct rising cut. Use controlled red embers and visible weight over the front foot. |
-| Kai Guardian | Tidewall uses the authored blue-and-gold shield and straight sword. The floor shockwave carries Tidewall's existing water identity and area read. | Aegis Rebuke builds a barrier before the counter. A planted idle holds the shield ready. In the transformation, the ward closes around the equipment. |
-| Kai Assassin | Shatterstep snaps from a low feint into a precise two-dagger cross-cut. Short afterimages follow the direction change. | Siphon Edge uses a clean draw-back pose and a return flow from target to caster. The idle emphasizes stillness and readiness. |
-| Kai Mage | Flame Lance uses a measured two-handed setup and straight palm release. Geometric marks and a narrow fire lane carry the spell. | Fireball has a longer controlled charge and a round fire mass. Keep the bare face and robe-led silhouette through idle and transformation. |
-| Kai Sorcerer | Reuse the violet rotational Maelstrom, travelling ribbons and impact distortion. | Black Lightning uses deliberate upward gestures and vertical strikes. Keep the purple idle aura small enough to leave the hands and face clear. |
-| Kai Neutral | Thornlash uses the existing sword and a fluid second cut with a white-silver release. Preserve its earth/area mechanics and ground response. | Wayfarer's Bow retains the established sword-plus-Verdant magic design, with the ranged form expressed through VFX. A fine white-silver idle flow and inward-to-outward transformation distinguish Pure Resonance. |
-| Kai Unsettled | The village short sword stays the focus. Let a small uneven gold flare answer an otherwise grounded Strike. | The Unsettled Crest's unstable glow carries idle. Keep the village clothing and reuse its transformation. |
-| Warden Almyra | Use a disciplined shield-and-sword stance, long silver hair, and a compact shield sweep. Push a broad Azure pressure front from a planted stance. | Aegis Rebuke emphasizes interposition and a brief controlled counter. Keep her shield visibly held on the idle. |
-| Specialist Hale | Use the brass sigil rod, survey satchel and field coat. Trace concise geometrical Eclipse marks before a controlled release. | Black Lightning should feel measured and instrument-led. A faint sigil pulse around the rod distinguishes his idle from Kai Sorcerer's vortex. |
+| Fighter | New clips |
+|---|---|
+| Kai, Warrior | basic attack, Reckless Charge |
+| Kai, Guardian | basic attack, Fortify, Avalanche |
+| Kai, Assassin | basic attack, Cripple |
+| Kai, Mage | Mind Pierce, Overload |
+| Kai, Sorcerer | basic attack, Hex |
+| Kai, Neutral | Focus Shift |
+| Kai, Unbonded | Shoulder Check, Wild Swing, Counterblow, Crest Flare, Overflow |
+| Almyra | Aegis Rebuke, Fortify, Avalanche |
+| Hale | Hex, Voidfire |
+| Liora | Binding Glyph, Starfall, Brace |
+| Danfor | Shield Rush |
+| Rin | Riposte, Last Courtesy |
+| Garrick | The Weight of It |
 
-## Generation queue and budget
+Moves still without a clip borrow the one that suits them best; the list is `ALIASES` in `tools/battle_takes.py`.
 
-The planned set contains **27 missing or refinement clips**. Allow one subscription-backed generation for the first sheet of each, and at most one further attempt per clip after review. That gives 27 first attempts and a ceiling of 54 across the plan, assuming one submission per sheet. Provider-confirmed quota availability is a separate check. Local processing, retiming, and alignment use no generation calls.
+## Movement and spells
 
-1. **Representative Kai basics, five calls.** Crimson Cleave, Tidewall, Shatterstep, Flame Lance, Thornlash. Review Maelstrom as the Sorcerer representative without another submission. The Unbonded variant has no applicable generation.
-2. **Remaining basics, three calls.** Unsettled Strike, Almyra Tidewall, Hale Void Chain.
-3. **Awakened Crest Arts, eight calls.** Kai Warrior, Guardian, Assassin, Mage, Sorcerer and Neutral, then Almyra and Hale.
-4. **Awakened idles, nine calls.** Six stabilised Kai classes, Unsettled, Almyra and Hale.
-5. **Transformation refinements, two calls.** Kai Neutral, then Kai Guardian. Review the remaining seven reusable takes in engine.
-6. **Reactions.** Queue only after a documented readability or motion issue in battle. None are counted in the estimate.
+* Eight new ways of moving: whirl, flurry, descend, blink, glint, bulwark, ascend and lash, plus the short counter.
+  They live in `duelist_sprite.gd`; `AWAKENED_STYLES` in `battle_presentation.gd` says which clip uses which.
+* Afterimages take the Crest's colour. Flurries land their lead cuts one at a time before the damage.
+* `awakened_fx.gd` stages what crosses the field: Flame Lance and Unweave reach their target as a beam, Void
+  Chain throws a chain, Thornlash a whip, Sunfall a sun, Ember Rain falls, Event Horizon opens and closes, Worldroot
+  Verdict runs along the ground.
+* The transformation gathers for three quarters of a second; the burst, the pillar and the shake wait for the frame where
+  the light breaks.
 
-Run the remaining roster after the representative candidates pass art and Godot playback review. A second failed take goes to manual review. Preserve the revision lineage, prompt digest, job ID, original provider output, and the available quota evidence.
+Damage still lands once, on the contact frame, and nothing here touches a rule.
+
+## How the clips are made
+
+1. A still of the transformed fighter is drawn from the ordinary idle pose, then every clip is animated from
+   that still, so face, build and outfit stay the same. Prompts and costs are in
+   `tools/art_candidates/ledger.jsonl`.
+2. Every frame of a clip is kept in one lossless strip, `tools/battle_sources/<record>/takes/`.
+3. `tools/battle_takes.py` lists the frames that play and the frame where the blow lands, chosen by eye. Frames with a stray
+   blade, a smudge or something like a letter in them are left out there.
+4. `python3 tools/build_battle_sheets.py` builds the sheets; `tests/test_battle_sheets.py` checks them.
+
+## Looking at them
+
+* In the game: the Debug tab of the pause menu, **Move preview**. Left and right change fighter, up and down the move.
+* As pictures: `res://scenes/tools/move_reel.tscn` films every move of one fighter into a folder.
+
+## Still open
+
+* The five moves a Kai class can swap in (for example Smoke Step and Rallying Roar) borrow a clip.
+* Riven, Greymaw and the Choir keep their older clips; they were not part of this pass.
+* The Bonded Entities are switched off, so their own moves were left alone.
