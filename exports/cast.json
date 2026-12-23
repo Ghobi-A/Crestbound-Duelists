@@ -27,7 +27,44 @@
     "position": "front",
     "sprite_key": "danfor",
     "stat_scale": {
-      "hp": 0.85
+      "hp": 0.7
+    }
+  },
+  "garrick": {
+    "affinity": {
+      "resist": [],
+      "weak": []
+    },
+    "class_id": "warrior",
+    "id": "garrick",
+    "name": "Marshal Garrick",
+    "phases": [
+      {
+        "ai_profile": "boss",
+        "move_ids": [
+          "garrick_measure",
+          "garrick_turn_aside",
+          "garrick_weight"
+        ],
+        "name": "The Count",
+        "rotation": [
+          {
+            "pick": [
+              "garrick_measure",
+              "garrick_turn_aside"
+            ]
+          },
+          {
+            "move": "garrick_weight"
+          }
+        ]
+      }
+    ],
+    "position": "front",
+    "sprite_key": "garrick",
+    "stat_scale": {
+      "atk": 0.9,
+      "hp": 4.0
     }
   },
   "greymaw": {
@@ -199,6 +236,101 @@
       "mag": 56,
       "res": 48,
       "spd": 54
+    }
+  },
+  "liora": {
+    "class_id": "mage",
+    "crest_id": "ember_crest",
+    "id": "liora",
+    "move_ids": [
+      "arcane_bolt",
+      "binding_glyph",
+      "starfall"
+    ],
+    "name": "Liora",
+    "position": "back",
+    "sprite_key": "mira"
+  },
+  "marek": {
+    "class_id": "",
+    "id": "marek",
+    "name": "Marek",
+    "position": "back",
+    "sprite_key": "marek",
+    "stats": {
+      "atk": 44,
+      "def": 62,
+      "hp": 90,
+      "mag": 24,
+      "res": 56,
+      "spd": 34
+    },
+    "tags": [
+      "protected"
+    ]
+  },
+  "rin": {
+    "affinity": {
+      "resist": [],
+      "weak": []
+    },
+    "class_id": "assassin",
+    "id": "rin",
+    "name": "Rin",
+    "phases": [
+      {
+        "ai_profile": "boss",
+        "move_ids": [
+          "rin_open_guard",
+          "cripple"
+        ],
+        "name": "The Wrong Hand",
+        "rotation": [
+          {
+            "move": "rin_open_guard"
+          },
+          {
+            "move": "cripple"
+          },
+          {
+            "move": "rin_open_guard"
+          }
+        ]
+      },
+      {
+        "ai_profile": "boss",
+        "banner": "RIN CHANGES HANDS",
+        "entry_move": "rin_change_hands",
+        "move_ids": [
+          "rin_true_edge",
+          "rin_riposte",
+          "rin_last_courtesy",
+          "rin_change_hands"
+        ],
+        "name": "The Right One",
+        "rotation": [
+          {
+            "move": "rin_true_edge"
+          },
+          {
+            "move": "rin_last_courtesy"
+          },
+          {
+            "move": "rin_riposte"
+          }
+        ],
+        "trigger": {
+          "threshold": 0.7,
+          "type": "hp_below"
+        }
+      }
+    ],
+    "position": "front",
+    "sprite_key": "rin",
+    "stat_scale": {
+      "atk": 1.2,
+      "hp": 1.5,
+      "mag": 3.0
     }
   },
   "riven_anchor": {
@@ -482,6 +614,104 @@
       "mag": 3.4,
       "res": 1.1
     }
+  },
+  "sealed_husk": {
+    "affinity": {
+      "resist": [
+        "impact"
+      ],
+      "resist_elements": [
+        "earth"
+      ],
+      "weak": [
+        "arcane"
+      ],
+      "weak_elements": [
+        "fire"
+      ]
+    },
+    "ai_profile": "challenger",
+    "class_id": "guardian",
+    "id": "sealed_husk",
+    "move_ids": [
+      "husk_slam"
+    ],
+    "name": "Sealed Husk",
+    "position": "front",
+    "sprite_key": "riven_husk",
+    "stat_scale": {
+      "atk": 0.7,
+      "hp": 1.5
+    },
+    "tags": [
+      "decoy"
+    ]
+  },
+  "sealed_wisp": {
+    "affinity": {
+      "resist": [
+        "arcane"
+      ],
+      "resist_elements": [
+        "ice",
+        "dark"
+      ],
+      "weak": [
+        "edge"
+      ],
+      "weak_elements": [
+        "light",
+        "fire"
+      ]
+    },
+    "ai_profile": "hunter",
+    "class_id": "sorcerer",
+    "id": "sealed_wisp",
+    "move_ids": [
+      "wisp_flicker",
+      "wisp_chill"
+    ],
+    "name": "Sealed Wisp",
+    "position": "back",
+    "sprite_key": "riven_wisp",
+    "stat_scale": {
+      "hp": 0.2,
+      "mag": 1.5
+    }
+  },
+  "seep_heart": {
+    "affinity": {
+      "resist": [
+        "edge"
+      ],
+      "resist_elements": [
+        "dark"
+      ],
+      "weak": [
+        "impact"
+      ],
+      "weak_elements": [
+        "thunder"
+      ]
+    },
+    "ai_profile": "defensive",
+    "class_id": "mage",
+    "id": "seep_heart",
+    "move_ids": [
+      "anchor_pulse",
+      "anchor_seal"
+    ],
+    "name": "The Seep",
+    "position": "back",
+    "sprite_key": "riven_anchor",
+    "stat_scale": {
+      "hp": 0.9,
+      "mag": 0.85,
+      "spd": 0.6
+    },
+    "tags": [
+      "target"
+    ]
   },
   "the_rejected": {
     "class_id": "neutral",

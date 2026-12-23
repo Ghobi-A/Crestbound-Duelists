@@ -1,9 +1,42 @@
 {
+  "accord_ranks": {
+    "flag": "lore_accord_ranks",
+    "found": "The Accord Hall",
+    "id": "accord_ranks",
+    "order": 5,
+    "text": "\"D, Entry. C, Professional. B, Advanced. A, Elite. S, by agreement of two governments.\" A line at the foot: \"Rank records what a bearer may be trusted to finish. It is not a measure of strength. Please stop asking.\"",
+    "title": "The Schedule of Ranks"
+  },
+  "accord_surrender": {
+    "flag": "lore_accord_surrender",
+    "found": "The Accord Hall",
+    "id": "accord_surrender",
+    "order": 6,
+    "text": "\"A bearer not certified within the year shall surrender the Crest.\" The page is soft with handling. In the margin, four different people have written the same question, and nobody has answered it.",
+    "title": "The Surrender Clause"
+  },
+  "civara_districts": {
+    "flag": "lore_civara_districts",
+    "found": "The Grand Forum",
+    "id": "civara_districts",
+    "order": 7,
+    "text": "Forum, Accord, Arena, Institute, Duelist and Residential Quarters, each with a little gold picture. Lower Civara is named but has no picture. Under it a word has been painted out, but not quite well enough: UNDERCROFT.",
+    "title": "The City of Opportunity"
+  },
+  "civara_unbound": {
+    "flag": "lore_civara_unbound",
+    "found": "Lower Civara",
+    "id": "civara_unbound",
+    "order": 8,
+    "text": "\"An uncertified bearer is UNBOUND, and is to be reported.\" Somebody has written under it, small and very neat: \"She set my boy's arm. Report that.\"",
+    "title": "Notice: Unbound Persons"
+  },
   "shard_names": {
     "flag": "eidros_shard_names",
     "found": "The Drowned Gallery",
     "id": "shard_names",
     "order": 4,
+    "starts": "eidros_shard_found",
     "text": "Of all the names cut into the wall, one was never struck through. It sits above the others, alone: EIDROS. Beneath it the stone is worn into two shallow hollows, where people knelt for a very long time.",
     "title": "The Uncut Name"
   },
@@ -12,6 +45,7 @@
     "found": "Greymere",
     "id": "shard_pond_stone",
     "order": 1,
+    "starts": "eidros_shard_found",
     "text": "A flat stone by the pond, worn smooth by hands. A child's rhyme is cut into its edge: \"Eidros kept the watch, Eidros kept the wall, Eidros went where no one saw, and kept us after all.\"",
     "title": "The Offering Stone"
   },
@@ -20,6 +54,7 @@
     "found": "The Drowned Gallery",
     "id": "shard_rings",
     "order": 3,
+    "starts": "eidros_shard_found",
     "text": "Among the scorched rings, a line in an old hand: \"To the First Warden, who answered when the sky was falling, and was not seen again.\" The priests in Civara tell it the same way. They do not say where.",
     "title": "The Kneeling Rings"
   },
@@ -28,6 +63,7 @@
     "found": "The Collapsed Stair",
     "id": "shard_stair_stone",
     "order": 2,
+    "starts": "eidros_shard_found",
     "text": "A marker at the turn of the stair, its face half fallen away. What remains is a Warden's sigil and three words: \"Watch. Hold. Remain.\"",
     "title": "The Stair Marker"
   },
@@ -36,6 +72,7 @@
     "found": "Greymere",
     "id": "shard_waystone",
     "order": 0,
+    "starts": "eidros_shard_found",
     "text": "Weathered letters, older than the town: \"Here the First Warden turned and held the line, that we might sleep.\" Someone has left a pinch of salt in the hollow on top, the way Greymere grandmothers still do.",
     "title": "The North Lane Waystone"
   }

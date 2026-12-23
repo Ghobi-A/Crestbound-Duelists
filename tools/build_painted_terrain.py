@@ -15,10 +15,12 @@ regenerated and diffed:
   rugs, plants, wall decor), pre-blurred foreground foliage, and procedural
   candle bokeh; interior floor and horizontally wrapping wall faces.
 
-    python tools/build_painted_terrain.py
+    python tools/build_painted_terrain.py            everything
+    python tools/build_painted_terrain.py --fields   only the maps' fields
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -38,6 +40,8 @@ CHANNELS = (
     ("forest", "#", 5.0),
     ("tall_grass", "g", 4.0),
 )
+# City paving and canals are ruled: only softened enough to carry a kerb.
+PAVED_SIGMA = 2.4
 # Quilted materials: crop box within the PixelLab output, and the average
 # colour the result settles on (the baked-in sunlight is evened out).
 QUILTED = {
@@ -71,8 +75,11 @@ def build_fields(location: dict) -> Image.Image:
     height, width = len(rows), len(rows[0])
     channels = []
     path_symbols = location["painted"]["path_symbols"]
-    for _name, symbols, sigma in CHANNELS:
+    paved = location["painted"]["path_material"] == "paving"
+    for name, symbols, sigma in CHANNELS:
         symbols = symbols or path_symbols
+        if paved and name in ("path", "water"):
+            sigma = PAVED_SIGMA
         mask = np.array([[1.0 if c in symbols else 0.0 for c in row] for row in rows])
         mask = np.kron(mask, np.ones((PX_PER_TILE, PX_PER_TILE)))
         channels.append(np.clip(np.round(_gaussian(mask, sigma) * 255), 0, 255).astype(np.uint8))
@@ -372,7 +379,7 @@ def _blur_stack(values: np.ndarray, sigma: float) -> np.ndarray:
     return np.dstack([_gaussian(values[:, :, c], sigma) for c in range(values.shape[2])])
 
 
-def main() -> None:
+def main(only_fields: bool = False) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     locations = json.loads(LOCATIONS.read_text())["locations"]
     for key in sorted(locations):
@@ -383,6 +390,8 @@ def main() -> None:
                 # The battle stage reuses the location's painted look.
                 staged = {"rows": battle["rows"], "painted": locations[key]["painted"]}
                 build_fields(staged).save(OUT / f"fields_{key}_battle.png", optimize=True)
+    if only_fields:
+        return
     build_noise().save(OUT / "noise.png", optimize=True)
     def save(rgb: np.ndarray, name: str) -> None:
         Image.fromarray(np.clip(np.round(rgb), 0, 255).astype(np.uint8)).save(OUT / f"{name}.png", optimize=True)
@@ -416,4 +425,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--fields", action="store_true", help="only the material fields of the maps")
+    main(parser.parse_args().fields)

@@ -11,11 +11,16 @@ const PASSES := [preload("res://scripts/overworld/painted_shade.gdshader"), prel
 const GRADE := preload("res://scripts/presentation/screen_grade.gdshader")
 const FOUNTAIN := preload("res://scripts/overworld/fountain_shimmer.gdshader")
 # Where the lit parts of authored props sit relative to the prop's tile
-# origin (measured from the source art): the lamp's lantern, the spring's
-# basin (centre and half-size) and its spout column.
-const LANTERN := Vector2(11.8, -5.7)
-const BASIN := Rect2(Vector2(-16.5, -14.0), Vector2(50, 18))
-const SPOUT := Rect2(Vector2(6.5, -39.0), Vector2(3, 24))
+# origin (measured from the source art): each lamp's lantern and its light,
+# and each fountain's basin (corner and size) and spout column.
+const LANTERNS := {
+	"lamp": [Vector2(11.8, -5.7), Color(1.0, 0.78, 0.42), 0.32],
+	"crest_lamp": [Vector2(16.4, -20.6), Color(0.42, 0.74, 1.0), 0.40],
+}
+const BASINS := {
+	"spring": [Rect2(Vector2(-16.5, -14.0), Vector2(50, 18)), Rect2(Vector2(6.5, -39.0), Vector2(3, 24))],
+	"fountain": [Rect2(Vector2(-20.5, -21.0), Vector2(57, 22)), Rect2()],
+}
 const TILE := 16
 var location_id := ""
 var interior := false   # rooms bring their own light
@@ -23,14 +28,21 @@ var cold := false       # the Hollow Court's grade instead of candlelight
 var map_tiles := Vector2.ONE
 var props: Array = []
 ## The hour outdoors, from the story: the survey goes down at dusk, and
-## Greymere wakes to "grey morning light". Other stages are plain day.
+## Greymere wakes to "grey morning light". In Civara evening comes after the
+## classification; the Trial's last bout is fought in low gold sun, the night
+## before the Crossing is lamplight, and its gate opens at dawn. Other stages
+## are plain day.
 const HOURS := {
 	"cordon": {"warm": Color(1.10, 0.96, 0.78), "cool": Color(0.88, 0.84, 0.98), "vignette": 0.16, "sun": 0.62, "halo": 1.35},
 	"incident": {"warm": Color(0.86, 0.70, 0.74), "cool": Color(0.50, 0.54, 0.86), "vignette": 0.30, "sun": 0.10, "halo": 2.6},
 	"aftermath": {"warm": Color(0.93, 0.95, 0.97), "cool": Color(0.78, 0.86, 0.98), "vignette": 0.16, "sun": 0.12, "halo": 0.8},
+	"complete": {"warm": Color(1.02, 0.88, 0.76), "cool": Color(0.72, 0.72, 0.96), "vignette": 0.20, "sun": 0.34, "halo": 1.9},
+	"duel": {"warm": Color(1.16, 0.98, 0.76), "cool": Color(0.90, 0.85, 0.94), "vignette": 0.15, "sun": 0.70, "halo": 1.3},
+	"lodge_night": {"warm": Color(0.74, 0.74, 0.90), "cool": Color(0.46, 0.54, 0.86), "vignette": 0.26, "sun": 0.04, "halo": 2.4},
+	"crossing": {"warm": Color(1.00, 0.92, 0.92), "cool": Color(0.74, 0.82, 1.00), "vignette": 0.18, "sun": 0.16, "halo": 1.6},
 }
 const DAY := {"warm": Color(1.04, 1.01, 0.92), "cool": Color(0.86, 0.95, 1.06), "vignette": 0.12, "sun": 0.48, "halo": 1.0}
-const HOUR_PLACES := ["greymere", "route_01"]
+const HOUR_PLACES := ["greymere", "route_01", "civara_forecourt", "civara_forum", "trial_yard", "crossing_gate", "lower_civara"]
 const HOUR_CHANGE := 2.5   # seconds for the light to turn after a story beat
 var _hour := ""
 var _grade: ShaderMaterial
@@ -96,32 +108,27 @@ func _turn_hour() -> void:
 
 
 func _build_prop_lights() -> void:
-	## Warm halos on lanterns and moving light on the fountain basin.
-	var halo := GradientTexture2D.new()
-	halo.fill = GradientTexture2D.FILL_RADIAL
-	halo.fill_from = Vector2(0.5, 0.5)
-	halo.fill_to = Vector2(1.0, 0.5)
-	halo.width = 64
-	halo.height = 64
-	var ramp := Gradient.new()
-	ramp.set_color(0, Color(1.0, 0.78, 0.42, 0.23))
-	ramp.set_color(1, Color(1.0, 0.6, 0.25, 0.0))
-	ramp.add_point(0.35, Color(1.0, 0.72, 0.36, 0.07))
-	halo.gradient = ramp
+	## Halos on lanterns and moving light on fountain basins.
 	var additive := CanvasItemMaterial.new()
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	for item in props:
+		var asset := str(item.asset)
+		if not WorldCatalog.present(item):
+			continue
 		var origin := Vector2(WorldCatalog.tile(item.tile) * TILE)
-		if str(item.asset) == "lamp":
+		if LANTERNS.has(asset):
+			var lantern: Array = LANTERNS[asset]
 			var sprite := Sprite2D.new()
-			sprite.texture = halo
+			sprite.texture = _halo(lantern[1])
 			sprite.material = additive
-			sprite.position = origin + LANTERN
-			sprite.scale = Vector2.ONE * 0.32
+			sprite.position = origin + lantern[0]
+			sprite.scale = Vector2.ONE * float(lantern[2])
 			sprite.z_index = 32
 			add_child(sprite)
 			_halos.append(sprite)
-		elif str(item.asset) == "spring":
+		elif BASINS.has(asset):
+			var basin: Array = BASINS[asset]
+			var glow := _halo(Color(1.0, 0.78, 0.42))
 			var shimmer := Node2D.new()
 			var shader := ShaderMaterial.new()
 			shader.shader = FOUNTAIN
@@ -130,9 +137,26 @@ func _build_prop_lights() -> void:
 			shimmer.position = origin
 			shimmer.z_index = 32
 			shimmer.draw.connect(func():
-				shimmer.draw_texture_rect(halo, BASIN, false)
-				shimmer.draw_rect(SPOUT, Color(1, 1, 1, 0.12)))
+				shimmer.draw_texture_rect(glow, basin[0], false)
+				if basin[1].has_area():
+					shimmer.draw_rect(basin[1], Color(1, 1, 1, 0.12)))
 			add_child(shimmer)
+
+
+static func _halo(light: Color) -> GradientTexture2D:
+	## A lantern's glow: its own colour near the flame, deeper at the edge.
+	var halo := GradientTexture2D.new()
+	halo.fill = GradientTexture2D.FILL_RADIAL
+	halo.fill_from = Vector2(0.5, 0.5)
+	halo.fill_to = Vector2(1.0, 0.5)
+	halo.width = 64
+	halo.height = 64
+	var ramp := Gradient.new()
+	ramp.set_color(0, Color(light, 0.23))
+	ramp.set_color(1, Color(light.r, light.g * 0.77, light.b * 0.6 if light.r > light.b else light.b, 0.0))
+	ramp.add_point(0.35, Color(light.r, light.g * 0.92, light.b * 0.86 if light.r > light.b else light.b, 0.07))
+	halo.gradient = ramp
+	return halo
 
 
 func _build_grade() -> void:

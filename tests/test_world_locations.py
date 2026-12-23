@@ -128,4 +128,4 @@ def test_every_house_chest_opens_once_and_holds_real_items():
             assert finds[0]["loot"].get("crowns", 0) > 0 or finds[0]["loot"]["items"]
             assert all(key in items and n > 0 for key, n in finds[0]["loot"].get("items", {}).items())
             flags.append(item["collected_flag"])
-    assert len(flags) == 6 and len(set(flags)) == 6
+    assert len(flags) == 7 and len(set(flags)) == 7

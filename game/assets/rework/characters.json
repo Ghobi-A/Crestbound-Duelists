@@ -656,19 +656,6 @@
         82,
         82
       ],
-      "overworld": {
-        "atlas": "res://assets/overworld/figures/assessor.png",
-        "frame_size": [
-          256,
-          224
-        ],
-        "row": 0,
-        "foot_anchor": [
-          144,
-          216
-        ],
-        "body_height": 196
-      },
       "battle_sheet": "res://assets/battle/cast/assessor.png"
     },
     "danfor": {
@@ -776,27 +763,14 @@
         138.8,
         216
       ],
-      "battle_body_height": 195,
+      "battle_body_height": 196,
       "portrait_rect": [
-        106,
+        105,
         18,
         82,
         82
       ],
       "class_id": "sorcerer",
-      "overworld": {
-        "atlas": "res://assets/overworld/figures/hale.png",
-        "frame_size": [
-          256,
-          224
-        ],
-        "row": 0,
-        "foot_anchor": [
-          152,
-          216
-        ],
-        "body_height": 196
-      },
       "battle_sheet": "res://assets/battle/cast/hale.png"
     },
     "joey": {
@@ -812,15 +786,15 @@
         224
       ],
       "foot_anchor": [
-        86.0,
-        218
+        113.7,
+        212
       ],
-      "battle_body_height": 195,
+      "battle_body_height": 173,
       "portrait_rect": [
-        86,
-        19,
-        82,
-        82
+        70,
+        35,
+        73,
+        73
       ],
       "battle_sheet": "res://assets/battle/cast/joey.png"
     },
@@ -839,15 +813,15 @@
         224
       ],
       "foot_anchor": [
-        144.8,
+        133.4,
         216
       ],
-      "battle_body_height": 194,
+      "battle_body_height": 187,
       "portrait_rect": [
-        86,
-        18,
-        82,
-        82
+        80,
+        25,
+        79,
+        79
       ],
       "battle_sheet": "res://assets/battle/cast/kai_unbonded.png"
     },
@@ -1095,6 +1069,81 @@
         "display_height": 30
       },
       "battle_sheet": "res://assets/battle/cast/the_rejected.png"
+    },
+    "garrick": {
+      "display_name": "Marshal Garrick",
+      "aliases": [],
+      "battle_side": "enemy",
+      "atlas": "res://assets/battle/cast/garrick.png",
+      "colour_key": "alpha",
+      "battle_rect": [
+        0,
+        0,
+        256,
+        224
+      ],
+      "foot_anchor": [
+        105.4,
+        216
+      ],
+      "battle_body_height": 192,
+      "portrait_rect": [
+        39,
+        21,
+        81,
+        81
+      ],
+      "battle_sheet": "res://assets/battle/cast/garrick.png"
+    },
+    "marek": {
+      "display_name": "Marek",
+      "aliases": [],
+      "battle_side": "player",
+      "atlas": "res://assets/battle/cast/marek.png",
+      "colour_key": "alpha",
+      "battle_rect": [
+        0,
+        0,
+        256,
+        224
+      ],
+      "foot_anchor": [
+        127.4,
+        215
+      ],
+      "battle_body_height": 200,
+      "portrait_rect": [
+        70,
+        13,
+        84,
+        84
+      ],
+      "battle_sheet": "res://assets/battle/cast/marek.png"
+    },
+    "rin": {
+      "display_name": "Rin",
+      "aliases": [],
+      "battle_side": "enemy",
+      "atlas": "res://assets/battle/cast/rin.png",
+      "colour_key": "alpha",
+      "battle_rect": [
+        0,
+        0,
+        256,
+        224
+      ],
+      "foot_anchor": [
+        104.7,
+        216
+      ],
+      "battle_body_height": 196,
+      "portrait_rect": [
+        42,
+        16,
+        83,
+        83
+      ],
+      "battle_sheet": "res://assets/battle/cast/rin.png"
     }
   },
   "overworld_body_heights": {

@@ -16,12 +16,26 @@ const DESTINATIONS := {
 		"civara": ["civara_hall", 15, 7], "stabilise": ["civara_hall", 15, 7],
 		"assessment": ["civara_hall", 6, 6],
 	},
-	"side_gell_crates": {"pickup": ["gell_shop", 4, 10], "deliver": ["inn", 12, 4]},
+	"main_registration": {
+		"forecourt": ["civara_forecourt", 18, 11], "hall": ["accord_hall", 12, 12], "register": ["accord_hall", 15, 7],
+		"provost": ["accord_hall", 18, 9], "medical": ["accord_hall", 8, 12],
+	},
+	"main_practicals": {
+		"yard": ["trial_yard", 19, 14], "marshal": ["trial_yard", 19, 14], "arena": ["trial_yard", 25, 8],
+		"one": ["trial_yard", 19, 14], "two": ["trial_yard", 19, 14], "rin": ["trial_yard", 14, 13],
+	},
+	"main_first_bell": {
+		"lodge": ["candidates_lodge", 9, 8], "cards": ["candidates_lodge", 9, 8], "sleep": ["candidates_lodge", 15, 5],
+		"gate": ["crossing_gate", 15, 15],
+	},
+	"side_gell_crates": {"pickup": ["gell_shop", 4, 9], "deliver": ["inn", 12, 4]},
 	"side_grey_wolf": {"den": ["route_01", 10, 28]},
 	"side_joey_wager": {"first": ["route_01", 41, 24], "rematch": ["greymere", 15, 20]},
 	"side_ferris_ledger": {"find": ["route_01", 7, 15], "return": ["greymere", 14, 27]},
 	"side_joey_training": {"crates": ["greymere", 28, 11], "blade": ["greymere", 20, 13], "spar": ["greymere", 14, 14]},
 	"side_lena_herbs": {"gather": ["route_01", 27, 7], "deliver": ["lena_house", 6, 10]},
+	"side_wrong_face": {"trace": ["civara_forum", 33, 13], "settle": ["civara_forum", 10, 15]},
+	"side_ten_seconds": {"find": ["lower_civara", 23, 13], "close": ["lower_civara", 23, 13]},
 }
 
 const TERRAIN := {
@@ -42,6 +56,11 @@ static func story_hint() -> Dictionary:
 				return {"text": "Return to Greymere.", "goal": ["greymere", 17, 15]}
 		"cordon":
 			return {"text": "Find Danfor at the north arch.", "goal": ["greymere", 17, 9]}
+		"complete":
+			return {"text": "Ask Almyra where you're sleeping, in the Classification Hall.", "goal": ["civara_hall", 12, 8]}
+		"crossing":
+			if GameState.has_flag("chapter_two_opening_complete"):
+				return {"text": "To be continued: the Crossing."}
 	return {}
 
 
@@ -70,8 +89,6 @@ static func objective(quest: Dictionary) -> Dictionary:
 		return story_hint()
 	for step: Dictionary in quest.get("steps", []):
 		if not GameState.has_flag(str(step.flag)):
-			if quest.get("id") == "side_gell_crates" and not GameState.has_flag("crates_picked"):
-				return {"id": "pickup", "text": "Lift the crate in Gell’s shop, bottom left."}
 			return step
 	return {}
 
@@ -82,6 +99,10 @@ static func destination(quest: Dictionary) -> Array:
 		return step.get("goal", [])
 	if step.get("id") == "almyra" and not GameState.has_flag("court_gallery_husk_won"):
 		return ["court_gallery", 25, 5]   # she is pinned here; the Husk's tile is empty until she is free
+	if step.get("id") == "spar" and quest.get("id") == "side_joey_training" \
+			and GameState.stage_index(GameState.story_stage) >= GameState.stage_index("festival"):
+		# He has left Greymere; nobody knows where until the gate of the Crossing.
+		return ["crossing_gate", 21, 15] if GameState.has_flag("chapter_two_opening_complete") else []
 	return DESTINATIONS.get(str(quest.get("id", "")), {}).get(str(step.get("id", "")), [])
 
 

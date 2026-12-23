@@ -236,8 +236,7 @@ func _finish(success: bool) -> void:
 
 func result_text() -> String:
 	if kind == "herd":
-		return "All five penned. The string latch holds." if won \
-			else "Out of time. The goats look smug."
+		return str(game.win_text if won else game.lose_text)
 	var cleared := round_index
 	if cleared >= game.rounds.size():
 		return "Three on the gold line!"

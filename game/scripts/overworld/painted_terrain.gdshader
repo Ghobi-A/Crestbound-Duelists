@@ -18,6 +18,7 @@ uniform float edge_warp = 0.16;         // field units of noise added at edges
 uniform float detail = 1.0;             // 0 on the Low preset: no water animation
 uniform float time_scale = 1.0;
 uniform float mossy = 0.0;              // 1 for cobbles: moss creeps in from the grass
+uniform float formal = 0.0;             // 1 for city paving: ruled edges and a kerb
 uniform vec3 forest_tint : source_color = vec3(0.10, 0.17, 0.09);
 
 varying vec2 tile_pos;
@@ -45,11 +46,11 @@ void fragment() {
 	vec3 n_broad = texture(noise_tex, tile_pos / 23.0).rgb;
 	// The path meanders: its field is read through a broad domain warp of
 	// up to ~0.6 tile, so long straight edges bow and corners sweep.
-	vec2 meander = (texture(noise_tex, tile_pos / 41.0).gb - 0.5) * 1.2;
+	vec2 meander = (texture(noise_tex, tile_pos / 41.0).gb - 0.5) * 1.2 * (1.0 - formal);
 	f.r = texture(fields, (tile_pos + meander) / map_tiles).r;
 	// Shorelines wander too: a finer domain warp (up to ~0.35 tile) so pond
 	// and creek edges never follow the tile grid in straight lines.
-	vec2 shore = (texture(noise_tex, tile_pos / 9.0 + vec2(0.31, 0.77)).rg - 0.5) * 0.7;
+	vec2 shore = (texture(noise_tex, tile_pos / 9.0 + vec2(0.31, 0.77)).rg - 0.5) * 0.7 * (1.0 - formal);
 	f.g = texture(fields, (tile_pos + shore) / map_tiles).g;
 	vec3 n_fine = texture(noise_tex, tile_pos / 3.1).rgb;
 	float warp = (n_fine.g - 0.5) * edge_warp * 2.0 + (n_broad.b - 0.5) * edge_warp;
@@ -73,8 +74,11 @@ void fragment() {
 	ground = mix(ground, tall_col, tall);
 
 	// Path (dirt or cobbles) with a darker verge where it meets grass.
-	float path = edge(f.r, 0.5, warp, 0.035);
-	float verge = edge(f.r, 0.42, warp, 0.05) * (1.0 - path);
+	float path_warp = warp * (1.0 - formal * 0.92);
+	// Along a canal the kerb runs right out to the quay, with no grass between.
+	float street_end = 0.15 * formal * smoothstep(0.12, 0.24, f.g);
+	float path = edge(f.r, 0.5 - street_end, path_warp, 0.035);
+	float verge = edge(f.r, 0.42 - street_end, path_warp, 0.05) * (1.0 - path);
 	vec2 path_uv = tile_pos / path_tiles;
 	vec3 dirt = texture(path_tex, path_uv).rgb;
 	// Moss keeps to the stones beside the grass.
@@ -84,6 +88,14 @@ void fragment() {
 	// Wide paving wears unevenly: walked pale in places, damp in others.
 	dirt *= mix(0.86, 1.12, smoothstep(0.25, 0.75, texture(noise_tex, tile_pos / 29.0 + vec2(0.41, 0.09)).r));
 	ground = mix(ground, ground * vec3(0.66, 0.62, 0.48), verge * 0.7);
+	// A city street ends in a kerb of long pale stones, not in grass.
+	float kerb = formal * path * (1.0 - smoothstep(0.76, 0.80, f.r));
+	vec2 slope = vec2(dFdx(f.r), dFdy(f.r));
+	float run = abs(slope.x) > abs(slope.y) ? tile_pos.y : tile_pos.x;
+	float joint = step(0.93, fract(run * 0.95));
+	vec3 kerbstone = vec3(0.66, 0.61, 0.53) * mix(0.90, 1.08, texture(noise_tex, vec2(floor(run * 0.95) * 0.173, 0.31)).r);
+	kerbstone *= 1.0 - 0.45 * joint - 0.35 * smoothstep(0.70, 0.78, f.r);
+	dirt = mix(dirt, kerbstone, kerb);
 	ground = mix(ground, dirt, path);
 
 	// Forest floor sinks into shade under the canopy.
@@ -94,8 +106,9 @@ void fragment() {
 
 	// Water sits inside its tiles (higher threshold), with a wet bank, a
 	// depth gradient, drifting ripples and a thin shimmering foam line.
-	float water = edge(f.g, 0.62, warp * 0.7, 0.02);
-	float bank = edge(f.g, 0.44, warp * 0.7, 0.08) * (1.0 - water);
+	float shore_warp = warp * 0.7 * (1.0 - formal);
+	float water = edge(f.g, 0.62, shore_warp, 0.02);
+	float bank = edge(f.g, 0.44, shore_warp, 0.08) * (1.0 - water) * (1.0 - formal);
 	ground = mix(ground, ground * vec3(0.55, 0.5, 0.42), bank * 0.6);
 	float t = TIME * time_scale * detail;
 	vec2 drift = vec2(t * 0.045, t * 0.02);
@@ -109,8 +122,20 @@ void fragment() {
 	surface += vec3(0.30, 0.38, 0.42) * smoothstep(0.55, 0.85, texture(noise_tex, tile_pos / 9.0 + vec2(t * 0.01, 0.0)).r) * 0.35;
 	float glint = smoothstep(0.78, 0.92, texture(noise_tex, tile_pos / 1.7 + vec2(t * 0.06, -t * 0.03)).b);
 	surface += vec3(0.85, 0.92, 1.0) * glint * 0.25 * detail * (1.0 - depth * 0.5);
-	float foam = (1.0 - smoothstep(0.0, 0.05, abs(f.g + warp * 0.7 - 0.64))) * (0.55 + 0.45 * sin(t * 1.7 + n_fine.r * 12.0));
+	float foam = (1.0 - smoothstep(0.0, 0.05, abs(f.g + shore_warp - 0.64))) * (0.55 + 0.45 * sin(t * 1.7 + n_fine.r * 12.0));
 	surface = mix(surface, vec3(0.86, 0.93, 0.95), foam * 0.35);
+	// A city canal lies below the street: under a north bank the quay wall
+	// shows, in courses of squared stone, and throws its shade on the water.
+	float street = texture(fields, (tile_pos - vec2(0.0, 0.78)) / map_tiles).g;
+	float shade = texture(fields, (tile_pos - vec2(0.0, 1.35)) / map_tiles).g;
+	float quay = formal * step(street, 0.52);
+	surface *= mix(1.0, 0.62, formal * (1.0 - smoothstep(0.45, 0.62, shade)));
+	float course = tile_pos.y * 3.2;
+	float joints = step(0.86, fract(course)) + step(0.93, fract(tile_pos.x * 0.85 + 0.5 * mod(floor(course), 2.0)));
+	vec3 wall = vec3(0.42, 0.38, 0.34) * mix(0.82, 1.12, texture(noise_tex, vec2(floor(tile_pos.x * 0.85 + 0.5 * mod(floor(course), 2.0)) * 0.217, floor(course) * 0.131)).r);
+	wall *= 1.0 - 0.38 * min(joints, 1.0);
+	wall = mix(wall, wall * vec3(0.55, 0.70, 0.60), smoothstep(0.30, 0.52, street));
+	surface = mix(surface, wall, quay);
 	ground = mix(ground, surface, water);
 
 	COLOR = vec4(ground, 1.0);

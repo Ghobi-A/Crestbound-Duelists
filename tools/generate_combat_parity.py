@@ -155,9 +155,10 @@ def scenario_specs():
         specs.append({"id": f"greymaw_{seed}", "seed": 1300 + seed, "players": [c("kai_unbonded", **extra)],
                       "enemies": [c("greymaw")], "inventory": {"potion": 2, "hi_potion": 1, "clearwater": 1},
                       "policy": "setup" if seed == 1 else "tactical"})
-    specs.append({"id": "fang_vs_brace", "seed": 1310,
+    specs.append({"id": "fang_vs_brace", "seed": 1411,
                   "players": [c("kai_unbonded", equipment="greymaw_fang", move_ids=["kai_strike", "wild_swing"])],
-                  "enemies": [c("danfor")]})
+                  # His own HP scale, so tuning the story's spar never ends this before he Braces.
+                  "enemies": [c("danfor", stat_scale={"hp": 0.85})]})
     specs.append({"id": "dispel_buffs", "seed": 1311,
                   "players": [_duelist("Kai", "sorcerer", move_ids=["null_burst", "shadow_lash"])],
                   "enemies": [_duelist("Showboat", "warrior", crest=False, move_ids=["rallying_roar"], ai_profile="legacy")]})
@@ -208,6 +209,18 @@ def scenario_specs():
         specs.append({"id": f"the_rejected_{seed}", "seed": 1700 + seed, "players": [kai],
                       "enemies": [c("the_rejected")], "player_passives": ["defy_rejection"],
                       "inventory": {"potion": 3, "hi_potion": 1, "clearwater": 1}})
+    # The Trial: foes that hunt the casualty and foes that leave him alone, a duel
+    # that changes hands, and falling in the very round a survival fight ends.
+    specs.append({"id": "trial_garrick", "seed": 1800, "level": 5, "players": [_duelist("Kai", "warrior", level=5)],
+                  "enemies": [c("garrick")], "objective": "survive_assault", "objective_params": {"turns_required": 6}})
+    specs.append({"id": "trial_road", "seed": 1801, "level": 6, "players": [_duelist("Kai", "guardian", level=6), c("marek", level=6)],
+                  "enemies": [c("sealed_husk"), c("sealed_wisp"), c("sealed_wisp", name="Sealed Wisp II")],
+                  "objective": "survive_assault", "objective_params": {"turns_required": 5}, "inventory": {"potion": 1}})
+    for seed, class_id in enumerate(["mage", "guardian"]):
+        specs.append({"id": f"trial_rin_{class_id}", "seed": 1810 + seed, "level": 6,
+                      "players": [_duelist("Kai", class_id, level=6)], "enemies": [c("rin")]})
+    specs.append({"id": "survive_last_round_fall", "seed": 1820, "level": 5, "players": [_duelist("Kai", "mage", level=5)],
+                  "enemies": [c("garrick")], "objective": "survive_assault", "objective_params": {"turns_required": 6}, "policy": "greedy"})
     import loaders as _l
     court = _l.load_encounters()["hollow_court_battle"]
     for seed in range(2):

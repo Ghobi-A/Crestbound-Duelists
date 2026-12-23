@@ -42,7 +42,8 @@ def _townsfolk_keys() -> list[str]:
 TOWNSFOLK_KEYS = _townsfolk_keys()
 
 
-STAGES = ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete"]
+STAGES = ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete",
+          "festival", "registration", "candidates", "practicals", "duel", "lodge_night", "crossing"]
 
 
 def _window(npc: dict) -> tuple[set, set, int, int]:

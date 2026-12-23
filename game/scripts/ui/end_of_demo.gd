@@ -1,13 +1,20 @@
 extends Control
 class_name EndOfDemoScreen
-## End of Chapter One: the credits roll, then the end-of-demo card with
-## Continue (back to Civara, save intact), Quick Battle and Title.
-## Confirm or Back during the roll jumps straight to the card.
+## Where the story pauses. After Chapter One the credits roll, then a card
+## offers Chapter Two (Civara, save intact), Quick Battle and Title; Confirm or
+## Back during the roll jumps straight to the card. After the opening of Chapter
+## Two, the end of what is built so far, the card comes at once.
 
 const BOOT_SCENE := "res://scenes/boot/boot.tscn"
 const PARTY_SETUP_SCENE := "res://scenes/ui/party_setup.tscn"
 const QUICK_BATTLE_CLASS := "warrior"
 const ROLL_SPEED := 14.0  # logical px per second
+## The story save stands where the story stopped, so the first option of either
+## card simply loads it.
+const CARDS := {
+	"chapter_one": {"title": "END OF CHAPTER ONE", "line": "The hard part starts tomorrow.", "options": ["Chapter Two", "Quick Battle", "Title"]},
+	"opening": {"title": "TO BE CONTINUED", "line": "The Crossing opens at first bell.", "options": ["Continue", "Quick Battle", "Title"]},
+}
 const CREDITS := [
 	["title", "CRESTBOUND DUELISTS"],
 	["sub", "Chapter One: The Crest at Greymere"],
@@ -40,7 +47,8 @@ static var credits_only := false
 var _roll := 0.0
 var _card := false
 var _index := 0
-var _options: Array[String] = ["Continue", "Quick Battle", "Title"]
+var _text: Dictionary = CARDS.chapter_one
+var _options: Array = _text.options
 var _hints: HintBar
 
 
@@ -49,8 +57,13 @@ func _ready() -> void:
 	_hints = HintBar.create(self, Rect2(0, 166, 320, 12), [["interact", "Skip"]])
 	AudioRouter.play_music("main_theme" if credits_only else "chapter_ending")
 	AudioRouter.stop_ambience()
-	if not credits_only:
-		SaveManager.save_game()
+	if credits_only:
+		return
+	SaveManager.save_game()
+	if GameState.has_flag("chapter_two_opening_complete"):
+		_text = CARDS.opening
+		_options = _text.options
+		_show_card()
 
 
 func _process(delta: float) -> void:
@@ -88,8 +101,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("interact"):
 		AudioRouter.play_sfx("ui", "confirm")
 		match _options[_index]:
-			"Continue":
-				# The story save stands in the Classification Hall.
+			"Chapter Two", "Continue":
 				if SaveManager.load_game():
 					SceneTransition.change_scene(GameState.current_scene)
 				else:
@@ -119,11 +131,11 @@ func _draw() -> void:
 					UiStyle.draw_text(self, Vector2(0, y), text, 7, UiStyle.TEXT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
 			y += 12.0
 		return
-	UiStyle.draw_text(self, Vector2(0, 52), "END OF DEMO", 14, UiStyle.GOLD_BRIGHT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.DISPLAY, 2.0)
-	UiStyle.draw_text(self, Vector2(0, 68), "Kai's story continues in Civara.", 7, UiStyle.TEXT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
+	UiStyle.draw_text(self, Vector2(0, 52), str(_text.title), 14, UiStyle.GOLD_BRIGHT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.DISPLAY, 2.0)
+	UiStyle.draw_text(self, Vector2(0, 68), str(_text.line), 7, UiStyle.TEXT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
 	for i in _options.size():
 		var band := Rect2(110, 92 + i * 14, 100, 11)
 		if i == _index:
 			UiStyle.draw_selection_band(self, band)
-		UiStyle.draw_text(self, Vector2(0, band.position.y + 8.5), _options[i], 7,
+		UiStyle.draw_text(self, Vector2(0, band.position.y + 8.5), str(_options[i]), 7,
 			UiStyle.GOLD_BRIGHT if i == _index else UiStyle.TEXT, 320, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)

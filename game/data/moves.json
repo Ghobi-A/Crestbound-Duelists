@@ -745,18 +745,25 @@
   },
   "danfor_shield_rush": {
     "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
     "ai_tags": [
       "damage"
     ],
     "animation_key": "charge",
     "area_shape": "single",
+    "call": "Heavy one coming. Guard up!",
     "class_id": "enemy",
     "cooldown_turns": 1,
     "id": "danfor_shield_rush",
     "is_buff_move": false,
     "move_type": "physical",
     "name": "Shield Rush",
-    "power": 18,
+    "power": 42,
     "property": "impact",
     "range": 1,
     "resource_cost": 0,
@@ -1179,6 +1186,107 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "wild_shimmer"
+  },
+  "garrick_measure": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 0,
+    "id": "garrick_measure",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Measured Tap",
+    "power": 14,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "basic",
+    "status_effects": [],
+    "tags": [
+      "reliable",
+      "practical"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "shield_impact"
+  },
+  "garrick_turn_aside": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "garrick_turn_aside",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Turned Aside",
+    "power": 11,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "debuff",
+      "practical"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [
+      {
+        "amount": -6,
+        "stat": "def"
+      }
+    ],
+    "terrain_effects": [],
+    "vfx_key": "shield_impact"
+  },
+  "garrick_weight": {
+    "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "call": "High, and slow. Guard.",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "garrick_weight",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "The Weight of It",
+    "power": 40,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "practical"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "armor_shatter"
   },
   "greymaw_feint": {
     "accuracy": 1.0,
@@ -2593,6 +2701,176 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "voidfire_pillar"
+  },
+  "rin_change_hands": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "buff"
+    ],
+    "animation_key": "buff",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rin_change_hands",
+    "is_buff_move": true,
+    "move_type": "physical",
+    "name": "Change of Hands",
+    "power": 0,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [
+      {
+        "amount": 8,
+        "stat": "atk"
+      },
+      {
+        "amount": 8,
+        "stat": "mag"
+      },
+      {
+        "amount": 8,
+        "stat": "spd"
+      }
+    ],
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "buff"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
+  },
+  "rin_last_courtesy": {
+    "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "call": "This one is going to sting.",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rin_last_courtesy",
+    "is_buff_move": false,
+    "move_type": "adaptive",
+    "name": "Last Courtesy",
+    "power": 56,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
+  },
+  "rin_open_guard": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 0,
+    "id": "rin_open_guard",
+    "is_buff_move": false,
+    "move_type": "adaptive",
+    "name": "Open Guard",
+    "power": 13,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "basic",
+    "speed": 10,
+    "status_effects": [],
+    "tags": [
+      "reliable"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
+  },
+  "rin_riposte": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rin_riposte",
+    "is_buff_move": false,
+    "move_type": "adaptive",
+    "name": "Riposte",
+    "power": 30,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 2,
+        "status": "bleed",
+        "target": "enemy",
+        "value": 4
+      }
+    ],
+    "tags": [
+      "bleed"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
+  },
+  "rin_true_edge": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 0,
+    "id": "rin_true_edge",
+    "is_buff_move": false,
+    "move_type": "adaptive",
+    "name": "True Edge",
+    "power": 36,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "basic",
+    "speed": 10,
+    "status_effects": [],
+    "tags": [
+      "reliable"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
   },
   "seawall_crash": {
     "accuracy": 0.95,

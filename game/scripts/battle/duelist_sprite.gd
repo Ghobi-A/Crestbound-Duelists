@@ -468,6 +468,9 @@ func _process(delta: float) -> void:
 			if _state == "defeat":
 				_holding = true  # stay collapsed
 				animation_finished.emit("defeat")
+			elif _state == "victory":
+				_holding = true  # the fight is over; nobody goes back on guard
+				animation_finished.emit("victory")
 			elif _state == "brace" and unit != null and unit.is_braced():
 				_holding = true  # hold the raised guard for as long as Brace lasts
 				animation_finished.emit("brace")

@@ -360,7 +360,7 @@
         "sprite_key": "riven_anchor",
         "stat_scale": {
           "hp": 0.6,
-          "mag": 0.7,
+          "mag": 0.6,
           "spd": 0.6
         },
         "tags": [
@@ -396,7 +396,7 @@
         "sprite_key": "riven_wisp",
         "stat_scale": {
           "hp": 0.35,
-          "mag": 0.55
+          "mag": 0.35
         }
       }
     ],
@@ -512,7 +512,7 @@
         "sprite_key": "riven_husk",
         "stat_scale": {
           "atk": 0.95,
-          "hp": 0.95
+          "hp": 0.6
         }
       },
       {
@@ -543,7 +543,7 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.8,
+          "hp": 0.55,
           "mag": 0.8
         }
       }
@@ -1219,7 +1219,7 @@
         "position": "front",
         "sprite_key": "danfor",
         "stat_scale": {
-          "hp": 0.85
+          "hp": 0.7
         }
       }
     ],
@@ -1395,6 +1395,231 @@
     "rewards": {
       "crowns": 10,
       "xp": 15
+    },
+    "victory_dialogue": ""
+  },
+  "lower_civara_seep": {
+    "battlefield_effect": {},
+    "defeat_dialogue": "",
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [
+            "edge"
+          ],
+          "resist_elements": [
+            "dark"
+          ],
+          "weak": [
+            "impact"
+          ],
+          "weak_elements": [
+            "thunder"
+          ]
+        },
+        "ai_profile": "defensive",
+        "build": "seep_heart",
+        "class_id": "mage",
+        "move_ids": [
+          "anchor_pulse",
+          "anchor_seal"
+        ],
+        "name": "The Seep",
+        "position": "back",
+        "sprite_key": "riven_anchor",
+        "stat_scale": {
+          "hp": 0.9,
+          "mag": 0.85,
+          "spd": 0.6
+        },
+        "tags": [
+          "target"
+        ]
+      },
+      {
+        "affinity": {
+          "resist": [
+            "arcane"
+          ],
+          "resist_elements": [
+            "ice",
+            "dark"
+          ],
+          "weak": [
+            "edge"
+          ],
+          "weak_elements": [
+            "light",
+            "fire"
+          ]
+        },
+        "ai_profile": "disruptive",
+        "build": "riven_wisp",
+        "class_id": "sorcerer",
+        "move_ids": [
+          "wisp_flicker",
+          "wisp_chill"
+        ],
+        "name": "Riven Wisp",
+        "position": "front",
+        "sprite_key": "riven_wisp",
+        "stat_scale": {
+          "hp": 0.55,
+          "mag": 0.9
+        }
+      }
+    ],
+    "enemy_slots": 2,
+    "id": "lower_civara_seep",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "lower_civara",
+    "music": "court_battle",
+    "name": "The Laundry Steps",
+    "objective": "defeat_target",
+    "player_party": [
+      "kai",
+      "liora"
+    ],
+    "player_slots": 2,
+    "pre_battle_positioning": false,
+    "retry": true,
+    "rewards": {
+      "crowns": 25,
+      "flags": [
+        "seep_closed"
+      ],
+      "recover": true,
+      "xp": 25
+    },
+    "victory_dialogue": ""
+  },
+  "lower_civara_seep_open": {
+    "battlefield_effect": {},
+    "defeat_dialogue": "",
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [
+            "edge"
+          ],
+          "resist_elements": [
+            "dark"
+          ],
+          "weak": [
+            "impact"
+          ],
+          "weak_elements": [
+            "thunder"
+          ]
+        },
+        "ai_profile": "defensive",
+        "build": "seep_heart",
+        "class_id": "mage",
+        "move_ids": [
+          "anchor_pulse",
+          "anchor_seal"
+        ],
+        "name": "The Seep",
+        "position": "back",
+        "sprite_key": "riven_anchor",
+        "stat_scale": {
+          "hp": 0.9,
+          "mag": 0.85,
+          "spd": 0.6
+        },
+        "tags": [
+          "target"
+        ]
+      },
+      {
+        "affinity": {
+          "resist": [
+            "arcane"
+          ],
+          "resist_elements": [
+            "ice",
+            "dark"
+          ],
+          "weak": [
+            "edge"
+          ],
+          "weak_elements": [
+            "light",
+            "fire"
+          ]
+        },
+        "ai_profile": "disruptive",
+        "build": "riven_wisp",
+        "class_id": "sorcerer",
+        "move_ids": [
+          "wisp_flicker",
+          "wisp_chill"
+        ],
+        "name": "Riven Wisp",
+        "position": "front",
+        "sprite_key": "riven_wisp",
+        "stat_scale": {
+          "hp": 0.55,
+          "mag": 0.9
+        }
+      },
+      {
+        "affinity": {
+          "resist": [
+            "arcane"
+          ],
+          "resist_elements": [
+            "ice",
+            "dark"
+          ],
+          "weak": [
+            "edge"
+          ],
+          "weak_elements": [
+            "light",
+            "fire"
+          ]
+        },
+        "ai_profile": "disruptive",
+        "build": "riven_wisp",
+        "class_id": "sorcerer",
+        "move_ids": [
+          "wisp_flicker",
+          "wisp_chill"
+        ],
+        "name": "Riven Wisp",
+        "position": "back",
+        "sprite_key": "riven_wisp",
+        "stat_scale": {
+          "hp": 0.55,
+          "mag": 0.9
+        }
+      }
+    ],
+    "enemy_slots": 3,
+    "id": "lower_civara_seep_open",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "lower_civara",
+    "music": "court_battle",
+    "name": "The Laundry Steps",
+    "objective": "defeat_target",
+    "player_party": [
+      "kai",
+      "liora"
+    ],
+    "player_slots": 2,
+    "pre_battle_positioning": false,
+    "retry": true,
+    "rewards": {
+      "crowns": 25,
+      "flags": [
+        "seep_closed",
+        "seep_watched"
+      ],
+      "recover": true,
+      "xp": 30
     },
     "victory_dialogue": ""
   },
@@ -1806,6 +2031,1310 @@
       "xp": 120
     },
     "silent_result": true,
+    "victory_dialogue": ""
+  },
+  "trial_duel_rin_assassin": {
+    "assessment": {
+      "commendation": {
+        "flag": "rin_impressed",
+        "good_marks": 3,
+        "line": "I have watched that boy fight for a week. That was his real hand."
+      },
+      "examiner": "Marshal Garrick",
+      "id": "trial_duel_rin",
+      "marks": [
+        {
+          "fair": 5,
+          "good": 7,
+          "id": "endurance",
+          "label": "Endurance",
+          "lines": {
+            "fair": "Longer than most.",
+            "good": "Still standing when it stopped being polite.",
+            "poor": "Short."
+          },
+          "measure": "rounds"
+        },
+        {
+          "fair": 0.5,
+          "good": 1,
+          "id": "control",
+          "label": "Control",
+          "lines": {
+            "fair": "Believed him once.",
+            "good": "He warned you. You listened.",
+            "poor": "He told you it would sting."
+          },
+          "measure": "calls_braced"
+        },
+        {
+          "fair": 2,
+          "good": 2,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Made him change hands.",
+            "good": "Made him change hands.",
+            "poor": "He never had to change hands."
+          },
+          "measure": "phase"
+        },
+        {
+          "fair": 1,
+          "good": 1,
+          "id": "bout",
+          "label": "The bout",
+          "lines": {
+            "fair": "Yours.",
+            "good": "Yours. Nobody in the yard expected that.",
+            "poor": "His."
+          },
+          "measure": "won"
+        }
+      ],
+      "remark": "He is better than you. You noticed. Most of them do not.",
+      "title": "TRAINING ASSESSMENT, FIRST BOUT"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "rin_bout_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": []
+        },
+        "build": "rin",
+        "class_id": "assassin",
+        "name": "Rin",
+        "phases": [
+          {
+            "ai_profile": "boss",
+            "move_ids": [
+              "rin_open_guard",
+              "cripple"
+            ],
+            "name": "The Wrong Hand",
+            "rotation": [
+              {
+                "move": "rin_open_guard"
+              },
+              {
+                "move": "cripple"
+              },
+              {
+                "move": "rin_open_guard"
+              }
+            ]
+          },
+          {
+            "ai_profile": "boss",
+            "banner": "RIN CHANGES HANDS",
+            "entry_move": "rin_change_hands",
+            "move_ids": [
+              "rin_true_edge",
+              "rin_riposte",
+              "rin_last_courtesy",
+              "rin_change_hands"
+            ],
+            "name": "The Right One",
+            "rotation": [
+              {
+                "move": "rin_true_edge"
+              },
+              {
+                "move": "rin_last_courtesy"
+              },
+              {
+                "move": "rin_riposte"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.7,
+              "type": "hp_below"
+            }
+          }
+        ],
+        "position": "front",
+        "sprite_key": "rin",
+        "stat_scale": {
+          "atk": 1.5,
+          "hp": 1.88,
+          "mag": 3.75
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "trial_duel_rin_assassin",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "trial_yard",
+    "music": "battle",
+    "name": "Rin",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "rin_bout_done",
+        "rin_bout_taken"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 40
+    },
+    "victory_dialogue": ""
+  },
+  "trial_duel_rin_guardian": {
+    "assessment": {
+      "commendation": {
+        "flag": "rin_impressed",
+        "good_marks": 3,
+        "line": "I have watched that boy fight for a week. That was his real hand."
+      },
+      "examiner": "Marshal Garrick",
+      "id": "trial_duel_rin",
+      "marks": [
+        {
+          "fair": 5,
+          "good": 7,
+          "id": "endurance",
+          "label": "Endurance",
+          "lines": {
+            "fair": "Longer than most.",
+            "good": "Still standing when it stopped being polite.",
+            "poor": "Short."
+          },
+          "measure": "rounds"
+        },
+        {
+          "fair": 0.5,
+          "good": 1,
+          "id": "control",
+          "label": "Control",
+          "lines": {
+            "fair": "Believed him once.",
+            "good": "He warned you. You listened.",
+            "poor": "He told you it would sting."
+          },
+          "measure": "calls_braced"
+        },
+        {
+          "fair": 2,
+          "good": 2,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Made him change hands.",
+            "good": "Made him change hands.",
+            "poor": "He never had to change hands."
+          },
+          "measure": "phase"
+        },
+        {
+          "fair": 1,
+          "good": 1,
+          "id": "bout",
+          "label": "The bout",
+          "lines": {
+            "fair": "Yours.",
+            "good": "Yours. Nobody in the yard expected that.",
+            "poor": "His."
+          },
+          "measure": "won"
+        }
+      ],
+      "remark": "He is better than you. You noticed. Most of them do not.",
+      "title": "TRAINING ASSESSMENT, FIRST BOUT"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "rin_bout_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": []
+        },
+        "build": "rin",
+        "class_id": "assassin",
+        "name": "Rin",
+        "phases": [
+          {
+            "ai_profile": "boss",
+            "move_ids": [
+              "rin_open_guard",
+              "cripple"
+            ],
+            "name": "The Wrong Hand",
+            "rotation": [
+              {
+                "move": "rin_open_guard"
+              },
+              {
+                "move": "cripple"
+              },
+              {
+                "move": "rin_open_guard"
+              }
+            ]
+          },
+          {
+            "ai_profile": "boss",
+            "banner": "RIN CHANGES HANDS",
+            "entry_move": "rin_change_hands",
+            "move_ids": [
+              "rin_true_edge",
+              "rin_riposte",
+              "rin_last_courtesy",
+              "rin_change_hands"
+            ],
+            "name": "The Right One",
+            "rotation": [
+              {
+                "move": "rin_true_edge"
+              },
+              {
+                "move": "rin_last_courtesy"
+              },
+              {
+                "move": "rin_riposte"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.7,
+              "type": "hp_below"
+            }
+          }
+        ],
+        "position": "front",
+        "sprite_key": "rin",
+        "stat_scale": {
+          "atk": 1.15,
+          "hp": 1.1,
+          "mag": 2.88
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "trial_duel_rin_guardian",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "trial_yard",
+    "music": "battle",
+    "name": "Rin",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "rin_bout_done",
+        "rin_bout_taken"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 40
+    },
+    "victory_dialogue": ""
+  },
+  "trial_duel_rin_mage": {
+    "assessment": {
+      "commendation": {
+        "flag": "rin_impressed",
+        "good_marks": 3,
+        "line": "I have watched that boy fight for a week. That was his real hand."
+      },
+      "examiner": "Marshal Garrick",
+      "id": "trial_duel_rin",
+      "marks": [
+        {
+          "fair": 5,
+          "good": 7,
+          "id": "endurance",
+          "label": "Endurance",
+          "lines": {
+            "fair": "Longer than most.",
+            "good": "Still standing when it stopped being polite.",
+            "poor": "Short."
+          },
+          "measure": "rounds"
+        },
+        {
+          "fair": 0.5,
+          "good": 1,
+          "id": "control",
+          "label": "Control",
+          "lines": {
+            "fair": "Believed him once.",
+            "good": "He warned you. You listened.",
+            "poor": "He told you it would sting."
+          },
+          "measure": "calls_braced"
+        },
+        {
+          "fair": 2,
+          "good": 2,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Made him change hands.",
+            "good": "Made him change hands.",
+            "poor": "He never had to change hands."
+          },
+          "measure": "phase"
+        },
+        {
+          "fair": 1,
+          "good": 1,
+          "id": "bout",
+          "label": "The bout",
+          "lines": {
+            "fair": "Yours.",
+            "good": "Yours. Nobody in the yard expected that.",
+            "poor": "His."
+          },
+          "measure": "won"
+        }
+      ],
+      "remark": "He is better than you. You noticed. Most of them do not.",
+      "title": "TRAINING ASSESSMENT, FIRST BOUT"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "rin_bout_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": []
+        },
+        "build": "rin",
+        "class_id": "assassin",
+        "name": "Rin",
+        "phases": [
+          {
+            "ai_profile": "boss",
+            "move_ids": [
+              "rin_open_guard",
+              "cripple"
+            ],
+            "name": "The Wrong Hand",
+            "rotation": [
+              {
+                "move": "rin_open_guard"
+              },
+              {
+                "move": "cripple"
+              },
+              {
+                "move": "rin_open_guard"
+              }
+            ]
+          },
+          {
+            "ai_profile": "boss",
+            "banner": "RIN CHANGES HANDS",
+            "entry_move": "rin_change_hands",
+            "move_ids": [
+              "rin_true_edge",
+              "rin_riposte",
+              "rin_last_courtesy",
+              "rin_change_hands"
+            ],
+            "name": "The Right One",
+            "rotation": [
+              {
+                "move": "rin_true_edge"
+              },
+              {
+                "move": "rin_last_courtesy"
+              },
+              {
+                "move": "rin_riposte"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.7,
+              "type": "hp_below"
+            }
+          }
+        ],
+        "position": "front",
+        "sprite_key": "rin",
+        "stat_scale": {
+          "atk": 1.0,
+          "hp": 1.22,
+          "mag": 2.5
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "trial_duel_rin_mage",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "trial_yard",
+    "music": "battle",
+    "name": "Rin",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "rin_bout_done",
+        "rin_bout_taken"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 40
+    },
+    "victory_dialogue": ""
+  },
+  "trial_duel_rin_neutral": {
+    "assessment": {
+      "commendation": {
+        "flag": "rin_impressed",
+        "good_marks": 3,
+        "line": "I have watched that boy fight for a week. That was his real hand."
+      },
+      "examiner": "Marshal Garrick",
+      "id": "trial_duel_rin",
+      "marks": [
+        {
+          "fair": 5,
+          "good": 7,
+          "id": "endurance",
+          "label": "Endurance",
+          "lines": {
+            "fair": "Longer than most.",
+            "good": "Still standing when it stopped being polite.",
+            "poor": "Short."
+          },
+          "measure": "rounds"
+        },
+        {
+          "fair": 0.5,
+          "good": 1,
+          "id": "control",
+          "label": "Control",
+          "lines": {
+            "fair": "Believed him once.",
+            "good": "He warned you. You listened.",
+            "poor": "He told you it would sting."
+          },
+          "measure": "calls_braced"
+        },
+        {
+          "fair": 2,
+          "good": 2,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Made him change hands.",
+            "good": "Made him change hands.",
+            "poor": "He never had to change hands."
+          },
+          "measure": "phase"
+        },
+        {
+          "fair": 1,
+          "good": 1,
+          "id": "bout",
+          "label": "The bout",
+          "lines": {
+            "fair": "Yours.",
+            "good": "Yours. Nobody in the yard expected that.",
+            "poor": "His."
+          },
+          "measure": "won"
+        }
+      ],
+      "remark": "He is better than you. You noticed. Most of them do not.",
+      "title": "TRAINING ASSESSMENT, FIRST BOUT"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "rin_bout_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": []
+        },
+        "build": "rin",
+        "class_id": "assassin",
+        "name": "Rin",
+        "phases": [
+          {
+            "ai_profile": "boss",
+            "move_ids": [
+              "rin_open_guard",
+              "cripple"
+            ],
+            "name": "The Wrong Hand",
+            "rotation": [
+              {
+                "move": "rin_open_guard"
+              },
+              {
+                "move": "cripple"
+              },
+              {
+                "move": "rin_open_guard"
+              }
+            ]
+          },
+          {
+            "ai_profile": "boss",
+            "banner": "RIN CHANGES HANDS",
+            "entry_move": "rin_change_hands",
+            "move_ids": [
+              "rin_true_edge",
+              "rin_riposte",
+              "rin_last_courtesy",
+              "rin_change_hands"
+            ],
+            "name": "The Right One",
+            "rotation": [
+              {
+                "move": "rin_true_edge"
+              },
+              {
+                "move": "rin_last_courtesy"
+              },
+              {
+                "move": "rin_riposte"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.7,
+              "type": "hp_below"
+            }
+          }
+        ],
+        "position": "front",
+        "sprite_key": "rin",
+        "stat_scale": {
+          "atk": 0.9,
+          "hp": 1.3,
+          "mag": 2.25
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "trial_duel_rin_neutral",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "trial_yard",
+    "music": "battle",
+    "name": "Rin",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "rin_bout_done",
+        "rin_bout_taken"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 40
+    },
+    "victory_dialogue": ""
+  },
+  "trial_duel_rin_sorcerer": {
+    "assessment": {
+      "commendation": {
+        "flag": "rin_impressed",
+        "good_marks": 3,
+        "line": "I have watched that boy fight for a week. That was his real hand."
+      },
+      "examiner": "Marshal Garrick",
+      "id": "trial_duel_rin",
+      "marks": [
+        {
+          "fair": 5,
+          "good": 7,
+          "id": "endurance",
+          "label": "Endurance",
+          "lines": {
+            "fair": "Longer than most.",
+            "good": "Still standing when it stopped being polite.",
+            "poor": "Short."
+          },
+          "measure": "rounds"
+        },
+        {
+          "fair": 0.5,
+          "good": 1,
+          "id": "control",
+          "label": "Control",
+          "lines": {
+            "fair": "Believed him once.",
+            "good": "He warned you. You listened.",
+            "poor": "He told you it would sting."
+          },
+          "measure": "calls_braced"
+        },
+        {
+          "fair": 2,
+          "good": 2,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Made him change hands.",
+            "good": "Made him change hands.",
+            "poor": "He never had to change hands."
+          },
+          "measure": "phase"
+        },
+        {
+          "fair": 1,
+          "good": 1,
+          "id": "bout",
+          "label": "The bout",
+          "lines": {
+            "fair": "Yours.",
+            "good": "Yours. Nobody in the yard expected that.",
+            "poor": "His."
+          },
+          "measure": "won"
+        }
+      ],
+      "remark": "He is better than you. You noticed. Most of them do not.",
+      "title": "TRAINING ASSESSMENT, FIRST BOUT"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "rin_bout_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": []
+        },
+        "build": "rin",
+        "class_id": "assassin",
+        "name": "Rin",
+        "phases": [
+          {
+            "ai_profile": "boss",
+            "move_ids": [
+              "rin_open_guard",
+              "cripple"
+            ],
+            "name": "The Wrong Hand",
+            "rotation": [
+              {
+                "move": "rin_open_guard"
+              },
+              {
+                "move": "cripple"
+              },
+              {
+                "move": "rin_open_guard"
+              }
+            ]
+          },
+          {
+            "ai_profile": "boss",
+            "banner": "RIN CHANGES HANDS",
+            "entry_move": "rin_change_hands",
+            "move_ids": [
+              "rin_true_edge",
+              "rin_riposte",
+              "rin_last_courtesy",
+              "rin_change_hands"
+            ],
+            "name": "The Right One",
+            "rotation": [
+              {
+                "move": "rin_true_edge"
+              },
+              {
+                "move": "rin_last_courtesy"
+              },
+              {
+                "move": "rin_riposte"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.7,
+              "type": "hp_below"
+            }
+          }
+        ],
+        "position": "front",
+        "sprite_key": "rin",
+        "stat_scale": {
+          "atk": 0.8,
+          "hp": 1.12,
+          "mag": 2.0
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "trial_duel_rin_sorcerer",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "trial_yard",
+    "music": "battle",
+    "name": "Rin",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "rin_bout_done",
+        "rin_bout_taken"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 40
+    },
+    "victory_dialogue": ""
+  },
+  "trial_duel_rin_warrior": {
+    "assessment": {
+      "commendation": {
+        "flag": "rin_impressed",
+        "good_marks": 3,
+        "line": "I have watched that boy fight for a week. That was his real hand."
+      },
+      "examiner": "Marshal Garrick",
+      "id": "trial_duel_rin",
+      "marks": [
+        {
+          "fair": 5,
+          "good": 7,
+          "id": "endurance",
+          "label": "Endurance",
+          "lines": {
+            "fair": "Longer than most.",
+            "good": "Still standing when it stopped being polite.",
+            "poor": "Short."
+          },
+          "measure": "rounds"
+        },
+        {
+          "fair": 0.5,
+          "good": 1,
+          "id": "control",
+          "label": "Control",
+          "lines": {
+            "fair": "Believed him once.",
+            "good": "He warned you. You listened.",
+            "poor": "He told you it would sting."
+          },
+          "measure": "calls_braced"
+        },
+        {
+          "fair": 2,
+          "good": 2,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Made him change hands.",
+            "good": "Made him change hands.",
+            "poor": "He never had to change hands."
+          },
+          "measure": "phase"
+        },
+        {
+          "fair": 1,
+          "good": 1,
+          "id": "bout",
+          "label": "The bout",
+          "lines": {
+            "fair": "Yours.",
+            "good": "Yours. Nobody in the yard expected that.",
+            "poor": "His."
+          },
+          "measure": "won"
+        }
+      ],
+      "remark": "He is better than you. You noticed. Most of them do not.",
+      "title": "TRAINING ASSESSMENT, FIRST BOUT"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "rin_bout_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": []
+        },
+        "build": "rin",
+        "class_id": "assassin",
+        "name": "Rin",
+        "phases": [
+          {
+            "ai_profile": "boss",
+            "move_ids": [
+              "rin_open_guard",
+              "cripple"
+            ],
+            "name": "The Wrong Hand",
+            "rotation": [
+              {
+                "move": "rin_open_guard"
+              },
+              {
+                "move": "cripple"
+              },
+              {
+                "move": "rin_open_guard"
+              }
+            ]
+          },
+          {
+            "ai_profile": "boss",
+            "banner": "RIN CHANGES HANDS",
+            "entry_move": "rin_change_hands",
+            "move_ids": [
+              "rin_true_edge",
+              "rin_riposte",
+              "rin_last_courtesy",
+              "rin_change_hands"
+            ],
+            "name": "The Right One",
+            "rotation": [
+              {
+                "move": "rin_true_edge"
+              },
+              {
+                "move": "rin_last_courtesy"
+              },
+              {
+                "move": "rin_riposte"
+              }
+            ],
+            "trigger": {
+              "threshold": 0.7,
+              "type": "hp_below"
+            }
+          }
+        ],
+        "position": "front",
+        "sprite_key": "rin",
+        "stat_scale": {
+          "atk": 1.4,
+          "hp": 1.98,
+          "mag": 3.5
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "trial_duel_rin_warrior",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "trial_yard",
+    "music": "battle",
+    "name": "Rin",
+    "objective": "defeat_all",
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "rin_bout_done",
+        "rin_bout_taken"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 40
+    },
+    "victory_dialogue": ""
+  },
+  "trial_practical_garrick": {
+    "assessment": {
+      "commendation": {
+        "flag": "garrick_commended",
+        "good_marks": 3,
+        "line": "Somebody taught you that guard. Thank them."
+      },
+      "examiner": "Marshal Garrick",
+      "marks": [
+        {
+          "fair": 4,
+          "good": 6,
+          "id": "objective",
+          "label": "Objective",
+          "lines": {
+            "fair": "Stood most of the count.",
+            "good": "Stood the full count.",
+            "poor": "Down before the count."
+          },
+          "measure": "rounds"
+        },
+        {
+          "fair": 0.5,
+          "good": 1,
+          "id": "control",
+          "label": "Control",
+          "lines": {
+            "fair": "Heard one call out of two.",
+            "good": "Heard the call. Guarded it.",
+            "poor": "I called it. You watched it land."
+          },
+          "measure": "calls_braced"
+        },
+        {
+          "fair": 0.05,
+          "good": 0.11,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Struck back when it was safe.",
+            "good": "Struck back every time there was room.",
+            "poor": "Hid behind a good guard."
+          },
+          "measure": "damage_dealt"
+        }
+      ],
+      "remark": "Again tomorrow you would be better. That is the only thing I look for.",
+      "title": "PRACTICAL ONE, FUNDAMENTALS"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "practical_one_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [],
+          "weak": []
+        },
+        "build": "garrick",
+        "class_id": "warrior",
+        "name": "Marshal Garrick",
+        "phases": [
+          {
+            "ai_profile": "boss",
+            "move_ids": [
+              "garrick_measure",
+              "garrick_turn_aside",
+              "garrick_weight"
+            ],
+            "name": "The Count",
+            "rotation": [
+              {
+                "pick": [
+                  "garrick_measure",
+                  "garrick_turn_aside"
+                ]
+              },
+              {
+                "move": "garrick_weight"
+              }
+            ]
+          }
+        ],
+        "position": "front",
+        "sprite_key": "garrick",
+        "stat_scale": {
+          "atk": 0.9,
+          "hp": 4.0
+        }
+      }
+    ],
+    "enemy_slots": 1,
+    "id": "trial_practical_garrick",
+    "intro_dialogue": "",
+    "level": 5,
+    "location": "trial_yard",
+    "music": "danfor_spar",
+    "name": "Practical One",
+    "objective": "survive_assault",
+    "objective_params": {
+      "turns_required": 6
+    },
+    "player_party": [
+      "kai"
+    ],
+    "player_slots": 1,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "practical_one_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 25
+    },
+    "victory_dialogue": ""
+  },
+  "trial_practical_road": {
+    "assessment": {
+      "commendation": {
+        "flag": "road_commended",
+        "good_marks": 3,
+        "line": "You looked at him before you looked at them. Good."
+      },
+      "examiner": "Marshal Garrick",
+      "marks": [
+        {
+          "fair": 0.01,
+          "good": 0.27,
+          "id": "people",
+          "label": "People",
+          "lines": {
+            "fair": "The casualty came home. Barely.",
+            "good": "The casualty came home in one piece.",
+            "poor": "The casualty did not come home."
+          },
+          "measure": "ally_hp"
+        },
+        {
+          "fair": 1,
+          "good": 1,
+          "id": "objective",
+          "label": "Objective",
+          "lines": {
+            "fair": "Held until the bell.",
+            "good": "Held until the bell.",
+            "poor": "The bell rang for somebody else."
+          },
+          "measure": "won"
+        },
+        {
+          "fair": 0.45,
+          "good": 0.75,
+          "id": "method",
+          "label": "Method",
+          "lines": {
+            "fair": "Half an eye on the wrong enemy.",
+            "good": "Dealt with what was hurting him.",
+            "poor": "Fought the big one. It was never coming for him."
+          },
+          "measure": "focus"
+        }
+      ],
+      "remark": "Winning a duel and finishing a job are different skills.",
+      "title": "PRACTICAL TWO, THE ROAD"
+    },
+    "battlefield_effect": {},
+    "concludes": true,
+    "defeat_dialogue": "",
+    "defeat_return": {
+      "flags": [
+        "practical_two_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "enemy_party": [
+      {
+        "affinity": {
+          "resist": [
+            "impact"
+          ],
+          "resist_elements": [
+            "earth"
+          ],
+          "weak": [
+            "arcane"
+          ],
+          "weak_elements": [
+            "fire"
+          ]
+        },
+        "ai_profile": "challenger",
+        "build": "sealed_husk",
+        "class_id": "guardian",
+        "move_ids": [
+          "husk_slam"
+        ],
+        "name": "Sealed Husk",
+        "position": "front",
+        "sprite_key": "riven_husk",
+        "stat_scale": {
+          "atk": 0.7,
+          "hp": 1.5
+        },
+        "tags": [
+          "decoy"
+        ]
+      },
+      {
+        "affinity": {
+          "resist": [
+            "arcane"
+          ],
+          "resist_elements": [
+            "ice",
+            "dark"
+          ],
+          "weak": [
+            "edge"
+          ],
+          "weak_elements": [
+            "light",
+            "fire"
+          ]
+        },
+        "ai_profile": "hunter",
+        "build": "sealed_wisp",
+        "class_id": "sorcerer",
+        "move_ids": [
+          "wisp_flicker",
+          "wisp_chill"
+        ],
+        "name": "Sealed Wisp",
+        "position": "back",
+        "sprite_key": "riven_wisp",
+        "stat_scale": {
+          "hp": 0.2,
+          "mag": 1.5
+        }
+      },
+      {
+        "affinity": {
+          "resist": [
+            "arcane"
+          ],
+          "resist_elements": [
+            "ice",
+            "dark"
+          ],
+          "weak": [
+            "edge"
+          ],
+          "weak_elements": [
+            "light",
+            "fire"
+          ]
+        },
+        "ai_profile": "hunter",
+        "build": "sealed_wisp",
+        "class_id": "sorcerer",
+        "move_ids": [
+          "wisp_flicker",
+          "wisp_chill"
+        ],
+        "name": "Sealed Wisp",
+        "position": "back",
+        "sprite_key": "riven_wisp",
+        "stat_scale": {
+          "hp": 0.2,
+          "mag": 1.5
+        }
+      }
+    ],
+    "enemy_slots": 3,
+    "id": "trial_practical_road",
+    "intro_dialogue": "",
+    "level": 6,
+    "location": "trial_yard",
+    "music": "court_battle",
+    "name": "Practical Two",
+    "objective": "survive_assault",
+    "objective_params": {
+      "turns_required": 5
+    },
+    "player_party": [
+      "kai",
+      "marek"
+    ],
+    "player_slots": 2,
+    "pre_battle_positioning": false,
+    "return": {
+      "flags": [
+        "practical_two_done"
+      ],
+      "location": "trial_yard",
+      "spawn": "ring"
+    },
+    "rewards": {
+      "recover": true,
+      "xp": 30
+    },
     "victory_dialogue": ""
   },
   "veyrhold_pair_trial": {

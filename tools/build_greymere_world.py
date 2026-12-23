@@ -154,11 +154,13 @@ def compile_world():
     from hollow_court_world import add_court
     from greymere_story_world import add_story
     from civara_world import add_civara
+    from civara_trial_world import add_civara_trial
     locations = {"greymere":town, **rooms}
     add_route(locations)
     add_court(locations)
     add_story(locations)
     add_civara(locations)
+    add_civara_trial(locations)
     OUT.mkdir(exist_ok=True)
     (OUT/"locations.json").write_text(json.dumps({"revision":1,"locations":locations},indent=2)+"\n")
 

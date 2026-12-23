@@ -6,8 +6,10 @@ extends Control
 ## (UiArt "characters"), else their battle sheet. Kai stands on the left facing
 ## right; the other speakers stand on the right facing him, so every line
 ## has an eyeline. The active speaker steps forward in full light and the
-## listeners sink back into shadow. Presentation only: it reads the
-## conversation and the character manifest and never changes game state.
+## listeners sink back into shadow. A scene in a place Kai never walks through
+## (the arena's stands) gives its first entry a "picture" to stand in front of
+## and a "place" to name. Presentation only: it reads the conversation and the
+## character manifest and never changes game state.
 
 const FEET_Y := 182.0          # the panel covers everything below the waist
 const CAST_BOTTOM := 175.0      # inside the panel's lower edge: no boots showing below it
@@ -20,8 +22,11 @@ const NARRATION := Color(0.62, 0.65, 0.74)
 const SINK := 5.0              # listeners drop this far
 const EASE := 0.18
 const BUST := 0.64              # a painting shows this much of the body, hair to mid-thigh
+const PICTURES := "res://assets/story/%s.png"
 
 var _backdrop: ColorRect
+var _picture: TextureRect
+var _place_name := ""
 var _cast: Control             # clips the figures at the panel's foot
 var _figures: Dictionary = {}  # record id -> Node2D (holder) with meta
 var _order: Array[String] = []
@@ -38,11 +43,18 @@ func _ready() -> void:
 	material.shader = load("res://scripts/ui/story_backdrop.gdshader")
 	_backdrop.material = material
 	add_child(_backdrop)
+	_picture = TextureRect.new()
+	_picture.size = PresentationLayout.CANVAS
+	_picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_picture)
 	var place := Control.new()
 	place.size = PresentationLayout.CANVAS
 	place.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	place.draw.connect(func() -> void:
-		var name_ := str(WorldCatalog.location(str(GameState.location_id)).get("name", "")).to_upper()
+		var name_ := _place_name.to_upper()
 		if name_ == "":
 			return
 		var width := UiStyle.text_width(name_, 6, UiStyle.DISPLAY, 1.0)
@@ -51,6 +63,7 @@ func _ready() -> void:
 		UiStyle.draw_fade(place, Vector2(310, 15), -width - 30.0, UiStyle.GOLD))
 	add_child(place)
 	visibility_changed.connect(place.queue_redraw)
+	_picture.visibility_changed.connect(place.queue_redraw)
 	_cast = Control.new()
 	_cast.size = Vector2(PresentationLayout.CANVAS.x, CAST_BOTTOM)
 	_cast.clip_contents = true
@@ -108,7 +121,10 @@ static func cast_for(entries: Array) -> Array[String]:
 
 func begin(entries: Array) -> void:
 	clear()
+	var first: Dictionary = entries[0] if not entries.is_empty() else {}
+	_place_name = str(first.get("place", WorldCatalog.location(str(GameState.location_id)).get("name", "")))
 	visible = true
+	_show_picture(str(first.get("picture", "")))
 	var cast := cast_for(entries)
 	var ensemble := cast.size() == 2
 	var height := ENSEMBLE_HEIGHT if ensemble else BODY_DISPLAY
@@ -121,6 +137,15 @@ func begin(entries: Array) -> void:
 	var material := _backdrop.material as ShaderMaterial
 	material.set_shader_parameter("fade", 0.0)
 	create_tween().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v), 0.0, 1.0, 0.25)
+
+
+func _show_picture(id: String) -> void:
+	_picture.visible = id != ""
+	if id == "":
+		return
+	_picture.texture = load(PICTURES % id)
+	_picture.modulate = Color(NARRATION, 0.0)
+	create_tween().tween_property(_picture, "modulate", Color(0.86, 0.87, 0.92), 0.5)
 
 
 func clear() -> void:

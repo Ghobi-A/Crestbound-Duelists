@@ -1,8 +1,8 @@
 extends Node
-## A simulated first-time player for Chapter One (QA tool, not shipped logic).
+## A simulated first-time player for the story (QA tool, not shipped logic).
 ##
-## Boots the real title scene and plays to the end of the demo with input
-## events only: it never sets a flag, skips a line or resolves a battle for
+## Boots the real title scene and plays to the end of Chapter One, or with
+## chapters=2 on to the end of Chapter Two's opening, with input events only: it never sets a flag, skips a line or resolves a battle for
 ## itself. It walks on real collision, follows only the objective marker the
 ## HUD shows (QuestMap), reads at human speed and picks moves the way a
 ## player reading the menu would. Where the game gives it nothing to follow
@@ -12,7 +12,7 @@ extends Node
 ## godot --headless --fixed-fps 30 --path game res://scenes/tools/chapter_playthrough.tscn --
 ##     reload=1 quits to the title and continues at random moments; mash=1 never
 ##     reads; monkey=<seconds> presses anything at all for that long, then plays on.
-##     class=warrior seed=1 skill=novice|steady side=0|1 pin=0|1 out=<file.jsonl> [shots=<dir>] [until=<stage>]
+##     class=warrior seed=1 skill=novice|steady side=0|1 pin=0|1 chapters=1|2 out=<file.jsonl> [shots=<dir>] [until=<stage>]
 ##
 ## Times in the log are game seconds, so they hold at any run speed.
 
@@ -20,12 +20,13 @@ const BootScreenClass := preload("res://scripts/ui/boot_screen.gd")
 const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 const CLASS_WORD := {"warrior": "Crimson", "guardian": "Azure", "mage": "Ember", "sorcerer": "Eclipse",
 	"assassin": "Glass", "neutral": "Verdant"}
-const REFUSALS := ["Not yet.", "Wait.", "Give me a minute.", "Not right now.", "Leave it alone.", "Stay in Greymere.", "A moment first.", "Let me choose again."]
+const REFUSALS := ["Not yet.", "Wait.", "Give me a minute.", "Not right now.", "Leave it alone.", "Stay in Greymere.", "A moment first.", "Let me choose again.",
+	"A little longer.", "Not now.", "Just looking.", "Still no."]
 const WORDS_PER_SECOND := 4.2
 const STALL_SECONDS := 240.0
 const MAX_SECONDS := 3.0 * 3600.0
 
-var options := {"class": "warrior", "seed": "1", "skill": "novice", "side": "0", "out": "", "shots": "", "until": "", "pin": "0", "reload": "0", "mash": "0", "monkey": "0"}
+var options := {"class": "warrior", "seed": "1", "skill": "novice", "side": "0", "out": "", "shots": "", "until": "", "pin": "0", "reload": "0", "mash": "0", "monkey": "0", "chapters": "1"}
 var rng := RandomNumberGenerator.new()
 var clock := 0.0
 var out_file: FileAccess
@@ -66,7 +67,8 @@ func _play() -> void:
 		"level": GameState.level, "crowns": GameState.crowns, "flags": GameState.flags.size(), "stage": GameState.story_stage})
 	print("PLAYTHROUGH %s seed %s %s: stage=%s %.1f min, losses %s" % [options["class"], options.seed, options.skill,
 		GameState.story_stage, clock / 60.0, JSON.stringify(losses)])
-	get_tree().quit(0 if GameState.has_flag("chapter_one_complete") or str(options.until) != "" else 1)
+	var goal := "chapter_two_opening_complete" if str(options.chapters) == "2" else "chapter_one_complete"
+	get_tree().quit(0 if GameState.has_flag(goal) or str(options.until) != "" else 1)
 
 
 # ── Time, input, notes ───────────────────────────────────────────────
@@ -164,10 +166,20 @@ func _turn() -> void:
 	elif scene is WorldLocation:
 		await _world(scene)
 	elif scene is EndOfDemoScreen:
-		note("chapter_end")
+		note("chapter_end", {"minutes": snappedf(clock / 60.0, 0.1), "level": GameState.level, "crowns": GameState.crowns})
 		await _wait(2.0)
 		await _shot("credits")
-		ended = true
+		if str(options.chapters) != "2" or GameState.has_flag("chapter_two_opening_complete"):
+			ended = true
+			return
+		# The card's first option goes on into Chapter Two.
+		while not scene._card:
+			await _press("interact")
+		await _wait(1.0)
+		await _shot("card")
+		await _press("interact")
+		while get_tree().current_scene == scene or SceneTransition._busy:
+			await _frame("transition")
 	elif scene.has_method("skip") and "finished" in scene:
 		await _watch(scene)
 	elif "action_menu" in scene or "round_preview" in scene or "target_selector" in scene:
@@ -602,7 +614,17 @@ func _battle(scene: Node) -> void:
 	await _wait(0.6, "battle_choice")
 	await _shot("battle_" + id)
 	var round_shot := 0
+	var moment := ""
+	var still_since := clock
 	while not ended and is_instance_valid(scene) and get_tree().current_scene == scene:
+		var now := "%d/%d" % [int(scene.state), scene.runtime.round_number if scene.runtime != null else 0]
+		if now != moment:
+			moment = now
+			still_since = clock
+		elif clock - still_since > STALL_SECONDS:
+			note("battle_stall", {"encounter": id, "at": now})
+			ended = true
+			return
 		if scene.onboarding != null and scene.onboarding.active:
 			await _wait(6.0, "reading")
 			await _shot("onboarding")
@@ -613,6 +635,9 @@ func _battle(scene: Node) -> void:
 			continue
 		if scene.result_presentation != null and is_instance_valid(scene.result_presentation) and scene.result_presentation._active:
 			await _result(scene, id)
+			continue
+		if scene.mark_sheet != null and is_instance_valid(scene.mark_sheet):
+			await _marks(scene, id)
 			continue
 		if str(options.reload) == "1" and clock > quit_at:
 			return
@@ -641,20 +666,48 @@ func _battle(scene: Node) -> void:
 				await _frame("battle_playback")
 
 
-func _result(scene: Node, id: String) -> void:
-	var won: bool = scene.runtime.victory()
+func _marks(scene: Node, id: String) -> void:
+	## A practical is marked, not won or lost: read the sheet, then go on.
+	var sheet: MarkSheet = scene.mark_sheet
+	while is_instance_valid(sheet) and not sheet._done:
+		await _frame("reading")
+	if not is_instance_valid(sheet):
+		return
+	var marks := {}
+	var words := 0
+	for row in sheet._sheet.rows:
+		marks[row.id] = row.grade
+		words += str(row.line).split(" ").size()
+	_note_battle(scene, id, {"marks": marks, "commended": bool(sheet._sheet.get("commended", false))})
+	await _wait(1.0 + words / WORDS_PER_SECOND, "reading")
+	await _shot("marks_" + id)
+	last_progress = clock
+	while get_tree().current_scene == scene and is_instance_valid(sheet) and not sheet.is_queued_for_deletion():
+		await _press("interact", "reading")
+	await _wait(0.4, "transition")
+
+
+func _note_battle(scene: Node, id: String, extra := {}) -> void:
 	var party := []
 	for unit in scene.runtime.player_units:
 		party.append("%s %d/%d" % [unit.display_name, unit.hp, unit.max_hp])
 	var foes := []
 	for unit in scene.runtime.enemy_units:
 		foes.append("%s %d/%d" % [unit.display_name, unit.hp, unit.max_hp])
-	note("battle", {"encounter": id, "won": won, "rounds": scene.runtime.round_number, "seconds": snappedf(clock - battle.began, 0.1),
+	var record := {"encounter": id, "won": scene.runtime.victory(), "rounds": scene.runtime.round_number, "seconds": snappedf(clock - battle.began, 0.1),
 		"choosing": snappedf(spent.battle_choice - battle.choice, 0.1), "playback": snappedf(spent.battle_playback - battle.playback, 0.1),
 		"party": party, "foes": foes, "braces": battle.braces, "items": battle.items, "awakens": battle.awakens, "moves": battle.moves,
-		"level": GameState.level, "class": GameState.player_class_id})
+		"level": GameState.level, "class": GameState.player_class_id}
+	record.merge(extra)
+	note("battle", record)
+
+
+func _result(scene: Node, id: String) -> void:
+	var won: bool = scene.runtime.victory()
+	_note_battle(scene, id)
 	await _wait(1.6, "reading")
 	await _shot(("won_" if won else "lost_") + id)
+	last_progress = clock   # a hard fight is not a stall; twelve losses to it still end the run
 	if not won:
 		losses[id] = int(losses.get(id, 0)) + 1
 		if int(losses[id]) >= 12:

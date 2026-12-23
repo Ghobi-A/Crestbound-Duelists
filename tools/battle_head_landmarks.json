@@ -1,0 +1,39 @@
+{
+  "about": "Crown and chin rows read by eye from tools/battle_sources/<name>/idle_00.png. tools/audit_battle_heads.py turns them into head size on screen. 'frame' is that picture's sha256, so a redraw has to be measured again.",
+  "heads": {
+    "kai_unbonded": [28, 60], "kai_warrior": [66, 94], "kai_guardian": [20, 54], "kai_mage": [25, 58],
+    "kai_sorcerer": [47, 77], "kai_assassin": [43, 74], "kai_neutral": [27, 60],
+    "joey": [38, 68], "hale": [20, 50], "almyra": [20, 50], "liora": [20, 51], "marek": [15, 46],
+    "rin": [19, 52], "garrick": [24, 53], "danfor": [16, 52], "assessor": [20, 51],
+    "gell": [20, 60], "lena": [19, 54], "silas": [17, 64],
+    "route01_rowan": [26, 64], "route01_squire": [25, 61], "route01_challenger": [31, 68],
+    "riven_raider": [56, 87], "unbound_mercenary": [21, 55], "hexbound_adept": [36, 67]
+  },
+  "frame": {
+    "kai_unbonded": "5ec2a95ee4ff3f40b6e0c138c505521e1e4644e7ee4dafe6dc266bef26cf15b5",
+    "kai_warrior": "fc6cf68b912a26b7399f0b4ad9fc576865e698ca2eaea9b639c72acab4d92a3a",
+    "kai_guardian": "2cc9de524af65e14783475368a80bf3703a9d40052122983b325c01ee59eee32",
+    "kai_mage": "63c788ca02dc2006626001bf24cad421c74378ea7302caa0c1568296597bfe2f",
+    "kai_sorcerer": "b807892c01fe968aed98597b4307f35b1420f817e9749cfe88db08a786d023d4",
+    "kai_assassin": "537f49c61fe335e25bd324bb826fc33bd0ea5a2fc1d29e603eccbe9d8ffce16f",
+    "kai_neutral": "c59c55527396be414aefa062f0a437bd4bcf5a7298e6b35769cf16058f478742",
+    "joey": "236bdba3b2afd2453cd1f69656c3e69947c716c684144abdbe35036843ffc407",
+    "hale": "e19f37df2b38a4134fa6a5649b5beea2b624adaaaab6e7e94c41da88081737cc",
+    "almyra": "10b4d54c69d703912c2ba79ee0a375f1d9d1872ad81b095758edf83c3d5df5b5",
+    "liora": "b621a5f88d091c94a0f7ba0fc0a3b3a9a07488e11bd72ae75fb68cb608116b47",
+    "marek": "755a73cb592f5caa29dfb35e4966d6e28a5855297a3db2702886ec134abaebe4",
+    "rin": "c91f6b3e226fe7f3e7eace17306aaf207870cc860b80cef9c5cc0d651a02304e",
+    "garrick": "608ec530deedd3896855223a2d02a12d7609edfbc7ab25fc7c10f95f1490d33d",
+    "danfor": "cdfab891cd95521dd40e08f051bc21a428e6b4ff486bf448ea843cddbe370d31",
+    "assessor": "5c0ae36e5a28ba09a2729975d1c015f680a8805252e44dec9eb13cd531312e94",
+    "gell": "1129e1f159fc79e2d8295394dec4c5efb7ddffe2af95da323367581b6ecd1610",
+    "lena": "31d59abdae37d2d013ff47e5949b128bcbca90f838d66f32896b3c6f9abb4c92",
+    "silas": "3abb2d0358690f3e29b1300a57f043f72b0a8fc6c8d313403de890a6794584e8",
+    "route01_rowan": "8993a360e82159b3f5c551a0e676dde847da3eb5825ef3b37bf2e7c8817217dd",
+    "route01_squire": "5552bd8972e968b26d8b09e92578f28bb590b92faf2a5e5c46288726c0c6f6b9",
+    "route01_challenger": "b12562237dbf4920b6d1cf2c0a06e1f272c8b294899ef3cf25ac745ec0cef106",
+    "riven_raider": "e4429a8644c0471a5c908b736ccd6e4774767535698839deea6a19981c764151",
+    "unbound_mercenary": "e9de1645a09f31cc5b41d02c4e62c8d03a6858f20c4f81100e7844a70a97b046",
+    "hexbound_adept": "b2695dfe90db5b647b03d4410c68d53fc2400bfe8082e109f47060fbf485a805"
+  }
+}

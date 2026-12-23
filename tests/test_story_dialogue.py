@@ -2,7 +2,7 @@
 
 DialogueBox stages a conversation whose first entry sets "staging": "scene"
 (StoryStage: the location as a backdrop and the cast drawn large from their
-battle sheets). Chapter One conversations hold one variant per point in the
+battle sheets). Story conversations hold one variant per point in the
 story ("show_if"); DialogueBox keeps the variants whose conditions hold, so
 staging may also open a variant. The Godot presentation smoke test drives
 the reveal and progression; this checks the data contract that decides what
@@ -19,7 +19,9 @@ DIALOGUE = {}
 for path in sorted((GAME / "data/dialogue").glob("*.json")):
     DIALOGUE.update(json.loads(path.read_text(encoding="utf-8")))
 CHARACTERS = json.loads((GAME / "assets/rework/characters.json").read_text())["characters"]
-CHAPTER = json.loads((GAME / "data/dialogue/chapter_one.json").read_text(encoding="utf-8"))
+CHAPTER = {}
+for chapter in ("chapter_one", "chapter_two"):
+    CHAPTER.update(json.loads((GAME / f"data/dialogue/{chapter}.json").read_text(encoding="utf-8")))
 LEGACY_KEYS = {"elara_intro", "mira_intro", "court_entrance", "post_battle", "battle_intro"}
 STORY_KEYS = LEGACY_KEYS | {key for key, entries in CHAPTER.items() if any(e.get("staging") for e in entries)}
 
@@ -41,8 +43,9 @@ def test_story_scenes_are_staged_and_incidental_talk_is_not():
     staged = {key for key in DIALOGUE if _staged(key)}
     assert staged == STORY_KEYS
     assert all(not _staged(key) for key in DIALOGUE if key.endswith("_flavor"))
-    # The chapter's main beats are all staged scenes.
-    for key in ("morning_wake", "almyra_arrives", "danfor_cordon", "chamber_bond", "aftermath", "civara_classification"):
+    # The chapters' main beats are all staged scenes.
+    for key in ("morning_wake", "almyra_arrives", "danfor_cordon", "chamber_bond", "aftermath", "civara_classification",
+                "ch2_lodging", "ch2_forum", "ch2_answering", "ch2_arena", "ch2_duel_after", "ch2_night_rin", "ch2_gate"):
         assert key in STORY_KEYS, key
 
 
@@ -60,8 +63,8 @@ def test_staged_speakers_have_large_art_or_an_explicit_portrait_fallback():
             if not portrait:
                 continue  # narration
             sheet = _battle_sheet(portrait)
-            if portrait == "clerk":  # never fights, so she has a painting only
-                assert (GAME / "assets/ui/art/characters/clerk.png").is_file()
+            if portrait in ("clerk", "rusk"):  # they never fight, so they have a painting only
+                assert (GAME / f"assets/ui/art/characters/{portrait}.png").is_file()
                 continue
             assert sheet, f"{key}: {portrait} has no battle sheet to stage"
             png = GAME / sheet.removeprefix("res://")

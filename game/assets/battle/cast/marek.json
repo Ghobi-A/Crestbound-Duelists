@@ -1,0 +1,51 @@
+{
+  "frame_width": 256,
+  "frame_height": 224,
+  "columns": 8,
+  "frame_count": 53,
+  "anchor": [
+    127.4,
+    215
+  ],
+  "body_height": 200,
+  "native_facing": "right",
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 8,
+      "fps": 5,
+      "loop": true
+    },
+    "attack": {
+      "start": 8,
+      "count": 11,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "hit": {
+      "start": 19,
+      "count": 9,
+      "fps": 12,
+      "loop": false
+    },
+    "defeat": {
+      "start": 28,
+      "count": 12,
+      "fps": 9,
+      "loop": false
+    },
+    "brace": {
+      "start": 40,
+      "count": 5,
+      "fps": 14,
+      "loop": false
+    },
+    "victory": {
+      "start": 45,
+      "count": 8,
+      "fps": 9,
+      "loop": false
+    }
+  }
+}

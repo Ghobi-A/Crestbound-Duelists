@@ -17,7 +17,7 @@ decisions behind it, and how far implementation has got. Update the
 |---|---|---|
 | Spec and provisional canon | done | This file and `CHAPTER_ONE_PROVISIONAL_CANON.md` |
 | Combat 3.0 and the Python party engine | done | Section 4; `party_combat.py`, `game/scripts/battle/` |
-| Replay parity | done | 38 seeded battles, every mechanic; Godot matches event for event |
+| Replay parity | done | 59 seeded battles, every mechanic; Godot matches event for event |
 | Progression, saves v3, Quick Battle isolation | done | Section 6; quests in `data/quests.yaml`, the Item command, Retry; menus that expose loadouts, charms and the journal come with the UI pass |
 | Solo encounters and Old Greymaw | done | Route 01 trainers are 1v1, a 1v2 ambush, Greymaw's hidden den with Retry and a persistent defeat |
 | Greymere story rework | done | `StoryDirector`, dialogue choices and story variants, map triggers, `show_if` staging (`tools/greymere_story_world.py`, `game/data/dialogue/chapter_one.json`) |
@@ -31,7 +31,7 @@ decisions behind it, and how far implementation has got. Update the
 
 ## 1. Goals and non-goals
 
-**Goal:** a complete opening chapter of about 45–60 minutes that plays
+**Goal:** a complete opening chapter of that takes under an hour and plays
 like a real JRPG demo. Story is told through character, place and play,
 with a small, readable but deep battle system and a full RPG loop
 (rewards, abilities, equipment, menus, saves).
@@ -57,7 +57,7 @@ Times are first-playthrough estimates, with optional content in brackets.
 |---|---|---|---|---|
 | 1 | *The Last Accord* (skippable) | cinematic | — | 1.7 |
 | 2 | Morning at Kai's house; Lena's note "EAT SOMETHING" | Kai's house | wake, read, leave | 1 |
-| 3 | Joey's bad idea: the goats are loose in the orchard | Greymere | round-up mini-event | 3 |
+| 3 | Joey's bad idea: the goats are loose in the orchard | Greymere | the round-up, played as a small game | 3 |
 | 4 | Danfor catches them; a sparring lesson | Greymere | **1v1 tutorial** (Basic, Signature, Gambit, Brace, a telegraph) | 4 |
 | 5 | Gell's account of Civara and the powers; Joey pockets a trinket | Gell's shop | dialogue, shop | 2 |
 | 6 | Lena patches the scrape and scolds Joey | Lena's house | dialogue | 1 |
@@ -70,7 +70,7 @@ Times are first-playthrough estimates, with optional content in brackets.
 | 13 | The incident: collapse, failed bonding, sealed passages, Riven; Joey missing | Greymere / north arch | staged scene; Silas's warning | 2 |
 | 14 | The Collapsed Stair | Hollow Court 1 | 1v1, 1v2, shrine | 5 |
 | 15 | The Drowned Gallery: Almyra pinned | Hollow Court 2 | **2v1, 2v2** | 5 |
-| 16 | The Radial Chamber: Joey cornered | Hollow Court 3 | **protect Joey** (survive 4), **defeat the anchor** | 4 |
+| 16 | The Radial Chamber: Joey cornered | Hollow Court 3 | **protect Joey** (survive 5), **defeat the anchor** | 4 |
 | 17 | The bond and the impossible memory | Hollow Court 3 | cinematic beat | 1.5 |
 | 18 | The Sealed Choir | Hollow Court 3 | **3v1 phased boss** | 6 |
 | 19 | Aftermath: custody or classification (dialogue choices) | Greymere | staged scene, choices | 4 |
@@ -78,7 +78,10 @@ Times are first-playthrough estimates, with optional content in brackets.
 | 21 | Combat assessment against a same-class assessor | Civara | **1v1** | 3 |
 | 22 | Ending cinematic, credits, end of demo | — | — | 2.5 |
 
-Critical path: about 49 minutes. With optional content: about 65.
+The minutes above are design estimates. Automated players, who read every line
+at a normal pace but never wander, finish in 26 to 29 minutes on the critical
+path and 36 to 40 with optional content (December 2026). No person has been
+timed yet.
 
 ### Progression gates (`story_stage`)
 
@@ -115,7 +118,7 @@ Unbonded, then Unsettled, then the stabilised class.
 | `court_stair_pair` | 1v2 | Kai | two Riven Wisps | defeat all | visible on the map |
 | `court_gallery_husk` | 2v1 | Kai, Almyra | Riven Husk | defeat all | Almyra freed |
 | `court_gallery_pair` | 2v2 | Kai, Almyra | Husk and Wisp | defeat all | |
-| `court_protect_joey` | 1+1 vs 2 | Kai, Joey (protected) | two Wisps | survive 4, protect Joey | Joey only Braces |
+| `court_protect_joey` | 1+1 vs 3 | Kai, Joey (protected) | three Wisps | survive 5, protect Joey | Joey only Braces |
 | `court_anchor` | 1v2 | Kai | Riven Anchor (target) and a Wisp | defeat target | the seal breaks when the anchor falls |
 | `court_sealed_choir` | 3v1 | Kai, Almyra, Hale | the Sealed Choir | defeat all | three phases; retry from the shrine |
 | `civara_assessment` | 1v1 | Kai | Assessor of Kai's class (another build) | defeat all | shows build variety |
@@ -268,7 +271,7 @@ the bearer.
 | `protect` | unit tag `protected` | the base objective's win | the protected unit down |
 
 `objectives` can combine one win condition with protect.
-`court_protect_joey` is `survive 4` plus `protect`. The HUD shows
+`court_protect_joey` is `survive 5` plus `protect`. The HUD shows
 progress.
 
 ### 4.9 Bosses
@@ -346,9 +349,10 @@ action and resolves at Brace priority.
     Hale, Joey, Danfor and the assessor templates.
 - **Encounter rewards:** crowns, items, unlocks and flags, shown on the
   results screen.
-- **No XP and no levels.** Kai grows through new moves, charms, Resonance
-  mastery (a per-Crest counter that unlocks the class alternatives) and
-  the class choice.
+- **XP and levels** (`data/progression.yaml`): battles grant XP and Kai ends
+  the chapter around level 5. He also grows through new moves, equipment,
+  Resonance mastery (a per-Crest counter that unlocks the class
+  alternatives) and the class choice.
 - **Recovery points:** Kai's bed, the Court shrine and the Civara hall
   (an interaction of kind `recovery`). Each heals the party fully, sets
   the checkpoint and saves. Items are not refilled.
@@ -527,9 +531,7 @@ Known gaps against the targets above:
   carries more than 45% of `tactical` usage (section 10). The scripted
   policies under-use items and Brace, so human win rates should run
   higher than the table's.
-- **Joey's goats** are narrated rather than chased on the map: there is no
-  goat art.
-- **Not verified by a person:** feel, pacing and the 45 to 60 minute
-  estimate; a physical controller (bindings are tested, a pad was not
+- **Not verified by a person:** feel, pacing and the running
+  time; a physical controller (bindings are tested, a pad was not
   used); the audio mix by ear.
 

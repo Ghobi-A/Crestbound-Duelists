@@ -9,10 +9,12 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-# Make the repository root importable regardless of where pytest is invoked.
+# Make the repository root and its tools (which import one another) importable
+# regardless of where pytest is invoked.
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+for folder in (ROOT / "tools", ROOT):
+    if str(folder) not in sys.path:
+        sys.path.insert(0, str(folder))
 
 
 @pytest.fixture(autouse=True)

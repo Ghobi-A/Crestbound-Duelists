@@ -413,6 +413,12 @@ func check_battle_flow(force_defeat: bool) -> void:
 	check(scene.state == scene.State.RESULT, "Battle did not reach result")
 	print("BATTLE_SMOKE_RESULT: force_defeat=%s victory=%s defeat=%s" % [force_defeat, scene.runtime.victory(), scene.runtime.defeat()])
 	check(scene.runtime.defeat() if force_defeat else scene.runtime.victory(), "Unexpected battle result")
+	if not force_defeat:
+		var poses: Array = scene.runtime.player_units.filter(func(u): return u.is_alive() and scene.sprites[u].has_frames("victory"))
+		check(not poses.is_empty() and poses.all(func(u): return scene.sprites[u]._state == "victory"), "The party holds its victory pose")
+	while scene.result_presentation == null and steps < 21000:
+		await get_tree().process_frame
+		steps += 1
 	check(scene.result_presentation != null, "Result presentation missing")
 	if force_defeat and scene.result_presentation != null:
 		var result: ResultPresentation = scene.result_presentation

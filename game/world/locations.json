@@ -1212,7 +1212,8 @@
           ],
           "show_if": [
             "stage>=morning",
-            "stage>=aftermath"
+            "stage>=aftermath",
+            "stage<festival"
           ]
         },
         {
@@ -1229,12 +1230,13 @@
           ],
           "show_if": [
             "stage>=morning",
-            "stage>=aftermath"
+            "stage>=aftermath",
+            "stage<civara"
           ]
         },
         {
           "name": "Tamsin",
-          "sprite_key": "townsfolk/farmhand_capped",
+          "sprite_key": "tamsin",
           "dialogue": "fountain_tamsin",
           "tile": [
             24,
@@ -2490,8 +2492,21 @@
         },
         {
           "tile": [
+            3,
+            9
+          ],
+          "verb": "Lift",
+          "flag": "crates_picked",
+          "show_if": [
+            "gell_crates_asked",
+            "!crates_picked"
+          ],
+          "text": "A crate of lamp oil, labelled INN in Gell's careful hand. It is heavier than Gell said."
+        },
+        {
+          "tile": [
             4,
-            10
+            9
           ],
           "verb": "Lift",
           "flag": "crates_picked",
@@ -2722,6 +2737,17 @@
           "loot": {
             "crowns": 12
           }
+        },
+        {
+          "tile": [
+            14,
+            5
+          ],
+          "verb": "Inspect",
+          "show_if": [
+            "stage>=festival"
+          ],
+          "text": "Joey's bed has been made. Joey has never made a bed. On the blanket there's a rind of cheese wax, with a neat round piece cut out of it."
         }
       ],
       "lights": [
@@ -2981,6 +3007,17 @@
             "stage>=morning"
           ],
           "text": "You lie down for a moment. It helps more than you expected."
+        },
+        {
+          "tile": [
+            13,
+            4
+          ],
+          "verb": "Inspect",
+          "show_if": [
+            "stage>=festival"
+          ],
+          "text": "The peg by the books is where your good coat lives. At the moment it's only a peg."
         },
         {
           "tile": [
@@ -3793,7 +3830,7 @@
         },
         {
           "name": "Roadside Traveller",
-          "sprite_key": "townsfolk/elder_woman",
+          "sprite_key": "traveller",
           "dialogue": "",
           "tile": [
             29,
@@ -5000,18 +5037,20 @@
       "subtitle": "The Classification Hall forecourt",
       "scene": "res://scenes/overworld/civara_forecourt.tscn",
       "rows": [
-        "##############################",
-        "##############################",
-        "##...........:::::..........##",
-        "##...........:::::..........##",
-        "##...........:::::..........##",
+        "#####%%%%%%%%%%%%%%%%%%%%#####",
+        "#####%%%%%%%%%%%%%%%%%%%%#####",
+        "##...%%%%%%%%%%%%%%%%%%%%...##",
+        "##...%%%%%%%%%%%%%%%%%%%%...##",
+        "##...%%%%%%%%%%%%%%%%%%%%...##",
+        "##...%%%%%%%%%%%%%%%%%%%%...##",
+        "##...%%%%%%%%%%%%%%%%%%%%...##",
+        "##...%%%%%%%%%%%%%%%%%%%%...##",
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
-        "##..::::::::::::::::::::::..##",
-        "##..::::::::::::::::::::::..##",
-        "##..::::::::::::::::::::::..##",
-        "##..::::::::::::::::::::::..##",
+        "##..::::::::::::::::::::::::::",
+        "##..::::::::::::::::::::::::::",
+        "##..::::::::::::::::::::::::::",
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
         "##..::::::::::::::::::::::..##",
@@ -5027,156 +5066,295 @@
       "ambience_id": "civara",
       "interior": false,
       "painted": {
-        "path_symbols": ":",
-        "path_material": "cobble"
+        "path_symbols": ":%",
+        "path_material": "paving"
       },
+      "blocked_symbols": [
+        "#",
+        "~",
+        "_",
+        "%"
+      ],
+      "facades": 8,
       "props": [
         {
-          "asset": "gate",
+          "asset": "house_dusk",
+          "tile": [
+            6,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            9,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            12,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_sky_m",
           "tile": [
             15,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_chalk",
+          "tile": [
+            18,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            21,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            5,
             6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_dusk_m",
+          "tile": [
+            11,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_sky_m",
+          "tile": [
+            19,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_sage",
+          "tile": [
+            25,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "classification_hall",
+          "tile": [
+            15,
+            8
           ]
         },
         {
-          "asset": "study",
+          "asset": "house_rose",
           "tile": [
             8,
-            6
+            8
           ]
         },
         {
-          "asset": "gell_shop",
+          "asset": "house_ochre_m",
           "tile": [
             22,
-            6
+            8
           ]
         },
         {
           "asset": "notice",
           "tile": [
-            8,
+            9,
+            12
+          ]
+        },
+        {
+          "asset": "stall_crimson",
+          "tile": [
+            22,
+            16
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            26,
             9
           ]
         },
         {
-          "asset": "crates",
+          "asset": "barrels",
           "tile": [
-            23,
-            12
+            4,
+            9
           ]
         },
         {
-          "asset": "crates",
+          "asset": "crest_lamp",
           "tile": [
-            24,
-            14
+            5,
+            11
           ]
         },
         {
-          "asset": "lamp",
-          "tile": [
-            6,
-            8
-          ]
-        },
-        {
-          "asset": "lamp",
+          "asset": "crest_lamp",
           "tile": [
             12,
-            8
+            10
           ]
         },
         {
-          "asset": "lamp",
+          "asset": "crest_lamp",
           "tile": [
             18,
-            8
+            10
           ]
         },
         {
-          "asset": "lamp",
-          "tile": [
-            24,
-            8
-          ]
-        },
-        {
-          "asset": "lamp",
-          "tile": [
-            6,
-            17
-          ]
-        },
-        {
-          "asset": "lamp",
-          "tile": [
-            24,
-            17
-          ]
-        },
-        {
-          "asset": "hedge",
-          "tile": [
-            5,
-            12
-          ]
-        },
-        {
-          "asset": "hedge",
-          "tile": [
-            5,
-            15
-          ]
-        },
-        {
-          "asset": "hedge",
+          "asset": "crest_lamp",
           "tile": [
             25,
             10
           ]
         },
         {
+          "asset": "crest_lamp",
+          "tile": [
+            6,
+            19
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            24,
+            19
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            11,
+            9
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            19,
+            9
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            6,
+            15
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            6,
+            17
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            23,
+            20
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            9,
+            21
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            20,
+            21
+          ]
+        },
+        {
           "asset": "tree",
           "tile": [
             3,
-            4
+            7
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            28,
+            8
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            3,
+            21
           ]
         },
         {
           "asset": "tree",
           "tile": [
             27,
-            4
+            21
           ]
         },
         {
           "asset": "tree",
           "tile": [
             3,
-            19
+            14
           ]
         },
         {
           "asset": "tree",
           "tile": [
-            27,
-            19
+            28,
+            17
           ]
         }
       ],
       "npcs": [
         {
           "name": "Avelan Clerk",
-          "sprite_key": "townsfolk/elder_woman",
+          "sprite_key": "clerk",
           "dialogue": "civara_clerk",
           "tile": [
             13,
-            8
+            10
           ],
           "facing": [
             0,
             1
+          ],
+          "show_if": [
+            "stage<festival"
           ]
         },
         {
@@ -5185,27 +5363,75 @@
           "dialogue": "almyra_civara",
           "tile": [
             18,
-            9
+            11
           ],
           "facing": [
             -1,
             0
           ],
           "show_if": [
-            "!civara_assessment_won"
+            "!civara_assessment_won",
+            "stage<festival"
           ]
         },
         {
-          "name": "Stall Keeper",
-          "sprite_key": "townsfolk/farmhand_capped",
-          "dialogue": "civara_stall",
+          "name": "Warden Almyra",
+          "sprite_key": "elara",
+          "dialogue": "ch2_almyra_square",
           "tile": [
-            22,
+            18,
+            11
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=festival",
+            "!seen_ch2_forum"
+          ]
+        },
+        {
+          "name": "Liora Sen",
+          "sprite_key": "mira",
+          "dialogue": "ch2_liora_square",
+          "tile": [
+            25,
             13
           ],
           "facing": [
             -1,
             0
+          ],
+          "show_if": [
+            "stage>=festival",
+            "!seen_ch2_forum"
+          ]
+        },
+        {
+          "name": "Stall Keeper",
+          "sprite_key": "visitor_lad",
+          "dialogue": "civara_stall",
+          "tile": [
+            25,
+            16
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "City Guard",
+          "sprite_key": "city_guard",
+          "dialogue": "civara_forum_guard",
+          "tile": [
+            26,
+            10
+          ],
+          "facing": [
+            0,
+            1
           ]
         }
       ],
@@ -5213,7 +5439,7 @@
         "entrance": {
           "tile": [
             15,
-            18
+            20
           ],
           "facing": [
             0,
@@ -5223,7 +5449,7 @@
         "hall_return": {
           "tile": [
             15,
-            8
+            9
           ],
           "facing": [
             0,
@@ -5233,7 +5459,7 @@
         "registry_return": {
           "tile": [
             8,
-            7
+            9
           ],
           "facing": [
             0,
@@ -5243,11 +5469,21 @@
         "provisioner_return": {
           "tile": [
             22,
-            7
+            9
           ],
           "facing": [
             0,
             1
+          ]
+        },
+        "forum_return": {
+          "tile": [
+            27,
+            12
+          ],
+          "facing": [
+            -1,
+            0
           ]
         }
       },
@@ -5256,7 +5492,7 @@
           "building_id": "hall",
           "tile": [
             15,
-            6
+            8
           ],
           "destination_location": "civara_hall",
           "destination_scene": "res://scenes/overworld/civara_hall.tscn",
@@ -5271,7 +5507,7 @@
           "building_id": "registry",
           "tile": [
             8,
-            6
+            8
           ],
           "destination_location": "civara_registry",
           "destination_scene": "res://scenes/overworld/civara_registry.tscn",
@@ -5286,7 +5522,7 @@
           "building_id": "provisioner",
           "tile": [
             22,
-            6
+            8
           ],
           "destination_location": "civara_provisioner",
           "destination_scene": "res://scenes/overworld/civara_provisioner.tscn",
@@ -5303,15 +5539,15 @@
           "tiles": [
             [
               14,
-              21
+              23
             ],
             [
               15,
-              21
+              23
             ],
             [
               16,
-              21
+              23
             ]
           ],
           "direction": [
@@ -5323,54 +5559,107 @@
           "transition_type": "fade",
           "verb": "Return",
           "marker": true
+        },
+        {
+          "tiles": [
+            [
+              29,
+              11
+            ],
+            [
+              29,
+              12
+            ],
+            [
+              29,
+              13
+            ]
+          ],
+          "direction": [
+            1,
+            0
+          ],
+          "destination_location": "civara_forum",
+          "destination_spawn": "west",
+          "transition_type": "fade",
+          "verb": "Enter",
+          "marker": true,
+          "steps": false,
+          "show_if": [
+            "seen_ch2_forecourt"
+          ]
         }
       ],
       "interactions": [
         {
           "tile": [
-            8,
-            9
+            9,
+            12
           ],
           "verb": "Read",
           "text": "CLASSIFICATION HALL. Registrants report to the clerk. Resonance testing in order of arrival. No Crest demonstrations in the forecourt."
         },
         {
           "tile": [
-            23,
-            12
+            22,
+            16
           ],
           "verb": "Browse",
-          "kind": "shop"
+          "kind": "shop",
+          "shop_title": "FORECOURT STALL"
+        },
+        {
+          "tile": [
+            21,
+            16
+          ],
+          "verb": "Browse",
+          "kind": "shop",
+          "shop_title": "FORECOURT STALL"
         }
       ],
       "lights": [
         {
           "tile": [
-            6,
-            8
+            5,
+            11
           ],
-          "color": "warm"
+          "color": "crest"
         },
         {
           "tile": [
             12,
-            8
+            10
           ],
-          "color": "warm"
+          "color": "crest"
         },
         {
           "tile": [
             18,
-            8
+            10
           ],
-          "color": "warm"
+          "color": "crest"
+        },
+        {
+          "tile": [
+            25,
+            10
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            6,
+            19
+          ],
+          "color": "crest"
         },
         {
           "tile": [
             24,
-            8
+            19
           ],
-          "color": "warm"
+          "color": "crest"
         }
       ],
       "recovery": {
@@ -5382,54 +5671,79 @@
         {
           "id": "civara_arrive",
           "dialogue": "civara_arrive"
+        },
+        {
+          "id": "ch2_forecourt",
+          "dialogue": "ch2_forecourt",
+          "show_if": [
+            "seen_ch2_wake"
+          ]
+        },
+        {
+          "id": "civara_forum_shut",
+          "dialogue": "civara_forum_shut",
+          "area": [
+            27,
+            11,
+            1,
+            3
+          ],
+          "once": false,
+          "show_if": [
+            "!seen_ch2_forecourt"
+          ],
+          "step_back": [
+            -1,
+            0
+          ]
         }
       ],
       "battle_background": {
         "rows": [
-          "....................",
-          "....................",
-          "....................",
-          "....................",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,"
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::"
         ],
         "props": [
           {
-            "asset": "route_oak",
-            "tile": [
-              1,
-              2
-            ]
-          },
-          {
-            "asset": "route_oak",
-            "tile": [
-              5,
-              2
-            ]
-          },
-          {
-            "asset": "route_oak",
+            "asset": "classification_hall",
             "tile": [
               10,
-              2
+              3
             ]
           },
           {
-            "asset": "route_oak",
+            "asset": "house_rose",
+            "tile": [
+              3,
+              3
+            ]
+          },
+          {
+            "asset": "house_ochre_m",
             "tile": [
               15,
-              2
+              3
             ]
           },
           {
-            "asset": "route_oak",
+            "asset": "crest_lamp",
             "tile": [
-              19,
-              2
+              6,
+              4
+            ]
+          },
+          {
+            "asset": "crest_lamp",
+            "tile": [
+              14,
+              4
             ]
           }
         ]
@@ -5511,6 +5825,9 @@
           "facing": [
             -1,
             0
+          ],
+          "show_if": [
+            "stage<festival"
           ]
         },
         {
@@ -5526,8 +5843,43 @@
             0
           ],
           "show_if": [
-            "!civara_assessment_won"
+            "!civara_assessment_won",
+            "stage<festival"
           ]
+        },
+        {
+          "name": "Warden Almyra",
+          "sprite_key": "elara",
+          "dialogue": "ch2_lodging",
+          "tile": [
+            12,
+            8
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=complete",
+            "stage<festival"
+          ]
+        },
+        {
+          "name": "Assessor",
+          "sprite_key": "assessor",
+          "dialogue": "",
+          "tile": [
+            6,
+            6
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "stage>=festival"
+          ],
+          "text": "I'm still finding bruises. Don't apologise. I've put them in the file."
         }
       ],
       "spawn_points": {
@@ -5625,6 +5977,14 @@
           "show_if": [
             "civara_assessment_won"
           ]
+        },
+        {
+          "id": "ch2_lodging",
+          "dialogue": "ch2_lodging",
+          "show_if": [
+            "stage>=complete",
+            "stage<festival"
+          ]
         }
       ]
     },
@@ -5656,6 +6016,13 @@
         "style": "candlelit"
       },
       "props": [
+        {
+          "asset": "wall_door",
+          "tile": [
+            12,
+            2
+          ]
+        },
         {
           "asset": "books",
           "tile": [
@@ -5729,7 +6096,7 @@
       "npcs": [
         {
           "name": "Registry Clerk",
-          "sprite_key": "townsfolk/elder_woman",
+          "sprite_key": "registrar",
           "dialogue": "civara_registry_clerk",
           "tile": [
             10,
@@ -5742,7 +6109,7 @@
         },
         {
           "name": "Waiting Courier",
-          "sprite_key": "townsfolk/farmhand_capped",
+          "sprite_key": "visitor_lad",
           "dialogue": "civara_registry_courier",
           "tile": [
             15,
@@ -5764,6 +6131,16 @@
             0,
             -1
           ]
+        },
+        "room_return": {
+          "tile": [
+            12,
+            3
+          ],
+          "facing": [
+            0,
+            1
+          ]
         }
       },
       "doors": [
@@ -5781,6 +6158,39 @@
           "locked_dialogue_id": "locked_door",
           "transition_type": "fade",
           "verb": "Leave"
+        },
+        {
+          "building_id": "civara_registry",
+          "tile": [
+            11,
+            12
+          ],
+          "destination_location": "civara_forecourt",
+          "destination_scene": "res://scenes/overworld/civara_forecourt.tscn",
+          "destination_spawn": "registry_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "registry_room",
+          "tile": [
+            12,
+            2
+          ],
+          "destination_location": "registry_room",
+          "destination_scene": "res://scenes/overworld/registry_room.tscn",
+          "destination_spawn": "entrance",
+          "return_spawn": "room_return",
+          "locked": false,
+          "locked_dialogue_id": "civara_upstairs",
+          "transition_type": "fade",
+          "verb": "Go up",
+          "show_if": [
+            "stage>=festival"
+          ]
         }
       ],
       "interactions": [
@@ -5867,17 +6277,49 @@
           "align_to_footprint": true
         },
         {
-          "asset": "jars",
+          "asset": "barrels",
           "tile": [
-            14,
+            12,
             4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            13,
+            5
           ],
           "align_to_footprint": true
         },
         {
           "asset": "jars",
           "tile": [
+            15,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "barrels",
+          "tile": [
             17,
+            3
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            18,
+            3
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            18,
             4
           ],
           "align_to_footprint": true
@@ -5919,11 +6361,11 @@
       "npcs": [
         {
           "name": "Provisioner",
-          "sprite_key": "townsfolk/herbalist_woman",
+          "sprite_key": "provisioner",
           "dialogue": "civara_provisioner_keeper",
           "tile": [
-            10,
-            7
+            12,
+            5
           ],
           "facing": [
             0,
@@ -5932,7 +6374,7 @@
         },
         {
           "name": "Visiting Duelist",
-          "sprite_key": "townsfolk/guard_sword",
+          "sprite_key": "visitor_duelist",
           "dialogue": "civara_provisioner_duelist",
           "tile": [
             15,
@@ -5971,12 +6413,36 @@
           "locked_dialogue_id": "locked_door",
           "transition_type": "fade",
           "verb": "Leave"
+        },
+        {
+          "building_id": "civara_provisioner",
+          "tile": [
+            11,
+            12
+          ],
+          "destination_location": "civara_forecourt",
+          "destination_scene": "res://scenes/overworld/civara_forecourt.tscn",
+          "destination_spawn": "provisioner_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
         }
       ],
       "interactions": [
         {
           "tile": [
-            12,
+            10,
+            5
+          ],
+          "verb": "Browse",
+          "kind": "shop",
+          "shop_title": "CIVARA PROVISIONER"
+        },
+        {
+          "tile": [
+            9,
             5
           ],
           "verb": "Browse",
@@ -6041,6 +6507,4198 @@
       "recovery": {
         "location": "civara_hall",
         "spawn": "entrance"
+      }
+    },
+    "registry_room": {
+      "id": "registry_room",
+      "name": "THE BORROWED ROOM",
+      "subtitle": "Public Registry, upstairs",
+      "hud_name": "THE BORROWED ROOM",
+      "scene": "res://scenes/overworld/registry_room.tscn",
+      "rows": [
+        "______________________",
+        "_____############_____",
+        "_____############_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwwwwwwwww#_____",
+        "_____#wwww::wwww#_____",
+        "_____############_____",
+        "______________________"
+      ],
+      "interior": true,
+      "music_id": "civara",
+      "ambience_id": "interior",
+      "props": [
+        {
+          "asset": "bed",
+          "tile": [
+            8,
+            5
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "books",
+          "tile": [
+            14,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
+            13,
+            8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            10,
+            3
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            15,
+            10
+          ]
+        },
+        {
+          "asset": "jars",
+          "tile": [
+            8,
+            10
+          ],
+          "align_to_footprint": true
+        }
+      ],
+      "npcs": [],
+      "spawn_points": {
+        "entrance": {
+          "tile": [
+            10,
+            10
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        },
+        "bed": {
+          "tile": [
+            9,
+            6
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        }
+      },
+      "doors": [
+        {
+          "building_id": "registry_room",
+          "tile": [
+            10,
+            12
+          ],
+          "destination_location": "civara_registry",
+          "destination_scene": "res://scenes/overworld/civara_registry.tscn",
+          "destination_spawn": "room_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "registry_room",
+          "tile": [
+            11,
+            12
+          ],
+          "destination_location": "civara_registry",
+          "destination_scene": "res://scenes/overworld/civara_registry.tscn",
+          "destination_spawn": "room_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        }
+      ],
+      "exits": [],
+      "interactions": [
+        {
+          "tile": [
+            8,
+            5
+          ],
+          "verb": "Inspect",
+          "text": "The bed is narrow and very clean. A card on the pillow says GUESTS, and somebody has added a question mark."
+        },
+        {
+          "tile": [
+            14,
+            4
+          ],
+          "verb": "Inspect",
+          "text": "Forty years of bound returns. Somebody has pressed a flower in Births, Deaths and Irregularities."
+        },
+        {
+          "tile": [
+            13,
+            8
+          ],
+          "verb": "Inspect",
+          "text": "Your classification papers. SOVEREIGN-CLASS ANOMALY, UNBONDED. Underneath, in smaller print: PETITION HELD."
+        },
+        {
+          "tile": [
+            8,
+            10
+          ],
+          "verb": "Inspect",
+          "text": "A jug, a basin and a towel. The towel is embroidered PROPERTY OF."
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            12,
+            4
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            8,
+            9
+          ],
+          "color": "warm"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "ch2_wake",
+          "dialogue": "ch2_wake",
+          "show_if": [
+            "stage>=festival"
+          ]
+        }
+      ],
+      "recovery": {
+        "location": "registry_room",
+        "spawn": "bed"
+      },
+      "painted_interior": {
+        "style": "candlelit"
+      }
+    },
+    "accord_hall": {
+      "id": "accord_hall",
+      "name": "ACCORD HALL",
+      "subtitle": "The Veiled Accord keeps its books here",
+      "hud_name": "ACCORD HALL",
+      "scene": "res://scenes/overworld/accord_hall.tscn",
+      "rows": [
+        "__________________________",
+        "_########################_",
+        "_########################_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwww::wwwwwwwwww#_",
+        "_########################_",
+        "__________________________"
+      ],
+      "interior": true,
+      "music_id": "civara",
+      "ambience_id": "interior",
+      "props": [
+        {
+          "asset": "crest_case",
+          "tile": [
+            5,
+            6
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "crest_case",
+          "tile": [
+            9,
+            6
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "reception",
+          "tile": [
+            13,
+            7
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "books",
+          "tile": [
+            18,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "desk",
+          "tile": [
+            20,
+            9
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
+            5,
+            12
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "books",
+          "tile": [
+            21,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            23,
+            12
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            2,
+            13
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            23,
+            5
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Avelan Clerk",
+          "sprite_key": "clerk",
+          "dialogue": "ch2_register",
+          "tile": [
+            15,
+            7
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "Provost Rusk",
+          "sprite_key": "rusk",
+          "dialogue": "ch2_rusk",
+          "tile": [
+            18,
+            9
+          ],
+          "facing": [
+            -1,
+            0
+          ]
+        },
+        {
+          "name": "Liora Sen",
+          "sprite_key": "mira",
+          "dialogue": "ch2_medical",
+          "tile": [
+            8,
+            12
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "!medical_done"
+          ]
+        },
+        {
+          "name": "Applicant",
+          "sprite_key": "visitor_lass",
+          "dialogue": "ch2_applicant",
+          "tile": [
+            7,
+            8
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "show_if": [
+            "stage<practicals"
+          ]
+        },
+        {
+          "name": "Hall Attendant",
+          "sprite_key": "city_guard",
+          "dialogue": "",
+          "tile": [
+            3,
+            7
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "One at a time, hands open, nothing in your pockets. If it answers, you'll know. People always ask how they'll know. They know."
+        },
+        {
+          "name": "Farm Hand",
+          "sprite_key": "visitor_lad",
+          "dialogue": "",
+          "tile": [
+            10,
+            10
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "text": "Eleven days' walk. My gran came in her year and nothing answered, so she had a look at the fountain and went home. She still talks about the fountain.",
+          "show_if": [
+            "stage<duel"
+          ]
+        },
+        {
+          "name": "Nervous Father",
+          "sprite_key": "merchant",
+          "dialogue": "",
+          "tile": [
+            10,
+            12
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "text": "My daughter's in the queue. I keep hoping it answers. Then I read the notice about what happens if she's certified and I hope the other thing.",
+          "show_if": [
+            "stage<duel"
+          ]
+        }
+      ],
+      "spawn_points": {
+        "entrance": {
+          "tile": [
+            12,
+            12
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        }
+      },
+      "doors": [
+        {
+          "building_id": "accord_hall",
+          "tile": [
+            12,
+            14
+          ],
+          "destination_location": "civara_forum",
+          "destination_scene": "res://scenes/overworld/civara_forum.tscn",
+          "destination_spawn": "accord_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "accord_hall",
+          "tile": [
+            13,
+            14
+          ],
+          "destination_location": "civara_forum",
+          "destination_scene": "res://scenes/overworld/civara_forum.tscn",
+          "destination_spawn": "accord_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        }
+      ],
+      "exits": [],
+      "interactions": [
+        {
+          "tile": [
+            5,
+            6
+          ],
+          "verb": "Look",
+          "dialogue": "ch2_trays"
+        },
+        {
+          "tile": [
+            9,
+            6
+          ],
+          "verb": "Look",
+          "dialogue": "ch2_trays"
+        },
+        {
+          "tile": [
+            18,
+            4
+          ],
+          "verb": "Read",
+          "kind": "lore",
+          "lore": "accord_ranks",
+          "text": "A framed schedule hangs beside the shelves, in letters large enough to read from the queue."
+        },
+        {
+          "tile": [
+            21,
+            4
+          ],
+          "verb": "Read",
+          "kind": "lore",
+          "lore": "accord_surrender",
+          "text": "One volume is on a chain. It falls open at a page a great many people have wanted to read."
+        },
+        {
+          "tile": [
+            20,
+            9
+          ],
+          "verb": "Inspect",
+          "text": "The Provost's desk. Two trays, IN and HELD. The second one is taller. A single folded form is kept under the glass, face down."
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            5,
+            7
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            13,
+            7
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            20,
+            8
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            5,
+            11
+          ],
+          "color": "warm"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "ch2_answering",
+          "dialogue": "ch2_answering",
+          "show_if": [
+            "seen_ch2_forum"
+          ]
+        }
+      ],
+      "recovery": {
+        "location": "candidates_lodge",
+        "spawn": "entrance"
+      },
+      "painted_interior": {
+        "style": "civic"
+      }
+    },
+    "candidates_lodge": {
+      "id": "candidates_lodge",
+      "name": "CANDIDATES' LODGE",
+      "subtitle": "Beds for four hundred. Hooks for nine.",
+      "hud_name": "CANDIDATES' LODGE",
+      "scene": "res://scenes/overworld/candidates_lodge.tscn",
+      "rows": [
+        "______________________",
+        "_####################_",
+        "_####################_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwwwwwwwwwwwww#_",
+        "_#wwwwwwww::wwwwwwww#_",
+        "_####################_",
+        "______________________"
+      ],
+      "interior": true,
+      "music_id": "civara",
+      "ambience_id": "interior",
+      "props": [
+        {
+          "asset": "hearth",
+          "tile": [
+            6,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "books",
+          "tile": [
+            10,
+            4
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "table",
+          "tile": [
+            7,
+            8
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "counter",
+          "tile": [
+            4,
+            11
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "partition",
+          "tile": [
+            13,
+            7
+          ]
+        },
+        {
+          "asset": "bed",
+          "tile": [
+            15,
+            5
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "bed",
+          "tile": [
+            18,
+            5
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "bed",
+          "tile": [
+            15,
+            10
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "weapon_rack",
+          "tile": [
+            8,
+            11
+          ],
+          "align_to_footprint": true
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            2,
+            4
+          ]
+        },
+        {
+          "asset": "interior_plant",
+          "tile": [
+            12,
+            3
+          ]
+        },
+        {
+          "asset": "chest",
+          "tile": [
+            18,
+            10
+          ],
+          "collected_asset": "chest_open",
+          "collected_flag": "lodge_chest_opened",
+          "align_to_footprint": true
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Rin",
+          "sprite_key": "rin",
+          "dialogue": "ch2_night_rin",
+          "tile": [
+            9,
+            8
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=lodge_night",
+            "stage<crossing"
+          ]
+        },
+        {
+          "name": "Lodge Keeper",
+          "sprite_key": "lodge_keeper",
+          "dialogue": "",
+          "tile": [
+            3,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "Boots off, blades on the rack, no duels indoors. Breakfast is before you'd like it to be."
+        },
+        {
+          "name": "Off-duty Duelist",
+          "sprite_key": "visitor_duelist",
+          "dialogue": "",
+          "tile": [
+            11,
+            6
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "text": "I was certified six years ago. I still come back for Trial week. Nobody will ever look at you again the way this city does tonight.",
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Marek",
+          "sprite_key": "marek",
+          "dialogue": "ch2_marek",
+          "tile": [
+            5,
+            6
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=lodge_night",
+            "stage<crossing"
+          ]
+        }
+      ],
+      "spawn_points": {
+        "entrance": {
+          "tile": [
+            10,
+            10
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        }
+      },
+      "doors": [
+        {
+          "building_id": "candidates_lodge",
+          "tile": [
+            10,
+            12
+          ],
+          "destination_location": "trial_yard",
+          "destination_scene": "res://scenes/overworld/trial_yard.tscn",
+          "destination_spawn": "lodge_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        },
+        {
+          "building_id": "candidates_lodge",
+          "tile": [
+            11,
+            12
+          ],
+          "destination_location": "trial_yard",
+          "destination_scene": "res://scenes/overworld/trial_yard.tscn",
+          "destination_spawn": "lodge_return",
+          "return_spawn": "entrance",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Leave"
+        }
+      ],
+      "exits": [],
+      "interactions": [
+        {
+          "tile": [
+            6,
+            4
+          ],
+          "verb": "Warm hands",
+          "text": "The fire is real. The one in the next grate is Crest-fire, blue and very tidy, and nobody sits by it."
+        },
+        {
+          "tile": [
+            10,
+            4
+          ],
+          "verb": "Read",
+          "text": "Past candidates have written in the back of every book. Mostly names. Mostly a year. One says: GO HOME WHILE IT IS STILL YOUR IDEA."
+        },
+        {
+          "tile": [
+            15,
+            5
+          ],
+          "verb": "Rest",
+          "dialogue": "ch2_bed"
+        },
+        {
+          "tile": [
+            15,
+            10
+          ],
+          "verb": "Rest",
+          "dialogue": "ch2_bed"
+        },
+        {
+          "tile": [
+            18,
+            5
+          ],
+          "verb": "Inspect",
+          "text": "Somebody has folded this blanket with military corners. There is a name-card on the pillow, turned to the wall."
+        },
+        {
+          "tile": [
+            17,
+            10
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "lodge_chest_opened",
+          "text": "Things past candidates left behind. A note is pinned inside the lid: IF YOU NEED IT, IT WAS ALWAYS YOURS.",
+          "loot": {
+            "items": {
+              "hi_potion": 1,
+              "smelling_salts": 1
+            }
+          }
+        },
+        {
+          "tile": [
+            18,
+            10
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "lodge_chest_opened",
+          "text": "Things past candidates left behind. A note is pinned inside the lid: IF YOU NEED IT, IT WAS ALWAYS YOURS.",
+          "loot": {
+            "items": {
+              "hi_potion": 1,
+              "smelling_salts": 1
+            }
+          }
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            6,
+            5
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            7,
+            7
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            17,
+            4
+          ],
+          "color": "warm"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "ch2_night",
+          "dialogue": "ch2_night",
+          "show_if": [
+            "stage>=lodge_night",
+            "stage<crossing"
+          ]
+        }
+      ],
+      "recovery": {
+        "location": "candidates_lodge",
+        "spawn": "entrance"
+      },
+      "painted_interior": {
+        "style": "candlelit"
+      }
+    },
+    "civara_forum": {
+      "id": "civara_forum",
+      "name": "GRAND FORUM",
+      "subtitle": "Civara, in Trial week",
+      "hud_name": "GRAND FORUM",
+      "scene": "res://scenes/overworld/civara_forum.tscn",
+      "rows": [
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "#:::::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "::::::::::::::::::::::::::::::::::::::::",
+        "::::::::::::::::::::::::::::::::::::::::",
+        "::::::::::::::::::::::::::::::::::::::::",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "##:::::::::....::::::::::....:::::::::##",
+        "##:::::::::....::::::::::....:::::::::##",
+        "##:::::::::....::::::::::....:::::::::##",
+        "##:::::::::....::::::::::....:::::::::##",
+        "##:::::::::....::::::::::....:::::::::##",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::::##",
+        "::::::::::::::::::::::::::::::::::::::::",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^~~~~~~~"
+      ],
+      "interior": false,
+      "music_id": "civara",
+      "ambience_id": "civara",
+      "props": [
+        {
+          "asset": "house_dusk",
+          "tile": [
+            2,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            5,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            8,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_sky_m",
+          "tile": [
+            11,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_chalk",
+          "tile": [
+            14,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            17,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_dusk",
+          "tile": [
+            20,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            23,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            26,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_sky_m",
+          "tile": [
+            29,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_chalk",
+          "tile": [
+            32,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            35,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_dusk",
+          "tile": [
+            2,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_rose",
+          "tile": [
+            7,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            12,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_sage",
+          "tile": [
+            26,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_chalk",
+          "tile": [
+            31,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            38,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_ochre",
+          "tile": [
+            4,
+            8
+          ]
+        },
+        {
+          "asset": "house_sage_m",
+          "tile": [
+            6,
+            8
+          ]
+        },
+        {
+          "asset": "house_chalk_m",
+          "tile": [
+            9,
+            8
+          ]
+        },
+        {
+          "asset": "house_sky",
+          "tile": [
+            28,
+            8
+          ]
+        },
+        {
+          "asset": "house_dusk",
+          "tile": [
+            33,
+            8
+          ]
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            36,
+            8
+          ]
+        },
+        {
+          "asset": "accord_hall",
+          "tile": [
+            19,
+            9
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            14,
+            8
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            25,
+            8
+          ]
+        },
+        {
+          "asset": "fountain",
+          "tile": [
+            19,
+            18
+          ]
+        },
+        {
+          "asset": "stall_badges",
+          "tile": [
+            7,
+            15
+          ]
+        },
+        {
+          "asset": "stall_green",
+          "tile": [
+            7,
+            20
+          ]
+        },
+        {
+          "asset": "stall_crimson",
+          "tile": [
+            32,
+            19
+          ]
+        },
+        {
+          "asset": "odds_board",
+          "tile": [
+            31,
+            13
+          ]
+        },
+        {
+          "asset": "notice",
+          "tile": [
+            28,
+            12
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            13,
+            19
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            27,
+            19
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            13,
+            20
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            27,
+            20
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            12,
+            16
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            26,
+            16
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            15,
+            11
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            23,
+            11
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            1,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            4,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            7,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            10,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            13,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            16,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            19,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            22,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            25,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            28,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            34,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            37,
+            25
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            10,
+            9
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            29,
+            9
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            5,
+            17
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            34,
+            16
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            36,
+            18
+          ]
+        },
+        {
+          "asset": "bunting",
+          "tile": [
+            8,
+            4
+          ]
+        },
+        {
+          "asset": "bunting",
+          "tile": [
+            31,
+            4
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            4,
+            10
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            13,
+            11
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            25,
+            11
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            35,
+            10
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            4,
+            21
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            10,
+            22
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            28,
+            22
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            36,
+            21
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Liora Sen",
+          "sprite_key": "mira",
+          "dialogue": "ch2_liora_forum",
+          "tile": [
+            17,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage<registration"
+          ]
+        },
+        {
+          "name": "Badge Seller",
+          "sprite_key": "seller",
+          "dialogue": "ch2_badges",
+          "tile": [
+            10,
+            15
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        {
+          "name": "Card Collector",
+          "sprite_key": "card_child",
+          "dialogue": "ch2_cards",
+          "tile": [
+            16,
+            21
+          ],
+          "facing": [
+            1,
+            0
+          ]
+        },
+        {
+          "name": "Odds Keeper",
+          "sprite_key": "visitor_trader",
+          "dialogue": "ch2_odds",
+          "tile": [
+            33,
+            13
+          ],
+          "facing": [
+            -1,
+            0
+          ]
+        },
+        {
+          "name": "Orsolo Agent",
+          "sprite_key": "orsolo_agent",
+          "dialogue": "ch2_sponsor",
+          "tile": [
+            24,
+            15
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "City Guard",
+          "sprite_key": "city_guard",
+          "dialogue": "",
+          "tile": [
+            28,
+            24
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "text": "Steps down to Lower Civara. Nothing festive that way unless you're fond of laundry."
+        },
+        {
+          "name": "Visitor from Solharbor",
+          "sprite_key": "visitor_lady",
+          "dialogue": "",
+          "tile": [
+            21,
+            22
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "text": "In Solharbor we'd have sold the fountain by now. Very handsome, though. What does it earn?"
+        },
+        {
+          "name": "Belgrave Officer",
+          "sprite_key": "visitor_duelist",
+          "dialogue": "",
+          "tile": [
+            11,
+            12
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "At home we parade ours in ranks. Here they put them on a poster. I'm told the poster is the kinder one."
+        },
+        {
+          "name": "Lamplighter",
+          "sprite_key": "lamplighter",
+          "dialogue": "",
+          "tile": [
+            5,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "Crest-fire. Never needs oil, never blows out. There's a bearer at the end of every street keeping his row lit. It's honest work. Don't ask him about holidays."
+        },
+        {
+          "name": "Festival-goer",
+          "sprite_key": "visitor_lass",
+          "dialogue": "",
+          "tile": [
+            14,
+            14
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "text": "We come every year! I had a favourite once. She was certified and then she was posted somewhere, and nobody at the stall could tell me where."
+        },
+        {
+          "name": "Small Boy",
+          "sprite_key": "child",
+          "dialogue": "",
+          "tile": [
+            22,
+            20
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "I'm going to be S-rank. I've already got the gloves."
+        }
+      ],
+      "spawn_points": {
+        "west": {
+          "tile": [
+            1,
+            12
+          ],
+          "facing": [
+            1,
+            0
+          ]
+        },
+        "entrance": {
+          "tile": [
+            1,
+            12
+          ],
+          "facing": [
+            1,
+            0
+          ]
+        },
+        "accord_return": {
+          "tile": [
+            19,
+            10
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        "east": {
+          "tile": [
+            38,
+            12
+          ],
+          "facing": [
+            -1,
+            0
+          ]
+        },
+        "steps": {
+          "tile": [
+            31,
+            26
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        }
+      },
+      "doors": [
+        {
+          "building_id": "accord",
+          "tile": [
+            19,
+            9
+          ],
+          "destination_location": "accord_hall",
+          "destination_scene": "res://scenes/overworld/accord_hall.tscn",
+          "destination_spawn": "entrance",
+          "return_spawn": "accord_return",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Enter"
+        }
+      ],
+      "exits": [
+        {
+          "tiles": [
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "direction": [
+            -1,
+            0
+          ],
+          "destination_location": "civara_forecourt",
+          "destination_spawn": "forum_return",
+          "transition_type": "fade",
+          "verb": "Return",
+          "marker": true,
+          "steps": false
+        },
+        {
+          "tiles": [
+            [
+              39,
+              11
+            ],
+            [
+              39,
+              12
+            ],
+            [
+              39,
+              13
+            ]
+          ],
+          "direction": [
+            1,
+            0
+          ],
+          "destination_location": "trial_yard",
+          "destination_spawn": "west",
+          "transition_type": "fade",
+          "verb": "Enter",
+          "marker": true,
+          "steps": false,
+          "show_if": [
+            "medical_done"
+          ]
+        },
+        {
+          "tiles": [
+            [
+              30,
+              28
+            ],
+            [
+              31,
+              28
+            ],
+            [
+              32,
+              28
+            ]
+          ],
+          "direction": [
+            0,
+            1
+          ],
+          "destination_location": "lower_civara",
+          "destination_spawn": "steps",
+          "transition_type": "fade",
+          "verb": "Enter",
+          "marker": true,
+          "steps": false
+        }
+      ],
+      "interactions": [
+        {
+          "tile": [
+            7,
+            15
+          ],
+          "verb": "Look",
+          "dialogue": "ch2_badges"
+        },
+        {
+          "tile": [
+            6,
+            15
+          ],
+          "verb": "Look",
+          "dialogue": "ch2_badges"
+        },
+        {
+          "tile": [
+            31,
+            13
+          ],
+          "verb": "Read",
+          "dialogue": "ch2_odds"
+        },
+        {
+          "tile": [
+            30,
+            13
+          ],
+          "verb": "Read",
+          "dialogue": "ch2_odds"
+        },
+        {
+          "tile": [
+            7,
+            20
+          ],
+          "verb": "Browse",
+          "kind": "shop",
+          "shop_title": "THE GREEN AWNING"
+        },
+        {
+          "tile": [
+            6,
+            20
+          ],
+          "verb": "Browse",
+          "kind": "shop",
+          "shop_title": "THE GREEN AWNING"
+        },
+        {
+          "tile": [
+            32,
+            19
+          ],
+          "verb": "Look",
+          "text": "Prudentian lenses, Veritas inks and a tray of the First Warden's fingernails, slightly used."
+        },
+        {
+          "tile": [
+            31,
+            19
+          ],
+          "verb": "Look",
+          "text": "Prudentian lenses, Veritas inks and a tray of the First Warden's fingernails, slightly used."
+        },
+        {
+          "tile": [
+            28,
+            12
+          ],
+          "verb": "Read",
+          "kind": "lore",
+          "lore": "civara_districts",
+          "text": "A map of the city, painted on enamel. YOU ARE HERE has been worn away by fingers."
+        },
+        {
+          "tile": [
+            4,
+            8
+          ],
+          "verb": "Read",
+          "text": "A glover's. The gloves in the window are signed by three champions. The signatures are printed."
+        },
+        {
+          "tile": [
+            6,
+            8
+          ],
+          "verb": "Read",
+          "text": "LODGINGS. A card in the window: NO CANDIDATES. Under it, in the same hand: CERTIFIED DUELISTS HALF PRICE."
+        },
+        {
+          "tile": [
+            28,
+            8
+          ],
+          "verb": "Read",
+          "text": "OFFICE OF THE HOUSE OF ORSOLO. Sponsorship by appointment. The brass has been polished until the words are going."
+        },
+        {
+          "tile": [
+            36,
+            8
+          ],
+          "verb": "Read",
+          "text": "A bookshop. The whole window is one title: SO YOUR CHILD HAS BEEN ANSWERED."
+        },
+        {
+          "tile": [
+            17,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            17,
+            17
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            17,
+            18
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            17,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            18,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            18,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            19,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            19,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            20,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            20,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            17
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            18
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            4,
+            10
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            13,
+            11
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            25,
+            11
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            35,
+            10
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            4,
+            21
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            10,
+            22
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            28,
+            22
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            36,
+            21
+          ],
+          "color": "crest"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "ch2_forum",
+          "dialogue": "ch2_forum",
+          "show_if": [
+            "stage>=festival"
+          ]
+        },
+        {
+          "id": "ch2_yard_shut",
+          "dialogue": "ch2_yard_shut",
+          "area": [
+            37,
+            11,
+            1,
+            3
+          ],
+          "once": false,
+          "show_if": [
+            "!medical_done"
+          ],
+          "step_back": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "recovery": {
+        "location": "candidates_lodge",
+        "spawn": "entrance"
+      },
+      "painted": {
+        "path_symbols": ":^%",
+        "path_material": "paving"
+      },
+      "facades": 9,
+      "blocked_symbols": [
+        "#",
+        "~",
+        "_",
+        "%"
+      ]
+    },
+    "trial_yard": {
+      "id": "trial_yard",
+      "name": "TRIAL YARD",
+      "subtitle": "Duelist Quarter",
+      "hud_name": "TRIAL YARD",
+      "scene": "res://scenes/overworld/trial_yard.tscn",
+      "rows": [
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "::::::::::::::::::::::::::::::::::::::",
+        "::::::::::::::::::::::::::::::::::::::",
+        "::::::::::::::::::::::::::::::::::::::",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "##.....::::::::::::::::::::::::.....##",
+        "##.....::::::::::::::::::::::::.....##",
+        "##.....::::::::::::::::::::::::.....##",
+        "##.....::::::::::::::::::::::::.....##",
+        "##::::::::::::::::::::::::::::::::::##",
+        "######################################",
+        "######################################"
+      ],
+      "interior": false,
+      "music_id": "civara",
+      "ambience_id": "civara",
+      "props": [
+        {
+          "asset": "house_dusk",
+          "tile": [
+            3,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            6,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            9,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_sky_m",
+          "tile": [
+            12,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_chalk",
+          "tile": [
+            15,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            18,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_dusk",
+          "tile": [
+            21,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            24,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            27,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_sky_m",
+          "tile": [
+            30,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_chalk",
+          "tile": [
+            33,
+            4
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_sage",
+          "tile": [
+            3,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            13,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_ochre",
+          "tile": [
+            20,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_sky",
+          "tile": [
+            35,
+            6
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "candidates_lodge",
+          "tile": [
+            8,
+            8
+          ]
+        },
+        {
+          "asset": "house_chalk",
+          "tile": [
+            16,
+            8
+          ]
+        },
+        {
+          "asset": "crown_arena",
+          "tile": [
+            25,
+            8
+          ]
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            32,
+            8
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            19,
+            7
+          ]
+        },
+        {
+          "asset": "trial_ring",
+          "tile": [
+            19,
+            19
+          ]
+        },
+        {
+          "asset": "weapon_rack",
+          "tile": [
+            11,
+            11
+          ]
+        },
+        {
+          "asset": "weapon_rack",
+          "tile": [
+            32,
+            14
+          ]
+        },
+        {
+          "asset": "training_dummy",
+          "tile": [
+            5,
+            15
+          ]
+        },
+        {
+          "asset": "training_dummy",
+          "tile": [
+            8,
+            15
+          ]
+        },
+        {
+          "asset": "training_dummy",
+          "tile": [
+            5,
+            19
+          ]
+        },
+        {
+          "asset": "training_dummy",
+          "tile": [
+            8,
+            19
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            12,
+            15
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            26,
+            15
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            12,
+            23
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            26,
+            23
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            20,
+            10
+          ]
+        },
+        {
+          "asset": "standard",
+          "tile": [
+            30,
+            10
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            3,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            6,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            9,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            12,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            15,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            18,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            21,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            24,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            27,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            30,
+            25
+          ]
+        },
+        {
+          "asset": "balustrade",
+          "tile": [
+            33,
+            25
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            5,
+            24
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            33,
+            24
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            9,
+            24
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            29,
+            24
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            12,
+            9
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            35,
+            18
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            34,
+            18
+          ]
+        },
+        {
+          "asset": "bunting",
+          "tile": [
+            16,
+            4
+          ]
+        },
+        {
+          "asset": "bunting_short",
+          "tile": [
+            32,
+            4
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            3,
+            10
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            13,
+            10
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            35,
+            10
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            9,
+            23
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            29,
+            23
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Marshal Garrick",
+          "sprite_key": "garrick",
+          "dialogue": "ch2_garrick",
+          "tile": [
+            19,
+            14
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage<crossing"
+          ]
+        },
+        {
+          "name": "Rin",
+          "sprite_key": "rin",
+          "dialogue": "ch2_rin",
+          "tile": [
+            14,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=practicals",
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Lucien Voss",
+          "sprite_key": "lucien",
+          "dialogue": "ch2_lucien",
+          "tile": [
+            24,
+            12
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Severin",
+          "sprite_key": "severin",
+          "dialogue": "ch2_severin",
+          "tile": [
+            29,
+            11
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Marek",
+          "sprite_key": "marek",
+          "dialogue": "ch2_marek",
+          "tile": [
+            10,
+            18
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Dagny",
+          "sprite_key": "dagny",
+          "dialogue": "ch2_dagny",
+          "tile": [
+            6,
+            17
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Sorrel",
+          "sprite_key": "sorrel",
+          "dialogue": "ch2_sorrel",
+          "tile": [
+            30,
+            21
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Evander Loring",
+          "sprite_key": "evander",
+          "dialogue": "ch2_evander",
+          "tile": [
+            29,
+            16
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Liora Sen",
+          "sprite_key": "mira",
+          "dialogue": "ch2_liora_yard",
+          "tile": [
+            16,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "seep_closed",
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Autograph Hunter",
+          "sprite_key": "visitor_lady",
+          "dialogue": "",
+          "tile": [
+            22,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "Are you anyone yet? No? Sign it anyway. I've a cousin who sold one of these for a horse.",
+          "show_if": [
+            "stage<lodge_night"
+          ]
+        },
+        {
+          "name": "Yard Steward",
+          "sprite_key": "city_guard",
+          "dialogue": "",
+          "tile": [
+            34,
+            12
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "text": "The road to the Crossing opens at first bell tomorrow. Until then it's a wall with a good view.",
+          "show_if": [
+            "stage<crossing"
+          ]
+        }
+      ],
+      "spawn_points": {
+        "west": {
+          "tile": [
+            1,
+            12
+          ],
+          "facing": [
+            1,
+            0
+          ]
+        },
+        "entrance": {
+          "tile": [
+            1,
+            12
+          ],
+          "facing": [
+            1,
+            0
+          ]
+        },
+        "lodge_return": {
+          "tile": [
+            8,
+            9
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        "ring": {
+          "tile": [
+            19,
+            15
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        },
+        "gate_return": {
+          "tile": [
+            36,
+            12
+          ],
+          "facing": [
+            -1,
+            0
+          ]
+        }
+      },
+      "doors": [
+        {
+          "building_id": "lodge",
+          "tile": [
+            8,
+            8
+          ],
+          "destination_location": "candidates_lodge",
+          "destination_scene": "res://scenes/overworld/candidates_lodge.tscn",
+          "destination_spawn": "entrance",
+          "return_spawn": "lodge_return",
+          "locked": false,
+          "locked_dialogue_id": "locked_door",
+          "transition_type": "fade",
+          "verb": "Enter"
+        }
+      ],
+      "exits": [
+        {
+          "tiles": [
+            [
+              0,
+              11
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              13
+            ]
+          ],
+          "direction": [
+            -1,
+            0
+          ],
+          "destination_location": "civara_forum",
+          "destination_spawn": "east",
+          "transition_type": "fade",
+          "verb": "Return",
+          "marker": true,
+          "steps": false
+        },
+        {
+          "tiles": [
+            [
+              37,
+              11
+            ],
+            [
+              37,
+              12
+            ],
+            [
+              37,
+              13
+            ]
+          ],
+          "direction": [
+            1,
+            0
+          ],
+          "destination_location": "crossing_gate",
+          "destination_spawn": "road",
+          "transition_type": "fade",
+          "verb": "Travel",
+          "marker": true,
+          "steps": false,
+          "show_if": [
+            "stage>=crossing"
+          ]
+        }
+      ],
+      "interactions": [
+        {
+          "tile": [
+            25,
+            8
+          ],
+          "verb": "Go up",
+          "dialogue": "ch2_arena"
+        },
+        {
+          "tile": [
+            16,
+            8
+          ],
+          "verb": "Read",
+          "text": "MESSRS TALLIS, OUTFITTERS TO THE TRIAL. The dummy in the window has a better coat than anybody in the yard."
+        },
+        {
+          "tile": [
+            32,
+            8
+          ],
+          "verb": "Read",
+          "text": "A school for young Duelists. Ages six to eleven. The motto over the door is STAND WHERE THEY CAN SEE YOU."
+        },
+        {
+          "tile": [
+            11,
+            11
+          ],
+          "verb": "Inspect",
+          "text": "Practice blades, blunt and honest. Someone has scratched a tally of broken wrists into the rack. It is not a short tally."
+        },
+        {
+          "tile": [
+            5,
+            15
+          ],
+          "verb": "Inspect",
+          "dialogue": "ch2_dummy"
+        },
+        {
+          "tile": [
+            8,
+            15
+          ],
+          "verb": "Inspect",
+          "dialogue": "ch2_dummy"
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            3,
+            10
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            13,
+            10
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            35,
+            10
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            9,
+            23
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            29,
+            23
+          ],
+          "color": "crest"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "ch2_yard",
+          "dialogue": "ch2_yard",
+          "show_if": [
+            "medical_done"
+          ]
+        },
+        {
+          "id": "ch2_one_after",
+          "dialogue": "ch2_one_after",
+          "show_if": [
+            "practical_one_done"
+          ]
+        },
+        {
+          "id": "ch2_two_after",
+          "dialogue": "ch2_two_after",
+          "show_if": [
+            "practical_two_done"
+          ]
+        },
+        {
+          "id": "ch2_duel_after",
+          "dialogue": "ch2_duel_after",
+          "show_if": [
+            "rin_bout_done"
+          ]
+        },
+        {
+          "id": "ch2_road_shut",
+          "dialogue": "ch2_road_shut",
+          "area": [
+            35,
+            11,
+            1,
+            3
+          ],
+          "once": false,
+          "show_if": [
+            "stage<crossing"
+          ],
+          "step_back": [
+            -1,
+            0
+          ]
+        }
+      ],
+      "recovery": {
+        "location": "candidates_lodge",
+        "spawn": "entrance"
+      },
+      "painted": {
+        "path_symbols": ":^%",
+        "path_material": "paving"
+      },
+      "facades": 8,
+      "blocked_symbols": [
+        "#",
+        "~",
+        "_",
+        "%"
+      ],
+      "battle_background": {
+        "rows": [
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::"
+        ],
+        "props": [
+          {
+            "asset": "trial_ring",
+            "tile": [
+              10,
+              6
+            ],
+            "stretch": [
+              1.72,
+              0.86
+            ]
+          },
+          {
+            "asset": "candidates_lodge",
+            "tile": [
+              3,
+              3
+            ]
+          },
+          {
+            "asset": "crown_arena",
+            "tile": [
+              10,
+              3
+            ]
+          },
+          {
+            "asset": "house_rose_m",
+            "tile": [
+              16,
+              3
+            ]
+          },
+          {
+            "asset": "standard",
+            "tile": [
+              6,
+              4
+            ]
+          },
+          {
+            "asset": "standard",
+            "tile": [
+              14,
+              4
+            ]
+          }
+        ]
+      }
+    },
+    "crossing_gate": {
+      "id": "crossing_gate",
+      "name": "THE CROSSING",
+      "subtitle": "The north road, before the first bell",
+      "hud_name": "THE CROSSING",
+      "scene": "res://scenes/overworld/crossing_gate.tscn",
+      "rows": [
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "##############################",
+        "#######.................######",
+        "#######......:::::......######",
+        "#######......:::::......######",
+        "##...........:::::..........##",
+        "##...........:::::..........##",
+        "##.....::::::::::::::::.....##",
+        "##.....::::::::::::::::.....##",
+        "##.....::::::::::::::::.....##",
+        "##.....::::::::::::::::.....##",
+        "##.....::::::::::::::::.....##",
+        "##.....::::::::::::::::.....##",
+        "##...........:::::..........##",
+        "##...........:::::..........##",
+        "##...........:::::..........##",
+        "##...........:::::..........##",
+        "##...........:::::..........##",
+        "##...........:::::..........##",
+        "##############:::#############",
+        "##############:::#############"
+      ],
+      "interior": false,
+      "music_id": "civara",
+      "ambience_id": "route",
+      "props": [
+        {
+          "asset": "gate",
+          "tile": [
+            15,
+            6
+          ]
+        },
+        {
+          "asset": "wall",
+          "tile": [
+            11,
+            7
+          ]
+        },
+        {
+          "asset": "wall",
+          "tile": [
+            19,
+            7
+          ]
+        },
+        {
+          "asset": "wall",
+          "tile": [
+            8,
+            7
+          ]
+        },
+        {
+          "asset": "wall",
+          "tile": [
+            22,
+            7
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            22,
+            17
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            24,
+            18
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            20,
+            17
+          ]
+        },
+        {
+          "asset": "lamp",
+          "tile": [
+            12,
+            9
+          ]
+        },
+        {
+          "asset": "lamp",
+          "tile": [
+            18,
+            9
+          ]
+        },
+        {
+          "asset": "route_sign",
+          "tile": [
+            18,
+            19
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            4,
+            8
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            26,
+            9
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            4,
+            14
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            27,
+            15
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            5,
+            19
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            10,
+            20
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            25,
+            21
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            20,
+            22
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            8,
+            18
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            25,
+            12
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Marshal Garrick",
+          "sprite_key": "garrick",
+          "dialogue": "ch2_gate_garrick",
+          "tile": [
+            17,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Rin",
+          "sprite_key": "rin",
+          "dialogue": "ch2_gate_rin",
+          "tile": [
+            12,
+            12
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Joey",
+          "sprite_key": "joey",
+          "dialogue": "ch2_gate_joey",
+          "tile": [
+            21,
+            15
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Marek",
+          "sprite_key": "marek",
+          "dialogue": "ch2_marek",
+          "tile": [
+            9,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Dagny",
+          "sprite_key": "dagny",
+          "dialogue": "ch2_dagny",
+          "tile": [
+            9,
+            14
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Sorrel",
+          "sprite_key": "sorrel",
+          "dialogue": "ch2_sorrel",
+          "tile": [
+            7,
+            12
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Evander Loring",
+          "sprite_key": "evander",
+          "dialogue": "ch2_evander",
+          "tile": [
+            21,
+            11
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Lucien Voss",
+          "sprite_key": "lucien",
+          "dialogue": "ch2_lucien",
+          "tile": [
+            19,
+            13
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        },
+        {
+          "name": "Severin",
+          "sprite_key": "severin",
+          "dialogue": "ch2_severin",
+          "tile": [
+            22,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        }
+      ],
+      "spawn_points": {
+        "road": {
+          "tile": [
+            15,
+            21
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        },
+        "entrance": {
+          "tile": [
+            15,
+            21
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        }
+      },
+      "doors": [],
+      "exits": [
+        {
+          "tiles": [
+            [
+              14,
+              23
+            ],
+            [
+              15,
+              23
+            ],
+            [
+              16,
+              23
+            ]
+          ],
+          "direction": [
+            0,
+            1
+          ],
+          "destination_location": "trial_yard",
+          "destination_spawn": "gate_return",
+          "transition_type": "fade",
+          "verb": "Return",
+          "marker": true,
+          "steps": false
+        }
+      ],
+      "interactions": [
+        {
+          "tile": [
+            15,
+            6
+          ],
+          "verb": "Look",
+          "dialogue": "ch2_gate_shut"
+        },
+        {
+          "tile": [
+            18,
+            19
+          ],
+          "verb": "Read",
+          "text": "THE CROSSING. Three days. Five beacons. THE ACCORD ACCEPTS NO LIABILITY FOR WEATHER, WATER OR ONE ANOTHER."
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            12,
+            9
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            18,
+            9
+          ],
+          "color": "warm"
+        }
+      ],
+      "triggers": [
+        {
+          "id": "ch2_gate",
+          "dialogue": "ch2_gate",
+          "area": [
+            13,
+            14,
+            5,
+            3
+          ],
+          "show_if": [
+            "stage>=crossing"
+          ]
+        }
+      ],
+      "recovery": {
+        "location": "candidates_lodge",
+        "spawn": "entrance"
+      },
+      "painted": {
+        "path_symbols": ":",
+        "path_material": "dirt"
+      },
+      "facades": 6
+    },
+    "lower_civara": {
+      "id": "lower_civara",
+      "name": "LOWER CIVARA",
+      "subtitle": "Locks, kitchens, laundries",
+      "hud_name": "LOWER CIVARA",
+      "scene": "res://scenes/overworld/lower_civara.tscn",
+      "rows": [
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##%%%%%%%%%##^^^#%%%%%%%%%%%%%%%##",
+        "##:::::::::##^^^#:::::::::::::::##",
+        "##:::::::::::^^^::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::##",
+        "~~~~~~~~~~~~~~~~~~~:::~~:::::~~~~~",
+        "~~~~~~~~~~~~~~~~~~~:::~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~:::~~~~~~~~~~~~",
+        "~~~~~~~~~~~~~~~~~~~:::~~~~~~~~~~~~",
+        "##::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::##",
+        "##::::::::::::::::::::::::::::::##",
+        "##::......::::::::::::::......::##",
+        "##::......::::::::::::::......::##",
+        "##::......::::::::::::::......::##",
+        "##..............................##",
+        "##################################",
+        "##################################"
+      ],
+      "interior": false,
+      "music_id": "civara",
+      "ambience_id": "civara",
+      "props": [
+        {
+          "asset": "house_dusk",
+          "tile": [
+            3,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            6,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            9,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            18,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_dusk",
+          "tile": [
+            21,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            24,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_ochre_m",
+          "tile": [
+            27,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_sky_m",
+          "tile": [
+            30,
+            5
+          ],
+          "shade": "#4c526c"
+        },
+        {
+          "asset": "house_cream",
+          "tile": [
+            4,
+            7
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_rose",
+          "tile": [
+            10,
+            7
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_sky",
+          "tile": [
+            18,
+            7
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_dusk",
+          "tile": [
+            24,
+            7
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_rose_m",
+          "tile": [
+            28,
+            7
+          ],
+          "shade": "#79809c"
+        },
+        {
+          "asset": "house_dusk",
+          "tile": [
+            6,
+            9
+          ]
+        },
+        {
+          "asset": "house_sky_m",
+          "tile": [
+            8,
+            9
+          ]
+        },
+        {
+          "asset": "house_ochre",
+          "tile": [
+            20,
+            9
+          ]
+        },
+        {
+          "asset": "house_sage_m",
+          "tile": [
+            22,
+            9
+          ]
+        },
+        {
+          "asset": "house_chalk_m",
+          "tile": [
+            25,
+            9
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            30,
+            8
+          ]
+        },
+        {
+          "asset": "washing",
+          "tile": [
+            7,
+            5
+          ]
+        },
+        {
+          "asset": "washing_b",
+          "tile": [
+            23,
+            5
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            4,
+            12
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            16,
+            20
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            31,
+            20
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            10,
+            10
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            3,
+            13
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            13,
+            23
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            14,
+            23
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            29,
+            10
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            22,
+            23
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            6,
+            23
+          ]
+        },
+        {
+          "asset": "tree",
+          "tile": [
+            27,
+            23
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            9,
+            21
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            25,
+            21
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            11,
+            11
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            17,
+            11
+          ]
+        },
+        {
+          "asset": "crest_lamp",
+          "tile": [
+            31,
+            12
+          ]
+        }
+      ],
+      "npcs": [
+        {
+          "name": "Liora Sen",
+          "sprite_key": "mira",
+          "dialogue": "ch2_seep_liora",
+          "tile": [
+            23,
+            13
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "medical_done",
+            "!seep_closed"
+          ]
+        },
+        {
+          "name": "Laundress",
+          "sprite_key": "laundress",
+          "dialogue": "",
+          "tile": [
+            29,
+            13
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "text": "The steps went cold a month since. Then they went purple. I've sent three notes up to the Hall. They sent one down, asking me to confirm the colour.",
+          "show_if": [
+            "!seep_closed"
+          ]
+        },
+        {
+          "name": "Laundress",
+          "sprite_key": "laundress",
+          "dialogue": "",
+          "tile": [
+            28,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "It's only cold water now. You'd not think a person could miss cold water. Bring me that shirt when it wants doing. No charge.",
+          "show_if": [
+            "seep_closed",
+            "!seep_watched"
+          ]
+        },
+        {
+          "name": "Laundress",
+          "sprite_key": "laundress",
+          "dialogue": "",
+          "tile": [
+            28,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "Three steps gone. She paid for them, mind. She didn't ask what they were for.",
+          "show_if": [
+            "seep_watched"
+          ]
+        },
+        {
+          "name": "Lock-keeper",
+          "sprite_key": "visitor_trader",
+          "dialogue": "",
+          "tile": [
+            17,
+            19
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "text": "Everything the Forum drinks comes down past me first, and everything it's finished with comes down past me after."
+        },
+        {
+          "name": "Kitchen Boy",
+          "sprite_key": "child",
+          "dialogue": "",
+          "tile": [
+            11,
+            19
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "Trial week they hire anyone who can hold a spoon. There's cooks coming from all over. We've got them sleeping on the flour."
+        },
+        {
+          "name": "Porter",
+          "sprite_key": "visitor_lad",
+          "dialogue": "",
+          "tile": [
+            4,
+            19
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "text": "Two in five down here went up those steps to be answered, one year or another. You can tell which. They don't look up at the lamps."
+        }
+      ],
+      "spawn_points": {
+        "steps": {
+          "tile": [
+            14,
+            1
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        "entrance": {
+          "tile": [
+            14,
+            1
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        },
+        "quay": {
+          "tile": [
+            26,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ]
+        }
+      },
+      "doors": [],
+      "exits": [
+        {
+          "tiles": [
+            [
+              13,
+              0
+            ],
+            [
+              14,
+              0
+            ],
+            [
+              15,
+              0
+            ]
+          ],
+          "direction": [
+            0,
+            -1
+          ],
+          "destination_location": "civara_forum",
+          "destination_spawn": "steps",
+          "transition_type": "fade",
+          "verb": "Return",
+          "marker": true,
+          "steps": false
+        }
+      ],
+      "interactions": [
+        {
+          "tile": [
+            26,
+            15
+          ],
+          "verb": "Look",
+          "dialogue": "ch2_seep",
+          "show_if": [
+            "!seep_closed"
+          ]
+        },
+        {
+          "tile": [
+            26,
+            15
+          ],
+          "verb": "Look",
+          "show_if": [
+            "seep_closed"
+          ],
+          "text": "The canal goes by, brown and ordinary. Somebody has already hung a sheet to dry."
+        },
+        {
+          "tile": [
+            8,
+            9
+          ],
+          "verb": "Read",
+          "text": "No sign. A bucket of clean water stands by the step, and a lamp that is lit in daylight. People go in limping."
+        },
+        {
+          "tile": [
+            22,
+            9
+          ],
+          "verb": "Read",
+          "kind": "lore",
+          "lore": "civara_unbound",
+          "text": "An old notice, pasted over four times. The corner of the first one is still legible."
+        },
+        {
+          "tile": [
+            20,
+            9
+          ],
+          "verb": "Read",
+          "text": "BEDS BY THE WEEK. FESTIVAL STAFF WELCOME. Under the window there is a grating in the wall. The air that comes out of it is warm."
+        }
+      ],
+      "lights": [
+        {
+          "tile": [
+            11,
+            11
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            17,
+            11
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            31,
+            12
+          ],
+          "color": "crest"
+        },
+        {
+          "tile": [
+            26,
+            15
+          ],
+          "color": "violet",
+          "show_if": [
+            "!seep_closed"
+          ]
+        }
+      ],
+      "triggers": [
+        {
+          "id": "ch2_seep_after",
+          "dialogue": "ch2_seep_after",
+          "show_if": [
+            "seep_closed"
+          ]
+        }
+      ],
+      "recovery": {
+        "location": "candidates_lodge",
+        "spawn": "entrance"
+      },
+      "painted": {
+        "path_symbols": ":^%",
+        "path_material": "paving"
+      },
+      "facades": 9,
+      "blocked_symbols": [
+        "#",
+        "~",
+        "_",
+        "%"
+      ],
+      "battle_background": {
+        "rows": [
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::",
+          "::::::::::::::::::::"
+        ],
+        "props": [
+          {
+            "asset": "house_cream",
+            "tile": [
+              1,
+              2
+            ],
+            "shade": "#79809c"
+          },
+          {
+            "asset": "house_rose",
+            "tile": [
+              4,
+              2
+            ],
+            "shade": "#79809c"
+          },
+          {
+            "asset": "house_sky",
+            "tile": [
+              9,
+              2
+            ],
+            "shade": "#79809c"
+          },
+          {
+            "asset": "house_dusk",
+            "tile": [
+              12,
+              2
+            ],
+            "shade": "#79809c"
+          },
+          {
+            "asset": "house_cream",
+            "tile": [
+              18,
+              2
+            ],
+            "shade": "#79809c"
+          },
+          {
+            "asset": "house_dusk",
+            "tile": [
+              3,
+              3
+            ]
+          },
+          {
+            "asset": "house_sky_m",
+            "tile": [
+              6,
+              3
+            ]
+          },
+          {
+            "asset": "house_ochre",
+            "tile": [
+              13,
+              3
+            ]
+          },
+          {
+            "asset": "house_sage_m",
+            "tile": [
+              15,
+              3
+            ]
+          },
+          {
+            "asset": "washing",
+            "tile": [
+              4,
+              1
+            ]
+          },
+          {
+            "asset": "washing_b",
+            "tile": [
+              14,
+              1
+            ]
+          },
+          {
+            "asset": "crest_lamp",
+            "tile": [
+              10,
+              4
+            ]
+          }
+        ]
       }
     }
   }

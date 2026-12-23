@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 54,
+  "frame_count": 66,
   "anchor": [
     135.9,
     216
@@ -18,44 +18,50 @@
     },
     "attack": {
       "start": 6,
-      "count": 8,
+      "count": 12,
       "fps": 14,
       "loop": false,
       "contact": 3
     },
     "hit": {
-      "start": 14,
+      "start": 18,
       "count": 7,
       "fps": 12,
       "loop": false
     },
     "defeat": {
-      "start": 21,
+      "start": 25,
       "count": 6,
       "fps": 9,
       "loop": false
     },
     "brace": {
-      "start": 27,
+      "start": 31,
       "count": 4,
       "fps": 14,
       "loop": false
     },
     "awaken": {
-      "start": 31,
+      "start": 35,
       "count": 7,
       "fps": 12,
       "loop": false
     },
+    "victory": {
+      "start": 42,
+      "count": 8,
+      "fps": 9,
+      "loop": false
+    },
     "wayfarers_bow": {
-      "start": 38,
+      "start": 50,
       "count": 9,
       "fps": 14,
       "loop": false,
       "contact": 7
     },
     "wild_card": {
-      "start": 47,
+      "start": 59,
       "count": 7,
       "fps": 14,
       "loop": false,

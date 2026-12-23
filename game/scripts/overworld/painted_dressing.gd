@@ -4,7 +4,8 @@ class_name PaintedDressing
 ## forest edge and rocks sit along the shoreline. Placement is a fixed
 ## coordinate hash, so a map always dresses identically, and only ever on
 ## tiles that are already blocked, so walkable ground and encounter grass
-## stay readable and collision is untouched.
+## stay readable and collision is untouched. A city canal has a quay, so no
+## rocks lie along it.
 
 const DIRECTORY := "res://assets/environment/painted/"
 const TILE := 16
@@ -16,7 +17,7 @@ static func _h(x: int, y: int, salt: int) -> int:
 	return WorldTerrain._h(x, y, salt)
 
 
-static func build(parent: Node, rows: Array, occupied: Dictionary) -> int:
+static func build(parent: Node, rows: Array, occupied: Dictionary, quayside := false) -> int:
 	var shrub: Texture2D = load(DIRECTORY + "bush.png")
 	var rock: Texture2D = load(DIRECTORY + "rocks.png")
 	var placed := 0
@@ -30,7 +31,7 @@ static func build(parent: Node, rows: Array, occupied: Dictionary) -> int:
 			if symbol == "#" and _touches(rows, cell, func(s): return s != "#" and s != "~") and _h(x, y, 301) % 2 == 0:
 				parent.add_child(_sprite(shrub, cell, SHRUB_WIDTH, _h(x, y, 302)))
 				placed += 1
-			elif symbol == "~" and _h(x, y, 303) % 3 == 0:
+			elif symbol == "~" and not quayside and _h(x, y, 303) % 3 == 0:
 				# Rocks sit on the bank, nudged toward the land they touch, and
 				# sparsely: a narrow creek has a shore on both sides of every
 				# tile, so the old 1-in-2 rate filled it with rows of stones.

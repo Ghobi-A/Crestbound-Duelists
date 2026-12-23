@@ -20,7 +20,13 @@ var _interactions: Dictionary = {}
 var _exits: Dictionary = {}   # edge tile -> exit (walk outward to travel)
 var _camera_follow := Vector2.ZERO
 const CAMERA_LOOK_AHEAD := Vector2(0, -24)
+## Civara's fronts stand taller than the view above Kai's head, so near a
+## location's "facades" row the camera looks further up. It depends only on
+## where he stands, never on time, so he still holds steady on screen.
+const FACADE_LOOK := -54.0
+const FACADE_REACH := 6.0   # tiles over which the view lifts
 const CHAPTER_DIALOGUE := "res://data/dialogue/chapter_one.json"
+const CHAPTER_TWO_DIALOGUE := "res://data/dialogue/chapter_two.json"
 const SIDE_QUEST_DIALOGUE := "res://data/dialogue/side_quests.json"
 const CINEMATIC_SCENE := "res://scenes/cinematics/opening.tscn"
 var _engagement_busy := false
@@ -116,7 +122,8 @@ func _build_world() -> void:
 			for x in range(footprint.position.x, footprint.end.x):
 				_blocked[Vector2i(x,y)] = true
 	if definition.has("painted"):
-		PaintedDressing.build(self, definition.rows, _blocked)
+		PaintedDressing.build(self, definition.rows, _blocked, str(definition.painted.path_material) == "paving")
+		_add_flights()
 	_add_reeds()
 	for door in definition.doors:
 		var tile := WorldCatalog.tile(door.tile)
@@ -131,13 +138,14 @@ func _build_world() -> void:
 			_exits[WorldCatalog.tile(edge)] = exit
 		if exit.get("marker", false) or definition.get("painted_interior", {}).get("style", "") == "court":
 			_add_exit_marker(exit)
-			# Painted rooms carry their own stair art (PaintedInterior).
-			if not definition.has("painted_interior"):
+			# Painted rooms carry their own stair art (PaintedInterior), a street
+			# simply runs on, and a flight of steps is drawn whole.
+			if not definition.has("painted_interior") and bool(exit.get("steps", true)):
 				_add_exit_threshold(exit)
 	if definition.has("painted_interior"):
 		return
 	var atmosphere := WorldAtmosphere.new()
-	atmosphere.lights = definition.lights
+	atmosphere.lights = definition.lights.filter(WorldCatalog.present)
 	atmosphere.interior = bool(definition.interior)
 	atmosphere.bounds = Rect2(Vector2.ZERO, Vector2(str(definition.rows[0]).length(), definition.rows.size()) * 16.0)
 	atmosphere.z_index = 8
@@ -148,6 +156,7 @@ func _build_dialogue() -> void:
 	_dialogue.load_file("res://data/dialogue/greymere.json")
 	# Chapter One's story scenes (StoryDirector effects, choices, staging).
 	_dialogue.merge_file(CHAPTER_DIALOGUE)
+	_dialogue.merge_file(CHAPTER_TWO_DIALOGUE)
 	_dialogue.merge_file(SIDE_QUEST_DIALOGUE)
 	_dialogue.dialogue_finished.connect(_on_dialogue_finished)
 	add_child(_dialogue)
@@ -218,10 +227,17 @@ func _build_camera() -> void:
 		_camera.limit_bottom = (_room_bottom()+1)*TILE
 	# Smooth the target, then round once; Camera2D subpixel smoothing is disabled.
 	_camera.position_smoothing_enabled = false
-	_camera_follow = _player.position + CAMERA_LOOK_AHEAD
+	_camera_follow = _player.position + _look_ahead()
 	_camera.position = _camera_follow.round()
 	add_child(_camera)
 	_camera.make_current()
+
+func _look_ahead() -> Vector2:
+	if not definition.has("facades"):
+		return CAMERA_LOOK_AHEAD
+	var steps := _player.position.y / TILE - float(definition.facades) - 1.5
+	return Vector2(0, lerpf(FACADE_LOOK, CAMERA_LOOK_AHEAD.y, smoothstep(0.0, FACADE_REACH, steps)))
+
 
 func _room_bottom() -> int:
 	for y in range(map_height()-1, -1, -1):
@@ -239,10 +255,10 @@ func surface_at(tile: Vector2i) -> String:
 	## Footstep surface: boards in homes and shops, stone in the Court and
 	## the Hall, cobbles on paved paths, dirt outside.
 	if bool(definition.get("interior", false)):
-		return "cobble" if str(definition.get("painted_interior", {}).get("style", "")) in ["court", "classification"] else "wood"
+		return "cobble" if str(definition.get("painted_interior", {}).get("style", "")) in ["court", "classification", "civic"] else "wood"
 	var path_symbols := str(definition.get("painted", {}).get("path_symbols", ":"))
 	if tile_char(tile) in path_symbols:
-		return "cobble" if str(definition.get("painted", {}).get("path_material", "")) == "cobble" else "dirt"
+		return "cobble" if str(definition.get("painted", {}).get("path_material", "")) in ["cobble", "paving"] else "dirt"
 	return "grass"
 
 func is_walkable(tile: Vector2i) -> bool:
@@ -258,7 +274,7 @@ func _process(_delta: float) -> void:
 	# the player), so the character holds still on screen while the world
 	# scrolls under them; an eased, separately rounded camera made the
 	# player shimmer a pixel back and forth every frame.
-	_camera_follow = _player.position + CAMERA_LOOK_AHEAD
+	_camera_follow = _player.position + _look_ahead()
 	_camera.position = _camera_follow.round()
 	_hud.visible = not (_dialogue.active or _menu_open)
 	_hud.show_context(context_verb())
@@ -280,6 +296,45 @@ func _add_reeds() -> void:
 			for leaf in [Vector2(4, 9), Vector2(10, 7), Vector2(13, 11)]:
 				clump.draw_circle(leaf, 1.6, Color("9cc76a"), true, -1.0, true))
 		add_child(clump)
+
+func _add_flights() -> void:
+	## Civara's steps ("^" on a paved map): treads cut from the street's own
+	## stone between two low parapets. The high end is always the north one.
+	if str(definition.painted.path_material) != "paving":
+		return
+	var stone: Texture2D = load("res://assets/environment/painted/paving.png")
+	var seen := {}
+	for y in map_height():
+		for x in map_width():
+			if definition.rows[y][x] != "^" or seen.has(Vector2i(x, y)):
+				continue
+			var size := Vector2i.ONE
+			while x + size.x < map_width() and definition.rows[y][x + size.x] == "^": size.x += 1
+			while y + size.y < map_height() and definition.rows[y + size.y][x] == "^": size.y += 1
+			for j in size.y:
+				for i in size.x: seen[Vector2i(x + i, y + j)] = true
+			var flight := Node2D.new()
+			flight.z_index = -15
+			flight.position = Vector2(x, y) * TILE
+			var wide := float(size.x * TILE)
+			var tall := float(size.y * TILE)
+			flight.draw.connect(func() -> void:
+				var steps := size.y * 3
+				var rise := tall / steps
+				for i in steps:
+					var top := i * rise
+					var tone := 0.92 + 0.10 * float((i * 7) % 5) / 4.0
+					var from := Rect2(float((i * 97) % 200), float((i * 61) % 480), wide * 4.7, rise * 4.7)
+					flight.draw_texture_rect_region(stone, Rect2(0, top, wide, rise), from, Color(tone, tone, tone))
+					flight.draw_rect(Rect2(0, top, wide, 0.8), Color(1.0, 0.95, 0.84, 0.34))
+					flight.draw_rect(Rect2(0, top + rise - 1.7, wide, 1.7), Color(0.10, 0.08, 0.10, 0.62))
+				for side in [0.0, wide - 4.0]:
+					flight.draw_texture_rect_region(stone, Rect2(side, -3, 4, tall + 3), Rect2(40, 20, 19, minf(490.0, tall * 4.7)), Color(1.10, 1.06, 0.98))
+					flight.draw_rect(Rect2(side, -3, 0.8, tall + 3), Color(1.0, 0.95, 0.84, 0.45))
+					flight.draw_rect(Rect2(side + 3.2, -3, 0.8, tall + 3), Color(0.10, 0.08, 0.10, 0.60))
+				flight.draw_rect(Rect2(4, 0, 2.4, tall), Color(0.10, 0.08, 0.10, 0.22)))
+			add_child(flight)
+
 
 func _add_exit_threshold(exit: Dictionary) -> void:
 	if not WorldCatalog.present(exit) or exit.tiles.is_empty():
@@ -303,7 +358,7 @@ func _add_exit_threshold(exit: Dictionary) -> void:
 			var edge: float = side * (width / 2.0 - 2)
 			threshold.draw_line(Vector2(edge, -8), Vector2(edge, 15), Color("b99c65"), 1.5)
 			threshold.draw_circle(Vector2(edge, 13), 1.8, Color("ffd589"), true, -1.0, true)
-		if location_id == "civara_forecourt":
+		if location_id == "civara_forecourt" and direction == Vector2.DOWN:
 			for i in range(3):
 				var y := 28.0 + i * 12.0
 				threshold.draw_polyline(PackedVector2Array([Vector2(-6, y + 5), Vector2(0, y), Vector2(6, y + 5)]),
@@ -493,7 +548,7 @@ func _on_dialogue_finished(_key: String) -> void:
 	if next.has("battle"):
 		_pending_world_encounter = str(next.battle)
 		_pending_victory_flag = str(next.battle) + "_won"
-	elif next.has("travel"):
+	elif next.has("travel") and not next.has("cinematic"):
 		_player.movement_locked = true
 		_remember_position()
 		if not StoryDirector.travel(next.travel):
@@ -507,6 +562,9 @@ func _on_dialogue_finished(_key: String) -> void:
 	elif next.has("cinematic") or next.has("scene"):
 		_player.movement_locked = true
 		_remember_position()
+		if next.has("travel"):
+			# The film plays on the way: it leads out into the new place.
+			StoryDirector.place(next.travel)
 		SaveManager.save_game()
 		if next.has("cinematic"):
 			CinematicPlayer.play_next(str(next.cinematic), str(next.get("scene", "")))
@@ -532,6 +590,11 @@ func _on_dialogue_finished(_key: String) -> void:
 
 func _on_minigame_finished(_won: bool, lines: Array) -> void:
 	_player.movement_locked = false
+	var after := str(_minigame.game.get("after_dialogue", ""))
+	if after != "":
+		# A story game hands back to the story, whatever the result.
+		_play_dialogue(after)
+		return
 	SaveManager.save_game()
 	var text := _minigame.result_text()
 	if not lines.is_empty():

@@ -70,7 +70,7 @@ cast:
     name: Danfor
     class_id: guardian
     move_ids: [shield_bash, fortify, danfor_shield_rush]
-    stat_scale: {hp: 0.85}
+    stat_scale: {hp: 0.7}
     ai_profile: defensive
     position: front
     sprite_key: danfor
@@ -234,3 +234,103 @@ cast:
           - {pick: [rejected_dead_grasp, rejected_residual]}
           - {move: rejected_false_stillness}
 
+  # ── Chapter Two, Phase 0: the Trial ───────────────────────────────
+  # Marshal Garrick, holding everything back: no Crest, no edge, and a called
+  # blow every third round. He cannot be beaten in six rounds, only stood up to.
+  - id: garrick
+    name: Marshal Garrick
+    class_id: warrior
+    stat_scale: {hp: 4.0, atk: 0.9}
+    affinity: {weak: [], resist: []}
+    position: front
+    sprite_key: garrick
+    phases:
+      - name: The Count
+        move_ids: [garrick_measure, garrick_turn_aside, garrick_weight]
+        ai_profile: boss
+        rotation:
+          - {pick: [garrick_measure, garrick_turn_aside]}
+          - {move: garrick_weight}
+
+  # Marek Stroud, playing the casualty of the second practical. He can keep his
+  # guard up and take a potion, and that is all a broken leg allows.
+  - id: marek
+    name: Marek
+    class_id: ""
+    stats: {hp: 90, atk: 44, def: 62, mag: 24, res: 56, spd: 34}
+    position: back
+    tags: [protected]
+    sprite_key: marek
+
+  # Riven the Trial keeps under seal for practice. The small ones go for whoever
+  # cannot run; the large one is worth nothing and looks like everything.
+  - id: sealed_wisp
+    name: Sealed Wisp
+    class_id: sorcerer
+    stat_scale: {hp: 0.2, mag: 1.5}
+    move_ids: [wisp_flicker, wisp_chill]
+    affinity: {weak: [edge], resist: [arcane], weak_elements: [light, fire], resist_elements: [ice, dark]}
+    ai_profile: hunter
+    position: back
+    sprite_key: riven_wisp
+
+  - id: sealed_husk
+    name: Sealed Husk
+    class_id: guardian
+    stat_scale: {hp: 1.5, atk: 0.7}
+    move_ids: [husk_slam]
+    affinity: {weak: [arcane], resist: [impact], weak_elements: [fire], resist_elements: [earth]}
+    ai_profile: challenger
+    tags: [decoy]
+    position: front
+    sprite_key: riven_husk
+
+  # Rin, in a training assessment: no Crest, and at first the wrong hand.
+  - id: rin
+    name: Rin
+    class_id: assassin
+    # Strikes wherever the guard is not (his moves are adaptive), so both hands
+    # carry the same weight. Each class meets him at its own measure: encounters.yaml.
+    stat_scale: {hp: 1.5, atk: 1.2, mag: 3.0}
+    affinity: {weak: [], resist: []}
+    position: front
+    sprite_key: rin
+    phases:
+      - name: The Wrong Hand
+        move_ids: [rin_open_guard, cripple]
+        ai_profile: boss
+        rotation:
+          - {move: rin_open_guard}
+          - {move: cripple}
+          - {move: rin_open_guard}
+      - name: The Right One
+        trigger: {type: hp_below, threshold: 0.7}
+        banner: RIN CHANGES HANDS
+        entry_move: rin_change_hands
+        move_ids: [rin_true_edge, rin_riposte, rin_last_courtesy, rin_change_hands]
+        ai_profile: boss
+        rotation:
+          - {move: rin_true_edge}
+          - {move: rin_last_courtesy}
+          - {move: rin_riposte}
+
+  # Liora on her own errand: a Prudentian field kit and too much interest.
+  - id: liora
+    name: Liora
+    class_id: mage
+    crest_id: ember_crest
+    move_ids: [arcane_bolt, binding_glyph, starfall]
+    position: back
+    sprite_key: mira
+
+  # The seep under the laundry steps. The Accord has had the report since spring.
+  - id: seep_heart
+    name: The Seep
+    class_id: mage
+    stat_scale: {hp: 0.9, mag: 0.85, spd: 0.6}
+    move_ids: [anchor_pulse, anchor_seal]
+    affinity: {weak: [impact], resist: [edge], weak_elements: [thunder], resist_elements: [dark]}
+    ai_profile: defensive
+    tags: [target]
+    position: back
+    sprite_key: riven_anchor

@@ -36,7 +36,7 @@ def test_every_battle_record_is_animated_and_referenced():
 
 def test_sheets_rebuild_identically(rebuilds_identically):
     paths = [builder.OUT / f"{n}.{ext}" for n in ANIMATED for ext in ("png", "json")]
-    rebuilds_identically(paths, lambda: [builder.build(name) for name in ANIMATED])
+    rebuilds_identically(paths, lambda: builder.build_all(ANIMATED))
 
 
 def test_every_state_fits_its_sheet_and_frames_are_not_empty():

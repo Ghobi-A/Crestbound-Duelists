@@ -328,6 +328,9 @@ def _moves() -> dict[str, dict]:
         bonus = record.get("resonance_bonus", 0)
         if not isinstance(bonus, int) or not 0 <= bonus <= 100:
             raise DataValidationError(f"{where}: resonance_bonus must be an integer in [0, 100].")
+        call = record.get("call")
+        if call is not None and not (isinstance(call, str) and call.strip() and record.get("telegraph", False)):
+            raise DataValidationError(f"{where}: call is the line spoken as a telegraph winds up; it needs telegraph: true and some text.")
         sfx = record.get("sfx")
         if sfx is not None and (not isinstance(sfx, str) or not re.fullmatch(r"[a-z0-9_]+", sfx)):
             raise DataValidationError(f"{where}: sfx must be a battle sound cue name (lowercase, e.g. beast_roar).")
@@ -753,7 +756,72 @@ def _encounters() -> dict[str, dict]:
         for key in ("dialogue_file", "epilogue_dialogue"):
             if not isinstance(record.get(key, ""), str):
                 raise DataValidationError(f"{where}: {key} must be a string.")
+        validate_assessment(where, record)
     return records
+
+
+# What an examiner can measure (evaluated by game/scripts/battle/battle_marks.gd
+# once the fight is over; none of it changes a rule):
+#   won           1 if the objective was met, else 0
+#   rounds        rounds stood before the party fell (a win stood them all)
+#   calls_braced  share of the called attacks that landed on the party and met a Brace
+#   damage_dealt  share of the enemy side's health taken off
+#   kai_hp        share of health the first member has left
+#   ally_hp       share of health the worst-off other member has left (1 when alone)
+#   phase         the furthest phase any enemy reached (1 is the first)
+#   focus         share of the party's damage that went to enemies not tagged `decoy`,
+#                 counted only while one of those is still standing
+ASSESSMENT_MEASURES = ("won", "rounds", "calls_braced", "damage_dealt", "kai_hp", "ally_hp", "phase", "focus")
+ASSESSMENT_GRADES = ("good", "fair", "poor")
+
+
+def validate_assessment(where: str, record: dict) -> None:
+    """`concludes` (win or lose, the story goes on) and the examiner's mark sheet."""
+    if not isinstance(record.get("concludes", False), bool):
+        raise DataValidationError(f"{where}: concludes must be true or false.")
+    if record.get("concludes") and not (record.get("return", {}).get("location") and record.get("defeat_return")):
+        raise DataValidationError(f"{where}: a bout that concludes either way needs both return and defeat_return.")
+    sheet = record.get("assessment")
+    if sheet is None:
+        return
+    if not isinstance(sheet, dict) or any(not isinstance(sheet.get(k), str) or not sheet[k] for k in ("title", "examiner")):
+        raise DataValidationError(f"{where}: assessment needs a title and an examiner.")
+    if "id" in sheet and (not isinstance(sheet["id"], str) or not sheet["id"]):
+        raise DataValidationError(f"{where}: an assessment id (shared by versions of one bout) must be text.")
+    marks = sheet.get("marks")
+    if not isinstance(marks, list) or not 1 <= len(marks) <= 4:
+        raise DataValidationError(f"{where}: assessment needs one to four marks.")
+    if len({mark.get("id") for mark in marks}) != len(marks):
+        raise DataValidationError(f"{where}: assessment mark ids must be unique.")
+    for mark in marks:
+        here = f"{where} mark '{mark.get('id')}'"
+        if any(not isinstance(mark.get(k), str) or not mark[k] for k in ("id", "label")):
+            raise DataValidationError(f"{here}: needs an id and a label.")
+        if mark.get("measure") not in ASSESSMENT_MEASURES:
+            raise DataValidationError(f"{here}: measure must be one of {', '.join(ASSESSMENT_MEASURES)}.")
+        good, fair = mark.get("good"), mark.get("fair")
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) for v in (good, fair)) or not 0 < fair <= good:
+            raise DataValidationError(f"{here}: good and fair must be numbers with 0 < fair <= good.")
+        lines = mark.get("lines")
+        if not isinstance(lines, dict) or any(not isinstance(lines.get(g), str) or not lines[g] for g in ASSESSMENT_GRADES):
+            raise DataValidationError(f"{here}: needs a line for each of {', '.join(ASSESSMENT_GRADES)}.")
+    praise = sheet.get("commendation")
+    if praise is not None and (
+        not isinstance(praise, dict)
+        or not isinstance(praise.get("good_marks"), int) or not 1 <= praise["good_marks"] <= len(marks)
+        or any(not isinstance(praise.get(k), str) or not praise[k] for k in ("flag", "line"))
+    ):
+        raise DataValidationError(f"{where}: commendation needs good_marks, a flag and a line.")
+
+
+def assessment_flags(encounter_id: str, record: dict) -> set[str]:
+    """Every story flag an encounter's mark sheet can set (GameState.record_marks)."""
+    sheet = record.get("assessment") or {}
+    prefix = sheet.get("id", encounter_id)
+    flags = {f"{prefix}_{mark['id']}_{grade}" for mark in sheet.get("marks", []) for grade in ASSESSMENT_GRADES}
+    if sheet.get("commendation"):
+        flags.add(sheet["commendation"]["flag"])
+    return flags
 
 
 def validate_reward(where: str, reward: Any) -> None:
@@ -1050,6 +1118,9 @@ def load_minigames() -> dict[str, dict]:
             raise DataValidationError(f"{where}: kind must be one of {_MINIGAME_KINDS}.")
         if not isinstance(record["win_flags"], list) or not record["win_flags"]:
             raise DataValidationError(f"{where}: win_flags must be a non-empty list.")
+        after = record.get("after_dialogue")
+        if after is not None and not (isinstance(after, str) and after):
+            raise DataValidationError(f"{where}: after_dialogue must name a conversation.")
         if record["kind"] == "herd":
             arena, pen = record.get("arena", {}), record.get("pen", {})
             for key in ("goats", "time_limit"):
@@ -1061,6 +1132,9 @@ def load_minigames() -> dict[str, dict]:
             if not (0 <= pen.get("x", -1) and pen.get("x", 0) + pen.get("width", 0) <= arena.get("width", 0)
                     and 0 <= pen.get("y", -1) and pen.get("y", 0) + pen.get("height", 0) <= arena.get("height", 0)):
                 raise DataValidationError(f"{where}: the pen must sit inside the arena.")
+            for key in ("win_text", "lose_text"):
+                if not isinstance(record.get(key), str) or not record[key].strip():
+                    raise DataValidationError(f"{where}: {key} is required.")
         else:
             rounds = record.get("rounds")
             if not isinstance(rounds, list) or not rounds:

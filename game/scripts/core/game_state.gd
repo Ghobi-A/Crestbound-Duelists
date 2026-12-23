@@ -39,9 +39,10 @@ var player_crest_id := ""
 ## "story" writes saves; "quick" (Quick Battle) never touches the story save.
 var mode := "story"
 var story_stage := "morning"
-## Chapter One in order (docs/VERTICAL_SLICE_SPEC.md). Map objects gate on
+## Chapter One in order (docs/VERTICAL_SLICE_SPEC.md), up to "complete", then
+## the opening of Chapter Two (docs/CHAPTER_02_STORY.md). Map objects gate on
 ## these with show_if "stage>=..." / "stage<..." (WorldCatalog.present).
-const STORY_STAGES := ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete"]
+const STORY_STAGES := ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete", "festival", "registration", "candidates", "practicals", "duel", "lodge_night", "crossing"]
 
 # The roster: member dictionaries with a stable "id" ("kai", "almyra",
 # ...): {id, name, cast?, class_id, crest_id, entity_id, position,
@@ -631,13 +632,15 @@ func _update_quests(flag_name: String) -> void:
 # ── Lore and mini-games (side quests) ───────────────────────────────
 
 func read_lore(lore_id: String) -> Dictionary:
-	## Kai reads an Eidros carving: its flag marks the journal entry (and the
-	## quest step); the first one starts "What the Stones Remember".
+	## Kai reads a carving or a notice: its flag marks the journal entry (and
+	## the quest step). An Eidros stone also starts "What the Stones Remember"
+	## (lore.yaml, `starts`).
 	var entry: Dictionary = GameData.datasets.get("lore", {}).get(lore_id, {})
 	if entry.is_empty():
 		push_error("GameState: unknown lore entry " + lore_id)
 		return {}
-	set_flag("eidros_shard_found")
+	if entry.has("starts"):
+		set_flag(str(entry.starts))
 	set_flag(str(entry.flag))
 	return entry
 
@@ -721,6 +724,20 @@ func grant_encounter_rewards(encounter: Dictionary) -> Array:
 	if once:
 		set_flag(flag_name)
 	return last_rewards
+
+
+func record_marks(sheet: Dictionary) -> void:
+	## An examiner's marks become story flags, <sheet id>_<mark>_<grade>, and so
+	## does a commendation. A repeated examination replaces the old marks.
+	for row in sheet.get("rows", []):
+		for grade in ["good", "fair", "poor"]:
+			var flag_name := "%s_%s_%s" % [sheet.id, row.id, grade]
+			if grade == str(row.grade):
+				set_flag(flag_name)
+			elif has_flag(flag_name):
+				set_flag(flag_name, false)
+	if str(sheet.get("commendation_flag", "")) != "":
+		set_flag(str(sheet.commendation_flag), bool(sheet.commended))
 
 
 # ── Battle bookkeeping ───────────────────────────────────────────────

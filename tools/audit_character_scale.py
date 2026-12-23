@@ -90,6 +90,7 @@ def validate(v2: dict, characters: dict, authored: dict) -> None:
                 _require(len(foot) == 2 and 0 < foot[1] <= rect[3], f"{where}.{facing}[{index}]", "foot outside its rect")
         if "body_height" in entry:
             _require(entry["body_height"] > 0, where, "body_height must be positive")
+        _require(entry.get("display_height", 1) > 0, where, "display_height must be positive")
     for alias, target in authored.get("aliases", {}).items():
         _require(target in authored.get("entries", {}), f"authored.json aliases.{alias}", f"unknown entry {target!r}")
 
@@ -226,7 +227,7 @@ def authored_frames(registry: dict):
         pose = entry["frames"]["down"][0]
         x, y, w, h = pose["rect"]
         frame = Image.open(_res(entry["atlas"])).crop((x, y, x + w, y + h))
-        yield key, entry, frame, "magenta", tuple(pose["foot"]), registry["display_height"]
+        yield key, entry, frame, "magenta", tuple(pose["foot"]), entry.get("display_height", registry["display_height"])
 
 
 def audit() -> list[dict]:

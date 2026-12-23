@@ -137,7 +137,8 @@ func outcome() -> String:
 		var targets := enemy_units.filter(func(u): return u.tags.has(marked))
 		if not targets.is_empty() and targets.all(func(u): return not u.is_alive()):
 			return "victory"
-	if objective_type == "survive" and rounds_completed() >= int(objective_params.get("turns_required", 1)):
+	# Surviving means somebody is still standing when the count runs out.
+	if objective_type == "survive" and not fighters.is_empty() and rounds_completed() >= int(objective_params.get("turns_required", 1)):
 		return "victory"
 	if fighters.is_empty():
 		return "defeat"

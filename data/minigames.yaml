@@ -4,10 +4,13 @@
 # herd    Kai walks the yard; a goat within flee_radius tiles bolts away from
 #         him at flee_speed, otherwise it ambles at wander_speed. A goat that
 #         steps into the pen stays. Pen them all before time_limit seconds.
+#         win_text / lose_text close the game.
 # timing  A ripple sweeps the basin edge to edge; stop it inside the gold
 #         band. Each round is faster with a narrower band; clearing it sets
 #         its flag, and its prize is granted the first time. A miss ends the run.
-# Clearing a game sets its win_flags (quests key off them).
+# Clearing a game sets its win_flags (quests key off them). after_dialogue is
+# a conversation played when the game closes, whatever the result: a story
+# game hands back to the story and can never block it.
 
 minigames:
   - id: goat_roundup
@@ -23,6 +26,27 @@ minigames:
     flee_speed: 3.6
     wander_speed: 0.8
     win_flags: [goats_penned]
+    win_text: All five penned. The string latch holds.
+    lose_text: Out of time. The goats look smug.
+
+  # The first morning. Gentler than Goat Round-Up, and the story goes on
+  # either way: goats_gathered plays when it closes, won, lost or given up.
+  - id: orchard_roundup
+    name: Silas's Orchard
+    kind: herd
+    instructions: Walk behind the goats. They run from you, so drive them into the pen.
+    arena: {width: 15, height: 9}
+    pen: {x: 11, y: 2, width: 3, height: 3}
+    goats: 5
+    time_limit: 75
+    walk_speed: 5.0
+    flee_radius: 2.6
+    flee_speed: 3.2
+    wander_speed: 0.6
+    win_flags: [orchard_goats_penned]
+    win_text: Every goat accounted for. Not every pear.
+    lose_text: You walk the rest of them home one at a time.
+    after_dialogue: goats_gathered
 
   - id: fountain_ripple
     name: The Spring's Ripple

@@ -1,5 +1,9 @@
 # Chapter Two readiness
 
+> **23 December 2026:** items 1 to 4 are settled and Chapter Two's opening is built
+> (`docs/CHAPTER_02_STORY.md`, section 12). Item 5, five first-time players, is still open.
+> Pull requests 40 to 43 are already contained in `main` and can be closed.
+
 **Recommendation: not yet. Start after five things, most of them small.** No
 Chapter Two work has begun.
 

@@ -19,8 +19,9 @@ def painted_locations():
     return {key: value for key, value in LOCATIONS.items() if "painted" in value}
 
 
-def test_greymere_town_and_outskirts_are_painted():
-    assert set(painted_locations()) == {"greymere", "route_01", "civara_forecourt"}
+def test_greymere_its_outskirts_and_civara_are_painted():
+    assert set(painted_locations()) == {"greymere", "route_01", "civara_forecourt", "civara_forum", "trial_yard",
+                                        "crossing_gate", "lower_civara"}
     for location in painted_locations().values():
         assert (PAINTED / f"{location['painted']['path_material']}.png").exists()
         assert not location["interior"]

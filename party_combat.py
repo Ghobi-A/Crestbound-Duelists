@@ -687,7 +687,8 @@ class Battle:
             targets = [u for u in self.enemy_units if str(self.objective_params.get("unit_tag", "target")) in u.tags]
             if targets and all(not u.is_alive() for u in targets):
                 return "victory"
-        if self.objective_type == "survive" and self.rounds_completed() >= int(self.objective_params.get("turns_required", 1)):
+        # Surviving means somebody is still standing when the count runs out.
+        if self.objective_type == "survive" and fighters and self.rounds_completed() >= int(self.objective_params.get("turns_required", 1)):
             return "victory"
         if not fighters:
             return "defeat"

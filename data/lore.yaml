@@ -1,14 +1,18 @@
 # Crestbound Duelists — lore entries for the journal's Lore page.
 #
 # Each entry is unlocked by its flag (set where Kai finds it) and shown in
-# the order below. These are the things the world *says* about Eidros —
+# the order below. The shards are what the world *says* about Eidros —
 # public faith, folk sayings and old carvings — never the forbidden truth
 # (docs/LORE_BIBLE.md: what is revealed, and when, is protected canon).
+# The rest is what Civara prints about itself (Chapter Two).
+# `starts` is one more flag set by reading: the first carving opens the
+# side quest "What the Stones Remember".
 
 lore:
   - id: shard_waystone
     title: The North Lane Waystone
     flag: eidros_shard_waystone
+    starts: eidros_shard_found
     found: Greymere
     text: >-
       Weathered letters, older than the town: "Here the First Warden turned
@@ -18,6 +22,7 @@ lore:
   - id: shard_pond_stone
     title: The Offering Stone
     flag: eidros_shard_pond
+    starts: eidros_shard_found
     found: Greymere
     text: >-
       A flat stone by the pond, worn smooth by hands. A child's rhyme is cut
@@ -27,6 +32,7 @@ lore:
   - id: shard_stair_stone
     title: The Stair Marker
     flag: eidros_shard_stair
+    starts: eidros_shard_found
     found: The Collapsed Stair
     text: >-
       A marker at the turn of the stair, its face half fallen away. What
@@ -35,6 +41,7 @@ lore:
   - id: shard_rings
     title: The Kneeling Rings
     flag: eidros_shard_rings
+    starts: eidros_shard_found
     found: The Drowned Gallery
     text: >-
       Among the scorched rings, a line in an old hand: "To the First Warden,
@@ -44,8 +51,46 @@ lore:
   - id: shard_names
     title: The Uncut Name
     flag: eidros_shard_names
+    starts: eidros_shard_found
     found: The Drowned Gallery
     text: >-
       Of all the names cut into the wall, one was never struck through. It
       sits above the others, alone: EIDROS. Beneath it the stone is worn
       into two shallow hollows, where people knelt for a very long time.
+
+  - id: accord_ranks
+    title: The Schedule of Ranks
+    flag: lore_accord_ranks
+    found: The Accord Hall
+    text: >-
+      "D, Entry. C, Professional. B, Advanced. A, Elite. S, by agreement of
+      two governments." A line at the foot: "Rank records what a bearer may be
+      trusted to finish. It is not a measure of strength. Please stop asking."
+
+  - id: accord_surrender
+    title: The Surrender Clause
+    flag: lore_accord_surrender
+    found: The Accord Hall
+    text: >-
+      "A bearer not certified within the year shall surrender the Crest." The
+      page is soft with handling. In the margin, four different people have
+      written the same question, and nobody has answered it.
+
+  - id: civara_districts
+    title: The City of Opportunity
+    flag: lore_civara_districts
+    found: The Grand Forum
+    text: >-
+      Forum, Accord, Arena, Institute, Duelist and Residential Quarters, each
+      with a little gold picture. Lower Civara is named but has no picture.
+      Under it a word has been painted out, but not quite well enough:
+      UNDERCROFT.
+
+  - id: civara_unbound
+    title: "Notice: Unbound Persons"
+    flag: lore_civara_unbound
+    found: Lower Civara
+    text: >-
+      "An uncertified bearer is UNBOUND, and is to be reported." Somebody has
+      written under it, small and very neat: "She set my boy's arm. Report
+      that."

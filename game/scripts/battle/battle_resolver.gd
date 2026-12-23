@@ -374,7 +374,7 @@ func _execute_windup(actor: BattleUnit, action: Dictionary) -> Array:
 	actor.pending = {"move": move, "target": target, "due_round": runtime.round_number + 1, "delayed": false}
 	return [
 		{"type": "action_start", "actor": actor, "target": target, "label": str(move.get("name", "?"))},
-		{"type": "windup", "actor": actor, "target": target, "move_name": str(move.get("name", "?"))},
+		{"type": "windup", "actor": actor, "target": target, "move_name": str(move.get("name", "?")), "call": str(move.get("call", ""))},
 	]
 
 

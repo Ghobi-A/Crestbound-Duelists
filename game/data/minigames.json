@@ -49,6 +49,7 @@
     "id": "goat_roundup",
     "instructions": "Walk behind the goats. They run from you, so drive them into the pen.",
     "kind": "herd",
+    "lose_text": "Out of time. The goats look smug.",
     "name": "Goat Round-Up",
     "pen": {
       "height": 3,
@@ -61,6 +62,35 @@
     "wander_speed": 0.8,
     "win_flags": [
       "goats_penned"
-    ]
+    ],
+    "win_text": "All five penned. The string latch holds."
+  },
+  "orchard_roundup": {
+    "after_dialogue": "goats_gathered",
+    "arena": {
+      "height": 9,
+      "width": 15
+    },
+    "flee_radius": 2.6,
+    "flee_speed": 3.2,
+    "goats": 5,
+    "id": "orchard_roundup",
+    "instructions": "Walk behind the goats. They run from you, so drive them into the pen.",
+    "kind": "herd",
+    "lose_text": "You walk the rest of them home one at a time.",
+    "name": "Silas's Orchard",
+    "pen": {
+      "height": 3,
+      "width": 3,
+      "x": 11,
+      "y": 2
+    },
+    "time_limit": 75,
+    "walk_speed": 5.0,
+    "wander_speed": 0.6,
+    "win_flags": [
+      "orchard_goats_penned"
+    ],
+    "win_text": "Every goat accounted for. Not every pear."
   }
 }

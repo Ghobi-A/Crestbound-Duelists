@@ -93,10 +93,14 @@ func check_eidros_shards() -> void:
 		["court_gallery", [9, 5]], ["court_gallery", [12, 13]]]
 	for spot in spots:
 		check(not interact(spot[0], spot[1]).is_empty(), "an Eidros carving at %s" % [spot])
-	check(GameState.lore_found().size() == GameData.datasets.lore.size(), "every carving is in the journal's Lore page")
+	check(GameState.lore_found().size() == spots.size(), "every carving is in the journal's Lore page")
 	check(str(GameState.lore_found()[0].id) == "shard_waystone", "Lore entries keep their authored order")
 	check(complete("side_eidros_shards"), "reading all five completes What the Stones Remember")
 	check(int(GameState.inventory.get("resonance_tonic", 0)) == tonics + 1, "the carvings reward a Resonance Tonic")
+	# What Civara prints about itself joins the same page, after the stones.
+	for spot in [["accord_hall", [18, 4]], ["accord_hall", [21, 4]], ["civara_forum", [28, 12]], ["lower_civara", [22, 9]]]:
+		check(not interact(spot[0], spot[1]).is_empty(), "something to read at %s" % [spot])
+	check(GameState.lore_found().size() == GameData.datasets.lore.size(), "every lore entry can be read")
 
 
 func check_goat_pen() -> void:

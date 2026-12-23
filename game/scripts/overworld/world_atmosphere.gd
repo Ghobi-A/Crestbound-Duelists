@@ -1,5 +1,6 @@
 extends Node2D
 class_name WorldAtmosphere
+const LIGHTS := {"violet": Color("b38add"), "crest": Color("7fb6ff")}
 var lights: Array = []
 var clock := 0.0
 ## Interiors get stronger lamplight and a vignette over the room bounds so
@@ -24,7 +25,7 @@ func _draw() -> void:
 			draw_rect(Rect2(r.position + Vector2(r.size.x - 3, 3), Vector2(3, r.size.y - 6)), Color(shade, alpha))
 	for light in lights:
 		var p := Vector2(WorldCatalog.tile(light.tile)*16)+Vector2(8,0)
-		var color := Color("b38add") if light.color == "violet" else Color("efb966")
+		var color: Color = LIGHTS.get(str(light.color), Color("efb966"))
 		# Soft light pool: flattened concentric ellipses at HD output read as
 		# lamplight on the ground rather than stepped low-res diamonds.
 		for step in 8:

@@ -37,7 +37,7 @@ def test_minigame_sheets_are_packed_at_their_drawn_sizes():
         assert Image.open(GAME / f"assets/minigames/{name}.png").size == size, name
 
 
-def test_eidros_stone_prop_is_registered_and_used_by_every_lore_stone():
+def test_eidros_stone_prop_is_registered_and_used_by_every_shard():
     assets = json.loads((GAME / "assets/environment/environment.json").read_text())["assets"]
     stone = assets["eidros_stone"]
     image = Image.open(_res(stone["sheet"]))
@@ -45,12 +45,16 @@ def test_eidros_stone_prop_is_registered_and_used_by_every_lore_stone():
     assert x + w <= image.width and y + h <= image.height
     locations = json.loads((GAME / "world/locations.json").read_text())
     locations = locations.get("locations", locations)
-    lore_stones = 0
+    shards = {lore_id for lore_id, entry in loaders.load_lore().items() if entry.get("starts") == "eidros_shard_found"}
+    lore_stones = set()
     for location_id, location in locations.items():
         props = {tuple(p["tile"]): p for p in location.get("props", [])}
         for item in location.get("interactions", []):
             if item.get("kind") == "lore":
+                # Civara's entries are in books and on notices, not on the stones.
                 prop = props.get(tuple(item["tile"]))
-                assert prop and prop["asset"] == "eidros_stone", f"{location_id} {item['tile']}"
-                lore_stones += 1
-    assert lore_stones == len(loaders.load_lore())
+                on_stone = bool(prop) and prop["asset"] == "eidros_stone"
+                assert on_stone == (item["lore"] in shards), f"{location_id} {item['tile']}"
+                if on_stone:
+                    lore_stones.add(item["lore"])
+    assert shards and lore_stones == shards

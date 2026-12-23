@@ -335,6 +335,28 @@
     "slot": "main_hand",
     "source": "shop"
   },
+  "orsolo_jacket": {
+    "classes": [],
+    "description": "A gift from the House of Orsolo, crest on the sleeve. It fits perfectly, and nobody asked your size. DEF +4, RES +4.",
+    "effects": [
+      {
+        "amount": 4,
+        "stat": "def",
+        "type": "stat_bonus"
+      },
+      {
+        "amount": 4,
+        "stat": "res",
+        "type": "stat_bonus"
+      }
+    ],
+    "id": "orsolo_jacket",
+    "kind": "coat",
+    "name": "Orsolo Jacket",
+    "price": 0,
+    "slot": "armour",
+    "source": "reward"
+  },
   "ridge_mail": {
     "classes": [
       "warrior",

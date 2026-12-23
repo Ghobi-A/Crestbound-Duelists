@@ -24,6 +24,36 @@
     ],
     "summary": "Custody or classification. Kai chose the road that keeps a door open, and the road leads to Civara."
   },
+  "main_first_bell": {
+    "giver": "Marshal Garrick",
+    "id": "main_first_bell",
+    "kind": "main",
+    "name": "First Bell",
+    "start_flag": "stage_lodge_night",
+    "steps": [
+      {
+        "flag": "seen_ch2_night",
+        "id": "lodge",
+        "text": "Go into the Candidates' Lodge, in the Trial yard."
+      },
+      {
+        "flag": "night_rin_talked",
+        "id": "cards",
+        "text": "Sit down with Rin at the Lodge table."
+      },
+      {
+        "flag": "stage_crossing",
+        "id": "sleep",
+        "text": "Sleep until the bell."
+      },
+      {
+        "flag": "chapter_two_opening_complete",
+        "id": "gate",
+        "text": "Join the others at the gate of the Crossing."
+      }
+    ],
+    "summary": "The Crossing opens at first bell, and anybody who is late can watch. There is a bed at the Candidates' Lodge with your number on it."
+  },
   "main_greymere_day": {
     "giver": "Joey",
     "id": "main_greymere_day",
@@ -116,6 +146,81 @@
       }
     ],
     "summary": "Dogs bark at the hill and the well tastes of iron. Avelan has sent a Warden to inspect the ground under Greymere."
+  },
+  "main_practicals": {
+    "giver": "Marshal Garrick",
+    "id": "main_practicals",
+    "kind": "main",
+    "name": "What Is Left",
+    "start_flag": "medical_done",
+    "steps": [
+      {
+        "flag": "seen_ch2_yard",
+        "id": "yard",
+        "text": "Go through the Forum's east arch to the Trial yard."
+      },
+      {
+        "flag": "garrick_met",
+        "id": "marshal",
+        "text": "Report to Marshal Garrick by the ring."
+      },
+      {
+        "flag": "arena_watched",
+        "id": "arena",
+        "text": "Watch a bout from the stands of the Crown Arena."
+      },
+      {
+        "flag": "practical_one_done",
+        "id": "one",
+        "text": "Practical One: stand up to Garrick for six rounds."
+      },
+      {
+        "flag": "practical_two_done",
+        "id": "two",
+        "text": "Practical Two: keep Marek alive until the bell."
+      },
+      {
+        "flag": "rin_bout_done",
+        "id": "rin",
+        "text": "Fight Rin in the ring."
+      }
+    ],
+    "summary": "Garrick doesn't mark winning. He marks what is left when you have finished. Two practicals and a bout, in front of everybody."
+  },
+  "main_registration": {
+    "giver": "Warden Almyra",
+    "id": "main_registration",
+    "kind": "main",
+    "name": "Your Own Name",
+    "start_flag": "stage_festival",
+    "steps": [
+      {
+        "flag": "seen_ch2_forecourt",
+        "id": "forecourt",
+        "text": "Meet Almyra in the forecourt."
+      },
+      {
+        "flag": "seen_ch2_answering",
+        "id": "hall",
+        "text": "Cross the Grand Forum to the Accord Hall, behind the fountain."
+      },
+      {
+        "flag": "registered",
+        "id": "register",
+        "text": "Sign the Trial register at the Clerk's desk."
+      },
+      {
+        "flag": "rusk_heard",
+        "id": "provost",
+        "text": "Speak to Provost Rusk, who has your petition."
+      },
+      {
+        "flag": "medical_done",
+        "id": "medical",
+        "text": "Let Liora do the medical."
+      }
+    ],
+    "summary": "The Trial opens today and registration closes at noon. Your own name, your own hand, and nothing signed that you haven't read."
   },
   "side_almyra_report": {
     "giver": "Warden Almyra",
@@ -245,6 +350,11 @@
     "start_flag": "gell_crates_asked",
     "steps": [
       {
+        "flag": "crates_picked",
+        "id": "pickup",
+        "text": "Lift the crate in Gell's shop, bottom left."
+      },
+      {
         "flag": "crates_delivered",
         "id": "deliver",
         "text": "Carry the lamp oil to the inn."
@@ -323,7 +433,7 @@
       {
         "flag": "joey_spar_won",
         "id": "spar",
-        "text": "Talk to Joey in the square and spar with him."
+        "text": "Find Joey and spar with him."
       }
     ],
     "summary": "After the Court, Joey has decided he is never again going to be the one who needs rescuing. He has a plan. It has three parts."
@@ -379,5 +489,56 @@
       }
     ],
     "summary": "Lena needs marshwort from the reeds by the Route 01 pond."
+  },
+  "side_ten_seconds": {
+    "giver": "Liora Sen",
+    "id": "side_ten_seconds",
+    "kind": "side",
+    "name": "Ten Seconds",
+    "reward": {
+      "items": {
+        "clearwater": 1,
+        "resonance_tonic": 1
+      },
+      "xp": 15
+    },
+    "start_flag": "seep_heard",
+    "steps": [
+      {
+        "flag": "seep_found",
+        "id": "find",
+        "text": "Find Liora at the laundry steps in Lower Civara, down the Forum's south steps."
+      },
+      {
+        "flag": "seep_closed",
+        "id": "close",
+        "text": "Help Liora close the seep."
+      }
+    ],
+    "summary": "There is a drain in Lower Civara doing something fascinating. When Liora says that, it is rarely good news for the drain."
+  },
+  "side_wrong_face": {
+    "giver": "Badge Seller",
+    "id": "side_wrong_face",
+    "kind": "side",
+    "name": "The Wrong Face",
+    "reward": {
+      "crowns": 25,
+      "xp": 15
+    },
+    "start_flag": "wrong_face_seen",
+    "steps": [
+      {
+        "flag": "wrong_face_traced",
+        "id": "trace",
+        "text": "Ask the Odds Keeper by the big board where he got the likeness."
+      },
+      {
+        "flag": "wrong_face_settled",
+        "id": "settle",
+        "text": "Tell the Badge Seller whose face it is, or don't."
+      }
+    ],
+    "summary": "Civara has bought two hundred badges of the Greymere candidate. Not one of them looks like you."
   }
 }

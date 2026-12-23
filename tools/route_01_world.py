@@ -205,7 +205,7 @@ def add_route(locations):
         + [greymaw]
         + [
             dict(
-                npc("Roadside Traveller", "townsfolk/elder_woman", "", 29, 25, (0, -1)),
+                npc("Roadside Traveller", "traveller", "", 29, 25, (0, -1)),
                 text="The main road is safe to follow. Training parties gather in the tall grass. There are supplies along the western clearing.",
             )
         ],

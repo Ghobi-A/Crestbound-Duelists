@@ -1,11 +1,11 @@
-"""Chapter One's story graph: every reference in the story data resolves.
+"""The story graph: every reference in the story data resolves.
 
-The chapter is data: conversations (game/data/dialogue/chapter_one.json)
-carry StoryDirector effects and choices, and the world (game/world/
-locations.json) carries the triggers and residents that start them. A typo
-here would strand the player mid-chapter without any error, so every link
-is checked: conversations, battles, travel targets, cinematics, triggers,
-quest flags and story stages.
+The story is data: conversations (game/data/dialogue/chapter_one.json and
+chapter_two.json) carry StoryDirector effects and choices, and the world
+(game/world/locations.json) carries the triggers and residents that start
+them. A typo here would strand the player mid-chapter without any error, so
+every link is checked: conversations, battles, travel targets, cinematics,
+triggers, quest flags and story stages.
 """
 from __future__ import annotations
 
@@ -17,13 +17,15 @@ import loaders
 ROOT = Path(__file__).resolve().parents[1]
 GAME = ROOT / "game"
 CHAPTER = json.loads((GAME / "data/dialogue/chapter_one.json").read_text(encoding="utf-8"))
+CHAPTER.update(json.loads((GAME / "data/dialogue/chapter_two.json").read_text(encoding="utf-8")))
 # Side quests' own conversations (merged after the chapter by world_location).
 CHAPTER.update(json.loads((GAME / "data/dialogue/side_quests.json").read_text(encoding="utf-8")))
 DIALOGUE = {**json.loads((GAME / "data/dialogue/greymere.json").read_text(encoding="utf-8")), **CHAPTER}
 LOCATIONS = json.loads((GAME / "world/locations.json").read_text())["locations"]
 ENCOUNTERS = loaders.load_encounters()
-STAGES = ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete"]
-EFFECT_KEYS = {"flags", "clear_flags", "stage", "profile", "class", "join", "leave", "rewards", "recover",
+STAGES = ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete",
+          "festival", "registration", "candidates", "practicals", "duel", "lodge_night", "crossing"]
+EFFECT_KEYS = {"flags", "clear_flags", "stage", "profile", "class", "join", "leave", "rewards", "pay", "recover",
                "checkpoint", "music", "sfx", "battle", "travel", "cinematic", "scene", "minigame"}
 
 
@@ -53,6 +55,7 @@ def _set_flags() -> set[str]:
         flags |= set((encounter.get("rewards") or {}).get("flags", []))
         flags |= set((encounter.get("return") or {}).get("flags", []))
         flags |= set((encounter.get("defeat_return") or {}).get("flags", []))
+        flags |= set(loaders.assessment_flags(encounter_id, encounter))
     for location in LOCATIONS.values():
         for resident in location.get("npcs", []):
             if "encounter" in resident:
@@ -65,7 +68,8 @@ def _set_flags() -> set[str]:
     # Mini-games (win flags, per-round flags) and Eidros carvings (lore flags).
     for game in loaders.load_minigames().values():
         flags |= set(game["win_flags"]) | {r["flag"] for r in game.get("rounds", [])}
-    flags |= {entry["flag"] for entry in loaders.load_lore().values()} | {"eidros_shard_found"}
+    for entry in loaders.load_lore().values():
+        flags |= {entry["flag"], entry.get("starts", entry["flag"])}
     return flags | {"south_road_closed"}  # set by GameState.start_story
 
 
@@ -132,6 +136,8 @@ def test_every_condition_names_a_flag_the_chapter_can_set():
             if condition.startswith("stage"):
                 stage = condition.split("=")[-1].split("<")[-1]
                 assert stage in STAGES, (where, condition)
+            elif condition.startswith("crowns>="):
+                assert condition.removeprefix("crowns>=").isdigit(), (where, condition)
             else:
                 assert condition.lstrip("!") in known, (where, condition)
     for key, entries in CHAPTER.items():
