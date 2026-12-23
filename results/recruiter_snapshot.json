@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-22T00:05:36+00:00",
-  "git_commit": "3756bd3",
+  "generated_at": "2026-12-23T00:57:11+00:00",
+  "git_commit": "8728023",
   "seed": 42,
   "sims_per_matchup": 100000,
   "policy_sims_per_class": 20000,
@@ -1502,10 +1502,10 @@
           1
         ],
         "win_rate": 1.0,
-        "rounds_median": 12.0,
-        "hp_left_median": 0.64,
-        "top_action_share": 0.28,
-        "top_action": "Strike"
+        "rounds_median": 10.0,
+        "hp_left_median": 0.56,
+        "top_action_share": 0.3,
+        "top_action": "Brace"
       },
       {
         "encounter": "greymere_spar_danfor",
@@ -1515,17 +1515,17 @@
         "kit": "unbonded",
         "policy": "greedy",
         "supplies": {},
-        "wins": 200,
+        "wins": 185,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.9812,
-          1
+          0.88,
+          0.954
         ],
-        "win_rate": 1.0,
-        "rounds_median": 9.0,
-        "hp_left_median": 0.48,
-        "top_action_share": 0.52,
+        "win_rate": 0.925,
+        "rounds_median": 7.0,
+        "hp_left_median": 0.19,
+        "top_action_share": 0.53,
         "top_action": "Wild Swing"
       },
       {
@@ -1544,10 +1544,10 @@
           1
         ],
         "win_rate": 1.0,
-        "rounds_median": 12.0,
-        "hp_left_median": 0.64,
-        "top_action_share": 0.28,
-        "top_action": "Strike"
+        "rounds_median": 10.0,
+        "hp_left_median": 0.56,
+        "top_action_share": 0.3,
+        "top_action": "Brace"
       },
       {
         "encounter": "greymere_spar_danfor",
@@ -1557,17 +1557,17 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 191,
+        "wins": 120,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.9167,
-          0.9761
+          0.5308,
+          0.6654
         ],
-        "win_rate": 0.955,
-        "rounds_median": 12.0,
-        "hp_left_median": 0.41,
-        "top_action_share": 0.28,
+        "win_rate": 0.6,
+        "rounds_median": 8.0,
+        "hp_left_median": 0.21,
+        "top_action_share": 0.29,
         "top_action": "Strike"
       },
       {
@@ -1830,16 +1830,16 @@
         "kit": "unbonded",
         "policy": "tactical",
         "supplies": {},
-        "wins": 160,
+        "wins": 200,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7391,
-          0.8495
+          0.9812,
+          1
         ],
-        "win_rate": 0.8,
-        "rounds_median": 11.0,
-        "hp_left_median": 0.0,
+        "win_rate": 1.0,
+        "rounds_median": 7.0,
+        "hp_left_median": 0.12,
         "top_action_share": 1.0,
         "top_action": "Strike"
       },
@@ -1851,16 +1851,16 @@
         "kit": "unbonded",
         "policy": "greedy",
         "supplies": {},
-        "wins": 159,
+        "wins": 200,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7337,
-          0.8451
+          0.9812,
+          1
         ],
-        "win_rate": 0.795,
-        "rounds_median": 11.0,
-        "hp_left_median": 0.0,
+        "win_rate": 1.0,
+        "rounds_median": 7.0,
+        "hp_left_median": 0.12,
         "top_action_share": 1.0,
         "top_action": "Strike"
       },
@@ -1872,16 +1872,16 @@
         "kit": "unbonded",
         "policy": "setup",
         "supplies": {},
-        "wins": 160,
+        "wins": 200,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7391,
-          0.8495
+          0.9812,
+          1
         ],
-        "win_rate": 0.8,
-        "rounds_median": 11.0,
-        "hp_left_median": 0.0,
+        "win_rate": 1.0,
+        "rounds_median": 7.0,
+        "hp_left_median": 0.12,
         "top_action_share": 1.0,
         "top_action": "Strike"
       },
@@ -1893,17 +1893,17 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 5,
+        "wins": 139,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.0107,
-          0.0572
+          0.628,
+          0.7546
         ],
-        "win_rate": 0.025,
-        "rounds_median": 10.0,
-        "hp_left_median": 0.06,
-        "top_action_share": 0.32,
+        "win_rate": 0.695,
+        "rounds_median": 9.0,
+        "hp_left_median": 0.0,
+        "top_action_share": 0.31,
         "top_action": "Strike"
       },
       {
@@ -1914,14 +1914,14 @@
         "kit": "unbonded",
         "policy": "tactical",
         "supplies": {},
-        "wins": 177,
+        "wins": 176,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.8334,
-          0.9221
+          0.8277,
+          0.918
         ],
-        "win_rate": 0.885,
+        "win_rate": 0.88,
         "rounds_median": 5.0,
         "hp_left_median": 0.62,
         "top_action_share": 1.0,
@@ -1935,14 +1935,14 @@
         "kit": "unbonded",
         "policy": "greedy",
         "supplies": {},
-        "wins": 177,
+        "wins": 176,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.8334,
-          0.9221
+          0.8277,
+          0.918
         ],
-        "win_rate": 0.885,
+        "win_rate": 0.88,
         "rounds_median": 5.0,
         "hp_left_median": 0.62,
         "top_action_share": 1.0,
@@ -1956,14 +1956,14 @@
         "kit": "unbonded",
         "policy": "setup",
         "supplies": {},
-        "wins": 177,
+        "wins": 176,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.8334,
-          0.9221
+          0.8277,
+          0.918
         ],
-        "win_rate": 0.885,
+        "win_rate": 0.88,
         "rounds_median": 5.0,
         "hp_left_median": 0.62,
         "top_action_share": 1.0,
@@ -1977,14 +1977,14 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 144,
+        "wins": 143,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.6541,
-          0.7776
+          0.6488,
+          0.773
         ],
-        "win_rate": 0.72,
+        "win_rate": 0.715,
         "rounds_median": 5.0,
         "hp_left_median": 0.6,
         "top_action_share": 0.37,
@@ -1998,17 +1998,17 @@
         "kit": "unbonded",
         "policy": "tactical",
         "supplies": {},
-        "wins": 189,
+        "wins": 200,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.9042,
-          0.969
+          0.9812,
+          1
         ],
-        "win_rate": 0.945,
+        "win_rate": 1.0,
         "rounds_median": 4.0,
-        "hp_left_median": 0.42,
-        "top_action_share": 0.55,
+        "hp_left_median": 0.54,
+        "top_action_share": 0.54,
         "top_action": "Wild Swing"
       },
       {
@@ -2019,17 +2019,17 @@
         "kit": "unbonded",
         "policy": "greedy",
         "supplies": {},
-        "wins": 106,
+        "wins": 186,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.4609,
-          0.598
+          0.8859,
+          0.9578
         ],
-        "win_rate": 0.53,
-        "rounds_median": 5.0,
-        "hp_left_median": 0.21,
-        "top_action_share": 0.58,
+        "win_rate": 0.93,
+        "rounds_median": 7.0,
+        "hp_left_median": 0.35,
+        "top_action_share": 0.57,
         "top_action": "Wild Swing"
       },
       {
@@ -2040,17 +2040,17 @@
         "kit": "unbonded",
         "policy": "setup",
         "supplies": {},
-        "wins": 189,
+        "wins": 200,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.9042,
-          0.969
+          0.9812,
+          1
         ],
-        "win_rate": 0.945,
+        "win_rate": 1.0,
         "rounds_median": 4.0,
-        "hp_left_median": 0.42,
-        "top_action_share": 0.55,
+        "hp_left_median": 0.54,
+        "top_action_share": 0.54,
         "top_action": "Wild Swing"
       },
       {
@@ -2061,17 +2061,17 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 43,
+        "wins": 140,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.1637,
-          0.277
+          0.6332,
+          0.7593
         ],
-        "win_rate": 0.215,
-        "rounds_median": 6.0,
-        "hp_left_median": 0.15,
-        "top_action_share": 0.33,
+        "win_rate": 0.7,
+        "rounds_median": 9.0,
+        "hp_left_median": 0.24,
+        "top_action_share": 0.32,
         "top_action": "Strike"
       },
       {
@@ -5116,5 +5116,5 @@
       }
     ]
   },
-  "runtime_seconds": 1105.0
+  "runtime_seconds": 575.8
 }
