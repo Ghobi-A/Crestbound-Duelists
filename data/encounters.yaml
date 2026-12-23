@@ -173,6 +173,8 @@ encounters:
     level: 2
     name: Old Greymaw
     location: route_01
+    # The hollow under the ridge, not the road above it.
+    battle_backdrop: {image: wolf_ridge, light: dusk}
     player_slots: 1
     player_party: [kai]
     enemy_slots: 1
@@ -505,6 +507,7 @@ encounters:
     level: 6
     name: ???
     location: route_01
+    battle_backdrop: {image: unmarked_grave, light: night}
     dialogue_file: the_rejected
     player_slots: 1
     player_party: [kai]

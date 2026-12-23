@@ -18,6 +18,8 @@ uniform float wall_warmth = 1.0;
 // The room's light colour. A shader that writes COLOR replaces the node's
 // modulate, so a tint has to come in here to reach the floor and walls.
 uniform vec3 tint = vec3(1.0);
+// The Hollow Court's floor: stained, sunken in places, standing water in the dips.
+uniform float ruin = 0.0;
 
 varying vec2 tile_pos;
 
@@ -36,6 +38,16 @@ void fragment() {
 	vec4 room = vec4(floor_rect.x - 1.0, floor_rect.y - wall_rows, floor_rect.z + 1.0, floor_rect.w + 1.0);
 	if (inside(p, floor_rect)) {
 		col = texture(floor_tex, p / floor_span).rgb * mix(0.88, 1.1, broad.g);
+		if (ruin > 0.0) {
+			float grey = dot(col, vec3(0.3, 0.55, 0.15));
+			col = mix(col, vec3(grey) * vec3(0.98, 1.0, 1.04), 0.6 * ruin);
+			// Old damp, in slow soft patches, and a film of water where it gathers.
+			float damp = texture(noise_tex, p / 23.0 + 0.31).r * 0.7 + texture(noise_tex, p / 9.0 + vec2(0.13, 0.57)).g * 0.3;
+			col *= 1.0 - 0.42 * smoothstep(0.46, 0.68, damp) * ruin;
+			float film = smoothstep(0.62, 0.70, damp);
+			float gleam = smoothstep(0.55, 0.75, texture(noise_tex, p / vec2(3.4, 1.2)).b);
+			col += vec3(0.07, 0.10, 0.13) * film * (0.35 + gleam) * ruin;
+		}
 		// Contact shadow: deepest under the back wall, soft along the sides.
 		float back = smoothstep(0.0, 1.3, p.y - floor_rect.y);
 		float sides = smoothstep(0.0, 0.7, min(p.x - floor_rect.x, floor_rect.z - p.x));

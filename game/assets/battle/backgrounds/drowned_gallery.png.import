@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bolwsdwlghq3o"
-path="res://.godot/imported/fields_greymere_battle.png-704c771993b3847e4f3d3923b9bf99a7.ctex"
+uid="uid://cl1m2qqsjfnb5"
+path="res://.godot/imported/drowned_gallery.png-37b2bf8e9ef46a681ced3b2007071191.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/painted/fields_greymere_battle.png"
-dest_files=["res://.godot/imported/fields_greymere_battle.png-704c771993b3847e4f3d3923b9bf99a7.ctex"]
+source_file="res://assets/battle/backgrounds/drowned_gallery.png"
+dest_files=["res://.godot/imported/drowned_gallery.png-37b2bf8e9ef46a681ced3b2007071191.ctex"]
 
 [params]
 

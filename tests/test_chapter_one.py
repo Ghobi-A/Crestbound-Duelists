@@ -202,6 +202,11 @@ def test_every_battle_has_a_battlefield():
         if encounter["location"] not in LOCATIONS and encounter["location"] != "hollow_court":
             continue
         location = LOCATIONS.get(encounter["location"], {})
+        # Two fights on Route 01 name their own picture.
+        picture = encounter.get("battle_backdrop")
+        if picture:
+            assert (GAME / f"assets/battle/backgrounds/{picture['image']}.png").is_file(), encounter_id
+            continue
         backdrop = location.get("battle_backdrop", "")
         painted = (GAME / f"assets/environment/painted/fields_{encounter['location']}_battle.png").is_file()
         own = (GAME / f"assets/battle/backgrounds/{encounter['location']}.png").is_file() or encounter["location"] == "hollow_court"

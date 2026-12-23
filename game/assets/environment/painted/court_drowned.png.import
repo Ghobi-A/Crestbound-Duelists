@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cja4kl4smbxjb"
-path="res://.godot/imported/fields_route_01_battle.png-fe0a1127d52e22776ef47c93b4d4db74.ctex"
+uid="uid://dkimpk4fuhmje"
+path="res://.godot/imported/court_drowned.png-108437dcf35805c86dd74634407848da.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/environment/painted/fields_route_01_battle.png"
-dest_files=["res://.godot/imported/fields_route_01_battle.png-fe0a1127d52e22776ef47c93b4d4db74.ctex"]
+source_file="res://assets/environment/painted/court_drowned.png"
+dest_files=["res://.godot/imported/court_drowned.png-108437dcf35805c86dd74634407848da.ctex"]
 
 [params]
 

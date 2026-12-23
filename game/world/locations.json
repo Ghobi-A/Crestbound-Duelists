@@ -1368,56 +1368,7 @@
           ]
         }
       ],
-      "battle_background": {
-        "rows": [
-          "....................",
-          "....................",
-          "....................",
-          "....................",
-          "::::::::::::::::::::",
-          "::::::::::::::::::::",
-          "::::::::::::::::::::",
-          "::::::::::::::::::::",
-          "::::::::::::::::::::"
-        ],
-        "props": [
-          {
-            "asset": "tree",
-            "tile": [
-              1,
-              2
-            ]
-          },
-          {
-            "asset": "tree",
-            "tile": [
-              6,
-              2
-            ]
-          },
-          {
-            "asset": "tree",
-            "tile": [
-              14,
-              2
-            ]
-          },
-          {
-            "asset": "tree",
-            "tile": [
-              19,
-              2
-            ]
-          },
-          {
-            "asset": "lamp",
-            "tile": [
-              10,
-              3
-            ]
-          }
-        ]
-      },
+      "battle_backdrop": "res://assets/battle/backgrounds/greymere_square.png",
       "triggers": [
         {
           "id": "after_spar",
@@ -4021,56 +3972,7 @@
         "spawn": "route_return"
       },
       "return_grace_steps": 24,
-      "battle_background": {
-        "rows": [
-          "....................",
-          "....................",
-          "....................",
-          "....................",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,",
-          ",,,,,,,,,,,,,,,,,,,,"
-        ],
-        "props": [
-          {
-            "asset": "route_oak",
-            "tile": [
-              1,
-              2
-            ]
-          },
-          {
-            "asset": "route_oak",
-            "tile": [
-              5,
-              2
-            ]
-          },
-          {
-            "asset": "route_oak",
-            "tile": [
-              10,
-              2
-            ]
-          },
-          {
-            "asset": "route_oak",
-            "tile": [
-              15,
-              2
-            ]
-          },
-          {
-            "asset": "route_oak",
-            "tile": [
-              19,
-              2
-            ]
-          }
-        ]
-      },
+      "battle_backdrop": "res://assets/battle/backgrounds/forest_road.png",
       "triggers": [
         {
           "id": "rejected_wake",
@@ -4132,76 +4034,76 @@
       },
       "return_grace_steps": 6,
       "hud_name": "THE COLLAPSED STAIR",
-      "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
+      "battle_backdrop": "res://assets/battle/backgrounds/collapsed_stair.png",
       "props": [
         {
-          "asset": "route_rock",
+          "asset": "court_blocks",
           "tile": [
             4,
-            6
+            7
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_slab",
+          "tile": [
+            3,
+            10
+          ]
+        },
+        {
+          "asset": "court_basin",
           "tile": [
             7,
             4
           ]
         },
         {
-          "asset": "route_stone",
-          "tile": [
-            3,
-            8
-          ]
-        },
-        {
-          "asset": "eidros_stone",
+          "asset": "court_marker",
           "tile": [
             11,
             6
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_column",
           "tile": [
-            12,
+            13,
             11
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "court_basin",
           "tile": [
             18,
             4
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_blocks",
           "tile": [
-            20,
+            21,
             8
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "court_pack",
           "tile": [
             25,
             6
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_slab",
           "tile": [
             8,
             13
           ]
         },
         {
-          "asset": "spring",
+          "asset": "court_lantern",
           "tile": [
-            7,
-            4
+            6,
+            9
           ]
         }
       ],
@@ -4397,7 +4299,7 @@
           "verb": "Rest",
           "kind": "recovery",
           "spawn": "stair_ledge",
-          "text": "Water runs from a bronze fitting into a shallow basin. You clean your wounds before heading deeper."
+          "text": "Another basin, cracked down one side, and still full. You clean your wounds before heading deeper."
         },
         {
           "tile": [
@@ -4471,53 +4373,52 @@
       },
       "return_grace_steps": 6,
       "hud_name": "THE DROWNED GALLERY",
-      "battle_backdrop": "res://assets/rework/hollow_court.png",
-      "battle_backdrop_tint": "#8aabb9",
+      "battle_backdrop": "res://assets/battle/backgrounds/drowned_gallery.png",
       "props": [
         {
-          "asset": "route_stone",
+          "asset": "court_blocks",
           "tile": [
             6,
             4
           ]
         },
         {
-          "asset": "eidros_stone",
+          "asset": "court_marker",
           "tile": [
             9,
             5
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_column",
           "tile": [
             23,
             4
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "court_blocks",
           "tile": [
             27,
             5
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_column",
           "tile": [
             6,
             12
           ]
         },
         {
-          "asset": "eidros_stone",
+          "asset": "court_marker",
           "tile": [
             12,
             13
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_slab",
           "tile": [
             21,
             12
@@ -4777,56 +4678,56 @@
       "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
       "props": [
         {
-          "asset": "route_stone",
+          "asset": "court_obelisk",
           "tile": [
             9,
             6
           ]
         },
         {
-          "asset": "route_stone",
-          "tile": [
-            15,
-            6
-          ]
-        },
-        {
-          "asset": "route_stone",
-          "tile": [
-            8,
-            9
-          ]
-        },
-        {
-          "asset": "route_stone",
+          "asset": "court_obelisk",
           "tile": [
             16,
             9
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "court_obelisk",
           "tile": [
             9,
             12
           ]
         },
         {
-          "asset": "route_stone",
+          "asset": "court_obelisk_broken",
+          "tile": [
+            15,
+            6
+          ]
+        },
+        {
+          "asset": "court_obelisk_broken",
+          "tile": [
+            8,
+            9
+          ]
+        },
+        {
+          "asset": "court_obelisk_broken",
           "tile": [
             15,
             12
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_column",
           "tile": [
             4,
             5
           ]
         },
         {
-          "asset": "route_rock",
+          "asset": "court_blocks",
           "tile": [
             20,
             13

@@ -325,12 +325,16 @@ var written_shot: Dictionary = {}   # --shot=<a STORY_SHOTS record as JSON>
 
 
 func _story_shot() -> Dictionary:
+	if written_shot.has("encounter"):
+		return {}   # a battle: see _battle_shot
 	return written_shot if not written_shot.is_empty() else STORY_SHOTS.get(target, {})
 
 
 func _battle_shot() -> Dictionary:
 	if target == "battle_sweep":
 		return sweep_shot
+	if written_shot.has("encounter"):
+		return written_shot
 	return STORY_BATTLES.get(target, {})
 
 

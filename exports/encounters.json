@@ -1066,6 +1066,10 @@
     "victory_dialogue": ""
   },
   "greymaw_den": {
+    "battle_backdrop": {
+      "image": "wolf_ridge",
+      "light": "dusk"
+    },
     "battlefield_effect": {
       "after_round": 0,
       "description": "Something under the ridge hums. Resonance runs a little faster here.",
@@ -1833,6 +1837,10 @@
     "victory_dialogue": ""
   },
   "the_rejected": {
+    "battle_backdrop": {
+      "image": "unmarked_grave",
+      "light": "night"
+    },
     "battlefield_effect": {},
     "defeat_dialogue": "",
     "defeat_return": {

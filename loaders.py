@@ -747,6 +747,14 @@ def _encounters() -> dict[str, dict]:
             or not isinstance(elsewhere.get("flags", []), list)
         ):
             raise DataValidationError(f"{where}: defeat_return needs location/spawn strings and a flags list.")
+        # A fight in one corner of a place can be staged before its own picture.
+        backdrop = record.get("battle_backdrop")
+        if backdrop is not None and (
+            not isinstance(backdrop, dict)
+            or not isinstance(backdrop.get("image"), str)
+            or backdrop.get("light", "day") not in {"day", "dusk", "night"}
+        ):
+            raise DataValidationError(f"{where}: battle_backdrop needs an image name and a light of day, dusk or night.")
         level = record.get("level", 1)
         if not isinstance(level, int) or isinstance(level, bool) or not 1 <= level <= load_progression()["max_level"]:
             raise DataValidationError(f"{where}: level must be an integer from 1 to progression max_level.")

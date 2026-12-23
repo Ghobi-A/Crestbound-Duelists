@@ -74,7 +74,7 @@ def _base(id, name, subtitle, grid, **extra):
         "recovery": {"location": "court_stair", "spawn": "shrine"},
         "return_grace_steps": 6,
         "hud_name": name,
-        # Battles down here are fought in front of the Court's painting.
+        # The Radial Chamber's painting; the other rooms name their own.
         "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
     }
     location.update(extra)
@@ -89,10 +89,11 @@ def add_court(locations):
     grid = _room(30, 17)
     stair = _base(
         "court_stair", "THE COLLAPSED STAIR", "Under the ridge", grid,
-        props=[prop("route_rock", 4, 6), prop("route_rock", 7, 4), prop("route_stone", 3, 8),
-               prop("eidros_stone", 11, 6), prop("route_rock", 12, 11), prop("route_stone", 18, 4),
-               prop("route_rock", 20, 8), prop("route_stone", 25, 6), prop("route_rock", 8, 13),
-               prop("spring", 7, 4)],
+        battle_backdrop="res://assets/battle/backgrounds/collapsed_stair.png",
+        props=[prop("court_blocks", 4, 7), prop("court_slab", 3, 10), prop("court_basin", 7, 4),
+               prop("court_marker", 11, 6), prop("court_column", 13, 11), prop("court_basin", 18, 4),
+               prop("court_blocks", 21, 8), prop("court_pack", 25, 6), prop("court_slab", 8, 13),
+               prop("court_lantern", 6, 9)],
         lights=[{"tile": [4, 3], "color": "gold"}, {"tile": [7, 4], "color": "gold"}, {"tile": [18, 4], "color": "gold"},
                 {"tile": [26, 12], "color": "violet"}],
         npcs=[
@@ -117,7 +118,7 @@ def add_court(locations):
             {"tile": [6, 9], "verb": "Look", "flag": "found_joey_lantern",
              "text": "A tin lantern on its side, still warm. There's a J scratched into the lid. Joey's."},
             {"tile": [18, 4], "verb": "Rest", "kind": "recovery", "spawn": "stair_ledge",
-             "text": "Water runs from a bronze fitting into a shallow basin. You clean your wounds before heading deeper."},
+             "text": "Another basin, cracked down one side, and still full. You clean your wounds before heading deeper."},
             {"tile": [11, 6], "verb": "Read", "kind": "lore", "lore": "shard_stair_stone",
              "text": "A marker stone, half buried by the fall. Letters run round its face."},
             {"tile": [25, 6], "verb": "Search", "kind": "chest", "flag": "court_stair_supplies",
@@ -135,11 +136,10 @@ def add_court(locations):
     rect(grid, 15, 7, 2, 3, "w")  # a causeway over the still water
     gallery = _base(
         "court_gallery", "THE DROWNED GALLERY", "Still water, older than the town", grid,
-        battle_backdrop="res://assets/rework/hollow_court.png",
-        battle_backdrop_tint="#8aabb9",
-        props=[prop("route_stone", 6, 4), prop("eidros_stone", 9, 5), prop("route_rock", 23, 4),
-               prop("route_stone", 27, 5), prop("route_rock", 6, 12), prop("eidros_stone", 12, 13),
-               prop("route_rock", 21, 12)],
+        battle_backdrop="res://assets/battle/backgrounds/drowned_gallery.png",
+        props=[prop("court_blocks", 6, 4), prop("court_marker", 9, 5), prop("court_column", 23, 4),
+               prop("court_blocks", 27, 5), prop("court_column", 6, 12), prop("court_marker", 12, 13),
+               prop("court_slab", 21, 12)],
         lights=[{"tile": [15, 6], "color": "gold"}, {"tile": [25, 4], "color": "violet"},
                 {"tile": [28, 12], "color": "gold"}],
         npcs=[
@@ -183,8 +183,10 @@ def add_court(locations):
     grid = _room(26, 17)
     chamber = _base(
         "court_chamber", "THE RADIAL CHAMBER", "Where the Court still sings", grid,
-        props=[prop("route_stone", x, y) for x, y in [(9, 6), (15, 6), (8, 9), (16, 9), (9, 12), (15, 12)]]
-        + [prop("route_rock", 4, 5), prop("route_rock", 20, 13)],
+        # The standing stones round the seal; half of them no longer stand.
+        props=[prop("court_obelisk", x, y) for x, y in [(9, 6), (16, 9), (9, 12)]]
+        + [prop("court_obelisk_broken", x, y) for x, y in [(15, 6), (8, 9), (15, 12)]]
+        + [prop("court_column", 4, 5), prop("court_blocks", 20, 13)],
         lights=[{"tile": [12, 8], "color": "gold"}, {"tile": [12, 4], "color": "violet"},
                 {"tile": [4, 12], "color": "gold"}, {"tile": [20, 5], "color": "violet"}],
         npcs=[

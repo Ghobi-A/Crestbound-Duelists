@@ -19,7 +19,8 @@ const PAD := 12.0
 
 # One look per kind of place. Key light is upper-left everywhere (art
 # bible); its colour follows the place's palette rules: warm sun outdoors,
-# cold moon-blue in the Hollow Court, candle warmth in Civara's halls.
+# cold moon-blue in the Hollow Court, candle warmth in Civara's halls. "dusk"
+# and "night" are for encounters that name their own picture and light.
 const MOODS := {
 	"outdoor": {"key": Color(1.0, 0.88, 0.64), "shade": Color(0.70, 0.76, 0.92),
 		"floor_shade": 0.42, "pool": 0.075, "fighter_key": 0.58, "fighter_shade": Color(0.66, 0.7, 0.9), "grade": 1.0},
@@ -27,6 +28,10 @@ const MOODS := {
 		"floor_shade": 0.2, "pool": 0.06, "fighter_key": 0.5, "fighter_shade": Color(0.74, 0.76, 0.92), "grade": 0.68},
 	"interior": {"key": Color(1.0, 0.80, 0.55), "shade": Color(0.74, 0.74, 0.90),
 		"floor_shade": 0.28, "pool": 0.07, "fighter_key": 0.5, "fighter_shade": Color(0.72, 0.72, 0.9), "grade": 0.85},
+	"dusk": {"key": Color(1.0, 0.78, 0.56), "shade": Color(0.66, 0.68, 0.90),
+		"floor_shade": 0.26, "pool": 0.06, "fighter_key": 0.5, "fighter_shade": Color(0.62, 0.64, 0.88), "grade": 0.8},
+	"night": {"key": Color(0.72, 0.80, 1.0), "shade": Color(0.60, 0.62, 0.84),
+		"floor_shade": 0.2, "pool": 0.07, "fighter_key": 0.5, "fighter_shade": Color(0.66, 0.68, 0.92), "grade": 0.8},
 }
 
 var mood := "outdoor"
@@ -41,8 +46,8 @@ static func mood_for(location: String) -> String:
 	return "interior" if bool(place.get("interior", false)) else "outdoor"
 
 
-func build(stage: Node2D, location: String) -> void:
-	mood = mood_for(location)
+func build(stage: Node2D, location: String, light: String) -> void:
+	mood = light
 	if not GraphicsSettings.lighting():
 		return
 	var look: Dictionary = MOODS[mood]

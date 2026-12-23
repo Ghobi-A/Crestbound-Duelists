@@ -1554,6 +1554,206 @@
         1,
         1
       ]
+    },
+    "court_basin": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        6,
+        200,
+        144,
+        128
+      ],
+      "anchor": [
+        72,
+        106
+      ],
+      "width": 34,
+      "collision": [
+        -1,
+        -1,
+        3,
+        2
+      ]
+    },
+    "court_steps": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        6,
+        6,
+        208,
+        176
+      ],
+      "anchor": [
+        100,
+        138
+      ],
+      "width": 62,
+      "collision": [
+        -2,
+        -1,
+        4,
+        2
+      ]
+    },
+    "court_blocks": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        162,
+        200,
+        112,
+        96
+      ],
+      "anchor": [
+        56,
+        66
+      ],
+      "width": 24,
+      "collision": [
+        -1,
+        0,
+        2,
+        1
+      ]
+    },
+    "court_slab": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        6,
+        340,
+        96,
+        80
+      ],
+      "anchor": [
+        48,
+        60
+      ],
+      "width": 18,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "court_column": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        286,
+        200,
+        192,
+        96
+      ],
+      "anchor": [
+        92,
+        74
+      ],
+      "width": 46,
+      "collision": [
+        -1,
+        0,
+        3,
+        1
+      ]
+    },
+    "court_obelisk": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        146,
+        6,
+        128,
+        176
+      ],
+      "anchor": [
+        64,
+        152
+      ],
+      "width": 21,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "court_obelisk_broken": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        286,
+        6,
+        128,
+        144
+      ],
+      "anchor": [
+        56,
+        118
+      ],
+      "width": 26,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "court_lantern": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        206,
+        340,
+        80,
+        64
+      ],
+      "anchor": [
+        38,
+        44
+      ],
+      "width": 15,
+      "collision": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "court_pack": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        114,
+        340,
+        80,
+        72
+      ],
+      "anchor": [
+        40,
+        60
+      ],
+      "width": 18,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "court_marker": {
+      "sheet": "res://assets/environment/court.png",
+      "region": [
+        6,
+        6,
+        128,
+        182
+      ],
+      "anchor": [
+        64,
+        174
+      ],
+      "width": 14,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
     }
   }
 }
