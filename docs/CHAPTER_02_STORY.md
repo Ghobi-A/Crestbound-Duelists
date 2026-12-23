@@ -305,7 +305,7 @@ Bells are ringing for the festival. Almyra has a meeting she cannot take him to,
 the first time he sees her need permission. Liora offers to show him the city.
 
 He crosses the Forum, where a stall is selling badges of "the Greymere candidate" with a
-face that is not his, to a man who does not recognise him. At the Accord Hall he watches
+face that is not his (it is Joey's ◆), to a man who does not recognise him. At the Accord Hall he watches
 someone his own age stand before the trays and be answered by nothing. Rusk has his
 petition on her desk. She explains the surrender law. Liora does his medical assessment and
 finds compatibility across all six patterns, unprecedented, with one held steady.
@@ -600,10 +600,10 @@ Party sizes are whatever each fight declares. Nothing assumes three.
 
 | Fight | Phase | Shape | Won by | Teaches |
 | --- | --- | --- | --- | --- |
-| Practical One: Garrick ▲ | 0 | 1v1 | Lasting the count, or landing enough | Brace a called blow, then answer |
+| Practical One: Garrick ▲ | 0 | 1v1 | Lasting six rounds | Brace a called blow, then answer |
 | Practical Two: the Road ▲ | 0 | 2v3 | Marek alive when the bell rings | The enemy is not the objective |
 | **Rin** ▲ | 0 | 1v1 | Nobody expects you to | How good it can look |
-| Lower Civara seep ▲ | 0, optional | 2v2 | Closing the seep | Liora wants ten more seconds |
+| Lower Civara seep ▲ | 0, optional | 2v2 or 2v3 | Closing the seep | Liora wants ten more seconds |
 | Marsh fights | I | 2v2 to 3v4 | Keeping the lamp lit | Protecting something fragile |
 | **The Waymarker** ◆ | I | 3v1 | Holding the light | Trading turns for position |
 | Six rooms | II | 1v1 | Each room's principle | The other five classes |
@@ -714,7 +714,7 @@ The full-game targets (6 to 8 hours, 8 districts, 5 phases, 12 to 16 named candi
 6 bosses, 6 to 8 Entities, 12 to 18 optional quests, 3 to 4 core characters) are production
 targets for the finished game, not for the prototype.
 
-**Playable now: Phase 0, from waking in the Lodge to the gate of the Crossing.** See
+**Playable now: Phase 0, from waking in a borrowed room to the gate of the Crossing.** See
 [the build notes](#build-notes) at the end of this section.
 
 Suggested order after that, each a playable release:
@@ -729,7 +729,31 @@ Suggested order after that, each a playable release:
 
 ### Build notes
 
-BUILD_NOTES
+Reached from the end card of Chapter One, from Continue, or by talking to Almyra in the
+Classification Hall. Automated players take about 15 minutes for the story alone and about
+27 with everything optional; a person reading properly will take longer.
+
+| # | Scene | Where | What you do |
+| --- | --- | --- | --- |
+| 1 | The evening after | Classification Hall | Almyra explains where Kai may sleep. A short film over the city plays on the way up |
+| 2 | The borrowed room | Upstairs at the Registry | Wake to the bells |
+| 3 | Festival morning | Forecourt | Almyra has a meeting; Liora offers the city |
+| 4 | The Grand Forum | Forum | Badges, cards, odds, the lamplighter, a sponsor who offers a jacket. Taking it is remembered |
+| 5 | Registration | Accord Hall | Watch someone be answered by nothing; meet Rusk; choose how to sign the medical waiver |
+| 6 | The candidates | Trial yard | Garrick, Lucien, Severin, Marek, Dagny, Sorrel, Evander |
+| 7 | The Crown Arena | From the stands | Meet Rin, and a small bet |
+| 8 | Practical One | The ring | Last six rounds against Garrick, who calls his heavy blow |
+| 9 | Practical Two, the Road | The ring | Keep Marek standing for five rounds |
+| 10 | Rin | The ring | Lose, almost certainly, and be marked for how |
+| 11 | The Lodge at night | Candidates' Lodge | Cards with Rin; Marek; bed |
+| 12 | The gate of the Crossing | North road | Everyone at dawn, and Joey under another name. One last spar with him |
+| Optional | The seep | Lower Civara | Help Liora close it, or let her watch it for longer |
+
+- **Rin can be beaten.** A careful player wins that duel 10 to 29% of the time in simulation.
+  The story goes on the same way and people remark on it.
+- **No bout in the ring can end the game.** Each is marked and the story carries on.
+- **Not built:** the Trial's Phase I onwards, Entities in battle, and any screen for ranks.
+  Conversations hint at them; nothing pretends to work.
 
 ---
 

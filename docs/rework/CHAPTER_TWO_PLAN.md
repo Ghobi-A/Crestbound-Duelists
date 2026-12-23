@@ -1,3 +1,5 @@
+> **Superseded on 22 December 2026** by [`docs/CHAPTER_02_STORY.md`](../CHAPTER_02_STORY.md). Kept for reference.
+
 # Chapter Two plan (provisional)
 
 > Status: **provisional design only.** Nothing here is canon, code or data yet. This is

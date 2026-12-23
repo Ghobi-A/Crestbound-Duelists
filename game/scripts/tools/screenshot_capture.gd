@@ -23,6 +23,7 @@ extends Node
 ##   dialogue_long — the longest Greymere line with a portrait.
 ##   dialogue_scene — a staged story scene with two speakers (post_battle).
 ##   victory_rewards — the result screen with a full set of reward lines.
+##   marks_<bout>  — an examiner's mark sheet (garrick, road, rin).
 ##   victory / defeat — result screens via test-only health fixtures.
 ##   class_<id>    — Greymere town square as each of Kai's six classes.
 ##   gell_shop / joey_home / kai_house — the explorable homes and shop.
@@ -152,6 +153,9 @@ const STORY_BATTLES := {
 	"battle_practical_garrick": {"encounter": "trial_practical_garrick", "class": "warrior", "stage": "practicals"},
 	"battle_practical_road": {"encounter": "trial_practical_road", "class": "warrior", "stage": "practicals"},
 	"battle_duel_rin": {"encounter": "trial_duel_rin_warrior", "class": "warrior", "stage": "duel"},
+	"marks_garrick": {"encounter": "trial_practical_garrick", "class": "warrior", "stage": "practicals"},
+	"marks_road": {"encounter": "trial_practical_road", "class": "warrior", "stage": "practicals"},
+	"marks_rin": {"encounter": "trial_duel_rin_warrior", "class": "warrior", "stage": "duel"},
 	"battle_seep": {"encounter": "lower_civara_seep_open", "class": "warrior", "stage": "candidates"},
 }
 const LOGICAL := Vector2i(320, 180)
@@ -190,6 +194,14 @@ func _ready() -> void:
 				break
 			await _press_times(1)
 		await _frames(SETTLE_FRAMES)
+		if target.begins_with("marks_"):
+			# The examiner's sheet, as the bout stands after its first line.
+			scene.hud.visible = false
+			var sheet := MarkSheet.new()
+			scene.add_child(sheet)
+			sheet.show_sheet(scene.marks.evaluate(scene.runtime, target != "marks_rin"), ["Party fully restored"])
+			sheet._finish_writing()
+			await _frames(60)
 		if target == "battle_target":
 			# Open the first move to leave target selection active, so
 			# the baseline shows the highlight ring and dimming.

@@ -8,6 +8,8 @@ From them, with fixed seeds, this writes:
                                           sway, so each has room around it)
 * game/assets/environment/painted/paving.png     cut-stone city paving
 * game/assets/environment/trial_ring.png         the sanded ring
+* game/assets/cinematics/chapter_two/view_city.png   the city from the window
+* game/assets/story/view_arena.png               the arena from its stands
 * the matching entries in environment.json, so a region can never drift
   from the sheet it was cut for
 

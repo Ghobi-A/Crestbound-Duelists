@@ -1,5 +1,9 @@
 # Asset improvement register
 
+> **23 December 2026:** A1 to A7, A9, A11, A14 and A17 are in the game. A16 is partly done
+> (see the backlog). Every candidate that was not chosen is on the sheets in
+> `tools/art_candidates/`, at native size, labelled by name.
+
 Every image named here is in `screenshots/`, old on the left, new on the right. Priorities match the
 backlog.
 

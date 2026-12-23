@@ -100,7 +100,7 @@ func _draw_page() -> void:
 				_page.draw_circle(at, 0.9, Color(UiStyle.TEXT_FAINT, 0.8), true, -1.0, true)
 	if not _done:
 		return
-	var y: float = TOP + _sheet.rows.size() * ROW + 9.0
+	var y: float = TOP + _sheet.rows.size() * ROW + 13.0
 	var remark := str(_sheet.get("remark", ""))
 	if remark != "":
 		_centred("“%s”" % remark, y, 9, UiStyle.GOLD_BRIGHT if bool(_sheet.commended) else UiStyle.TEXT, UiStyle.SERIF)

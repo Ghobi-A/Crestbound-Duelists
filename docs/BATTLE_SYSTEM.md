@@ -281,6 +281,26 @@ Resonance is a gauge you spend, in the spirit of an ATB meter:
 The Crest is now stabilised in the Radial Chamber, before the Sealed Choir.
 Civara's plate confirms the pattern already held.
 
+## Examined bouts
+
+The Trial's practicals are marked, not won or lost.
+
+- **`concludes: true`** on an encounter: whatever happens, the story goes on.
+  There is no Retry and no defeat screen. The party keeps its rewards.
+- **`assessment`** names an examiner and up to four marks. Each mark has a
+  `measure`, the values that count as `good` and `fair`, and a line for each
+  grade. Measures read what the battle already records: `won`, `rounds`,
+  `calls_braced` (called attacks met with Brace), `damage_dealt`, `kai_hp`,
+  `ally_hp` and others listed in `loaders.py`. Enough good marks earn a commendation.
+- `BattleMarks` watches the event log and never changes a rule or a roll.
+  `MarkSheet` shows the result. `GameState.record_marks` sets
+  `<sheet>_<mark>_<grade>` flags for conversations to use.
+
+**Surviving means standing.** A `survive` battle is won when the round count is
+reached with someone still up. Until December 2026 falling in the last round
+counted as a win in both runtimes; it no longer does. This also applies to
+*Protect Joey*.
+
 ## Enemy AI
 
 Behaviour profiles in `combat_config.yaml ai_profiles` weight each
@@ -292,6 +312,8 @@ Behaviour profiles in `combat_config.yaml ai_profiles` weight each
 - **opportunistic:** finishes wounded targets, punishes Exposed or
   Staggered ones.
 - **boss:** follows the phase rotation.
+- **hunter:** goes for whoever cannot run (tag `protected`).
+- **challenger:** takes on whoever can fight back and leaves the protected alone.
 
 Profiles react to a repeat Bracer (guard-break value), protected units
 and buffs (dispel value), with a small seeded noise term. It reads the

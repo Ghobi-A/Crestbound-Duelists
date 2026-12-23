@@ -42,6 +42,7 @@ var sconces: Array[Vector2] = []
 ## cold underground stone with still water on "~" tiles.
 var style := "candlelit"
 const COURT_TINT := Color(0.50, 0.58, 0.73)
+const NIGHT_STAGES := ["lodge_night"]
 
 
 func setup(location: Dictionary) -> void:
@@ -261,8 +262,12 @@ func _dress_back_wall() -> void:
 		var centre := (x + (1.0 if kind == "window" else 0.5)) * TILE
 		match kind:
 			"window":
-				_decor("window", Vector2(centre, wall_foot - 3), -14)
-				windows.append(centre / TILE)
+				var pane := _decor_sprite("window", Vector2(centre, wall_foot - 3), -14)
+				add_child(pane)
+				if GameState.story_stage in NIGHT_STAGES:
+					pane.modulate = Color(0.30, 0.40, 0.72)   # no sun to throw on the floor
+				else:
+					windows.append(centre / TILE)
 			"banner":
 				_decor("banner", Vector2(centre, wall_foot - 6), -14)
 			"sconce":

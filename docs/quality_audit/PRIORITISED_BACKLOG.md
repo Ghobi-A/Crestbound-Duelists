@@ -4,7 +4,32 @@ P0 blocks release, P1 should land before Chapter Two, P2 should land before
 release, P3 is worthwhile. **There are no open P0 items.** Complexity: S is
 hours, M is days, L is a week or more of ordinary development.
 
-**Needs your decision** marks a redesign. None of those has been started.
+**Needs your decision** marks a redesign.
+
+## Status, 23 December 2026
+
+You approved every redesign. The entries below keep their original wording as
+the record of what was found.
+
+| # | State | Note |
+| --- | --- | --- |
+| 1 | Done | Almyra tends the party before the Anchor. Losses fell from 1 to 8 a run to 0 to 2 |
+| 2, 9 | Done | New defeats, recoils, attacks and a victory pose |
+| 3 | Done | Danfor calls his heavy blow; Brace beats it |
+| 4 | Done | A street front three rows deep, people, and a line that matches ("four storeys") |
+| 5 | Done | Tamsin and the Clerk have their own figures |
+| 7 | Done | The round-up is played |
+| 8 | Partly | A reception desk and the Trial's pieces were drawn; Greymere's homes still share furniture |
+| 12 | Done | The second wave ends in 8 rounds or fewer |
+| 14, 16, 17 | Done | |
+| 21 | Partly | Clerk, Provisioner, Registrar and Assessor have figures; festival visitors are recoloured townspeople |
+| 6, 13 | Yours | Five first-time players; the Court background |
+| 15, 18, 20, 22 | Open | |
+
+**New finding, not changed:** *two Riven Wisps on the stair* beats novice play
+four times running in about half the automated runs. Retry starts with the same
+worn-out health, so a tired player stays tired. A partial heal on Retry, or a
+rest beside that fight, would fix it.
 
 ## P1
 
