@@ -75,8 +75,10 @@ func run_replays(data: Node) -> int:
 			path = arg.trim_prefix("--replays=")
 	var fixture: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
 	var played := 0
+	var settings: Dictionary = data.datasets.combat_config
 	for scenario in fixture.scenarios:
 		played += 1
+		data.datasets["combat_config"] = settings.merged(scenario.get("config", {}), true)
 		var runtime := EncounterRuntime.from_data(scenario.encounter, scenario.players, data, scenario.inventory)
 		var dice := BattleDice.replay(scenario.dice)
 		var resolver := BattleResolver.new(runtime, data, dice)

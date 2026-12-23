@@ -211,6 +211,9 @@ def _combat_config() -> dict[str, float]:
         if not isinstance(raw.get(key), dict) or not raw[key]:
             raise DataValidationError(f"combat_config.yaml: '{key}' must be a non-empty mapping.")
         config[key] = raw[key]
+    if not isinstance(raw.get("bonded_entities_enabled"), bool):
+        raise DataValidationError("combat_config.yaml: bonded_entities_enabled must be true or false.")
+    config["bonded_entities_enabled"] = raw["bonded_entities_enabled"]
     if "legacy" not in raw["ai_profiles"]:
         raise DataValidationError("combat_config.yaml: ai_profiles must define 'legacy'.")
     for name, profile in raw["ai_profiles"].items():
@@ -1175,6 +1178,9 @@ def _cast() -> dict[str, dict]:
         resist = record.get("status_resist", 0)
         if not isinstance(resist, (int, float)) or not 0 <= resist < 1:
             raise DataValidationError(f"{where}: status_resist must be a chance in [0, 1).")
+        swaps = record.get("riposte_moves", {})
+        if not isinstance(swaps, dict) or any(m not in _moves() for pair in swaps.items() for m in pair):
+            raise DataValidationError(f"{where}: riposte_moves must map a known move to a known move.")
         validate_build(where, record)
     return records
 

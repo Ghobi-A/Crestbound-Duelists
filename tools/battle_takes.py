@@ -29,26 +29,52 @@ NORMAL = {
     "kai_warrior": {
         "attack": ((1, 2, 3, 5, 6, 7, 8, 10, 11), 3, 14),
         "reckless_charge": ((1, 2, 3, 4, 5, 6, 7, 9, 10, 11), 4, 14),
+        "sundering_blow": ((1, 2, 3, 4, 5, 6, 8, 10, 11), 4, 14),
+        "iron_cleave": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 4, 14),
+        "battle_trance": ((1, 3, 5, 6, 8, 9, 10, 11), 6, 13),
+        "rallying_roar": ((2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 2, 13),
     },
     "kai_guardian": {
         "attack": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 3, 14),
         "fortify": (ALL, 2, 13),
         "avalanche": ((1, 2, 3, 4, 5, 6, 9, 10, 11), 3, 13),
+        "shield_toss": (ALL, 4, 14),
+        "earthbreaker": ((1, 2, 3, 4, 5, 6, 7, 8, 10, 11), 3, 13),
+        "tremor_bash": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 3, 13),
+        "bulwark_hymn": ((1, 2, 3, 5, 6, 7, 8, 9, 10, 11), 4, 13),
     },
     "kai_assassin": {
         "attack": (ALL, 3, 15),
         "cripple": ((1, 2, 3, 4, 5, 6, 7, 8, 10, 11), 3, 15),
+        # Frames 4 to 6 drip the venom as a hard ladder.
+        "venom_blade": ((1, 3, 7, 8, 9, 10, 11, 12), 4, 13),
+        "throat_strike": ((1, 2, 3, 5, 6, 7, 9, 10, 11), 3, 15),
+        "hollow_mark": ((2, 3, 4, 5, 7, 8, 9, 10, 11), 5, 15),
+        "smoke_step": ((2, 3, 4, 5, 6, 7, 8, 9), 4, 14),
     },
     "kai_mage": {
         "mind_pierce": ((1, 2, 3, 4, 6, 7, 8, 9, 10, 11), 4, 14),
         "overload": ((1, 2, 3, 4, 6, 8, 9, 10, 11), 6, 14),
+        "stone_lance": ((3, 4, 5, 6, 8, 9, 10, 11), 5, 13),
+        "binding_glyph": ((2, 3, 4, 5, 6, 7, 8, 9, 10, 11), 7, 14),
+        "frost_bind": ((1, 3, 4, 5, 6, 7, 8, 9, 10, 11), 3, 14),
+        "starfall": ((1, 2, 3, 4, 6, 7, 8, 9, 10, 11), 6, 14),
+        "kindle_storm": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 7, 15),
     },
     "kai_sorcerer": {
         "attack": (ALL, 4, 15),
         "hex": ((1, 2, 3, 4, 6, 8, 9, 10, 11), 6, 14),
+        "withering_curse": ((2, 3, 4, 5, 7, 9, 10, 11, 12), 6, 14),
+        "stone_whisper": (ALL, 4, 14),
+        "null_burst": ((1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), 8, 14),
+        "nightbloom": (ALL, 4, 13),
     },
     "kai_neutral": {
         "focus_shift": (ALL, 3, 14),
+        "tidal_palm": (ALL, 4, 14),
+        "mirror_stance": ((1, 3, 5, 6, 8, 10, 11, 12), 5, 13),
+        "turning_point": (ALL, 4, 14),
+        "wayfinder_gale": (ALL, 4, 14),
     },
     "kai_unbonded": {
         "shoulder_check": ((1, 2, 3, 5, 6, 7, 8, 9, 10, 11), 4, 14),
@@ -57,20 +83,26 @@ NORMAL = {
         "counterblow": ((3, 4, 5, 6, 7, 8, 10, 11), 2, 14),
         "crest_flare": ((1, 2, 4, 6, 8, 9, 10, 11, 12), 5, 14),
         "overflow": ((1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12), 5, 14),
+        "steady_footing": ((3, 4, 5, 6, 7, 8, 10, 11), 3, 12),
     },
     "almyra": {
         "aegis_rebuke": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 3, 14),
         "fortify": (ALL, 3, 13),
         "avalanche": ((1, 2, 3, 4, 5, 6, 7, 9, 10, 11), 4, 13),
+        "shield_toss": (ALL, 4, 14),
     },
     "hale": {
         "hex": (ALL, 9, 16),
         "voidfire": ((1, 2, 3, 4, 5, 6, 8, 10, 11), 3, 13),
+        "withering_curse": ((3, 4, 5, 6, 8, 9, 10, 11, 12), 6, 14),
+        "black_lightning": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 7, 14),
     },
     "liora": {
         "binding_glyph": ((1, 2, 3, 4, 5, 7, 8, 9, 10, 11), 5, 14),
         "starfall": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 7, 14),
         "brace": ((1, 2, 3, 4), None, 14),
+        "mind_pierce": ((1, 2, 3, 5, 6, 8, 9, 10, 11), 6, 14),
+        "fireball": (ALL, 5, 14),
     },
     "danfor": {"danfor_shield_rush": (ALL, 4, 13)},
     "rin": {
@@ -148,21 +180,9 @@ AWAKENED = {
 # A move with no clip of its own plays the one that suits it best. Awakened
 # sheets need no entry: a move outside the kit plays the kit's clip for its slot.
 ALIASES = {
-    "kai_warrior": {"sundering_blow": "armor_break", "iron_cleave": "armor_break",
-                    "battle_trance": "awaken", "rallying_roar": "awaken"},
-    "kai_guardian": {"shield_toss": "shield_bash", "earthbreaker": "avalanche", "tremor_bash": "avalanche",
-                     "bulwark_hymn": "fortify"},
-    "kai_assassin": {"venom_blade": "cripple", "throat_strike": "lethal_edge", "hollow_mark": "lethal_edge",
-                     "smoke_step": "awaken"},
-    "kai_mage": {"stone_lance": "arcane_bolt", "binding_glyph": "mind_pierce", "frost_bind": "mind_pierce",
-                 "starfall": "overload", "kindle_storm": "overload"},
-    "kai_sorcerer": {"withering_curse": "hex", "stone_whisper": "hex", "null_burst": "voidfire", "nightbloom": "voidfire"},
-    "kai_neutral": {"tidal_palm": "focus_shift", "mirror_stance": "focus_shift", "turning_point": "wild_card",
-                    "wayfinder_gale": "wild_card"},
-    "kai_unbonded": {"steady_footing": "brace"},
+    # Only the Entity moves are left without a clip; Entities are switched off.
     "almyra": {"lionfall_verdict": "avalanche"},
-    "hale": {"procession_of_antlers": "voidfire", "black_lightning": "voidfire"},
-    "liora": {"mind_pierce": "binding_glyph", "fireball": "starfall"},
+    "hale": {"procession_of_antlers": "voidfire"},
     "rin": {"rin_true_edge": "rin_last_courtesy"},
 }
 # Kai's unsettled Crest belongs to no class, so its kit is spelled out.

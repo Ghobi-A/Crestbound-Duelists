@@ -54,6 +54,7 @@ const SCENE_PATHS := {
 	"silas_study": "res://scenes/overworld/silas_study.tscn",
 	"gell_shop": "res://scenes/overworld/gell_shop.tscn",
 	"shop_open": "res://scenes/overworld/gell_shop.tscn",
+	"shop_gear": "res://scenes/overworld/gell_shop.tscn",
 	"shop_purchased": "res://scenes/overworld/gell_shop.tscn",
 	"shop_insufficient": "res://scenes/overworld/gell_shop.tscn",
 	"inventory_open": "res://scenes/overworld/greymere.tscn",
@@ -224,10 +225,13 @@ func _ready() -> void:
 		# Baselines show the whole line, not a frame of the text reveal.
 		await _frames(SETTLE_FRAMES)
 		dialogue.complete_reveal()
-	elif target in ["shop_open", "shop_purchased", "shop_insufficient"]:
+	elif target in ["shop_open", "shop_gear", "shop_purchased", "shop_insufficient"]:
 		if target == "shop_insufficient": GameState.crowns = 0
 		scene._trade.open(true)
-		if target != "shop_open":
+		if target == "shop_gear":
+			scene._trade.cursor = scene._trade._items.find_custom(func(i): return str(i.id) == "round_shield")
+			scene._trade._refresh()
+		elif target != "shop_open":
 			_press_trade(scene._trade)
 	elif target in ["inventory_open", "inventory_used"]:
 		GameState.purchase_item("potion")
@@ -397,7 +401,7 @@ func _seed_state() -> void:
 		fixture["intro_dialogue"] = ""
 		GameData.datasets.encounters[target] = fixture
 		GameState.pending_encounter = target
-	if target in ["lena_house","inn","silas_study","gell_shop","shop_open","shop_purchased","shop_insufficient","joey_home","kai_house"]:
+	if target in ["lena_house","inn","silas_study","gell_shop","shop_open","shop_gear","shop_purchased","shop_insufficient","joey_home","kai_house"]:
 		GameState.location_id = "gell_shop" if target.begins_with("shop_") else target
 		GameState.location_spawn = "entrance"
 	elif target in ["town_square","court_gate","west_lane","east_lane","dialogue_portrait","dialogue_notice","dialogue_long"] or target.begins_with("class_"):

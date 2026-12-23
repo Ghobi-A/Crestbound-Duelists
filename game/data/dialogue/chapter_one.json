@@ -1211,6 +1211,28 @@
    }
   }
  ],
+ "court_descend_again": [
+  {
+   "speaker": "",
+   "lines": [
+    "Cold air still comes up through the arch, but nothing comes with it."
+   ],
+   "choices": [
+    {
+     "label": "Climb down to the Collapsed Stair.",
+     "effects": {
+      "travel": {
+       "location": "court_stair",
+       "spawn": "entrance"
+      }
+     }
+    },
+    {
+     "label": "Stay in Greymere."
+    }
+   ]
+  }
+ ],
  "court_stair_arrive": [
   {
    "speaker": "",
@@ -2956,7 +2978,7 @@
   {
    "speaker": "",
    "lines": [
-    "The north road leads back to Civara."
+    "The north road leads to Civara. The broken arch beside it still leads down."
    ],
    "choices": [
     {
@@ -2964,6 +2986,15 @@
      "effects": {
       "travel": {
        "location": "civara_forecourt",
+       "spawn": "entrance"
+      }
+     }
+    },
+    {
+     "label": "Climb down to the Collapsed Stair.",
+     "effects": {
+      "travel": {
+       "location": "court_stair",
        "spawn": "entrance"
       }
      }

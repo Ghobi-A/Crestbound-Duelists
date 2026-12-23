@@ -809,7 +809,10 @@ func play_extra_event(event: Dictionary) -> void:
 			_float(event.target, "miss", "RESIST")
 		"riposte":
 			# The guard held: the next attack strikes back harder.
-			_float(event.unit, "resonance", "RIPOSTE")
+			var answers: Array = (event.unit as BattleUnit).riposte_moves.values()
+			_float(event.unit, "resonance", "RIPOSTE" if answers.is_empty() else str(answers[0].name).to_upper())
+			if not answers.is_empty():
+				hud.set_message("The guard holds. %s is ready." % str(answers[0].name))
 			if sprites.has(event.unit):
 				(sprites[event.unit] as DuelistSprite).guard_contact()
 			AudioRouter.play_sfx("battle", "resonance_ready")

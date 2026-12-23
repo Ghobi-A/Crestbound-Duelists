@@ -192,8 +192,8 @@ def add_court(locations):
             dict(npc("Riven Anchor", "riven_anchor", "", 12, 4, (0, 1)), show_if=["!court_anchor_won"]),
             dict(npc("The Sealed Choir", "sealed_choir", "", 12, 4, (0, 1)),
                  show_if=["court_anchor_won", "kai_bonded", "!court_sealed_choir_won"]),
-            dict(npc("Specialist Hale", "hale", "", 6, 9, (1, 0)), show_if=["kai_bonded"]),
-            dict(npc("Warden Almyra", "elara", "", 7, 11, (1, 0)), show_if=["kai_bonded"]),
+            dict(npc("Specialist Hale", "hale", "", 6, 9, (1, 0)), show_if=["kai_bonded", "stage<aftermath"]),
+            dict(npc("Warden Almyra", "elara", "", 7, 11, (1, 0)), show_if=["kai_bonded", "stage<aftermath"]),
         ],
         spawn_points={
             "entrance": spawn(3, 12, (1, 0)),

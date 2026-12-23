@@ -52,7 +52,9 @@ func check_story_roster() -> void:
 	check(str(build.class_id) == "guardian" and str(build.crest_id) == "azure_crest" and GameState.has_flag("class_stabilised"), "Civara stabilises the class")
 	check(build.move_ids == GameData.get_class_record("guardian").move_ids, "the stabilised class equips its default kit")
 	var almyra := GameState.add_member("almyra", "almyra")
-	check(GameState.member_build(almyra).get("entity_id", "") == "storm_lion", "companions come from cast builds")
+	var companion := GameState.member_build(almyra)
+	check(str(companion.crest_id) == "azure_crest" and companion.move_ids.has("avalanche"), "companions come from cast builds")
+	check(str(companion.get("entity_id", "")) == ("storm_lion" if GameData.bonded_entities_enabled() else ""), "an Entity comes along only while they are switched on")
 	GameState.remove_member("almyra")
 	check(GameState.member("almyra").is_empty(), "companions can leave")
 

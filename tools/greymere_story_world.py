@@ -82,6 +82,8 @@ def add_story(locations):
         {"tile": [17, 5], "verb": "Look", "show_if": ["stage>=morning", "stage<cordon"],
          "text": "The north arch. Past it, the ridge path climbs to the old ruins. Nobody goes up there, which is mostly why Joey does."},
         {"tile": [17, 5], "verb": "Descend", "show_if": ["stage>=incident", "stage<aftermath"], "dialogue": "court_descend"},
+        # The way back down stays open after the Choir: two of the five stones are there.
+        {"tile": [17, 5], "verb": "Descend", "show_if": ["stage>=aftermath", "stage<civara"], "dialogue": "court_descend_again"},
         {"tile": [17, 5], "verb": "Travel", "show_if": ["stage>=civara"], "dialogue": "travel_to_civara"},
         # The town spring is a rest point at every stage (it heals, saves and
         # becomes the checkpoint); the iron taste is its line that week.

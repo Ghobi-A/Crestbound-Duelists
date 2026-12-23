@@ -69,6 +69,7 @@ const DEBUG_ROWS := [
 const CONTENT := Rect2(86, 20, 226, 136)
 const ART := Rect2(120, 12, 118, 128)      # inside CONTENT; bleeds off the right edge
 const TEXT_COLUMN := 146.0                 # what a page may use beside the illustration
+const MEMBER_TABS := ["Party", "Status", "Abilities", "Equip", "Crests", "Entities"]   # pages about one Duelist
 const ART_TABS := ["Status", "Abilities", "Equip"]
 const PARTY_CARDS := 4
 ## The Party page is one full-width spread: who, their painting, their numbers,
@@ -105,6 +106,8 @@ var _settings: SettingsPanel
 
 func _ready() -> void:
 	layer = 12
+	if not GameData.bonded_entities_enabled():
+		tabs.erase("Entities")
 	if GameState.debug_enabled():
 		tabs.append("Debug")
 	_backdrop = UiBackdrop.create(self, 0.74)
@@ -190,7 +193,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	var vertical := int(event.is_action_pressed("move_down")) - int(event.is_action_pressed("move_up"))
 	var horizontal := int(event.is_action_pressed("move_right")) - int(event.is_action_pressed("move_left"))
-	if event.is_action_pressed("cancel"):
+	var shoulder := int(event.is_action_pressed("member_next")) - int(event.is_action_pressed("member_prev"))
+	if shoulder != 0:
+		# Change Duelist without leaving the row: compare gear or moves across the party.
+		if current_tab() in MEMBER_TABS and GameState.party.size() > 1:
+			member_index = wrapi(member_index + shoulder, 0, GameState.party.size())
+			if current_tab() == "Abilities":
+				row = clampi(row, 0, maxi(0, _loadout().size() - 1))
+			status_text = ""
+			AudioRouter.play_sfx("ui", "move", -6.0)
+	elif event.is_action_pressed("cancel"):
 		if paged:
 			paged = false
 			in_content = false
@@ -209,7 +221,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			in_content = current_tab() in ENTERABLE
 			row = 0
 			AudioRouter.play_sfx("ui", "confirm", -6.0)
-		elif horizontal != 0 and paged and current_tab() in ["Party", "Status", "Abilities", "Equip", "Crests", "Entities"]:
+		elif horizontal != 0 and paged and current_tab() in MEMBER_TABS:
 			member_index = wrapi(member_index + horizontal, 0, maxi(1, GameState.party.size()))
 			AudioRouter.play_sfx("ui", "move", -6.0)
 		elif event.is_action_pressed("interact") and current_tab() in ENTERABLE:
@@ -561,8 +573,10 @@ func _refresh() -> void:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
 		hints = [["move_v", "Tab"], ["interact", "Choose" if current_tab() == "Party" else "Open"], ["cancel", "Back"]]
-	elif current_tab() in ["Status", "Abilities", "Equip", "Crests", "Entities"] and GameState.party.size() > 1:
-		hints = [["move_v", "Tab"], ["move_h", "Duelist"], ["cancel", "Back"]]
+	elif current_tab() in MEMBER_TABS and GameState.party.size() > 1:
+		hints = [["move_v", "Tab"], ["cancel", "Back"]]
+	if current_tab() in MEMBER_TABS and GameState.party.size() > 1 and not (in_content and current_tab() == "Party"):
+		hints.insert(hints.size() - 1, ["member", "Duelist"])
 	_hints.set_items(hints)
 	_settings.visible = current_tab() == "Settings"
 	_settings.active = in_content and current_tab() == "Settings"

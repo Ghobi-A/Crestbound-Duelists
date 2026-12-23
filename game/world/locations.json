@@ -350,14 +350,14 @@
         {
           "asset": "tree",
           "tile": [
-            7,
-            32
+            10,
+            33
           ]
         },
         {
           "asset": "tree",
           "tile": [
-            12,
+            13,
             33
           ]
         },
@@ -885,6 +885,18 @@
             "stage<aftermath"
           ],
           "dialogue": "court_descend"
+        },
+        {
+          "tile": [
+            17,
+            5
+          ],
+          "verb": "Descend",
+          "show_if": [
+            "stage>=aftermath",
+            "stage<civara"
+          ],
+          "dialogue": "court_descend_again"
         },
         {
           "tile": [
@@ -4915,7 +4927,8 @@
             0
           ],
           "show_if": [
-            "kai_bonded"
+            "kai_bonded",
+            "stage<aftermath"
           ]
         },
         {
@@ -4931,7 +4944,8 @@
             0
           ],
           "show_if": [
-            "kai_bonded"
+            "kai_bonded",
+            "stage<aftermath"
           ]
         }
       ],

@@ -2,7 +2,8 @@
 
 Every music cue Chapter One asks for: what exists, where it plays, and what
 plays until a missing track arrives. Rights for the delivered tracks are in
-`docs/AUDIO_SOURCES.md`.
+`docs/AUDIO_SOURCES.md`. Chapter Two's tracks, with a Suno prompt for each,
+are listed in [MUSIC_CHAPTER_02.md](MUSIC_CHAPTER_02.md).
 
 The runtime is `game/scripts/presentation/audio_router.gd`.
 
@@ -26,7 +27,7 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 | `main_theme` | `music/main_theme.ogg` | 1:52 | title, Quick Battle, title-screen credits | yes |
 | `opening_theme` | `music/opening_theme.ogg` | 1:41 | *The Last Accord* | no (cinematic) |
 | `greymere` | `music/greymere.ogg` | 3:35 | Greymere outdoors ("Silent Echoes") | yes |
-| `greymere_home` | `music/greymere_home.ogg` | 1:27 | inside Greymere's homes and shops (the original Greymere theme) | yes |
+| `greymere_home` | `music/greymere_home.ogg` | 1:27 | the borrowed room and the Lodge in Civara (the original Greymere theme); Greymere's own interiors now keep the outdoor theme | yes |
 | `greymere_battle` | `music/greymere_battle.ogg` | 3:12 | Greymere and Route 01 fights: Route 01 trainers, Joey's Wager and Joey's Rematch ("Silent Echoes Battle") | yes |
 | `greymere_route` | `music/greymere_route.ogg` | 1:24 | Route 01 | yes |
 | `battle` | `music/battle.ogg` | 2:39 | standard battles and the Sealed Choir fallback | yes |

@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 80,
+  "frame_count": 128,
   "anchor": [
     142.4,
     216
@@ -80,13 +80,41 @@
       "fps": 14,
       "loop": false,
       "contact": 6
+    },
+    "stone_lance": {
+      "start": 80,
+      "count": 8,
+      "fps": 13,
+      "loop": false,
+      "contact": 5
+    },
+    "binding_glyph": {
+      "start": 88,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 7
+    },
+    "frost_bind": {
+      "start": 98,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 3
+    },
+    "starfall": {
+      "start": 108,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 6
+    },
+    "kindle_storm": {
+      "start": 118,
+      "count": 10,
+      "fps": 15,
+      "loop": false,
+      "contact": 7
     }
-  },
-  "aliases": {
-    "stone_lance": "arcane_bolt",
-    "binding_glyph": "mind_pierce",
-    "frost_bind": "mind_pierce",
-    "starfall": "overload",
-    "kindle_storm": "overload"
   }
 }

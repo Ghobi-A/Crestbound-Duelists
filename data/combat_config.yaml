@@ -32,6 +32,8 @@ brace_repeat_damage_multiplier: 0.8
 riposte_damage_bonus: 0.25
 riposte_resonance: 10
 riposte_rounds: 2
+# (A build's riposte_moves in cast.yaml swaps a move for another while its
+# Riposte is ready: Kai's Strike becomes Counterblow before he has a Crest.)
 
 # Resonance Arts (moves with slot: art and resonance_cost). Evasive (Wayfarer's
 # Bow) scales the accuracy of attacks aimed at its bearer; Deflecting (Aegis
@@ -47,6 +49,12 @@ awaken_power_bonus: 0.1
 resonant_power_bonus: 0.1
 deflect_damage_taken: 0.6
 deflect_reflect: 0.4
+
+# Bonded Entities (pets) are switched off for now, for everyone. Off: no
+# Entity stands beside its Duelist, its passive does nothing, the move it
+# grants leaves the kit, and the menus do not mention it. The records in
+# entities.yaml and every entity_id stay, so true brings all of it back.
+bonded_entities_enabled: false
 
 # Hard cap on battle length; ties resolve by remaining HP.
 max_turns: 100

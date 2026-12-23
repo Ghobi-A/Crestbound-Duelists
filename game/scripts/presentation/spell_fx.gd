@@ -24,6 +24,7 @@ const HEX := Color("c46bff")
 const WARD := Color("9fd4ff")
 const DRAIN := Color("ff5468")
 const ARROW := Color("f1e4c4")
+const STONE := Color("d8b98a")
 
 
 static func school(actor: BattleUnit, move: Dictionary) -> String:
@@ -39,6 +40,11 @@ static func school(actor: BattleUnit, move: Dictionary) -> String:
 		return "ward"
 	if tags.has("riven"):
 		return "riven"
+	if actor.class_id == "mage":
+		# A mage throws what the spell is made of: frost and stone are not fire.
+		match str(move.get("element", "")):
+			"ice": return "shard"
+			"earth": return "stone"
 	match str(actor.crest_record.get("visual_theme", {}).get("palette", "")):
 		"crimson", "ember": return "fire"
 		"violet_black": return "void"
@@ -60,6 +66,7 @@ static func colour(school_: String) -> Color:
 		"ward": return WARD
 		"drain": return DRAIN
 		"arrow": return ARROW
+		"stone": return STONE
 	return SPARK
 
 
@@ -148,14 +155,14 @@ static func release(parent: Node, at: Vector2, school_: String) -> void:
 static func travel(parent: Node, from: Vector2, to: Vector2, school_: String, flight: float, size := 1.0) -> void:
 	## Beat 2b: the projectile. Arc height, speed and silhouette carry the school.
 	var tint := colour(school_)
-	var arc: float = {"fire": 16.0, "growth": 10.0, "spark": 8.0, "riven": 6.0, "drain": 6.0}.get(school_, 0.0)
+	var arc: float = {"fire": 16.0, "growth": 10.0, "spark": 8.0, "stone": 5.0, "riven": 6.0, "drain": 6.0}.get(school_, 0.0)
 	var head := Polygon2D.new()
 	match school_:
 		"void", "lance":
 			head.polygon = PackedVector2Array([Vector2(7, 0), Vector2(0, 2), Vector2(-5, 0), Vector2(0, -2)])
 		"arrow":
 			head.polygon = PackedVector2Array([Vector2(6, 0), Vector2(1, 1.6), Vector2(-7, 0.4), Vector2(-7, -0.4), Vector2(1, -1.6)])
-		"shard":
+		"shard", "stone":
 			head.polygon = PackedVector2Array([Vector2(5, 0), Vector2(-2, 2.5), Vector2(-1, 0), Vector2(-2, -2.5)])
 		_:
 			var ring := PackedVector2Array()

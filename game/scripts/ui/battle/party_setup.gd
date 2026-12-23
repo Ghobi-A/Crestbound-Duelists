@@ -124,7 +124,8 @@ func _refresh() -> void:
 		# plainly rather than showing lookup fallbacks.
 		var class_name_text := str(class_record.get("name", "Unbonded" if build.get("class_id", "") == "" else "?"))
 		_identity_label.text = "%s\n%s" % [class_name_text.to_upper(), str(crest.get("name", "No Crest yet"))]
-		details.append("BOND: %s" % str(entity.get("name", "No Entity yet")))
+		if GameData.bonded_entities_enabled():
+			details.append("BOND: %s" % str(entity.get("name", "No Entity yet")))
 		var full_hp := GameState.member_max_hp(build)
 		details.append("HP: %d/%d" % [GameState.member_hp(build), full_hp])
 		details.append("")

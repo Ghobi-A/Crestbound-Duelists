@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 85,
+  "frame_count": 126,
   "anchor": [
     142.9,
     216
@@ -80,12 +80,34 @@
       "fps": 13,
       "loop": false,
       "contact": 3
+    },
+    "shield_toss": {
+      "start": 85,
+      "count": 11,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "earthbreaker": {
+      "start": 96,
+      "count": 10,
+      "fps": 13,
+      "loop": false,
+      "contact": 3
+    },
+    "tremor_bash": {
+      "start": 106,
+      "count": 10,
+      "fps": 13,
+      "loop": false,
+      "contact": 3
+    },
+    "bulwark_hymn": {
+      "start": 116,
+      "count": 10,
+      "fps": 13,
+      "loop": false,
+      "contact": 4
     }
-  },
-  "aliases": {
-    "shield_toss": "shield_bash",
-    "earthbreaker": "avalanche",
-    "tremor_bash": "avalanche",
-    "bulwark_hymn": "fortify"
   }
 }

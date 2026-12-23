@@ -184,8 +184,12 @@ def test_assessments_cover_every_class_with_another_build():
         encounter = ENCOUNTERS[f"civara_assessment_{class_id}"]
         assessor = encounter["enemy_party"][0]
         assert assessor["class_id"] == class_id
-        # Same class, different habits: an Entity and a non-default kit.
-        assert assessor["entity_id"] and assessor["move_ids"] != record["move_ids"]
+        # Same class, different habits: an Entity (while they are on) and a
+        # kit that is not the default even without the Entity's move.
+        assert assessor["entity_id"]
+        moves = loaders.load_moves()
+        kept = [m for m in assessor["move_ids"] if moves[m]["class_id"] != "entity"]
+        assert kept != record["move_ids"]
         assert "civara_assessment_won" in encounter["rewards"]["flags"]
 
 

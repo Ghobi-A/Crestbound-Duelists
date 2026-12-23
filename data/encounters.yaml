@@ -266,7 +266,8 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_husk, stat_scale: {hp: 1.7, atk: 1.15}}
+      # Eased when the Storm Lion was switched off: it used to take blows for Kai here.
+      - {build: riven_husk, stat_scale: {hp: 1.35, atk: 1.05}}
     music: court_battle
     retry: true
     rewards: {xp: 14, crowns: 8}
@@ -418,7 +419,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.9, atk: 0.85, mag: 0.85}, move_ids: [guard_strike, shield_toss, earthbreaker, prism_severance]}
+      - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.9, atk: 0.85, mag: 0.85}, move_ids: [guard_strike, shield_toss, earthbreaker, avalanche]}
     retry: true
     rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""

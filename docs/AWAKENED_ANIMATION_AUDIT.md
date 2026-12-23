@@ -85,6 +85,6 @@ Damage still lands once, on the contact frame, and nothing here touches a rule.
 
 ## Still open
 
-* The five moves a Kai class can swap in (for example Smoke Step and Rallying Roar) borrow a clip.
+* The new basics a class can learn (Hilt Strike, Guard Strike and the like) share the basic attack's clip.
 * Riven, Greymaw and the Choir keep their older clips; they were not part of this pass.
 * The Bonded Entities are switched off, so their own moves were left alone.

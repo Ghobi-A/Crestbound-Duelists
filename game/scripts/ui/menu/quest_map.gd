@@ -34,6 +34,10 @@ const DESTINATIONS := {
 	"side_ferris_ledger": {"find": ["route_01", 7, 15], "return": ["greymere", 14, 27]},
 	"side_joey_training": {"crates": ["greymere", 28, 11], "blade": ["greymere", 20, 13], "spar": ["greymere", 14, 14]},
 	"side_lena_herbs": {"gather": ["route_01", 27, 7], "deliver": ["lena_house", 6, 10]},
+	"side_eidros_shards": {
+		"waystone": ["greymere", 31, 8], "pond": ["greymere", 6, 31], "stair": ["court_stair", 11, 6],
+		"rings": ["court_gallery", 9, 5], "names": ["court_gallery", 12, 13],
+	},
 	"side_wrong_face": {"trace": ["civara_forum", 33, 13], "settle": ["civara_forum", 10, 15]},
 	"side_ten_seconds": {"find": ["lower_civara", 23, 13], "close": ["lower_civara", 23, 13]},
 }
@@ -122,7 +126,7 @@ static func local_waypoint(goal: Array) -> Vector2i:
 		var passages: Array = location.get("doors", []) + location.get("exits", [])
 		if node.id == "greymere":
 			passages.append({"destination_location": "court_stair", "tile": [17, 5],
-				"show_if": ["stage>=incident", "stage<aftermath"]})
+				"show_if": ["stage>=incident"]})
 			passages.append({"destination_location": "civara_forecourt", "tile": [17, 5],
 				"show_if": ["stage>=civara"]})
 		for passage: Dictionary in passages:
@@ -139,7 +143,8 @@ static func local_waypoint(goal: Array) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, player: Vector2i, target: Vector2i) -> void:
+static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, player: Vector2i, target: Vector2i, mark := 1.0) -> void:
+	## `mark` scales the player, exit and objective marks (smaller on the minimap).
 	var rows: Array = location.get("rows", [])
 	if rows.is_empty():
 		return
@@ -163,11 +168,11 @@ static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, play
 		if passage.get("locked", false) or not WorldCatalog.present(passage):
 			continue
 		var cell := WorldCatalog.tile(passage.tile if passage.has("tile") else passage.tiles[0])
-		canvas.draw_circle(origin + (Vector2(cell) + Vector2(0.5, 0.5)) * scale, 1.4, Color("a2bac8"))
+		canvas.draw_circle(origin + (Vector2(cell) + Vector2(0.5, 0.5)) * scale, 1.4 * mark, Color("a2bac8"))
 	if target.x >= 0:
 		var point := origin + (Vector2(target) + Vector2(0.5, 0.5)) * scale
-		UiStyle.draw_glyph(canvas, "slot_gambit", point, 4.5, UiStyle.GOLD_BRIGHT)
+		UiStyle.draw_glyph(canvas, "slot_gambit", point, 4.5 * mark, UiStyle.GOLD_BRIGHT)
 	if player.x >= 0:
 		var point := origin + (Vector2(player) + Vector2(0.5, 0.5)) * scale
-		canvas.draw_circle(point, 3.1, Color("102231"), true, -1.0, true)
-		canvas.draw_circle(point, 1.9, Color("83e4ff"), true, -1.0, true)
+		canvas.draw_circle(point, 3.1 * mark, Color("102231"), true, -1.0, true)
+		canvas.draw_circle(point, 1.9 * mark, Color("83e4ff"), true, -1.0, true)

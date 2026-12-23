@@ -909,6 +909,32 @@ moves:
     vfx_key: slash_arc
     ai_tags: [damage]
 
+  # Offered in place of Strike while Kai's Riposte is ready (cast.yaml
+  # riposte_moves), so it is never learned or equipped.
+  - id: counterblow
+    name: Counterblow
+    class_id: kai
+    move_type: physical
+    property: edge
+    slot: basic
+    power: 22
+    accuracy: 1.0
+    cooldown_turns: 0
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    staggers: true
+    tags: [reliable, counter]
+    animation_key: slash
+    vfx_key: slash_arc
+    ai_tags: [damage]
+
   - id: shoulder_check
     name: Shoulder Check
     class_id: kai

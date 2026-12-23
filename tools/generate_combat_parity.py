@@ -137,6 +137,12 @@ def scenario_specs():
                       "players": [_duelist("Kai", class_id, stat_scale={"hp": 2.0}), _duelist("Ally", "guardian", crest=False)],
                       "enemies": [_duelist("Rival", CLASSES[(i + 2) % 6], ai_profile="aggressive", stat_scale={"hp": 1.6}),
                                   _duelist("Second", CLASSES[(i + 4) % 6], ai_profile="disruptive")]})
+    # Unbonded Kai braces into every telegraph, so Strike comes back as Counterblow.
+    for seed in range(2):
+        specs.append({"id": f"counterblow_{seed}", "seed": 1190 + seed, "players": [c("kai_unbonded", stat_scale={"hp": 2.0})],
+                      "policy": "counter",
+                      "enemies": [_duelist("Foe", ("warrior", "sorcerer")[seed], crest=False, ai_profile="aggressive"),
+                                  _duelist("Second", "guardian", crest=False, ai_profile="defensive")]})
     entity_classes = {"storm_lion": "guardian", "glass_mantis": "assassin", "ash_seraph": "mage",
                       "iron_tortoise": "guardian", "mirror_fox": "neutral", "grave_stag": "sorcerer"}
     for i, (entity, class_id) in enumerate(entity_classes.items()):
@@ -145,7 +151,8 @@ def scenario_specs():
         if entity == "mirror_fox":
             players = [_duelist("Ally", "warrior", move_ids=["power_slash", "rallying_roar", "reckless_charge"]), _duelist("Ally Two", "neutral", move_ids=["hybrid_strike", "mirror_stance", "wild_card"])]
             enemies = [_duelist("Fox Bearer", "neutral", entity="mirror_fox", ai_profile="aggressive"), _duelist("Caster", "sorcerer", ai_profile="disruptive")]
-        specs.append({"id": f"entity_{entity}", "seed": 1200 + i, "players": players, "enemies": enemies,
+        # Entities are switched off in the game; their rules stay in step here.
+        specs.append({"id": f"entity_{entity}", "config": {"bonded_entities_enabled": True}, "seed": 1217 + i, "players": players, "enemies": enemies,
                       "policy": "setup" if entity == "mirror_fox" else "tactical",
                       "battlefield_effect": {"name": "Old Ruin", "type": "resonance_surge", "after_round": 2, "multiplier": 1.5, "tags": ["ruin"]}})
     for seed in range(3):
@@ -155,7 +162,7 @@ def scenario_specs():
         specs.append({"id": f"greymaw_{seed}", "seed": 1300 + seed, "players": [c("kai_unbonded", **extra)],
                       "enemies": [c("greymaw")], "inventory": {"potion": 2, "hi_potion": 1, "clearwater": 1},
                       "policy": "setup" if seed == 1 else "tactical"})
-    specs.append({"id": "fang_vs_brace", "seed": 1411,
+    specs.append({"id": "fang_vs_brace", "seed": 1412,
                   "players": [c("kai_unbonded", equipment="greymaw_fang", move_ids=["kai_strike", "wild_swing"])],
                   # His own HP scale, so tuning the story's spar never ends this before he Braces.
                   "enemies": [c("danfor", stat_scale={"hp": 0.85})]})
@@ -230,9 +237,19 @@ def scenario_specs():
     return specs
 
 
+def counter_policy(unit, battle):
+    """Brace, then answer with the first move: every other round a Riposte."""
+    import party_combat as pc
+    foes = battle.living("enemy")
+    if unit.riposte_rounds == 0 and battle.round_number % 2 == 1:
+        return {"actor": unit, "kind": "brace", "move": {}, "target": None}
+    return {"actor": unit, "kind": "move", "move": unit.command_moves()[0], "target": foes[0]}
+
+
 def record_scenario(spec):
     import party_combat as pc
     data = pc.GameData.load()
+    data.config.update(spec.get("config", {}))
     encounter = {"name": spec["id"], "objective": spec.get("objective", "defeat_all"),
                  "objective_params": spec.get("objective_params", {}),
                  "battlefield_effect": spec.get("battlefield_effect", {}), "enemy_party": spec["enemies"]}
@@ -246,12 +263,12 @@ def record_scenario(spec):
     battle = pc.Battle(encounter, spec["players"], data, dice, spec.get("inventory", {}))
     commands, log = [], []
     while not battle.outcome() and battle.round_number <= MAX_ROUNDS:
-        policy = pc.POLICIES[spec.get("policy", "tactical")]
+        policy = counter_policy if spec.get("policy") == "counter" else pc.POLICIES[spec.get("policy", "tactical")]
         actions = [policy(unit, battle) for unit in battle.living("player")]
         commands.append([pc.command_of(action) for action in actions])
         log.extend(pc.canonical(event) for event in pc.run_round(battle, actions))
     return {
-        "id": spec["id"], "encounter": encounter, "players": spec["players"],
+        "id": spec["id"], "config": spec.get("config", {}), "encounter": encounter, "players": spec["players"],
         "inventory": spec.get("inventory", {}), "commands": commands, "dice": dice.record,
         "log": log, "outcome": battle.outcome() or "timeout", "rounds": battle.rounds_completed(),
     }

@@ -58,7 +58,7 @@ func build() -> void:
 	var record := GameState.cast_build(str(entry[0]))
 	if entry[1] != "":
 		record = {"name": "Kai", "class_id": entry[1], "crest_id": GameState.DEFAULT_CREST_BY_CLASS[entry[1]],
-			"sprite_key": "aren/" + str(entry[1]), "move_ids": GameState.class_moves(str(entry[1]))}
+			"sprite_key": "aren/" + str(entry[1]), "move_ids": _every_move(str(entry[1]))}
 	unit = BattleUnit.create(record, "player", GameData)
 	target = BattleUnit.create(GameState.cast_build("danfor"), "enemy", GameData)
 	_field = Node2D.new()
@@ -83,6 +83,14 @@ func build() -> void:
 	_list.queue_redraw()
 
 
+func _every_move(class_id: String) -> Array:
+	## The class's kit, its alternatives and what mastery teaches.
+	var ids := GameState.class_moves(class_id)
+	for id in GameState.mastery_moves(class_id):
+		if not ids.has(id): ids.append(id)
+	return ids
+
+
 func _can_awaken() -> bool:
 	return not unit.crest_record.is_empty()
 
@@ -101,6 +109,7 @@ func moves() -> Array:
 	var known: Array = unit.command_moves().duplicate()
 	if FIGHTERS[fighter][0] == "kai_unbonded" and GameData.has_move("counterblow"):
 		known.append(GameData.get_move("counterblow"))
+		known.append(GameData.get_move("steady_footing"))
 	return ([SWITCH] if _can_awaken() else []) + known + list
 
 

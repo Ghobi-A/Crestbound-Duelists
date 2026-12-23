@@ -43,6 +43,7 @@ func _ready() -> void:
 	run_chapter_two()
 	check_chapter_two_choices()
 	check_greymaw_and_retry()
+	check_marker_stones()
 	check_quick_battle()
 	print("STORY_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)
@@ -736,6 +737,31 @@ func check_greymaw_and_retry() -> void:
 	check(npc("route_01", "Old Greymaw").is_empty(), "Greymaw is out of reach after the incident")
 
 
+func check_marker_stones() -> void:
+	## The five stones stay within reach after the Choir, and the journal
+	## points at one that is still unread.
+	var stones := {"shard_waystone": ["greymere", Vector2i(31, 8)], "shard_offering_stone": ["greymere", Vector2i(6, 31)],
+		"shard_stair_stone": ["court_stair", Vector2i(11, 6)]}
+	GameState.start_new_game("warrior")
+	GameState.advance_stage("aftermath")
+	for id in stones:
+		var place := WorldCatalog.location(stones[id][0])
+		var at: Vector2i = stones[id][1]
+		check(place.interactions.any(func(i): return i.tile == [at.x, at.y] or Vector2i(int(i.tile[0]), int(i.tile[1])) == at), "a stone stands at %s %s" % [stones[id][0], at])
+		for prop in place.get("props", []):
+			# A crown is three tiles wide and stands up to three tiles above its trunk.
+			if str(prop.asset) == "tree":
+				check(not (absi(int(prop.tile[0]) - at.x) <= 1 and int(prop.tile[1]) - at.y in [0, 1, 2]), "no tree hides the stone at %s" % at)
+	for stage in ["aftermath", "civara"]:
+		GameState.advance_stage(stage)
+		var way: Dictionary = {}
+		for entry in WorldCatalog.location("greymere").interactions:
+			if int(entry.tile[0]) == 17 and int(entry.tile[1]) == 5 and WorldCatalog.present(entry): way = entry
+		check(not way.is_empty(), "the arch answers at " + stage)
+		var after := talk(str(way.dialogue), [0 if stage == "aftermath" else 1])
+		check(str(after.get("travel", {}).get("location", "")) == "court_stair", "and leads back down at " + stage)
+
+
 func check_quick_battle() -> void:
 	## Every class against every challenge builds a real battle from data,
 	## with the chosen Entity, and Quick Battle never writes the story save.
@@ -752,7 +778,7 @@ func check_quick_battle() -> void:
 			check(builds.size() == int(encounter.player_slots), "Quick Battle party fills %s" % id)
 			var runtime := EncounterRuntime.from_data(encounter, builds, GameData, GameState.inventory)
 			check(runtime.player_units.size() == builds.size() and not runtime.enemy_units.is_empty(), "Quick Battle builds %s as %s" % [id, class_id])
-			check(runtime.player_units[0].entity_id == "storm_lion", "Kai's chosen Entity fights with him")
+			check(runtime.player_units[0].entity_id == ("storm_lion" if GameData.bonded_entities_enabled() else ""), "Kai's chosen Entity fights with him only while Entities are on")
 			check(GameState.mode == "quick" and not SaveManager.save_game(), "Quick Battle never saves")
 
 

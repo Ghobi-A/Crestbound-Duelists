@@ -103,7 +103,7 @@
           "guard_strike",
           "shield_toss",
           "earthbreaker",
-          "prism_severance"
+          "avalanche"
         ],
         "name": "Avelan Assessor",
         "position": "front",
@@ -452,8 +452,8 @@
         "position": "front",
         "sprite_key": "riven_husk",
         "stat_scale": {
-          "atk": 1.15,
-          "hp": 1.7
+          "atk": 1.05,
+          "hp": 1.35
         }
       }
     ],
@@ -877,8 +877,8 @@
         },
         "sprite_key": "sealed_choir",
         "stat_scale": {
-          "hp": 6.5,
-          "mag": 3.4,
+          "hp": 6.0,
+          "mag": 3.3,
           "res": 1.1
         }
       }

@@ -154,6 +154,7 @@ class Unit:
     riposte_eligible: bool = False   # this Brace can still earn a Riposte
     brace_repeat: bool = False       # braced last round too: a weaker guard
     riposte_rounds: int = 0          # >0: the next attack is a Riposte
+    riposte_moves: dict = field(default_factory=dict)   # {move id: the move offered instead while a Riposte is ready}
     pending: dict | None = None       # telegraph: {move, target, due_round, delayed}
     phase_index: int = 0
     rotation: list = field(default_factory=list)
@@ -269,6 +270,10 @@ class Unit:
         (a transformed moveset); otherwise the equipped moves."""
         if self.awakening_active() and self.awakened_moves:
             return self.awakened_moves
+        if self.riposte_rounds > 0 and self.riposte_moves:
+            # The guard held: a build may answer with another move (Kai's Strike
+            # becomes Counterblow before he has a Crest).
+            return [self.riposte_moves.get(self.move_id_of(m), m) for m in self.moves]
         return self.moves
 
     def effective_move(self, move: dict) -> dict:
@@ -506,11 +511,14 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
         base[stat_name] = max(1, math.floor(base[stat_name] * scale))
     apply_level(base, build, team, data)
     crest = data.crests.get(str(build.get("crest_id", "") or ""), {})
-    entity = data.entities.get(str(build.get("entity_id", "") or ""), {})
+    bonded = bool(data.cfg("bonded_entities_enabled"))
+    entity = data.entities.get(str(build.get("entity_id", "") or ""), {}) if bonded else {}
     equipment = merged_equipment(build.get("equipment"), data)
     move_ids = list(build.get("move_ids") or class_record.get("move_ids", []))
     if not build.get("move_ids") and entity.get("granted_move") in data.moves:
         move_ids.append(entity["granted_move"])
+    if not bonded:
+        move_ids = [m for m in move_ids if data.moves[m]["class_id"] != "entity"]
     # A Crest bearer always carries its class's Resonance Art.
     art = str(class_record.get("art_move", "") or "")
     if crest and art in data.moves and art not in move_ids:
@@ -543,6 +551,7 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
         status_resist=float(build.get("status_resist", 0.0) or 0.0),
         awakened_moves=[copy.deepcopy(data.moves[m]) for m in class_record.get("awakened_move_ids", [])
                         if m in data.moves] if crest else [],
+        riposte_moves={m: copy.deepcopy(data.moves[swap]) for m, swap in (build.get("riposte_moves") or {}).items()},
     )
     for passive_id in build.get("passives", []) or []:
         passive = data.passives.get(str(passive_id), {})

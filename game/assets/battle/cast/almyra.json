@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 80,
+  "frame_count": 91,
   "anchor": [
     146.2,
     216
@@ -71,6 +71,13 @@
       "start": 70,
       "count": 10,
       "fps": 13,
+      "loop": false,
+      "contact": 4
+    },
+    "shield_toss": {
+      "start": 80,
+      "count": 11,
+      "fps": 14,
       "loop": false,
       "contact": 4
     }

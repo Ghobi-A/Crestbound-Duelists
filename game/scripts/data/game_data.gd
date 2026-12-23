@@ -143,6 +143,11 @@ func config_value(key: String) -> float:
 	return float(config[key])
 
 
+func bonded_entities_enabled() -> bool:
+	## Bonded Entities as a whole, on or off (data/combat_config.yaml).
+	return bool(datasets.get("combat_config", {}).get("bonded_entities_enabled", false))
+
+
 func config_dict(key: String) -> Dictionary:
 	## Nested combat settings (ai_profiles, statuses, generic_resonance).
 	var value: Variant = datasets.get("combat_config", {}).get(key, {})

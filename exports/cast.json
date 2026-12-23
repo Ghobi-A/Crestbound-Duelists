@@ -8,7 +8,7 @@
       "shield_bash",
       "fortify",
       "avalanche",
-      "lionfall_verdict"
+      "shield_toss"
     ],
     "name": "Warden Almyra",
     "position": "front",
@@ -172,7 +172,7 @@
       "flame",
       "hex",
       "voidfire",
-      "procession_of_antlers"
+      "withering_curse"
     ],
     "name": "Specialist Hale",
     "position": "back",
@@ -206,6 +206,9 @@
     ],
     "name": "Kai",
     "position": "front",
+    "riposte_moves": {
+      "kai_strike": "counterblow"
+    },
     "sprite_key": "kai_unbonded",
     "stats": {
       "atk": 62,
@@ -610,8 +613,8 @@
     },
     "sprite_key": "sealed_choir",
     "stat_scale": {
-      "hp": 6.5,
-      "mag": 3.4,
+      "hp": 6.0,
+      "mag": 3.3,
       "res": 1.1
     }
   },

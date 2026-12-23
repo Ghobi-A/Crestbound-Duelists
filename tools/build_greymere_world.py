@@ -67,7 +67,7 @@ def compile_world():
     props += [prop("hedge",x,y) for x,y in [(13,23),(13,9),(21,9),(28,15),(6,15),(11,28)]]
     props += [prop("lamp",x,y) for x,y in [(13,21),(26,20),(13,10),(27,10),(15,7),(19,7),(15,28),(20,27),(32,19),(37,19),(39,27)]]
     # Overlapping edge canopies frame every approach without blocking lanes.
-    props += [prop("tree",x,y) for x,y in [(3,6),(3,12),(3,18),(3,31),(30,6),(30,14),(30,20),(7,32),(12,33),(23,33),(28,33),(8,3),(13,3),(22,3),(28,3),(34,3),(40,3),(44,7),(44,13),(44,20),(44,26),(33,33),(39,33),(44,31)]]
+    props += [prop("tree",x,y) for x,y in [(3,6),(3,12),(3,18),(3,31),(30,6),(30,14),(30,20),(10,33),(13,33),(23,33),(28,33),(8,3),(13,3),(22,3),(28,3),(34,3),(40,3),(44,7),(44,13),(44,20),(44,26),(33,33),(39,33),(44,31)]]
     town=dict(id="greymere",name="GREYMERE TOWN",subtitle="Above the Hollow Court",scene="res://scenes/overworld/greymere.tscn",
               rows=["".join(r) for r in grid], music_id="greymere", ambience_id="greymere", interior=False, props=props,
               painted=dict(path_symbols=":^", path_material="cobble"),

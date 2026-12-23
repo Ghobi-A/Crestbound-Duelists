@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 74,
+  "frame_count": 93,
   "anchor": [
     138.8,
     216
@@ -66,10 +66,23 @@
       "fps": 13,
       "loop": false,
       "contact": 3
+    },
+    "withering_curse": {
+      "start": 74,
+      "count": 9,
+      "fps": 14,
+      "loop": false,
+      "contact": 6
+    },
+    "black_lightning": {
+      "start": 83,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 7
     }
   },
   "aliases": {
-    "procession_of_antlers": "voidfire",
-    "black_lightning": "voidfire"
+    "procession_of_antlers": "voidfire"
   }
 }

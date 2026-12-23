@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 74,
+  "frame_count": 111,
   "anchor": [
     123.5,
     216
@@ -73,12 +73,34 @@
       "fps": 14,
       "loop": false,
       "contact": 4
+    },
+    "sundering_blow": {
+      "start": 74,
+      "count": 9,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "iron_cleave": {
+      "start": 83,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "battle_trance": {
+      "start": 93,
+      "count": 8,
+      "fps": 13,
+      "loop": false,
+      "contact": 6
+    },
+    "rallying_roar": {
+      "start": 101,
+      "count": 10,
+      "fps": 13,
+      "loop": false,
+      "contact": 2
     }
-  },
-  "aliases": {
-    "sundering_blow": "armor_break",
-    "iron_cleave": "armor_break",
-    "battle_trance": "awaken",
-    "rallying_roar": "awaken"
   }
 }

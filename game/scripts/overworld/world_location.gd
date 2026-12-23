@@ -278,6 +278,7 @@ func _process(_delta: float) -> void:
 	_camera.position = _camera_follow.round()
 	_hud.visible = not (_dialogue.active or _menu_open)
 	_hud.show_context(context_verb())
+	_hud.show_map(definition, _player.tile)
 
 func _add_reeds() -> void:
 	## Marshwort clumps on gatherable water tiles, so the spot reads at a glance.
