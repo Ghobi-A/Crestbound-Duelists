@@ -53,8 +53,8 @@ const MUSIC_FALLBACK := {
 	"lower_civara": "civara",
 	"trial_battle": "danfor_spar",
 	"rin_duel": "battle",
-	"awakening_warrior": "", "awakening_guardian": "", "awakening_assassin": "",
-	"awakening_mage": "", "awakening_sorcerer": "", "awakening_neutral": "",
+	"awakening_warrior": "bond_memory", "awakening_guardian": "bond_memory", "awakening_assassin": "bond_memory",
+	"awakening_mage": "bond_memory", "awakening_sorcerer": "bond_memory", "awakening_neutral": "bond_memory",
 }
 const CROSSFADE := 0.8
 const DUCK_DB := -7.0

@@ -2,7 +2,7 @@ extends Node
 ## Visual QA: renders the opening movie at chosen moments through the real
 ## CinematicPlayer and saves each frame, for shot-by-shot review.
 ##
-##   godot --path game --resolution 1280x720 res://scenes/tools/cinematic_capture.tscn -- <out_prefix> <t1> <t2> ...
+##   godot --path game --resolution 1280x720 res://scenes/tools/cinematic_capture.tscn -- <out_prefix> [timeline id] <t1> <t2> ...
 ##
 ## Writes <out_prefix>_<t>.png. Particles are wall-clock, so motes differ
 ## between runs: review evidence, not a pixel baseline.
@@ -11,6 +11,9 @@ extends Node
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var prefix: String = args[0] if args.size() > 0 else "user://cinematic"
+	if args.size() > 1 and not args[1].is_valid_float():
+		CinematicPlayer.play_next(args[1], "res://scenes/boot/boot.tscn")
+		args.remove_at(1)
 	var movie: CinematicPlayer = load("res://scenes/cinematics/opening.tscn").instantiate()
 	movie.set_process(false)   # time is driven from here, never ends on its own
 	movie.set_process_unhandled_input(false)

@@ -2,25 +2,24 @@
  "id": "chapter_two_opening",
  "title": "Chapter Two opening",
  "assets": "res://assets/cinematics/chapter_two/",
- "duration": 20.0,
+ "duration": 21.0,
  "shots": [
   {
-   "id": "arena",
+   "id": "city",
    "image": "view_city",
    "start": 4.6,
-   "duration": 7.4,
+   "duration": 8.4,
    "fade_in": 1.4,
-   "hold": 1.4,
    "camera": {
     "from": [
      560,
-     92,
-     2.3
+     86,
+     2.5
     ],
     "to": [
-     372,
-     128,
-     1.75
+     404,
+     236,
+     1.55
     ]
    },
    "elements": [
@@ -34,15 +33,15 @@
       688,
       384
      ],
-     "amount": 30,
-     "lifetime": 7.0,
+     "amount": 34,
+     "lifetime": 5.0,
      "speed": 3,
      "mote": 1.2,
      "color": "#ffe3a0",
      "drift": 0.35,
      "start": 0.0,
      "end": 8.8,
-     "fade": 1.2
+     "fade": 0.8
     },
     {
      "type": "glow",
@@ -50,33 +49,90 @@
       110,
       60
      ],
-     "radius": 120,
+     "radius": 150,
      "color": "#ffd58a",
-     "pulse": 0.14,
-     "rate": 0.4,
      "start": 0.0,
      "end": 8.8,
-     "fade": 1.0
+     "fade": 0.6,
+     "pulse": 0.08,
+     "rate": 0.4,
+     "alpha": 0.7
+    },
+    {
+     "type": "glow",
+     "at": [
+      252,
+      322
+     ],
+     "radius": 22,
+     "color": "#ffd58a",
+     "start": 0.6,
+     "end": 8.8,
+     "fade": 0.6,
+     "pulse": 0.2,
+     "rate": 0.5
+    },
+    {
+     "type": "glow",
+     "at": [
+      312,
+      328
+     ],
+     "radius": 22,
+     "color": "#ffd58a",
+     "start": 0.8999999999999999,
+     "end": 8.8,
+     "fade": 0.6,
+     "pulse": 0.2,
+     "rate": 0.5
+    },
+    {
+     "type": "glow",
+     "at": [
+      388,
+      288
+     ],
+     "radius": 22,
+     "color": "#ffd58a",
+     "start": 1.2,
+     "end": 8.8,
+     "fade": 0.6,
+     "pulse": 0.2,
+     "rate": 0.5
+    },
+    {
+     "type": "glow",
+     "at": [
+      470,
+      300
+     ],
+     "radius": 22,
+     "color": "#ffd58a",
+     "start": 1.5,
+     "end": 8.8,
+     "fade": 0.6,
+     "pulse": 0.2,
+     "rate": 0.5
     }
    ]
   },
   {
-   "id": "window",
-   "image": "view_city",
-   "start": 11.2,
-   "duration": 8.8,
-   "fade_in": 1.2,
+   "id": "arena",
+   "image": "res://assets/story/view_arena",
+   "start": 12.4,
+   "duration": 3.4,
+   "fade_in": 0.4,
    "layer": 1,
    "camera": {
     "from": [
-     452,
-     312,
-     2.0
+     250,
+     210,
+     1.25
     ],
     "to": [
-     344,
-     192,
-     1.0
+     420,
+     196,
+     1.25
     ]
    },
    "elements": [
@@ -91,42 +147,138 @@
       384
      ],
      "amount": 40,
-     "lifetime": 7.0,
+     "lifetime": 5.0,
+     "speed": 4,
+     "mote": 1.3,
+     "color": "#ffe9c0",
+     "drift": 0.4,
+     "start": 0.0,
+     "end": 3.6,
+     "fade": 0.8
+    },
+    {
+     "type": "glow",
+     "at": [
+      300,
+      250
+     ],
+     "radius": 200,
+     "color": "#ffd58a",
+     "start": 0.0,
+     "end": 3.6,
+     "fade": 0.6,
+     "alpha": 0.35
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/ui/art/characters/rin",
+     "at": [
+      280.9,
+      287.0
+     ],
+     "to": [
+      210.9,
+      287.0
+     ],
+     "scale": 0.625,
+     "start": 0.1,
+     "end": 3.6,
+     "fade": 0.35,
+     "tint": "#140f1c"
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/ui/art/characters/garrick",
+     "at": [
+      405.9,
+      287.0
+     ],
+     "to": [
+      335.9,
+      287.0
+     ],
+     "scale": 0.625,
+     "start": 0.32,
+     "end": 3.6,
+     "fade": 0.35,
+     "tint": "#140f1c"
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/ui/art/characters/lucien",
+     "at": [
+      528.1,
+      287.0
+     ],
+     "to": [
+      458.1,
+      287.0
+     ],
+     "scale": 0.628,
+     "start": 0.54,
+     "end": 3.6,
+     "fade": 0.35,
+     "tint": "#140f1c"
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/ui/art/characters/severin",
+     "at": [
+      643.4,
+      287.0
+     ],
+     "to": [
+      573.4,
+      287.0
+     ],
+     "scale": 0.625,
+     "start": 0.76,
+     "end": 3.6,
+     "fade": 0.35,
+     "tint": "#140f1c"
+    }
+   ]
+  },
+  {
+   "id": "window",
+   "image": "view_city",
+   "start": 15.1,
+   "duration": 5.9,
+   "fade_in": 0.6,
+   "layer": 2,
+   "camera": {
+    "from": [
+     330,
+     210,
+     1.5
+    ],
+    "to": [
+     344,
+     192,
+     1.0
+    ],
+    "by": 4.6
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      688,
+      384
+     ],
+     "amount": 40,
+     "lifetime": 5.0,
      "speed": 3,
      "mote": 1.2,
      "color": "#ffe3a0",
      "drift": 0.35,
      "start": 0.0,
-     "end": 8.8,
-     "fade": 1.2
-    },
-    {
-     "type": "glow",
-     "at": [
-      312,
-      328
-     ],
-     "radius": 34,
-     "color": "#ffd58a",
-     "pulse": 0.14,
-     "rate": 0.4,
-     "start": 0.0,
-     "end": 8.8,
-     "fade": 1.0
-    },
-    {
-     "type": "glow",
-     "at": [
-      388,
-      288
-     ],
-     "radius": 26,
-     "color": "#ffd58a",
-     "pulse": 0.14,
-     "rate": 0.4,
-     "start": 0.0,
-     "end": 8.8,
-     "fade": 1.0
+     "end": 6.0,
+     "fade": 0.8
     },
     {
      "type": "glow",
@@ -134,13 +286,31 @@
       110,
       60
      ],
-     "radius": 120,
+     "radius": 150,
      "color": "#ffd58a",
-     "pulse": 0.14,
-     "rate": 0.4,
      "start": 0.0,
-     "end": 8.8,
-     "fade": 1.0
+     "end": 6.0,
+     "fade": 0.6,
+     "pulse": 0.08,
+     "rate": 0.4,
+     "alpha": 0.7
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/ui/art/characters/{kai}",
+     "at": [
+      196.0,
+      270.0
+     ],
+     "to": [
+      196.0,
+      270.0
+     ],
+     "scale": 0.857,
+     "start": 0.0,
+     "end": 6.0,
+     "fade": 0.6,
+     "tint": "#140f1c"
     }
    ]
   }
@@ -181,10 +351,19 @@
   }
  ],
  "pulses": [],
+ "flashes": [
+  {
+   "at": 12.4,
+   "length": 0.6,
+   "color": "#fff0cc",
+   "alpha": 0.7
+  }
+ ],
+ "shakes": [],
  "fades": [
   {
-   "start": 18.8,
-   "end": 21.0,
+   "start": 19.8,
+   "end": 22.0,
    "fade": 1.0
   }
  ],
@@ -196,9 +375,21 @@
    "fade": 2.0
   },
   {
+   "kind": "world",
+   "id": "birdsong",
+   "at": 4.8,
+   "volume_db": -8.0
+  },
+  {
    "kind": "voice",
    "id": "chapter_two_opening/vo_01",
    "at": 6.2
+  },
+  {
+   "kind": "battle",
+   "id": "round_start",
+   "at": 12.4,
+   "volume_db": -8.0
   },
   {
    "kind": "voice",

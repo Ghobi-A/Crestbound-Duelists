@@ -140,12 +140,13 @@ func _build_shot(data: Dictionary) -> Dictionary:
 	add_child(node)
 	var size := Vector2(VIEW)
 	if data.has("image"):
-		var path: String = assets + str(data.image) + ".png"
+		var path := _path(str(data.image))
 		if ResourceLoader.exists(path):
 			var sprite := Sprite2D.new()
 			sprite.texture = load(path)
 			sprite.centered = false
 			sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			sprite.modulate = Color(str(data.get("shade", "#ffffff")))   # a painting set back behind a figure
 			node.add_child(sprite)
 			size = sprite.texture.get_size()
 	for element in data.get("elements", []):
@@ -154,6 +155,26 @@ func _build_shot(data: Dictionary) -> Dictionary:
 			built.set_meta("element", element)
 			node.add_child(built)
 	return {"data": data, "node": node, "size": size}
+
+
+func _path(key: String) -> String:
+	## A picture in the timeline's own folder, or anywhere by full path.
+	## {kai} is Kai as the player knows him by now.
+	if key.contains("{kai}"):
+		key = key.replace("{kai}", "kai_" + (GameState.player_class_id if GameState.player_class_id != "" else "unbonded"))
+	return (key if key.begins_with("res://") else assets + key) + ".png"
+
+
+func _jolt(t: float) -> Vector2:
+	## Timeline "shakes": {at, strength in view pixels, length}.
+	var total := Vector2.ZERO
+	for shake in timeline.get("shakes", []):
+		var dt := t - float(shake.at)
+		var length := float(shake.get("length", 0.5))
+		if dt >= 0.0 and dt < length:
+			var left := float(shake.strength) * pow(1.0 - dt / length, 2.0) * ComfortSettings.impact()
+			total += Vector2(sin(dt * 61.0), sin(dt * 47.0 + 1.3)) * left
+	return total
 
 
 func _apply(t: float) -> void:
@@ -177,7 +198,8 @@ func _apply(t: float) -> void:
 			alpha = minf(alpha, 1.0 - smoothstep(length - fade_out, length, local))
 		node.modulate.a = alpha
 		node.z_index = int(data.get("layer", 0))
-		_place_camera(node, shot.size, data.get("camera", {}), clampf(local / maxf(0.01, length), 0.0, 1.0))
+		_place_camera(node, shot.size, data.get("camera", {}), local, length)
+		node.position += _jolt(t)
 		for child in node.get_children():
 			if child.has_meta("element"):
 				_update_element(child, child.get_meta("element"), local)
@@ -189,15 +211,18 @@ func _apply(t: float) -> void:
 	_overlay.queue_redraw()
 
 
-func _place_camera(node: Node2D, size: Vector2, camera: Dictionary, u: float) -> void:
+func _place_camera(node: Node2D, size: Vector2, camera: Dictionary, local: float, length: float) -> void:
 	## camera.from / camera.to = [centre_x, centre_y, zoom] in image pixels;
 	## zoom 1 covers the view. Eased so moves start and settle gently.
+	## `by` ends the move early; what is left creeps a little closer.
+	var by := minf(float(camera.get("by", length)), length)
+	var u := clampf(local / maxf(0.01, by), 0.0, 1.0)
 	var cover := maxf(VIEW.x / size.x, VIEW.y / size.y)
 	var a: Array = camera.get("from", [size.x / 2.0, size.y / 2.0, 1.0])
 	var b: Array = camera.get("to", a)
 	var e := u if str(camera.get("ease", "in_out")) == "linear" else u * u * (3.0 - 2.0 * u)
 	var centre := Vector2(lerpf(a[0], b[0], e), lerpf(a[1], b[1], e))
-	var scale_value := cover * maxf(1.0, lerpf(float(a[2]), float(b[2]), e))
+	var scale_value := cover * maxf(1.0, lerpf(float(a[2]), float(b[2]), e) + 0.012 * maxf(0.0, local - by))
 	# Never show past the painting: keep the whole view inside the image.
 	var half := VIEW / 2.0 / scale_value
 	centre = Vector2(clampf(centre.x, half.x, maxf(half.x, size.x - half.x)), clampf(centre.y, half.y, maxf(half.y, size.y - half.y)))
@@ -210,7 +235,7 @@ func _place_camera(node: Node2D, size: Vector2, camera: Dictionary, u: float) ->
 func _build_element(element: Dictionary) -> Node2D:
 	match str(element.type):
 		"sprite", "dissolve":
-			var path: String = assets + str(element.key) + ".png"
+			var path := _path(str(element.key))
 			if not ResourceLoader.exists(path):
 				return null
 			var sprite := Sprite2D.new()
@@ -269,12 +294,71 @@ func _build_element(element: Dictionary) -> Node2D:
 				UiStyle.draw_text(label, Vector2(-width / 2.0, size * 0.35), str(element.text), size,
 					Color(str(element.get("color", "#3a2414"))), -1.0, HORIZONTAL_ALIGNMENT_LEFT, face, tracking))
 			return label
+		"clip":
+			return _build_clip(element)
+		"ring":
+			var ring := Node2D.new()
+			ring.material = CanvasItemMaterial.new()
+			(ring.material as CanvasItemMaterial).blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
+			ring.draw.connect(func() -> void:
+				var radius := float(element.get("radius", 120.0)) * float(ring.get_meta("open", 0.0))
+				var ink := Color(str(element.get("color", "#ffffff")))
+				# Flat on the ground unless told to stand up.
+				ring.draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, float(element.get("squash", 0.32))))
+				for band in 3:
+					ring.draw_arc(Vector2.ZERO, maxf(0.5, radius - band * 5.0), 0.0, TAU, 72, Color(ink, 0.8 - band * 0.27), 3.0 - band * 0.6, true))
+			return ring
 		"shadow":
 			var shade := Sprite2D.new()
 			shade.texture = _radial(Color(str(element.get("color", "#000000"))))
 			shade.scale = Vector2(float(element.get("radius", 30.0)) / 32.0 * 1.6, float(element.get("radius", 30.0)) / 32.0)
 			return shade
 	return null
+
+
+func _build_clip(element: Dictionary) -> Sprite2D:
+	## A fighter from the battle cast, playing its own clips: `states` run in
+	## order and the last one repeats. `at` is where the feet are.
+	var sheet := "res://assets/battle/cast/" + str(element.sheet)
+	if not ResourceLoader.exists(sheet + ".png") or not FileAccess.file_exists(sheet + ".json"):
+		return null
+	var info: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(sheet + ".json"))
+	var sprite := Sprite2D.new()
+	sprite.texture = load(sheet + ".png")
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	sprite.region_enabled = true
+	sprite.region_filter_clip_enabled = true
+	sprite.centered = false
+	var flip := bool(element.get("flip", false))
+	var anchor := Vector2(info.anchor[0], info.anchor[1])
+	sprite.flip_h = flip
+	sprite.offset = -Vector2(float(info.frame_width) - anchor.x if flip else anchor.x, anchor.y)
+	sprite.scale = Vector2.ONE * float(element.get("scale", 1.0))
+	sprite.set_meta("info", info)
+	return sprite
+
+
+func _pose_clip(sprite: Sprite2D, element: Dictionary, since: float) -> void:
+	var info: Dictionary = sprite.get_meta("info")
+	var states: Array = element.get("states", ["idle"])
+	var left := maxf(0.0, since) * float(element.get("speed", 1.0))
+	var frame := 0
+	for i in states.size():
+		var state: Dictionary = info.states[str(states[i])]
+		var count := int(state.count)
+		var length := count / float(state.fps)
+		var last := i == states.size() - 1
+		if left < length or last:
+			var step := int(left * float(state.fps))
+			frame = int(state.start) + (step % count if last and not bool(element.get("hold_last", false)) else mini(step, count - 1))
+			break
+		left -= length
+	var cell := Vector2(info.frame_width, info.frame_height)
+	var columns := int(info.columns)
+	sprite.region_rect = Rect2(Vector2(frame % columns, frame / columns) * cell, cell)
+	# Out of the dark: the figure starts as a shape and takes its colours.
+	var dark := Color(str(element.get("silhouette", "#ffffff")))
+	sprite.self_modulate = dark.lerp(Color(str(element.get("tint", "#ffffff"))), smoothstep(0.0, 1.0, since / maxf(0.01, float(element.get("reveal", 0.01)))))
 
 
 func _update_element(node: Node2D, element: Dictionary, local: float) -> void:
@@ -299,6 +383,11 @@ func _update_element(node: Node2D, element: Dictionary, local: float) -> void:
 				var frame := int(local * float(element.get("fps", 8.0))) % frames
 				var w := sprite.texture.get_width() / frames
 				sprite.region_rect = Rect2(frame * w, 0, w, sprite.texture.get_height())
+		"clip":
+			_pose_clip(node as Sprite2D, element, local - t0)
+		"ring":
+			node.set_meta("open", 1.0 - pow(1.0 - u, 2.4))
+			node.queue_redraw()
 		"dissolve":
 			# Hold whole until `dissolve_at`, then break apart into light.
 			var at := float(element.get("dissolve_at", t0))
@@ -387,6 +476,13 @@ func _draw_overlay() -> void:
 	var t := time
 	if _pulse_alpha > 0.0:
 		canvas.draw_rect(Rect2(Vector2.ZERO, VIEW), Color(0.55, 0.62, 0.8, _pulse_alpha * 0.25))
+	for flash in timeline.get("flashes", []):
+		# A burst of one colour over everything, scaled by the impact setting.
+		var dt := t - float(flash.at)
+		var length := float(flash.get("length", 0.7))
+		if dt >= -0.08 and dt < length:
+			var burst := clampf((dt + 0.08) / 0.08, 0.0, 1.0) * pow(1.0 - maxf(0.0, dt) / length, 2.0)
+			canvas.draw_rect(Rect2(Vector2.ZERO, VIEW), Color(Color(str(flash.get("color", "#ffffff"))), burst * float(flash.get("alpha", 0.8)) * ComfortSettings.impact()))
 	for block in timeline.get("fades", []):
 		var a := _window_alpha(t, block)
 		if a > 0.0:
@@ -397,11 +493,15 @@ func _draw_overlay() -> void:
 		var a := _window_alpha(t, line)
 		if a <= 0.0:
 			continue
+		# A soft shade under the words, so they read over a bright picture.
+		for step in 10:
+			canvas.draw_rect(Rect2(0, VIEW.y - BAR - 3.0 * (10 - step), VIEW.x, 3.0), Color(0, 0, 0, a * 0.06 * (step + 1)))
 		var rows: Array = str(line.text).split("\n")
+		var aside := float(line.get("x", 0.0))   # clear of a figure that fills one side
 		var y := VIEW.y - BAR - 3.0 - (rows.size() - 1) * 8.0
 		for row in rows:
-			UiStyle.draw_text(canvas, Vector2(1, y + 0.6), row, 7, Color(0, 0, 0, 0.8 * a), VIEW.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
-			UiStyle.draw_text(canvas, Vector2(0, y), row, 7, Color(0.93, 0.9, 0.82, a), VIEW.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
+			UiStyle.draw_text(canvas, Vector2(1 + aside, y + 0.6), row, 7, Color(0, 0, 0, 0.8 * a), VIEW.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
+			UiStyle.draw_text(canvas, Vector2(aside, y), row, 7, Color(0.93, 0.9, 0.82, a), VIEW.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.SERIF)
 			y += 8.0
 	for title in timeline.get("titles", []):
 		var a := _window_alpha(t, title)
@@ -409,7 +509,7 @@ func _draw_overlay() -> void:
 			continue
 		var size := int(title.get("size", 14))
 		var tracking := float(title.get("tracking", 4.0))
-		UiStyle.draw_text(canvas, Vector2(0, float(title.y)), str(title.text), size,
+		UiStyle.draw_text(canvas, Vector2(float(title.get("x", 0.0)), float(title.y)), str(title.text), size,
 			Color(str(title.get("color", "#e9dcb8")), a), VIEW.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.DISPLAY, tracking)
 	if _hint_left > 0.0:
 		var a := minf(1.0, _hint_left / 0.5)
