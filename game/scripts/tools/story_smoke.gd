@@ -1,5 +1,5 @@
 extends Node
-## Chapter One end to end, headless, through the real autoloads and the real
+## The story end to end, headless, through the real autoloads and the real
 ## story layer: DialogueBox (conversations, choices, show_if variants),
 ## StoryDirector (effects), WorldCatalog (show_if, triggers) and GameState
 ## (stages, flags, quests, saves). Battles are taken as won by recording what
@@ -10,6 +10,9 @@ extends Node
 ## -> Almyra's arrival and the cordon -> the incident -> the Hollow Court
 ## (stair, gallery, chamber, bond, Choir) -> aftermath and the custody
 ## choice -> Civara, classification and the assessment -> the ending.
+## Then the opening of Chapter Two: the borrowed room -> the Forum -> the
+## Accord Hall -> the yard, the arena, both practicals and the duel -> the
+## Lodge -> the gate of the Crossing.
 ## Also: Greymaw's den (present, beaten, gone, persisted), Retry rules and a
 ## save/load round trip mid-chapter.
 
@@ -30,11 +33,15 @@ func _ready() -> void:
 	await check_cordon_refresh()
 	await check_stair_exits()
 	await check_civara_road()
+	await check_film_on_the_way()
 	dialogue = DialogueBox.new()
 	add_child(dialogue)
 	dialogue.load_file("res://data/dialogue/greymere.json")
 	dialogue.merge_file(WorldLocation.CHAPTER_DIALOGUE)
+	dialogue.merge_file(WorldLocation.CHAPTER_TWO_DIALOGUE)
 	run_chapter()
+	run_chapter_two()
+	check_chapter_two_choices()
 	check_greymaw_and_retry()
 	check_quick_battle()
 	print("STORY_SMOKE: %d failures" % failures.size())
@@ -191,7 +198,7 @@ func check_civara_road() -> void:
 	check(StoryDirector.travel({"location": "civara_forecourt"}), "Travel to the forecourt")
 	var civara := await wait_for_world("civara_forecourt")
 	if civara != null:
-		civara._player.tile = Vector2i(15, 21)
+		civara._player.tile = Vector2i(15, 23)
 		civara._player.facing = Vector2i.DOWN
 		check(civara.is_walkable(civara._player.tile) and civara.context_verb().begins_with("Return"), "The south road is walkable and marked")
 		press(civara, "interact")
@@ -228,6 +235,23 @@ func wait_for_world(id: String) -> WorldLocation:
 		return world
 	check(false, "Travel did not arrive in " + id)
 	return null
+
+
+func play_out(world: WorldLocation) -> void:
+	## The scene a place opens with, to its end: always the first choice.
+	for _frame in 120:
+		if world._dialogue.active:
+			break
+		await get_tree().process_frame
+	check(world._dialogue.active, "a scene opens in " + world.location_id)
+	for _line in 60:
+		if not is_instance_valid(world) or not world._dialogue.active:
+			return
+		if world._dialogue.is_choosing():
+			world._dialogue.choose(0)
+		else:
+			world._dialogue.complete_reveal()
+			world._dialogue.confirm()
 
 
 func press(node: Node, action: String) -> void:
@@ -459,7 +483,8 @@ func run_chapter() -> void:
 	stage("civara")
 	check(GameState.has_flag("custody_choice_made"), "Kai chooses classification")
 	check(next.get("travel", {}).get("location", "") == "civara_forecourt", "the north road leads to Civara")
-	check(npc("greymere", "Warden Almyra").get("dialogue", "") == "almyra_aftermath", "Greymere is in its aftermath")
+	check(npc("greymere", "Joey").get("dialogue", "") == "joey_aftermath", "Greymere is in its aftermath")
+	check(npc("greymere", "Warden Almyra").is_empty(), "Almyra has gone ahead to Civara")
 	# A save made past the Choir in an older build can still choose at Civara.
 	var modern := GameState.to_save_dict().duplicate(true)
 	GameState.set_flag("class_stabilised", false)
@@ -478,6 +503,214 @@ func run_chapter() -> void:
 	check(str(next.get("cinematic", "")) == "chapter_one_ending" and str(next.get("scene", "")).ends_with("end_of_demo.tscn"), "the ending, then the end-of-demo screen")
 	check(ResourceLoader.exists("res://scenes/ui/end_of_demo.tscn"), "end-of-demo scene exists")
 	check(GameState.quest_state(GameData.datasets.quests.main_classification) == "complete", "Classification complete")
+
+
+# ── Chapter Two, as far as the gate ─────────────────────────────────
+
+func guide() -> Array:
+	## Where the journal's marker points.
+	var map := preload("res://scripts/ui/menu/quest_map.gd")
+	return map.destination(map.followed_quest())
+
+
+func open_way(location_id: String, destination: String) -> bool:
+	var place := WorldCatalog.location(location_id)
+	for way in place.get("doors", []) + place.get("exits", []):
+		if str(way.destination_location) == destination and WorldCatalog.present(way):
+			return true
+	return false
+
+
+func judge(encounter_id: String, grades: Dictionary) -> void:
+	## What BattleController records when a practical is over, however it went.
+	var encounter := GameData.get_encounter(encounter_id)
+	check(encounter.has("assessment") and bool(encounter.get("concludes", false)), encounter_id + " is marked, not won or lost")
+	var rows := []
+	for id in grades:
+		rows.append({"id": id, "grade": grades[id]})
+	GameState.record_marks({"id": encounter.assessment.get("id", encounter_id), "rows": rows, "commended": false})
+	for flag in encounter.get("defeat_return", encounter["return"]).get("flags", []):
+		GameState.set_flag(str(flag))
+
+
+func check_film_on_the_way() -> void:
+	## A conversation that sends Kai somewhere by way of a film: the film plays,
+	## the save already stands in the new place, and the scene opens there.
+	Engine.time_scale = 10
+	for flag in ["custody_choice_made", "arrived_civara", "civara_classified", "civara_assessment_won", "seen_civara_after"]:
+		GameState.set_flag(flag)
+	GameState.advance_stage("complete")
+	check(StoryDirector.travel({"location": "civara_hall"}), "Travel to the Hall")
+	var hall := await wait_for_world("civara_hall")
+	if hall != null:
+		await play_out(hall)
+		check(GameState.story_stage == "festival", "Almyra's evening lines end by going up to the room")
+		var film: CinematicPlayer = null
+		for _frame in 600:
+			await get_tree().process_frame
+			film = get_tree().current_scene as CinematicPlayer
+			if film != null and not SceneTransition._busy:
+				break
+		check(film != null and str(film.timeline.get("id", "")) == "chapter_two_opening", "the opening film plays on the way up")
+		check(GameState.location_id == "registry_room" and GameState.current_scene.ends_with("registry_room.tscn"), "the save already stands in the borrowed room")
+		if film != null:
+			film.skip()
+		var room := await wait_for_world("registry_room")
+		if room != null:
+			await play_out(room)
+			check(GameState.has_flag("seen_ch2_wake"), "the bells wake Kai in the borrowed room")
+			check(room._player.tile == WorldCatalog.tile(WorldCatalog.location("registry_room").spawn_points.bed.tile), "Kai wakes by the bed")
+	Engine.time_scale = 1
+	var current := get_tree().current_scene
+	if current != null and current != self:
+		get_tree().current_scene = null
+		current.queue_free()
+		await get_tree().process_frame
+
+
+func run_chapter_two() -> void:
+	## Follows on from run_chapter's save, only ever going where the journal points.
+	stage("complete")
+	check(guide() == ["civara_hall", 12, 8], "the journal sends Kai to Almyra (got %s)" % str(guide()))
+	var next := play_arrival("civara_hall", "ch2_lodging", [1])
+	stage("complete")
+	check(next.is_empty() and npc("civara_hall", "Warden Almyra").get("dialogue", "") == "ch2_lodging", "there is still time to go back to Greymere")
+	check(not npc("greymere", "Joey").is_empty(), "Joey is in Greymere that evening")
+	check(npc("civara_hall", "Liora Sen").get("dialogue", "") == "liora_hall", "Liora is still at her desk")
+	next = talk("ch2_lodging")
+	stage("festival")
+	check(str(next.get("cinematic", "")) == "chapter_two_opening" and next.get("travel", {}).get("location", "") == "registry_room", "up to the room, by way of the opening film")
+	check(npc("greymere", "Joey").is_empty(), "Joey has gone to stay with his aunt")
+	# The first morning.
+	play_arrival("registry_room", "ch2_wake")
+	check(guide() == ["civara_forecourt", 18, 11], "the journal follows Almyra's note (got %s)" % str(guide()))
+	check(not open_way("civara_forecourt", "civara_forum"), "the Forum waits for the morning scene")
+	play_arrival("civara_forecourt", "ch2_forecourt")
+	check(open_way("civara_forecourt", "civara_forum"), "the Forum opens")
+	check(not npc("civara_forecourt", "Warden Almyra").is_empty(), "Almyra stays in the square with her letter")
+	GameState.location_id = "civara_forecourt"
+	check(preload("res://scripts/ui/menu/quest_map.gd").local_waypoint(guide()).x == 29, "the journal points up the street to the Forum")
+	play_arrival("civara_forum", "ch2_forum")
+	check(open_way("civara_forum", "accord_hall") and not open_way("civara_forum", "trial_yard"), "register first, then the yard")
+	check(arrive("civara_forum", Vector2i(37, 12)) == "ch2_yard_shut", "the guard keeps the arch")
+	# The Accord Hall: the clerk, the Provost, then Liora, in that order.
+	play_arrival("accord_hall", "ch2_answering")
+	stage("registration")
+	talk("ch2_rusk")
+	talk("ch2_medical")
+	check(not GameState.has_flag("rusk_heard") and not GameState.has_flag("medical_done"), "the desks keep their order")
+	check(guide() == ["accord_hall", 15, 7], "the register comes first (got %s)" % str(guide()))
+	talk("ch2_register")
+	check(GameState.has_flag("registered") and guide() == ["accord_hall", 18, 9], "then the Provost")
+	talk("ch2_rusk", [1, 0])
+	check(GameState.has_flag("rusk_heard") and guide() == ["accord_hall", 8, 12], "then the medical")
+	talk("ch2_medical", [1])
+	check(GameState.has_flag("waiver_struck") and GameState.has_flag("medical_done"), "the waiver, with a line struck out")
+	check(GameState.quest_state(GameData.datasets.quests.main_registration) == "complete", "Your Own Name complete")
+	check(open_way("civara_forum", "trial_yard"), "the east arch opens")
+	# The yard, the arena and the two practicals.
+	play_arrival("trial_yard", "ch2_yard")
+	stage("candidates")
+	check(npc("trial_yard", "Rin").is_empty(), "Rin is up in the stands")
+	check(talk("ch2_garrick").is_empty() and guide() == ["trial_yard", 25, 8], "the Marshal sends Kai to watch a bout first")
+	talk("ch2_arena")
+	stage("practicals")
+	check(not npc("trial_yard", "Rin").is_empty(), "Rin comes down to the yard")
+	expect_battle(talk("ch2_garrick"), "trial_practical_garrick")
+	judge("trial_practical_garrick", {"objective": "good", "control": "poor", "method": "good"})
+	play_arrival("trial_yard", "ch2_one_after")
+	expect_battle(talk("ch2_garrick"), "trial_practical_road")
+	judge("trial_practical_road", {"people": "good", "objective": "good", "method": "fair"})
+	play_arrival("trial_yard", "ch2_two_after")
+	stage("duel")
+	check(guide() == ["trial_yard", 14, 13], "the duel is Rin's (got %s)" % str(guide()))
+	expect_battle(talk("ch2_rin"), "trial_duel_rin_" + GameState.player_class_id)
+	judge("trial_duel_rin_" + GameState.player_class_id, {"endurance": "good", "control": "fair", "method": "good", "bout": "poor"})
+	play_arrival("trial_yard", "ch2_duel_after")
+	stage("lodge_night")
+	for name in ["Rin", "Marek", "Dagny", "Sorrel", "Evander Loring", "Lucien Voss", "Severin", "Liora Sen"]:
+		check(npc("trial_yard", name).is_empty(), name + " has left the yard for the night")
+	check(arrive("trial_yard", Vector2i(35, 12)) == "ch2_road_shut", "the road to the Crossing is shut until the bell")
+	# The Lodge: the letter, the cards, then sleep.
+	play_arrival("candidates_lodge", "ch2_night")
+	talk("ch2_bed")
+	stage("lodge_night")
+	talk("ch2_night_rin", [1])
+	check(GameState.has_flag("want_free") and GameState.has_flag("night_rin_talked"), "Kai's answer is kept")
+	next = talk("ch2_bed")
+	stage("crossing")
+	check(next.get("travel", {}).get("location", "") == "crossing_gate", "the bell, and the gate")
+	check(npc("candidates_lodge", "Rin").is_empty() and not npc("crossing_gate", "Rin").is_empty(), "everybody has gone on to the gate")
+	next = play_arrival("crossing_gate", "ch2_gate", [], Vector2i(15, 15))
+	check(GameState.has_flag("chapter_two_opening_complete") and str(next.get("scene", "")).ends_with("end_of_demo.tscn"), "Joey at the gate, and the pause")
+	for quest in ["main_practicals", "main_first_bell"]:
+		check(GameState.quest_state(GameData.datasets.quests[quest]) == "complete", quest + " complete")
+	check(open_way("trial_yard", "crossing_gate") and open_way("crossing_gate", "trial_yard"), "the city is still there to walk about in")
+	var saved := GameState.to_save_dict()
+	GameState.start_story()
+	GameState.from_save_dict(saved)
+	stage("crossing")
+	check(GameState.has_flag("trial_practical_garrick_control_poor"), "the Marshal's marks are in the save")
+
+
+func check_chapter_two_choices() -> void:
+	## The optional half: the bet, the jacket, the badge, the seep, and Joey's
+	## last lesson for a player who left Greymere without it.
+	GameState.start_story()
+	GameState.advance_stage("practicals")
+	GameState.stabilise_class("warrior")
+	GameState.crowns = 9
+	dialogue.play("ch2_odds")
+	while dialogue.active and not dialogue.is_choosing():
+		dialogue.complete_reveal()
+		dialogue.confirm()
+	check(dialogue._choices.size() == 1, "nine crowns will not buy a ten-crown bet")
+	dialogue.choose(0)
+	StoryDirector.take_pending()
+	GameState.crowns = 64
+	talk("ch2_odds")
+	check(GameState.has_flag("bet_on_self") and GameState.crowns == 54, "ten crowns on Greymere")
+	talk("ch2_odds")
+	check(GameState.crowns == 54, "one slip each")
+	GameState.advance_stage("lodge_night")
+	var before_offer := GameState.to_save_dict().duplicate(true)
+	talk("ch2_odds", [0])
+	check(GameState.crowns == 104 and GameState.has_flag("bet_sold"), "the slip sold back for fifty")
+	GameState.from_save_dict(before_offer)
+	talk("ch2_odds", [1])
+	check(GameState.crowns == 54 and GameState.has_flag("bet_kept"), "or kept")
+	# The jacket comes with a signature, and says so.
+	talk("ch2_sponsor", [0, 0])
+	check(GameState.has_flag("sponsor_read") and GameState.has_flag("sponsor_signed") and GameState.equipment_owned.has("orsolo_jacket"), "read, signed, worn")
+	# The wrong face: a badge, its seller, and the man who sold him the likeness.
+	talk("ch2_badges")
+	talk("ch2_odds")
+	check(GameState.has_flag("wrong_face_traced") and guide_for("side_wrong_face") == ["civara_forum", 10, 15], "back to the badges")
+	talk("ch2_badges", [0])
+	check(GameState.has_flag("badge_corrected") and GameState.quest_state(GameData.datasets.quests.side_wrong_face) == "complete", "The Wrong Face complete")
+	# The seep: shut it now, or watch it first.
+	GameState.set_flag("medical_done")
+	GameState.set_flag("seep_heard")
+	check(not npc("lower_civara", "Liora Sen").is_empty() and npc("trial_yard", "Liora Sen").is_empty(), "Liora is down by the canal")
+	expect_battle(talk("ch2_seep_liora", [0]), "lower_civara_seep")
+	expect_battle(talk("ch2_seep_liora", [1]), "lower_civara_seep_open")
+	win("lower_civara_seep_open")
+	check(GameState.has_flag("seep_closed") and GameState.has_flag("seep_watched"), "the ten seconds are remembered")
+	play_arrival("lower_civara", "ch2_seep_after")
+	check(str(npc("lower_civara", "Laundress").get("text", "")).begins_with("Three steps gone"), "and so are the steps")
+	check(GameState.quest_state(GameData.datasets.quests.side_ten_seconds) == "complete", "Ten Seconds complete")
+	# Joey's training, left unfinished in Greymere, waits at the gate.
+	for flag in ["joey_training_asked", "joey_crates_restacked", "joey_blade_returned"]:
+		GameState.set_flag(flag)
+	GameState.advance_stage("crossing")
+	check(guide_for("side_joey_training").is_empty(), "nobody knows where Joey is")
+	GameState.set_flag("chapter_two_opening_complete")
+	check(guide_for("side_joey_training") == ["crossing_gate", 21, 15], "until the gate")
+	expect_battle(talk("ch2_gate_joey"), "joey_spar")
+
+
+func guide_for(quest_id: String) -> Array:
+	return preload("res://scripts/ui/menu/quest_map.gd").destination(GameData.datasets.quests[quest_id])
 
 
 func check_greymaw_and_retry() -> void:

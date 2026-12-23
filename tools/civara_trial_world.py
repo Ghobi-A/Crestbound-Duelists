@@ -215,8 +215,7 @@ def _forum():
             "west": spawn(1, 12, (1, 0)), "entrance": spawn(1, 12, (1, 0)), "accord_return": spawn(19, 10),
             "east": spawn(38, 12, (-1, 0)), "steps": spawn(31, 26, (0, -1)),
         },
-        doors=[dict(entrance("accord", 19, 9, "accord_hall", "accord_return"),
-                    show_if=["seen_ch2_forum"])],
+        doors=[entrance("accord", 19, 9, "accord_hall", "accord_return")],
         exits=[
             _exit([[0, y] for y in (11, 12, 13)], (-1, 0), "civara_forecourt", "forum_return", "Return"),
             _exit([[39, y] for y in (11, 12, 13)], (1, 0), "trial_yard", "west", "Enter", show_if=["medical_done"]),

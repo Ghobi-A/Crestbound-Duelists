@@ -99,7 +99,8 @@ static func destination(quest: Dictionary) -> Array:
 		return step.get("goal", [])
 	if step.get("id") == "almyra" and not GameState.has_flag("court_gallery_husk_won"):
 		return ["court_gallery", 25, 5]   # she is pinned here; the Husk's tile is empty until she is free
-	if step.get("id") == "spar" and quest.get("id") == "side_joey_training" and GameState.has_flag("stage_festival"):
+	if step.get("id") == "spar" and quest.get("id") == "side_joey_training" \
+			and GameState.stage_index(GameState.story_stage) >= GameState.stage_index("festival"):
 		# He has left Greymere; nobody knows where until the gate of the Crossing.
 		return ["crossing_gate", 21, 15] if GameState.has_flag("chapter_two_opening_complete") else []
 	return DESTINATIONS.get(str(quest.get("id", "")), {}).get(str(step.get("id", "")), [])

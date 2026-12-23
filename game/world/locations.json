@@ -7942,10 +7942,7 @@
           "locked": false,
           "locked_dialogue_id": "locked_door",
           "transition_type": "fade",
-          "verb": "Enter",
-          "show_if": [
-            "seen_ch2_forum"
-          ]
+          "verb": "Enter"
         }
       ],
       "exits": [
