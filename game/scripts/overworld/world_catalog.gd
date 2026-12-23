@@ -18,8 +18,9 @@ static func asset(id: String) -> Dictionary:
 static func present(item: Dictionary) -> bool:
 	## Whether a map object exists right now: every condition in its optional
 	## `show_if` must hold. A condition is a flag ("greymaw_den_won"), a
-	## negated flag ("!greymaw_den_won") or a story-stage bound
-	## ("stage>=incident", "stage<aftermath"). The map never changes state.
+	## negated flag ("!greymaw_den_won"), a story-stage bound
+	## ("stage>=incident", "stage<aftermath") or a purse that can pay
+	## ("crowns>=10"). The map never changes state.
 	var conditions = item.get("show_if", [])
 	if conditions is String:
 		conditions = [conditions]
@@ -34,6 +35,8 @@ static func condition_met(condition: String) -> bool:
 		return GameState.stage_index(GameState.story_stage) >= GameState.stage_index(condition.substr(7))
 	if condition.begins_with("stage<"):
 		return GameState.stage_index(GameState.story_stage) < GameState.stage_index(condition.substr(6))
+	if condition.begins_with("crowns>="):
+		return GameState.crowns >= int(condition.substr(8))
 	if condition.begins_with("!"):
 		return not GameState.has_flag(condition.substr(1))
 	return GameState.has_flag(condition)
@@ -48,8 +51,14 @@ static func footprint(item: Dictionary) -> Rect2i:
 	return Rect2i(tile(item.tile) + Vector2i(int(r[0]), int(r[1])), Vector2i(int(r[2]), int(r[3])))
 
 static func travel(door: Dictionary) -> bool:
-	if SceneTransition._busy or bool(door.get("locked", false)):
+	if SceneTransition._busy or bool(door.get("locked", false)) or not place(door):
 		return false
+	SceneTransition.change_scene(GameState.current_scene, str(door.transition_type))
+	return true
+
+
+static func place(door: Dictionary) -> bool:
+	## Records that Kai has gone through a door; the scene changes separately.
 	var destination := location(str(door.destination_location))
 	if destination.is_empty() or not destination.spawn_points.has(door.destination_spawn):
 		push_error("Invalid destination in entrance: " + str(door))
@@ -61,5 +70,4 @@ static func travel(door: Dictionary) -> bool:
 	GameState.location_id = str(door.destination_location)
 	GameState.location_spawn = str(door.destination_spawn)
 	GameState.current_scene = str(destination.scene)
-	SceneTransition.change_scene(str(destination.scene), str(door.transition_type))
 	return true

@@ -19,9 +19,8 @@ CHAPTER = json.loads((ROOT / "game/data/dialogue/chapter_one.json").read_text(en
 
 def test_lore_entries_have_their_own_flags_and_keep_their_order():
     lore = loaders.load_lore()
-    assert len(lore) == 5
-    assert [entry["order"] for entry in lore.values()] == list(range(5))
-    assert len({entry["flag"] for entry in lore.values()}) == 5
+    assert [entry["order"] for entry in lore.values()] == list(range(len(lore)))
+    assert len({entry["flag"] for entry in lore.values()}) == len(lore)
 
 
 def test_every_carving_in_the_world_names_a_lore_entry_and_all_are_placed():
@@ -32,7 +31,9 @@ def test_every_carving_in_the_world_names_a_lore_entry_and_all_are_placed():
 
 def test_the_shard_quest_steps_are_the_lore_flags():
     shards = loaders.load_quests()["side_eidros_shards"]
-    assert [step["flag"] for step in shards["steps"]] == [entry["flag"] for entry in loaders.load_lore().values()]
+    stones = [entry for entry in loaders.load_lore().values() if entry.get("starts") == shards["start_flag"]]
+    assert len(stones) == 5
+    assert [step["flag"] for step in shards["steps"]] == [entry["flag"] for entry in stones]
 
 
 def test_minigames_are_reached_from_dialogue_and_feed_quests():

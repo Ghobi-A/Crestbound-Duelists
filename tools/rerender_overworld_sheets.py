@@ -16,8 +16,9 @@ alignment and keying.
 * Route trainers -> game/assets/route01/<name>_overworld.png, a 1x4 alpha
   strip (down, up, east, west), with characters.json frame size and foot
   anchor updated to match.
-* Festival visitors (DRESSED) -> the same 4x4 sheets, each one of the figures
-  above in other hair and clothes, so a crowd is not made of Greymere's own.
+* Civara's townspeople and festival visitors (DRESSED) -> the same 4x4 sheets,
+  each one of the figures above in other hair and clothes, so a crowd is not
+  made of Greymere's own.
 
 Then run build_overworld_metadata.py and audit_character_scale.py --write.
 
@@ -43,13 +44,18 @@ MAGENTA = (255, 0, 255)
 FACINGS = ("down", "up", "east", "west")
 
 
+def _dye(rows: tuple, hues: tuple, sats: tuple, values: tuple, hue: float, sat: float, value: float) -> dict:
+    """One colour of a figure's hair or clothes, and what it becomes."""
+    return dict(rows=rows, hues=hues, sats=sats, values=values, new_hue=hue, sat=sat, value=value)
+
+
 def _hair(rows: tuple, hue: float, sat: float, value: float) -> dict:
     """Brown and red hair, which skin of the same hue is paler than."""
-    return dict(rows=rows, hues=(2, 29), sats=(0.62, 1.0), values=(0.05, 0.78), new_hue=hue, sat=sat, value=value)
+    return _dye(rows, (2, 29), (0.62, 1.0), (0.05, 0.78), hue, sat, value)
 
 
 def _cloth(hues: tuple, hue: float, sat: float, value: float, rows: tuple = (0.0, 1.0), sats: tuple = (0.28, 1.0)) -> dict:
-    return dict(rows=rows, hues=hues, sats=sats, values=(0.06, 1.0), new_hue=hue, sat=sat, value=value)
+    return _dye(rows, hues, sats, (0.06, 1.0), hue, sat, value)
 
 
 # Name -> (the figure it is drawn from, what is recoloured).
@@ -67,7 +73,19 @@ DRESSED = {
                                     _cloth((29, 48), 40, 0.24, 1.16, (0.17, 0.31), (0.55, 1.0))]),
     "card_child": ("child", [_cloth((340, 18), 206, 0.80, 1.10, (0.0, 0.17), (0.50, 1.0)),
                              _cloth((340, 18), 206, 0.80, 1.10, (0.39, 0.70), (0.55, 1.0)),
-                             dict(rows=(0.05, 0.42), hues=(8, 40), sats=(0.30, 0.90), values=(0.04, 0.42), new_hue=30, sat=1.15, value=2.4)]),
+                             _dye((0.05, 0.42), (8, 40), (0.30, 0.90), (0.04, 0.42), 30, 1.15, 2.4)]),
+    "laundress": ("senna", [_dye((0.0, 0.36), (36, 66), (0.12, 0.60), (0.15, 1.0), 16, 1.35, 0.56),
+                            _dye((0.30, 0.54), (0, 45), (0.40, 1.0), (0.04, 0.46), 205, 0.95, 1.55),
+                            _dye((0.54, 0.93), (8, 40), (0.30, 1.0), (0.06, 0.62), 352, 0.62, 1.10)]),
+    "lodge_keeper": ("silas", [_dye((0.0, 0.60), (0, 360), (0.0, 0.17), (0.30, 1.0), 28, 1.6, 0.66),
+                               _dye((0.24, 0.93), (8, 42), (0.30, 1.0), (0.05, 0.60), 96, 0.66, 1.06)]),
+    # Ferris's torch, lit with Crest-fire.
+    "lamplighter": ("ferris", [_dye((0.0, 1.0), (14, 46), (0.20, 0.80), (0.05, 0.66), 218, 1.05, 1.08),
+                               _dye((0.0, 0.52), (0, 70), (0.30, 1.0), (0.66, 1.0), 202, 0.80, 1.05)]),
+    "orsolo_agent": ("hale", [_dye((0.18, 0.88), (200, 262), (0.12, 1.0), (0.05, 0.80), 342, 1.15, 1.45)]),
+    "traveller": ("seller", [_dye((0.0, 0.18), (25, 55), (0.18, 1.0), (0.10, 1.0), 96, 0.75, 0.52),
+                             _dye((0.20, 0.62), (195, 240), (0.18, 1.0), (0.08, 1.0), 24, 0.95, 0.80),
+                             _dye((0.60, 0.86), (8, 45), (0.25, 0.645), (0.05, 0.50), 212, 0.42, 1.25)]),
 }
 
 

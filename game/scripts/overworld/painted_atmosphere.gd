@@ -28,14 +28,21 @@ var cold := false       # the Hollow Court's grade instead of candlelight
 var map_tiles := Vector2.ONE
 var props: Array = []
 ## The hour outdoors, from the story: the survey goes down at dusk, and
-## Greymere wakes to "grey morning light". Other stages are plain day.
+## Greymere wakes to "grey morning light". In Civara evening comes after the
+## classification; the Trial's last bout is fought in low gold sun, the night
+## before the Crossing is lamplight, and its gate opens at dawn. Other stages
+## are plain day.
 const HOURS := {
 	"cordon": {"warm": Color(1.10, 0.96, 0.78), "cool": Color(0.88, 0.84, 0.98), "vignette": 0.16, "sun": 0.62, "halo": 1.35},
 	"incident": {"warm": Color(0.86, 0.70, 0.74), "cool": Color(0.50, 0.54, 0.86), "vignette": 0.30, "sun": 0.10, "halo": 2.6},
 	"aftermath": {"warm": Color(0.93, 0.95, 0.97), "cool": Color(0.78, 0.86, 0.98), "vignette": 0.16, "sun": 0.12, "halo": 0.8},
+	"complete": {"warm": Color(1.02, 0.88, 0.76), "cool": Color(0.72, 0.72, 0.96), "vignette": 0.20, "sun": 0.34, "halo": 1.9},
+	"duel": {"warm": Color(1.16, 0.98, 0.76), "cool": Color(0.90, 0.85, 0.94), "vignette": 0.15, "sun": 0.70, "halo": 1.3},
+	"lodge_night": {"warm": Color(0.74, 0.74, 0.90), "cool": Color(0.46, 0.54, 0.86), "vignette": 0.26, "sun": 0.04, "halo": 2.4},
+	"crossing": {"warm": Color(1.00, 0.92, 0.92), "cool": Color(0.74, 0.82, 1.00), "vignette": 0.18, "sun": 0.16, "halo": 1.6},
 }
 const DAY := {"warm": Color(1.04, 1.01, 0.92), "cool": Color(0.86, 0.95, 1.06), "vignette": 0.12, "sun": 0.48, "halo": 1.0}
-const HOUR_PLACES := ["greymere", "route_01"]
+const HOUR_PLACES := ["greymere", "route_01", "civara_forecourt", "civara_forum", "trial_yard", "crossing_gate", "lower_civara"]
 const HOUR_CHANGE := 2.5   # seconds for the light to turn after a story beat
 var _hour := ""
 var _grade: ShaderMaterial

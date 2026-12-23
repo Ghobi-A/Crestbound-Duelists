@@ -624,8 +624,8 @@
         ]
       },
       "animation_review": "pending",
-      "display_height": 19,
-      "body_height": 166
+      "body_height": 166,
+      "display_height": 19
     },
     "child": {
       "atlas": "res://assets/overworld/child.png",
@@ -833,8 +833,8 @@
         ]
       },
       "animation_review": "pending",
-      "display_height": 19,
-      "body_height": 166
+      "body_height": 166,
+      "display_height": 19
     },
     "city_guard": {
       "atlas": "res://assets/overworld/city_guard.png",
@@ -4372,6 +4372,422 @@
       "animation_review": "pending",
       "body_height": 260
     },
+    "lamplighter": {
+      "atlas": "res://assets/overworld/lamplighter.png",
+      "native_body_height": 210,
+      "frames": {
+        "down": [
+          {
+            "rect": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "up": [
+          {
+            "rect": [
+              0,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "east": [
+          {
+            "rect": [
+              0,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "west": [
+          {
+            "rect": [
+              0,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ]
+      },
+      "animation_review": "pending",
+      "body_height": 210
+    },
+    "laundress": {
+      "atlas": "res://assets/overworld/laundress.png",
+      "native_body_height": 214,
+      "frames": {
+        "down": [
+          {
+            "rect": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "up": [
+          {
+            "rect": [
+              0,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "east": [
+          {
+            "rect": [
+              0,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "west": [
+          {
+            "rect": [
+              0,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ]
+      },
+      "animation_review": "pending",
+      "body_height": 214
+    },
     "lena": {
       "atlas": "res://assets/overworld/lena.png",
       "native_body_height": 210,
@@ -4787,6 +5203,214 @@
       },
       "animation_review": "pending",
       "body_height": 163
+    },
+    "lodge_keeper": {
+      "atlas": "res://assets/overworld/lodge_keeper.png",
+      "native_body_height": 208,
+      "frames": {
+        "down": [
+          {
+            "rect": [
+              0,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              0,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "up": [
+          {
+            "rect": [
+              0,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              256,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "east": [
+          {
+            "rect": [
+              0,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              512,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ],
+        "west": [
+          {
+            "rect": [
+              0,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              256,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              512,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          },
+          {
+            "rect": [
+              768,
+              768,
+              256,
+              256
+            ],
+            "foot": [
+              128.0,
+              245
+            ]
+          }
+        ]
+      },
+      "animation_review": "pending",
+      "body_height": 206
     },
     "lucien": {
       "atlas": "res://assets/overworld/lucien.png",
@@ -5619,6 +6243,214 @@
       },
       "animation_review": "pending",
       "body_height": 210
+    },
+    "orsolo_agent": {
+      "atlas": "res://assets/overworld/orsolo_agent.png",
+      "native_body_height": 165,
+      "frames": {
+        "down": [
+          {
+            "rect": [
+              0,
+              0,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              208,
+              0,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              416,
+              0,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              624,
+              0,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          }
+        ],
+        "up": [
+          {
+            "rect": [
+              0,
+              208,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              208,
+              208,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              416,
+              208,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              624,
+              208,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          }
+        ],
+        "east": [
+          {
+            "rect": [
+              0,
+              416,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              208,
+              416,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              416,
+              416,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              624,
+              416,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          }
+        ],
+        "west": [
+          {
+            "rect": [
+              0,
+              624,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              208,
+              624,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              416,
+              624,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          },
+          {
+            "rect": [
+              624,
+              624,
+              208,
+              208
+            ],
+            "foot": [
+              104.0,
+              197
+            ]
+          }
+        ]
+      },
+      "animation_review": "pending",
+      "body_height": 163
     },
     "provisioner": {
       "atlas": "res://assets/overworld/provisioner.png",
@@ -7908,6 +8740,214 @@
       "animation_review": "pending",
       "body_height": 176
     },
+    "traveller": {
+      "atlas": "res://assets/overworld/traveller.png",
+      "native_body_height": 165,
+      "frames": {
+        "down": [
+          {
+            "rect": [
+              0,
+              0,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              200,
+              0,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              400,
+              0,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              600,
+              0,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          }
+        ],
+        "up": [
+          {
+            "rect": [
+              0,
+              200,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              200,
+              200,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              400,
+              200,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              600,
+              200,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          }
+        ],
+        "east": [
+          {
+            "rect": [
+              0,
+              400,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              200,
+              400,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              400,
+              400,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              600,
+              400,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          }
+        ],
+        "west": [
+          {
+            "rect": [
+              0,
+              600,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              200,
+              600,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              400,
+              600,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          },
+          {
+            "rect": [
+              600,
+              600,
+              200,
+              200
+            ],
+            "foot": [
+              100.0,
+              189
+            ]
+          }
+        ]
+      },
+      "animation_review": "pending",
+      "body_height": 165
+    },
     "visitor_duelist": {
       "atlas": "res://assets/overworld/visitor_duelist.png",
       "native_body_height": 217,
@@ -8987,17 +10027,21 @@
     "kai_unsettled": "kai_unbonded",
     "aren/warrior": "kai_warrior",
     "kai_warrior": "kai_warrior",
+    "lamplighter": "lamplighter",
+    "laundress": "laundress",
     "townsfolk/herbalist_woman": "lena",
     "herbalist_woman": "lena",
     "lena": "lena",
     "mira": "liora",
     "liora": "liora",
+    "lodge_keeper": "lodge_keeper",
     "lucien": "lucien",
     "marek": "marek",
     "merchant": "merchant",
     "townsfolk/guard_spear": "orrin",
     "guard_spear": "orrin",
     "orrin": "orrin",
+    "orsolo_agent": "orsolo_agent",
     "provisioner": "provisioner",
     "registrar": "registrar",
     "rin": "rin",
@@ -9015,6 +10059,7 @@
     "hooded_stranger": "stranger",
     "stranger": "stranger",
     "tamsin": "tamsin",
+    "traveller": "traveller",
     "visitor_duelist": "visitor_duelist",
     "visitor_lad": "visitor_lad",
     "visitor_lady": "visitor_lady",

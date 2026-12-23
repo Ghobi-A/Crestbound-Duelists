@@ -324,3 +324,16 @@ equipment:
     effects:
       - {type: stat_bonus, stat: spd, amount: 4}
       - {type: stat_bonus, stat: def, amount: 2}
+
+  - id: orsolo_jacket
+    name: Orsolo Jacket
+    description: >-
+      A gift from the House of Orsolo, crest on the sleeve. It fits perfectly,
+      and nobody asked your size. DEF +4, RES +4.
+    slot: armour
+    kind: coat
+    price: 0
+    source: reward
+    effects:
+      - {type: stat_bonus, stat: def, amount: 4}
+      - {type: stat_bonus, stat: res, amount: 4}

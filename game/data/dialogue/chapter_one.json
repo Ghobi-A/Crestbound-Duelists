@@ -655,7 +655,19 @@
    ],
    "portrait": "lena",
    "show_if": [
-    "stage>=aftermath"
+    "stage>=aftermath",
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Lena",
+   "lines": [
+    "Joey's gone to his aunt. Nineteen years I've known that boy, and I have never once met an aunt.",
+    "You're thinner. It's been a day. Sit."
+   ],
+   "portrait": "lena",
+   "show_if": [
+    "stage>=festival"
    ]
   }
  ],
@@ -757,7 +769,19 @@
    ],
    "portrait": "silas",
    "show_if": [
-    "stage>=aftermath"
+    "stage>=aftermath",
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Elder Silas",
+   "lines": [
+    "Do you dream, Kai? Since.",
+    "No. Don't tell me. Tell somebody. But don't tell me."
+   ],
+   "portrait": "silas",
+   "show_if": [
+    "stage>=festival"
    ]
   }
  ],
@@ -927,6 +951,17 @@
    "portrait": "senna",
    "show_if": [
     "crates_delivered"
+   ]
+  },
+  {
+   "speaker": "Goodwife Senna",
+   "lines": [
+    "Civara's sent for me. By name! Cooking for the candidates, all Trial week. Somebody up there has eaten here.",
+    "I said I'd think about it. I've already packed the good spoon."
+   ],
+   "portrait": "senna",
+   "show_if": [
+    "stage>=festival"
    ]
   }
  ],
@@ -1834,7 +1869,33 @@
    "lines": [
     "Two roofs and a spring. We'll rebuild the roofs. The spring can fix itself."
    ],
-   "portrait": "danfor"
+   "portrait": "danfor",
+   "show_if": [
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Joey's gone to stay with his aunt. He hasn't got an aunt. I've decided not to know that until somebody asks me.",
+    "Elbow in, Kai. Whoever it is that's hitting you."
+   ],
+   "portrait": "danfor",
+   "show_if": [
+    "stage>=festival",
+    "!practical_one_done"
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "A Marshal noticed how you stand, did he. It's nothing. It's only standing.",
+    "...Which Marshal?"
+   ],
+   "portrait": "danfor",
+   "show_if": [
+    "practical_one_done"
+   ]
   },
   {
    "speaker": "Danfor",
@@ -2024,6 +2085,18 @@
    "speaker": "Stall Keeper",
    "lines": [
     "Tonics, salves, a better price than Gell's. Don't tell Gell."
+   ],
+   "show_if": [
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Stall Keeper",
+   "lines": [
+    "Festival price! It's the same price. I just say it louder."
+   ],
+   "show_if": [
+    "stage>=festival"
    ]
   }
  ],
@@ -2043,7 +2116,28 @@
     "Your assessment is filed. The requests to see it are already in the next tray."
    ],
    "show_if": [
-    "civara_assessment_won"
+    "civara_assessment_won",
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "Sleep well? That mattress has been under review since the spring.",
+    "Bread's on the end of the desk. It's for staff. You may be staff. It isn't clear."
+   ],
+   "show_if": [
+    "stage>=festival",
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "The room's yours until somebody decides otherwise. Nobody in this building has decided anything since the spring."
+   ],
+   "show_if": [
+    "registered"
    ]
   },
   {
@@ -2068,6 +2162,18 @@
    "speaker": "Waiting Courier",
    "lines": [
     "I brought the same sealed letter to three desks. Every one of them said it belonged to the other two."
+   ],
+   "show_if": [
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Waiting Courier",
+   "lines": [
+    "Day two. Six desks now. The last one asked me to stay for lunch, so I think we're getting somewhere."
+   ],
+   "show_if": [
+    "stage>=festival"
    ]
   }
  ],
@@ -2076,6 +2182,18 @@
    "speaker": "Provisioner",
    "lines": [
     "Tonics are on the counter. If the Warden's office is paying, I'll need a signature before you touch a bottle."
+   ],
+   "show_if": [
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Provisioner",
+   "lines": [
+    "Candidate? Full price, then, and good luck. Once you're certified it's half price, and you won't need it."
+   ],
+   "show_if": [
+    "stage>=festival"
    ]
   }
  ],

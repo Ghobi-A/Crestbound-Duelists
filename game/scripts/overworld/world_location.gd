@@ -26,6 +26,7 @@ const CAMERA_LOOK_AHEAD := Vector2(0, -24)
 const FACADE_LOOK := -54.0
 const FACADE_REACH := 6.0   # tiles over which the view lifts
 const CHAPTER_DIALOGUE := "res://data/dialogue/chapter_one.json"
+const CHAPTER_TWO_DIALOGUE := "res://data/dialogue/chapter_two.json"
 const SIDE_QUEST_DIALOGUE := "res://data/dialogue/side_quests.json"
 const CINEMATIC_SCENE := "res://scenes/cinematics/opening.tscn"
 var _engagement_busy := false
@@ -155,6 +156,7 @@ func _build_dialogue() -> void:
 	_dialogue.load_file("res://data/dialogue/greymere.json")
 	# Chapter One's story scenes (StoryDirector effects, choices, staging).
 	_dialogue.merge_file(CHAPTER_DIALOGUE)
+	_dialogue.merge_file(CHAPTER_TWO_DIALOGUE)
 	_dialogue.merge_file(SIDE_QUEST_DIALOGUE)
 	_dialogue.dialogue_finished.connect(_on_dialogue_finished)
 	add_child(_dialogue)
@@ -546,7 +548,7 @@ func _on_dialogue_finished(_key: String) -> void:
 	if next.has("battle"):
 		_pending_world_encounter = str(next.battle)
 		_pending_victory_flag = str(next.battle) + "_won"
-	elif next.has("travel"):
+	elif next.has("travel") and not next.has("cinematic"):
 		_player.movement_locked = true
 		_remember_position()
 		if not StoryDirector.travel(next.travel):
@@ -560,6 +562,9 @@ func _on_dialogue_finished(_key: String) -> void:
 	elif next.has("cinematic") or next.has("scene"):
 		_player.movement_locked = true
 		_remember_position()
+		if next.has("travel"):
+			# The film plays on the way: it leads out into the new place.
+			StoryDirector.place(next.travel)
 		SaveManager.save_game()
 		if next.has("cinematic"):
 			CinematicPlayer.play_next(str(next.cinematic), str(next.get("scene", "")))

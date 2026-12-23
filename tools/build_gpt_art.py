@@ -3,7 +3,8 @@ Crestbound Duelists: slice the project owner's GPT Image art sheet
 ====================================================================
 The source (tools/art_sources/gpt_image_2026-12-06.png) is one composite
 of every sheet the art brief asked for, each on flat magenta. This script
-cuts it up, keys out the magenta, trims each object and writes:
+cuts it up, keys out the magenta, trims each object, dyes the few pieces that
+are another piece in other colours, and writes:
 
     game/assets/ui/item_icons.png + item_icons.json   gear and supplies (48 px cells)
     game/assets/minigames/*.png                       goat sheet, yard, fence, basin, ripple, band
@@ -21,6 +22,8 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+
+from recolour import dress
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "tools/art_sources/gpt_image_2026-12-06.png"
@@ -42,6 +45,12 @@ SHEETS = [
     ((789, 337, 1471, 662), 4, 2, ["potion", "hi_potion", "clearwater", "panacea",
                                    "resonance_tonic", "smelling_salts", None, None]),
 ]
+# Gear drawn from another piece in other colours: id -> (the piece, recolour.dress steps).
+DYED = {
+    "orsolo_jacket": ("ashweave_robe", [
+        dict(hues=(200, 345), sats=(0.0, 1.0), values=(0.05, 1.0), new_hue=342, sat=1.9, value=1.25),
+        dict(hues=(5, 55), sats=(0.45, 1.0), values=(0.30, 1.0), new_hue=43, sat=0.74, value=1.04)]),
+}
 GOATS = (61, 707, 361, 970)          # 4x4: rows down, up, left, right; columns idle, walk 1-3
 FENCE = (611, 724, 834, 949)          # 2x2: horizontal, post, corner run, gate
 YARD = (390, 730, 584, 936)
@@ -145,11 +154,13 @@ def main() -> None:
     source = Image.open(SOURCE).convert("RGB")
     source = cleared_grid(source, [(box, c, r) for box, c, r, _ in SHEETS] + [(GOATS, 4, 4), (FENCE, 2, 2)])
     # ── Icons ──
-    icons: dict[str, Image.Image] = {}
+    drawn: dict[str, Image.Image] = {}
     for box, columns, rows, ids in SHEETS:
         for icon_id, crop in zip(ids, cells(source, box, columns, rows)):
             if icon_id:
-                icons[icon_id] = fit(trimmed(keyed(crop)), ICON, ICON)
+                drawn[icon_id] = trimmed(keyed(crop))
+    drawn |= {icon_id: dress(drawn[base], steps) for icon_id, (base, steps) in DYED.items()}
+    icons = {icon_id: fit(image, ICON, ICON) for icon_id, image in drawn.items()}
     columns = 8
     atlas = Image.new("RGBA", (columns * ICON, -(-len(icons) // columns) * ICON), (0, 0, 0, 0))
     manifest = {"icon_size": ICON, "columns": columns, "atlas": "item_icons.png", "icons": {}}

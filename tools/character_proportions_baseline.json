@@ -95,6 +95,14 @@
     "head_ratio": 0.281,
     "width_ratio": 0.627
   },
+  "lamplighter": {
+    "head_ratio": 0.314,
+    "width_ratio": 0.695
+  },
+  "laundress": {
+    "head_ratio": 0.299,
+    "width_ratio": 0.598
+  },
   "lena": {
     "head_ratio": 0.327,
     "width_ratio": 0.577
@@ -102,6 +110,10 @@
   "liora": {
     "head_ratio": 0.405,
     "width_ratio": 0.656
+  },
+  "lodge_keeper": {
+    "head_ratio": 0.252,
+    "width_ratio": 0.612
   },
   "lucien": {
     "head_ratio": 0.284,
@@ -118,6 +130,10 @@
   "orrin": {
     "head_ratio": 0.295,
     "width_ratio": 0.648
+  },
+  "orsolo_agent": {
+    "head_ratio": 0.27,
+    "width_ratio": 0.638
   },
   "provisioner": {
     "head_ratio": 0.309,
@@ -182,6 +198,10 @@
   "tamsin": {
     "head_ratio": 0.312,
     "width_ratio": 0.568
+  },
+  "traveller": {
+    "head_ratio": 0.273,
+    "width_ratio": 0.642
   },
   "unbound_mercenary": {
     "head_ratio": 0.222,

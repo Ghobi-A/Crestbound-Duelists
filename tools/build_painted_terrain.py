@@ -379,10 +379,7 @@ def _blur_stack(values: np.ndarray, sigma: float) -> np.ndarray:
     return np.dstack([_gaussian(values[:, :, c], sigma) for c in range(values.shape[2])])
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--fields", action="store_true", help="only the material fields of the maps")
-    only_fields = parser.parse_args().fields
+def main(only_fields: bool = False) -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     locations = json.loads(LOCATIONS.read_text())["locations"]
     for key in sorted(locations):
@@ -428,4 +425,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--fields", action="store_true", help="only the material fields of the maps")
+    main(parser.parse_args().fields)

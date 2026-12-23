@@ -72,7 +72,10 @@ def add_civara(locations):
         "npcs": [
             # The Clerk is lent to the Accord Hall for Trial week.
             dict(npc("Avelan Clerk", "clerk", "civara_clerk", 13, 10, (0, 1)), show_if=["stage<festival"]),
-            dict(npc("Warden Almyra", "elara", "almyra_civara", 18, 11, (-1, 0)), show_if=["!civara_assessment_won"]),
+            dict(npc("Warden Almyra", "elara", "almyra_civara", 18, 11, (-1, 0)), show_if=["!civara_assessment_won", "stage<festival"]),
+            # The first morning of the Trial, until Kai goes on to the Forum.
+            dict(npc("Warden Almyra", "elara", "ch2_almyra_square", 18, 11, (-1, 0)), show_if=["stage>=festival", "!seen_ch2_forum"]),
+            dict(npc("Liora Sen", "mira", "ch2_liora_square", 25, 13, (-1, 0)), show_if=["stage>=festival", "!seen_ch2_forum"]),
             npc("Stall Keeper", "visitor_lad", "civara_stall", 25, 16),
             npc("City Guard", "city_guard", "civara_forum_guard", 26, 10, (0, 1)),
         ],
@@ -147,8 +150,12 @@ def add_civara(locations):
         "painted_interior": {"style": "classification"},
         "props": [prop("desk", 10, 5), prop("books", 4, 4), prop("books", 17, 4), prop("table", 15, 9), prop("desk", 5, 9)],
         "npcs": [
-            npc("Liora Sen", "mira", "liora_hall", 15, 7, (-1, 0)),
-            dict(npc("Assessor", "assessor", "assessor_hall", 6, 6, (1, 0)), show_if=["!civara_assessment_won"]),
+            dict(npc("Liora Sen", "mira", "liora_hall", 15, 7, (-1, 0)), show_if=["stage<festival"]),
+            dict(npc("Assessor", "assessor", "assessor_hall", 6, 6, (1, 0)), show_if=["!civara_assessment_won", "stage<festival"]),
+            # The evening after: where Chapter Two begins.
+            dict(npc("Warden Almyra", "elara", "ch2_lodging", 12, 8, (-1, 0)), show_if=["stage>=complete", "stage<festival"]),
+            dict(npc("Assessor", "assessor", "", 6, 6, (1, 0)), show_if=["stage>=festival"],
+                 text="I'm still finding bruises. Don't apologise. I've put them in the file."),
         ],
         "spawn_points": {"entrance": spawn(10, 10, (0, -1))},
         "doors": [{"building_id": "civara_hall", "tile": [10, 12], "destination_location": "civara_forecourt",
@@ -172,6 +179,7 @@ def add_civara(locations):
             {"id": "civara_assess_retry", "dialogue": "civara_assess_retry", "once": False,
              "show_if": ["civara_classified", "!civara_assessment_won"]},
             {"id": "civara_after", "dialogue": "civara_after", "show_if": ["civara_assessment_won"]},
+            {"id": "ch2_lodging", "dialogue": "ch2_lodging", "show_if": ["stage>=complete", "stage<festival"]},
         ],
     }
     locations["civara_hall"] = hall

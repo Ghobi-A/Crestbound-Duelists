@@ -1,0 +1,210 @@
+{
+ "id": "chapter_two_opening",
+ "title": "Chapter Two opening",
+ "assets": "res://assets/cinematics/chapter_two/",
+ "duration": 20.0,
+ "shots": [
+  {
+   "id": "arena",
+   "image": "view_city",
+   "start": 4.6,
+   "duration": 7.4,
+   "fade_in": 1.4,
+   "hold": 1.4,
+   "camera": {
+    "from": [
+     560,
+     92,
+     2.3
+    ],
+    "to": [
+     372,
+     128,
+     1.75
+    ]
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      688,
+      384
+     ],
+     "amount": 30,
+     "lifetime": 7.0,
+     "speed": 3,
+     "mote": 1.2,
+     "color": "#ffe3a0",
+     "drift": 0.35,
+     "start": 0.0,
+     "end": 8.8,
+     "fade": 1.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      110,
+      60
+     ],
+     "radius": 120,
+     "color": "#ffd58a",
+     "pulse": 0.14,
+     "rate": 0.4,
+     "start": 0.0,
+     "end": 8.8,
+     "fade": 1.0
+    }
+   ]
+  },
+  {
+   "id": "window",
+   "image": "view_city",
+   "start": 11.2,
+   "duration": 8.8,
+   "fade_in": 1.2,
+   "layer": 1,
+   "camera": {
+    "from": [
+     452,
+     312,
+     2.0
+    ],
+    "to": [
+     344,
+     192,
+     1.0
+    ]
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      688,
+      384
+     ],
+     "amount": 40,
+     "lifetime": 7.0,
+     "speed": 3,
+     "mote": 1.2,
+     "color": "#ffe3a0",
+     "drift": 0.35,
+     "start": 0.0,
+     "end": 8.8,
+     "fade": 1.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      312,
+      328
+     ],
+     "radius": 34,
+     "color": "#ffd58a",
+     "pulse": 0.14,
+     "rate": 0.4,
+     "start": 0.0,
+     "end": 8.8,
+     "fade": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      388,
+      288
+     ],
+     "radius": 26,
+     "color": "#ffd58a",
+     "pulse": 0.14,
+     "rate": 0.4,
+     "start": 0.0,
+     "end": 8.8,
+     "fade": 1.0
+    },
+    {
+     "type": "glow",
+     "at": [
+      110,
+      60
+     ],
+     "radius": 120,
+     "color": "#ffd58a",
+     "pulse": 0.14,
+     "rate": 0.4,
+     "start": 0.0,
+     "end": 8.8,
+     "fade": 1.0
+    }
+   ]
+  }
+ ],
+ "narration": [
+  {
+   "id": "o1",
+   "start": 6.2,
+   "end": 10.8,
+   "text": "The first morning of the Trial.\nNobody in Civara sleeps through it."
+  },
+  {
+   "id": "o2",
+   "start": 12.8,
+   "end": 17.8,
+   "text": "Four thousand people have come to be chosen.\nMost of them will be thanked, and go home."
+  }
+ ],
+ "titles": [
+  {
+   "text": "C H A P T E R   T W O",
+   "y": 82,
+   "size": 9,
+   "tracking": 3.0,
+   "start": 0.5,
+   "end": 4.7,
+   "fade": 0.9,
+   "color": "#c9a55a"
+  },
+  {
+   "text": "The Veiled Accord",
+   "y": 100,
+   "size": 14,
+   "tracking": 1.0,
+   "start": 1.0,
+   "end": 4.7,
+   "fade": 0.9
+  }
+ ],
+ "pulses": [],
+ "fades": [
+  {
+   "start": 18.8,
+   "end": 21.0,
+   "fade": 1.0
+  }
+ ],
+ "cues": [
+  {
+   "kind": "music",
+   "id": "civara",
+   "at": 0.0,
+   "fade": 2.0
+  },
+  {
+   "kind": "voice",
+   "id": "chapter_two_opening/vo_01",
+   "at": 6.2
+  },
+  {
+   "kind": "voice",
+   "id": "chapter_two_opening/vo_02",
+   "at": 12.8
+  }
+ ],
+ "end_cues": []
+}

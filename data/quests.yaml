@@ -1,4 +1,5 @@
-# Crestbound Duelists — Chapter One journal: main beats and optional quests.
+# Crestbound Duelists — the journal: main beats and optional quests, Chapter
+# One and the opening of Chapter Two.
 #
 # A quest is derived only from story flags, so it can never fall out of
 # step with the game: it is hidden until start_flag is set (always shown
@@ -64,6 +65,52 @@ quests:
       - {id: civara, text: Report to the Classification Hall in Civara., flag: arrived_civara}
       - {id: stabilise, text: Stabilise a resonance pattern., flag: class_stabilised}
       - {id: assessment, text: Pass the combat assessment., flag: civara_assessment_won}
+
+  # ── Main: Chapter Two, the opening ───────────────────────────────
+  - id: main_registration
+    name: Your Own Name
+    kind: main
+    giver: Warden Almyra
+    summary: >-
+      The Trial opens today and registration closes at noon. Your own name,
+      your own hand, and nothing signed that you haven't read.
+    start_flag: stage_festival
+    steps:
+      - {id: forecourt, text: Meet Almyra in the forecourt., flag: seen_ch2_forecourt}
+      - {id: hall, text: "Cross the Grand Forum to the Accord Hall, behind the fountain.", flag: seen_ch2_answering}
+      - {id: register, text: Sign the Trial register at the Clerk's desk., flag: registered}
+      - {id: provost, text: "Speak to Provost Rusk, who has your petition.", flag: rusk_heard}
+      - {id: medical, text: Let Liora do the medical., flag: medical_done}
+
+  - id: main_practicals
+    name: What Is Left
+    kind: main
+    giver: Marshal Garrick
+    summary: >-
+      Garrick doesn't mark winning. He marks what is left when you have
+      finished. Two practicals and a bout, in front of everybody.
+    start_flag: medical_done
+    steps:
+      - {id: yard, text: "Go through the Forum's east arch to the Trial yard.", flag: seen_ch2_yard}
+      - {id: marshal, text: Report to Marshal Garrick by the ring., flag: garrick_met}
+      - {id: arena, text: Watch a bout from the stands of the Crown Arena., flag: arena_watched}
+      - {id: one, text: "Practical One: stand up to Garrick for six rounds.", flag: practical_one_done}
+      - {id: two, text: "Practical Two: keep Marek alive until the bell.", flag: practical_two_done}
+      - {id: rin, text: Fight Rin in the ring., flag: rin_bout_done}
+
+  - id: main_first_bell
+    name: First Bell
+    kind: main
+    giver: Marshal Garrick
+    summary: >-
+      The Crossing opens at first bell, and anybody who is late can watch.
+      There is a bed at the Candidates' Lodge with your number on it.
+    start_flag: stage_lodge_night
+    steps:
+      - {id: lodge, text: "Go into the Candidates' Lodge, in the Trial yard.", flag: seen_ch2_night}
+      - {id: cards, text: Sit down with Rin at the Lodge table., flag: night_rin_talked}
+      - {id: sleep, text: Sleep until the bell., flag: stage_crossing}
+      - {id: gate, text: Join the others at the gate of the Crossing., flag: chapter_two_opening_complete}
 
   # ── Optional ──────────────────────────────────────────────────────
   - id: side_lena_herbs
@@ -180,7 +227,7 @@ quests:
     steps:
       - {id: crates, text: Restack the tipped practice crates east of the square, near the stalls., flag: joey_crates_restacked}
       - {id: blade, text: Talk to Danfor in the square to return Joey's borrowed practice blade., flag: joey_blade_returned}
-      - {id: spar, text: Talk to Joey in the square and spar with him., flag: joey_spar_won}
+      - {id: spar, text: Find Joey and spar with him., flag: joey_spar_won}
     reward: {xp: 20, crowns: 20, items: {hi_potion: 1}}
 
   - id: side_almyra_report
@@ -195,3 +242,30 @@ quests:
     steps:
       - {id: deliver, text: Hand Almyra's report to the Registry Clerk., flag: almyra_report_delivered}
     reward: {xp: 15, crowns: 40}
+
+  # ── Side quests: Chapter Two, the opening ────────────────────────────
+  - id: side_wrong_face
+    name: The Wrong Face
+    kind: side
+    giver: Badge Seller
+    summary: >-
+      Civara has bought two hundred badges of the Greymere candidate. Not one
+      of them looks like you.
+    start_flag: wrong_face_seen
+    steps:
+      - {id: trace, text: Ask the Odds Keeper by the big board where he got the likeness., flag: wrong_face_traced}
+      - {id: settle, text: "Tell the Badge Seller whose face it is, or don't.", flag: wrong_face_settled}
+    reward: {xp: 15, crowns: 25}
+
+  - id: side_ten_seconds
+    name: Ten Seconds
+    kind: side
+    giver: Liora Sen
+    summary: >-
+      There is a drain in Lower Civara doing something fascinating. When Liora
+      says that, it is rarely good news for the drain.
+    start_flag: seep_heard
+    steps:
+      - {id: find, text: "Find Liora at the laundry steps in Lower Civara, down the Forum's south steps.", flag: seep_found}
+      - {id: close, text: Help Liora close the seep., flag: seep_closed}
+    reward: {xp: 15, items: {clearwater: 1, resonance_tonic: 1}}

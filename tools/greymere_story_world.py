@@ -56,8 +56,9 @@ def add_story(locations):
         _story_npc("Danfor", "townsfolk/guard_sword", "danfor_cordon", 17, 9, (0, 1), ["stage>=cordon", "stage<incident"]),
         # Aftermath: the square, damaged and standing.
         _story_npc("Danfor", "townsfolk/guard_sword", "danfor_aftermath", 20, 13, (-1, 0), ["stage>=aftermath"]),
-        _story_npc("Joey", "townsfolk/farmboy", "joey_aftermath", 14, 14, (1, 0), ["stage>=aftermath"]),
-        _story_npc("Warden Almyra", "elara", "almyra_aftermath", 18, 10, (0, 1), ["stage>=aftermath"]),
+        # From the first morning of the Trial Joey is staying with an aunt he hasn't got.
+        _story_npc("Joey", "townsfolk/farmboy", "joey_aftermath", 14, 14, (1, 0), ["stage>=aftermath", "stage<festival"]),
+        _story_npc("Warden Almyra", "elara", "almyra_aftermath", 18, 10, (0, 1), ["stage>=aftermath", "stage<civara"]),
     ]
     # Old Ferris keeps the lamps and the stories. The hooded stranger keeps
     # one story to himself until the Court is sealed (The Rejected).
@@ -122,6 +123,12 @@ def add_story(locations):
     house["interactions"] += [
         {"tile": [15, 5], "verb": "Rest", "kind": "recovery", "spawn": "bed", "show_if": STORY,
          "text": "You lie down for a moment. It helps more than you expected."},
+        {"tile": [13, 4], "verb": "Inspect", "show_if": ["stage>=festival"],
+         "text": "The peg by the books is where your good coat lives. At the moment it's only a peg."},
+    ]
+    locations["joey_home"]["interactions"] += [
+        {"tile": [14, 5], "verb": "Inspect", "show_if": ["stage>=festival"],
+         "text": "Joey's bed has been made. Joey has never made a bed. On the blanket there's a rind of cheese wax, with a neat round piece cut out of it."},
     ]
     # One bed interaction per tile: the story's rest replaces the inspection.
     house["interactions"] += [{"tile": [15, 5], "verb": "Inspect", "text": "Your bed. Made this morning, mostly.", "show_if": LEGACY}]

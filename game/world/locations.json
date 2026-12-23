@@ -1212,7 +1212,8 @@
           ],
           "show_if": [
             "stage>=morning",
-            "stage>=aftermath"
+            "stage>=aftermath",
+            "stage<festival"
           ]
         },
         {
@@ -1229,7 +1230,8 @@
           ],
           "show_if": [
             "stage>=morning",
-            "stage>=aftermath"
+            "stage>=aftermath",
+            "stage<civara"
           ]
         },
         {
@@ -2735,6 +2737,17 @@
           "loot": {
             "crowns": 12
           }
+        },
+        {
+          "tile": [
+            14,
+            5
+          ],
+          "verb": "Inspect",
+          "show_if": [
+            "stage>=festival"
+          ],
+          "text": "Joey's bed has been made. Joey has never made a bed. On the blanket there's a rind of cheese wax, with a neat round piece cut out of it."
         }
       ],
       "lights": [
@@ -2994,6 +3007,17 @@
             "stage>=morning"
           ],
           "text": "You lie down for a moment. It helps more than you expected."
+        },
+        {
+          "tile": [
+            13,
+            4
+          ],
+          "verb": "Inspect",
+          "show_if": [
+            "stage>=festival"
+          ],
+          "text": "The peg by the books is where your good coat lives. At the moment it's only a peg."
         },
         {
           "tile": [
@@ -3806,7 +3830,7 @@
         },
         {
           "name": "Roadside Traveller",
-          "sprite_key": "townsfolk/elder_woman",
+          "sprite_key": "traveller",
           "dialogue": "",
           "tile": [
             29,
@@ -5260,7 +5284,42 @@
             0
           ],
           "show_if": [
-            "!civara_assessment_won"
+            "!civara_assessment_won",
+            "stage<festival"
+          ]
+        },
+        {
+          "name": "Warden Almyra",
+          "sprite_key": "elara",
+          "dialogue": "ch2_almyra_square",
+          "tile": [
+            18,
+            11
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=festival",
+            "!seen_ch2_forum"
+          ]
+        },
+        {
+          "name": "Liora Sen",
+          "sprite_key": "mira",
+          "dialogue": "ch2_liora_square",
+          "tile": [
+            25,
+            13
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=festival",
+            "!seen_ch2_forum"
           ]
         },
         {
@@ -5680,6 +5739,9 @@
           "facing": [
             -1,
             0
+          ],
+          "show_if": [
+            "stage<festival"
           ]
         },
         {
@@ -5695,8 +5757,43 @@
             0
           ],
           "show_if": [
-            "!civara_assessment_won"
+            "!civara_assessment_won",
+            "stage<festival"
           ]
+        },
+        {
+          "name": "Warden Almyra",
+          "sprite_key": "elara",
+          "dialogue": "ch2_lodging",
+          "tile": [
+            12,
+            8
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=complete",
+            "stage<festival"
+          ]
+        },
+        {
+          "name": "Assessor",
+          "sprite_key": "assessor",
+          "dialogue": "",
+          "tile": [
+            6,
+            6
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "stage>=festival"
+          ],
+          "text": "I'm still finding bruises. Don't apologise. I've put them in the file."
         }
       ],
       "spawn_points": {
@@ -5793,6 +5890,14 @@
           "dialogue": "civara_after",
           "show_if": [
             "civara_assessment_won"
+          ]
+        },
+        {
+          "id": "ch2_lodging",
+          "dialogue": "ch2_lodging",
+          "show_if": [
+            "stage>=complete",
+            "stage<festival"
           ]
         }
       ]
@@ -6665,6 +6770,9 @@
           "facing": [
             -1,
             0
+          ],
+          "show_if": [
+            "!medical_done"
           ]
         },
         {
@@ -6695,7 +6803,7 @@
             0,
             1
           ],
-          "text": "One at a time, hands open, nothing in your pockets. If it answers you'll know. If it doesn't, there's soup on the left as you go out."
+          "text": "One at a time, hands open, nothing in your pockets. If it answers, you'll know. People always ask how they'll know. They know."
         },
         {
           "name": "Farm Hand",
@@ -7012,7 +7120,7 @@
         },
         {
           "name": "Lodge Keeper",
-          "sprite_key": "provisioner",
+          "sprite_key": "lodge_keeper",
           "dialogue": "",
           "tile": [
             3,
@@ -7669,7 +7777,7 @@
         },
         {
           "name": "Orsolo Agent",
-          "sprite_key": "merchant",
+          "sprite_key": "orsolo_agent",
           "dialogue": "ch2_sponsor",
           "tile": [
             24,
@@ -7727,7 +7835,7 @@
         },
         {
           "name": "Lamplighter",
-          "sprite_key": "visitor_lad",
+          "sprite_key": "lamplighter",
           "dialogue": "",
           "tile": [
             5,
@@ -7893,7 +8001,7 @@
           "marker": true,
           "steps": false,
           "show_if": [
-            "stage>=candidates"
+            "medical_done"
           ]
         },
         {
@@ -8034,8 +8142,112 @@
         },
         {
           "tile": [
-            19,
+            17,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            17,
+            17
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            17,
             18
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            17,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            18,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            18,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            19,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            19,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            20,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            20,
+            19
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            16
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            17
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            18
+          ],
+          "verb": "Look",
+          "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
+        },
+        {
+          "tile": [
+            21,
+            19
           ],
           "verb": "Look",
           "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."
@@ -8118,7 +8330,7 @@
           ],
           "once": false,
           "show_if": [
-            "stage<candidates"
+            "!medical_done"
           ],
           "step_back": [
             -1,
@@ -8497,6 +8709,9 @@
           "facing": [
             0,
             1
+          ],
+          "show_if": [
+            "stage<crossing"
           ]
         },
         {
@@ -8512,6 +8727,7 @@
             1
           ],
           "show_if": [
+            "stage>=practicals",
             "stage<lodge_night"
           ]
         },
@@ -8624,7 +8840,7 @@
             1
           ],
           "show_if": [
-            "stage>=practicals",
+            "seep_closed",
             "stage<lodge_night"
           ]
         },
@@ -8881,7 +9097,7 @@
           "id": "ch2_yard",
           "dialogue": "ch2_yard",
           "show_if": [
-            "stage>=candidates"
+            "medical_done"
           ]
         },
         {
@@ -9657,13 +9873,13 @@
             0
           ],
           "show_if": [
-            "stage>=candidates",
+            "medical_done",
             "!seep_closed"
           ]
         },
         {
           "name": "Laundress",
-          "sprite_key": "visitor_lady",
+          "sprite_key": "laundress",
           "dialogue": "",
           "tile": [
             29,
@@ -9680,7 +9896,7 @@
         },
         {
           "name": "Laundress",
-          "sprite_key": "visitor_lady",
+          "sprite_key": "laundress",
           "dialogue": "",
           "tile": [
             28,
@@ -9692,7 +9908,25 @@
           ],
           "text": "It's only cold water now. You'd not think a person could miss cold water. Bring me that shirt when it wants doing. No charge.",
           "show_if": [
-            "seep_closed"
+            "seep_closed",
+            "!seep_watched"
+          ]
+        },
+        {
+          "name": "Laundress",
+          "sprite_key": "laundress",
+          "dialogue": "",
+          "tile": [
+            28,
+            13
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "text": "Three steps gone. She paid for them, mind. She didn't ask what they were for.",
+          "show_if": [
+            "seep_watched"
           ]
         },
         {

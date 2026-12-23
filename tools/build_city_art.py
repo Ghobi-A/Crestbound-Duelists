@@ -28,6 +28,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "tools/painted_sources/civara"
 OUT = ROOT / "game/assets/environment"
 ENVIRONMENT = OUT / "environment.json"
+VIEWS = {"view_city": ROOT / "game/assets/cinematics/chapter_two/view_city.png",
+         "view_arena": ROOT / "game/assets/story/view_arena.png"}
 PAD = 6                 # clear space round every piece, so mipmaps never bleed
 PER_PIXEL = 0.30        # game pixels to one drawn pixel, for most of the city
 
@@ -380,6 +382,11 @@ def main() -> None:
     register("trial_ring", "trial_ring.png", ring, (0, 0),
              dict(anchor=[320, 200], width=640 * 0.275, collision=[0, 0, 0, 0], layer=-9))
     Image.fromarray(paving(), "RGB").save(OUT / "painted/paving.png", optimize=True)
+    # Two whole pictures: the city from Kai's window, which opens the chapter,
+    # and the Crown Arena from its stands, which a conversation stands before.
+    for name, place in VIEWS.items():
+        place.parent.mkdir(parents=True, exist_ok=True)
+        Image.open(SOURCES / f"{name}.png").convert("RGB").save(place, optimize=True)
     ENVIRONMENT.write_text(json.dumps(environment, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("civara.png", sheet.size, "festival.png", festival.size)
 

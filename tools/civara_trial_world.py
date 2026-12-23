@@ -103,10 +103,10 @@ def _accord_hall():
         [
             npc("Avelan Clerk", "clerk", "ch2_register", 15, 7, (0, 1)),
             npc("Provost Rusk", "rusk", "ch2_rusk", 18, 9, (-1, 0)),
-            npc("Liora Sen", "mira", "ch2_medical", 8, 12, (-1, 0)),
+            dict(npc("Liora Sen", "mira", "ch2_medical", 8, 12, (-1, 0)), show_if=["!medical_done"]),
             dict(npc("Applicant", "visitor_lass", "ch2_applicant", 7, 8, (0, -1)), show_if=["stage<practicals"]),
             _resident("Hall Attendant", "city_guard", 3, 7,
-                      "One at a time, hands open, nothing in your pockets. If it answers you'll know. If it doesn't, there's soup on the left as you go out.", (0, 1)),
+                      "One at a time, hands open, nothing in your pockets. If it answers, you'll know. People always ask how they'll know. They know.", (0, 1)),
             _resident("Farm Hand", "visitor_lad", 10, 10,
                       "Eleven days' walk. My gran came in her year and nothing answered, so she had a look at the fountain and went home. She still talks about the fountain.", (0, -1),
                       show_if=["stage<duel"]),
@@ -135,7 +135,7 @@ def _candidates_lodge():
          prop("interior_plant", 2, 4), prop("interior_plant", 12, 3)],
         [
             dict(npc("Rin", "rin", "ch2_night_rin", 9, 8, (-1, 0)), show_if=["stage>=lodge_night", "stage<crossing"]),
-            _resident("Lodge Keeper", "provisioner", 3, 9,
+            _resident("Lodge Keeper", "lodge_keeper", 3, 9,
                       "Boots off, blades on the rack, no duels indoors. Breakfast is before you'd like it to be.", (0, 1)),
             _resident("Off-duty Duelist", "visitor_duelist", 11, 6,
                       "I was certified six years ago. I still come back for Trial week. Nobody will ever look at you again the way this city does tonight.", (-1, 0),
@@ -197,14 +197,14 @@ def _forum():
             npc("Badge Seller", "seller", "ch2_badges", 10, 15),
             npc("Card Collector", "card_child", "ch2_cards", 16, 21, (1, 0)),
             npc("Odds Keeper", "visitor_trader", "ch2_odds", 33, 13, (-1, 0)),
-            dict(npc("Orsolo Agent", "merchant", "ch2_sponsor", 24, 15, (-1, 0)), show_if=["stage<lodge_night"]),
+            dict(npc("Orsolo Agent", "orsolo_agent", "ch2_sponsor", 24, 15, (-1, 0)), show_if=["stage<lodge_night"]),
             _resident("City Guard", "city_guard", 28, 24,
                       "Steps down to Lower Civara. Nothing festive that way unless you're fond of laundry.", (0, -1)),
             _resident("Visitor from Solharbor", "visitor_lady", 21, 22,
                       "In Solharbor we'd have sold the fountain by now. Very handsome, though. What does it earn?", (0, -1)),
             _resident("Belgrave Officer", "visitor_duelist", 11, 12,
                       "At home we parade ours in ranks. Here they put them on a poster. I'm told the poster is the kinder one.", (0, 1)),
-            _resident("Lamplighter", "visitor_lad", 5, 11,
+            _resident("Lamplighter", "lamplighter", 5, 11,
                       "Crest-fire. Never needs oil, never blows out. There's a bearer at the end of every street keeping his row lit. It's honest work. Don't ask him about holidays.", (0, 1)),
             _resident("Festival-goer", "visitor_lass", 14, 14,
                       "We come every year! I had a favourite once. She was certified and then she was posted somewhere, and nobody at the stall could tell me where.", (1, 0)),
@@ -219,7 +219,7 @@ def _forum():
                     show_if=["seen_ch2_forum"])],
         exits=[
             _exit([[0, y] for y in (11, 12, 13)], (-1, 0), "civara_forecourt", "forum_return", "Return"),
-            _exit([[39, y] for y in (11, 12, 13)], (1, 0), "trial_yard", "west", "Enter", show_if=["stage>=candidates"]),
+            _exit([[39, y] for y in (11, 12, 13)], (1, 0), "trial_yard", "west", "Enter", show_if=["medical_done"]),
             _exit([[x, 28] for x in (30, 31, 32)], (0, 1), "lower_civara", "steps", "Enter"),
         ],
         interactions=[
@@ -243,14 +243,16 @@ def _forum():
              "text": "OFFICE OF THE HOUSE OF ORSOLO. Sponsorship by appointment. The brass has been polished until the words are going."},
             {"tile": [36, 8], "verb": "Read",
              "text": "A bookshop. The whole window is one title: SO YOUR CHILD HAS BEEN ANSWERED."},
-            {"tile": [19, 18], "verb": "Look",
-             "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."},
-        ],
+        ]
+        # The basin, from any side.
+        + [{"tile": [x, y], "verb": "Look",
+            "text": "Coins on the bottom, more silver than copper. Greymere would have fished it out by supper."}
+           for x in range(17, 22) for y in range(16, 20) if x in (17, 21) or y in (16, 19)],
         lights=lights,
         triggers=[
             {"id": "ch2_forum", "dialogue": "ch2_forum", "show_if": ["stage>=festival"]},
             {"id": "ch2_yard_shut", "dialogue": "ch2_yard_shut", "area": [37, 11, 1, 3], "once": False,
-             "show_if": ["stage<candidates"], "step_back": [-1, 0]},
+             "show_if": ["!medical_done"], "step_back": [-1, 0]},
         ])
 
 
@@ -264,7 +266,7 @@ def _trial_yard():
     for x in (2, 31):
         rect(grid, x, 21, 5, 4, ".")
     lamps, lights = _lamps([(3, 10), (13, 10), (35, 10), (9, 23), (29, 23)])
-    early, before_night = ["stage<practicals"], ["stage<lodge_night"]
+    before_night = ["stage<lodge_night"]
     return _place(
         "trial_yard", "TRIAL YARD", "Duelist Quarter", grid,
         painted=dict(PAVED), facades=8,
@@ -279,15 +281,16 @@ def _trial_yard():
         + [prop("bunting", 16, 4), prop("bunting_short", 32, 4)]
         + lamps,
         npcs=[
-            npc("Marshal Garrick", "garrick", "ch2_garrick", 19, 14, (0, 1)),
-            dict(npc("Rin", "rin", "ch2_rin", 14, 13, (0, 1)), show_if=before_night),
+            dict(npc("Marshal Garrick", "garrick", "ch2_garrick", 19, 14, (0, 1)), show_if=["stage<crossing"]),
+            # Kai first meets Rin in the arena's stands.
+            dict(npc("Rin", "rin", "ch2_rin", 14, 13, (0, 1)), show_if=["stage>=practicals", *before_night]),
             dict(npc("Lucien Voss", "lucien", "ch2_lucien", 24, 12, (-1, 0)), show_if=before_night),
             dict(npc("Severin", "severin", "ch2_severin", 29, 11, (0, -1)), show_if=before_night),
             dict(npc("Marek", "marek", "ch2_marek", 10, 18, (-1, 0)), show_if=before_night),
             dict(npc("Dagny", "dagny", "ch2_dagny", 6, 18, (0, 1)), show_if=before_night),
             dict(npc("Sorrel", "sorrel", "ch2_sorrel", 30, 21, (0, -1)), show_if=before_night),
             dict(npc("Evander Loring", "evander", "ch2_evander", 29, 16, (1, 0)), show_if=before_night),
-            dict(npc("Liora Sen", "mira", "ch2_liora_yard", 16, 11, (0, 1)), show_if=["stage>=practicals", "stage<lodge_night"]),
+            dict(npc("Liora Sen", "mira", "ch2_liora_yard", 16, 11, (0, 1)), show_if=["seep_closed", *before_night]),
             _resident("Autograph Hunter", "visitor_lady", 22, 11,
                       "Are you anyone yet? No? Sign it anyway. I've a cousin who sold one of these for a horse.", (0, 1), show_if=before_night),
             _resident("Yard Steward", "city_guard", 34, 12,
@@ -316,7 +319,7 @@ def _trial_yard():
         ],
         lights=lights,
         triggers=[
-            {"id": "ch2_yard", "dialogue": "ch2_yard", "show_if": ["stage>=candidates"]},
+            {"id": "ch2_yard", "dialogue": "ch2_yard", "show_if": ["medical_done"]},
             {"id": "ch2_one_after", "dialogue": "ch2_one_after", "show_if": ["practical_one_done"]},
             {"id": "ch2_two_after", "dialogue": "ch2_two_after", "show_if": ["practical_two_done"]},
             {"id": "ch2_duel_after", "dialogue": "ch2_duel_after", "show_if": ["rin_bout_done"]},
@@ -397,13 +400,16 @@ def _lower_civara():
         + [prop("tree", 6, 23), prop("tree", 27, 23), prop("hedge", 9, 21), prop("hedge", 25, 21)]
         + lamps,
         npcs=[
-            dict(npc("Liora Sen", "mira", "ch2_seep_liora", 23, 13, (1, 0)), show_if=["stage>=candidates", "!seep_closed"]),
-            _resident("Laundress", "visitor_lady", 29, 13,
+            dict(npc("Liora Sen", "mira", "ch2_seep_liora", 23, 13, (1, 0)), show_if=["medical_done", "!seep_closed"]),
+            _resident("Laundress", "laundress", 29, 13,
                       "The steps went cold a month since. Then they went purple. I've sent three notes up to the Hall. They sent one down, asking me to confirm the colour.", (-1, 0),
                       show_if=["!seep_closed"]),
-            _resident("Laundress", "visitor_lady", 28, 13,
+            _resident("Laundress", "laundress", 28, 13,
                       "It's only cold water now. You'd not think a person could miss cold water. Bring me that shirt when it wants doing. No charge.", (0, 1),
-                      show_if=["seep_closed"]),
+                      show_if=["seep_closed", "!seep_watched"]),
+            _resident("Laundress", "laundress", 28, 13,
+                      "Three steps gone. She paid for them, mind. She didn't ask what they were for.", (0, 1),
+                      show_if=["seep_watched"]),
             _resident("Lock-keeper", "visitor_trader", 17, 19,
                       "Everything the Forum drinks comes down past me first, and everything it's finished with comes down past me after.", (0, -1)),
             _resident("Kitchen Boy", "child", 11, 19,

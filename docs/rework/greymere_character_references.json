@@ -8,7 +8,8 @@
       "display_name": "Joey",
       "classification": "A",
       "aliases": [
-        "townsfolk/farmboy"
+        "townsfolk/farmboy",
+        "joey"
       ],
       "references": [
         "game/assets/portraits/townsfolk/farmboy/neutral.png",
@@ -412,6 +413,384 @@
       ],
       "replacement_status": "in_review",
       "runtime_sheet": "game/assets/battle/cast/sealed_choir.png"
+    },
+    {
+      "id": "tamsin",
+      "display_name": "Tamsin",
+      "classification": "C",
+      "aliases": [
+        "tamsin"
+      ],
+      "references": [
+        "tools/overworld_sources/tamsin/rot_south.png",
+        "game/assets/ui/art/characters/tamsin.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/tamsin.png"
+    },
+    {
+      "id": "clerk",
+      "display_name": "Avelan Clerk",
+      "classification": "C",
+      "aliases": [
+        "clerk"
+      ],
+      "references": [
+        "tools/overworld_sources/clerk/rot_south.png",
+        "game/assets/ui/art/characters/clerk.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/clerk.png"
+    },
+    {
+      "id": "registrar",
+      "display_name": "Registry Clerk",
+      "classification": "C",
+      "aliases": [
+        "registrar"
+      ],
+      "references": [
+        "tools/overworld_sources/registrar/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/registrar.png"
+    },
+    {
+      "id": "provisioner",
+      "display_name": "Provisioner",
+      "classification": "C",
+      "aliases": [
+        "provisioner"
+      ],
+      "references": [
+        "tools/overworld_sources/provisioner/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/provisioner.png"
+    },
+    {
+      "id": "rin",
+      "display_name": "Rin",
+      "classification": "C",
+      "aliases": [
+        "rin"
+      ],
+      "references": [
+        "tools/overworld_sources/rin/rot_south.png",
+        "tools/battle_sources/rin/idle_00.png",
+        "game/assets/ui/art/characters/rin.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/rin.png"
+    },
+    {
+      "id": "garrick",
+      "display_name": "Marshal Garrick Veyne",
+      "classification": "C",
+      "aliases": [
+        "garrick"
+      ],
+      "references": [
+        "tools/overworld_sources/garrick/rot_south.png",
+        "tools/battle_sources/garrick/idle_00.png",
+        "game/assets/ui/art/characters/garrick.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/garrick.png"
+    },
+    {
+      "id": "rusk",
+      "display_name": "Provost Rusk",
+      "classification": "C",
+      "aliases": [
+        "rusk"
+      ],
+      "references": [
+        "tools/overworld_sources/rusk/rot_south.png",
+        "game/assets/ui/art/characters/rusk.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/rusk.png"
+    },
+    {
+      "id": "lucien",
+      "display_name": "Lucien Voss",
+      "classification": "C",
+      "aliases": [
+        "lucien"
+      ],
+      "references": [
+        "tools/overworld_sources/lucien/rot_south.png",
+        "game/assets/ui/art/characters/lucien.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/lucien.png"
+    },
+    {
+      "id": "severin",
+      "display_name": "Severin Vale",
+      "classification": "C",
+      "aliases": [
+        "severin"
+      ],
+      "references": [
+        "tools/overworld_sources/severin/rot_south.png",
+        "game/assets/ui/art/characters/severin.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/severin.png"
+    },
+    {
+      "id": "marek",
+      "display_name": "Marek",
+      "classification": "C",
+      "aliases": [
+        "marek"
+      ],
+      "references": [
+        "tools/overworld_sources/marek/rot_south.png",
+        "tools/battle_sources/marek/idle_00.png",
+        "game/assets/ui/art/characters/marek.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/marek.png"
+    },
+    {
+      "id": "dagny",
+      "display_name": "Dagny",
+      "classification": "C",
+      "aliases": [
+        "dagny"
+      ],
+      "references": [
+        "tools/overworld_sources/dagny/rot_south.png",
+        "game/assets/ui/art/characters/dagny.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/dagny.png"
+    },
+    {
+      "id": "sorrel",
+      "display_name": "Sorrel",
+      "classification": "C",
+      "aliases": [
+        "sorrel"
+      ],
+      "references": [
+        "tools/overworld_sources/sorrel/rot_south.png",
+        "game/assets/ui/art/characters/sorrel.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/sorrel.png"
+    },
+    {
+      "id": "evander",
+      "display_name": "Evander Loring",
+      "classification": "C",
+      "aliases": [
+        "evander"
+      ],
+      "references": [
+        "tools/overworld_sources/evander/rot_south.png",
+        "game/assets/ui/art/characters/evander.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/evander.png"
+    },
+    {
+      "id": "city_guard",
+      "display_name": "City Guard",
+      "classification": "C",
+      "aliases": [
+        "city_guard"
+      ],
+      "references": [
+        "tools/overworld_sources/city_guard/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/city_guard.png"
+    },
+    {
+      "id": "seller",
+      "display_name": "Badge Seller",
+      "classification": "C",
+      "aliases": [
+        "seller"
+      ],
+      "references": [
+        "tools/overworld_sources/seller/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/seller.png"
+    },
+    {
+      "id": "merchant",
+      "display_name": "Nervous Father",
+      "classification": "C",
+      "aliases": [
+        "merchant"
+      ],
+      "references": [
+        "tools/overworld_sources/merchant/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/merchant.png"
+    },
+    {
+      "id": "child",
+      "display_name": "Small Boy",
+      "classification": "C",
+      "aliases": [
+        "child"
+      ],
+      "references": [
+        "tools/overworld_sources/child/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/child.png"
+    },
+    {
+      "id": "visitor_lady",
+      "display_name": "Festival visitor",
+      "classification": "C",
+      "aliases": [
+        "visitor_lady"
+      ],
+      "references": [
+        "tools/overworld_sources/tamsin/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/visitor_lady.png"
+    },
+    {
+      "id": "visitor_lad",
+      "display_name": "Festival visitor",
+      "classification": "C",
+      "aliases": [
+        "visitor_lad"
+      ],
+      "references": [
+        "tools/overworld_sources/gell/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/visitor_lad.png"
+    },
+    {
+      "id": "visitor_lass",
+      "display_name": "Festival visitor",
+      "classification": "C",
+      "aliases": [
+        "visitor_lass"
+      ],
+      "references": [
+        "tools/overworld_sources/lena/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/visitor_lass.png"
+    },
+    {
+      "id": "visitor_duelist",
+      "display_name": "Off-duty Duelist",
+      "classification": "C",
+      "aliases": [
+        "visitor_duelist"
+      ],
+      "references": [
+        "tools/overworld_sources/rowan/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/visitor_duelist.png"
+    },
+    {
+      "id": "visitor_trader",
+      "display_name": "Odds Keeper",
+      "classification": "C",
+      "aliases": [
+        "visitor_trader"
+      ],
+      "references": [
+        "tools/overworld_sources/merchant/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/visitor_trader.png"
+    },
+    {
+      "id": "card_child",
+      "display_name": "Card Collector",
+      "classification": "C",
+      "aliases": [
+        "card_child"
+      ],
+      "references": [
+        "tools/overworld_sources/child/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/card_child.png"
+    },
+    {
+      "id": "laundress",
+      "display_name": "Laundress",
+      "classification": "C",
+      "aliases": [
+        "laundress"
+      ],
+      "references": [
+        "tools/overworld_sources/senna/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/laundress.png"
+    },
+    {
+      "id": "lodge_keeper",
+      "display_name": "Lodge Keeper",
+      "classification": "C",
+      "aliases": [
+        "lodge_keeper"
+      ],
+      "references": [
+        "tools/overworld_sources/silas/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/lodge_keeper.png"
+    },
+    {
+      "id": "lamplighter",
+      "display_name": "Lamplighter",
+      "classification": "C",
+      "aliases": [
+        "lamplighter"
+      ],
+      "references": [
+        "tools/overworld_sources/ferris/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/lamplighter.png"
+    },
+    {
+      "id": "orsolo_agent",
+      "display_name": "Orsolo Agent",
+      "classification": "C",
+      "aliases": [
+        "orsolo_agent"
+      ],
+      "references": [
+        "tools/overworld_sources/hale/row_down_0.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/orsolo_agent.png"
+    },
+    {
+      "id": "traveller",
+      "display_name": "Roadside Traveller",
+      "classification": "C",
+      "aliases": [
+        "traveller"
+      ],
+      "references": [
+        "tools/overworld_sources/seller/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/traveller.png"
     }
   ]
 }

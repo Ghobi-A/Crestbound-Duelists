@@ -24,7 +24,8 @@ def test_all_greymere_and_kai_classes_have_authored_sheets():
         assert "aren/" + name in MANIFEST["aliases"]
 
 def test_frames_have_explicit_facings_bounds_and_feet():
-    assert len(MANIFEST["entries"]) == 31  # 19 residents and classes, 12 people of Civara and Chapter Two
+    # 19 residents and classes, 18 people drawn for Civara and Chapter Two, 11 dressed from other figures.
+    assert len(MANIFEST["entries"]) == 48
     for entry in MANIFEST["entries"].values():
         assert (ROOT / "game" / entry["atlas"].removeprefix("res://")).is_file()
         assert entry["native_body_height"] > 0

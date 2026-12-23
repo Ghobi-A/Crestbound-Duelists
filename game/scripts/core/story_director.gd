@@ -1,6 +1,6 @@
 class_name StoryDirector
 extends RefCounted
-## Chapter One's story effects. Authored dialogue (game/data/dialogue/*.json)
+## The story's effects. Authored dialogue (game/data/dialogue/*.json)
 ## carries them on an entry ("effects") or on a choice, and map triggers
 ## play that dialogue; nothing else in the story is hardcoded. State
 ## changes apply at once; scene changes (a battle, travel, a cinematic, a
@@ -13,13 +13,15 @@ extends RefCounted
 ##   class                 stabilise Kai's class (Civara)
 ##   join / leave          [cast id, ...] roster changes
 ##   rewards               {crowns, items, equipment, unlock, flags}
+##   pay                   crowns handed over (offer it under "crowns>=N")
 ##   recover               true: the party rests
 ##   checkpoint            {location, spawn}
 ##   music                 a music cue to cross into now (AudioRouter fallbacks apply)
 ##   sfx                   a sound to play now, "category/cue" (e.g. "world/tremor")
 ##   battle                encounter id, fought from where Kai stands
 ##   travel                {location, spawn, transition}
-##   cinematic             cinematic id (game/data/cinematics/<id>.json)
+##   cinematic             cinematic id (game/data/cinematics/<id>.json); with
+##                         `travel` it plays on the way there
 ##   scene                 a scene path (the end-of-demo screen)
 ##   minigame              a minigames.json id, played where Kai stands
 
@@ -49,6 +51,8 @@ static func apply(effects: Dictionary) -> Array:
 		GameState.remove_member(str(member_id))
 	if effects.has("rewards"):
 		lines += GameState.apply_rewards(effects.rewards)
+	if effects.has("pay"):
+		GameState.crowns = maxi(0, GameState.crowns - int(effects.pay))
 	if bool(effects.get("recover", false)):
 		GameState.recover_party()
 	if effects.has("checkpoint"):
@@ -73,13 +77,24 @@ static func take_pending() -> Dictionary:
 
 static func travel(target: Dictionary) -> bool:
 	## Moves Kai to an authored spawn, as a door would.
+	var door := _door(target)
+	return not door.is_empty() and WorldCatalog.travel(door)
+
+
+static func place(target: Dictionary) -> bool:
+	## Puts Kai at an authored spawn without going there yet: a cinematic plays
+	## first, and leads into the scene he now stands in.
+	var door := _door(target)
+	return not door.is_empty() and WorldCatalog.place(door)
+
+
+static func _door(target: Dictionary) -> Dictionary:
 	var location_id := str(target.get("location", ""))
-	var destination := WorldCatalog.location(location_id)
-	if destination.is_empty():
+	if WorldCatalog.location(location_id).is_empty():
 		push_error("StoryDirector: unknown travel target " + str(target))
-		return false
-	return WorldCatalog.travel({
+		return {}
+	return {
 		"destination_location": location_id,
 		"destination_spawn": str(target.get("spawn", "entrance")),
 		"transition_type": str(target.get("transition", "fade")),
-	})
+	}

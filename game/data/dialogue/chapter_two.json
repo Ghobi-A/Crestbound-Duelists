@@ -1,0 +1,4592 @@
+{
+ "ch2_lodging": [
+  {
+   "speaker": "",
+   "lines": [
+    "Evening in the Classification Hall. Somebody goes round putting out the lamps, one department at a time."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "You're not under arrest, and you're not allowed an inn. I've checked both.",
+    "The Registry keeps a room upstairs, for people it hasn't decided about."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "How long do they usually stay?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "One of them never left. He does the filing now."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "If there's anybody in Greymere you still owe a visit, make it before you sleep. In the morning the Trial opens, and people start to move about."
+   ],
+   "portrait": "elara",
+   "choices": [
+    {
+     "label": "Go up to the room.",
+     "effects": {
+      "stage": "festival",
+      "recover": true,
+      "checkpoint": {
+       "location": "registry_room",
+       "spawn": "bed"
+      },
+      "cinematic": "chapter_two_opening",
+      "travel": {
+       "location": "registry_room",
+       "spawn": "bed",
+       "transition": "fade"
+      }
+     }
+    },
+    {
+     "label": "A little longer."
+    }
+   ]
+  }
+ ],
+ "ch2_wake": [
+  {
+   "speaker": "",
+   "lines": [
+    "Bells. Not the kind that mean a fire. The kind that mean nobody is going to get any work done today."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Down in the street somebody is selling something by shouting. One of the words sounds like Greymere."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...No. It can't be."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A note has been pushed under the door, in a very upright hand. FORECOURT, WHEN YOU'RE READY. THERE IS BREAD DOWNSTAIRS. A."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Nothing's underlined. She must be in a hurry."
+   ],
+   "portrait": "player"
+  }
+ ],
+ "civara_upstairs": [
+  {
+   "speaker": "Registry Clerk",
+   "lines": [
+    "Guests only upstairs. You're a registrant. It's a different word, and a different staircase, and it's the same staircase."
+   ]
+  }
+ ],
+ "civara_forum_shut": [
+  {
+   "speaker": "City Guard",
+   "lines": [
+    "Forum's shut while they dress it for Trial week. They've dropped two banners already, and one of them had a lamp in it.",
+    "Opens tomorrow, first bell."
+   ]
+  }
+ ],
+ "civara_forum_guard": [
+  {
+   "speaker": "City Guard",
+   "lines": [
+    "Forum's shut while they dress it for Trial week. Opens tomorrow, first bell."
+   ],
+   "show_if": [
+    "!seen_ch2_forecourt"
+   ]
+  },
+  {
+   "speaker": "City Guard",
+   "lines": [
+    "Straight on for the Grand Forum. Mind your purse, mind the paint, and if a man sells you a champion's glove, it was his."
+   ],
+   "show_if": [
+    "seen_ch2_forecourt"
+   ]
+  }
+ ],
+ "ch2_forecourt": [
+  {
+   "speaker": "",
+   "lines": [
+    "The square has grown overnight. Bunting, banners, a brass band tuning up behind the Hall. Almyra is reading a letter, and not for the first time."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "You slept. Good. I've been called to the council. Seven people, one table, and you're the second item."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What's the first?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Whether I should have brought you."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Then I'll come and tell them."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "You can't. I asked."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She says it evenly. You have never heard her say that she had to ask."
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "So he's free all morning! Don't look like that, Warden. I'll bring him back with everything still attached."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Registration closes at noon. The Accord Hall, your own name, your own hand. Sign nothing you haven't read."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "She means me."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "I mean everyone."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Come along, Greymere. You've seen a forecourt. Come and see a city."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_almyra_square": [
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Go on. Noon comes early in this city, and it doesn't knock."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She has started the letter again from the top."
+   ]
+  }
+ ],
+ "ch2_liora_square": [
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "This way! Keep your hands out of your pockets, and other people's hands out of them too."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_forum": [
+  {
+   "speaker": "",
+   "lines": [
+    "The street opens, and the city stops being walls."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Stalls, flags, a fountain the size of Gell's shop. More people than you have met in your life, and every one of them is talking."
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Go on, stare. Everybody does. I stood here for an hour on my first day, and I'd been told not to be impressed."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Two children run past with wooden swords, arguing about which of them gets to be the champion of Belgrave."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "They know all their names."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Names, ranks, boots, favourite soup. One week a year this whole city is in love with people like you."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "And the other fifty-one?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "The other fifty-one, you find out what you signed."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "That's the Accord Hall, behind the fountain. Have a look round first. It's the last morning nobody here will want anything from you."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_liora_forum": [
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "No hurry. I like watching you look at things. Nobody who lives here does."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_yard_shut": [
+  {
+   "speaker": "City Guard",
+   "lines": [
+    "Candidates only through the arch. If you want to be one, it's the big door behind the fountain."
+   ],
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "City Guard",
+   "lines": [
+    "Registered isn't passed fit. Finish at the Accord Hall, and then I'll get out of your way."
+   ],
+   "show_if": [
+    "registered"
+   ]
+  }
+ ],
+ "ch2_badges": [
+  {
+   "speaker": "",
+   "lines": [
+    "A tray of enamel badges. THE GREYMERE CANDIDATE, they say, around a young man with a huge grin, a great deal of chin, and no resemblance to you whatsoever."
+   ],
+   "show_if": [
+    "!wrong_face_seen"
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "Get your Greymere candidate! Climbed out of a collapsed ruin with nothing but his bare hands and his winning smile!"
+   ],
+   "show_if": [
+    "!wrong_face_seen"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "That's what he looks like?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!wrong_face_seen"
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "To the life. I had the likeness off the Odds Keeper, by the big board, and he had it from a personal friend."
+   ],
+   "show_if": [
+    "!wrong_face_seen"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He is looking straight at you as he says it."
+   ],
+   "show_if": [
+    "!wrong_face_seen"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...He's got a nice face."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!wrong_face_seen"
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "Two hundred sold since first bell. It's the chin."
+   ],
+   "effects": {
+    "flags": [
+     "wrong_face_seen"
+    ]
+   },
+   "show_if": [
+    "!wrong_face_seen"
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "Ask the Odds Keeper if you don't believe me. A personal friend, he said."
+   ],
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "Well? You've a face like a man with a complaint. Is it him, or isn't it?"
+   ],
+   "choices": [
+    {
+     "label": "It isn't. This is.",
+     "next": "ch2_badges_true"
+    },
+    {
+     "label": "It's him. Don't change a thing.",
+     "next": "ch2_badges_keep"
+    }
+   ],
+   "show_if": [
+    "wrong_face_traced",
+    "!wrong_face_settled"
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "The new ones aren't selling. No offence. People liked the other lad."
+   ],
+   "show_if": [
+    "badge_corrected"
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "Three hundred and twelve! He's never been more popular. You ought to meet him."
+   ],
+   "show_if": [
+    "badge_kept"
+   ]
+  }
+ ],
+ "ch2_badges_true": [
+  {
+   "speaker": "",
+   "lines": [
+    "He looks at you. He looks at the tray. He looks at you again, for quite a long time."
+   ]
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "...Could you do anything with your chin?"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "No."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "Fair enough. New plate by the morning. Here, for your trouble. I'll say you're growing into it."
+   ],
+   "effects": {
+    "flags": [
+     "badge_corrected",
+     "wrong_face_settled"
+    ]
+   }
+  }
+ ],
+ "ch2_badges_keep": [
+  {
+   "speaker": "Badge Seller",
+   "lines": [
+    "I knew it! You can always tell. Here, for your trouble. And have one on the house."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He pins the badge on you. For the rest of the day people smile at it, and none of them look up."
+   ],
+   "effects": {
+    "flags": [
+     "badge_kept",
+     "wrong_face_settled"
+    ]
+   }
+  }
+ ],
+ "ch2_cards": [
+  {
+   "speaker": "Card Collector",
+   "lines": [
+    "Are you a Duelist? What's your number?"
+   ],
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I haven't got a number."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Card Collector",
+   "lines": [
+    "Everyone's got a number. It's on the card. Marshal Garrick's a ninety-one. He was a ninety-four, but he got old."
+   ],
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What would I be?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The child looks at your boots, your hands and your face, in that order."
+   ],
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Card Collector",
+   "lines": [
+    "...Eleven. But it's a good eleven."
+   ],
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Card Collector",
+   "lines": [
+    "They've done your card! It's only a small one. You're a nineteen."
+   ],
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Card Collector",
+   "lines": [
+    "I told everybody I said nineteen."
+   ],
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Card Collector",
+   "lines": [
+    "I saw you lose! It was the BEST one.",
+    "You're a twenty-six now. I'm not swapping you."
+   ],
+   "show_if": [
+    "stage>=lodge_night"
+   ]
+  }
+ ],
+ "ch2_odds": [
+  {
+   "speaker": "",
+   "lines": [
+    "The board is taller than the man who keeps it. LUCIEN VOSS, EVENS. CORALIE FENN, FIVE TO TWO. RIN, NO SURNAME GIVEN, FOUR TO ONE."
+   ],
+   "show_if": [
+    "!odds_seen"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "That last one's odd. The Belgrave table won't take a bet on him, for or against. They won't say why, either."
+   ],
+   "show_if": [
+    "!odds_seen"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You find your own line by looking down. And then further down."
+   ],
+   "show_if": [
+    "!odds_seen"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "The Greymere lad? Two hundred to one. I'd have put him lower, but I ran out of board."
+   ],
+   "effects": {
+    "flags": [
+     "odds_seen"
+    ]
+   },
+   "show_if": [
+    "!odds_seen"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Who gave you his face? The Greymere candidate."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "A personal friend. Sold me the likeness last night, for threepence. Said they'd known each other since they were so high."
+   ],
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What did he look like? The friend."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The Odds Keeper opens his mouth. He looks across the square at the tray of badges. He closes it again."
+   ],
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "...Now you mention it."
+   ],
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You know exactly one person who would describe himself as you, for threepence."
+   ],
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He'll have sold it to a carter, back home, and the carter sold it on. That's a comfortable explanation. You hold on to it."
+   ],
+   "effects": {
+    "flags": [
+     "wrong_face_traced"
+    ]
+   },
+   "show_if": [
+    "wrong_face_seen",
+    "!wrong_face_traced"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "Care to risk something? Trial book's open until the certificates are signed."
+   ],
+   "choices": [
+    {
+     "label": "Ten crowns on Greymere.",
+     "next": "ch2_odds_bet",
+     "effects": {
+      "pay": 10,
+      "flags": [
+       "bet_on_self"
+      ]
+     },
+     "show_if": [
+      "crowns>=10"
+     ]
+    },
+    {
+     "label": "Just looking."
+    }
+   ],
+   "show_if": [
+    "!bet_on_self",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "Your slip's safe. So's my money, I expect."
+   ],
+   "show_if": [
+    "bet_on_self",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "Book's shut for the night. Come back when somebody's been rained on."
+   ],
+   "show_if": [
+    "!bet_on_self",
+    "stage>=lodge_night"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "Your Greymere's come in to sixty. Sixty! Somebody saw him stand up to the Marshal, and somebody else told everybody.",
+    "I'd like that slip back. Fifty crowns, now, and no hard feelings."
+   ],
+   "choices": [
+    {
+     "label": "Fifty, then.",
+     "next": "ch2_odds_sold",
+     "effects": {
+      "flags": [
+       "bet_settled",
+       "bet_sold"
+      ],
+      "rewards": {
+       "crowns": 50
+      }
+     }
+    },
+    {
+     "label": "I'll keep it.",
+     "next": "ch2_odds_kept",
+     "effects": {
+      "flags": [
+       "bet_settled",
+       "bet_kept"
+      ]
+     }
+    }
+   ],
+   "show_if": [
+    "bet_on_self",
+    "!bet_settled",
+    "stage>=lodge_night"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "Pleasure doing business. I can sleep now."
+   ],
+   "show_if": [
+    "bet_sold"
+   ]
+  },
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "Two thousand crowns, if he's certified. I've started being nice to people from Greymere."
+   ],
+   "show_if": [
+    "bet_kept"
+   ]
+  }
+ ],
+ "ch2_odds_bet": [
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "On HIM? Well, it's your money. What name shall I put?"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Put Greymere."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He writes it down. He doesn't look up."
+   ]
+  }
+ ],
+ "ch2_odds_sold": [
+  {
+   "speaker": "",
+   "lines": [
+    "He counts fifty crowns into your hand, quickly, like a man taking a stone out of his boot."
+   ]
+  }
+ ],
+ "ch2_odds_kept": [
+  {
+   "speaker": "Odds Keeper",
+   "lines": [
+    "I was afraid you'd say that."
+   ]
+  }
+ ],
+ "ch2_sponsor": [
+  {
+   "speaker": "",
+   "lines": [
+    "A man in very good shoes has been walking beside you for some time."
+   ],
+   "show_if": [
+    "!sponsor_met"
+   ]
+  },
+  {
+   "speaker": "Orsolo Agent",
+   "lines": [
+    "Nobody else in this square knows who you are. I do. That's the service."
+   ],
+   "show_if": [
+    "!sponsor_met"
+   ]
+  },
+  {
+   "speaker": "Orsolo Agent",
+   "lines": [
+    "The House of Orsolo likes to be early. A jacket, for a promising candidate. A gift! Wear it where people can see. One signature, for the stockroom."
+   ],
+   "effects": {
+    "flags": [
+     "sponsor_met"
+    ]
+   },
+   "choices": [
+    {
+     "label": "Read the page first.",
+     "next": "ch2_sponsor_read"
+    },
+    {
+     "label": "Sign for it.",
+     "next": "ch2_sponsor_signed"
+    },
+    {
+     "label": "No, thank you.",
+     "next": "ch2_sponsor_refused"
+    }
+   ],
+   "show_if": [
+    "!sponsor_met"
+   ]
+  },
+  {
+   "speaker": "Orsolo Agent",
+   "lines": [
+    "The offer's open. It stays open until it isn't."
+   ],
+   "choices": [
+    {
+     "label": "Show me the page.",
+     "next": "ch2_sponsor_read"
+    },
+    {
+     "label": "Still no."
+    }
+   ],
+   "show_if": [
+    "sponsor_met",
+    "!sponsor_signed"
+   ]
+  },
+  {
+   "speaker": "Orsolo Agent",
+   "lines": [
+    "It suits you. Stand a little more to the left?"
+   ],
+   "show_if": [
+    "sponsor_signed"
+   ]
+  }
+ ],
+ "ch2_sponsor_read": [
+  {
+   "speaker": "",
+   "lines": [
+    "Four pages, for a jacket. Most of it is about stitching. Clause nineteen isn't."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "THE BEARER SHALL, IN THE EVENT OF CERTIFICATION, MAKE HIMSELF AVAILABLE."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Available for what?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Orsolo Agent",
+   "lines": [
+    "It doesn't say! That's the beauty of it."
+   ],
+   "effects": {
+    "flags": [
+     "sponsor_read"
+    ]
+   },
+   "choices": [
+    {
+     "label": "Sign it.",
+     "next": "ch2_sponsor_signed"
+    },
+    {
+     "label": "No, thank you.",
+     "next": "ch2_sponsor_refused"
+    }
+   ]
+  }
+ ],
+ "ch2_sponsor_signed": [
+  {
+   "speaker": "",
+   "lines": [
+    "You sign. The jacket fits perfectly. You never told him your size."
+   ]
+  },
+  {
+   "speaker": "Orsolo Agent",
+   "lines": [
+    "There. Everybody will be asking where you got it."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The Orsolo Jacket is yours. It's under Armour, in the menu."
+   ],
+   "effects": {
+    "flags": [
+     "sponsor_signed"
+    ],
+    "rewards": {
+     "equipment": [
+      "orsolo_jacket"
+     ]
+    }
+   }
+  }
+ ],
+ "ch2_sponsor_refused": [
+  {
+   "speaker": "Orsolo Agent",
+   "lines": [
+    "Of course! No harm in asking."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He writes something down. It takes him longer than NO ought to."
+   ],
+   "effects": {
+    "flags": [
+     "sponsor_refused"
+    ]
+   }
+  }
+ ],
+ "ch2_answering": [
+  {
+   "speaker": "",
+   "lines": [
+    "It's quiet in here, the way a chapel is quiet. Two glass cases stand by the wall, lined with grey felt. There are stones on the felt."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A girl of about your age is standing in front of them with her hands open. She's muddy to the knee."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Nothing happens. It goes on happening for quite a long time."
+   ]
+  },
+  {
+   "speaker": "Hall Attendant",
+   "lines": [
+    "Thank you. Next, please."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She says thank you, too. She puts her bag on the wrong shoulder, and has to change it over."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What was she waiting for?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "To be answered. Those belonged to people who've died, or who gave them up. If one of them likes you, it lets you know."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "And if it doesn't?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "There's soup."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Four thousand came this year. Four hundred will get an answer. You jumped the queue by falling down a hole."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I was looking for someone."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "I know. I've read your file twice. It's the only line you corrected."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Clerk first, then the Provost, then me. I'm the reward."
+   ],
+   "portrait": "mira",
+   "effects": {
+    "stage": "registration"
+   }
+  }
+ ],
+ "ch2_applicant": [
+  {
+   "speaker": "Applicant",
+   "lines": [
+    "It's all right. My brother said it'd be like this. You feel silly, and then you feel hungry."
+   ]
+  },
+  {
+   "speaker": "Applicant",
+   "lines": [
+    "Yours answered, didn't it? What's it like? Being asked."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "It didn't ask."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Applicant",
+   "lines": [
+    "...Oh. Then that's two of us."
+   ]
+  }
+ ],
+ "ch2_trays": [
+  {
+   "speaker": "",
+   "lines": [
+    "Five stones on grey felt, each with a card. The card gives a year, and the word RETURNED. It doesn't say by whom."
+   ],
+   "show_if": [
+    "!trays_touched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You put your palm flat on the glass. Every stone in the tray turns over, once, like something in its sleep."
+   ],
+   "show_if": [
+    "!trays_touched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You take your hand away. Nobody saw."
+   ],
+   "effects": {
+    "flags": [
+     "trays_touched"
+    ]
+   },
+   "show_if": [
+    "!trays_touched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The stones lie where they lay. You keep your hands in your pockets."
+   ],
+   "show_if": [
+    "trays_touched"
+   ]
+  }
+ ],
+ "ch2_register": [
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "Greymere! You've stopped being a memo. You're a file now. With a ribbon."
+   ],
+   "portrait": "clerk",
+   "show_if": [
+    "!registered"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "Name?"
+   ],
+   "portrait": "clerk",
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "You know my name."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "I do. The book doesn't."
+   ],
+   "portrait": "clerk",
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The register is as wide as the desk. The last line says JORUND ASHGROVE, OF THE ASHGROVE ASHGROVES. Whoever wrote it pressed so hard that the nib split."
+   ],
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You write yours underneath. It looks short."
+   ],
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "Candidate three hundred and ninety-seven. That's you, until somebody gives you a better number."
+   ],
+   "portrait": "clerk",
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "The Provost's desk is on the right. She has your petition. Stand up straight, and don't offer her a joke."
+   ],
+   "portrait": "clerk",
+   "effects": {
+    "flags": [
+     "registered"
+    ]
+   },
+   "show_if": [
+    "!registered"
+   ]
+  },
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "The desk on the right. She doesn't bite. She files."
+   ],
+   "portrait": "clerk",
+   "show_if": [
+    "registered",
+    "!rusk_heard"
+   ]
+  },
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "Miss Sen's borrowed the table on the left. I wasn't asked. I was told, charmingly."
+   ],
+   "portrait": "clerk",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Clerk",
+   "lines": [
+    "Three hundred and ninety-seven! Still with us. I keep a second list. You don't want to see the second list."
+   ],
+   "portrait": "clerk",
+   "show_if": [
+    "medical_done"
+   ]
+  }
+ ],
+ "ch2_rusk": [
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "The register first. I don't speak to people who aren't in it. I'm told it's restful."
+   ],
+   "portrait": "rusk",
+   "show_if": [
+    "!registered"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She doesn't look up. There are two trays on the desk. One says IN. The other says HELD, and it's taller."
+   ],
+   "staging": "scene",
+   "show_if": [
+    "registered",
+    "!rusk_heard"
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Three hundred and ninety-seven. Sit, if you like. Most people prefer to stand."
+   ],
+   "portrait": "rusk",
+   "show_if": [
+    "registered",
+    "!rusk_heard"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "You've got my petition."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "registered",
+    "!rusk_heard"
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "I have. It's held."
+   ],
+   "portrait": "rusk",
+   "show_if": [
+    "registered",
+    "!rusk_heard"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Refused."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "registered",
+    "!rusk_heard"
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Held. I don't refuse things I can't give a reason for."
+   ],
+   "portrait": "rusk",
+   "choices": [
+    {
+     "label": "How long is held?",
+     "next": "ch2_rusk_held"
+    },
+    {
+     "label": "What would change your mind?",
+     "next": "ch2_rusk_lantern"
+    }
+   ],
+   "show_if": [
+    "registered",
+    "!rusk_heard"
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "You have a medical to attend. I have a tray."
+   ],
+   "portrait": "rusk",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "You signed all of it. Everyone does. I'd have liked one person this year to surprise me."
+   ],
+   "portrait": "rusk",
+   "show_if": [
+    "waiver_signed"
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "You struck out a line. In ink, and initialled. Somebody has been teaching you things."
+   ],
+   "portrait": "rusk",
+   "show_if": [
+    "waiver_struck"
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "You declined to sign. There's a stamp for that. I had to look for it. It was dusty."
+   ],
+   "portrait": "rusk",
+   "show_if": [
+    "waiver_refused"
+   ]
+  }
+ ],
+ "ch2_rusk_held": [
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "The oldest one in that tray is eleven years old. He writes to me every midwinter. I always answer."
+   ],
+   "portrait": "rusk"
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Has anybody told you what happens if you fail?"
+   ],
+   "portrait": "rusk",
+   "choices": [
+    {
+     "label": "I go home.",
+     "next": "ch2_rusk_law"
+    },
+    {
+     "label": "Not really.",
+     "next": "ch2_rusk_law"
+    }
+   ]
+  }
+ ],
+ "ch2_rusk_lantern": [
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Time. I made an exception once, on a Warden's word. There's a street in this city where you can go and ask about it."
+   ],
+   "portrait": "rusk"
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Has anybody told you what happens if you fail?"
+   ],
+   "portrait": "rusk",
+   "choices": [
+    {
+     "label": "I go home.",
+     "next": "ch2_rusk_law"
+    },
+    {
+     "label": "Not really.",
+     "next": "ch2_rusk_law"
+    }
+   ]
+  }
+ ],
+ "ch2_rusk_law": [
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "A bearer who isn't certified within the year surrenders the Crest. That's the law for everyone. It takes a morning, and most of them walk out.",
+    "They tell me it's like forgetting a language you used to dream in."
+   ],
+   "portrait": "rusk"
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Yours can't be taken out. You would die on the table. So you would stay with us. A quiet house. There's a garden. For good."
+   ],
+   "portrait": "rusk"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She says it the way you'd tell a man his bootlace was undone."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Nobody said."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "I expect you were told both halves. People don't like to add them up in front of you."
+   ],
+   "portrait": "rusk"
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Warden Almyra is fond of you. I'm not. I thought you should hear it from somebody who isn't."
+   ],
+   "portrait": "rusk"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...Thank you."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She looks up then, for the first time."
+   ]
+  },
+  {
+   "speaker": "Provost Rusk",
+   "lines": [
+    "Don't thank me. Pass."
+   ],
+   "portrait": "rusk",
+   "effects": {
+    "flags": [
+     "rusk_heard"
+    ]
+   }
+  }
+ ],
+ "ch2_medical": [
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Clerk, Provost, then me. I'm the reward, remember?"
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "!rusk_heard"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You put your hand on the glass, earlier. Don't worry. I was the only one looking."
+   ],
+   "portrait": "mira",
+   "staging": "scene",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done",
+    "trays_touched"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Sleeve up, hand here, don't talk for a moment. I'm not a physician. I'm better than that. I'm interested."
+   ],
+   "portrait": "mira",
+   "staging": "scene",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She lays a glass disc over your Crest. It's cold, and then it isn't. Colours go round the edge of it like a cat looking for somewhere to sit."
+   ],
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "People have one good pattern. Sometimes a second, if there was a difficult grandmother. I've never met a third."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "How many have I got?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Hold still.",
+    "...All of them. One steady, and five waiting their turn. There isn't a box for it. I'm going to have to draw a box."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Is that bad?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "It's unprecedented. That's the word we use before something goes wrong."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Now the dull part. A waiver, so that I can do my job if you fall over. Everybody signs it."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Two pages. Near the bottom of the second: CONSENTS TO SUCH EXAMINATION AS MAY BE NECESSARY, INCLUDING WHILE UNCONSCIOUS OR OTHERWISE UNABLE TO OBJECT."
+   ],
+   "choices": [
+    {
+     "label": "Sign it.",
+     "next": "ch2_waiver_signed"
+    },
+    {
+     "label": "Strike out that line, then sign.",
+     "next": "ch2_waiver_struck"
+    },
+    {
+     "label": "Hand it back.",
+     "next": "ch2_waiver_refused"
+    }
+   ],
+   "show_if": [
+    "rusk_heard",
+    "!medical_done"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "East arch. Shoo. I've got a box to draw."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "medical_done"
+   ]
+  }
+ ],
+ "ch2_waiver_signed": [
+  {
+   "speaker": "",
+   "lines": [
+    "You write your name. It takes no time at all."
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You read it. People don't, you know. They look at me, and sign."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Should I not have?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "...Ask me something easier."
+   ],
+   "portrait": "mira",
+   "effects": {
+    "flags": [
+     "waiver_signed",
+     "medical_done",
+     "seep_heard"
+    ]
+   }
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You're fit, you're filed, and the Marshal doesn't like to wait. Out of the door and through the east arch."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "If you've an hour later, I'll be down the Forum's south steps, in Lower Civara. There's a drain doing something fascinating."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_waiver_struck": [
+  {
+   "speaker": "",
+   "lines": [
+    "You draw a line through it, and put your name beside the line, the way you've seen Almyra do it."
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You've crossed out the useful bit."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "If I'm awake, you can ask."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She looks at the page a little longer than it takes to read."
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "...Yes. I suppose I can."
+   ],
+   "portrait": "mira",
+   "effects": {
+    "flags": [
+     "waiver_struck",
+     "medical_done",
+     "seep_heard"
+    ]
+   }
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You're fit, you're filed, and the Marshal doesn't like to wait. Out of the door and through the east arch."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "If you've an hour later, I'll be down the Forum's south steps, in Lower Civara. There's a drain doing something fascinating."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_waiver_refused": [
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Nobody hands it back."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Is it allowed?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "It must be. There's a box for it. I've never seen anybody in the box."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She ticks it, very neatly, and looks at the tick."
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Provost Rusk is going to approve of you. She'll hate that."
+   ],
+   "portrait": "mira",
+   "effects": {
+    "flags": [
+     "waiver_refused",
+     "medical_done",
+     "seep_heard"
+    ]
+   }
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You're fit, you're filed, and the Marshal doesn't like to wait. Out of the door and through the east arch."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "If you've an hour later, I'll be down the Forum's south steps, in Lower Civara. There's a drain doing something fascinating."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_yard": [
+  {
+   "speaker": "",
+   "lines": [
+    "Four hundred people are standing about in a yard, pretending not to look at one another."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A grey-haired man with his sword still in its scabbard walks along the front of them. He isn't loud. It goes quiet anyway."
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Veyne. Marshal, if you're in trouble. I run the practicals."
+   ],
+   "portrait": "garrick"
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Some of you have sponsors. Some of you have fathers. I have a bell. When it rings, stop."
+   ],
+   "portrait": "garrick"
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "I don't mark winning. I mark what's left when you've finished."
+   ],
+   "portrait": "garrick"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Near the back, one person applauds. Politely, as if at the theatre."
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Come to me when you're ready. If you're not ready, say so. It'll be the only clever thing I hear all day."
+   ],
+   "portrait": "garrick",
+   "effects": {
+    "stage": "candidates"
+   }
+  }
+ ],
+ "ch2_road_shut": [
+  {
+   "speaker": "Yard Steward",
+   "lines": [
+    "Not until first bell. There's a gate at the end of that road, and nobody on the other side of it to open up."
+   ]
+  }
+ ],
+ "ch2_dummy": [
+  {
+   "speaker": "",
+   "lines": [
+    "The dummy has been hit four hundred times today. It looks calmer than anybody else in the yard."
+   ]
+  }
+ ],
+ "ch2_garrick": [
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "You're the one the Warden brought. What are you here for?"
+   ],
+   "portrait": "garrick",
+   "staging": "scene",
+   "show_if": [
+    "!garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "A licence."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "What for?"
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "!garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "So I can leave."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Hm. Ever seen a bout? A real one."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "!garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "No."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Crown Arena. The gate behind me, up the steps. Go and watch one. Then come back and tell me again what you're here for."
+   ],
+   "portrait": "garrick",
+   "effects": {
+    "flags": [
+     "garrick_met"
+    ]
+   },
+   "show_if": [
+    "!garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "The stands. Up the steps. I'm not going anywhere. I've got four hundred of you."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "garrick_met",
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Well? What are you here for?"
+   ],
+   "portrait": "garrick",
+   "staging": "scene",
+   "show_if": [
+    "arena_watched",
+    "!garrick_answered"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You open your mouth. The answer you came with isn't there any more."
+   ],
+   "show_if": [
+    "arena_watched",
+    "!garrick_answered"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...Can I tell you later?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "arena_watched",
+    "!garrick_answered"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "That's the best answer I've had today."
+   ],
+   "portrait": "garrick",
+   "effects": {
+    "flags": [
+     "garrick_met",
+     "garrick_answered"
+    ]
+   },
+   "show_if": [
+    "arena_watched",
+    "!garrick_answered"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Practical One. Fundamentals. I hit you for six rounds, and you stay up. If I tell you what's coming, believe me."
+   ],
+   "portrait": "garrick",
+   "choices": [
+    {
+     "label": "Ready.",
+     "effects": {
+      "battle": "trial_practical_garrick"
+     }
+    },
+    {
+     "label": "Not yet."
+    }
+   ],
+   "show_if": [
+    "arena_watched",
+    "!practical_one_done"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Practical Two. You, the big lad. What do you weigh?"
+   ],
+   "portrait": "garrick",
+   "staging": "scene",
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "Enough."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "You've broken your leg. Lie down."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "Which one?"
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Surprise me."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Marek lies down, carefully, like a man lowering a gate."
+   ],
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "He's a carter. This is a road. Those came out of the hedge: caught, sealed, and in a bad mood."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Relief's five minutes off. When the bell goes, I want to be talking to both of you."
+   ],
+   "portrait": "garrick",
+   "effects": {
+    "flags": [
+     "road_briefed"
+    ]
+   },
+   "choices": [
+    {
+     "label": "Ready.",
+     "effects": {
+      "battle": "trial_practical_road"
+     }
+    },
+    {
+     "label": "Not yet."
+    }
+   ],
+   "show_if": [
+    "practical_one_done",
+    "!practical_two_done",
+    "!road_briefed"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "He's still on the ground. He says he's comfortable."
+   ],
+   "portrait": "garrick",
+   "choices": [
+    {
+     "label": "Ready.",
+     "effects": {
+      "battle": "trial_practical_road"
+     }
+    },
+    {
+     "label": "Not yet."
+    }
+   ],
+   "show_if": [
+    "road_briefed",
+    "!practical_two_done"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "The ring's yours. He's the one leaning on things."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "practical_two_done",
+    "!rin_bout_done"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Lodge is open. Eat something. I'm not carrying any of you tomorrow."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "rin_bout_done"
+   ]
+  }
+ ],
+ "ch2_arena": [
+  {
+   "speaker": "",
+   "lines": [
+    "Stone steps, then daylight, then noise. The bowl falls away under you, white and enormous, and at the bottom of it two people are trying very hard to hit each other."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ],
+   "staging": "scene",
+   "picture": "view_arena",
+   "place": "Crown Arena"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "They aren't angry. It takes you a moment to see why that's strange."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "She's dropping her shoulder. He'll have her in three."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "There's someone on the step below you, eating an apple. Your age, ash-blond, good coat. He hasn't turned round."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "She's doing it on purpose."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Nobody does that on purpose."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "One. Two. On three the man goes for the shoulder, and it isn't there. The whole bowl comes to its feet."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Now he turns round."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "...Huh."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "See you down there, then."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He goes. You ought to go as well. You find that you're still standing, and that your hand has closed on the rail the way it closes on a weapon."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Everything you've done since the hill has been so that somebody would let you leave."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You would rather be down there."
+   ],
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...Oh."
+   ],
+   "portrait": "player",
+   "effects": {
+    "flags": [
+     "arena_watched"
+    ],
+    "stage": "practicals"
+   },
+   "show_if": [
+    "!arena_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The bout is over. Men with rakes are putting the sand straight, as if nothing had happened to it."
+   ],
+   "staging": "scene",
+   "picture": "view_arena",
+   "place": "Crown Arena",
+   "show_if": [
+    "arena_watched"
+   ]
+  }
+ ],
+ "ch2_one_after": [
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "I told you it was coming, and you got behind your guard. Half this yard thinks I'm making conversation."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "trial_practical_garrick_control_good"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "You believed me once. Make a habit of it. I'm too old to lie about where I'm going to hit you."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "trial_practical_garrick_control_fair"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "I told you it was coming. In words. The next time somebody does you that kindness, take it."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "trial_practical_garrick_control_poor"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "And you hid. It's a good guard. It isn't a house."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "trial_practical_garrick_method_poor"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Who taught you to stand like that?"
+   ],
+   "portrait": "garrick"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Danfor. He's the guard at home. There's only the one."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "That's the old gate-watch stance. They stopped teaching it before you were born. Write and tell him I noticed."
+   ],
+   "portrait": "garrick"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Danfor will read that letter once, fold it up, and say it's nothing. He'll have it for the rest of his life."
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Get your breath. Then the second one."
+   ],
+   "portrait": "garrick"
+  }
+ ],
+ "ch2_two_after": [
+  {
+   "speaker": "Marek",
+   "lines": [
+    "Nobody's ever stood in front of me before. It's generally me that's stood in front of."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "trial_practical_road_people_good"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "I'm all right. Mostly. Was it meant to be this leg?"
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "trial_practical_road_people_fair"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Marek is lying on his back with his hands folded on his chest."
+   ],
+   "show_if": [
+    "trial_practical_road_people_poor"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "I'm dead. It's not so bad. You can hear the band from here."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "trial_practical_road_people_poor"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "What were you sent for?"
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "trial_practical_road_people_poor"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Him."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "trial_practical_road_people_poor"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "And what were you looking at?"
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "trial_practical_road_people_poor"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...The big one."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "trial_practical_road_people_poor"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Everybody does that once."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "trial_practical_road_people_poor"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "You left the big one standing. I've known officers who couldn't have borne it."
+   ],
+   "portrait": "garrick",
+   "show_if": [
+    "road_commended"
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Winning a fight and finishing a job are different skills. I've buried some very good Duelists who only had the one."
+   ],
+   "portrait": "garrick"
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "One bout each, and then you can all eat. Greymere, you've got Rin. He's the one leaning on things."
+   ],
+   "portrait": "garrick",
+   "effects": {
+    "stage": "duel"
+   }
+  }
+ ],
+ "ch2_rin": [
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You watch people. Most of them up there were watching the swords."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!rin_met"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "There's a square of loose thread on the shoulder of his coat, where something has been unpicked. You look at it. He sees you look."
+   ],
+   "show_if": [
+    "!rin_met"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You don't ask."
+   ],
+   "show_if": [
+    "!rin_met"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He seems to make a note of that."
+   ],
+   "show_if": [
+    "!rin_met"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Rin. Just Rin."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!rin_met"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Kai. Just Kai."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!rin_met"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "...Good."
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "rin_met"
+    ]
+   },
+   "show_if": [
+    "!rin_met"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "The Marshal hits hard, but he tells you first. It's practically a courtship."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "rin_met",
+    "stage<duel",
+    "!practical_one_done"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "He told you it was coming, and you believed him. You'd be amazed how rare that is."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "rin_met",
+    "stage<duel",
+    "trial_practical_garrick_control_good"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "He told you it was coming. In words. I was almost embarrassed for you."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "rin_met",
+    "stage<duel",
+    "trial_practical_garrick_control_poor"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "He told you twice and you believed him once. That's better than most of my family."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "rin_met",
+    "stage<duel",
+    "trial_practical_garrick_control_fair"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "I'm going to win this. I'm telling you now, so that it isn't awkward afterwards."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "stage>=duel",
+    "!rin_bout_done",
+    "!rin_dared"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What if I win?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=duel",
+    "!rin_bout_done",
+    "!rin_dared"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Then it'll be awkward."
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "rin_dared"
+    ]
+   },
+   "show_if": [
+    "stage>=duel",
+    "!rin_bout_done",
+    "!rin_dared"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Whenever you like."
+   ],
+   "portrait": "rin",
+   "choices": [
+    {
+     "label": "Now.",
+     "effects": {
+      "battle": "trial_duel_rin_warrior"
+     }
+    },
+    {
+     "label": "Give me a minute."
+    }
+   ],
+   "show_if": [
+    "class_warrior",
+    "stage>=duel",
+    "!rin_bout_done"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Whenever you like."
+   ],
+   "portrait": "rin",
+   "choices": [
+    {
+     "label": "Now.",
+     "effects": {
+      "battle": "trial_duel_rin_guardian"
+     }
+    },
+    {
+     "label": "Give me a minute."
+    }
+   ],
+   "show_if": [
+    "class_guardian",
+    "stage>=duel",
+    "!rin_bout_done"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Whenever you like."
+   ],
+   "portrait": "rin",
+   "choices": [
+    {
+     "label": "Now.",
+     "effects": {
+      "battle": "trial_duel_rin_mage"
+     }
+    },
+    {
+     "label": "Give me a minute."
+    }
+   ],
+   "show_if": [
+    "class_mage",
+    "stage>=duel",
+    "!rin_bout_done"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Whenever you like."
+   ],
+   "portrait": "rin",
+   "choices": [
+    {
+     "label": "Now.",
+     "effects": {
+      "battle": "trial_duel_rin_sorcerer"
+     }
+    },
+    {
+     "label": "Give me a minute."
+    }
+   ],
+   "show_if": [
+    "class_sorcerer",
+    "stage>=duel",
+    "!rin_bout_done"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Whenever you like."
+   ],
+   "portrait": "rin",
+   "choices": [
+    {
+     "label": "Now.",
+     "effects": {
+      "battle": "trial_duel_rin_assassin"
+     }
+    },
+    {
+     "label": "Give me a minute."
+    }
+   ],
+   "show_if": [
+    "class_assassin",
+    "stage>=duel",
+    "!rin_bout_done"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Whenever you like."
+   ],
+   "portrait": "rin",
+   "choices": [
+    {
+     "label": "Now.",
+     "effects": {
+      "battle": "trial_duel_rin_neutral"
+     }
+    },
+    {
+     "label": "Give me a minute."
+    }
+   ],
+   "show_if": [
+    "class_neutral",
+    "stage>=duel",
+    "!rin_bout_done"
+   ]
+  }
+ ],
+ "ch2_duel_after": [
+  {
+   "speaker": "",
+   "lines": [
+    "You took the first bout. The yard has gone very quiet."
+   ],
+   "show_if": [
+    "rin_bout_taken"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Best of three."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "rin_bout_taken"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The second takes him less than a minute. In the third you never see his hand at all."
+   ],
+   "show_if": [
+    "rin_bout_taken"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The sky has gone a very good gold. You have time to notice it, because you're lying down."
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You made me change hands."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "trial_duel_rin_method_good"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Is that good?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "trial_duel_rin_method_good"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "It's annoying."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "trial_duel_rin_method_good"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You kept getting up. I'd planned to be at supper by now."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "trial_duel_rin_method_poor"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Greymere gave you an opportunity. It didn't make you a Duelist."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "It's true. You feel about for the part of you that minds, and it isn't there."
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "...Why are you smiling?"
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Show me the last one again."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You can't lift your arm."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Slowly, then."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He very nearly laughs. He goes and finds something to lean on instead."
+   ]
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "That's everyone marked. The Lodge is open. The Crossing's at first bell, and anybody who's late can watch."
+   ],
+   "portrait": "garrick",
+   "effects": {
+    "stage": "lodge_night"
+   }
+  }
+ ],
+ "ch2_lucien": [
+  {
+   "speaker": "Lucien Voss",
+   "lines": [
+    "Oh, you're not finished. How wonderful."
+   ],
+   "portrait": "lucien",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Finished with what?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Lucien Voss",
+   "lines": [
+    "No, no. You. Most people here stopped at about sixteen. They've been polishing it ever since."
+   ],
+   "portrait": "lucien",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Lucien Voss",
+   "lines": [
+    "Lucien Voss. I'm a candidate, it seems. I filled in the form."
+   ],
+   "portrait": "lucien",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He's friendly, and he listens to the answers, and it's a minute before you notice that you've put somebody else between you."
+   ],
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Lucien Voss",
+   "lines": [
+    "When it goes badly, will you do something for me? Don't be sensible."
+   ],
+   "portrait": "lucien",
+   "show_if": [
+    "stage>=practicals",
+    "stage<crossing",
+    "!practical_one_done"
+   ]
+  },
+  {
+   "speaker": "Lucien Voss",
+   "lines": [
+    "He told you what he was going to do, and you stayed to see if it was true. I'd have done the same. For different reasons."
+   ],
+   "portrait": "lucien",
+   "show_if": [
+    "stage<crossing",
+    "practical_one_done",
+    "!practical_two_done"
+   ]
+  },
+  {
+   "speaker": "Lucien Voss",
+   "lines": [
+    "You had a perfectly good fight in front of you, and what you were asked to look at was a man with a pretend broken leg. I've been thinking about it all afternoon."
+   ],
+   "portrait": "lucien",
+   "show_if": [
+    "stage<crossing",
+    "practical_two_done"
+   ]
+  },
+  {
+   "speaker": "Lucien Voss",
+   "lines": [
+    "Three days of bad weather and worse roads, and nobody to ring a bell. I do hope something goes wrong."
+   ],
+   "portrait": "lucien",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  }
+ ],
+ "ch2_severin": [
+  {
+   "speaker": "Severin",
+   "lines": [
+    "Nineteen."
+   ],
+   "portrait": "severin",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Nineteen what?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Severin",
+   "lines": [
+    "Doors."
+   ],
+   "portrait": "severin",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You look where he's looking. There's a wall, a drain, and a barrel."
+   ],
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "There isn't one there."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Severin",
+   "lines": [
+    "No."
+   ],
+   "portrait": "severin",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A minute later you try to remember his face, and get as far as the coat."
+   ],
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Severin",
+   "lines": [
+    "You look at the people first. Look at the doors. People change their minds."
+   ],
+   "portrait": "severin",
+   "show_if": [
+    "stage>=practicals",
+    "stage<crossing"
+   ]
+  },
+  {
+   "speaker": "Severin",
+   "lines": [
+    "One gate in, and it closes behind us."
+   ],
+   "portrait": "severin",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "There's one out."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  },
+  {
+   "speaker": "Severin",
+   "lines": [
+    "That's a gate too."
+   ],
+   "portrait": "severin",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Lucien Voss is standing six feet away. They don't look at each other. They're being very thorough about it."
+   ],
+   "show_if": [
+    "stage>=crossing"
+   ]
+  }
+ ],
+ "ch2_marek": [
+  {
+   "speaker": "Marek",
+   "lines": [
+    "You're from the papers. I'm not from anything. Marek. I do the gates on Lock Four."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "Eleven years I've queued to be answered. This year it did. I looked round to see who was behind me."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "D-rank's four times what I'm on. Four. My sister's got a chest you can hear through a wall. So."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "See her, with the straight back? She asked what regiment I was with. I said Lock Four. She wrote it down."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!practical_two_done"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "He's marked me GOOD AT LYING DOWN. I'm having that framed."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "practical_two_done",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "It's too quiet to sleep. Where I'm from there's always a gate going. You'd be surprised what you can miss."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "stage>=lodge_night",
+    "stage<crossing"
+   ]
+  },
+  {
+   "speaker": "Marek",
+   "lines": [
+    "Three days off work. First I've ever had. I've brought a hat."
+   ],
+   "portrait": "marek",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  }
+ ],
+ "ch2_dagny": [
+  {
+   "speaker": "Dagny",
+   "lines": [
+    "Sergeant Brandt, Third Belgrave. Dagny, if we're both off duty. I'm never off duty."
+   ],
+   "portrait": "dagny",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "They let you come?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Dagny",
+   "lines": [
+    "They sent me. At home you're picked for it at ten. Fed, drilled, and marched past your mother with a band playing. I liked it. I won't tell you I didn't."
+   ],
+   "portrait": "dagny",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Rin walks past. Her hand goes up, gets as far as her collar, and turns into a very thorough scratching of the neck."
+   ],
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!dagny_salute"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Do you know him?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!dagny_salute"
+   ]
+  },
+  {
+   "speaker": "Dagny",
+   "lines": [
+    "No, sir. No. Never seen him.",
+    "...I called you sir."
+   ],
+   "portrait": "dagny",
+   "effects": {
+    "flags": [
+     "dagny_salute"
+    ]
+   },
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!dagny_salute"
+   ]
+  },
+  {
+   "speaker": "Dagny",
+   "lines": [
+    "I said I don't know him."
+   ],
+   "portrait": "dagny",
+   "show_if": [
+    "stage<lodge_night",
+    "dagny_salute"
+   ]
+  },
+  {
+   "speaker": "Dagny",
+   "lines": [
+    "Two pairs of boots, six of socks. Laugh if you like. It's socks that win wars."
+   ],
+   "portrait": "dagny",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  }
+ ],
+ "ch2_sorrel": [
+  {
+   "speaker": "Sorrel",
+   "lines": [
+    "You're the other one. Certification or custody."
+   ],
+   "portrait": "sorrel",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Who told you?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Sorrel",
+   "lines": [
+    "Nobody. You looked at the walls before you looked at us."
+   ],
+   "portrait": "sorrel",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Sorrel",
+   "lines": [
+    "I was brought up in the house they'd put you in. It's a nice house. There's a garden. You can walk round it in four minutes."
+   ],
+   "portrait": "sorrel",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Sorrel",
+   "lines": [
+    "Is it true you've got a petition?"
+   ],
+   "portrait": "sorrel",
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!sorrel_asked"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I asked for it in writing."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!sorrel_asked"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She looks at you for some time."
+   ],
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!sorrel_asked"
+   ]
+  },
+  {
+   "speaker": "Sorrel",
+   "lines": [
+    "...You can ask?"
+   ],
+   "portrait": "sorrel",
+   "effects": {
+    "flags": [
+     "sorrel_asked"
+    ]
+   },
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night",
+    "!sorrel_asked"
+   ]
+  },
+  {
+   "speaker": "Sorrel",
+   "lines": [
+    "I asked for some paper. They want to know what it's for."
+   ],
+   "portrait": "sorrel",
+   "show_if": [
+    "stage<lodge_night",
+    "sorrel_asked"
+   ]
+  },
+  {
+   "speaker": "Sorrel",
+   "lines": [
+    "I've never been further than a wall. Don't tell them I'm enjoying it."
+   ],
+   "portrait": "sorrel",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  }
+ ],
+ "ch2_evander": [
+  {
+   "speaker": "Evander Loring",
+   "lines": [
+    "Loring. Of the Lorings. You'll have heard of us."
+   ],
+   "portrait": "evander",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "No."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Evander Loring",
+   "lines": [
+    "Oh.",
+    "...That's rather nice, actually."
+   ],
+   "portrait": "evander",
+   "show_if": [
+    "stage<practicals"
+   ]
+  },
+  {
+   "speaker": "Evander Loring",
+   "lines": [
+    "My resonance reading was excellent. The record's been mislaid, so you'll have to take my word for it."
+   ],
+   "portrait": "evander",
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "All right."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Evander Loring",
+   "lines": [
+    "...People usually ask a question there."
+   ],
+   "portrait": "evander",
+   "show_if": [
+    "stage>=practicals",
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "Evander Loring",
+   "lines": [
+    "A man packed this for me. I've no idea what any of it is. One of the things is a tent, I think."
+   ],
+   "portrait": "evander",
+   "show_if": [
+    "stage>=crossing"
+   ]
+  }
+ ],
+ "ch2_liora_yard": [
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Don't mind me. I'm not here. I'm at my desk, writing you up."
+   ],
+   "portrait": "mira"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The notebook is open at a drawing of a hand. It's your hand."
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You move your left foot before you've decided anything. Did you know? No. Nobody does."
+   ],
+   "portrait": "mira"
+  }
+ ],
+ "ch2_night": [
+  {
+   "speaker": "",
+   "lines": [
+    "The Lodge smells of liniment and soup. Four hundred people are lying down, and about six of them are asleep."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "There's a letter on your pillow. It has been stamped by three departments and steamed open by one. It's Lena's hand."
+   ]
+  },
+  {
+   "speaker": "Lena's letter",
+   "lines": [
+    "Kai. The roof's back on. Danfor says to keep your elbow in. He said it to the wall, but it was meant for you."
+   ]
+  },
+  {
+   "speaker": "Lena's letter",
+   "lines": [
+    "Silas wants to know if you're dreaming. You don't have to tell him. I'd like it if you told somebody."
+   ]
+  },
+  {
+   "speaker": "Lena's letter",
+   "lines": [
+    "Joey has gone to stay with his aunt for a few weeks. He left in a hurry, and in your good coat."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "She has underlined AUNT. Twice."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Joey hasn't got an aunt."
+   ],
+   "portrait": "player"
+  }
+ ],
+ "ch2_night_rin": [
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Sit down. I've dealt you in. It's rude to leave a hand lying about."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!night_rin_talked"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What are we playing?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "I'll tell you when you've lost."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He's cheating. It takes you three hands to see how, and a fourth to do it back."
+   ],
+   "show_if": [
+    "!night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "...Oh, you're going to be a problem."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "What do you want it for? The licence."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "This morning you knew."
+   ],
+   "choices": [
+    {
+     "label": "I want to do today again, and win it.",
+     "next": "ch2_night_win"
+    },
+    {
+     "label": "I want nobody else to decide where I go.",
+     "next": "ch2_night_free"
+    },
+    {
+     "label": "I want to go home. And be able to leave again.",
+     "next": "ch2_night_home"
+    }
+   ],
+   "show_if": [
+    "!night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Still up? I'm winning. I'm playing myself."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "night_rin_talked"
+   ]
+  }
+ ],
+ "ch2_night_win": [
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Careful. That's how they get you. They find out what you'd do for nothing."
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "want_win"
+    ]
+   }
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Who's they?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Whoever's buying."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You haven't asked about the coat."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "It's your coat."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He deals again. It's a good hand, for once. It's possible that's an accident."
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Go to bed, Greymere. I've got a whole wilderness to be better than you at."
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "night_rin_talked"
+    ]
+   }
+  }
+ ],
+ "ch2_night_free": [
+  {
+   "speaker": "Rin",
+   "lines": [
+    "How strong do you think you'd have to be, for that?"
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "want_free"
+    ]
+   }
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Stronger than today."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He turns a card over, and looks at it as if it might have an opinion."
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "I've met people nobody can beat. They don't get to decide either."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You haven't asked about the coat."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "It's your coat."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He deals again. It's a good hand, for once. It's possible that's an accident."
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Go to bed, Greymere. I've got a whole wilderness to be better than you at."
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "night_rin_talked"
+    ]
+   }
+  }
+ ],
+ "ch2_night_home": [
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You liked it there."
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "want_home"
+    ]
+   }
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Yes."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You're the first person here who's told me about somewhere they liked. Everyone else is from a place that's proud of them."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You haven't asked about the coat."
+   ],
+   "portrait": "rin"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "It's your coat."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He deals again. It's a good hand, for once. It's possible that's an accident."
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Go to bed, Greymere. I've got a whole wilderness to be better than you at."
+   ],
+   "portrait": "rin",
+   "effects": {
+    "flags": [
+     "night_rin_talked"
+    ]
+   }
+  }
+ ],
+ "ch2_bed": [
+  {
+   "speaker": "",
+   "lines": [
+    "A narrow bed with a number on it. Forty-one."
+   ],
+   "choices": [
+    {
+     "label": "Lie down for a bit.",
+     "next": "ch2_rested",
+     "effects": {
+      "recover": true
+     }
+    },
+    {
+     "label": "Not now."
+    }
+   ],
+   "show_if": [
+    "stage<lodge_night"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You're tired, but not finished. Over at the table Rin is shuffling a pack of cards. He has dealt two hands."
+   ],
+   "show_if": [
+    "stage>=lodge_night",
+    "stage<crossing",
+    "!night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Number forty-one. The blanket is thin and the straw is clean. Outside, somebody is putting out the lamps."
+   ],
+   "choices": [
+    {
+     "label": "Sleep until the bell.",
+     "next": "ch2_dream"
+    },
+    {
+     "label": "Not yet."
+    }
+   ],
+   "show_if": [
+    "stage>=lodge_night",
+    "stage<crossing",
+    "night_rin_talked"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Number forty-one. Somebody has already stripped the sheets."
+   ],
+   "choices": [
+    {
+     "label": "Lie down for a bit.",
+     "next": "ch2_rested",
+     "effects": {
+      "recover": true
+     }
+    },
+    {
+     "label": "Not now."
+    }
+   ],
+   "show_if": [
+    "stage>=crossing"
+   ]
+  }
+ ],
+ "ch2_rested": [
+  {
+   "speaker": "",
+   "lines": [
+    "You lie down. Nobody asks what you're doing. After a while you feel like a person again."
+   ]
+  }
+ ],
+ "ch2_dream": [
+  {
+   "speaker": "",
+   "lines": [
+    "You dream that somebody is holding a line. There is nothing behind him but people. You can't see what's in front."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He has been standing there for a very long time. He doesn't turn round."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Then there's a bell."
+   ],
+   "effects": {
+    "stage": "crossing",
+    "recover": true,
+    "checkpoint": {
+     "location": "candidates_lodge",
+     "spawn": "entrance"
+    },
+    "travel": {
+     "location": "crossing_gate",
+     "spawn": "road",
+     "transition": "fade"
+    }
+   }
+  }
+ ],
+ "ch2_gate": [
+  {
+   "speaker": "",
+   "lines": [
+    "Cold, grey, not quite morning. The gate is older than the wall it stands in. Four hundred people are stamping their feet."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Three days. Five beacons on the road, and you light three. Be back by the third sunset."
+   ],
+   "portrait": "garrick"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He folds up the paper. That was the briefing."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "At the edge of the crowd, somebody is explaining a letter to a guard. He has a great deal to say about it. He's wearing your good coat."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "...it's an old seal. It's a very old seal. It's practically an heirloom."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Joey."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He stops. He turns round. He has combed his hair."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Before you say anything, I want you to know I had a plan."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Jorund Ashgrove."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Of the Ashgrove Ashgroves."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "That seal came off a cheese."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "It's the Duchy's seal! It was only ON a cheese."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "You haven't got a Crest."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Joey holds out his hand. It isn't quite steady. On the back of it, faint as breath on a window, something is lit."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I stood in front of those trays like a lemon for ten minutes. And right at the end, one of them answered. Only a bit."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I was going to tell you. I was going to be good at it first."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You think of several things to say. They're all Danfor's."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I sat under that hill and waited for you to come and get me, Kai. I'm not doing that again."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Behind you, somebody starts to ring the first bell."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...Keep your elbow in."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Is that a yes?"
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "It's my coat."
+   ],
+   "portrait": "player",
+   "effects": {
+    "flags": [
+     "chapter_two_opening_complete"
+    ],
+    "scene": "res://scenes/ui/end_of_demo.tscn"
+   }
+  }
+ ],
+ "ch2_gate_shut": [
+  {
+   "speaker": "",
+   "lines": [
+    "Old oak and older iron, and cold air coming under it that smells of water. It opens at first bell."
+   ],
+   "show_if": [
+    "!chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The gate is still shut. Kai's story goes on from here when the next part of Chapter Two is built."
+   ],
+   "show_if": [
+    "chapter_two_opening_complete"
+   ]
+  }
+ ],
+ "ch2_gate_garrick": [
+  {
+   "speaker": "Marshal Garrick",
+   "lines": [
+    "Back by the third sunset. If I'd had more to say, I'd have said it."
+   ],
+   "portrait": "garrick"
+  }
+ ],
+ "ch2_gate_rin": [
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You're late."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "The bell hasn't gone."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "You're late for being early."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "!chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "Your friend Jorund is wearing somebody else's coat."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Yes."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Rin looks at Joey, and at you, and at the loose thread on his own shoulder."
+   ],
+   "show_if": [
+    "chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "Rin",
+   "lines": [
+    "...None of my business."
+   ],
+   "portrait": "rin",
+   "show_if": [
+    "chapter_two_opening_complete"
+   ]
+  }
+ ],
+ "ch2_gate_joey": [
+  {
+   "speaker": "",
+   "lines": [
+    "He has his back to you. He's explaining a letter to a guard, at length. He's wearing your good coat."
+   ],
+   "show_if": [
+    "!chapter_two_opening_complete"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Jorund. We agreed. Say it with your chin up."
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "chapter_two_opening_complete",
+    "!wrong_face_settled"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "They've changed the badges. I'd only just got used to being you."
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "chapter_two_opening_complete",
+    "badge_corrected"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Have you seen the badges? I threw the chin in for nothing."
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "chapter_two_opening_complete",
+    "badge_kept"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "And you still owe me part three. You and me, a real spar. Nobody's looking. They're all looking at the gate."
+   ],
+   "portrait": "joey",
+   "choices": [
+    {
+     "label": "Spar with Joey.",
+     "effects": {
+      "battle": "joey_spar"
+     }
+    },
+    {
+     "label": "Not yet."
+    }
+   ],
+   "show_if": [
+    "chapter_two_opening_complete",
+    "joey_blade_returned",
+    "!joey_spar_won"
+   ]
+  }
+ ],
+ "ch2_seep_liora": [
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "You came! Look at it. Isn't it horrible?"
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "!seep_found"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "At the foot of the laundry steps the water has gone the colour of a bruise. It's flowing the wrong way."
+   ],
+   "show_if": [
+    "!seep_found"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "It's a seep. Resonance, coming up through a crack that nobody's been paid to mend. I can shut it in a minute, with somebody standing in front of me."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "!seep_found"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Or I could watch it first. Ten seconds. It's doing something I've never seen one do."
+   ],
+   "portrait": "mira",
+   "effects": {
+    "flags": [
+     "seep_heard",
+     "seep_found"
+    ]
+   },
+   "show_if": [
+    "!seep_found"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "So. Now, or ten seconds?"
+   ],
+   "portrait": "mira",
+   "choices": [
+    {
+     "label": "Shut it now.",
+     "effects": {
+      "battle": "lower_civara_seep"
+     }
+    },
+    {
+     "label": "Ten seconds.",
+     "effects": {
+      "battle": "lower_civara_seep_open"
+     }
+    },
+    {
+     "label": "Wait."
+    }
+   ],
+   "show_if": [
+    "!seep_closed"
+   ]
+  }
+ ],
+ "ch2_seep": [
+  {
+   "speaker": "",
+   "lines": [
+    "The water is cold enough to hurt. Underneath it, very slowly, something is breathing in."
+   ]
+  }
+ ],
+ "ch2_seep_after": [
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Shut. Nobody hurt, and nobody wet. You're very good for my average."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "!seep_watched"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "...I'd like to have known, though."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "!seep_watched"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Known what?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!seep_watched"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Exactly."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "!seep_watched"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "Eight, nine. Did you see? It turned. It turned round to look at YOU."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "seep_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The bottom three steps have gone. Something small slips under the bridge, and doesn't come up."
+   ],
+   "show_if": [
+    "seep_watched"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "People use those steps."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "seep_watched"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Liora stops writing."
+   ],
+   "show_if": [
+    "seep_watched"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "...Yes. I'll see that they're paid for."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "seep_watched"
+   ]
+  },
+  {
+   "speaker": "Liora Sen",
+   "lines": [
+    "It was ten, Kai. I did count."
+   ],
+   "portrait": "mira",
+   "show_if": [
+    "seep_watched"
+   ]
+  }
+ ]
+}
