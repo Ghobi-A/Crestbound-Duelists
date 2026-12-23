@@ -23,8 +23,14 @@ the record of what was found.
 | 12 | Done | The second wave ends in 8 rounds or fewer |
 | 14, 16, 17 | Done | |
 | 21 | Partly | Clerk, Provisioner, Registrar and Assessor have figures; festival visitors are recoloured townspeople |
-| 6, 13 | Yours | Five first-time players; the Court background |
+| 6 | Yours | Five first-time players |
+| 13 | Done | The Court's first two floors and their battlefields were redrawn |
 | 15, 18, 20, 22 | Open | |
+
+**Found and fixed, 23 December:** with Bonded Entities switched off, the mage's
+assessor in Civara had become a wall (20 losses in 7 automated runs, up to ten in a
+row). The mage, sorcerer and assassin assessors are now weaker; careful play wins 88
+to 96% of the time. If Entities come back, look at these three again.
 
 **New finding, not changed:** *two Riven Wisps on the stair* beats novice play
 four times running in about half the automated runs. Retry starts with the same

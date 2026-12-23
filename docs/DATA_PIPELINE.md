@@ -26,7 +26,7 @@ Launch Godot                  # client reads game/data/*.json
 | `combat_config.yaml` | Speed band, variance, Brace multiplier, decay | `load_combat_config()` |
 | `crests.yaml` | 6 Crests: passives, Resonance gain rules, awakening conditions/effects | `load_crests()` |
 | `entities.yaml` | 6 Bonded Entities: passives, granted moves, awakened forms | `load_entities()` |
-| `encounters.yaml` | Battle definitions: 1-3 slots per side, enemy parties, battlefield effects, objectives | `load_encounters()` |
+| `encounters.yaml` | Battle definitions: 1-3 slots per side, enemy parties, battlefield effects, objectives; optional `battle_backdrop: {image, light}` for a fight with its own battlefield (light is `day`, `dusk` or `night`) | `load_encounters()` |
 | `terrain.yaml` | Tile types: move cost, passability, DEF/RES bonuses | `load_terrain()` |
 | `battle_objectives.yaml` | Win/loss condition definitions | `load_battle_objectives()` |
 | `characters.yaml`, `locations.yaml` | Lightweight narrative references | `load_characters()`, `load_locations()` |

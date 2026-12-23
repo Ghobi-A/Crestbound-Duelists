@@ -1,8 +1,9 @@
 # Crestbound Duelists: handoff, 23 December 2026
 
 For whoever continues this work, person or AI. Repository:
-https://github.com/Ghobi-A/Crestbound-Duelists. The work below is on branch
-`claude/brave-mendel-29i0lf` and is not merged.
+https://github.com/Ghobi-A/Crestbound-Duelists. Chapter Two's opening is merged (PR 47).
+The owner's playtest notes that followed are done on branch
+`claude/brave-mendel-29i0lf`, which is not merged.
 
 ## Where it stands
 
@@ -16,6 +17,16 @@ duel with Rin, and the gate of the Crossing.
   [PRIORITISED_BACKLOG.md](quality_audit/PRIORITISED_BACKLOG.md).
 - **Cast:** every figure was checked for size and drawing style;
   [CAST_PROPORTIONS.md](quality_audit/CAST_PROPORTIONS.md).
+
+- **Combat clips:** every learned move of every playable fighter has its own, and
+  Awakened Kai has a second set. What was found and changed:
+  [AWAKENED_ANIMATION_AUDIT.md](AWAKENED_ANIMATION_AUDIT.md).
+- **Cutscenes:** built by `tools/build_crest_awakening.py` (six, one per Crest) and
+  `tools/build_story_cutscenes.py` (memory, ending, Chapter Two opening). Dmitri's
+  lines are recorded with `tools/build_cutscene_voice.py`.
+- **Music:** [MUSIC_CHAPTER_02.md](MUSIC_CHAPTER_02.md) lists every Chapter Two track
+  with its Suno prompt. None is delivered yet; stand-ins play.
+- **Bonded Entities** are switched off for everyone for now.
 
 Automated players finish Chapter One in 26 to 39 minutes and the new opening in
 15 to 28. Nobody has played either, and the audio has not been judged by ear.
@@ -33,7 +44,8 @@ Automated players finish Chapter One in 26 to 39 minutes and the new opening in
 
 1. The Crossing (Phase I): section 12 of the story file says what it needs.
 2. Five first-time players, with sound.
-3. Furniture for Greymere's homes, and the Court background.
+3. Furniture for Greymere's homes.
+4. The first 14 tracks of the Chapter Two music list.
 
 ## Rules that are easy to break
 
@@ -42,9 +54,10 @@ Automated players finish Chapter One in 26 to 39 minutes and the new opening in
   `python tools/build_greymere_world.py`, then
   `python tools/build_painted_terrain.py --fields`.
 - `game/data/*.json` is exported from `data/*.yaml`. Only
-  `game/data/dialogue/*.json` is written by hand.
-- PixelLab art goes through `tools/pixellab.py`, which stops at 1,000 generations.
-  998 are spent. The owner wants every new piece as detailed as the best already
+  `game/data/dialogue/*.json` is written by hand. The cutscenes in
+  `game/data/cinematics/` come from the two builders above.
+- PixelLab art goes through `tools/pixellab.py`, which stops at 1,700 generations.
+  1,692 are spent, so more art needs a new allowance. The owner wants every new piece as detailed as the best already
   in the game.
 - Tests may rewrite `kai_assassin.png` and `kai_warrior.png` in
   `game/assets/overworld/`, and Godot rewrites two music `.import` files. Restore

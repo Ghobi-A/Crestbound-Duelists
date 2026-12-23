@@ -306,9 +306,9 @@ def timeline(class_id: str) -> dict:
         "narration": [{"id": f"c{i}", "start": round(start, 2), "end": round(end, 2), "text": text, **({"x": ASIDE} if i == 3 else {})}
                       for i, (start, end, text) in enumerate(narration, start=1)],
         "titles": [
-            {"text": crest["name"].upper(), "x": ASIDE, "y": 74, "size": 13, "tracking": 1.6, "start": STANDS + 0.9, "end": DURATION - 0.5,
+            {"text": crest["name"].upper(), "x": ASIDE, "y": 52, "size": 13, "tracking": 1.6, "start": STANDS + 0.9, "end": DURATION - 0.5,
              "fade": 0.8, "color": glow},
-            {"text": "AWAKENED", "x": ASIDE, "y": 88, "size": 7, "tracking": 4.0, "start": STANDS + 1.5, "end": DURATION - 0.5,
+            {"text": "AWAKENED", "x": ASIDE, "y": 66, "size": 7, "tracking": 4.0, "start": STANDS + 1.5, "end": DURATION - 0.5,
              "fade": 0.8, "color": "#e6c27a"},
         ],
         "pulses": [],

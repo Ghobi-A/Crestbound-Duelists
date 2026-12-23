@@ -61,8 +61,8 @@
         "position": "front",
         "sprite_key": "assessor",
         "stat_scale": {
-          "atk": 0.8,
-          "hp": 0.8,
+          "atk": 0.68,
+          "hp": 0.7,
           "mag": 0.8
         }
       }
@@ -158,8 +158,8 @@
         "sprite_key": "assessor",
         "stat_scale": {
           "atk": 0.7,
-          "hp": 0.68,
-          "mag": 0.66
+          "hp": 0.6,
+          "mag": 0.54
         }
       }
     ],
@@ -253,8 +253,8 @@
         "sprite_key": "assessor",
         "stat_scale": {
           "atk": 0.72,
-          "hp": 0.72,
-          "mag": 0.66
+          "hp": 0.66,
+          "mag": 0.56
         }
       }
     ],

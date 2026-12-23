@@ -35,12 +35,12 @@ then use **Cover** or **Persona/Reuse style** on it for the later ones.
 | 6 | `trial_battle` | Garrick's two practicals | 2:30 | yes | `danfor_spar` |
 | 7 | `rin_duel` | Rin | 2:45 | yes | `battle` |
 | 8 | `lower_civara` | Lower Civara, and the gate of the Crossing | 2:15 | yes | `civara` |
-| 9 | `awakening_warrior` | Crimson Crest awakening scene | 0:15 | no | silence and stings |
-| 10 | `awakening_guardian` | Azure Crest awakening scene | 0:15 | no | silence and stings |
-| 11 | `awakening_assassin` | Glass Crest awakening scene | 0:15 | no | silence and stings |
-| 12 | `awakening_mage` | Ember Crest awakening scene | 0:15 | no | silence and stings |
-| 13 | `awakening_sorcerer` | Eclipse Crest awakening scene | 0:15 | no | silence and stings |
-| 14 | `awakening_neutral` | Verdant Crest awakening scene | 0:15 | no | silence and stings |
+| 9 | `awakening_warrior` | Crimson Crest awakening scene | 0:18 | no | `bond_memory` |
+| 10 | `awakening_guardian` | Azure Crest awakening scene | 0:18 | no | `bond_memory` |
+| 11 | `awakening_assassin` | Glass Crest awakening scene | 0:18 | no | `bond_memory` |
+| 12 | `awakening_mage` | Ember Crest awakening scene | 0:18 | no | `bond_memory` |
+| 13 | `awakening_sorcerer` | Eclipse Crest awakening scene | 0:18 | no | `bond_memory` |
+| 14 | `awakening_neutral` | Verdant Crest awakening scene | 0:18 | no | `bond_memory` |
 
 The seep fight in Lower Civara keeps `court_battle`: same enemies, same song, on purpose.
 
@@ -68,23 +68,28 @@ The seep fight in Lower Civara keeps `court_battle`: same enemies, same song, on
 **8. `lower_civara`**
 > Gentle working-class district theme under a rich fantasy city, evening. Accordion and muted trumpet, plucked double bass, brushed drum, dripping-water percussion, a soft viola tune. Laundry lines, kitchens, tired laughter, and one uneasy low note underneath. Warm but worn. 88 BPM, C minor, instrumental, seamless loop.
 
+Tracks 9 to 14 share one shape, so the music lands with the picture: quiet for the light
+in Kai's hand, **the burst at five seconds**, and a held, proud chord from about **eleven
+and a half seconds**, when his portrait and the Crest's name come up. If a take has the
+right sound but bursts late, trim its start.
+
 **9. `awakening_warrior`**
-> Fifteen-second fantasy transformation cue, fire and resolve. A single low drum like a heartbeat, a swelling cello, then war drums and full brass burst open with a male choir shout and a roaring rising melody. Hard stop with a long ember-like ring. 150 BPM, D minor.
+> Eighteen-second fantasy transformation cue, fire and resolve. A single low drum like a heartbeat, a swelling cello, then war drums and full brass burst open with a male choir shout and a roaring rising melody. Hard stop with a long ember-like ring. 150 BPM, D minor.
 
 **10. `awakening_guardian`**
-> Fifteen-second fantasy transformation cue, deep water and shelter. A low cathedral organ note, slow choir swell like a rising tide, one enormous drum, then broad noble horns and strings crash in as a wave and settle into a calm bright chord. 90 BPM, E flat major.
+> Eighteen-second fantasy transformation cue, deep water and shelter. A low cathedral organ note, slow choir swell like a rising tide, one enormous drum, then broad noble horns and strings crash in as a wave and settle into a calm bright chord. 90 BPM, E flat major.
 
 **11. `awakening_assassin`**
-> Fifteen-second fantasy transformation cue, glass and silence. One high glass harmonica note, a whispering string tremolo, sudden full silence for a beat, then rapid staccato violins, shattering crystal percussion and a cold female vocalise that cuts off sharply. 160 BPM, B minor.
+> Eighteen-second fantasy transformation cue, glass and silence. One high glass harmonica note, a whispering string tremolo, sudden full silence for a beat, then rapid staccato violins, shattering crystal percussion and a cold female vocalise that cuts off sharply. 160 BPM, B minor.
 
 **12. `awakening_mage`**
-> Fifteen-second fantasy transformation cue, a small flame becoming a sun. Solo celesta and flickering harp, strings climbing in quick steps, then a radiant explosion of full orchestra, cymbals and soaring soprano choir in golden light. Joyful and dangerous. 132 BPM, A major.
+> Eighteen-second fantasy transformation cue, a small flame becoming a sun. Solo celesta and flickering harp, strings climbing in quick steps, then a radiant explosion of full orchestra, cymbals and soaring soprano choir in golden light. Joyful and dangerous. 132 BPM, A major.
 
 **13. `awakening_sorcerer`**
-> Fifteen-second fantasy transformation cue, an eclipse. A reversed choir breath, a sub-bass pulse, a detuned music box, then pipe organ and dark low choir open like a void with violet synth shimmer and one tolling bell. Beautiful and wrong. 70 BPM, C sharp minor.
+> Eighteen-second fantasy transformation cue, an eclipse. A reversed choir breath, a sub-bass pulse, a detuned music box, then pipe organ and dark low choir open like a void with violet synth shimmer and one tolling bell. Beautiful and wrong. 70 BPM, C sharp minor.
 
 **14. `awakening_neutral`**
-> Fifteen-second fantasy transformation cue, everything growing at once. A wooden flute alone, a soft hand drum, then folk strings, harp and a warm mixed choir bloom upward together like spring filmed fast, ending on an open unresolved fifth. 112 BPM, G mixolydian.
+> Eighteen-second fantasy transformation cue, everything growing at once. A wooden flute alone, a soft hand drum, then folk strings, harp and a warm mixed choir bloom upward together like spring filmed fast, ending on an open unresolved fifth. 112 BPM, G mixolydian.
 
 ## B. For the rest of the chapter (24)
 
