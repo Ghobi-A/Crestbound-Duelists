@@ -6,14 +6,6 @@ extends Node
 ## stages its sprite and HUD before the sequence continues.
 signal summoned(unit: BattleUnit)
 
-const MaelstromFx := preload("res://scripts/presentation/maelstrom_fx.gd")
-const AwakenedFx := preload("res://scripts/presentation/awakened_fx.gd")
-## Awakened clips whose spell crosses the field, and what carries it there.
-const STAGING := {
-	"flame_lance": "beam", "unweave": "beam", "void_chain": "chain", "sunfall": "sun", "ember_rain": "rain",
-	"event_horizon": "well", "thornlash": "vine", "worldroot_verdict": "roots", "final_glint": "glint", "shatterstep": "glint",
-}
-
 # How each Awakened move crosses the field (DuelistSprite._animate_attack).
 const AWAKENED_STYLES := {
 	"crimson_cleave": "whirl", "bloodrush": "flurry", "headsmans_leap": "descend", "undercut_sweep": "sweep",
@@ -249,6 +241,7 @@ func _reaction_offset(actor: BattleUnit, victim: BattleUnit, distance: float, li
 
 
 func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impact_kind: String, weight: String, events: Array) -> void:
+	CrestFx.close_domains(get_tree())
 	var victims: Array[BattleUnit] = []
 	var missed := false
 	for event in events:
@@ -296,7 +289,9 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			_paced_shot = true
 		_frame_shot(point, zoom, shade, minf(contact, 0.25))
 	var key := str(move.get("vfx_key", ""))
-	var effect_delay := BattleVfx.impact_delay(key) if not victims.is_empty() else 0.0
+	# A move with a cast of its own has its impact there, not on a stock sheet.
+	var casts := attacker != null and CrestCast.covers(clip if transformed else move_id, transformed)
+	var effect_delay := BattleVfx.impact_delay(key) if not victims.is_empty() and not casts else 0.0
 	for event in events:
 		if str(event.type) == "intercept" and sprites.has(event.protector) and sprites.has(event.original_target):
 			var protector: DuelistSprite = sprites[event.protector]
@@ -311,7 +306,9 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		attacker.play("attack", motion, contact, style, move_id, weight == "gambit")
 		if transformed:
 			_awakened_beats(actor, attacker, victims, contact, area)
-		if not STAGING.has(clip) and style in ["channel", "surge", "invoke"] and GraphicsSettings.lighting():
+		if casts:
+			_cast(actor, attacker, defender, victims, clip if transformed else move_id, contact, transformed)
+		elif style in ["channel", "surge", "invoke"] and GraphicsSettings.lighting():
 			var accent := palette_accent(actor)
 			var radius := 11.0 if style == "channel" and weight != "gambit" else 18.0
 			_ground_ring(attacker.home_position, accent, contact, radius, attacker.z_index - 1)
@@ -326,23 +323,19 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		# A boss Art keeps its own spell staging under the banner.
 		if str(move.get("class_id", "")) == "enemy" and impact_kind == "magic":
 			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
-	elif STAGING.has(clip):
-		_stage_awakened(actor, attacker, defender, victims, str(STAGING[clip]), contact)
-	elif attacker != null and impact_kind == "magic":
+	elif attacker != null and impact_kind == "magic" and not casts:
 		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	var own_sfx := str(move.get("sfx", ""))
 	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
 	if effect_delay <= contact:
 		if contact > effect_delay:
 			await get_tree().create_timer(contact - effect_delay).timeout
-		_start_impact_effects(victims, key, impact_kind, weight)
+		if not casts:
+			_start_impact_effects(victims, key, impact_kind, weight)
 		if effect_delay > 0.0:
 			await get_tree().create_timer(effect_delay).timeout
 	else:
 		await get_tree().create_timer(contact).timeout
-	if str(STAGING.get(clip, "")) == "chain":
-		for victim in victims:
-			MaelstromFx.impact(stage, (sprites[victim] as DuelistSprite).effect_origin())
 
 
 func _awakened_beats(actor: BattleUnit, attacker: DuelistSprite, victims: Array[BattleUnit], contact: float, area: bool) -> void:
@@ -358,7 +351,6 @@ func _awakened_beats(actor: BattleUnit, attacker: DuelistSprite, victims: Array[
 				return
 			var struck: DuelistSprite = sprites[victims[0]]
 			struck.contact_flash(0.04)
-			SpellFx.burst(stage, struck.effect_origin() + Vector2(randf_range(-6, 6), randf_range(-9, 7)), accent.lightened(0.3))
 			AudioRouter.play_sfx("battle", "hit_physical", -7.0)
 			shake(1.0))
 	get_tree().create_timer(contact).timeout.connect(func() -> void:
@@ -367,33 +359,21 @@ func _awakened_beats(actor: BattleUnit, attacker: DuelistSprite, victims: Array[
 		for victim in victims:
 			var struck: DuelistSprite = sprites[victim]
 			_ground_ring(struck.home_position, accent.lightened(0.25), 0.34, 27.0 if not area else 21.0, struck.z_index - 1)
-			_light_floor(struck.home_position, accent, 0.3, 0.35)
-		if attacker._attack_state in ["headsmans_leap", "seawall_crash", "worldroot_verdict"]:
-			shake(4.0, Vector2(0.15, 1.0)))
+			_light_floor(struck.home_position, accent, 0.3, 0.35))
 
 
-func _stage_awakened(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistSprite, victims: Array[BattleUnit],
-		kind: String, contact: float) -> void:
-	## The part of an awakened move that crosses the field. A miss goes wide
-	## of the target instead of through it.
-	var facing := 1.0 if actor.team == "player" else -1.0
-	var accent := palette_accent(actor)
-	var hand := attacker.effect_origin() + Vector2(facing * 13.0, -4.0)
-	if kind == "roots":
-		hand = attacker.home_position + Vector2(facing * 14.0, 0)
+func _cast(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistSprite, victims: Array[BattleUnit],
+		clip: String, contact: float, transformed: bool) -> void:
+	## Hands the attack to CrestCast, with the sounds a spell makes on its way.
 	if actor.class_id in ["mage", "sorcerer"]:
-		SpellFx.gather(stage, hand, "fire" if actor.class_id == "mage" else "void", contact * 0.7, true)
-		AudioRouter.play_sfx("battle", "spell_gather", -4.0)
+		var level := 0.0 if transformed else -5.0
+		AudioRouter.play_sfx("battle", "spell_gather", level - 4.0)
 		get_tree().create_timer(contact * 0.7).timeout.connect(func() -> void:
-			AudioRouter.play_sfx("battle", "spell_release", -3.0))
-	var marks: Array[Vector2] = []
+			AudioRouter.play_sfx("battle", "spell_release", level - 3.0))
+	var marks: Array[DuelistSprite] = []
 	for victim in victims:
-		var struck: DuelistSprite = sprites[victim]
-		marks.append(struck.home_position + Vector2(0, 2) if kind == "roots" else struck.effect_origin())
-	if marks.is_empty() and defender != null:
-		marks.append(defender.effect_origin() + Vector2(facing * 12.0, -16.0 if kind != "roots" else 18.0))
-	for mark in marks:
-		AwakenedFx.stage(stage, kind, hand, mark, accent, contact)
+		marks.append(sprites[victim])
+	CrestCast.play(self, stage, actor, attacker, marks, defender, clip, contact, transformed)
 
 
 func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> String:
@@ -403,6 +383,7 @@ func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> 
 			return str(AWAKENED_STYLES[clip])
 	match str(move.get("id", "")):
 		"counterblow": return "counter"
+		"flame": return "channel"   # Maelstrom turns on the spot
 		"undercut_sweep": return "sweep"
 		"black_lightning": return "invoke"
 		"fireball": return "surge"

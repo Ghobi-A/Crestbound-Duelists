@@ -19,6 +19,7 @@ const FIELD := "trial_yard"
 const PANEL := Rect2(224, 22, 92, 130)   # clear of both fighters
 const VISIBLE := 14
 
+var side := "player"            # the reel also films the far side
 var fighter := 2
 var row := 0
 var awakened := false
@@ -64,8 +65,8 @@ func build() -> void:
 	if entry[1] != "":
 		record = {"name": "Kai", "class_id": entry[1], "crest_id": GameState.DEFAULT_CREST_BY_CLASS[entry[1]],
 			"sprite_key": "aren/" + str(entry[1]), "move_ids": _every_move(str(entry[1]))}
-	unit = BattleUnit.create(record, "player", GameData)
-	target = BattleUnit.create(GameState.cast_build("danfor"), "enemy", GameData)
+	unit = BattleUnit.create(record, side, GameData)
+	target = BattleUnit.create(GameState.cast_build("danfor"), "enemy" if side == "player" else "player", GameData)
 	_field = Node2D.new()
 	add_child(_field)
 	var framing := Node2D.new()

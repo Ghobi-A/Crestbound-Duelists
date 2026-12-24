@@ -63,6 +63,8 @@ NORMAL = {
     },
     "kai_sorcerer": {
         "attack": (ALL, 4, 15),
+        # The turn that winds the swirl up in his palm: his everyday Flame.
+        "maelstrom": ((0, 1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15), 10, 18),
         "hex": ((1, 2, 3, 4, 6, 8, 9, 10, 11), 6, 14),
         "withering_curse": ((2, 3, 4, 5, 7, 9, 10, 11, 12), 6, 14),
         "stone_whisper": (ALL, 4, 14),
@@ -112,6 +114,8 @@ NORMAL = {
     "garrick": {"garrick_weight": ((1, 2, 3, 4, 8, 9, 10, 11, 12), 5, 13)},
 }
 # The awakened kit and Art, one clip each.
+# Frames left out here mostly drew a flat disc, beam or star where the effect
+# goes: CrestCast (game/scripts/presentation/fx) throws the real one.
 AWAKENED = {
     "kai_warrior": {
         "crimson_cleave": (ALL, 3, 14),
@@ -121,7 +125,7 @@ AWAKENED = {
     },
     "kai_guardian": {
         "tidewall": (ALL, 4, 14),
-        "aegis_tide": (ALL, 5, 14),
+        "aegis_tide": ((1, 2, 3, 4, 7, 4, 7, 8, 9, 10, 11), 5, 14),
         "seawall_crash": ((1, 2, 3, 4, 5, 6, 7, 9, 10, 11), 3, 13),
         "aegis_rebuke": ((1, 2, 3, 4, 5, 6, 7, 8, 10, 11), 4, 14),
     },
@@ -133,29 +137,29 @@ AWAKENED = {
         "siphon_edge": (ALL, 5, 14),
     },
     "kai_mage": {
-        "flame_lance": ((1, 2, 3, 5, 6, 7, 8, 9, 10, 12), 3, 14),
+        "flame_lance": ((1, 2, 3, 4, 6, 7, 8, 9, 10, 12), 4, 14),
         "ember_rain": (ALL, 3, 13),
-        "sunfall": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 7, 13),
-        "fireball": ((1, 2, 3, 4, 5, 6, 8, 9, 10, 11), 6, 14),
+        "sunfall": ((1, 2, 2, 2, 2, 2, 8, 9, 10, 11), 7, 13),
+        "fireball": ((1, 2, 3, 4, 7, 7, 8, 9, 10, 11), 6, 14),
     },
     "kai_sorcerer": {
-        "void_chain": ((1, 2, 3, 5, 6, 7, 8, 9, 10, 11), 3, 14),
-        "unweave": ((1, 2, 3, 5, 6, 7, 8, 9, 10, 11), 3, 14),
-        "event_horizon": (ALL, 8, 14),
+        "void_chain": ((1, 2, 3, 4, 6, 7, 8, 9, 10, 11), 4, 14),
+        "unweave": ((1, 2, 3, 4, 7, 7, 8, 9, 10, 11), 4, 14),
+        "event_horizon": ((1, 2, 3, 3, 3, 3, 3, 9, 9, 10, 11), 7, 14),
         "black_lightning": ((1, 2, 3, 5, 6, 7, 8, 10, 11), 3, 13),
     },
     "kai_neutral": {
-        "thornlash": (ALL, 5, 15),
+        "thornlash": ((1, 2, 3, 4, 5, 8, 9, 10, 11), 5, 15),
         "regrowth": (ALL, 5, 13),
-        "worldroot_verdict": (ALL, 3, 13),
+        "worldroot_verdict": ((1, 2, 3, 5, 6, 7, 8, 9, 10, 11), 3, 13),
         # Frames 2 to 4 draw a wooden arrow; the arrow of light starts at 5.
         "wayfarers_bow": ((1, 5, 6, 7, 9, 10, 11), 5, 13),
     },
     "kai_unbonded": {
         "kai_strike": (ALL, 4, 15),
         "shoulder_check": (ALL, 3, 14),
-        "crest_flare": (ALL, 4, 14),
-        "overflow": (ALL, 4, 14),
+        "crest_flare": ((1, 2, 3, 4, 4, 8, 9, 10, 11, 12), 5, 14),
+        "overflow": ((1, 8, 9, 10, 9, 10, 9, 10, 11, 12), 6, 14),
     },
     "almyra": {
         "tidewall": (ALL, 4, 14),
@@ -168,13 +172,13 @@ AWAKENED = {
         "void_chain": ((1, 2, 3, 4, 5, 6, 10, 11), 4, 14),
         # Frames 4 to 7 drew something like a letter in the sigil.
         "unweave": ((1, 2, 3, 8, 9, 10, 11), 4, 13),
-        "event_horizon": (ALL, 6, 13),
+        "event_horizon": ((1, 2, 3, 3, 3, 3, 8, 9, 10, 11), 6, 13),
         "black_lightning": (ALL, 4, 14),
     },
     "liora": {
         "flame_lance": (ALL, 5, 14),
         "ember_rain": (ALL, 3, 14),
-        "sunfall": (ALL, 6, 14),
+        "sunfall": ((1, 2, 3, 3, 3, 3, 6, 8, 9, 10, 11), 6, 14),
     },
 }
 # A move with no clip of its own plays the one that suits it best. Awakened
@@ -184,6 +188,7 @@ ALIASES = {
     "almyra": {"lionfall_verdict": "avalanche"},
     "hale": {"procession_of_antlers": "voidfire"},
     "rin": {"rin_true_edge": "rin_last_courtesy"},
+    "kai_sorcerer": {"flame": "maelstrom"},
 }
 # Kai's unsettled Crest belongs to no class, so its kit is spelled out.
 AWAKENED_SLOTS = {

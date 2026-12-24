@@ -1,8 +1,9 @@
 # Kai animation pilot: Maelstrom
 
-> **Superseded (2026-12-23).** The Maelstrom clip was the first awakened attack. Every
-> Crest bearer now has a full Awakened sheet, so the clip and its routing are gone; only its
-> impact ring lives on, in Void Chain. See [the combat animation audit](AWAKENED_ANIMATION_AUDIT.md).
+> **Superseded (2026-12-24).** The Maelstrom clip was the first awakened attack. Every
+> Crest bearer now has a full Awakened sheet, and Maelstrom is the Sorcerer's everyday
+> Flame: the strip is `tools/battle_sources/kai_sorcerer/takes/maelstrom.webp` and the swirl is
+> drawn by `CrestCast`. See [the combat animation audit](AWAKENED_ANIMATION_AUDIT.md).
 > The rest of this page is kept as the record of the pilot.
 
 Kai Sorcerer's awakened basic attack uses the Maelstrom clip by default.

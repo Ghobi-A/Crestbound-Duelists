@@ -40,21 +40,21 @@
       "count": 10,
       "fps": 14,
       "loop": false,
-      "contact": 3
+      "contact": 4
     },
     "unweave": {
       "start": 39,
       "count": 10,
       "fps": 14,
       "loop": false,
-      "contact": 3
+      "contact": 4
     },
     "event_horizon": {
       "start": 49,
       "count": 11,
       "fps": 14,
       "loop": false,
-      "contact": 8
+      "contact": 7
     },
     "black_lightning": {
       "start": 60,

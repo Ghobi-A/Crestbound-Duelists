@@ -2,7 +2,7 @@ extends Node
 ## Films the move preview: every move of one fighter, in one form, each into
 ## its own folder. For reviewing combat animation; saves nothing else.
 ##   godot --path game --fixed-fps 60 res://scenes/tools/move_reel.tscn -- \
-##     --fighter=3 --awakened --out=/abs/dir [--only=tidewall,(awaken)] [--moves] [--every=4]
+##     --fighter=3 --awakened --out=/abs/dir [--only=tidewall,(awaken)] [--moves] [--every=4] [--enemy] [--low]
 
 func _ready() -> void:
 	var args := {}
@@ -17,6 +17,8 @@ func _ready() -> void:
 	GameState.temporary_playtest = true
 	var preview: Node = load("res://scenes/ui/move_preview.tscn").instantiate()
 	preview.fighter = int(args.get("fighter", "2"))
+	if args.has("enemy"): preview.side = "enemy"
+	if args.has("low"): GraphicsSettings._preset = "low"
 	add_child(preview)
 	preview.fighter = int(args.get("fighter", "2"))
 	preview.build()

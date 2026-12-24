@@ -668,7 +668,7 @@ func check_awakened_form() -> void:
 		await get_tree().process_frame
 		if sprite._state == "attack":
 			break
-	check(sprite._state == "attack" and sprite._attack_state == "attack" and sprite._sprite.texture == sprite._base_texture, "Normal Flame must draw Kai's base attack")
+	check(sprite._state == "attack" and sprite._attack_state == "maelstrom" and sprite._sprite.texture == sprite._base_texture, "Normal Flame must draw the Maelstrom clip of the ordinary form")
 	await get_tree().create_timer(0.65).timeout
 	hero.awaken()
 	sprite.play("awaken")
@@ -689,7 +689,7 @@ func check_awakened_form() -> void:
 	hero.awakening_rounds_left = 0
 	sprite.refresh()
 	check(not sprite.is_awakened_form() and sprite._sprite.texture == sprite._base_texture, "Expired awakening must restore the ordinary form")
-	check(sprite.attack_state_for("flame") == "attack", "Expired awakening must restore the ordinary moves")
+	check(sprite.attack_state_for("flame") == "maelstrom", "Expired awakening must restore the ordinary moves")
 	GraphicsSettings._preset = preset
 	scene.queue_free()
 	await get_tree().process_frame

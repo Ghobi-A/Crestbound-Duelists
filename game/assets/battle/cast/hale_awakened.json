@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 67,
+  "frame_count": 66,
   "anchor": [
     138.8,
     216
@@ -51,13 +51,13 @@
     },
     "event_horizon": {
       "start": 45,
-      "count": 11,
+      "count": 10,
       "fps": 13,
       "loop": false,
       "contact": 6
     },
     "black_lightning": {
-      "start": 56,
+      "start": 55,
       "count": 11,
       "fps": 14,
       "loop": false,

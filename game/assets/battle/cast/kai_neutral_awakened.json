@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 70,
+  "frame_count": 67,
   "anchor": [
     135.9,
     216
@@ -37,27 +37,27 @@
     },
     "thornlash": {
       "start": 30,
-      "count": 11,
+      "count": 9,
       "fps": 15,
       "loop": false,
       "contact": 5
     },
     "regrowth": {
-      "start": 41,
+      "start": 39,
       "count": 11,
       "fps": 13,
       "loop": false,
       "contact": 5
     },
     "worldroot_verdict": {
-      "start": 52,
-      "count": 11,
+      "start": 50,
+      "count": 10,
       "fps": 13,
       "loop": false,
       "contact": 3
     },
     "wayfarers_bow": {
-      "start": 63,
+      "start": 60,
       "count": 7,
       "fps": 13,
       "loop": false,

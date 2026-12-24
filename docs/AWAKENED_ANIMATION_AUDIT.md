@@ -60,9 +60,15 @@ Moves still without a clip borrow the one that suits them best; the list is `ALI
 * Eight new ways of moving: whirl, flurry, descend, blink, glint, bulwark, ascend and lash, plus the short counter.
   They live in `duelist_sprite.gd`; `AWAKENED_STYLES` in `battle_presentation.gd` says which clip uses which.
 * Afterimages take the Crest's colour. Flurries land their lead cuts one at a time before the damage.
-* `awakened_fx.gd` stages what crosses the field: Flame Lance and Unweave reach their target as a beam, Void
-  Chain throws a chain, Thornlash a whip, Sunfall a sun, Ember Rain falls, Event Horizon opens and closes, Worldroot
-  Verdict runs along the ground.
+* `game/scripts/presentation/fx/` draws what crosses the field. `CrestFx` holds the pieces, one shader each: waves,
+  geysers, torrents of fire or void, swirls, cuts, blasts, rings, cracks in the floor, thorned roots, sprays.
+  `CrestCast` puts them together, one method per attack, so the blow lands on the contact frame.
+* A finishing blow (Headsman's Leap, Seawall Crash, Sunfall, Event Horizon, Final Glint, Worldroot Verdict, and
+  Overflow for Kai's unsettled Crest) opens the place its Crest answers from behind the fighters, and closes it again.
+  The Low graphics preset leaves the place out and halves the sprays.
+* Everyday attacks use the same pieces at a smaller size (`EVERYDAY` in `crest_cast.gd`). The Sorcerer's Flame
+  is Maelstrom again; the awakened Void Chain throws the larger one.
+* `move_reel.tscn` films any of it: `--enemy` from the far side, `--low` at the Low preset.
 * The transformation gathers for three quarters of a second; the burst, the pillar and the shake wait for the frame where
   the light breaks.
 
