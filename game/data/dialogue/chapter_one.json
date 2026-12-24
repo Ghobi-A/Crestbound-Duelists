@@ -1549,27 +1549,27 @@
    ],
    "choices": [
     {
-     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "label": "Crimson Warrior: Pressure. Advance, break, overpower.",
      "next": "class_confirm_warrior"
     },
     {
-     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "label": "Azure Guardian: Endurance. Hold, protect, withstand.",
      "next": "class_confirm_guardian"
     },
     {
-     "label": "Ember: Projection. Channel it outward.",
+     "label": "Ember Mage: Projection. Channel it outward.",
      "next": "class_confirm_mage"
     },
     {
-     "label": "Eclipse: Manipulation. Change the rules.",
+     "label": "Eclipse Sorcerer: Manipulation. Change the rules.",
      "next": "class_confirm_sorcerer"
     },
     {
-     "label": "Glass: Precision. Speed and openings.",
+     "label": "Glass Assassin: Precision. Speed and openings.",
      "next": "class_confirm_assassin"
     },
     {
-     "label": "Verdant: Adaptation. Stay flexible.",
+     "label": "Verdant Neutral: Adaptation. Stay flexible.",
      "next": "class_confirm_neutral"
     }
    ]
@@ -2400,7 +2400,7 @@
    "portrait": "mira",
    "choices": [
     {
-     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "label": "Crimson Warrior: Pressure. Advance, break, overpower.",
      "next": "civara_chosen_warrior",
      "effects": {
       "class": "warrior",
@@ -2410,7 +2410,7 @@
      }
     },
     {
-     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "label": "Azure Guardian: Endurance. Hold, protect, withstand.",
      "next": "civara_chosen_guardian",
      "effects": {
       "class": "guardian",
@@ -2420,7 +2420,7 @@
      }
     },
     {
-     "label": "Ember: Projection. Channel it outward.",
+     "label": "Ember Mage: Projection. Channel it outward.",
      "next": "civara_chosen_mage",
      "effects": {
       "class": "mage",
@@ -2430,7 +2430,7 @@
      }
     },
     {
-     "label": "Eclipse: Manipulation. Change the rules.",
+     "label": "Eclipse Sorcerer: Manipulation. Change the rules.",
      "next": "civara_chosen_sorcerer",
      "effects": {
       "class": "sorcerer",
@@ -2440,7 +2440,7 @@
      }
     },
     {
-     "label": "Glass: Precision. Speed and openings.",
+     "label": "Glass Assassin: Precision. Speed and openings.",
      "next": "civara_chosen_assassin",
      "effects": {
       "class": "assassin",
@@ -2450,7 +2450,7 @@
      }
     },
     {
-     "label": "Verdant: Adaptation. Stay flexible.",
+     "label": "Verdant Neutral: Adaptation. Stay flexible.",
      "next": "civara_chosen_neutral",
      "effects": {
       "class": "neutral",
@@ -3268,27 +3268,27 @@
    ],
    "choices": [
     {
-     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "label": "Crimson Warrior: Pressure. Advance, break, overpower.",
      "next": "class_confirm_warrior"
     },
     {
-     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "label": "Azure Guardian: Endurance. Hold, protect, withstand.",
      "next": "class_confirm_guardian"
     },
     {
-     "label": "Ember: Projection. Channel it outward.",
+     "label": "Ember Mage: Projection. Channel it outward.",
      "next": "class_confirm_mage"
     },
     {
-     "label": "Eclipse: Manipulation. Change the rules.",
+     "label": "Eclipse Sorcerer: Manipulation. Change the rules.",
      "next": "class_confirm_sorcerer"
     },
     {
-     "label": "Glass: Precision. Speed and openings.",
+     "label": "Glass Assassin: Precision. Speed and openings.",
      "next": "class_confirm_assassin"
     },
     {
-     "label": "Verdant: Adaptation. Stay flexible.",
+     "label": "Verdant Neutral: Adaptation. Stay flexible.",
      "next": "class_confirm_neutral"
     }
    ]

@@ -56,7 +56,7 @@ fighters can be lined up with the new floor. Attach the current picture:
 
 ## 3. ChatGPT: Crest stones
 
-Shown large on the Crests page; until then a stone is drawn in code. Path
+Shown large on the Class page; until then a stone is drawn in code. Path
 `game/assets/ui/art/crests/<name>`, 1024x1536.
 
 > A single upright cut crystal, [COLOUR], floating, seen straight on. Sharp

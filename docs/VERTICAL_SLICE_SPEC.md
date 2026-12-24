@@ -388,7 +388,7 @@ action and resolves at Brace priority.
   - The initiative rail; a round preview that scales with the action
     count; confirm and cancel.
 - **Pause menu** (full screen): Party, Status, Abilities (loadout),
-  Crests, Bonded Entities, Inventory, Journal, Settings, Save, Title.
+  Class (with its Crest), Bonded Entities, Inventory, Journal, Settings, Save, Title.
 - **Results:** victory or defeat banner, rewards, unlocks, quest updates,
   and Retry or Return where the encounter allows it.
 - **Title:** New Game, Continue, Quick Battle, Settings, Credits,

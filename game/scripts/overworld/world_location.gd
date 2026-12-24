@@ -436,7 +436,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func open_menu() -> void:
-	## The field menu (PauseMenu): party, status, loadouts, Crests, Entities,
+	## The field menu (PauseMenu): party, status, loadouts, class, Entities,
 	## the bag, the journal, settings, saving and the title screen.
 	_menu_open = true
 	_remember_position()

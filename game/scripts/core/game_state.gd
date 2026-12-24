@@ -559,6 +559,18 @@ func gear_change(entry: Dictionary, piece_id: String) -> Dictionary:
 	return change
 
 
+func calling(build: Dictionary) -> String:
+	## A Duelist's Crest and class as one name: "Azure Guardian". The Crest
+	## decides the class, so the player never has to match two lists.
+	var crest_id := str(build.get("crest_id", ""))
+	var class_id := str(build.get("class_id", ""))
+	var crest := str(GameData.get_crest(crest_id).get("name", crest_id)) if crest_id != "" else ""
+	var trade := str(GameData.get_class_record(class_id).get("name", class_id.capitalize())) if class_id != "" else ""
+	if crest != "" and trade != "":
+		return "%s %s" % [crest.trim_suffix(" Crest"), trade]
+	return crest if crest != "" else (trade if trade != "" else "Unbonded")
+
+
 # What feeds a Crest's Resonance, and the stat that helps it along.
 const CREST_LIKES := {"braced": ["def", "res"], "damage_taken": ["def", "res"], "ally_protected": ["def", "res"],
 	"gambit_used": ["atk"], "gambit_hit": ["atk"], "hit_landed": ["spd", "atk"],

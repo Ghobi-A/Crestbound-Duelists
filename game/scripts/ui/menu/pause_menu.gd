@@ -15,7 +15,7 @@ signal title_requested
 const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 const FILTERS := ["Main", "Side", "Completed", "Lore"]
 const LORE_FILTER := 3
-const TABS := ["Party", "Status", "Abilities", "Equip", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
+const TABS := ["Party", "Status", "Abilities", "Equip", "Class", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
 const ENTERABLE := ["Party", "Abilities", "Equip", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
 const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 ## The playtest debug tab (GameState.debug_enabled: ?debug=1 on the web).
@@ -66,7 +66,7 @@ const DEBUG_ROWS := [
 const CONTENT := Rect2(86, 20, 226, 136)
 const ART := Rect2(120, 12, 118, 128)      # inside CONTENT; bleeds off the right edge
 const TEXT_COLUMN := 146.0                 # what a page may use beside the illustration
-const MEMBER_TABS := ["Party", "Status", "Abilities", "Equip", "Crests", "Entities"]   # pages about one Duelist
+const MEMBER_TABS := ["Party", "Status", "Abilities", "Equip", "Class", "Entities"]   # pages about one Duelist
 const ART_TABS := ["Status", "Abilities", "Equip"]
 const PARTY_CARDS := 4
 ## The Party page is one full-width spread: who, their painting, their numbers,
@@ -518,18 +518,6 @@ func _items() -> Array:
 	return list
 
 
-func _crest_name(build: Dictionary) -> String:
-	var crest_id := str(build.get("crest_id", ""))
-	return "No Crest" if crest_id == "" else str(GameData.get_crest(crest_id).get("name", crest_id))
-
-
-func _role(build: Dictionary) -> String:
-	var class_id := str(build.get("class_id", ""))
-	if class_id != "":
-		return str(GameData.get_class_record(class_id).get("name", class_id.capitalize()))
-	return "Bonded, unstable" if str(build.get("crest_id", "")) != "" else "No class yet"
-
-
 func _affinity(build: Dictionary) -> Dictionary:
 	if build.get("affinity", {}) is Dictionary and not build.get("affinity", {}).is_empty():
 		return build.affinity
@@ -695,10 +683,10 @@ func _draw_party() -> void:
 	var name_ := str(build.get("name", "")).trim_prefix("Warden ").get_slice(" ", 0).to_upper()
 	var line := func(y: float, text: String, size: int, ink: Color, face: String, spacing := 0.0) -> void:
 		UiStyle.draw_text(_page, Vector2(right - UiStyle.text_width(text, size, face, spacing), y), text, size, ink, -1, HORIZONTAL_ALIGNMENT_LEFT, face, spacing)
-	line.call(31.0, _role(build).to_upper(), 5, UiStyle.TEXT_DIM, UiStyle.DISPLAY, 1.0)
+	line.call(31.0, GameState.calling(build).to_upper(), 5, UiStyle.TEXT_DIM, UiStyle.DISPLAY, 1.0)
 	line.call(45.0, name_, 13, UiStyle.TEXT, UiStyle.DISPLAY, 0.5)
 	UiStyle.draw_fade(_page, Vector2(right, 50), -66, UiStyle.GOLD)
-	var tag := _crest_name(build)
+	var tag := "Front row" if str(build.get("position", "front")) == "front" else "Back row"
 	if str(entry.get("id", "")) == "kai":
 		tag = "Lv %d  ·  %s" % [GameState.level, tag]
 	line.call(59.0, tag, 6, UiStyle.GOLD_BRIGHT, UiStyle.INTERFACE)
@@ -748,7 +736,7 @@ func _draw_foot(build: Dictionary) -> void:
 	var y := FOOT.position.y
 	var crest := GameData.get_crest(str(build.get("crest_id", ""))) if str(build.get("crest_id", "")) != "" else {}
 	UiStyle.draw_crest(_page, Vector2(20, y + 16), 9.0, UiStyle.GOLD_BRIGHT if not crest.is_empty() else UiStyle.TEXT_DIM)
-	_text(Vector2(34, y + 10), str(crest.get("name", "No Crest")), 7, UiStyle.GOLD_BRIGHT, 80, UiStyle.INTERFACE)
+	_text(Vector2(34, y + 10), GameState.calling(build), 7, UiStyle.GOLD_BRIGHT, 80, UiStyle.INTERFACE)
 	var about := UiStyle.wrap(str(crest.get("description", "")).get_slice(".", 0) + ("." if not crest.is_empty() else ""), 80, 5)
 	for i in mini(2, about.size()):
 		_text(Vector2(34, y + 18 + i * 7), about[i], 5, UiStyle.TEXT_DIM)
@@ -777,7 +765,7 @@ func _draw_status() -> void:
 	if str(entry.get("id", "")) == "kai":
 		var next := GameState.xp_for_next_level()
 		level_tag = "Lv %d (%s)  ·  " % [GameState.level, "%d/%d XP" % [GameState.xp, next] if next > 0 else "max"]
-	_text(Vector2(x, y), "%s%s  ·  %s" % [level_tag, _role(build), _crest_name(build)], 6, UiStyle.TEXT, CONTENT.size.x - 16)
+	_text(Vector2(x, y), level_tag + GameState.calling(build), 6, UiStyle.TEXT, CONTENT.size.x - 16)
 	UiStyle.draw_stat_profile(_page, Vector2(x, y + 7), width, stats)
 	# Affinities and the charm: one label column, one value column.
 	var rows_y := y + 54
@@ -877,14 +865,20 @@ func _draw_equip() -> void:
 	_text(Vector2(x, CONTENT.end.y - 13), "  ".join(parts), 6, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
 
 
-func _draw_crests() -> void:
-	var build := _member_heading("Crests")
+func _draw_class() -> void:
+	## Crest and class on one page: what he is, how the gauge fills, when it
+	## can be let go and what that does.
+	var build := _member_heading("Class")
 	if build.is_empty():
 		return
 	var x := CONTENT.position.x + 8
 	var crest_id := str(build.get("crest_id", ""))
+	var class_id := str(build.get("class_id", ""))
 	if crest_id == "":
-		_text(Vector2(x, CONTENT.position.y + 28), "No Crest. Greymere has never had much use for them.", 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
+		var plain := "No Crest. Greymere has never had much use for them." if class_id == "" else "%s. No Crest, so nothing to awaken." % GameState.calling(build)
+		_text(Vector2(x, CONTENT.position.y + 28), plain, 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
+		if class_id == "":
+			_text(Vector2(x, CONTENT.position.y + 41), "A Crest decides what class a Duelist fights as.", 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
 		return
 	var crest := GameData.get_crest(crest_id)
 	var hue: Color = CREST_HUES.get(str(crest.get("visual_theme", {}).get("palette", "")), CREST_HUES.get(crest_id.trim_suffix("_crest"), UiStyle.GOLD))
@@ -895,20 +889,32 @@ func _draw_crests() -> void:
 		_page.draw_texture_rect(picture, Rect2(CONTENT.position + Vector2(CONTENT.size.x - 41, 74) - fitted / 2.0, fitted), false)
 	else:
 		UiStyle.draw_gem(_page, CONTENT.position + Vector2(CONTENT.size.x - 41, 74), 38.0, hue)
-	var tile := Rect2(Vector2(x, CONTENT.position.y + 20), Vector2(15, 15))
+	var tile := Rect2(Vector2(x, CONTENT.position.y + 18), Vector2(15, 15))
 	UiStyle.draw_gradient(_page, tile, Color(hue, 0.4), Color(hue, 0.12), false, 4.0)
 	UiStyle.draw_edge(_page, tile, UiStyle.GOLD_BRIGHT, Color(UiStyle.GOLD, 0.6), false, 4.0)
 	UiStyle.draw_crest(_page, tile.get_center(), 4.6, UiStyle.GOLD_BRIGHT)
-	_text(Vector2(x + 20, CONTENT.position.y + 30.5), str(crest.get("name", crest_id)), 9, UiStyle.TEXT, -1, UiStyle.INTERFACE)
-	var lines := UiStyle.font(UiStyle.REGULAR).get_multiline_string_size(str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, TEXT_COLUMN - 8, 6)
-	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 45), str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, TEXT_COLUMN - 8, 6, 6, UiStyle.TEXT)
-	var gains: Dictionary = crest.get("resonance_gain", {})
-	var y := CONTENT.position.y + 52 + lines.y
+	_text(Vector2(x + 20, CONTENT.position.y + 25.5), GameState.calling(build), 9, UiStyle.TEXT, -1, UiStyle.INTERFACE)
+	var role := str(GameData.get_class_record(class_id).get("role", "")).replace("_", " ").capitalize() if class_id != "" else "No class until it settles"
+	_text(Vector2(x + 20, CONTENT.position.y + 32.5), role, 5, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
+	var column := TEXT_COLUMN - 8
+	var y := CONTENT.position.y + 42.0
+	for line in UiStyle.wrap(str(crest.get("description", "")), column, 6):
+		_text(Vector2(x, y), line, 6, UiStyle.TEXT)
+		y += 7.5
+	y += 2.0
 	_text(Vector2(x, y), "Resonance from", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+	var gains: Dictionary = crest.get("resonance_gain", {})
 	for event in gains:
-		y += 9.0
+		y += 7.5
 		_text(Vector2(x, y), str(RESONANCE_EVENTS.get(str(event), str(event).replace("_", " ").capitalize())), 6, UiStyle.TEXT_DIM, 100)
 		UiStyle.draw_text(_page, Vector2(x, y), "+%d" % int(gains[event]), 6, UiStyle.TEXT, 112, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+	y += 10.0
+	_text(Vector2(x, y), "Awakens at", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+	_text(Vector2(x + 36, y), CrestRuntime.condition_text(crest), 6, UiStyle.TEXT, column - 36)
+	for line in UiStyle.wrap(CrestRuntime.effect_text(crest.get("awakening_effect", {})), column, 6):
+		y += 7.5
+		_text(Vector2(x, y), line, 6, UiStyle.TEXT_DIM)
+	_text(Vector2(x, CONTENT.end.y - 5), _mastery_line(), 5, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
 
 
 func _draw_entities() -> void:

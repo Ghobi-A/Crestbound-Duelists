@@ -184,6 +184,7 @@ func check_debug_tools() -> void:
 			"warp": check(WorldCatalog.location(parts[1]).get("spawn_points", {}).has(parts[2]), "debug warp leads somewhere: " + str(debug_row[0]))
 			"fight": check(parts[1] == "rin" or GameData.datasets.encounters.has(parts[1]), "debug fight exists: " + str(debug_row[0]))
 	check_story_points()
+	check_callings()
 	GameState.start_story()
 	menu._debug_action("stock")
 	GameState.debug_set_class("assassin")
@@ -195,6 +196,18 @@ func check_debug_tools() -> void:
 	menu.queue_free()
 	GameState.start_quick_battle("mage")
 	check(int(GameState.inventory.get("potion", 0)) == 5 and int(GameState.inventory.get("hi_potion", 0)) == 1, "Quick Battle hands out 5 Potions and a Hi-Potion")
+
+
+func check_callings() -> void:
+	## Crest and class read as one name, and every class has its own Crest.
+	var seen := {}
+	for class_id: String in GameState.DEFAULT_CREST_BY_CLASS:
+		var name_ := GameState.calling({"class_id": class_id, "crest_id": GameState.DEFAULT_CREST_BY_CLASS[class_id]})
+		check(name_.get_slice_count(" ") == 2 and not name_.contains("Crest") and not seen.has(name_), "%s reads as one name: %s" % [class_id, name_])
+		seen[name_] = true
+	check(GameState.calling({"class_id": "guardian"}) == "Guardian", "A class with no Crest is just the class")
+	check(GameState.calling({"crest_id": "unsettled_crest"}) == "Unsettled Crest", "A Crest with no class is just the Crest")
+	check(GameState.calling({}) == "Unbonded", "Neither is Unbonded")
 
 
 func check_story_points() -> void:

@@ -12,7 +12,10 @@ static func awakening_banner_text(unit: BattleUnit) -> String:
 
 static func ready_hint(unit: BattleUnit) -> String:
 	## One line for the command menu describing what Awaken will do.
-	var effect := unit.awakening_effect()
+	return effect_text(unit.awakening_effect())
+
+
+static func effect_text(effect: Dictionary) -> String:
 	var duration := int(effect.get("duration", 0))
 	match str(effect.get("type", "")):
 		"empowered_gambit":
@@ -30,6 +33,27 @@ static func ready_hint(unit: BattleUnit) -> String:
 		"resonance_surge":
 			return "+%d%% power; the next hit Exposes. It hurts (%d rounds)." % [roundi(float(effect.get("power_bonus", 0)) * 100), duration]
 	return "Awaken the Crest."
+
+
+static func condition_text(crest: Dictionary) -> String:
+	## What Awaken asks for, before a battle has started counting.
+	var condition: Dictionary = crest.get("awakening_condition", {})
+	var count := int(condition.get("count", 0))
+	var need := "%d Resonance" % int(condition.get("min_resonance", 100))
+	match str(condition.get("type", "")):
+		"hp_below":
+			return "%s, below %d%% HP" % [need, roundi(float(condition.get("threshold", 0)) * 100)]
+		"hits_taken":
+			return "%s, %d hits taken" % [need, count]
+		"statuses_applied":
+			return "%s, %d statuses applied" % [need, count]
+		"debuffs_applied":
+			return "%s, %d debuffs applied" % [need, count]
+		"gambits_landed":
+			return "%s, %d Gambits landed" % [need, count]
+		"unique_moves_used":
+			return "%s, %d different moves used" % [need, count]
+	return need
 
 
 static func progress_text(unit: BattleUnit) -> String:

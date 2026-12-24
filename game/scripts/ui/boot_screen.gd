@@ -204,17 +204,13 @@ func _refresh() -> void:
 			var class_id: String = _class_list[_class_index]
 			var record := GameData.get_class_record(class_id)
 			var crest_id: String = GameState.DEFAULT_CREST_BY_CLASS.get(class_id, "")
-			var crest := GameData.get_crest(crest_id)
 			_list_label.text = ""
 			_detail_label.add_theme_font_size_override("font_size", 7)
 			_detail_label.add_theme_color_override("font_color", UiStyle.TEXT)
-			_class_heading.text = "‹  %s  ›" % record.get("name", class_id)
+			_class_heading.text = "‹  %s  ›" % GameState.calling({"class_id": class_id, "crest_id": crest_id})
 			_class_stats = record.get("base_stats", {})
 			_class_profile.queue_redraw()
-			_detail_label.text = "%s  /  %s" % [
-				str(record.get("role", "")).replace("_", " ").capitalize(),
-				crest.get("name", "—"),
-			]
+			_detail_label.text = str(record.get("role", "")).replace("_", " ").capitalize()
 			_detail_label.tab_stops = PackedFloat32Array()
 			_hints.set_items([["move_h", "Class"], ["interact", "Begin"], ["cancel", "Back"]])
 			_update_preview(class_id)

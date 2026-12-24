@@ -53,7 +53,7 @@ func _ready() -> void:
 
 func fighter_name() -> String:
 	var entry: Array = FIGHTERS[fighter]
-	return "Kai: " + str(entry[1]).capitalize() if entry[1] != "" else {
+	return GameState.calling({"class_id": entry[1], "crest_id": GameState.DEFAULT_CREST_BY_CLASS[entry[1]]}) if entry[1] != "" else {
 		"kai_unbonded": "Kai: Unbonded", "kai_unsettled": "Kai: Unsettled"}.get(entry[0], str(entry[0]).capitalize())
 
 

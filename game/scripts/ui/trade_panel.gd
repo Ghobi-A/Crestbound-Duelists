@@ -150,7 +150,7 @@ func _refresh() -> void:
 
 
 func _fit_line(member: Dictionary, piece_id: String) -> String:
-	## The chosen Duelist in this piece: "Kai   ATK 62 > 67   suits the Azure Crest".
+	## The chosen Duelist in this piece: "Kai   ATK 62 > 67   suits the Azure Guardian".
 	if member.is_empty():
 		return ""
 	var first := str(member.get("name", "")).trim_prefix("Warden ").trim_prefix("Specialist ").get_slice(" ", 0)
@@ -164,7 +164,7 @@ func _fit_line(member: Dictionary, piece_id: String) -> String:
 		parts.append("%s %d > %d" % [str(stat).to_upper(), change[stat][0], change[stat][1]])
 	var line := "%s   %s" % [first, "   ".join(parts) if not parts.is_empty() else "no change to stats"]
 	if GameState.suits_crest(member, piece_id):
-		line += "   Suits the %s." % str(GameData.get_crest(str(GameState.member_build(member).crest_id)).get("name", "Crest"))
+		line += "   Suits the %s." % GameState.calling(GameState.member_build(member))
 	return line
 
 

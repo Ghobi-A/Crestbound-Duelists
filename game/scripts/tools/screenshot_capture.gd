@@ -66,7 +66,7 @@ const SCENE_PATHS := {
 	"menu_status": "res://scenes/overworld/greymere.tscn",
 	"menu_abilities": "res://scenes/overworld/greymere.tscn",
 	"menu_equip": "res://scenes/overworld/greymere.tscn",
-	"menu_crests": "res://scenes/overworld/greymere.tscn",
+	"menu_class": "res://scenes/overworld/greymere.tscn",
 	"menu_entities": "res://scenes/overworld/greymere.tscn",
 	"menu_inventory": "res://scenes/overworld/greymere.tscn",
 	"menu_journal": "res://scenes/overworld/greymere.tscn",
