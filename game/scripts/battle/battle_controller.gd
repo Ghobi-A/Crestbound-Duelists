@@ -155,7 +155,7 @@ func _start_intro() -> void:
 
 
 func _stage_background() -> void:
-	(stage as BattleStage).build_background(str(runtime.encounter.get("location", "")))
+	(stage as BattleStage).build_background(str(runtime.encounter.get("location", "")), runtime.encounter.get("battle_backdrop", {}))
 
 
 func _stage_units() -> void:

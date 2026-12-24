@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 63,
+  "frame_count": 118,
   "anchor": [
     133.4,
     216
@@ -52,6 +52,48 @@
       "count": 8,
       "fps": 9,
       "loop": false
+    },
+    "shoulder_check": {
+      "start": 63,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "wild_swing": {
+      "start": 73,
+      "count": 9,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "counterblow": {
+      "start": 82,
+      "count": 8,
+      "fps": 14,
+      "loop": false,
+      "contact": 2
+    },
+    "crest_flare": {
+      "start": 90,
+      "count": 9,
+      "fps": 14,
+      "loop": false,
+      "contact": 5
+    },
+    "overflow": {
+      "start": 99,
+      "count": 11,
+      "fps": 14,
+      "loop": false,
+      "contact": 5
+    },
+    "steady_footing": {
+      "start": 110,
+      "count": 8,
+      "fps": 12,
+      "loop": false,
+      "contact": 3
     }
   }
 }

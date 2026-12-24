@@ -1211,6 +1211,28 @@
    }
   }
  ],
+ "court_descend_again": [
+  {
+   "speaker": "",
+   "lines": [
+    "Cold air still comes up through the arch, but nothing comes with it."
+   ],
+   "choices": [
+    {
+     "label": "Climb down to the Collapsed Stair.",
+     "effects": {
+      "travel": {
+       "location": "court_stair",
+       "spawn": "entrance"
+      }
+     }
+    },
+    {
+     "label": "Stay in Greymere."
+    }
+   ]
+  }
+ ],
  "court_stair_arrive": [
   {
    "speaker": "",
@@ -1527,27 +1549,27 @@
    ],
    "choices": [
     {
-     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "label": "Crimson Warrior: Pressure. Advance, break, overpower.",
      "next": "class_confirm_warrior"
     },
     {
-     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "label": "Azure Guardian: Endurance. Hold, protect, withstand.",
      "next": "class_confirm_guardian"
     },
     {
-     "label": "Ember: Projection. Channel it outward.",
+     "label": "Ember Mage: Projection. Channel it outward.",
      "next": "class_confirm_mage"
     },
     {
-     "label": "Eclipse: Manipulation. Change the rules.",
+     "label": "Eclipse Sorcerer: Manipulation. Change the rules.",
      "next": "class_confirm_sorcerer"
     },
     {
-     "label": "Glass: Precision. Speed and openings.",
+     "label": "Glass Assassin: Precision. Speed and openings.",
      "next": "class_confirm_assassin"
     },
     {
-     "label": "Verdant: Adaptation. Stay flexible.",
+     "label": "Verdant Neutral: Adaptation. Stay flexible.",
      "next": "class_confirm_neutral"
     }
    ]
@@ -2378,7 +2400,7 @@
    "portrait": "mira",
    "choices": [
     {
-     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "label": "Crimson Warrior: Pressure. Advance, break, overpower.",
      "next": "civara_chosen_warrior",
      "effects": {
       "class": "warrior",
@@ -2388,7 +2410,7 @@
      }
     },
     {
-     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "label": "Azure Guardian: Endurance. Hold, protect, withstand.",
      "next": "civara_chosen_guardian",
      "effects": {
       "class": "guardian",
@@ -2398,7 +2420,7 @@
      }
     },
     {
-     "label": "Ember: Projection. Channel it outward.",
+     "label": "Ember Mage: Projection. Channel it outward.",
      "next": "civara_chosen_mage",
      "effects": {
       "class": "mage",
@@ -2408,7 +2430,7 @@
      }
     },
     {
-     "label": "Eclipse: Manipulation. Change the rules.",
+     "label": "Eclipse Sorcerer: Manipulation. Change the rules.",
      "next": "civara_chosen_sorcerer",
      "effects": {
       "class": "sorcerer",
@@ -2418,7 +2440,7 @@
      }
     },
     {
-     "label": "Glass: Precision. Speed and openings.",
+     "label": "Glass Assassin: Precision. Speed and openings.",
      "next": "civara_chosen_assassin",
      "effects": {
       "class": "assassin",
@@ -2428,7 +2450,7 @@
      }
     },
     {
-     "label": "Verdant: Adaptation. Stay flexible.",
+     "label": "Verdant Neutral: Adaptation. Stay flexible.",
      "next": "civara_chosen_neutral",
      "effects": {
       "class": "neutral",
@@ -2956,7 +2978,7 @@
   {
    "speaker": "",
    "lines": [
-    "The north road leads back to Civara."
+    "The north road leads to Civara. The broken arch beside it still leads down."
    ],
    "choices": [
     {
@@ -2964,6 +2986,15 @@
      "effects": {
       "travel": {
        "location": "civara_forecourt",
+       "spawn": "entrance"
+      }
+     }
+    },
+    {
+     "label": "Climb down to the Collapsed Stair.",
+     "effects": {
+      "travel": {
+       "location": "court_stair",
        "spawn": "entrance"
       }
      }
@@ -3237,27 +3268,27 @@
    ],
    "choices": [
     {
-     "label": "Crimson: Pressure. Advance, break, overpower.",
+     "label": "Crimson Warrior: Pressure. Advance, break, overpower.",
      "next": "class_confirm_warrior"
     },
     {
-     "label": "Azure: Endurance. Hold, protect, withstand.",
+     "label": "Azure Guardian: Endurance. Hold, protect, withstand.",
      "next": "class_confirm_guardian"
     },
     {
-     "label": "Ember: Projection. Channel it outward.",
+     "label": "Ember Mage: Projection. Channel it outward.",
      "next": "class_confirm_mage"
     },
     {
-     "label": "Eclipse: Manipulation. Change the rules.",
+     "label": "Eclipse Sorcerer: Manipulation. Change the rules.",
      "next": "class_confirm_sorcerer"
     },
     {
-     "label": "Glass: Precision. Speed and openings.",
+     "label": "Glass Assassin: Precision. Speed and openings.",
      "next": "class_confirm_assassin"
     },
     {
-     "label": "Verdant: Adaptation. Stay flexible.",
+     "label": "Verdant Neutral: Adaptation. Stay flexible.",
      "next": "class_confirm_neutral"
     }
    ]

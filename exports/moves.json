@@ -637,6 +637,36 @@
     "terrain_effects": [],
     "vfx_key": "overload_burst"
   },
+  "counterblow": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "slash",
+    "area_shape": "single",
+    "class_id": "kai",
+    "cooldown_turns": 0,
+    "id": "counterblow",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Counterblow",
+    "power": 22,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "basic",
+    "staggers": true,
+    "status_effects": [],
+    "tags": [
+      "reliable",
+      "counter"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "slash_arc"
+  },
   "crest_flare": {
     "accuracy": 1.0,
     "ai_tags": [

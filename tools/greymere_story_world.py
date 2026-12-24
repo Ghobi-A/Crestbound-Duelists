@@ -37,10 +37,7 @@ def add_story(locations):
     _legacy_only(town["interactions"], {"court"})
     town["spawn_points"]["aftermath"] = spawn(17, 12, (0, 1))
     # Danfor's lesson and Joey's wager are fought on the square's cobbles.
-    town["battle_background"] = {
-        "rows": ["." * 20] * 4 + [":" * 20] * 5,
-        "props": [prop("tree", x, 2) for x in [1, 6, 14, 19]] + [prop("lamp", 10, 3)],
-    }
+    town["battle_backdrop"] = "res://assets/battle/backgrounds/greymere_square.png"
     town["spawn_points"]["civara_road"] = spawn(17, 8, (0, 1))
     town["spawn_points"]["fountain"] = spawn(22, 25, (0, -1))
     # The south road stays shut until Danfor's lesson (flag set by start_story).
@@ -82,6 +79,8 @@ def add_story(locations):
         {"tile": [17, 5], "verb": "Look", "show_if": ["stage>=morning", "stage<cordon"],
          "text": "The north arch. Past it, the ridge path climbs to the old ruins. Nobody goes up there, which is mostly why Joey does."},
         {"tile": [17, 5], "verb": "Descend", "show_if": ["stage>=incident", "stage<aftermath"], "dialogue": "court_descend"},
+        # The way back down stays open after the Choir: two of the five stones are there.
+        {"tile": [17, 5], "verb": "Descend", "show_if": ["stage>=aftermath", "stage<civara"], "dialogue": "court_descend_again"},
         {"tile": [17, 5], "verb": "Travel", "show_if": ["stage>=civara"], "dialogue": "travel_to_civara"},
         # The town spring is a rest point at every stage (it heals, saves and
         # becomes the checkpoint); the iron taste is its line that week.

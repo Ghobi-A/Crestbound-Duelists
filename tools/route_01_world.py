@@ -279,10 +279,7 @@ def add_route(locations):
     )
     route["recovery"] = {"location": "greymere", "spawn": "route_return"}
     route["return_grace_steps"] = 24
-    route["battle_background"] = {
-        "rows": ["." * 20] * 4 + ["," * 20] * 5,
-        "props": [prop("route_oak", x, 2) for x in [1, 5, 10, 15, 19]],
-    }
+    route["battle_backdrop"] = "res://assets/battle/backgrounds/forest_road.png"
     locations["route_01"] = route
 
 

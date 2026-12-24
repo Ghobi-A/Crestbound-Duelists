@@ -120,11 +120,11 @@ func _refresh() -> void:
 		var crest: Dictionary = GameData.get_crest(build.get("crest_id", "")) if build.get("crest_id", "") else {}
 		var entity: Dictionary = GameData.get_entity(build.get("entity_id", "")) if build.get("entity_id", "") else {}
 		var details: Array[String] = []
-		# Before Civara Kai has no class and before the Court no Crest: say so
-		# plainly rather than showing lookup fallbacks.
-		var class_name_text := str(class_record.get("name", "Unbonded" if build.get("class_id", "") == "" else "?"))
-		_identity_label.text = "%s\n%s" % [class_name_text.to_upper(), str(crest.get("name", "No Crest yet"))]
-		details.append("BOND: %s" % str(entity.get("name", "No Entity yet")))
+		# Crest and class are one name; before the Court Kai has neither.
+		_identity_label.text = "%s\n%s" % [GameState.calling(build).to_upper(),
+			str(class_record.get("role", "")).replace("_", " ").capitalize() if not class_record.is_empty() else ("No Crest yet" if crest.is_empty() else "No class yet")]
+		if GameData.bonded_entities_enabled():
+			details.append("BOND: %s" % str(entity.get("name", "No Entity yet")))
 		var full_hp := GameState.member_max_hp(build)
 		details.append("HP: %d/%d" % [GameState.member_hp(build), full_hp])
 		details.append("")

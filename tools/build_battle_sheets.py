@@ -26,16 +26,22 @@ also names its contact frame.
 from __future__ import annotations
 
 import json
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
+import yaml
 from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import battle_takes
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "tools/battle_sources"
 OUT = ROOT / "game/assets/battle/cast"
 CHARACTERS = ROOT / "game/assets/rework/characters.json"
+CLASSES = {record["id"]: record for record in yaml.safe_load((ROOT / "data/classes.yaml").read_text())["classes"]}
 COLUMNS = 8
 # State: (first source frame, fps, loop, ping-pong). Idle keeps frame 00 (the
 # authored pose) so the loop starts and ends on the approved art, unless
@@ -169,6 +175,54 @@ def _shift(rgba: np.ndarray, dx: int, dy: int) -> np.ndarray:
     return out
 
 
+def take_frames(name: str, state: str, awakened: bool = False) -> list[np.ndarray]:
+    """The frames of one reviewed clip, cut from its strip."""
+    folder = SOURCES / name / "takes"
+    path = (folder / "awakened" if awakened else folder) / f"{state}.webp"
+    with Image.open(path) as image:
+        strip = np.asarray(image.convert("RGBA"))
+    with Image.open(SOURCES / name / "idle_00.png") as idle:
+        width = idle.width
+    return [strip[:, x:x + width] for x in range(0, strip.shape[1], width)]
+
+
+def add_take(frames: list, states: dict, state: str, clip: list, order, contact, fps: int, loop: bool = False) -> None:
+    order = order if order is not None else range(len(clip))
+    states[state] = {"start": len(frames), "count": len(order), "fps": fps, "loop": loop}
+    if contact is not None:
+        states[state]["contact"] = contact
+    frames += [clip[index] for index in order]
+
+
+def compose(path: Path, frames: list[np.ndarray], optimize: bool = True) -> tuple[int, int]:
+    h, w = frames[0].shape[:2]
+    rows = -(-len(frames) // COLUMNS)
+    sheet = np.zeros((rows * h, COLUMNS * w, 4), np.uint8)
+    for index, frame in enumerate(frames):
+        row, column = divmod(index, COLUMNS)
+        sheet[row * h:(row + 1) * h, column * w:(column + 1) * w] = frame
+    OUT.mkdir(parents=True, exist_ok=True)
+    Image.fromarray(sheet, "RGBA").save(path, optimize=optimize)
+    return w, h
+
+
+def build_awakened(name: str, sidecar: dict) -> None:
+    """<record>_awakened: the form worn while Awakened. Clips start on the
+    transformed pose, which stands exactly where the idle pose stands."""
+    frames, states = [], {}
+    base = {**battle_takes.AWAKENED_BASE, **battle_takes.AWAKENED_BASE_TAKES.get(name, {})}
+    for state, (order, fps, loop) in base.items():
+        add_take(frames, states, state, take_frames(name, state, True), order,
+                 battle_takes.AWAKEN_BURST if state == "awaken" else None, fps, loop)
+    for state, (order, contact, fps) in battle_takes.AWAKENED[name].items():
+        add_take(frames, states, state, take_frames(name, state, True), order, contact, fps)
+    w, h = compose(OUT / f"{name}_awakened.png", frames)
+    awake = {"frame_width": w, "frame_height": h, "columns": COLUMNS, "frame_count": len(frames),
+             "anchor": sidecar["anchor"], "body_height": sidecar["body_height"], "native_facing": "right",
+             "states": states, "slots": battle_takes.awakened_slots(name, CLASSES)}
+    (OUT / f"{name}_awakened.json").write_text(json.dumps(awake, indent=2) + "\n")
+
+
 def build(name: str) -> dict:
     folder = SOURCES / name
     idle = _frames(folder, "idle")
@@ -184,6 +238,8 @@ def build(name: str) -> dict:
         if state == "hit" and name in HIT_TAKES:
             recoil = _frames(folder, state)
             sequence = [recoil[index] for index in HIT_TAKES[name]]
+        if state == "attack" and "attack" in battle_takes.NORMAL.get(name, {}):
+            continue   # a newer reviewed take replaces it below
         fx, fy = feet(sequence[0])
         dx, dy = round(anchor_x - fx), anchor_y - fy
         states[state] = {"start": len(frames), "count": len(sequence), "fps": fps, "loop": loop}
@@ -214,21 +270,20 @@ def build(name: str) -> dict:
         for index in indices:
             with Image.open(take / f"frame_{index:02}.png") as image:
                 frames.append(np.asarray(image.convert("RGBA")))
-    h, w = frames[0].shape[:2]
-    rows = -(-len(frames) // COLUMNS)
-    sheet = np.zeros((rows * h, COLUMNS * w, 4), np.uint8)
-    for index, frame in enumerate(frames):
-        row, column = divmod(index, COLUMNS)
-        sheet[row * h:(row + 1) * h, column * w:(column + 1) * w] = frame
-    OUT.mkdir(parents=True, exist_ok=True)
+    for state, (order, contact, fps) in battle_takes.NORMAL.get(name, {}).items():
+        add_take(frames, states, state, take_frames(name, state), order, contact, fps)
     # Godot 4.3 rejects the optimized PNG encoding of Kai's unbonded sheet.
-    Image.fromarray(sheet, "RGBA").save(OUT / f"{name}.png", optimize=name != "kai_unbonded")
+    w, h = compose(OUT / f"{name}.png", frames, optimize=name != "kai_unbonded")
     sidecar = {"frame_width": w, "frame_height": h, "columns": COLUMNS, "frame_count": len(frames),
                "anchor": [round(anchor_x, 1), anchor_y + 1], "body_height": body_height(idle[0]),
                "native_facing": "right", "states": states}
     if "size" in NEW_RECORDS.get(name, {}):
         sidecar["size"] = NEW_RECORDS[name]["size"]
+    if name in battle_takes.ALIASES:
+        sidecar["aliases"] = battle_takes.ALIASES[name]
     (OUT / f"{name}.json").write_text(json.dumps(sidecar, indent=2) + "\n")
+    if name in battle_takes.AWAKENED:
+        build_awakened(name, sidecar)
     return sidecar
 
 

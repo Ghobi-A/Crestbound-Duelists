@@ -42,6 +42,7 @@ const SCENE_PATHS := {
 	"boot": "res://scenes/boot/boot.tscn",
 	"title_settings": "res://scenes/boot/boot.tscn",
 	"quick_battle": "res://scenes/ui/quick_battle.tscn",
+	"move_preview": "res://scenes/ui/move_preview.tscn",
 	"class_select": "res://scenes/boot/boot.tscn",
 	"controls": "res://scenes/boot/boot.tscn",
 	"party_setup": "res://scenes/ui/party_setup.tscn",
@@ -53,6 +54,7 @@ const SCENE_PATHS := {
 	"silas_study": "res://scenes/overworld/silas_study.tscn",
 	"gell_shop": "res://scenes/overworld/gell_shop.tscn",
 	"shop_open": "res://scenes/overworld/gell_shop.tscn",
+	"shop_gear": "res://scenes/overworld/gell_shop.tscn",
 	"shop_purchased": "res://scenes/overworld/gell_shop.tscn",
 	"shop_insufficient": "res://scenes/overworld/gell_shop.tscn",
 	"inventory_open": "res://scenes/overworld/greymere.tscn",
@@ -64,7 +66,7 @@ const SCENE_PATHS := {
 	"menu_status": "res://scenes/overworld/greymere.tscn",
 	"menu_abilities": "res://scenes/overworld/greymere.tscn",
 	"menu_equip": "res://scenes/overworld/greymere.tscn",
-	"menu_crests": "res://scenes/overworld/greymere.tscn",
+	"menu_class": "res://scenes/overworld/greymere.tscn",
 	"menu_entities": "res://scenes/overworld/greymere.tscn",
 	"menu_inventory": "res://scenes/overworld/greymere.tscn",
 	"menu_journal": "res://scenes/overworld/greymere.tscn",
@@ -72,6 +74,7 @@ const SCENE_PATHS := {
 	"minigame_goats": "res://scenes/overworld/greymere.tscn",
 	"minigame_fountain": "res://scenes/overworld/greymere.tscn",
 	"menu_settings": "res://scenes/overworld/greymere.tscn",
+	"menu_debug": "res://scenes/overworld/greymere.tscn",
 	"joey_home": "res://scenes/overworld/joey_home.tscn",
 	"kai_house": "res://scenes/overworld/kai_house.tscn",
 	"east_lane": "res://scenes/overworld/greymere.tscn",
@@ -222,10 +225,13 @@ func _ready() -> void:
 		# Baselines show the whole line, not a frame of the text reveal.
 		await _frames(SETTLE_FRAMES)
 		dialogue.complete_reveal()
-	elif target in ["shop_open", "shop_purchased", "shop_insufficient"]:
+	elif target in ["shop_open", "shop_gear", "shop_purchased", "shop_insufficient"]:
 		if target == "shop_insufficient": GameState.crowns = 0
 		scene._trade.open(true)
-		if target != "shop_open":
+		if target == "shop_gear":
+			scene._trade.cursor = scene._trade._items.find_custom(func(i): return str(i.id) == "round_shield")
+			scene._trade._refresh()
+		elif target != "shop_open":
 			_press_trade(scene._trade)
 	elif target in ["inventory_open", "inventory_used"]:
 		GameState.purchase_item("potion")
@@ -319,12 +325,16 @@ var written_shot: Dictionary = {}   # --shot=<a STORY_SHOTS record as JSON>
 
 
 func _story_shot() -> Dictionary:
+	if written_shot.has("encounter"):
+		return {}   # a battle: see _battle_shot
 	return written_shot if not written_shot.is_empty() else STORY_SHOTS.get(target, {})
 
 
 func _battle_shot() -> Dictionary:
 	if target == "battle_sweep":
 		return sweep_shot
+	if written_shot.has("encounter"):
+		return written_shot
 	return STORY_BATTLES.get(target, {})
 
 
@@ -395,7 +405,7 @@ func _seed_state() -> void:
 		fixture["intro_dialogue"] = ""
 		GameData.datasets.encounters[target] = fixture
 		GameState.pending_encounter = target
-	if target in ["lena_house","inn","silas_study","gell_shop","shop_open","shop_purchased","shop_insufficient","joey_home","kai_house"]:
+	if target in ["lena_house","inn","silas_study","gell_shop","shop_open","shop_gear","shop_purchased","shop_insufficient","joey_home","kai_house"]:
 		GameState.location_id = "gell_shop" if target.begins_with("shop_") else target
 		GameState.location_spawn = "entrance"
 	elif target in ["town_square","court_gate","west_lane","east_lane","dialogue_portrait","dialogue_notice","dialogue_long"] or target.begins_with("class_"):

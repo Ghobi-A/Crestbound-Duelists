@@ -123,7 +123,7 @@ encounters:
     # Greymere's own battle theme (Silent Echoes), not the generic track.
     music: greymere_battle
     enemy_party:
-      - {name: Travelling Squire, class_id: guardian, crest_id: "", entity_id: "", position: front, sprite_key: route01_squire, ai_profile: defensive, stat_scale: {hp: 0.8, atk: 1.0}, affinity: {weak: [edge], resist: [impact]}}
+      - {name: Travelling Squire, class_id: guardian, crest_id: "", entity_id: "", position: front, sprite_key: route01_squire, ai_profile: defensive, stat_scale: {hp: 1.0, atk: 1.28}, affinity: {weak: [edge], resist: [impact]}}
     rewards: {xp: 8, crowns: 14, items: {potion: 1}}
     intro_dialogue: ""
     victory_dialogue: ""
@@ -173,6 +173,8 @@ encounters:
     level: 2
     name: Old Greymaw
     location: route_01
+    # The hollow under the ridge, not the road above it.
+    battle_backdrop: {image: wolf_ridge, light: dusk}
     player_slots: 1
     player_party: [kai]
     enemy_slots: 1
@@ -207,7 +209,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: danfor}
+      - {build: danfor, stat_scale: {hp: 0.77, atk: 1.15}}   # Brace for the rush or lose to it
     retry: true
     tutorial: true
     rewards: {xp: 10, crowns: 10, items: {potion: 1}, flags: [spar_won]}
@@ -227,7 +229,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_wisp}
+      - {build: riven_wisp, stat_scale: {hp: 0.66, mag: 1.08}}
     music: court_battle
     retry: true
     rewards: {xp: 10, crowns: 6}
@@ -246,8 +248,8 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_wisp, position: front, stat_scale: {hp: 0.39, mag: 0.48}}
-      - {build: riven_wisp, stat_scale: {hp: 0.27, mag: 0.39}}
+      - {build: riven_wisp, position: front, stat_scale: {hp: 0.45, mag: 0.55}}
+      - {build: riven_wisp, stat_scale: {hp: 0.31, mag: 0.45}}
     music: court_battle
     retry: true
     rewards: {xp: 12, crowns: 8, items: {potion: 1}}
@@ -266,7 +268,8 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_husk, stat_scale: {hp: 1.7, atk: 1.15}}
+      # Eased when the Storm Lion was switched off: it used to take blows for Kai here.
+      - {build: riven_husk, stat_scale: {hp: 1.35, atk: 1.05}}
     music: court_battle
     retry: true
     rewards: {xp: 14, crowns: 8}
@@ -285,8 +288,8 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_husk, stat_scale: {hp: 0.6, atk: 0.95}}
-      - {build: riven_wisp, stat_scale: {hp: 0.55, mag: 0.8}}
+      - {build: riven_husk, stat_scale: {hp: 0.72, atk: 1.14}}
+      - {build: riven_wisp, stat_scale: {hp: 0.66, mag: 0.96}}
     music: court_battle
     retry: true
     rewards: {xp: 12, crowns: 10, items: {clearwater: 1}}
@@ -306,9 +309,9 @@ encounters:
     objective_params: {turns_required: 5}
     battlefield_effect: {}
     enemy_party:
-      - {build: riven_wisp, position: front}
-      - {build: riven_wisp}
-      - {build: riven_wisp}
+      - {build: riven_wisp, position: front, stat_scale: {hp: 0.6, mag: 0.99}}
+      - {build: riven_wisp, stat_scale: {hp: 0.6, mag: 0.99}}
+      - {build: riven_wisp, stat_scale: {hp: 0.6, mag: 0.99}}
     music: court_battle
     retry: true
     rewards: {xp: 15}
@@ -328,9 +331,10 @@ encounters:
     battlefield_effect: {}
     enemy_party:
       # Audit item 1: even rested, a player who split damage between the two lost
-      # this about half the time. Softer hits; the Anchor is still the one to break.
-      - {build: riven_anchor, position: front, stat_scale: {hp: 0.6, mag: 0.6, spd: 0.6}}
-      - {build: riven_wisp, stat_scale: {hp: 0.35, mag: 0.35}}
+      # this about half the time, so its hits were softened. Playtest: then too easy.
+      # Breaking the Anchor first nearly always wins; splitting damage, about three in four.
+      - {build: riven_anchor, position: front, stat_scale: {hp: 0.66, mag: 0.66, spd: 0.6}}
+      - {build: riven_wisp, stat_scale: {hp: 0.38, mag: 0.38}}
     music: court_battle
     retry: true
     rewards: {xp: 15}
@@ -359,6 +363,16 @@ encounters:
     start_resonance: 40
     enemy_party:
       - {build: sealed_choir}
+    # The same Choir was a walk for the casters and a wall for the Assassin, so
+    # each class meets it at its own measure (as with the Assessor and Rin):
+    # good play wins about nine times in ten with the Court's supplies.
+    class_scale:
+      warrior: {hp: 1.2, mag: 1.5}
+      guardian: {hp: 1.2, mag: 1.5}
+      mage: {hp: 1.1, mag: 1.4}
+      sorcerer: {hp: 1.35, mag: 1.8}
+      assassin: {mag: 1.1}
+      neutral: {hp: 1.35, mag: 1.8}
     music: choir_boss
     retry: true
     rewards: {xp: 50, flags: [choir_defeated], recover: true}
@@ -400,7 +414,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: warrior, crest_id: crimson_crest, entity_id: iron_tortoise, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.85, atk: 0.8, mag: 0.85}, move_ids: [hilt_strike, rallying_roar, sundering_blow, bulwark_protocol]}
+      - {name: Avelan Assessor, class_id: warrior, crest_id: crimson_crest, entity_id: iron_tortoise, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.95, atk: 0.9, mag: 0.95}, move_ids: [hilt_strike, rallying_roar, sundering_blow, bulwark_protocol]}
     retry: true
     rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -418,7 +432,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.9, atk: 0.85, mag: 0.85}, move_ids: [guard_strike, shield_toss, earthbreaker, prism_severance]}
+      - {name: Avelan Assessor, class_id: guardian, crest_id: azure_crest, entity_id: glass_mantis, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.99, atk: 0.94, mag: 0.94}, move_ids: [guard_strike, shield_toss, earthbreaker, avalanche]}
     retry: true
     rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -436,7 +450,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: mage, crest_id: ember_crest, entity_id: grave_stag, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.68, atk: 0.7, mag: 0.66}, move_ids: [stone_lance, binding_glyph, starfall, procession_of_antlers]}
+      - {name: Avelan Assessor, class_id: mage, crest_id: ember_crest, entity_id: grave_stag, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.64, atk: 0.74, mag: 0.57}, move_ids: [stone_lance, binding_glyph, starfall, procession_of_antlers]}
     retry: true
     rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -454,7 +468,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: sorcerer, crest_id: eclipse_crest, entity_id: storm_lion, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.72, atk: 0.72, mag: 0.66}, move_ids: [shadow_lash, withering_curse, null_burst, lionfall_verdict]}
+      - {name: Avelan Assessor, class_id: sorcerer, crest_id: eclipse_crest, entity_id: storm_lion, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.71, atk: 0.76, mag: 0.6}, move_ids: [shadow_lash, withering_curse, null_burst, lionfall_verdict]}
     retry: true
     rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -472,7 +486,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: assassin, crest_id: glass_crest, entity_id: mirror_fox, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.8, atk: 0.8, mag: 0.8}, move_ids: [feint_cut, smoke_step, throat_strike]}
+      - {name: Avelan Assessor, class_id: assassin, crest_id: glass_crest, entity_id: mirror_fox, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.7, atk: 0.68, mag: 0.8}, move_ids: [feint_cut, smoke_step, throat_strike]}
     retry: true
     rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -490,7 +504,7 @@ encounters:
     objective: defeat_all
     battlefield_effect: {}
     enemy_party:
-      - {name: Avelan Assessor, class_id: neutral, crest_id: verdant_crest, entity_id: ash_seraph, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.8, atk: 0.78, mag: 0.78}, move_ids: [steady_palm, mirror_stance, turning_point]}
+      - {name: Avelan Assessor, class_id: neutral, crest_id: verdant_crest, entity_id: ash_seraph, position: front, sprite_key: assessor, ai_profile: opportunistic, stat_scale: {hp: 0.84, atk: 0.81, mag: 0.81}, move_ids: [steady_palm, mirror_stance, turning_point]}
     retry: true
     rewards: {xp: 40, crowns: 30, flags: [civara_assessment_won], recover: true}
     intro_dialogue: ""
@@ -504,6 +518,7 @@ encounters:
     level: 6
     name: ???
     location: route_01
+    battle_backdrop: {image: unmarked_grave, light: night}
     dialogue_file: the_rejected
     player_slots: 1
     player_party: [kai]
@@ -542,7 +557,7 @@ encounters:
     music: greymere_battle
     enemy_party:
       - {name: Joey, class_id: warrior, crest_id: "", entity_id: "", position: front, sprite_key: joey, ai_profile: aggressive,
-         stats: {hp: 110, atk: 52, def: 40, mag: 20, res: 34, spd: 50}, move_ids: [kai_strike, shoulder_check, wild_swing],
+         stats: {hp: 130, atk: 61, def: 40, mag: 20, res: 34, spd: 50}, move_ids: [kai_strike, shoulder_check, wild_swing],
          affinity: {weak: [edge], resist: []}}
     retry: true
     rewards: {xp: 20, crowns: 10}
@@ -568,7 +583,7 @@ encounters:
     battlefield_effect: {}
     enemy_party:
       - {build: garrick}
-    music: danfor_spar
+    music: trial_battle
     concludes: true
     assessment:
       title: PRACTICAL ONE, FUNDAMENTALS
@@ -621,7 +636,7 @@ encounters:
       - {build: sealed_husk}
       - {build: sealed_wisp}
       - {build: sealed_wisp}
-    music: court_battle
+    music: trial_battle
     concludes: true
     assessment:
       title: PRACTICAL TWO, THE ROAD
@@ -675,7 +690,7 @@ encounters:
     battlefield_effect: {}
     enemy_party:
       - {build: rin, stat_scale: {hp: 1.98, atk: 1.4, mag: 3.5}}
-    music: battle
+    music: rin_duel
     concludes: true
     assessment:
       id: trial_duel_rin
@@ -756,8 +771,8 @@ encounters:
     objective: defeat_target
     battlefield_effect: {}
     enemy_party:
-      - {build: seep_heart}
-      - {build: riven_wisp, position: front}
+      - {build: seep_heart, stat_scale: {hp: 1.2, mag: 1.4, spd: 0.6}}
+      - {build: riven_wisp, position: front, stat_scale: {hp: 0.7, mag: 1.45}}
     music: court_battle
     retry: true
     rewards: {xp: 25, crowns: 25, flags: [seep_closed], recover: true}
@@ -779,6 +794,14 @@ encounters:
       - {build: seep_heart}
       - {build: riven_wisp, position: front}
       - {build: riven_wisp}
+    # Letting it open is the harder choice for every class.
+    class_scale:
+      warrior: {hp: 1.1, mag: 1.1}
+      guardian: {hp: 1.2, mag: 1.2}
+      mage: {hp: 1.6, mag: 1.6}
+      sorcerer: {hp: 1.5, mag: 1.4}
+      assassin: {hp: 1.3, mag: 1.3}
+      neutral: {hp: 1.4, mag: 1.4}
     music: court_battle
     retry: true
     rewards: {xp: 30, crowns: 25, flags: [seep_closed, seep_watched], recover: true}

@@ -1,0 +1,73 @@
+{
+  "frame_width": 256,
+  "frame_height": 224,
+  "columns": 8,
+  "frame_count": 71,
+  "anchor": [
+    142.4,
+    216
+  ],
+  "body_height": 189,
+  "native_facing": "right",
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 8,
+      "fps": 9,
+      "loop": true
+    },
+    "hit": {
+      "start": 8,
+      "count": 5,
+      "fps": 14,
+      "loop": false
+    },
+    "brace": {
+      "start": 13,
+      "count": 4,
+      "fps": 14,
+      "loop": false
+    },
+    "awaken": {
+      "start": 17,
+      "count": 13,
+      "fps": 13,
+      "loop": false,
+      "contact": 10
+    },
+    "flame_lance": {
+      "start": 30,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 4
+    },
+    "ember_rain": {
+      "start": 40,
+      "count": 11,
+      "fps": 13,
+      "loop": false,
+      "contact": 3
+    },
+    "sunfall": {
+      "start": 51,
+      "count": 10,
+      "fps": 13,
+      "loop": false,
+      "contact": 7
+    },
+    "fireball": {
+      "start": 61,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 6
+    }
+  },
+  "slots": {
+    "basic": "flame_lance",
+    "signature": "ember_rain",
+    "gambit": "sunfall",
+    "art": "fireball"
+  }
+}

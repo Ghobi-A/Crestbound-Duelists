@@ -74,6 +74,7 @@ var brace_streak := 0
 var riposte_eligible := false   # this Brace can still earn a Riposte
 var brace_repeat := false       # braced last round too: a weaker guard
 var riposte_rounds := 0         # >0: the next attack is a Riposte
+var riposte_moves: Dictionary = {} # move id -> the move offered instead while a Riposte is ready
 var pending: Dictionary = {}     # telegraph: {move, target, due_round, delayed}
 var brace_pierce_left := 0
 var passive_effects: Array = []   # [{passive, effect}]
@@ -123,6 +124,9 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 		unit.crest_record = game_data.get_crest(unit.crest_id)
 	if unit.crest_record.is_empty() and build.get("resonance_gain", {}) is Dictionary:
 		unit.resonance_gain = (build.get("resonance_gain", {}) as Dictionary).duplicate()
+	var bonded: bool = game_data.bonded_entities_enabled()
+	if not bonded:
+		unit.entity_id = ""
 	if unit.entity_id != "":
 		unit.entity_record = game_data.get_entity(unit.entity_id)
 	# Every worn piece as one record: their effects, in slot order. Mirrors Python.
@@ -146,6 +150,8 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 		var granted := str(unit.entity_record.get("granted_move", ""))
 		if granted != "" and game_data.has_move(granted):
 			move_ids.append(granted)
+	if not bonded:
+		move_ids = move_ids.filter(func(m): return str(game_data.get_move(str(m)).get("class_id", "")) != "entity")
 	# A Crest bearer always carries its class's Resonance Art. Mirrors Python.
 	var art := str(unit.class_record.get("art_move", ""))
 	if not unit.crest_record.is_empty() and art != "" and game_data.has_move(art) and not move_ids.has(art):
@@ -153,6 +159,9 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 	unit.moves = []
 	for move_id in move_ids:
 		unit.moves.append(game_data.get_move(str(move_id)).duplicate(true))
+	var swaps: Dictionary = build.get("riposte_moves", {})
+	for move_id in swaps:
+		unit.riposte_moves[str(move_id)] = game_data.get_move(str(swaps[move_id])).duplicate(true)
 	unit.status_specs = game_data.config_dict("statuses")
 	unit.status_resist = float(build.get("status_resist", 0.0))
 	unit.awakened_moves = []
@@ -314,6 +323,10 @@ func command_moves() -> Array:
 	## kit (a transformed moveset); otherwise the equipped moves. Mirrors Python.
 	if awakening_active() and not awakened_moves.is_empty():
 		return awakened_moves
+	if riposte_rounds > 0 and not riposte_moves.is_empty():
+		# The guard held: a build may answer with another move (Kai's Strike
+		# becomes Counterblow before he has a Crest).
+		return moves.map(func(m): return riposte_moves.get(move_id_of(m), m))
 	return moves
 
 

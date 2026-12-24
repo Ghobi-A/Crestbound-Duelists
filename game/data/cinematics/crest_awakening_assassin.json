@@ -2,13 +2,13 @@
  "id": "crest_awakening_assassin",
  "title": "Glass Crest awakens",
  "assets": "res://assets/cinematics/opening/",
- "duration": 12.5,
+ "duration": 18.0,
  "shots": [
   {
-   "id": "awakening",
+   "id": "hand",
    "image": "s5_crest",
    "start": 0.0,
-   "duration": 12.5,
+   "duration": 5.1,
    "fade_in": 1.2,
    "camera": {
     "from": [
@@ -17,9 +17,9 @@
      1.0
     ],
     "to": [
-     302,
-     182,
-     1.35
+     318,
+     178,
+     1.9
     ]
    },
    "elements": [
@@ -39,9 +39,9 @@
      "mote": 1.3,
      "color": "#95e4ff",
      "drift": 0.3,
-     "start": 0.5,
-     "end": 12.5,
-     "fade": 1.2
+     "start": 0.0,
+     "end": 5.4,
+     "fade": 0.8
     },
     {
      "type": "glow",
@@ -49,42 +49,358 @@
       322,
       172
      ],
-     "radius": 22,
+     "radius": 46,
+     "color": "#ff6149",
+     "start": 1.2,
+     "end": 1.8,
+     "fade": 0.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      322,
+      172
+     ],
+     "radius": 46,
+     "color": "#2293ff",
+     "start": 1.62,
+     "end": 2.22,
+     "fade": 0.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      322,
+      172
+     ],
+     "radius": 46,
+     "color": "#ff8b1f",
+     "start": 2.04,
+     "end": 2.64,
+     "fade": 0.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      322,
+      172
+     ],
+     "radius": 46,
+     "color": "#a655ff",
+     "start": 2.46,
+     "end": 3.06,
+     "fade": 0.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      322,
+      172
+     ],
+     "radius": 46,
+     "color": "#3bff89",
+     "start": 2.88,
+     "end": 3.48,
+     "fade": 0.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      322,
+      172
+     ],
+     "radius": 46,
      "color": "#95e4ff",
+     "start": 3.3,
+     "end": 3.9,
+     "fade": 0.2
+    },
+    {
+     "type": "glow",
+     "at": [
+      322,
+      172
+     ],
+     "radius": 80,
+     "color": "#95e4ff",
+     "start": 3.9,
+     "end": 5.6,
+     "fade": 0.6,
      "grow_from": 0.2,
-     "pulse": 0.18,
-     "rate": 0.8,
-     "start": 1.5,
-     "end": 5.2,
-     "fade": 0.6
-    },
-    {
-     "type": "glow",
-     "at": [
-      322,
-      172
-     ],
-     "radius": 70,
-     "color": "#95e4ff",
-     "grow_from": 0.1,
      "pulse": 0.1,
-     "rate": 0.5,
-     "start": 5.0,
-     "end": 12.5,
-     "fade": 1.0
+     "rate": 2.2
+    }
+   ]
+  },
+  {
+   "id": "place",
+   "image": "res://assets/cinematics/visions/glass",
+   "start": 5.0,
+   "duration": 6.800000000000001,
+   "layer": 1,
+   "camera": {
+    "from": [
+     250,
+     236,
+     1.32
+    ],
+    "to": [
+     350,
+     224,
+     1.12
+    ],
+    "by": 2.3
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      688,
+      384
+     ],
+     "amount": 80,
+     "lifetime": 5.0,
+     "speed": 3,
+     "mote": 1.3,
+     "color": "#e4f6ff",
+     "drift": 0.1,
+     "start": 0.0,
+     "end": 6.800000000000001,
+     "fade": 0.8
+    },
+    {
+     "type": "clip",
+     "sheet": "kai_assassin_awakened",
+     "states": [
+      "mirror_flurry"
+     ],
+     "at": [
+      190,
+      322
+     ],
+     "scale": 0.758,
+     "start": 0.5,
+     "end": 1.15,
+     "fade": 0.1,
+     "tint": "#bfe9ff",
+     "alpha": 0.8
+    },
+    {
+     "type": "clip",
+     "sheet": "kai_assassin_awakened",
+     "states": [
+      "siphon_edge"
+     ],
+     "at": [
+      494,
+      326
+     ],
+     "scale": 0.842,
+     "start": 1.15,
+     "end": 1.8,
+     "fade": 0.1,
+     "flip": true,
+     "tint": "#bfe9ff",
+     "alpha": 0.8
+    },
+    {
+     "type": "crack",
+     "width": 1.6,
+     "color": "#f4fcff",
+     "start": 0.95,
+     "end": 1.25,
+     "linger": 0.35,
+     "fade": 0.0,
+     "paths": [
+      [
+       [
+        96,
+        150
+       ],
+       [
+        300,
+        330
+       ]
+      ]
+     ]
+    },
+    {
+     "type": "crack",
+     "width": 1.6,
+     "color": "#f4fcff",
+     "start": 1.6,
+     "end": 1.9,
+     "linger": 0.35,
+     "fade": 0.0,
+     "paths": [
+      [
+       [
+        590,
+        150
+       ],
+       [
+        370,
+        340
+       ]
+      ]
+     ]
     },
     {
      "type": "glow",
      "at": [
-      344,
-      192
+      346,
+      257
      ],
-     "radius": 420,
+     "radius": 190,
      "color": "#95e4ff",
-     "alpha": 0.28,
-     "start": 5.1,
-     "end": 12.5,
-     "fade": 1.6
+     "start": 2.8000000000000003,
+     "end": 6.800000000000001,
+     "fade": 0.6,
+     "grow_from": 0.3,
+     "pulse": 0.05,
+     "rate": 0.7,
+     "alpha": 0.6
+    },
+    {
+     "type": "ring",
+     "at": [
+      346,
+      352
+     ],
+     "radius": 240,
+     "color": "#dff4ff",
+     "start": 3.2,
+     "end": 4.1000000000000005,
+     "fade": 0.35
+    },
+    {
+     "type": "shadow",
+     "at": [
+      346,
+      352
+     ],
+     "radius": 42,
+     "start": 1.9,
+     "end": 6.800000000000001,
+     "alpha": 0.7
+    },
+    {
+     "type": "clip",
+     "sheet": "kai_assassin_awakened",
+     "states": [
+      "shatterstep",
+      "awaken",
+      "final_glint",
+      "idle"
+     ],
+     "at": [
+      346,
+      352
+     ],
+     "scale": 1.053,
+     "start": 1.9,
+     "end": 6.800000000000001,
+     "fade": 0.25,
+     "silhouette": "#dff4ff",
+     "reveal": 0.5
+    },
+    {
+     "type": "crack",
+     "width": 2.4,
+     "color": "#ffffff",
+     "start": 3.6900000000000004,
+     "end": 3.8600000000000003,
+     "linger": 0.4,
+     "fade": 0.0,
+     "paths": [
+      [
+       [
+        120,
+        214
+       ],
+       [
+        600,
+        286
+       ]
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kai",
+   "image": "res://assets/cinematics/visions/glass",
+   "start": 11.4,
+   "duration": 6.6,
+   "layer": 2,
+   "shade": "#6a6a78",
+   "camera": {
+    "from": [
+     344,
+     192,
+     1.0
+    ],
+    "to": [
+     336,
+     190,
+     1.06
+    ]
+   },
+   "elements": [
+    {
+     "type": "glow",
+     "at": [
+      226,
+      190
+     ],
+     "radius": 300,
+     "color": "#95e4ff",
+     "start": 0.0,
+     "end": 7.6,
+     "fade": 0.6,
+     "alpha": 0.75,
+     "pulse": 0.05,
+     "rate": 0.5
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/ui/art/characters/kai_assassin",
+     "at": [
+      209,
+      218
+     ],
+     "to": [
+      235,
+      218
+     ],
+     "scale": 0.978,
+     "start": 0.1,
+     "end": 7.6,
+     "fade": 0.5
+    },
+    {
+     "type": "motes",
+     "at": [
+      0,
+      0
+     ],
+     "size": [
+      688,
+      384
+     ],
+     "amount": 60,
+     "lifetime": 5.0,
+     "speed": 10,
+     "mote": 1.7,
+     "color": "#95e4ff",
+     "drift": 0.3,
+     "start": 0.0,
+     "end": 7.6,
+     "fade": 0.8
     }
    ]
   }
@@ -101,41 +417,102 @@
    "start": 5.6,
    "end": 8.4,
    "text": "It doesn't ask permission.\nIt answers."
+  },
+  {
+   "id": "c3",
+   "start": 12.0,
+   "end": 16.2,
+   "text": "Glass, for the ones\nwho only need one opening.",
+   "x": 80
   }
  ],
  "titles": [
   {
-   "text": "G L A S S   C R E S T",
-   "y": 30,
-   "size": 12,
-   "tracking": 3.0,
-   "start": 8.4,
-   "end": 11.8,
-   "fade": 1.0,
+   "text": "GLASS CREST",
+   "x": 80,
+   "y": 52,
+   "size": 13,
+   "tracking": 1.6,
+   "start": 12.3,
+   "end": 17.5,
+   "fade": 0.8,
    "color": "#95e4ff"
   },
   {
-   "text": "A W A K E N E D",
-   "y": 45,
+   "text": "AWAKENED",
+   "x": 80,
+   "y": 66,
    "size": 7,
-   "tracking": 3.0,
-   "start": 8.9,
-   "end": 11.8,
-   "fade": 1.0,
-   "color": "#c9a55a"
+   "tracking": 4.0,
+   "start": 12.9,
+   "end": 17.5,
+   "fade": 0.8,
+   "color": "#e6c27a"
   }
  ],
- "pulses": [
-  5.0
+ "pulses": [],
+ "flashes": [
+  {
+   "at": 5.0,
+   "length": 0.9,
+   "color": "#ffffff",
+   "alpha": 0.95
+  },
+  {
+   "at": 8.2,
+   "length": 0.45,
+   "color": "#95e4ff",
+   "alpha": 0.4
+  },
+  {
+   "at": 8.74,
+   "length": 0.45,
+   "color": "#95e4ff",
+   "alpha": 0.4
+  },
+  {
+   "at": 11.4,
+   "length": 0.7,
+   "color": "#95e4ff",
+   "alpha": 0.85
+  }
+ ],
+ "shakes": [
+  {
+   "at": 6.0,
+   "strength": 1.4,
+   "length": 0.55
+  },
+  {
+   "at": 6.65,
+   "strength": 1.4,
+   "length": 0.55
+  },
+  {
+   "at": 8.2,
+   "strength": 2.0,
+   "length": 0.55
+  },
+  {
+   "at": 8.74,
+   "strength": 3.8,
+   "length": 0.55
+  }
  ],
  "fades": [
   {
-   "start": 11.4,
-   "end": 13.0,
-   "fade": 1.0
+   "start": 17.0,
+   "end": 18.6,
+   "fade": 0.9
   }
  ],
  "cues": [
+  {
+   "kind": "music",
+   "id": "awakening_assassin",
+   "at": 0.0,
+   "fade": 2.0
+  },
   {
    "kind": "battle",
    "id": "resonance_gain",
@@ -150,9 +527,33 @@
   },
   {
    "kind": "battle",
-   "id": "resonance_ready",
-   "at": 8.4,
+   "id": "miss",
+   "at": 5.5,
+   "volume_db": -6.0
+  },
+  {
+   "kind": "battle",
+   "id": "miss",
+   "at": 6.15,
+   "volume_db": -6.0
+  },
+  {
+   "kind": "battle",
+   "id": "hit_magic",
+   "at": 8.2,
    "volume_db": -4.0
+  },
+  {
+   "kind": "battle",
+   "id": "impact_lethal_edge",
+   "at": 8.74,
+   "volume_db": -1.0
+  },
+  {
+   "kind": "battle",
+   "id": "resonance_ready",
+   "at": 11.4,
+   "volume_db": -3.0
   },
   {
    "kind": "voice",
@@ -163,6 +564,11 @@
    "kind": "voice",
    "id": "crest_awakening/vo_02",
    "at": 5.6
+  },
+  {
+   "kind": "voice",
+   "id": "crest_awakening/assassin",
+   "at": 12.0
   }
  ],
  "end_cues": []

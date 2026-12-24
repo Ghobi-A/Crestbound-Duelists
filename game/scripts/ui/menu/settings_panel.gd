@@ -5,8 +5,8 @@ class_name SettingsPanel
 ## every change persists at once (AudioSettings, GraphicsSettings, ComfortSettings).
 
 const ROWS := [["Master", "Master volume"], ["Music", "Music"], ["Ambience", "Ambience"], ["SFX", "Effects"], ["Voice", "Voices"], ["text_speed", "Text speed"], ["impact", "Screen shake and flashes"],
-	["graphics", "Graphics"], ["fullscreen", "Fullscreen"]]
-const CHOICES := ["text_speed", "impact", "graphics", "fullscreen"]   # rows with a word, not a level
+	["minimap", "Minimap"], ["graphics", "Graphics"], ["fullscreen", "Fullscreen"]]
+const CHOICES := ["text_speed", "impact", "minimap", "graphics", "fullscreen"]   # rows with a word, not a level
 const NOTE_HEIGHT := 9.0
 
 var row := 0

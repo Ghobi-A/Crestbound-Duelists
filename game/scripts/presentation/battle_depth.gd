@@ -30,6 +30,10 @@ const LOOKS := {
 		"foreground": ""},
 	"interior": {"far_y": 52.0, "near_y": 96.0, "blur": 0.6, "haze": Color(0.62, 0.58, 0.66), "haze_strength": 0.08,
 		"motes": Color(1.0, 0.88, 0.7, 0.35), "motes_drift": Vector2(1.0, 0.8), "foreground": ""},
+	"dusk": {"far_y": 40.0, "near_y": 80.0, "blur": 0.5, "haze": Color(0.52, 0.60, 0.78), "haze_strength": 0.06,
+		"motes": Color(0.86, 0.80, 0.72, 0.35), "motes_drift": Vector2(2.5, -0.6), "foreground": ""},
+	"night": {"far_y": 40.0, "near_y": 84.0, "blur": 0.5, "haze": Color(0.46, 0.48, 0.70), "haze_strength": 0.08,
+		"motes": Color(0.70, 0.76, 1.0, 0.35), "motes_drift": Vector2(0.4, -0.5), "foreground": ""},
 }
 
 var stage: Node2D
@@ -40,13 +44,13 @@ var _air: Node2D            # ambient motes, behind the fighting plane
 var _look: Dictionary
 
 
-func build(stage_: Node2D, location: String) -> void:
+func build(stage_: Node2D, mood: String) -> void:
 	stage = stage_
 	_framing = stage.get_parent() as Node2D
 	if not GraphicsSettings.lighting():
 		set_process(false)
 		return
-	_look = LOOKS[BattleAtmosphere.mood_for(location)]
+	_look = LOOKS[mood]
 	_build_depth()
 	_build_particles()
 	_build_foreground(str(_look.foreground))

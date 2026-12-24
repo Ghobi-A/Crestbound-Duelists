@@ -2,7 +2,8 @@
 
 Every music cue Chapter One asks for: what exists, where it plays, and what
 plays until a missing track arrives. Rights for the delivered tracks are in
-`docs/AUDIO_SOURCES.md`.
+`docs/AUDIO_SOURCES.md`. Chapter Two's tracks, with a Suno prompt for each,
+are listed in [MUSIC_CHAPTER_02.md](MUSIC_CHAPTER_02.md).
 
 The runtime is `game/scripts/presentation/audio_router.gd`.
 
@@ -26,7 +27,7 @@ under the cue name. It replaces its fallback in `MUSIC_FALLBACK`.
 | `main_theme` | `music/main_theme.ogg` | 1:52 | title, Quick Battle, title-screen credits | yes |
 | `opening_theme` | `music/opening_theme.ogg` | 1:41 | *The Last Accord* | no (cinematic) |
 | `greymere` | `music/greymere.ogg` | 3:35 | Greymere outdoors ("Silent Echoes") | yes |
-| `greymere_home` | `music/greymere_home.ogg` | 1:27 | inside Greymere's homes and shops (the original Greymere theme) | yes |
+| `greymere_home` | `music/greymere_home.ogg` | 1:27 | the borrowed room and the Lodge in Civara (the original Greymere theme); Greymere's own interiors now keep the outdoor theme | yes |
 | `greymere_battle` | `music/greymere_battle.ogg` | 3:12 | Greymere and Route 01 fights: Route 01 trainers, Joey's Wager and Joey's Rematch ("Silent Echoes Battle") | yes |
 | `greymere_route` | `music/greymere_route.ogg` | 1:24 | Route 01 | yes |
 | `battle` | `music/battle.ogg` | 2:39 | standard battles and the Sealed Choir fallback | yes |
@@ -85,13 +86,12 @@ Cue map for `game/data/cinematics/bond_memory.json` (17 s):
 
 | Time | On screen | Sound |
 |---|---|---|
-| 0.3 s | The chamber fades in | `bond_memory` starts (2.0 s fade in) |
-| 2.4 s | "The chamber. Whole. Lamplit." | Choir holds its note |
-| 5.6 s | Kai's Crest stirs | `resonance_ready` sting |
-| 6.9 s | "...the same single note." | Choir swell |
-| 11.0 s | "Someone at the centre says a word" | `heartbeat` |
-| 13.2 s | The memory breaks | `phase` hit |
-| 15.0 s | Fade to the Choir fight | Music fades out (1.8 s); the boss track takes over |
+| 0.3 s | The chamber as a ruin | `bond_memory` starts (2.0 s fade in) |
+| 2.4 s | It becomes whole, lamplit and full | `resonance_ready` sting; the choir holds its note |
+| 6.7 s | Along the ring of singers | `choir_chant` |
+| 10.6 s | "Someone at the centre says a word" | `heartbeat`, twice |
+| 13.2 s | The memory breaks | `choir_shatter` and `phase` |
+| 14.4 s | Fade to the Choir fight | Music fades out (1.8 s); the boss track takes over |
 
 ## Ambience beds
 

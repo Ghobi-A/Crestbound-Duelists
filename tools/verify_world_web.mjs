@@ -150,15 +150,16 @@ await page.waitForTimeout(500);
 await page.screenshot({path:`${out}/web-kai-house.png`});
 
 // From the bed to the door (tools/build_greymere_world.py, kai_house): left
-// to the table, down to the workbench, two tiles left, down to the door.
+// to the partition, down past its end to the wall, one tile left, face the door.
 mark = await now();
-await walkToWall('ArrowLeft', 'to the table');
+await walkToWall('ArrowLeft', 'to the partition');
 await page.screenshot({path:`${out}/web-walk-1.png`});
-await walkToWall('ArrowDown', 'past the table');
+await walkToWall('ArrowDown', 'to the front wall');
 await page.screenshot({path:`${out}/web-walk-2.png`});
-await walkSteps('ArrowLeft', 2);
+await walkSteps('ArrowLeft', 1);
 await page.screenshot({path:`${out}/web-walk-3.png`});
-await walkToWall('ArrowDown', 'to the door');
+await page.keyboard.press('ArrowDown');
+await page.waitForTimeout(300);
 await page.screenshot({path:`${out}/web-walk-4.png`});
 // Leave. If a slow frame put Kai a tile off, try either side of the door.
 let doorMark = await now();

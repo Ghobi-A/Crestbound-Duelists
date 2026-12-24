@@ -8,6 +8,34 @@ func check(value: bool, description: String) -> void:
 		failures.append(description)
 		push_error(description)
 
+func check_fit(panel: TradePanel) -> void:
+	## The shop says who can wear a piece, what it changes and what suits a Crest.
+	GameState.start_new_game("warrior")
+	GameState.party = [GameState.member("kai")]
+	GameState.add_member("liora", "liora")
+	var kai := GameState.member("kai")
+	var liora := GameState.member("liora")
+	check(GameState.can_wear(kai, "round_shield") and not GameState.can_wear(liora, "round_shield"), "a shield is for Kai, not Liora")
+	check(GameState.wearers("round_shield") == [kai], "the shop knows who in the party can wear it")
+	var change := GameState.gear_change(kai, "round_shield")
+	var before: int = GameState.member_stats(kai)["def"]
+	check(change.has("def") and change.def[1] == before + 5, "and what it would change")
+	panel.open(true)
+	var at: int = panel._items.find_custom(func(i): return str(i.id) == "round_shield")
+	check(at >= 0, "Gell sells a shield")
+	panel.cursor = at
+	panel.target = 0
+	panel._refresh()
+	check(panel._party.text.contains("DEF") and panel._message.text.contains("Kai"), "the shelf shows Kai's change and names him")
+	var shoulder := InputEventAction.new()
+	shoulder.action = "member_next"
+	shoulder.pressed = true
+	panel._unhandled_input(shoulder)
+	check(panel.target == 1 and panel._party.text.contains("can't wear"), "the shoulder button compares the next Duelist")
+	panel.close()
+	await get_tree().process_frame
+
+
 func _ready() -> void:
 	GameState.start_new_game("warrior")
 	check(GameState.crowns == 60 and GameState.inventory.is_empty(), "fresh funds and bag")
@@ -48,5 +76,6 @@ func _ready() -> void:
 	panel._unhandled_input(press)
 	check(GameState.party[0].current_hp == 35 and GameState.inventory.potion == 0, "field UI commits use")
 	panel.close()
+	await check_fit(panel)
 	print("SHOP_SMOKE: %d failures" % failures.size())
 	get_tree().quit(0 if failures.is_empty() else 1)

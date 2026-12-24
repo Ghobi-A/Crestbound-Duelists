@@ -9,7 +9,7 @@ const TEXT_SPEEDS := ["slow", "normal", "fast", "instant"]
 const TEXT_RATES := {"slow": 32.0, "normal": 55.0, "fast": 110.0, "instant": INF}
 const IMPACTS := ["full", "reduced", "off"]
 const IMPACT_SCALE := {"full": 1.0, "reduced": 0.4, "off": 0.0}
-const DEFAULTS := {"text_speed": "normal", "impact": "full", "fullscreen": false}
+const DEFAULTS := {"text_speed": "normal", "impact": "full", "minimap": true, "fullscreen": false}
 
 static var _values: Dictionary = {}
 
@@ -23,6 +23,7 @@ static func value(key: String) -> Variant:
 		# A hand-edited or damaged file falls back instead of failing.
 		if not TEXT_SPEEDS.has(_values.text_speed): _values.text_speed = DEFAULTS.text_speed
 		if not IMPACTS.has(_values.impact): _values.impact = DEFAULTS.impact
+		if not _values.minimap is bool: _values.minimap = DEFAULTS.minimap
 		if not _values.fullscreen is bool: _values.fullscreen = DEFAULTS.fullscreen
 	return _values[key]
 
@@ -40,6 +41,7 @@ static func step(key: String, direction: int) -> void:
 	match key:
 		"text_speed": set_value(key, TEXT_SPEEDS[clampi(TEXT_SPEEDS.find(value(key)) + direction, 0, TEXT_SPEEDS.size() - 1)])
 		"impact": set_value(key, IMPACTS[clampi(IMPACTS.find(value(key)) - direction, 0, IMPACTS.size() - 1)])
+		"minimap": set_value(key, not value(key))
 		"fullscreen":
 			set_value(key, not value(key))
 			apply_window()
@@ -69,6 +71,6 @@ static func apply_window() -> void:
 
 
 static func label(key: String) -> String:
-	if key == "fullscreen":
+	if key in ["fullscreen", "minimap"]:
 		return "On" if value(key) else "Off"
 	return str(value(key)).capitalize()

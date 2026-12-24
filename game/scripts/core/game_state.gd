@@ -252,6 +252,10 @@ func member_build(entry: Dictionary) -> Dictionary:
 	var loadout: Array = entry.get("loadout", [])
 	if not loadout.is_empty():
 		build["move_ids"] = loadout.duplicate()
+	if not GameData.bonded_entities_enabled():
+		build["entity_id"] = ""
+		if build.has("move_ids"):
+			build["move_ids"] = build.move_ids.filter(func(m): return str(GameData.get_move(str(m)).get("class_id", "")) != "entity")
 	var worn := worn_pieces(entry)
 	if worn.size() == 1 and str(entry.get("equipment", "")) != "":
 		build["equipment"] = str(entry.equipment)
@@ -526,6 +530,75 @@ func can_wear(entry: Dictionary, piece_id: String) -> bool:
 	## Gear lists the classes that may wear it; an empty list is anyone's.
 	var classes: Array = GameData.get_equipment(piece_id).get("classes", [])
 	return classes.is_empty() or classes.has(member_class(entry))
+
+
+func wearers(piece_id: String) -> Array:
+	## The party members whose class may wear a piece.
+	return party.filter(func(entry): return can_wear(entry, piece_id))
+
+
+func gear_change(entry: Dictionary, piece_id: String) -> Dictionary:
+	## What a member's numbers would become: {stat: [now, then]} for each stat
+	## that moves when `piece_id` replaces what is worn in its slot.
+	var bonus := func(id: String) -> Dictionary:
+		var sums := {}
+		for effect in GameData.get_equipment(id).get("effects", []) if id != "" else []:
+			if str(effect.get("type", "")) == "stat_bonus":
+				sums[str(effect.stat)] = int(sums.get(str(effect.stat), 0)) + int(effect.amount)
+		return sums
+	var stats := member_stats(entry)
+	for worn in worn_pieces(entry):
+		var adds: Dictionary = bonus.call(str(worn))
+		for stat in adds: stats[stat] = int(stats.get(stat, 0)) + int(adds[stat])
+	var gained: Dictionary = bonus.call(piece_id)
+	var lost: Dictionary = bonus.call(worn_in(entry, str(GameData.get_equipment(piece_id).get("slot", "accessory"))))
+	var change := {}
+	for stat in ["atk", "mag", "def", "res", "spd"]:
+		var by := int(gained.get(stat, 0)) - int(lost.get(stat, 0))
+		if by != 0: change[stat] = [int(stats.get(stat, 0)), int(stats.get(stat, 0)) + by]
+	return change
+
+
+func calling(build: Dictionary) -> String:
+	## A Duelist's Crest and class as one name: "Azure Guardian". The Crest
+	## decides the class, so the player never has to match two lists.
+	var crest_id := str(build.get("crest_id", ""))
+	var class_id := str(build.get("class_id", ""))
+	var crest := str(GameData.get_crest(crest_id).get("name", crest_id)) if crest_id != "" else ""
+	var trade := str(GameData.get_class_record(class_id).get("name", class_id.capitalize())) if class_id != "" else ""
+	if crest != "" and trade != "":
+		return "%s %s" % [crest.trim_suffix(" Crest"), trade]
+	return crest if crest != "" else (trade if trade != "" else "Unbonded")
+
+
+# What feeds a Crest's Resonance, and the stat that helps it along.
+const CREST_LIKES := {"braced": ["def", "res"], "damage_taken": ["def", "res"], "ally_protected": ["def", "res"],
+	"gambit_used": ["atk"], "gambit_hit": ["atk"], "hit_landed": ["spd", "atk"],
+	"magical_hit": ["mag"], "status_applied": ["mag"], "hit_hexed_target": ["mag"], "hit_debuffed_target": ["mag"]}
+
+
+func suits_crest(entry: Dictionary, piece_id: String) -> bool:
+	## A hint, never a rule (gear is limited by class): the piece feeds this
+	## Crest's Resonance, or its main stat serves what does, or it covers the
+	## Crest's weakness.
+	var crest := GameData.get_crest(str(member_build(entry).get("crest_id", ""))) if str(member_build(entry).get("crest_id", "")) != "" else {}
+	var gains: Dictionary = crest.get("resonance_gain", {})
+	if gains.is_empty(): return false
+	var liked := {}
+	for event in gains:
+		if int(gains[event]) >= 8:
+			for stat in CREST_LIKES.get(event, []): liked[stat] = true
+	var main := {"stat": "", "amount": 0}
+	for effect in GameData.get_equipment(piece_id).get("effects", []):
+		match str(effect.get("type", "")):
+			"resonance_on_event":
+				if gains.has(str(effect.event)): return true
+			"affinity":
+				for prop in crest.get("affinity_profile", {}).get("weak", []):
+					if prop in effect.get("remove_weak", []) or prop in effect.get("add_resist", []): return true
+			"stat_bonus":
+				if int(effect.amount) > int(main.amount): main = effect
+	return liked.has(str(main.stat))
 
 
 func _set_worn(entry: Dictionary, slot: String, piece_id: String) -> void:

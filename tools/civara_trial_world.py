@@ -37,11 +37,18 @@ def _exit(tiles, direction, destination, spawn_id, verb="Travel", **extra):
                 transition_type="fade", verb=verb, marker=True, steps=False, **extra)
 
 
+# Each district's track; docs/MUSIC_CHAPTER_02.md has the prompts and the
+# stand-ins that play until a track is delivered.
+MUSIC = {"registry_room": "lodge_night", "candidates_lodge": "lodge_night", "accord_hall": "accord_hall",
+         "civara_forum": "civara_festival", "trial_yard": "trial_yard", "crossing_gate": "lower_civara",
+         "lower_civara": "lower_civara"}
+
+
 def _place(location_id, name, subtitle, grid, **fields):
     place = {
         "id": location_id, "name": name, "subtitle": subtitle, "hud_name": name,
         "scene": f"res://scenes/overworld/{location_id}.tscn", "rows": _rows(grid), "interior": False,
-        "music_id": "civara", "ambience_id": "civara", "props": [], "npcs": [], "spawn_points": {}, "doors": [],
+        "music_id": MUSIC.get(location_id, "civara"), "ambience_id": "civara", "props": [], "npcs": [], "spawn_points": {}, "doors": [],
         "exits": [], "interactions": [], "lights": [], "triggers": [], "recovery": dict(REST),
     }
     place.update(fields)

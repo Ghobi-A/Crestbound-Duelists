@@ -75,7 +75,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 		})
 	entries.append({
 		"label": "Brace", "kind": "brace", "move": {}, "enabled": true, "note": "",
-		"description": "Halves hits this round; a telegraph lands at a quarter. A blocked hit readies Riposte: next attack +25%, +10 Resonance. Back-to-back Braces guard less.",
+		"description": _describe_brace(unit),
 	})
 	# Items: one entry that opens the bag (see build_items).
 	var usable := usable_items(inventory)
@@ -91,6 +91,16 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 	_ensure_valid_cursor(1)
 	_heading = unit.display_name
 	_refresh_layout()
+
+
+static func _describe_brace(unit: BattleUnit) -> String:
+	var text := "Halves hits this round; a telegraph lands at a quarter. "
+	if unit.riposte_moves.is_empty():
+		return text + "A blocked hit readies Riposte: next attack +25%, +10 Resonance. Back-to-back Braces guard less."
+	# Before he has a Crest, Kai's guard earns him another move.
+	var swap: String = unit.riposte_moves.keys()[0]
+	var from := str(unit.moves.filter(func(m): return unit.move_id_of(m) == swap).map(func(m): return m.get("name", swap)).front()) if unit.moves.any(func(m): return unit.move_id_of(m) == swap) else swap.capitalize()
+	return text + "Block a hit and your next %s is a %s: harder, and it staggers. Not from back-to-back Braces." % [from, str(unit.riposte_moves[swap].get("name", ""))]
 
 
 static func usable_items(inventory: Dictionary) -> Array:

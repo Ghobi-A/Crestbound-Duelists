@@ -188,6 +188,14 @@ static func grade_material(mood: String, place := "") -> ShaderMaterial:
 		shader.set_shader_parameter("warm", Color(1.04, 1.0, 0.91))
 		shader.set_shader_parameter("cool", Color(0.84, 0.86, 1.0))
 		shader.set_shader_parameter("vignette", 0.19)
+	elif mood == "dusk":
+		shader.set_shader_parameter("warm", Color(1.04, 0.90, 0.78))
+		shader.set_shader_parameter("cool", Color(0.72, 0.76, 0.98))
+		shader.set_shader_parameter("vignette", 0.24)
+	elif mood == "night":
+		shader.set_shader_parameter("warm", Color(0.90, 0.92, 1.0))
+		shader.set_shader_parameter("cool", Color(0.68, 0.72, 1.02))
+		shader.set_shader_parameter("vignette", 0.28)
 	elif mood == "outdoor":
 		var look := hour_look(place)
 		for key in ["warm", "cool", "vignette"]:

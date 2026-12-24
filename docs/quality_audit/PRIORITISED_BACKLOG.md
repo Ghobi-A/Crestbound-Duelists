@@ -6,7 +6,7 @@ hours, M is days, L is a week or more of ordinary development.
 
 **Needs your decision** marks a redesign.
 
-## Status, 23 December 2026
+## Status, 24 December 2026
 
 You approved every redesign. The entries below keep their original wording as
 the record of what was found.
@@ -23,8 +23,20 @@ the record of what was found.
 | 12 | Done | The second wave ends in 8 rounds or fewer |
 | 14, 16, 17 | Done | |
 | 21 | Partly | Clerk, Provisioner, Registrar and Assessor have figures; festival visitors are recoloured townspeople |
-| 6, 13 | Yours | Five first-time players; the Court background |
+| 6 | Yours | Five first-time players |
+| 13 | Done | The Court's first two floors and their battlefields were redrawn |
 | 15, 18, 20, 22 | Open | |
+
+**Found and fixed, 23 December:** with Bonded Entities switched off, the mage's
+assessor in Civara had become a wall (20 losses in 7 automated runs, up to ten in a
+row). The mage, sorcerer and assassin assessors were made weaker. If Entities come back, look at these three again.
+
+**Changed, 24 December:** the owner found every fight but the Rejected easy. Harder
+now: the Squire, Danfor, Old Greymaw, both stair fights, the second Gallery wave,
+protecting Joey, the Anchor, the Choir, Joey's rematch, five of the six assessors and
+the seep. Over twelve matched automated
+runs of both chapters, careful play lost 21 fights (17 before) and careless play 40 (25
+before). Careful play should win each fight 70 to 100% of the time from full health.
 
 **New finding, not changed:** *two Riven Wisps on the stair* beats novice play
 four times running in about half the automated runs. Retry starts with the same

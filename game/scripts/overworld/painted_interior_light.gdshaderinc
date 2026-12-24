@@ -9,6 +9,8 @@ uniform int window_count = 0;
 uniform vec4 floor_rect = vec4(2.0, 3.0, 20.0, 12.0);
 uniform vec2 shaft_dir = vec2(0.55, 1.0);
 uniform float ambient = 0.8;
+uniform vec3 sun = vec3(0.13, 0.1066, 0.065);
+uniform float brightest = 0.22;
 
 float pools(vec2 p, float time) {
 	float total = 0.0;
@@ -48,6 +50,5 @@ vec4 interior_light(vec2 p, float time, bool additive) {
 		return vec4(mix(vec3(0.55, 0.52, 0.62), vec3(1.0), lit), 1.0);
 	}
 	vec3 candle = vec3(1.0, 0.66, 0.32) * pool * 0.13;
-	vec3 sun = vec3(1.0, 0.82, 0.5) * shaft * 0.13;
-	return vec4(min(candle + sun, vec3(0.22)), 1.0);
+	return vec4(min(candle + sun * shaft, vec3(brightest)), 1.0);
 }

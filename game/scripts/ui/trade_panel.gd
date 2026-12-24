@@ -29,6 +29,7 @@ var _description: Label
 var _party: Label
 var _message: Label
 var _items: Array = []
+var _result := ""   # what the last purchase or use said, until the cursor moves
 
 func _ready() -> void:
 	layer = 9
@@ -83,11 +84,13 @@ func open(as_shop: bool, shop_title := "GELL'S GOODS") -> void:
 			_items.append(piece.merged({"gear": true}))
 	cursor = 0
 	target = 0
-	_message.text = ""
+	_result = ""
 	_scroll = 0
 	# Prompts name the buttons on the device in hand (HintBar), never fixed keys.
 	_hints.set_items([["move_v", "Choose"], ["interact", "Buy"], ["cancel", "Leave"]] if shopping
 		else [["move_v", "Choose"], ["move_h", "Duelist"], ["interact", "Use"], ["cancel", "Leave"]])
+	if shopping and GameState.party.size() > 1:
+		_hints.set_items([["move_v", "Choose"], ["member", "Duelist"], ["interact", "Buy"], ["cancel", "Leave"]])
 	active = true
 	visible = true
 	AudioRouter.play_sfx("ui", "shop_open" if shopping else "confirm")
@@ -125,6 +128,9 @@ func _refresh() -> void:
 			else:
 				_owned[i].text = ("OWN %d" if shopping else "x%d") % int(GameState.inventory.get(id, 0))
 			var colour := UiStyle.GOLD_BRIGHT if index == cursor else UiStyle.TEXT
+			if item.get("gear", false) and GameState.wearers(id).is_empty():
+				colour = Color(UiStyle.TEXT_DIM, 0.95 if index == cursor else 0.6)   # nobody here can wear it
+			_icons[i].modulate = Color(1, 1, 1, 0.45) if item.get("gear", false) and GameState.wearers(id).is_empty() else Color.WHITE
 			_rows[i].add_theme_color_override("font_color", colour)
 			_prices[i].add_theme_color_override("font_color", colour)
 	if _items.is_empty():
@@ -134,6 +140,42 @@ func _refresh() -> void:
 	var member: Dictionary = GameState.party[target] if target < GameState.party.size() else {}
 	var maximum := GameState.member_max_hp(member) if not member.is_empty() else 1
 	_party.text = "USE ON  ◀ %s  %d/%d HP ▶" % [str(member.get("name", "")), GameState.member_hp(member) if not member.is_empty() else 0, maximum] if not shopping else ""
+	if shopping and not _items.is_empty() and _items[cursor].get("gear", false):
+		_party.text = _fit_line(member, str(_items[cursor].id))
+	_party.add_theme_color_override("font_color", UiStyle.GOLD_BRIGHT if _party.text == "" or member.is_empty() or not shopping or GameState.can_wear(member, str(_items[cursor].id)) else UiStyle.TEXT_DIM)
+	if shopping and _result == "" and not _items.is_empty() and _items[cursor].get("gear", false):
+		_message.text = _who_line(str(_items[cursor].id))
+	else:
+		_message.text = _result
+
+
+func _fit_line(member: Dictionary, piece_id: String) -> String:
+	## The chosen Duelist in this piece: "Kai   ATK 62 > 67   suits the Azure Guardian".
+	if member.is_empty():
+		return ""
+	var first := str(member.get("name", "")).trim_prefix("Warden ").trim_prefix("Specialist ").get_slice(" ", 0)
+	if not GameState.can_wear(member, piece_id):
+		return "%s can't wear this." % first
+	if GameState.worn_pieces(member).has(piece_id):
+		return "%s is wearing this." % first
+	var parts: Array = []
+	var change := GameState.gear_change(member, piece_id)
+	for stat in change:
+		parts.append("%s %d > %d" % [str(stat).to_upper(), change[stat][0], change[stat][1]])
+	var line := "%s   %s" % [first, "   ".join(parts) if not parts.is_empty() else "no change to stats"]
+	if GameState.suits_crest(member, piece_id):
+		line += "   Suits the %s." % GameState.calling(GameState.member_build(member))
+	return line
+
+
+func _who_line(piece_id: String) -> String:
+	## Whose class may wear a piece, in the party and at large.
+	var classes: Array = GameData.get_equipment(piece_id).get("classes", [])
+	if classes.is_empty():
+		return "Anyone can wear this."
+	var trades := ", ".join(classes.map(func(c): return str(GameData.get_class_record(str(c)).get("name", c))))
+	var here := GameState.wearers(piece_id).map(func(m): return str(m.get("name", "")).trim_prefix("Warden ").trim_prefix("Specialist ").get_slice(" ", 0))
+	return "For %s: %s." % [", ".join(here), trades] if not here.is_empty() else "Nobody with you can wear this. For: %s." % trades
 
 static func _gear_tag(piece: Dictionary) -> String:
 	## A short slot label for the stock column.
@@ -147,21 +189,25 @@ func _unhandled_input(event: InputEvent) -> void:
 		close()
 	elif event.is_action_pressed("move_up"):
 		AudioRouter.play_sfx("ui", "move")
+		_result = ""
 		cursor = wrapi(cursor - 1, 0, maxi(1, _items.size()))
 	elif event.is_action_pressed("move_down"):
 		AudioRouter.play_sfx("ui", "move")
+		_result = ""
 		cursor = wrapi(cursor + 1, 0, maxi(1, _items.size()))
-	elif not shopping and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")):
+	elif GameState.party.size() > 1 and (event.is_action_pressed("move_left") or event.is_action_pressed("move_right")
+			or event.is_action_pressed("member_prev") or event.is_action_pressed("member_next")):
 		AudioRouter.play_sfx("ui", "move")
-		target = wrapi(target + (-1 if event.is_action_pressed("move_left") else 1), 0, maxi(1, GameState.party.size()))
+		_result = ""
+		target = wrapi(target + (-1 if event.is_action_pressed("move_left") or event.is_action_pressed("member_prev") else 1), 0, GameState.party.size())
 	elif event.is_action_pressed("interact") and not _items.is_empty():
 		var id := str(_items[cursor].id)
 		var is_gear := bool(_items[cursor].get("gear", false))
 		var before := GameState.equipment_owned.size() if is_gear else int(GameState.inventory.get(id, 0))
 		if is_gear:
-			_message.text = GameState.purchase_charm(id)
+			_result = GameState.purchase_charm(id)
 		else:
-			_message.text = GameState.purchase_item(id) if shopping else GameState.use_item(id, target)
+			_result = GameState.purchase_item(id) if shopping else GameState.use_item(id, target)
 		var after := GameState.equipment_owned.size() if is_gear else int(GameState.inventory.get(id, 0))
 		if before == after:
 			AudioRouter.play_sfx("ui", "denied")

@@ -2,7 +2,7 @@
   "frame_width": 256,
   "frame_height": 224,
   "columns": 8,
-  "frame_count": 34,
+  "frame_count": 78,
   "anchor": [
     147.0,
     216
@@ -40,6 +40,40 @@
       "count": 5,
       "fps": 9,
       "loop": false
+    },
+    "binding_glyph": {
+      "start": 34,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 5
+    },
+    "starfall": {
+      "start": 44,
+      "count": 10,
+      "fps": 14,
+      "loop": false,
+      "contact": 7
+    },
+    "brace": {
+      "start": 54,
+      "count": 4,
+      "fps": 14,
+      "loop": false
+    },
+    "mind_pierce": {
+      "start": 58,
+      "count": 9,
+      "fps": 14,
+      "loop": false,
+      "contact": 6
+    },
+    "fireball": {
+      "start": 67,
+      "count": 11,
+      "fps": 14,
+      "loop": false,
+      "contact": 5
     }
   }
 }

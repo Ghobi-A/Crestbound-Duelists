@@ -12,7 +12,9 @@ frame, no drop shadow.
 Conversations and the Party page use detailed paintings; battles keep the
 sprites. All 25 figures are in, cut from the sheets in `docs/visual_refs/` by
 `tools/build_story_figures.py`. Kai, Joey, Lena, Tamsin and the Clerk come from
-the newest one, `story_standard_sheet.png`, which is the style to match.
+the newest one, `story_standard_sheet.png`, which is the style to match. Unbonded
+Kai has since been replaced by the owner's own picture,
+`story_kai_unbonded.webp`.
 
 **For new speakers** (Civara's Registry Clerk, Provisioner, Stall Keeper,
 Waiting Courier and Visiting Duelist are next), attach
@@ -56,7 +58,7 @@ fighters can be lined up with the new floor. Attach the current picture:
 
 ## 3. ChatGPT: Crest stones
 
-Shown large on the Crests page; until then a stone is drawn in code. Path
+Shown large on the Class page; until then a stone is drawn in code. Path
 `game/assets/ui/art/crests/<name>`, 1024x1536.
 
 > A single upright cut crystal, [COLOUR], floating, seen straight on. Sharp

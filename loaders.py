@@ -211,6 +211,9 @@ def _combat_config() -> dict[str, float]:
         if not isinstance(raw.get(key), dict) or not raw[key]:
             raise DataValidationError(f"combat_config.yaml: '{key}' must be a non-empty mapping.")
         config[key] = raw[key]
+    if not isinstance(raw.get("bonded_entities_enabled"), bool):
+        raise DataValidationError("combat_config.yaml: bonded_entities_enabled must be true or false.")
+    config["bonded_entities_enabled"] = raw["bonded_entities_enabled"]
     if "legacy" not in raw["ai_profiles"]:
         raise DataValidationError("combat_config.yaml: ai_profiles must define 'legacy'.")
     for name, profile in raw["ai_profiles"].items():
@@ -744,12 +747,27 @@ def _encounters() -> dict[str, dict]:
             or not isinstance(elsewhere.get("flags", []), list)
         ):
             raise DataValidationError(f"{where}: defeat_return needs location/spawn strings and a flags list.")
+        # A fight in one corner of a place can be staged before its own picture.
+        backdrop = record.get("battle_backdrop")
+        if backdrop is not None and (
+            not isinstance(backdrop, dict)
+            or not isinstance(backdrop.get("image"), str)
+            or backdrop.get("light", "day") not in {"day", "dusk", "night"}
+        ):
+            raise DataValidationError(f"{where}: battle_backdrop needs an image name and a light of day, dusk or night.")
         level = record.get("level", 1)
         if not isinstance(level, int) or isinstance(level, bool) or not 1 <= level <= load_progression()["max_level"]:
             raise DataValidationError(f"{where}: level must be an integer from 1 to progression max_level.")
         start = record.get("start_resonance", 0)
         if not isinstance(start, int) or not 0 <= start <= 100:
             raise DataValidationError(f"{where}: start_resonance must be an integer in [0, 100].")
+        # The foes' stats against each class Kai can be, on top of stat_scale.
+        measures = record.get("class_scale", {})
+        if not isinstance(measures, dict) or any(c not in classes or not isinstance(m, dict) for c, m in measures.items()):
+            raise DataValidationError(f"{where}: class_scale must map class ids to stat factors.")
+        for stat_name, factor in (pair for m in measures.values() for pair in m.items()):
+            if stat_name not in STAT_KEYS or isinstance(factor, bool) or not isinstance(factor, (int, float)) or factor <= 0:
+                raise DataValidationError(f"{where}: class_scale factors must be positive numbers for {STAT_KEYS}.")
         granted = record.get("player_passives", [])
         if not isinstance(granted, list) or any(p not in _passives() for p in granted):
             raise DataValidationError(f"{where}: player_passives must list known passive ids.")
@@ -1175,6 +1193,9 @@ def _cast() -> dict[str, dict]:
         resist = record.get("status_resist", 0)
         if not isinstance(resist, (int, float)) or not 0 <= resist < 1:
             raise DataValidationError(f"{where}: status_resist must be a chance in [0, 1).")
+        swaps = record.get("riposte_moves", {})
+        if not isinstance(swaps, dict) or any(m not in _moves() for pair in swaps.items() for m in pair):
+            raise DataValidationError(f"{where}: riposte_moves must map a known move to a known move.")
         validate_build(where, record)
     return records
 

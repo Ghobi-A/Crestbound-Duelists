@@ -87,3 +87,49 @@ def test_guard_break_ignores_brace_and_earns_no_riposte():
     events: list = []
     battle._land_hit(foe, kai, breaker, "", False, events)
     assert not any(e["type"] == "riposte" for e in events)
+
+
+# ── Counterblow: what the guard earns Kai before he has a Crest ──────
+
+def _unbonded():
+    data = pc.GameData.load()
+    cast = loaders.load_cast()
+    builds = [{k: v for k, v in cast[name].items() if k != "id"} for name in ("kai_unbonded", "danfor")]
+    battle = pc.Battle({"enemy_party": [builds[1]], "objective": "defeat_all"}, [builds[0]], data, pc.Dice(7), {})
+    return data, battle, battle.player_units[0], battle.enemy_units[0]
+
+
+def _offered(kai):
+    return [kai.move_id_of(m) for m in kai.command_moves()]
+
+
+def test_a_held_guard_turns_strike_into_counterblow():
+    data, battle, kai, foe = _unbonded()
+    assert "kai_strike" in _offered(kai) and "counterblow" not in _offered(kai)
+    kai.brace()
+    battle._land_hit(foe, kai, foe.moves[0], "", False, [])
+    offered = _offered(kai)
+    assert "counterblow" in offered and "kai_strike" not in offered
+    # One move changes; the rest of the kit stays in its place.
+    assert len(offered) == len(kai.moves)
+    counter = kai.command_moves()[offered.index("counterblow")]
+    assert counter["staggers"] and counter["power"] > data.moves["kai_strike"]["power"]
+    battle._spend_riposte(kai, counter)
+    assert "kai_strike" in _offered(kai)
+
+
+def test_back_to_back_braces_earn_no_counterblow():
+    _data, battle, kai, foe = _unbonded()
+    kai.brace()
+    kai.brace_streak = 1
+    kai.brace()
+    battle._land_hit(foe, kai, foe.moves[0], "", False, [])
+    assert "counterblow" not in _offered(kai)
+
+
+def test_counterblow_is_never_learned_or_equipped():
+    kits = [m for record in loaders.load_classes().values()
+            for m in [*record["move_ids"], *record.get("unlockable_moves", [])]]
+    kits += [m for build in loaders.load_cast().values() for m in build.get("move_ids", [])]
+    assert "counterblow" not in kits
+    assert [b for b in loaders.load_cast().values() if b.get("riposte_moves")] == [loaders.load_cast()["kai_unbonded"]]

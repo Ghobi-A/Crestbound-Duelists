@@ -64,13 +64,16 @@ FIGURES = {
         "orrin": ((1005, 550, 1185, 1005), 835),
     },
     STANDARD: {
-        "kai_unbonded": ((60, 2, 400, 660), 420),
         "clerk": ((480, 2, 745, 660), 420),
         "tamsin": ((800, 2, 1140, 660), 420),
         "lena": ((1180, 2, 1505, 660), 420),
         "joey": ((1560, 2, 1935, 660), 420),      # the sheet labels him Gell
     },
 }
+
+# Pictures the owner drew one at a time: {id: (file, height kept)}. Sharper than
+# the sheets, so these are imported with mipmaps.
+DELIVERED = {"kai_unbonded": (ROOT / "docs/visual_refs/story_kai_unbonded.webp", 700)}
 
 
 def backdrop(away: np.ndarray, near: int) -> np.ndarray:
@@ -139,8 +142,29 @@ def cut(sheet: np.ndarray, box: tuple, bottom: int, near: int = NEAR, by_hue: bo
     return image
 
 
+def delivered(path: Path, tall: int) -> Image.Image:
+    """A picture that arrived already cut out: faint haze and specks cleaned
+    off, trimmed, and the head put in the middle like the rest."""
+    art = np.asarray(Image.open(path).convert("RGBA")).copy()
+    label, _ = ndimage.label(art[..., 3] > 40)
+    body = label == int(np.argmax(np.bincount(label.ravel())[1:])) + 1
+    art[..., 3] = np.where(ndimage.binary_dilation(body, iterations=1), art[..., 3], 0)
+    ys, xs = np.nonzero(body)
+    art = art[ys.min(): ys.max() - 3, xs.min(): xs.max() + 1]     # the last rows fade out
+    head = int(np.median(np.nonzero(art[: art.shape[0] * 30 // HEIGHT, :, 3] > 40)[1]))
+    spare = art.shape[1] - 2 * head
+    art = np.pad(art, ((0, 0), (max(0, spare), max(0, -spare)), (0, 0)))
+    # Scaled with the colour weighted by its cover, so no dark or pale rim creeps in.
+    image = Image.fromarray(art).convert("RGBa")
+    return image.resize((round(image.width * tall / image.height), tall), Image.LANCZOS).convert("RGBA")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    for name, (path, tall) in DELIVERED.items():
+        image = delivered(path, tall)
+        image.save(OUT / f"{name}.png", optimize=True)
+        print(name, image.size)
     for source, figures in FIGURES.items():
         sheet = np.asarray(Image.open(source).convert("RGB")).astype(np.float32)
         for name, (box, bottom) in figures.items():

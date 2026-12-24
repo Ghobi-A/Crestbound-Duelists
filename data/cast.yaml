@@ -11,6 +11,7 @@
 #   move_ids     the equipped moves (default: the class kit + Entity move)
 #   affinity     {weak, resist, weak_elements, resist_elements} (default: the
 #                Crest's affinity_profile; elements as in combat_config.yaml)
+#   riposte_moves  {move: move} offered instead while a Riposte is ready
 #   ai_profile   enemy decision profile (combat_config.yaml ai_profiles)
 #   phases       boss phases: trigger, moves, rotation, affinity, banner, passives
 #   tags         e.g. protected (losing them loses), target (defeat_target)
@@ -26,6 +27,7 @@ cast:
     class_id: ""
     stats: {hp: 94, atk: 62, def: 54, mag: 40, res: 46, spd: 54}
     move_ids: [kai_strike, shoulder_check, wild_swing]
+    riposte_moves: {kai_strike: counterblow}
     position: front
     sprite_key: kai_unbonded
 
@@ -44,7 +46,7 @@ cast:
     class_id: guardian
     crest_id: azure_crest
     entity_id: storm_lion
-    move_ids: [shield_bash, fortify, avalanche, lionfall_verdict]
+    move_ids: [shield_bash, fortify, avalanche, shield_toss]        # lionfall_verdict once Entities are on
     position: front
     sprite_key: elara
 
@@ -53,7 +55,7 @@ cast:
     class_id: sorcerer
     crest_id: eclipse_crest
     entity_id: grave_stag
-    move_ids: [flame, hex, voidfire, procession_of_antlers]
+    move_ids: [flame, hex, voidfire, withering_curse]   # procession_of_antlers once Entities are on
     position: back
     sprite_key: hale
 
@@ -88,7 +90,7 @@ cast:
     class_id: assassin
     # Re-tuned for Brace's half-damage guard (Pounce braced lands at a quarter)
     # and for the turn Old Blood spends on its buff.
-    stat_scale: {hp: 2.55, atk: 1.08, def: 1.05}
+    stat_scale: {hp: 2.65, atk: 1.1, def: 1.05}
     position: front
     sprite_key: greymaw
     # Crestless gauge: Old Blood answers once it is full (Enraged only).
@@ -149,7 +151,7 @@ cast:
     name: The Sealed Choir
     class_id: neutral
     # Playtest round 3: shorter (about 12-19 tactical rounds, was 19-30); magic up a touch.
-    stat_scale: {hp: 6.5, mag: 3.4, res: 1.1}
+    stat_scale: {hp: 6.0, mag: 3.3, res: 1.1}   # eased from 6.5/3.4 with the Entities off
     position: front
     sprite_key: sealed_choir
     # Crestless gauge: the Final Verse answers once it is full (Collapse only).

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from loaders import RESONANCE_EVENTS, load_crests, load_encounters
+import party_combat as pc
+from loaders import RESONANCE_EVENTS, load_classes, load_crests, load_encounters
 
 
 def test_prototype_encounters_present():
@@ -63,3 +64,29 @@ def test_resonance_rules_differ_between_crests():
         if crest.get("recognised", True)
     }
     assert len(signatures) == 6
+
+
+def test_class_scale_measures_the_foes_against_the_leaders_class():
+    data = pc.GameData.load()
+    encounter = {"objective": "defeat_all", "class_scale": {"mage": {"hp": 1.5, "spd": 0.5}},
+                 "enemy_party": [{"class_id": "warrior", "stat_scale": {"hp": 2.0}}, {"class_id": "warrior"}]}
+
+    def foes(leader):
+        party = [{"class_id": leader}, {"class_id": "mage"}]
+        return [unit.base_stats for unit in pc.Battle(encounter, party, data, pc.Dice(1)).enemy_units]
+
+    base = load_classes()["warrior"]["base_stats"]
+    plain, measured = foes("guardian"), foes("mage")
+    # Only the first member's class counts, and only the stats it names.
+    assert [f["hp"] for f in plain] == [base["hp"] * 2, base["hp"]]
+    assert [f["hp"] for f in measured] == [base["hp"] * 3, int(base["hp"] * 1.5)]
+    assert [f["spd"] for f in measured] == [base["spd"] // 2] * 2
+    assert measured[0]["atk"] == plain[0]["atk"]
+    assert encounter["enemy_party"][1] == {"class_id": "warrior"}
+
+
+def test_fights_measured_by_class_cover_every_class():
+    measured = {eid: e["class_scale"] for eid, e in load_encounters().items() if e.get("class_scale")}
+    assert "court_sealed_choir" in measured
+    for encounter_id, scales in measured.items():
+        assert set(scales) == set(load_classes()), encounter_id

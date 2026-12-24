@@ -7,11 +7,13 @@ class_name PaintedInterior
 
 const DIRECTORY := "res://assets/environment/painted/"
 const ROOM := preload("res://scripts/overworld/painted_interior.gdshader")
+const WATER := preload("res://scripts/overworld/court_water.gdshader")
 const PASSES := [preload("res://scripts/overworld/painted_interior_shade.gdshader"), preload("res://scripts/overworld/painted_interior_glow.gdshader")]
 const TILE := 16
 const WALL_ROWS := 2
 # Display widths (logical px) of decor, scaled from their source art.
 const WIDTHS := {"window": 16.0, "banner": 11.0, "sconce": 9.0,
+	"court_breach": 86.0, "court_roots": 58.0, "court_steps": 54.0, "court_drowned": 22.0, "court_bridge": 64.0,
 	"court_pillar": 30.0, "court_brazier": 9.0, "court_rubble": 18.0, "court_rubble_b": 18.0, "court_stair": 40.0}
 
 ## Rugs per room: [centre in tiles, width in tiles, texture].
@@ -28,6 +30,9 @@ const RUGS := {
 	"accord_hall": [[Vector2(13.0, 10.2), 4.6, "rug"], [Vector2(13.0, 13.5), 2.4, "rug"]],
 	"candidates_lodge": [[Vector2(7.5, 7.7), 5.6, "rug_red"], [Vector2(17.0, 7.2), 3.4, "rug"]],
 }
+## Statues standing in a room's water: [foot in tiles, mirrored].
+const DROWNED := {"court_gallery": [[Vector2(8.7, 9.2), false], [Vector2(22.6, 8.9), true]]}
+const BRIDGE_DECK := Vector2(72, 148)   # the walkway inside court_bridge.png
 var location_id := ""
 var rows: Array = []
 var props: Array = []
@@ -42,6 +47,8 @@ var sconces: Array[Vector2] = []
 ## cold underground stone with still water on "~" tiles.
 var style := "candlelit"
 const COURT_TINT := Color(0.50, 0.58, 0.73)
+# Pieces painted cold already: the room's tint would turn them blue.
+const PALE_STONE := Color(1.62, 1.26, 0.98)
 const NIGHT_STAGES := ["lodge_night"]
 
 
@@ -59,7 +66,8 @@ func setup(location: Dictionary) -> void:
 func _ready() -> void:
 	var room := ShaderMaterial.new()
 	room.shader = ROOM
-	var floors := {"candlelit": ["wood_floor.png", Vector2(8, 4)], "civic": ["paving.png", Vector2(6.8, 6.8)]}
+	var floors := {"candlelit": ["wood_floor.png", Vector2(8, 4)], "civic": ["paving.png", Vector2(6.8, 6.8)],
+		"court": ["paving.png", Vector2(6.0, 6.0)]}
 	var boards: Array = floors.get(style, ["cobble.png", Vector2(4, 4)])
 	room.set_shader_parameter("floor_tex", load(DIRECTORY + str(boards[0])))
 	room.set_shader_parameter("floor_span", boards[1])
@@ -71,12 +79,15 @@ func _ready() -> void:
 	room.set_shader_parameter("door_rect", _vec4(door_rect))
 	room.set_shader_parameter("wall_rows", float(WALL_ROWS))
 	room.set_shader_parameter("wall_warmth", 0.15 if style == "court" else 1.0)
+	room.set_shader_parameter("ruin", 1.0 if style == "court" else 0.0)
 	material = room
 	if style == "court":
 		modulate = COURT_TINT   # the decor; the room itself takes it as a uniform
 		room.set_shader_parameter("tint", Vector3(COURT_TINT.r, COURT_TINT.g, COURT_TINT.b))
 		_build_water()
 		_dress_court()
+		if location_id == "court_stair":
+			_open_breach()
 		if location_id == "court_chamber":
 			_build_chamber_inlay()
 	else:
@@ -89,121 +100,81 @@ func _ready() -> void:
 
 
 func _build_water() -> void:
-	## A painted pool. The depth gradient and the broken stone coping are baked
-	## once into an overlay; only the shimmer and drifting leaves redraw.
-	var cells: Array[Vector2i] = []
-	for y in rows.size():
-		for x in str(rows[y]).length():
-			if _water_at(Vector2i(x, y)):
-				cells.append(Vector2i(x, y))
-	if cells.is_empty():
-		return   # before the node exists: a dry room must not leave one behind
-	var water := Node2D.new()
-	water.z_as_relative = false
-	water.z_index = -17
-	var texture: Texture2D = preload("res://assets/environment/painted/water.png")
-	var source_step := texture.get_size() / 4.0
-	water.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	var lo := cells[0]
-	var hi := cells[0]
-	for tile in cells:
-		lo = Vector2i(mini(lo.x, tile.x), mini(lo.y, tile.y))
-		hi = Vector2i(maxi(hi.x, tile.x), maxi(hi.y, tile.y))
-	var overlay := ImageTexture.create_from_image(_bake_pool(cells, lo, hi))
-	water.draw.connect(func() -> void:
-		var t := Time.get_ticks_msec() / 1000.0
-		for tile: Vector2i in cells:
-			var cell := Rect2(Vector2(tile) * TILE, Vector2.ONE * TILE)
-			var sample := Rect2(Vector2(tile.x % 4, tile.y % 4) * source_step, source_step)
-			water.draw_texture_rect_region(texture, cell, sample, Color(1.35, 1.7, 1.85))
-		# Shimmer: short highlight strokes drifting with the current.
-		for tile: Vector2i in cells:
-			var h := (tile.x * 7 + tile.y * 13) % 5
-			if h > 1:
-				continue
-			var cell_pos := Vector2(tile) * TILE
-			var drift := fmod(t * 3.0 + h * 5.0 + tile.x * 2.3, TILE - 8.0)
-			var y := 5.0 + float((tile.x * 5 + tile.y * 3) % 7)
-			var glow := 0.35 + 0.2 * sin(t * 1.7 + tile.x + tile.y * 2.0)
-			water.draw_line(cell_pos + Vector2(drift, y), cell_pos + Vector2(drift + 6.0, y), Color(0.85, 1.0, 1.0, glow), 0.9)
-		# A few leaves drift slowly along the pool.
-		var first := Vector2(lo) * TILE
-		var span := Vector2(hi - lo + Vector2i.ONE) * TILE
-		for i in 5:
-			var x := first.x + fmod(i * 61.0 + t * (1.5 + i * 0.4), span.x)
-			var y := first.y + 7.0 + fmod(i * 23.0, maxf(1.0, span.y - 14.0)) + sin(t * 0.8 + i) * 1.5
-			if not _water_at(Vector2i(int(x / TILE), int(y / TILE))):
-				continue
-			water.draw_circle(Vector2(x, y), 1.3, Color("8d9c50"), true, -1.0, true)
-			water.draw_circle(Vector2(x + 0.6, y - 0.4), 0.6, Color("c3cf7a"), true, -1.0, true)
-		water.draw_texture(overlay, Vector2(lo) * TILE)
-		_draw_causeway(water)
-	)
-	add_child(water)
-	get_tree().process_frame.connect(water.queue_redraw)
-
-
-func _bake_pool(cells: Array[Vector2i], lo: Vector2i, hi: Vector2i) -> Image:
-	## Per pixel: distance to the nearest bank decides depth shade, and a
-	## ragged band of coping stones (with the odd missing stone) at the rim.
-	var size := (hi - lo + Vector2i.ONE) * TILE
-	var image := Image.create(size.x, size.y, false, Image.FORMAT_RGBA8)
-	for tile in cells:
-		for py in TILE:
-			for px in TILE:
-				var world := Vector2(tile * TILE) + Vector2(px + 0.5, py + 0.5)
-				var dist := 99.0
-				var along := 0.0
-				for oy in [-1, 0, 1]:
-					for ox in [-1, 0, 1]:
-						var other := tile + Vector2i(ox, oy)
-						if (ox == 0 and oy == 0) or _water_at(other):
-							continue
-						var r := Rect2(Vector2(other * TILE), Vector2.ONE * TILE)
-						var d := Vector2(maxf(maxf(r.position.x - world.x, 0.0), world.x - r.end.x),
-							maxf(maxf(r.position.y - world.y, 0.0), world.y - r.end.y)).length()
-						if d < dist:
-							dist = d
-							along = world.x if oy != 0 else world.y
-				var stone := int(floor(along / 5.0)) + (tile.x * 3 + tile.y * 5)
-				var width := 4.0 + float(abs(stone * 7) % 3)
-				var colour := Color(0, 0, 0, 0)
-				if dist < width and abs(stone * 13) % 9 != 0:
-					var shade := 0.82 + 0.06 * float(abs(stone * 5) % 4)
-					colour = Color(1.25 * shade, 1.1 * shade, 0.92 * shade, 1.0)
-					if dist < 0.9:
-						colour = Color(1.0, 0.96, 0.86, 1.0)
-					elif dist > width - 0.9 or fmod(along, 5.0) < 0.7:
-						colour = Color(0.30, 0.27, 0.25, 1.0)
-					if abs(stone * 11) % 7 == 1 and dist > 1.0 and dist < 2.0:
-						colour = Color(0.62, 0.80, 0.42, 1.0)
-				elif dist < width + 3.0:
-					colour = Color(0.55, 0.88, 0.85, 0.22 * (1.0 - (dist - width) / 3.0))
-				else:
-					var deep := clampf((dist - width - 3.0) / 28.0, 0.0, 1.0)
-					colour = Color(0.02, 0.06, 0.15, 0.08 + 0.42 * deep)
-				image.set_pixel(tile.x * TILE + px - lo.x * TILE, tile.y * TILE + py - lo.y * TILE, colour)
-	return image
-
-
-func _draw_causeway(water: Node2D) -> void:
-	## Walkable tiles with water on both sides along one axis read as wet slabs.
+	## Still, deep water. How far each point lies from the bank is worked out
+	## once; the shader does the rest. The causeway is a bridge over it, so
+	## the water is unbroken underneath.
+	var cells := {}
+	var bridge := Rect2i()
 	for y in rows.size():
 		for x in str(rows[y]).length():
 			var tile := Vector2i(x, y)
-			if _water_at(tile) or str(rows[y])[x] in ["#", "_"]:
-				continue
-			var across := (_water_at(tile + Vector2i.LEFT) or _water_at(tile + Vector2i(-2, 0))) \
-				and (_water_at(tile + Vector2i.RIGHT) or _water_at(tile + Vector2i(2, 0)))
-			if not across:
-				continue
-			var cell := Rect2(Vector2(tile) * TILE, Vector2.ONE * TILE)
-			for half in 2:
-				var slab := Rect2(cell.position + Vector2(1.0, 1.0 + half * 8.0), Vector2(TILE - 2.0, 6.5))
-				water.draw_rect(slab, Color("a9a596"))
-				water.draw_line(slab.position, slab.position + Vector2(slab.size.x, 0), Color("e0dccb"), 0.7)
-				water.draw_line(slab.position + Vector2(0, slab.size.y), slab.end, Color("23303a"), 0.9)
-				water.draw_rect(Rect2(slab.position + Vector2(0, slab.size.y - 1.2), Vector2(slab.size.x, 1.2)), Color(0.2, 0.45, 0.5, 0.35))
+			if _water_at(tile):
+				cells[tile] = true
+			elif _spans(tile):
+				cells[tile] = true
+				bridge = bridge.merge(Rect2i(tile, Vector2i.ONE)) if bridge.has_area() else Rect2i(tile, Vector2i.ONE)
+	if cells.is_empty():
+		return   # before the node exists: a dry room must not leave one behind
+	var area := Rect2i(cells.keys()[0], Vector2i.ONE)
+	for tile: Vector2i in cells:
+		area = area.merge(Rect2i(tile, Vector2i.ONE))
+	area = area.grow(1)
+	var look := ShaderMaterial.new()
+	look.shader = WATER
+	look.set_shader_parameter("depth_tex", ImageTexture.create_from_image(_bake_depth(cells, area)))
+	look.set_shader_parameter("noise_tex", load(DIRECTORY + "noise.png"))
+	look.set_shader_parameter("stone_tex", load(DIRECTORY + "paving.png"))
+	look.set_shader_parameter("area", _vec4(area))
+	look.set_shader_parameter("bridge", _vec4(bridge))
+	var water := Node2D.new()
+	water.z_as_relative = false
+	water.z_index = -17
+	water.material = look
+	water.draw.connect(func() -> void:
+		water.draw_rect(Rect2(area.position * TILE, area.size * TILE), Color.WHITE))
+	add_child(water)
+	# What stands in it, and what goes over it.
+	for spot: Array in DROWNED.get(location_id, []):
+		var figure := _decor_sprite("court_drowned", Vector2(spot[0]) * TILE, -16)
+		figure.flip_h = bool(spot[1])
+		figure.modulate = PALE_STONE
+		add_child(figure)
+	if bridge.has_area():
+		var span := _decor_sprite("court_bridge", Vector2(bridge.position.x + bridge.size.x * 0.5, bridge.end.y) * TILE + Vector2(0, 7), -14)
+		span.scale = Vector2(bridge.size.x * TILE / BRIDGE_DECK.x, (bridge.size.y * TILE + 13.0) / BRIDGE_DECK.y)
+		span.modulate = PALE_STONE
+		add_child(span)
+
+
+func _bake_depth(cells: Dictionary, area: Rect2i) -> Image:
+	## Red: distance to the bank in pixels, below 0.5 on the land side.
+	## Green: how far north the bank is, for the stone face that shows there.
+	var steps := 4
+	var image := Image.create(area.size.x * steps, area.size.y * steps, false, Image.FORMAT_RGF)
+	for y in image.get_height():
+		for x in image.get_width():
+			var at := (Vector2(x, y) + Vector2(0.5, 0.5)) / steps + Vector2(area.position)
+			var tile := Vector2i(at)
+			var wet := cells.has(tile)
+			var nearest := 2.0
+			for oy in range(-2, 3):
+				for ox in range(-2, 3):
+					var other := tile + Vector2i(ox, oy)
+					if cells.has(other) != wet:
+						nearest = minf(nearest, at.distance_to(at.clamp(Vector2(other), Vector2(other) + Vector2.ONE)))
+			var north := 0.0
+			while wet and north < 3.0 and cells.has(tile - Vector2i(0, int(north) + 1)):
+				north += 1.0
+			north += at.y - tile.y
+			image.set_pixel(x, y, Color(0.5 + nearest * TILE / 64.0 * (1.0 if wet else -1.0), north * TILE / 64.0 if wet else 0.0, 0.0))
+	return image
+
+
+func _spans(tile: Vector2i) -> bool:
+	## Walkable, with water on both sides: the way over.
+	return not str(rows[tile.y])[tile.x] in ["#", "_", "~"] \
+		and (_water_at(tile + Vector2i.LEFT) or _water_at(tile + Vector2i(-2, 0))) \
+		and (_water_at(tile + Vector2i.RIGHT) or _water_at(tile + Vector2i(2, 0)))
 
 
 func _water_at(tile: Vector2i) -> bool:
@@ -316,9 +287,27 @@ func _dress_court() -> void:
 			continue
 		var direction: Array = exit.get("direction", [0, 0])
 		var foot := Vector2(float(tiles[-1][0]), float(tiles[-1][1]) + 1.0) * TILE
-		var stair := _decor_sprite("court_stair", foot + Vector2(-6.0 * float(direction[0]), 2), -15)
-		stair.flip_h = int(direction[0]) > 0
+		# The way up out of the Stair is the stair that fell.
+		var fallen := location_id == "court_stair" and int(direction[0]) < 0
+		var stair := _decor_sprite("court_steps" if fallen else "court_stair", foot + Vector2(-6.0 * float(direction[0]), 6 if fallen else 2), -15)
+		stair.flip_h = fallen or int(direction[0]) > 0
+		if fallen:
+			stair.modulate = PALE_STONE
 		add_child(stair)
+
+
+func _open_breach() -> void:
+	## The hole in the roof over the fallen stair: dusk through it, and one
+	## shaft of light that reaches the floor. Roots have found a second crack.
+	var x := (floor_rect.position.x + 2.7) * TILE
+	var foot := float(floor_rect.position.y * TILE)
+	var hole := _decor_sprite("court_breach", Vector2(x, foot + 22), -14)
+	hole.modulate = Color(1.0 / COURT_TINT.r, 1.0 / COURT_TINT.g, 1.0 / COURT_TINT.b) * 1.1
+	add_child(hole)
+	var roots := _decor_sprite("court_roots", Vector2((floor_rect.end.x - 4.4) * TILE, foot + 12), -12)
+	roots.modulate = PALE_STONE
+	add_child(roots)
+	windows.append(x / TILE)
 
 
 func _dress_floor() -> void:
@@ -395,6 +384,8 @@ func _decor_sprite(kind: String, foot: Vector2, z: int) -> Sprite2D:
 	sprite.offset = Vector2(-texture.get_width() / 2.0, -texture.get_height())
 	sprite.scale = Vector2.ONE * float(WIDTHS[kind]) / texture.get_width()
 	sprite.position = foot
+	if kind in ["court_pillar", "court_rubble", "court_rubble_b", "court_stair"]:
+		sprite.modulate = Color(1.34, 1.14, 0.96)
 	if z != 0:
 		# Wall decor sits behind everything; z is absolute, not relative to
 		# this node's own -20.
@@ -422,6 +413,9 @@ func _build_light() -> void:
 		shader.set_shader_parameter("windows", shafts)
 		shader.set_shader_parameter("window_count", mini(shafts.size(), 4))
 		shader.set_shader_parameter("floor_rect", _vec4(floor_rect))
+		if style == "court" and not shafts.is_empty():
+			shader.set_shader_parameter("sun", Vector3(0.36, 0.215, 0.10))   # dusk, through the breach
+			shader.set_shader_parameter("brightest", 0.36)
 		pass_node.material = shader
 		pass_node.draw.connect(func(): pass_node.draw_rect(Rect2(Vector2.ZERO, Vector2(str(rows[0]).length(), rows.size()) * TILE), Color.WHITE))
 		add_child(pass_node)

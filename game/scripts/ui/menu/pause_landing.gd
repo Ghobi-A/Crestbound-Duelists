@@ -137,9 +137,8 @@ func _draw_foot() -> void:
 	UiStyle.draw_fade(self, Vector2(160, 165.5), -154, Color(UiStyle.GOLD, 0.55))
 	UiStyle.draw_fade(self, Vector2(160, 165.5), 154, Color(UiStyle.GOLD, 0.55))
 	UiStyle.draw_ornament(self, Vector2(160, 165.5), 1.8, UiStyle.GOLD)
-	var crest := GameData.get_crest(str(GameState.player_crest_id)) if str(GameState.player_crest_id) != "" else {}
 	var x := 311.0
-	var parts: Array = [["crest", str(crest.name)]] if not crest.is_empty() else []
+	var parts: Array = [["crest", GameState.calling({"class_id": GameState.player_class_id, "crest_id": GameState.player_crest_id})]] if str(GameState.player_crest_id) != "" else []
 	parts.append(["coin", "%d Crowns" % GameState.crowns])
 	for part in parts:
 		var width := UiStyle.text_width(part[1], 6, UiStyle.INTERFACE)
@@ -177,7 +176,7 @@ func _draw_icon(tab: String, at: Vector2, ink: Color) -> void:
 			line.call([[3, 1.2], [1.2, 3]])
 		"Equip":
 			line.call([[-1.3, -2.8], [-3.4, -1.6], [-2.5, 0.3], [-1.8, 0], [-1.8, 3], [1.8, 3], [1.8, 0], [2.5, 0.3], [3.4, -1.6], [1.3, -2.8], [0, -1.8]], true)
-		"Crests":
+		"Class":
 			line.call([[0, -3.4], [2.3, -0.6], [0, 3.4], [-2.3, -0.6]], true)
 			line.call([[-2.3, -0.6], [2.3, -0.6]])
 			line.call([[0, -3.4], [0, 3.4]])

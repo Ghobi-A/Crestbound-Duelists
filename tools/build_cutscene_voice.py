@@ -1,11 +1,12 @@
 """Voice the story cutscenes with ElevenLabs (voice "Dmitri"), like the opening.
 
-For each cinematic below, every narration line in its timeline becomes
-tools/audio_sources/narration/<voice set>/vo_NN.mp3 (generated only when
-missing), then game/assets/audio/voice/<voice set>/vo_NN.ogg with silence
-trimmed and loudness evened exactly as tools/build_opening_audio.py does, and
-the timeline gains one `voice` cue per line at the line's start. The six Crest
-awakenings share one voice set (their narration is the same).
+Every narration line of the cutscenes below becomes
+tools/audio_sources/narration/<voice set>/<name>.mp3 (generated only when
+missing), then game/assets/audio/voice/<voice set>/<name>.ogg with silence
+trimmed and loudness evened exactly as tools/build_opening_audio.py does. Then
+the timelines are rebuilt, which is what gives a recorded line its cue. The six
+Crest awakenings share two lines and have one each of their own, named after
+the class.
 
     python tools/build_cutscene_voice.py      (needs ffmpeg; the API key is
                                                ELEVENLABS_API_KEY or proxy-injected)
@@ -20,6 +21,9 @@ import time
 import urllib.request
 from pathlib import Path
 
+import build_crest_awakening
+import build_story_cutscenes
+
 ROOT = Path(__file__).resolve().parents[1]
 CINEMATICS = ROOT / "game/data/cinematics"
 SOURCES = ROOT / "tools/audio_sources/narration"
@@ -30,9 +34,19 @@ TRIM = ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
         "loudnorm=I=-14:TP=-1.0:LRA=7")
 CLASSES = ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
-# timeline id -> voice set (folder)
-VOICED = {"bond_memory": "bond_memory", "chapter_one_ending": "chapter_one_ending"}
-VOICED.update({f"crest_awakening_{c}": "crest_awakening" for c in CLASSES})
+STORY = ["bond_memory", "chapter_one_ending", "chapter_two_opening"]
+
+
+def lines() -> list[tuple[str, str, dict]]:
+    """(voice set, file name, narration line) for every line there is."""
+    found = [(name, f"vo_{i:02d}", line) for name in STORY
+             for i, line in enumerate(json.loads((CINEMATICS / f"{name}.json").read_text())["narration"], start=1)]
+    for class_id in CLASSES:
+        spoken = json.loads((CINEMATICS / f"crest_awakening_{class_id}.json").read_text())["narration"]
+        if class_id == CLASSES[0]:
+            found += [("crest_awakening", f"vo_{i:02d}", line) for i, line in enumerate(spoken[:2], start=1)]
+        found.append(("crest_awakening", class_id, spoken[2]))
+    return found
 
 
 def speak(text: str, key: str) -> bytes:
@@ -61,31 +75,25 @@ def length(path: Path) -> float:
 
 def main() -> None:
     key = os.environ.get("ELEVENLABS_API_KEY", "proxy-injected")
-    built: set[str] = set()
-    for timeline_id, voice_set in VOICED.items():
-        path = CINEMATICS / f"{timeline_id}.json"
-        timeline = json.loads(path.read_text())
-        cues = [c for c in timeline.get("cues", []) if c.get("kind") != "voice"]
-        for index, line in enumerate(timeline.get("narration", []), start=1):
-            name = f"vo_{index:02d}"
-            source = SOURCES / voice_set / f"{name}.mp3"
-            out = VOICE_OUT / voice_set / f"{name}.ogg"
-            if voice_set not in built:
-                if not source.exists():
-                    source.parent.mkdir(parents=True, exist_ok=True)
-                    print(f"speaking {voice_set}/{name}")
-                    source.write_bytes(speak(line["text"].replace("\n", " "), key))
-                out.parent.mkdir(parents=True, exist_ok=True)
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-af", TRIM,
-                                "-ar", "44100", "-c:a", "libvorbis", "-q:a", "5", str(out)], check=True)
-                window = float(line["end"]) - float(line["start"])
-                spoken = length(out)
-                flag = "  (runs past its caption)" if spoken > window + 0.8 else ""
-                print(f"{voice_set}/{name}: {spoken:.1f} s spoken, caption {window:.1f} s{flag}")
-            cues.append({"kind": "voice", "id": f"{voice_set}/{name}", "at": float(line["start"])})
-        built.add(voice_set)
-        timeline["cues"] = sorted(cues, key=lambda c: float(c["at"]))
-        path.write_text(json.dumps(timeline, indent=1) + "\n")
+    build_crest_awakening.main()
+    build_story_cutscenes.main()
+    for voice_set, name, line in lines():
+        source = SOURCES / voice_set / f"{name}.mp3"
+        out = VOICE_OUT / voice_set / f"{name}.ogg"
+        if not source.exists():
+            source.parent.mkdir(parents=True, exist_ok=True)
+            print(f"speaking {voice_set}/{name}")
+            source.write_bytes(speak(line.get("say", line["text"]).replace("\n", " "), key))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        if not out.exists() or out.stat().st_mtime < source.stat().st_mtime:
+            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(source), "-af", TRIM,
+                            "-ar", "44100", "-c:a", "libvorbis", "-q:a", "5", str(out)], check=True)
+        window = float(line["end"]) - float(line["start"])
+        spoken = length(out)
+        flag = "  (runs past its caption)" if spoken > window + 0.8 else ""
+        print(f"{voice_set}/{name}: {spoken:.1f} s spoken, caption {window:.1f} s{flag}")
+    build_crest_awakening.main()
+    build_story_cutscenes.main()
 
 
 if __name__ == "__main__":

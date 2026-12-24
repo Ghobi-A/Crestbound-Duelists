@@ -55,6 +55,20 @@ target that fell mid-round retarget to a random living enemy.
 | **Gambit** | High-impact, higher-risk — more power, less accuracy; cooldown |
 | **Brace** | Defensive commitment, resolved first: halves every hit you take that round (a telegraph lands at a quarter). A blow that lands on a fresh guard readies a **Riposte**: your next attack, within the next round, deals +25% and you gain 10 Resonance. Bracing two rounds running guards less (80% of the hit) and earns no Riposte. Costs your offensive action. |
 
+**Counterblow.** Before Kai has a Crest, the Riposte is a move of its own:
+when his guard holds, Strike is offered as **Counterblow** until he spends it
+or it lapses. It hits harder than Strike and staggers. The swap is a build
+field, `riposte_moves: {kai_strike: counterblow}` in `data/cast.yaml`, read by
+both engines, so any build can carry one. Counterblow is never learned or
+equipped, and a second Brace in a row never earns it.
+
+**Bonded Entities are switched off** for every Duelist by
+`bonded_entities_enabled: false` in `data/combat_config.yaml`. While it is off
+nobody has an Entity, its passive or its granted move, and the Entities page
+and the Bond lines are hidden. The rules, data and art stay in place, and the
+parity replays still cover them, so turning them back on is that one line plus
+the notes beside Almyra's and Hale's kits in `data/cast.yaml`.
+
 A configured cooldown of `1` means the move is **unavailable for the
 next decision round**. Cooldowns are stored with one extra internal tick
 because the lifecycle decrements them at round end; this prevents the
@@ -166,6 +180,10 @@ them event for event.
 - **Bosses** have `stat_scale` and `phases`: HP- or round-triggered,
   each with its own moves, AI profile, rotation, affinity, entry move,
   entry statuses, an optional summon and a banner.
+- **Class measure.** An encounter's `class_scale` maps a class to stat
+  factors multiplied into every foe's `stat_scale` when the party's first
+  member has that class. It lets one fight be equally hard for all six;
+  `loaders.py` validates it and both engines apply it.
 - **Items** in battle use the Item command (`data/items.yaml`
   `battle_effect`): heal, cure, Resonance or revive.
 - **Charms** (`data/equipment.yaml`) change affinities, initiative,

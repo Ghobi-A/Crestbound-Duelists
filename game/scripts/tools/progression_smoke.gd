@@ -6,6 +6,8 @@ extends Node
 ## Quick Battle never saving, retry snapshots, battle results by member
 ## id, encounter parties from data, and the Item command in battle.
 
+const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
+
 var failures: Array[String] = []
 
 
@@ -50,7 +52,9 @@ func check_story_roster() -> void:
 	check(str(build.class_id) == "guardian" and str(build.crest_id) == "azure_crest" and GameState.has_flag("class_stabilised"), "Civara stabilises the class")
 	check(build.move_ids == GameData.get_class_record("guardian").move_ids, "the stabilised class equips its default kit")
 	var almyra := GameState.add_member("almyra", "almyra")
-	check(GameState.member_build(almyra).get("entity_id", "") == "storm_lion", "companions come from cast builds")
+	var companion := GameState.member_build(almyra)
+	check(str(companion.crest_id) == "azure_crest" and companion.move_ids.has("avalanche"), "companions come from cast builds")
+	check(str(companion.get("entity_id", "")) == ("storm_lion" if GameData.bonded_entities_enabled() else ""), "an Entity comes along only while they are switched on")
 	GameState.remove_member("almyra")
 	check(GameState.member("almyra").is_empty(), "companions can leave")
 
@@ -172,8 +176,16 @@ func check_debug_tools() -> void:
 	var normal := FileAccess.get_file_as_string(SaveManager.SAVE_PATH)
 	var menu := PauseMenu.new()
 	add_child(menu)
-	for option in ["encounter", "seed", "hp", "gauge", "awakening", "speed", "item", "quantity"]:
+	for option in ["encounter", "seed", "hp", "gauge", "awakening", "speed", "item", "quantity", "scene"]:
 		check(not menu._debug_values(option).is_empty(), "debug choices for " + option)
+	for debug_row: Array in PauseMenu.DEBUG_ROWS:
+		var parts := str(debug_row[0]).split(":")
+		match parts[0]:
+			"warp": check(WorldCatalog.location(parts[1]).get("spawn_points", {}).has(parts[2]), "debug warp leads somewhere: " + str(debug_row[0]))
+			"fight": check(parts[1] == "rin" or GameData.datasets.encounters.has(parts[1]), "debug fight exists: " + str(debug_row[0]))
+	check_story_points()
+	check_callings()
+	GameState.start_story()
 	menu._debug_action("stock")
 	GameState.debug_set_class("assassin")
 	check(GameState.temporary_playtest and GameState.player_class_id == "assassin", "debug changes only the temporary party")
@@ -184,6 +196,33 @@ func check_debug_tools() -> void:
 	menu.queue_free()
 	GameState.start_quick_battle("mage")
 	check(int(GameState.inventory.get("potion", 0)) == 5 and int(GameState.inventory.get("hi_potion", 0)) == 1, "Quick Battle hands out 5 Potions and a Hi-Potion")
+
+
+func check_callings() -> void:
+	## Crest and class read as one name, and every class has its own Crest.
+	var seen := {}
+	for class_id: String in GameState.DEFAULT_CREST_BY_CLASS:
+		var name_ := GameState.calling({"class_id": class_id, "crest_id": GameState.DEFAULT_CREST_BY_CLASS[class_id]})
+		check(name_.get_slice_count(" ") == 2 and not name_.contains("Crest") and not seen.has(name_), "%s reads as one name: %s" % [class_id, name_])
+		seen[name_] = true
+	check(GameState.calling({"class_id": "guardian"}) == "Guardian", "A class with no Crest is just the class")
+	check(GameState.calling({"crest_id": "unsettled_crest"}) == "Unsettled Crest", "A Crest with no class is just the Crest")
+	check(GameState.calling({}) == "Unbonded", "Neither is Unbonded")
+
+
+func check_story_points() -> void:
+	## The debug menu's way into each part of both chapters.
+	for chapter: String in StoryPoints.POINTS:
+		for i in StoryPoints.POINTS[chapter].size():
+			var point: Dictionary = StoryPoints.POINTS[chapter][i]
+			var door := StoryPoints.jump(chapter, i)
+			check(WorldCatalog.location(str(door.destination_location)).get("spawn_points", {}).has(door.destination_spawn), "a jump leads somewhere: " + str(point.name))
+			check(GameState.temporary_playtest and GameState.story_stage == str(point.stage), "a jump is a playtest at its stage: " + str(point.name))
+			check(GameState.level_for_xp(GameState.xp) == GameState.level, "level and XP agree: " + str(point.name))
+			var goal: Array = QuestMap.destination(QuestMap.followed_quest())
+			check(not goal.is_empty() or point.has("scene"), "the journal has somewhere to go: " + str(point.name))
+			if str(point.until) != "":
+				check(not GameState.has_flag(str(point.until)), "its objective is still open: " + str(point.name))
 
 
 func check_levels_and_mastery() -> void:

@@ -44,17 +44,26 @@ func _ready() -> void:
 	movie.skip()
 	await _until(func() -> bool: return _current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", 5.0)
 	check(_current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", "Watch Opening returns to the title (at %s)" % (_current().scene_file_path if _current() else "none"))
-	# 4. Every Crest awakening loads its art and plays through to its return scene.
+	# 4. Every story cutscene loads all its pictures and clips, plays through and returns.
+	var ids: Array = ["bond_memory", "chapter_one_ending", "chapter_two_opening"]
 	for class_id in ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]:
-		var awakening := CinematicPlayer.load_timeline("res://data/cinematics/crest_awakening_%s.json" % class_id)
-		check(not awakening.is_empty() and float(awakening.get("duration", 0)) > 8.0, "Crest awakening timeline: " + class_id)
-		check(ResourceLoader.exists("res://assets/cinematics/opening/s5_crest.png"), "Crest awakening art exists")
+		ids.append("crest_awakening_" + class_id)
 	Engine.time_scale = 16
-	CinematicPlayer.play_next("crest_awakening_mage", "res://scenes/boot/boot.tscn")
-	SceneTransition.change_scene("res://scenes/cinematics/opening.tscn")
-	await _settle()
-	await _until(func() -> bool: return _current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", 10.0)
-	check(_current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", "the Crest awakening plays through and returns")
+	for id: String in ids:
+		CinematicPlayer.play_next(id, "res://scenes/boot/boot.tscn")
+		SceneTransition.change_scene("res://scenes/cinematics/opening.tscn")
+		await _until(func() -> bool: return _current() is CinematicPlayer, 5.0)
+		var film := _current() as CinematicPlayer
+		check(film != null and str(film.timeline.get("id", "")) == id, "the film opens: " + id)
+		if film == null:
+			continue
+		var missing := 0
+		for shot in film._shots:
+			var built: int = (shot.node as Node).get_children().filter(func(child: Node) -> bool: return child.has_meta("element")).size()
+			missing += (shot.data.get("elements", []) as Array).size() - built
+		check(film._shots.size() == (film.timeline.shots as Array).size() and missing == 0, "every shot and element of %s is on screen (%d missing)" % [id, missing])
+		await _until(func() -> bool: return _current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", 10.0)
+		check(_current() != null and _current().scene_file_path == "res://scenes/boot/boot.tscn", id + " plays through and returns")
 	Engine.time_scale = 1
 	print("CINEMATIC_SMOKE: %d failures" % failures.size())
 	for failure in failures:

@@ -1,5 +1,11 @@
 # Kai animation pilot: Maelstrom
 
+> **Superseded (2026-12-24).** The Maelstrom clip was the first awakened attack. Every
+> Crest bearer now has a full Awakened sheet, and Maelstrom is the Sorcerer's everyday
+> Flame: the strip is `tools/battle_sources/kai_sorcerer/takes/maelstrom.webp` and the swirl is
+> drawn by `CrestCast`. See [the combat animation audit](AWAKENED_ANIMATION_AUDIT.md).
+> The rest of this page is kept as the record of the pilot.
+
 Kai Sorcerer's awakened basic attack uses the Maelstrom clip by default.
 Its strip and sidecar live in `game/assets/battle/clips/kai_sorcerer_maelstrom.{png,json}`.
 There is no command-line flag. The sprite loads the clip whenever the file is present.

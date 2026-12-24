@@ -40,12 +40,8 @@ backlog.
 
 ## C. Separate workflow: requirements only
 
-**Awakened animations.** 27 clips are specified in
-`docs/AWAKENED_ANIMATION_AUDIT.md`; only Maelstrom ships today. Each must
-match the 256x224 frame, the sheet's anchor and its body height, and be listed
-in the character's JSON sidecar. Depends on A6 and A7: an Awakened version
-drawn from a sheet whose shield morphs will inherit the fault, so fix the base
-sheet first.
+**Awakened animations.** Done 2026-12-23: every Crest bearer has an Awakened
+sheet with a clip per awakened move. See `docs/AWAKENED_ANIMATION_AUDIT.md`.
 
 **Astral loot.** Design in `docs/ASTRAL_MATERIALS_DESIGN.md`. Needs item icons
 at 48x48 and, if shown large, 1024x1024 under `game/assets/ui/art/items/`. The

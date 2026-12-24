@@ -15,12 +15,16 @@ signal title_requested
 const QuestMap := preload("res://scripts/ui/menu/quest_map.gd")
 const FILTERS := ["Main", "Side", "Completed", "Lore"]
 const LORE_FILTER := 3
-const TABS := ["Party", "Status", "Abilities", "Equip", "Crests", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
+const TABS := ["Party", "Status", "Abilities", "Equip", "Class", "Entities", "Inventory", "Journal", "Map", "Settings", "Save", "Title"]
 const ENTERABLE := ["Party", "Abilities", "Equip", "Inventory", "Journal", "Map", "Settings", "Save", "Title", "Debug"]
 const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 ## The playtest debug tab (GameState.debug_enabled: ?debug=1 on the web).
 ## Every row goes through GameState or the normal travel and battle paths.
 const DEBUG_ROWS := [
+	["preview", "Move preview (every fighter, every move)"],
+	["scene", "Watch a cutscene"],
+	["chapter_one", "Chapter One, from"],
+	["chapter_two", "Chapter Two, from"],
 	["encounter", "Encounter"],
 	["seed", "Battle seed"],
 	["hp", "Kai starting HP (%)"],
@@ -46,14 +50,23 @@ const DEBUG_ROWS := [
 	["warp:kai_house:bed", "Warp: Kai's house"],
 	["warp:court_stair:entrance", "Warp: Collapsed Stair"],
 	["warp:court_chamber:entrance", "Warp: Choir chamber"],
+	["warp:court_gallery:entrance", "Warp: Drowned Gallery"],
 	["warp:route_01:rejected_grave", "Warp: the unmarked grave"],
+	["warp:civara_forecourt:entrance", "Warp: Civara forecourt"],
+	["warp:civara_forum:entrance", "Warp: Civara Forum"],
+	["warp:lower_civara:entrance", "Warp: Lower Civara"],
 	["fight:greymaw_den", "Fight: Old Greymaw"],
 	["fight:court_sealed_choir", "Fight: The Sealed Choir"],
 	["fight:the_rejected", "Fight: The Rejected"],
+	["fight:trial_practical_garrick", "Fight: Garrick, the Second Practical"],
+	["fight:trial_practical_road", "Fight: the Road"],
+	["fight:rin", "Fight: Rin, the duel"],
+	["fight:lower_civara_seep", "Fight: the seep in Lower Civara"],
 ]
 const CONTENT := Rect2(86, 20, 226, 136)
 const ART := Rect2(120, 12, 118, 128)      # inside CONTENT; bleeds off the right edge
 const TEXT_COLUMN := 146.0                 # what a page may use beside the illustration
+const MEMBER_TABS := ["Party", "Status", "Abilities", "Equip", "Class", "Entities"]   # pages about one Duelist
 const ART_TABS := ["Status", "Abilities", "Equip"]
 const PARTY_CARDS := 4
 ## The Party page is one full-width spread: who, their painting, their numbers,
@@ -90,6 +103,8 @@ var _settings: SettingsPanel
 
 func _ready() -> void:
 	layer = 12
+	if not GameData.bonded_entities_enabled():
+		tabs.erase("Entities")
 	if GameState.debug_enabled():
 		tabs.append("Debug")
 	_backdrop = UiBackdrop.create(self, 0.74)
@@ -175,7 +190,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	var vertical := int(event.is_action_pressed("move_down")) - int(event.is_action_pressed("move_up"))
 	var horizontal := int(event.is_action_pressed("move_right")) - int(event.is_action_pressed("move_left"))
-	if event.is_action_pressed("cancel"):
+	var shoulder := int(event.is_action_pressed("member_next")) - int(event.is_action_pressed("member_prev"))
+	if shoulder != 0:
+		# Change Duelist without leaving the row: compare gear or moves across the party.
+		if current_tab() in MEMBER_TABS and GameState.party.size() > 1:
+			member_index = wrapi(member_index + shoulder, 0, GameState.party.size())
+			if current_tab() == "Abilities":
+				row = clampi(row, 0, maxi(0, _loadout().size() - 1))
+			status_text = ""
+			AudioRouter.play_sfx("ui", "move", -6.0)
+	elif event.is_action_pressed("cancel"):
 		if paged:
 			paged = false
 			in_content = false
@@ -194,7 +218,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			in_content = current_tab() in ENTERABLE
 			row = 0
 			AudioRouter.play_sfx("ui", "confirm", -6.0)
-		elif horizontal != 0 and paged and current_tab() in ["Party", "Status", "Abilities", "Equip", "Crests", "Entities"]:
+		elif horizontal != 0 and paged and current_tab() in MEMBER_TABS:
 			member_index = wrapi(member_index + horizontal, 0, maxi(1, GameState.party.size()))
 			AudioRouter.play_sfx("ui", "move", -6.0)
 		elif event.is_action_pressed("interact") and current_tab() in ENTERABLE:
@@ -297,6 +321,13 @@ func _debug_values(key: String) -> Array:
 		"item": return GameData.datasets["items"].keys()
 		"quantity": return range(100)
 		"loadout": return ["Open Abilities"]
+		"scene":
+			var scenes := []
+			for file in ResourceLoader.list_directory("res://data/cinematics"):
+				if file.ends_with(".json"): scenes.append(file.get_basename())
+			return scenes
+		"chapter_one": return StoryPoints.names("one")
+		"chapter_two": return StoryPoints.names("two")
 		"stock": return ["empty", "story start", "Quick Battle"]
 		"crest":
 			var compatible := []
@@ -319,6 +350,16 @@ func _debug_action(action: String) -> void:
 				if GameState.begin_world_battle(str(value), ""):
 					close()
 					SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "spectral")
+			"scene":
+				close()
+				CinematicPlayer.play_next(str(value))
+				SceneTransition.change_scene("res://scenes/cinematics/opening.tscn")
+				return
+			"chapter_one", "chapter_two":
+				var door := StoryPoints.jump(action.trim_prefix("chapter_"), values.find(value))
+				close()
+				WorldCatalog.travel(door)
+				return
 			"item":
 				GameState.playtest_options["item"] = value
 			"quantity":
@@ -374,8 +415,14 @@ func _debug_action(action: String) -> void:
 			close()
 			WorldCatalog.travel({"destination_location": parts[1], "destination_spawn": parts[2], "transition_type": "fade"})
 			return
+		"preview":
+			close()
+			SceneTransition.change_scene("res://scenes/ui/move_preview.tscn")
+			return
 		"fight":
 			close()
+			if parts[1] == "rin":
+				parts[1] = "trial_duel_rin_" + (GameState.player_class_id if GameState.player_class_id != "" else "warrior")
 			if GameState.begin_world_battle(parts[1], ""):
 				SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "spectral")
 			return
@@ -471,18 +518,6 @@ func _items() -> Array:
 	return list
 
 
-func _crest_name(build: Dictionary) -> String:
-	var crest_id := str(build.get("crest_id", ""))
-	return "No Crest" if crest_id == "" else str(GameData.get_crest(crest_id).get("name", crest_id))
-
-
-func _role(build: Dictionary) -> String:
-	var class_id := str(build.get("class_id", ""))
-	if class_id != "":
-		return str(GameData.get_class_record(class_id).get("name", class_id.capitalize()))
-	return "Bonded, unstable" if str(build.get("crest_id", "")) != "" else "No class yet"
-
-
 func _affinity(build: Dictionary) -> Dictionary:
 	if build.get("affinity", {}) is Dictionary and not build.get("affinity", {}).is_empty():
 		return build.affinity
@@ -525,8 +560,10 @@ func _refresh() -> void:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
 		hints = [["move_v", "Tab"], ["interact", "Choose" if current_tab() == "Party" else "Open"], ["cancel", "Back"]]
-	elif current_tab() in ["Status", "Abilities", "Equip", "Crests", "Entities"] and GameState.party.size() > 1:
-		hints = [["move_v", "Tab"], ["move_h", "Duelist"], ["cancel", "Back"]]
+	elif current_tab() in MEMBER_TABS and GameState.party.size() > 1:
+		hints = [["move_v", "Tab"], ["cancel", "Back"]]
+	if current_tab() in MEMBER_TABS and GameState.party.size() > 1 and not (in_content and current_tab() == "Party"):
+		hints.insert(hints.size() - 1, ["member", "Duelist"])
 	_hints.set_items(hints)
 	_settings.visible = current_tab() == "Settings"
 	_settings.active = in_content and current_tab() == "Settings"
@@ -646,10 +683,10 @@ func _draw_party() -> void:
 	var name_ := str(build.get("name", "")).trim_prefix("Warden ").get_slice(" ", 0).to_upper()
 	var line := func(y: float, text: String, size: int, ink: Color, face: String, spacing := 0.0) -> void:
 		UiStyle.draw_text(_page, Vector2(right - UiStyle.text_width(text, size, face, spacing), y), text, size, ink, -1, HORIZONTAL_ALIGNMENT_LEFT, face, spacing)
-	line.call(31.0, _role(build).to_upper(), 5, UiStyle.TEXT_DIM, UiStyle.DISPLAY, 1.0)
+	line.call(31.0, GameState.calling(build).to_upper(), 5, UiStyle.TEXT_DIM, UiStyle.DISPLAY, 1.0)
 	line.call(45.0, name_, 13, UiStyle.TEXT, UiStyle.DISPLAY, 0.5)
 	UiStyle.draw_fade(_page, Vector2(right, 50), -66, UiStyle.GOLD)
-	var tag := _crest_name(build)
+	var tag := "Front row" if str(build.get("position", "front")) == "front" else "Back row"
 	if str(entry.get("id", "")) == "kai":
 		tag = "Lv %d  ·  %s" % [GameState.level, tag]
 	line.call(59.0, tag, 6, UiStyle.GOLD_BRIGHT, UiStyle.INTERFACE)
@@ -699,7 +736,7 @@ func _draw_foot(build: Dictionary) -> void:
 	var y := FOOT.position.y
 	var crest := GameData.get_crest(str(build.get("crest_id", ""))) if str(build.get("crest_id", "")) != "" else {}
 	UiStyle.draw_crest(_page, Vector2(20, y + 16), 9.0, UiStyle.GOLD_BRIGHT if not crest.is_empty() else UiStyle.TEXT_DIM)
-	_text(Vector2(34, y + 10), str(crest.get("name", "No Crest")), 7, UiStyle.GOLD_BRIGHT, 80, UiStyle.INTERFACE)
+	_text(Vector2(34, y + 10), GameState.calling(build), 7, UiStyle.GOLD_BRIGHT, 80, UiStyle.INTERFACE)
 	var about := UiStyle.wrap(str(crest.get("description", "")).get_slice(".", 0) + ("." if not crest.is_empty() else ""), 80, 5)
 	for i in mini(2, about.size()):
 		_text(Vector2(34, y + 18 + i * 7), about[i], 5, UiStyle.TEXT_DIM)
@@ -728,7 +765,7 @@ func _draw_status() -> void:
 	if str(entry.get("id", "")) == "kai":
 		var next := GameState.xp_for_next_level()
 		level_tag = "Lv %d (%s)  ·  " % [GameState.level, "%d/%d XP" % [GameState.xp, next] if next > 0 else "max"]
-	_text(Vector2(x, y), "%s%s  ·  %s" % [level_tag, _role(build), _crest_name(build)], 6, UiStyle.TEXT, CONTENT.size.x - 16)
+	_text(Vector2(x, y), level_tag + GameState.calling(build), 6, UiStyle.TEXT, CONTENT.size.x - 16)
 	UiStyle.draw_stat_profile(_page, Vector2(x, y + 7), width, stats)
 	# Affinities and the charm: one label column, one value column.
 	var rows_y := y + 54
@@ -828,14 +865,20 @@ func _draw_equip() -> void:
 	_text(Vector2(x, CONTENT.end.y - 13), "  ".join(parts), 6, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
 
 
-func _draw_crests() -> void:
-	var build := _member_heading("Crests")
+func _draw_class() -> void:
+	## Crest and class on one page: what he is, how the gauge fills, when it
+	## can be let go and what that does.
+	var build := _member_heading("Class")
 	if build.is_empty():
 		return
 	var x := CONTENT.position.x + 8
 	var crest_id := str(build.get("crest_id", ""))
+	var class_id := str(build.get("class_id", ""))
 	if crest_id == "":
-		_text(Vector2(x, CONTENT.position.y + 28), "No Crest. Greymere has never had much use for them.", 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
+		var plain := "No Crest. Greymere has never had much use for them." if class_id == "" else "%s. No Crest, so nothing to awaken." % GameState.calling(build)
+		_text(Vector2(x, CONTENT.position.y + 28), plain, 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
+		if class_id == "":
+			_text(Vector2(x, CONTENT.position.y + 41), "A Crest decides what class a Duelist fights as.", 7, UiStyle.TEXT_DIM, CONTENT.size.x - 16)
 		return
 	var crest := GameData.get_crest(crest_id)
 	var hue: Color = CREST_HUES.get(str(crest.get("visual_theme", {}).get("palette", "")), CREST_HUES.get(crest_id.trim_suffix("_crest"), UiStyle.GOLD))
@@ -846,20 +889,32 @@ func _draw_crests() -> void:
 		_page.draw_texture_rect(picture, Rect2(CONTENT.position + Vector2(CONTENT.size.x - 41, 74) - fitted / 2.0, fitted), false)
 	else:
 		UiStyle.draw_gem(_page, CONTENT.position + Vector2(CONTENT.size.x - 41, 74), 38.0, hue)
-	var tile := Rect2(Vector2(x, CONTENT.position.y + 20), Vector2(15, 15))
+	var tile := Rect2(Vector2(x, CONTENT.position.y + 18), Vector2(15, 15))
 	UiStyle.draw_gradient(_page, tile, Color(hue, 0.4), Color(hue, 0.12), false, 4.0)
 	UiStyle.draw_edge(_page, tile, UiStyle.GOLD_BRIGHT, Color(UiStyle.GOLD, 0.6), false, 4.0)
 	UiStyle.draw_crest(_page, tile.get_center(), 4.6, UiStyle.GOLD_BRIGHT)
-	_text(Vector2(x + 20, CONTENT.position.y + 30.5), str(crest.get("name", crest_id)), 9, UiStyle.TEXT, -1, UiStyle.INTERFACE)
-	var lines := UiStyle.font(UiStyle.REGULAR).get_multiline_string_size(str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, TEXT_COLUMN - 8, 6)
-	_page.draw_multiline_string(UiStyle.font(UiStyle.REGULAR), Vector2(x, CONTENT.position.y + 45), str(crest.get("description", "")), HORIZONTAL_ALIGNMENT_LEFT, TEXT_COLUMN - 8, 6, 6, UiStyle.TEXT)
-	var gains: Dictionary = crest.get("resonance_gain", {})
-	var y := CONTENT.position.y + 52 + lines.y
+	_text(Vector2(x + 20, CONTENT.position.y + 25.5), GameState.calling(build), 9, UiStyle.TEXT, -1, UiStyle.INTERFACE)
+	var role := str(GameData.get_class_record(class_id).get("role", "")).replace("_", " ").capitalize() if class_id != "" else "No class until it settles"
+	_text(Vector2(x + 20, CONTENT.position.y + 32.5), role, 5, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
+	var column := TEXT_COLUMN - 8
+	var y := CONTENT.position.y + 42.0
+	for line in UiStyle.wrap(str(crest.get("description", "")), column, 6):
+		_text(Vector2(x, y), line, 6, UiStyle.TEXT)
+		y += 7.5
+	y += 2.0
 	_text(Vector2(x, y), "Resonance from", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+	var gains: Dictionary = crest.get("resonance_gain", {})
 	for event in gains:
-		y += 9.0
+		y += 7.5
 		_text(Vector2(x, y), str(RESONANCE_EVENTS.get(str(event), str(event).replace("_", " ").capitalize())), 6, UiStyle.TEXT_DIM, 100)
 		UiStyle.draw_text(_page, Vector2(x, y), "+%d" % int(gains[event]), 6, UiStyle.TEXT, 112, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
+	y += 10.0
+	_text(Vector2(x, y), "Awakens at", 6, UiStyle.GOLD, -1, UiStyle.MEDIUM)
+	_text(Vector2(x + 36, y), CrestRuntime.condition_text(crest), 6, UiStyle.TEXT, column - 36)
+	for line in UiStyle.wrap(CrestRuntime.effect_text(crest.get("awakening_effect", {})), column, 6):
+		y += 7.5
+		_text(Vector2(x, y), line, 6, UiStyle.TEXT_DIM)
+	_text(Vector2(x, CONTENT.end.y - 5), _mastery_line(), 5, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
 
 
 func _draw_entities() -> void:

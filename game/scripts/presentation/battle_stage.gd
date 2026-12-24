@@ -8,16 +8,20 @@ var atmosphere: BattleAtmosphere
 var depth: BattleDepth
 
 
-func build_background(location: String) -> void:
-	_court_floor = location.begins_with("court_")
+func build_background(location: String, own: Dictionary = {}) -> void:
+	## `own` is an encounter's `battle_backdrop`: a corner of the place with
+	## its own picture and its own light.
+	_court_floor = location == "court_chamber"
+	var light := str(own.get("light", "day"))
+	var mood := light if light != "day" else BattleAtmosphere.mood_for(location)
 	atmosphere = BattleAtmosphere.new()
 	add_child(atmosphere)
-	atmosphere.build(self, location)
+	atmosphere.build(self, location, mood)
 	depth = BattleDepth.new()
 	add_child(depth)
-	depth.build(self, location)
+	depth.build(self, mood)
 	var outdoor: Dictionary = WorldCatalog.location(location).get("battle_background", {})
-	if not outdoor.is_empty():
+	if own.is_empty() and not outdoor.is_empty():
 		var place: Dictionary = WorldCatalog.location(location)
 		if place.has("painted"):
 			var painted := PaintedTerrain.new()
@@ -38,7 +42,7 @@ func build_background(location: String) -> void:
 		return
 	# A room can name its painted backdrop (the Hollow Court rooms share the
 	# Court's painting; the Classification Hall has its own assessment floor).
-	var backdrop := str(WorldCatalog.location(location).get("battle_backdrop", ""))
+	var backdrop := "res://assets/battle/backgrounds/%s.png" % own.image if own.has("image") else str(WorldCatalog.location(location).get("battle_backdrop", ""))
 	var path := backdrop if backdrop != "" else ("res://assets/rework/hollow_court.png" if location == "hollow_court" else "res://assets/battle/backgrounds/%s.png" % location)
 	if not ResourceLoader.exists(path):
 		push_error("BattleStage: required background missing: " + path)

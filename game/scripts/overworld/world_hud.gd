@@ -15,6 +15,10 @@ var prompt: HintBar
 var _notice: UiPanel
 var _notice_label: Label
 var _notice_tween: Tween
+var _map: Control                    # the minimap, top right (Settings: Minimap)
+var _map_place: Dictionary = {}
+var _map_tile := Vector2i(-1, -1)
+var _map_target := Vector2i(-1, -1)
 var _pending_notices: Array[String] = []
 var _notice_showing := false
 const NOTICE_SECONDS := 2.6
@@ -23,6 +27,8 @@ const NOTICE_PADDING := 6.0
 const NOTICE_FONT_SIZE := 6
 const NOTICE_LINE_GAP := 1
 const HUD_HEIGHT := 12.0
+const MAP_ROOM := Vector2(70, 50)     # the most room the minimap may take
+const MAP_MARGIN := 6.0
 const OBJECTIVE_WIDTH := 200.0
 
 func _ready() -> void:
@@ -52,6 +58,10 @@ func _ready() -> void:
 	add_child(_notice)
 	_notice_label = UiStyle.make_label(_notice, Rect2(NOTICE_PADDING, NOTICE_PADDING, NOTICE_WIDTH - 2 * NOTICE_PADDING, 8), "", NOTICE_FONT_SIZE, UiStyle.TEXT, UiStyle.MEDIUM)
 	_notice_label.add_theme_constant_override("line_spacing", NOTICE_LINE_GAP)
+	_map = Control.new()
+	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map.draw.connect(_draw_minimap)
+	add_child(_map)
 	GameState.quest_updated.connect(_on_quest_updated)
 	refresh_objective()
 	add_child(UiDecor.create("fade_right", Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 150, HUD_HEIGHT)))
@@ -81,7 +91,41 @@ func show_location(place_name: String) -> void:
 	_place_tween.tween_property(_place, "modulate:a", 0.0, 0.8)
 
 
+func show_map(place: Dictionary, tile: Vector2i) -> void:
+	## Called every frame; redraws only when Kai has moved a tile. A room you
+	## can see all of needs no map.
+	var rows: Array = place.get("rows", [])
+	_map.visible = bool(ComfortSettings.value("minimap")) and not rows.is_empty() and str(rows[0]).length() > 22
+	if not _map.visible or (tile == _map_tile and str(place.get("id", "")) == str(_map_place.get("id", ""))):
+		return
+	_map_place = place
+	_map_tile = tile
+	_aim_minimap()
+
+
+func _aim_minimap() -> void:
+	if _map_place.is_empty():
+		return
+	var goal := QuestMap.destination(QuestMap.followed_quest())
+	_map_target = QuestMap.local_waypoint(goal) if not goal.is_empty() else Vector2i(-1, -1)
+	var rows: Array = _map_place.rows
+	var tiles := Vector2(str(rows[0]).length(), rows.size())
+	_map.size = (tiles * minf(MAP_ROOM.x / tiles.x, MAP_ROOM.y / tiles.y)).round()
+	_map.position = Vector2(PresentationLayout.CANVAS.x - _map.size.x - MAP_MARGIN, MAP_MARGIN)
+	_map.queue_redraw()
+
+
+func _draw_minimap() -> void:
+	if _map_place.is_empty():
+		return
+	var plate := Rect2(Vector2(-2, -2), _map.size + Vector2(4, 4))
+	_map.draw_rect(plate, Color(0.04, 0.06, 0.09, 0.85))
+	QuestMap.draw_map(_map, Rect2(Vector2.ZERO, _map.size), _map_place, _map_tile, _map_target, 0.8)
+	_map.draw_rect(plate, Color(UiStyle.GOLD, 0.55), false, 0.8)
+
+
 func refresh_objective() -> void:
+	_aim_minimap()
 	var objective := QuestMap.objective(QuestMap.followed_quest())
 	_objective_plate.visible = not objective.is_empty()
 	_objective.text = str(objective.get("text", ""))
