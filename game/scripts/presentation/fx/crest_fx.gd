@@ -78,6 +78,9 @@ class Quad extends ColorRect:
 
 
 static func palette(unit: BattleUnit) -> Array:
+	## The Crest's colours. A caster with no Crest still throws its class's own.
+	if unit.crest_record.is_empty() and unit.class_id in ["mage", "sorcerer"]:
+		return PALETTES.ember if unit.class_id == "mage" else PALETTES.violet_black
 	return PALETTES.get(str(unit.crest_record.get("visual_theme", {}).get("palette", "")), PALETTES.plain)
 
 
