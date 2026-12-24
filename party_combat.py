@@ -500,6 +500,14 @@ def merged_equipment(raw, data: GameData) -> dict:
     return {"id": ",".join(r["id"] for r in records), "effects": [e for r in records for e in r.get("effects", [])]}
 
 
+def scaled(stat_scale: dict | None, measure: dict) -> dict:
+    """A build's stat_scale with an encounter's class_scale multiplied in."""
+    result = dict(stat_scale or {})
+    for stat_name, factor in measure.items():
+        result[stat_name] = result.get(stat_name, 1.0) * factor
+    return result
+
+
 def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit:
     """A battle unit from a build: {name, class_id, crest_id, entity_id,
     position, move_ids?, stats?, stat_scale?, affinity?, ai_profile?,
@@ -641,7 +649,9 @@ class Battle:
                 unit.resonance = max(unit.resonance, int(encounter.get("start_resonance", 0) or 0))
         # Encounter level: foes scale to it unless their build sets its own.
         level = int(encounter.get("level", 1) or 1)
-        self.enemy_units = [create_unit(dict(b, level=b.get("level", level)), "enemy", i, data)
+        # Encounter class_scale: the foes' measure against the first player unit's class.
+        measure = (encounter.get("class_scale") or {}).get(str(player_builds[0].get("class_id", "") or "") if player_builds else "", {})
+        self.enemy_units = [create_unit(dict(b, level=b.get("level", level), stat_scale=scaled(b.get("stat_scale"), measure)), "enemy", i, data)
                             for i, b in enumerate(encounter.get("enemy_party", []))]
         objective = data.objectives.get(encounter.get("objective", "defeat_all"), {})
         self.objective_type = str(objective.get("objective_type", "eliminate"))

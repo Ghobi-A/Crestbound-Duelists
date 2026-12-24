@@ -180,6 +180,10 @@ them event for event.
 - **Bosses** have `stat_scale` and `phases`: HP- or round-triggered,
   each with its own moves, AI profile, rotation, affinity, entry move,
   entry statuses, an optional summon and a banner.
+- **Class measure.** An encounter's `class_scale` maps a class to stat
+  factors multiplied into every foe's `stat_scale` when the party's first
+  member has that class. It lets one fight be equally hard for all six;
+  `loaders.py` validates it and both engines apply it.
 - **Items** in battle use the Item command (`data/items.yaml`
   `battle_effect`): heal, cure, Resonance or revive.
 - **Charms** (`data/equipment.yaml`) change affinities, initiative,

@@ -455,23 +455,28 @@ process them. Each asset is listed in `docs/ASSET_MANIFEST.md`.
 - **Equal win rates are not evidence of good play.** Repetition and
   dominance metrics are reported alongside them.
 
-### Current results (tools/slice_balance.py, seed 42, 120–150 battles each)
+### Current results (tools/slice_balance.py, seed 42, 150 battles each)
 
-Kai's kit follows the chapter: Unbonded until the bond, Unsettled against
-the Sealed Choir, the stabilised class in Civara. No items unless noted.
+Kai's kit follows the chapter: Unbonded until the bond, the stabilised class
+against the Sealed Choir and in Civara. No items unless noted. Raised in
+December 2026 after a playtest found everything but the Rejected easy.
 
 | Encounter | Tactical | Random | Notes |
 |---|---|---|---|
-| Danfor's spar | 98% | 93% | the tutorial; meant to be forgiving |
-| Rowan / Squire / Challenger | 91% / 100% / 87% | 51% / 36% / 32% | |
-| Roadside 1v2 | 83% | 20% | |
-| Joey's wager | 71% | 23% | the Challenger, sharper |
-| Old Greymaw (2 Potions) | 79% | 0% | 50% without items; random play cannot win |
-| Wisp / Wisp pair | 100% / 92% | 79% / 8% | |
-| Gallery Husk / pair (with Almyra) | 100% / 100% | 64% / 22% | |
-| Protect Joey / the anchor | 82% / 98% | 28% / 29% | |
-| The Sealed Choir (3 Potions, Clearwater) | 93% | 33% | 64% tactical with no items |
-| Civara assessment, per class | 77–88% | 28–48% | warrior 88, guardian 82, mage 77, sorcerer 82, assassin 80, neutral 79 |
+| Danfor's spar | 100% | 37% | Brace for the rush; damage alone wins about 60% |
+| Rowan / Squire / Challenger | 91% / 99% / 85% | 70% / 21% / 54% | |
+| Roadside 1v2 | 71% | 35% | |
+| Joey's wager / rematch | 76% / 87% | 19% / 13% | |
+| Old Greymaw (2 Potions) | 90% | 0% | 61% without items; random play cannot win |
+| Wisp / Wisp pair | 100% / 100% | 78% / 44% | leaves Kai at a third, then a fifth, of his health |
+| Gallery Husk / pair (with Almyra) | 91% / 87% | 18% / 6% | |
+| Protect Joey / the anchor | 79% / 100% | 57% / 45% | splitting damage at the anchor wins 83% |
+| The Sealed Choir (3 Potions, Clearwater) | 95–100% | 11–37% | 72–92% tactical with no items |
+| Civara assessment, per class | 78–89% | 30–65% | warrior 86, guardian 89, mage 86, sorcerer 85, assassin 87, neutral 78 |
+
+The Choir and the open seep in Lower Civara set `class_scale`, the foes' own
+measure against each class Kai can be: one set of numbers was a walk for the
+Sorcerer and a wall for the Assassin.
 
 Known gaps against the targets above:
 - With an Unbonded kit of four moves, one attack often carries more than

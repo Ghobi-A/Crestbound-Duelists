@@ -109,9 +109,9 @@
         "position": "front",
         "sprite_key": "assessor",
         "stat_scale": {
-          "atk": 0.85,
-          "hp": 0.9,
-          "mag": 0.85
+          "atk": 0.94,
+          "hp": 0.99,
+          "mag": 0.94
         }
       }
     ],
@@ -157,9 +157,9 @@
         "position": "front",
         "sprite_key": "assessor",
         "stat_scale": {
-          "atk": 0.7,
-          "hp": 0.6,
-          "mag": 0.54
+          "atk": 0.74,
+          "hp": 0.64,
+          "mag": 0.57
         }
       }
     ],
@@ -204,9 +204,9 @@
         "position": "front",
         "sprite_key": "assessor",
         "stat_scale": {
-          "atk": 0.78,
-          "hp": 0.8,
-          "mag": 0.78
+          "atk": 0.81,
+          "hp": 0.84,
+          "mag": 0.81
         }
       }
     ],
@@ -252,9 +252,9 @@
         "position": "front",
         "sprite_key": "assessor",
         "stat_scale": {
-          "atk": 0.72,
-          "hp": 0.66,
-          "mag": 0.56
+          "atk": 0.76,
+          "hp": 0.71,
+          "mag": 0.6
         }
       }
     ],
@@ -300,9 +300,9 @@
         "position": "front",
         "sprite_key": "assessor",
         "stat_scale": {
-          "atk": 0.8,
-          "hp": 0.85,
-          "mag": 0.85
+          "atk": 0.9,
+          "hp": 0.95,
+          "mag": 0.95
         }
       }
     ],
@@ -359,8 +359,8 @@
         "position": "front",
         "sprite_key": "riven_anchor",
         "stat_scale": {
-          "hp": 0.6,
-          "mag": 0.6,
+          "hp": 0.66,
+          "mag": 0.66,
           "spd": 0.6
         },
         "tags": [
@@ -395,8 +395,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.35,
-          "mag": 0.35
+          "hp": 0.38,
+          "mag": 0.38
         }
       }
     ],
@@ -511,8 +511,8 @@
         "position": "front",
         "sprite_key": "riven_husk",
         "stat_scale": {
-          "atk": 0.95,
-          "hp": 0.6
+          "atk": 1.14,
+          "hp": 0.72
         }
       },
       {
@@ -543,8 +543,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.55,
-          "mag": 0.8
+          "hp": 0.66,
+          "mag": 0.96
         }
       }
     ],
@@ -604,8 +604,8 @@
         "position": "front",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.55,
-          "mag": 0.9
+          "hp": 0.6,
+          "mag": 0.99
         }
       },
       {
@@ -636,8 +636,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.55,
-          "mag": 0.9
+          "hp": 0.6,
+          "mag": 0.99
         }
       },
       {
@@ -668,8 +668,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.55,
-          "mag": 0.9
+          "hp": 0.6,
+          "mag": 0.99
         }
       }
     ],
@@ -706,6 +706,31 @@
         "ruin"
       ],
       "type": "resonance_surge"
+    },
+    "class_scale": {
+      "assassin": {
+        "mag": 1.1
+      },
+      "guardian": {
+        "hp": 1.2,
+        "mag": 1.5
+      },
+      "mage": {
+        "hp": 1.1,
+        "mag": 1.4
+      },
+      "neutral": {
+        "hp": 1.35,
+        "mag": 1.8
+      },
+      "sorcerer": {
+        "hp": 1.35,
+        "mag": 1.8
+      },
+      "warrior": {
+        "hp": 1.2,
+        "mag": 1.5
+      }
     },
     "defeat_dialogue": "",
     "enemy_party": [
@@ -948,8 +973,8 @@
         "position": "front",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.39,
-          "mag": 0.48
+          "hp": 0.45,
+          "mag": 0.55
         }
       },
       {
@@ -980,8 +1005,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.27,
-          "mag": 0.39
+          "hp": 0.31,
+          "mag": 0.45
         }
       }
     ],
@@ -1040,8 +1065,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.55,
-          "mag": 0.9
+          "hp": 0.66,
+          "mag": 1.08
         }
       }
     ],
@@ -1173,9 +1198,9 @@
         },
         "sprite_key": "greymaw",
         "stat_scale": {
-          "atk": 1.08,
+          "atk": 1.1,
           "def": 1.05,
-          "hp": 2.55
+          "hp": 2.65
         }
       }
     ],
@@ -1223,7 +1248,8 @@
         "position": "front",
         "sprite_key": "danfor",
         "stat_scale": {
-          "hp": 0.7
+          "atk": 1.15,
+          "hp": 0.77
         }
       }
     ],
@@ -1327,9 +1353,9 @@
         "position": "front",
         "sprite_key": "joey",
         "stats": {
-          "atk": 52,
+          "atk": 61,
           "def": 40,
-          "hp": 110,
+          "hp": 130,
           "mag": 20,
           "res": 34,
           "spd": 50
@@ -1432,8 +1458,8 @@
         "position": "back",
         "sprite_key": "riven_anchor",
         "stat_scale": {
-          "hp": 0.9,
-          "mag": 0.85,
+          "hp": 1.2,
+          "mag": 1.4,
           "spd": 0.6
         },
         "tags": [
@@ -1468,8 +1494,8 @@
         "position": "front",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.55,
-          "mag": 0.9
+          "hp": 0.7,
+          "mag": 1.45
         }
       }
     ],
@@ -1500,6 +1526,32 @@
   },
   "lower_civara_seep_open": {
     "battlefield_effect": {},
+    "class_scale": {
+      "assassin": {
+        "hp": 1.3,
+        "mag": 1.3
+      },
+      "guardian": {
+        "hp": 1.2,
+        "mag": 1.2
+      },
+      "mage": {
+        "hp": 1.6,
+        "mag": 1.6
+      },
+      "neutral": {
+        "hp": 1.4,
+        "mag": 1.4
+      },
+      "sorcerer": {
+        "hp": 1.5,
+        "mag": 1.4
+      },
+      "warrior": {
+        "hp": 1.1,
+        "mag": 1.1
+      }
+    },
     "defeat_dialogue": "",
     "enemy_party": [
       {
@@ -1787,8 +1839,8 @@
         "position": "front",
         "sprite_key": "route01_squire",
         "stat_scale": {
-          "atk": 1.0,
-          "hp": 0.8
+          "atk": 1.28,
+          "hp": 1.0
         }
       }
     ],

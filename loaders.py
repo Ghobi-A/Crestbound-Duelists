@@ -761,6 +761,13 @@ def _encounters() -> dict[str, dict]:
         start = record.get("start_resonance", 0)
         if not isinstance(start, int) or not 0 <= start <= 100:
             raise DataValidationError(f"{where}: start_resonance must be an integer in [0, 100].")
+        # The foes' stats against each class Kai can be, on top of stat_scale.
+        measures = record.get("class_scale", {})
+        if not isinstance(measures, dict) or any(c not in classes or not isinstance(m, dict) for c, m in measures.items()):
+            raise DataValidationError(f"{where}: class_scale must map class ids to stat factors.")
+        for stat_name, factor in (pair for m in measures.values() for pair in m.items()):
+            if stat_name not in STAT_KEYS or isinstance(factor, bool) or not isinstance(factor, (int, float)) or factor <= 0:
+                raise DataValidationError(f"{where}: class_scale factors must be positive numbers for {STAT_KEYS}.")
         granted = record.get("player_passives", [])
         if not isinstance(granted, list) or any(p not in _passives() for p in granted):
             raise DataValidationError(f"{where}: player_passives must list known passive ids.")

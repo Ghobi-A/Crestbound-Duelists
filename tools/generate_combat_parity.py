@@ -229,6 +229,11 @@ def scenario_specs():
     specs.append({"id": "survive_last_round_fall", "seed": 1820, "level": 5, "players": [_duelist("Kai", "mage", level=5)],
                   "enemies": [c("garrick")], "objective": "survive_assault", "objective_params": {"turns_required": 6}, "policy": "greedy"})
     import loaders as _l
+    # The foes' measure against the leader's class (encounter class_scale).
+    choir = _l.load_encounters()["court_sealed_choir"]
+    for seed, class_id in enumerate(["sorcerer", "assassin"]):
+        specs.append({"id": f"class_scale_{class_id}", "seed": 1830 + seed, "level": 5, "class_scale": choir["class_scale"],
+                      "players": [_duelist("Kai", class_id, level=5), c("almyra", level=5), c("hale", level=5)], "enemies": choir["enemy_party"]})
     court = _l.load_encounters()["hollow_court_battle"]
     for seed in range(2):
         specs.append({"id": f"hollow_court_3v3_{seed}", "seed": 1600 + seed,
@@ -259,6 +264,8 @@ def record_scenario(spec):
         encounter["player_passives"] = spec["player_passives"]
     if spec.get("level"):
         encounter["level"] = spec["level"]
+    if spec.get("class_scale"):
+        encounter["class_scale"] = spec["class_scale"]
     dice = pc.Dice(spec["seed"])
     battle = pc.Battle(encounter, spec["players"], data, dice, spec.get("inventory", {}))
     commands, log = [], []

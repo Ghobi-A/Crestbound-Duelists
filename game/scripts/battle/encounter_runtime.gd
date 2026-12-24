@@ -69,8 +69,17 @@ func build_units(player_builds: Array, enemy_builds: Array, game_data: Node) -> 
 			player_units[-1].resonance = maxi(player_units[-1].resonance, int(encounter.get("start_resonance", 0)))
 	# Encounter level: foes scale to it unless their build sets its own. Mirrors Python.
 	var level := int(encounter.get("level", 1))
+	# Encounter class_scale: the foes' measure against the first player unit's class. Mirrors Python.
+	var leader := str(player_builds[0].get("class_id", "")) if not player_builds.is_empty() else ""
+	var measure: Dictionary = encounter.get("class_scale", {}).get(leader, {})
 	for i in enemy_builds.size():
 		var foe: Dictionary = enemy_builds[i]
+		if not measure.is_empty():
+			foe = foe.duplicate(true)
+			var scale: Dictionary = foe.get("stat_scale", {}).duplicate()
+			for stat_name in measure:
+				scale[stat_name] = float(scale.get(stat_name, 1.0)) * float(measure[stat_name])
+			foe["stat_scale"] = scale
 		if not foe.has("level"):
 			foe = foe.duplicate(true)
 			foe["level"] = level
