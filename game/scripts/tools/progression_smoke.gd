@@ -183,11 +183,8 @@ func check_debug_tools() -> void:
 		match parts[0]:
 			"warp": check(WorldCatalog.location(parts[1]).get("spawn_points", {}).has(parts[2]), "debug warp leads somewhere: " + str(debug_row[0]))
 			"fight": check(parts[1] == "rin" or GameData.datasets.encounters.has(parts[1]), "debug fight exists: " + str(debug_row[0]))
-			"story":
-				check(WorldCatalog.location(parts[2]).get("spawn_points", {}).has(parts[3]), "debug story point leads somewhere: " + str(debug_row[0]))
-				GameState.debug_chapter_two(parts[1])
-				var goal: Array = QuestMap.destination(QuestMap.followed_quest())
-				check(GameState.story_stage == parts[1] and not goal.is_empty(), "Chapter Two has an objective at " + parts[1])
+	check_story_points()
+	GameState.start_story()
 	menu._debug_action("stock")
 	GameState.debug_set_class("assassin")
 	check(GameState.temporary_playtest and GameState.player_class_id == "assassin", "debug changes only the temporary party")
@@ -198,6 +195,21 @@ func check_debug_tools() -> void:
 	menu.queue_free()
 	GameState.start_quick_battle("mage")
 	check(int(GameState.inventory.get("potion", 0)) == 5 and int(GameState.inventory.get("hi_potion", 0)) == 1, "Quick Battle hands out 5 Potions and a Hi-Potion")
+
+
+func check_story_points() -> void:
+	## The debug menu's way into each part of both chapters.
+	for chapter: String in StoryPoints.POINTS:
+		for i in StoryPoints.POINTS[chapter].size():
+			var point: Dictionary = StoryPoints.POINTS[chapter][i]
+			var door := StoryPoints.jump(chapter, i)
+			check(WorldCatalog.location(str(door.destination_location)).get("spawn_points", {}).has(door.destination_spawn), "a jump leads somewhere: " + str(point.name))
+			check(GameState.temporary_playtest and GameState.story_stage == str(point.stage), "a jump is a playtest at its stage: " + str(point.name))
+			check(GameState.level_for_xp(GameState.xp) == GameState.level, "level and XP agree: " + str(point.name))
+			var goal: Array = QuestMap.destination(QuestMap.followed_quest())
+			check(not goal.is_empty() or point.has("scene"), "the journal has somewhere to go: " + str(point.name))
+			if str(point.until) != "":
+				check(not GameState.has_flag(str(point.until)), "its objective is still open: " + str(point.name))
 
 
 func check_levels_and_mastery() -> void:

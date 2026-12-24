@@ -23,11 +23,8 @@ const CLASSES := ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutra
 const DEBUG_ROWS := [
 	["preview", "Move preview (every fighter, every move)"],
 	["scene", "Watch a cutscene"],
-	["story:festival:registry_room:bed", "Chapter Two: the festival morning"],
-	["story:registration:accord_hall:entrance", "Chapter Two: registration"],
-	["story:practicals:trial_yard:entrance", "Chapter Two: the practicals"],
-	["story:lodge_night:candidates_lodge:entrance", "Chapter Two: Lodge night"],
-	["story:crossing:crossing_gate:road", "Chapter Two: the Crossing gate"],
+	["chapter_one", "Chapter One, from"],
+	["chapter_two", "Chapter Two, from"],
 	["encounter", "Encounter"],
 	["seed", "Battle seed"],
 	["hp", "Kai starting HP (%)"],
@@ -329,6 +326,8 @@ func _debug_values(key: String) -> Array:
 			for file in ResourceLoader.list_directory("res://data/cinematics"):
 				if file.ends_with(".json"): scenes.append(file.get_basename())
 			return scenes
+		"chapter_one": return StoryPoints.names("one")
+		"chapter_two": return StoryPoints.names("two")
 		"stock": return ["empty", "story start", "Quick Battle"]
 		"crest":
 			var compatible := []
@@ -355,6 +354,11 @@ func _debug_action(action: String) -> void:
 				close()
 				CinematicPlayer.play_next(str(value))
 				SceneTransition.change_scene("res://scenes/cinematics/opening.tscn")
+				return
+			"chapter_one", "chapter_two":
+				var door := StoryPoints.jump(action.trim_prefix("chapter_"), values.find(value))
+				close()
+				WorldCatalog.travel(door)
 				return
 			"item":
 				GameState.playtest_options["item"] = value
@@ -414,11 +418,6 @@ func _debug_action(action: String) -> void:
 		"preview":
 			close()
 			SceneTransition.change_scene("res://scenes/ui/move_preview.tscn")
-			return
-		"story":
-			close()
-			GameState.debug_chapter_two(parts[1])
-			WorldCatalog.travel({"destination_location": parts[2], "destination_spawn": parts[3], "transition_type": "fade"})
 			return
 		"fight":
 			close()
