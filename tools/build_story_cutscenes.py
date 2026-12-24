@@ -25,8 +25,13 @@ def figure(who: str, at: list, tall: float, start: float, end: float, **more) ->
     """A conversation portrait set into a shot, `at` being the middle of its lower edge."""
     from PIL import Image
 
-    # {kai} is whichever Kai the player has; every one of them is about this tall.
-    with Image.open(ROOT / f"game/assets/ui/art/characters/{'kai_unbonded' if who == '{kai}' else who}.png") as image:
+    # {kai} is whichever Kai the player has. The pictures differ in size, so the player scales to `tall`.
+    if who == "{kai}":
+        place = [round(at[0], 1), round(at[1] - tall / 2, 1)]
+        slide = more.pop("slide", 0)
+        return {"type": "sprite", "key": CHARACTERS + who, "at": [round(place[0] + slide, 1), place[1]], "to": place,
+                "tall": tall, "start": start, "end": end, "fade": 0.6, **more}
+    with Image.open(ROOT / f"game/assets/ui/art/characters/{who}.png") as image:
         width, height = image.size
         left, _, right, _ = image.convert("RGBA").getbbox()
     scale = round(tall / height, 3)

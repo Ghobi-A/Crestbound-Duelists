@@ -245,7 +245,9 @@ func _build_element(element: Dictionary) -> Node2D:
 			if frames > 1:
 				sprite.region_enabled = true
 				sprite.region_rect = Rect2(0, 0, sprite.texture.get_width() / frames, sprite.texture.get_height())
-			sprite.scale = Vector2.ONE * float(element.get("scale", 1.0))
+			# `tall` in place of `scale`: this many pixels high, whatever the picture's size.
+			var tall := float(element.get("tall", 0.0))
+			sprite.scale = Vector2.ONE * (tall / sprite.texture.get_height() if tall > 0.0 else float(element.get("scale", 1.0)))
 			sprite.flip_h = bool(element.get("flip", false))
 			if element.has("tint"):
 				# Atmospheric perspective: distant forms take on the haze colour.
