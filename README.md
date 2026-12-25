@@ -66,7 +66,7 @@ pip install -r requirements-dev.txt   # app + tests + notebook/Nash toolchain
 python -m pytest              # regression suite
 python balance_report.py      # quick balance target diagnostics
 python main.py --quick        # reduced simulation suite (~10s)
-python main.py                # full 100k-sims-per-matchup suite
+python main.py                # full suite, 10k sims per matchup (about ±1 point)
 python nash.py                # stateful game-theoretic analysis
 python export_game_data.py    # export JSON for the game client
 ```
@@ -92,7 +92,9 @@ python tools/generate_snapshot.py              # 100k sims per matchup
 python tools/generate_snapshot.py --sims 5000  # quick local refresh
 ```
 
-The generator seeds Python's global `random` (default `--seed 42`). The
+Matchups run in parallel across every CPU. Each one draws its own random
+stream from the seed (default `--seed 42`) and its own name, so the result
+is the same on any number of `--workers`. The
 stateful Nash rollout receives the same explicit seed and restores the
 caller's random state after analysis, so the committed analytical payload
 is reproducible rather than merely statistically similar.

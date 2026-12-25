@@ -23,7 +23,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import random
 import subprocess
 import sys
 import time
@@ -35,7 +34,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from models import ClassName  # noqa: E402
-from simulation import ALL_CLASSES, run_matchup, compute_averages  # noqa: E402
+from simulation import ALL_CLASSES, compare_policies, compute_averages, run_matchups  # noqa: E402
 import nash  # noqa: E402
 
 sys.path.insert(0, str(REPO_ROOT / "tools"))
@@ -64,7 +63,9 @@ def _git_commit() -> str | None:
         return None
 
 
-def build_matrix(n_sims: int, policy: str, verbose: bool) -> tuple[dict, dict, dict]:
+def build_matrix(
+    n_sims: int, policy: str, verbose: bool, seed: int, workers: int | None = None
+) -> tuple[dict, dict, dict]:
     """Run all 15 unique matchups. Returns (matrix, avg_turns, raw_matrix)."""
     matrix: dict[tuple[ClassName, ClassName], float] = {}
     avg_turns: dict[str, float] = {}
@@ -74,8 +75,8 @@ def build_matrix(n_sims: int, policy: str, verbose: bool) -> tuple[dict, dict, d
     for cls in ALL_CLASSES:
         matrix[(cls, cls)] = 50.0
 
-    for done, (class_a, class_b) in enumerate(pairs, start=1):
-        result = run_matchup(class_a, class_b, n_sims, policy)
+    results = run_matchups(pairs, n_sims, policy, seed, workers)
+    for done, ((class_a, class_b), result) in enumerate(zip(pairs, results), start=1):
         matrix[(class_a, class_b)] = result["win_rate_a"]
         matrix[(class_b, class_a)] = result["win_rate_b"]
         avg_turns[f"{class_a.value}|{class_b.value}"] = result["avg_turns"]
@@ -96,29 +97,16 @@ def build_matrix(n_sims: int, policy: str, verbose: bool) -> tuple[dict, dict, d
     return nested, avg_turns, matrix
 
 
-def build_policy_comparison(n_sims: int, verbose: bool) -> dict:
+def build_policy_comparison(
+    n_sims: int, verbose: bool, seed: int, workers: int | None = None
+) -> dict:
     """Mirror matches per class for each policy pairing."""
-    from combat import battle_1v1
-    from models import create_unit
-    from ai import POLICIES
-
     out: dict[str, dict[str, dict[str, float]]] = {}
 
     for name_a, name_b in POLICY_PAIRS:
-        policy_a, policy_b = POLICIES[name_a], POLICIES[name_b]
         key = f"{name_a}_vs_{name_b}"
-        out[key] = {}
-
-        for cls in ALL_CLASSES:
-            wins_a = 0
-            for _ in range(n_sims):
-                unit_a = create_unit(cls, f"{cls.value}_A")
-                unit_b = create_unit(cls, f"{cls.value}_B")
-                result = battle_1v1(unit_a, unit_b, policy_a, policy_b)
-                if result.winner == unit_a.name:
-                    wins_a += 1
-            wr = round(100 * wins_a / n_sims, 1)
-            out[key][cls.value] = {"win_rate_a": wr, "win_rate_b": round(100 - wr, 1)}
+        rates = compare_policies(name_a, name_b, n_sims, verbose=False, seed=seed, workers=workers)
+        out[key] = {cls.value: rate for cls, rate in rates.items()}
 
         if verbose:
             print(f"  {key}: done ({n_sims} sims x {len(ALL_CLASSES)} classes)")
@@ -170,6 +158,9 @@ def main() -> None:
         default=42,
         help="Random seed for reproducible Monte Carlo results",
     )
+    parser.add_argument("--workers", type=int, default=None,
+                        help="processes for the duel sections (default: every CPU); "
+                             "does not change the results")
     parser.add_argument("--slice-sims", type=int, default=DEFAULT_SLICE_SIMS,
                         help="battles per policy for each Chapter One encounter")
     parser.add_argument("--only", choices=["vertical_slice"],
@@ -192,17 +183,19 @@ def main() -> None:
             print(f"Updated vertical_slice in {args.output} in {round(time.time() - start, 1)}s")
         return
 
-    random.seed(args.seed)
-
     if verbose:
         print(f"\nWin matrix — {args.sims:,} sims per matchup ({args.policy}):")
-    nested, avg_turns, matrix = build_matrix(args.sims, args.policy, verbose)
+    nested, avg_turns, matrix = build_matrix(
+        args.sims, args.policy, verbose, args.seed, args.workers
+    )
 
     averages = {c.value: v for c, v in compute_averages(matrix).items()}
 
     if verbose:
         print(f"\nPolicy comparison — {args.policy_sims:,} sims per class:")
-    policy_comparison = build_policy_comparison(args.policy_sims, verbose)
+    policy_comparison = build_policy_comparison(
+        args.policy_sims, verbose, args.seed, args.workers
+    )
 
     if verbose:
         print("\nStateful Nash/maximin analysis...")

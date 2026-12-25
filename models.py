@@ -124,30 +124,32 @@ class Unit:
 
     # ── Effective stats (base + modifiers) ───────────────────────────
 
-    def _effective(self, stat: str) -> int:
-        base = getattr(self, f"base_{stat}")
-        mod = sum(m.amount for m in self.stat_modifiers if m.stat == stat)
-        return max(1, base + mod)
+    def _effective(self, stat: str, value: int) -> int:
+        # Hottest call in every simulation: a plain loop, no string building.
+        for modifier in self.stat_modifiers:
+            if modifier.stat == stat:
+                value += modifier.amount
+        return value if value > 1 else 1
 
     @property
     def atk(self) -> int:
-        return self._effective("atk")
+        return self._effective("atk", self.base_atk)
 
     @property
     def def_(self) -> int:
-        return self._effective("def")
+        return self._effective("def", self.base_def)
 
     @property
     def mag(self) -> int:
-        return self._effective("mag")
+        return self._effective("mag", self.base_mag)
 
     @property
     def res(self) -> int:
-        return self._effective("res")
+        return self._effective("res", self.base_res)
 
     @property
     def spd(self) -> int:
-        return self._effective("spd")
+        return self._effective("spd", self.base_spd)
 
     # ── State management ─────────────────────────────────────────────
 
@@ -201,6 +203,22 @@ class Unit:
                 status.turns_remaining = max(status.turns_remaining, duration)
                 return
         self.status_effects.append(StatusEffect(name=name, turns_remaining=duration))
+
+    def clone(self) -> Unit:
+        """Independent copy of the battle state, sharing the read-only moves.
+
+        Much cheaper than copy.deepcopy, which also walks every Move.
+        """
+        twin = object.__new__(type(self))
+        twin.__dict__.update(self.__dict__)
+        twin.stat_modifiers = [
+            StatModifier(m.stat, m.amount, m.turns_remaining) for m in self.stat_modifiers
+        ]
+        twin.status_effects = [
+            StatusEffect(s.name, s.turns_remaining) for s in self.status_effects
+        ]
+        twin.cooldowns = dict(self.cooldowns)
+        return twin
 
     def reset(self):
         """Reset unit to fresh state for a new battle."""

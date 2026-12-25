@@ -21,7 +21,7 @@ from simulation import (
     export_battle_logs,
 )
 
-SIMS_MATRIX = 100_000      # per matchup for the 6×6 matrix
+SIMS_MATRIX = 10_000       # per matchup: about ±1 point at 95% confidence
 SIMS_POLICY = 10_000       # per class for policy comparison
 SIMS_LOG_EXPORT = 1_000    # for CSV export (keep manageable)
 
@@ -44,7 +44,7 @@ def main(quick: bool = False):
         SIMS_POLICY = QUICK_SIMS_POLICY
         SIMS_LOG_EXPORT = QUICK_SIMS_LOG_EXPORT
         print("Running in --quick development mode "
-              f"({SIMS_MATRIX} sims/matchup instead of 100,000).")
+              f"({SIMS_MATRIX:,} sims/matchup).")
 
     t_start = time.time()
 

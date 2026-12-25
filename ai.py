@@ -16,7 +16,6 @@ AI implementation.
 
 from __future__ import annotations
 
-import copy
 import math
 import random
 
@@ -73,8 +72,8 @@ def _apply_projected_riders(attacker: Unit, defender: Unit, move: Move) -> tuple
     expected immediate value. This projection only asks how buffs, debuffs and
     statuses alter future reliable exchanges.
     """
-    projected_attacker = copy.deepcopy(attacker)
-    projected_defender = copy.deepcopy(defender)
+    projected_attacker = attacker.clone()
+    projected_defender = defender.clone()
 
     # Dedicated buffs cannot resolve while Hexed. Trade-off moves resolve but
     # their positive components are suppressed, matching combat.py.

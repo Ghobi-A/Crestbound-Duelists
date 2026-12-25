@@ -9,7 +9,12 @@ Monte Carlo simulation for:
 
 from __future__ import annotations
 import csv
+import os
+import random
 import time
+from collections.abc import Callable, Iterator
+from concurrent.futures import ProcessPoolExecutor
+from itertools import combinations
 from pathlib import Path
 from typing import Optional
 
@@ -27,6 +32,44 @@ CLASS_ABBREV = {
     ClassName.NEUTRAL: "NEU",
     ClassName.SORCERER: "SOR",
 }
+
+
+# ── Parallel Execution ───────────────────────────────────────────────
+
+def _run_seeded(job: tuple[str, Callable, tuple]):
+    seed, func, args = job
+    random.seed(seed)
+    return func(*args)
+
+
+def run_jobs(
+    jobs: list[tuple[str, Callable, tuple]],
+    seed: Optional[int] = None,
+    workers: Optional[int] = None,
+) -> Iterator:
+    """Run (label, function, args) jobs across processes, yielding in order.
+
+    Each job gets its own random stream derived from the seed and its label,
+    so results do not depend on the worker count or on which jobs run beside
+    it. Without a seed, one is drawn from the global random state. That state
+    is otherwise left as it was found. workers=None uses every CPU.
+    """
+    if seed is None:
+        seed = random.getrandbits(64)
+    seeded = [(f"{seed}:{label}", func, args) for label, func, args in jobs]
+    workers = min(workers or os.cpu_count() or 1, len(seeded))
+
+    if workers <= 1:
+        saved_random_state = random.getstate()
+        try:
+            results = [_run_seeded(job) for job in seeded]
+        finally:
+            random.setstate(saved_random_state)
+        yield from results
+        return
+
+    with ProcessPoolExecutor(max_workers=workers) as pool:
+        yield from pool.map(_run_seeded, seeded)
 
 
 # ── Win-Rate Matrix ──────────────────────────────────────────────────
@@ -72,41 +115,47 @@ def run_matchup(
     }
 
 
+def run_matchups(
+    pairs: list[tuple[ClassName, ClassName]],
+    n_sims: int,
+    policy_name: str = "greedy",
+    seed: Optional[int] = None,
+    workers: Optional[int] = None,
+) -> Iterator[dict]:
+    """Run several matchups in parallel, yielding run_matchup dicts in order."""
+    jobs = [
+        (f"{a.value}|{b.value}|{policy_name}", run_matchup, (a, b, n_sims, policy_name))
+        for a, b in pairs
+    ]
+    return run_jobs(jobs, seed, workers)
+
+
 def generate_win_matrix(
     n_sims: int = 10000,
     policy_name: str = "greedy",
     verbose: bool = True,
+    seed: Optional[int] = None,
+    workers: Optional[int] = None,
 ) -> dict[tuple[ClassName, ClassName], float]:
     """
-    Run all 6×6 matchups and return a win-rate matrix.
+    Run all 6×6 matchups in parallel and return a win-rate matrix.
     Returns dict[(class_a, class_b)] = win_rate_a_percent.
     """
-    matrix: dict[tuple[ClassName, ClassName], float] = {}
-    total = len(ALL_CLASSES) * (len(ALL_CLASSES) - 1) // 2
-    done = 0
+    matrix = {(cls, cls): 50.0 for cls in ALL_CLASSES}
+    pairs = list(combinations(ALL_CLASSES, 2))
     start = time.time()
 
-    for i, class_a in enumerate(ALL_CLASSES):
-        for j, class_b in enumerate(ALL_CLASSES):
-            if i == j:
-                matrix[(class_a, class_b)] = 50.0
-                continue
-            if i > j:
-                matrix[(class_a, class_b)] = 100.0 - matrix[(class_b, class_a)]
-                continue
+    results = run_matchups(pairs, n_sims, policy_name, seed, workers)
+    for done, ((class_a, class_b), result) in enumerate(zip(pairs, results), start=1):
+        matrix[(class_a, class_b)] = result["win_rate_a"]
+        matrix[(class_b, class_a)] = result["win_rate_b"]
 
-            result = run_matchup(class_a, class_b, n_sims, policy_name)
-            matrix[(class_a, class_b)] = result["win_rate_a"]
-            matrix[(class_b, class_a)] = result["win_rate_b"]
-            done += 1
-
-            if verbose:
-                elapsed = time.time() - start
-                eta = (elapsed / done) * (total - done) if done > 0 else 0
-                print(f"  [{done}/{total}] {CLASS_ABBREV[class_a]} vs {CLASS_ABBREV[class_b]}: "
-                      f"{result['win_rate_a']}% / {result['win_rate_b']}% "
-                      f"(avg {result['avg_turns']} turns) "
-                      f"[ETA: {eta:.0f}s]")
+        if verbose:
+            eta = (time.time() - start) / done * (len(pairs) - done)
+            print(f"  [{done}/{len(pairs)}] {CLASS_ABBREV[class_a]} vs {CLASS_ABBREV[class_b]}: "
+                  f"{result['win_rate_a']}% / {result['win_rate_b']}% "
+                  f"(avg {result['avg_turns']} turns) "
+                  f"[ETA: {eta:.0f}s]")
 
     return matrix
 
@@ -151,29 +200,38 @@ def print_averages(avgs: dict[ClassName, float]):
 
 # ── Policy Comparison ────────────────────────────────────────────────
 
+def run_mirror(cls: ClassName, policy_a_name: str, policy_b_name: str, n_sims: int) -> int:
+    """Mirror matches of one class under two policies. Returns policy A's wins."""
+    policy_a, policy_b = POLICIES[policy_a_name], POLICIES[policy_b_name]
+    wins_a = 0
+    for _ in range(n_sims):
+        unit_a = create_unit(cls, f"{cls.value}_PolicyA")
+        unit_b = create_unit(cls, f"{cls.value}_PolicyB")
+        if battle_1v1(unit_a, unit_b, policy_a, policy_b).winner == unit_a.name:
+            wins_a += 1
+    return wins_a
+
+
 def compare_policies(
     policy_a_name: str,
     policy_b_name: str,
     n_sims: int = 10000,
     verbose: bool = True,
+    seed: Optional[int] = None,
+    workers: Optional[int] = None,
 ) -> dict[ClassName, dict]:
     """
     For each class, pit policy_a vs policy_b in mirror matches
     to see if the smarter policy wins more.
     """
-    policy_a = POLICIES[policy_a_name]
-    policy_b = POLICIES[policy_b_name]
     results = {}
+    jobs = [
+        (f"{cls.value}|{policy_a_name}|{policy_b_name}", run_mirror,
+         (cls, policy_a_name, policy_b_name, n_sims))
+        for cls in ALL_CLASSES
+    ]
 
-    for cls in ALL_CLASSES:
-        wins_a = 0
-        for _ in range(n_sims):
-            unit_a = create_unit(cls, f"{cls.value}_PolicyA")
-            unit_b = create_unit(cls, f"{cls.value}_PolicyB")
-            result = battle_1v1(unit_a, unit_b, policy_a, policy_b)
-            if result.winner == unit_a.name:
-                wins_a += 1
-
+    for cls, wins_a in zip(ALL_CLASSES, run_jobs(jobs, seed, workers)):
         wr = round(100 * wins_a / n_sims, 1)
         results[cls] = {"win_rate_a": wr, "win_rate_b": round(100 - wr, 1)}
         if verbose:
