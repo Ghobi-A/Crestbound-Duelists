@@ -307,3 +307,11 @@ Crestbound-Duelists/
 ## License
 
 MIT — see `LICENSE`.
+
+### Compare balance runs in a notebook
+
+Run `python balance_report.py --sims 500 --policy greedy --seed 42 --csv matchups.csv`
+with a new output filename. Each row records one class pair, the policy, seed,
+simulation count and raw wins for class A. Divide `wins_a` by `simulations` to
+get its win fraction. Record the Git revision with your CSV to reproduce the
+same engine and YAML configuration. The console report uses the same battles.

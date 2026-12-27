@@ -13,6 +13,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import csv
+import random
+from pathlib import Path
 import time
 from collections import Counter
 
@@ -38,7 +41,22 @@ TARGET_SLOT_SHARE = {
 }
 
 
-def run_report(n_sims: int, policy_name: str = "greedy") -> None:
+def run_report(n_sims: int, policy_name: str = "greedy", *,
+               csv_path: Path | None = None, seed: int | None = None) -> None:
+    if n_sims < 1:
+        raise ValueError("simulations per matchup must be positive")
+    state = random.getstate()
+    try:
+        if seed is not None:
+            random.seed(seed)
+        _report(n_sims, policy_name, csv_path, seed)
+    finally:
+        if seed is not None:
+            random.setstate(state)
+
+
+def _report(n_sims, policy_name, csv_path, seed):
+    matchups = []
     policy = POLICIES[policy_name]
     start = time.time()
     moves = load_moves()
@@ -69,6 +87,8 @@ def run_report(n_sims: int, policy_name: str = "greedy") -> None:
                     if slot:
                         slot_usage[slot] += 1
 
+            if csv_path is not None:
+                matchups.append((class_a.value, class_b.value, policy_name, seed, n_sims, wins_a))
             rate_a = 100 * wins_a / n_sims
             win_totals[class_a] += rate_a
             win_totals[class_b] += 100 - rate_a
@@ -76,6 +96,12 @@ def run_report(n_sims: int, policy_name: str = "greedy") -> None:
                 extreme_warnings.append(
                     f"{class_a.value} vs {class_b.value}: {rate_a:.1f}% / {100 - rate_a:.1f}%"
                 )
+
+    if csv_path is not None:
+        with csv_path.open("x", newline="", encoding="utf-8") as stream:
+            writer = csv.writer(stream)
+            writer.writerow(("class_a", "class_b", "policy", "seed", "simulations", "wins_a"))
+            writer.writerows(matchups)
 
     n_opponents = len(ALL_CLASSES) - 1
 
@@ -166,8 +192,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Fast balance report for data iteration.")
     parser.add_argument("--sims", type=int, default=500, help="simulations per matchup")
     parser.add_argument("--policy", default="greedy", choices=sorted(POLICIES))
+    parser.add_argument("--csv", type=Path, help="new CSV file for pairwise win counts")
+    parser.add_argument("--seed", type=int, help="reproduce a simulation on this engine version")
     args = parser.parse_args()
-    run_report(args.sims, args.policy)
+    if args.sims < 1:
+        parser.error("--sims must be positive")
+    if args.csv and args.csv.exists():
+        parser.error("choose a new CSV path")
+    run_report(args.sims, args.policy, csv_path=args.csv, seed=args.seed)
 
 
 if __name__ == "__main__":
