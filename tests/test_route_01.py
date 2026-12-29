@@ -81,11 +81,13 @@ def test_optional_clearing_chest_and_encounter_terrain_are_reachable():
 
 def test_world_builder_is_reproducible():
     import subprocess
+    import sys
 
+    # Compare text, since a Windows checkout may store different line endings.
     path = ROOT / "game/world/locations.json"
-    before = path.read_bytes()
-    subprocess.run(["python", "tools/build_greymere_world.py"], cwd=ROOT, check=True)
-    assert path.read_bytes() == before
+    before = path.read_text()
+    subprocess.run([sys.executable, "tools/build_greymere_world.py"], cwd=ROOT, check=True)
+    assert path.read_text() == before
 
 
 def test_authored_fences_and_rocks_block_movement():

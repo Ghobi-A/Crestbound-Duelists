@@ -162,6 +162,6 @@ def compile_world():
     add_civara(locations)
     add_civara_trial(locations)
     OUT.mkdir(exist_ok=True)
-    (OUT/"locations.json").write_text(json.dumps({"revision":1,"locations":locations},indent=2)+"\n")
+    (OUT/"locations.json").write_text(json.dumps({"revision":1,"locations":locations},indent=2)+"\n", newline="\n")
 
 if __name__ == "__main__": compile_world()

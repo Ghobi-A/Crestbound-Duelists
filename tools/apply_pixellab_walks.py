@@ -17,6 +17,7 @@ def apply_walks():
         name, facing = source.stem.rsplit("-", 1)
         target = ROOT / "game/assets/overworld" / (name + ".png")
         atlas = Image.open(target).convert("RGB")
+        before = atlas.tobytes()
         strip = Image.open(source).convert("RGBA")
         assert strip.size == (768, 192), source
         row = FACINGS.index(facing)
@@ -30,6 +31,10 @@ def apply_walks():
             cell = Image.new("RGB", pose.size, (255, 0, 255))
             cell.paste(pose, (0, 0), pose)
             atlas.paste(cell, (x0, y0))
+        # Another Pillow version can encode the same pixels differently, so an
+        # atlas that is already up to date is left alone.
+        if atlas.tobytes() == before:
+            continue
         temporary = target.with_suffix(".pending")
         atlas.save(temporary, format="PNG")
         with Image.open(temporary) as checked:
