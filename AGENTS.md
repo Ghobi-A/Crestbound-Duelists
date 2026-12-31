@@ -47,9 +47,11 @@ battle resolution, and YAML owns shared balance configuration.
 
 ### Streamlit and recruiter analytics
 
-- `streamlit_app.py` is the recruiter-facing Balance Lab and the Streamlit
-  Community Cloud entrypoint. It provides bounded live simulation and presents
-  precomputed analysis.
+- `streamlit_app.py` is the recruiter-facing Balance Lab. It provides bounded live
+  simulation and presents precomputed analysis.
+- `balance_lab/build.py` packs that unmodified app to run in the visitor's browser
+  with stlite; `.github/workflows/godot-web-deploy.yml` publishes it to GitHub
+  Pages. It pins its own package versions.
 - `results/recruiter_snapshot.json` is the committed, precomputed analytical
   payload consumed by snapshot-backed views.
 - `tools/generate_snapshot.py` is the seeded generator for the balance matrix,

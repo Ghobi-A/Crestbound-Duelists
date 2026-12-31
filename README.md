@@ -3,7 +3,7 @@
 **A tested Monte Carlo balance laboratory powering an original Godot
 tactical RPG.**
 
-### ▶ [Launch the interactive Balance Lab](https://crestbound-balance-lab.streamlit.app)
+### ▶ [Launch the interactive Balance Lab](https://ghobi-a.github.io/Crestbound-Duelists/balance-lab/)
 ### ▶ [Play the browser build](https://ghobi-a.github.io/Crestbound-Duelists/) — Chapter One, or Quick Battle in one click, no install
 
 [Read the technical case study](docs/ARCHITECTURE.md)
@@ -78,11 +78,16 @@ pip install -r requirements.txt   # lean runtime deps only
 streamlit run streamlit_app.py
 ```
 
-`streamlit_app.py` is the Streamlit Community Cloud entrypoint. It has
-four tabs: a **Live Duel** simulator that runs the real engine on
-request (100–5,000 battles, cached), the **Balance Matrix** heatmap and
-ranked class win rates, an **AI Policy Comparison** with the Nash
-agreement check, and the **Engineering Architecture** walkthrough.
+`streamlit_app.py` has five tabs: a **Live Duel** simulator that runs the
+real engine on request (100–5,000 battles, cached), the **Balance
+Matrix** heatmap and ranked class win rates, an **AI Policy Comparison**
+with the Nash agreement check, a **Chapter One** encounter overview, and
+the **Engineering Architecture** walkthrough.
+
+The published copy runs that same file in the visitor's browser with
+[stlite](https://github.com/whitphx/stlite), so there is no server to
+keep awake. `balance_lab/build.py` packs it with the engine and data, and
+the Godot web workflow publishes it next to the game.
 
 The expensive figures come from a committed snapshot rather than being
 computed per page load:
@@ -291,8 +296,9 @@ Crestbound-Duelists/
 ├── models.py combat.py ai.py simulation.py nash.py main.py
 ├── loaders.py rpg_models.py export_game_data.py balance_report.py
 ├── streamlit_app.py       # Balance Lab web app (Streamlit entrypoint)
+├── balance_lab/           # packs that app to run in the browser
 ├── .streamlit/config.toml # app theme
-├── requirements.txt       # lean runtime deps for the deployed app
+├── requirements.txt       # lean runtime deps for the Balance Lab
 ├── requirements-dev.txt   # + pytest, scipy, notebook toolchain
 ├── results/               # committed recruiter_snapshot.json (precomputed)
 ├── tests/                 # pytest regression suite
