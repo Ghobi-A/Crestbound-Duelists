@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Crestbound Duelists — Balance Lab</title>
+    <meta
+      name="description"
+      content="Run the Crestbound Duelists combat engine in your browser: live Monte Carlo duels, the balance matrix and AI policy comparisons."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@stlite/browser@STLITE_VERSION/build/stlite.css"
+    />
+    <style>
+      #status {
+        position: fixed;
+        z-index: 1;
+        top: 50%;
+        left: 50%;
+        box-sizing: border-box;
+        width: min(30rem, calc(100% - 2rem));
+        margin: 0;
+        padding: 1.25rem 1.5rem;
+        transform: translate(-50%, -50%);
+        border: 1px solid #e8e7e3;
+        border-radius: 0.5rem;
+        background: #fcfcfb;
+        color: #0b0b0b;
+        font: 1rem/1.5 system-ui, sans-serif;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <p id="status" role="status">
+      Starting the Balance Lab. Python is loading in your browser, so a first visit takes about 15
+      seconds, or longer on a slow connection.
+    </p>
+    <noscript>The Balance Lab needs JavaScript to run.</noscript>
+    <script type="module">
+      const root = document.getElementById("root");
+      const status = document.getElementById("status");
+      // The message goes once the app has drawn its title.
+      new MutationObserver((_, observer) => {
+        if (!root.querySelector("h1")) return;
+        status.remove();
+        observer.disconnect();
+      }).observe(root, { childList: true, subtree: true });
+
+      try {
+        const { mount } = await import(
+          "https://cdn.jsdelivr.net/npm/@stlite/browser@STLITE_VERSION/build/stlite.js"
+        );
+        mount(STLITE_OPTIONS, root);
+      } catch {
+        status.innerHTML =
+          'The Balance Lab could not load. Check your connection and reload the page, or <a href="https://github.com/Ghobi-A/Crestbound-Duelists#running-the-balance-lab-web-app">run it from the source</a>.';
+      }
+    </script>
+  </body>
+</html>

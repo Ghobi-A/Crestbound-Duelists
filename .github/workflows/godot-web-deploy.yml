@@ -3,7 +3,8 @@ name: Godot web build and deploy
 # Builds the single-threaded Godot Web export (game/export_presets.cfg,
 # "Web" preset) and publishes it to GitHub Pages, so the recruiter-facing
 # link stays current with `main` without a prebuilt binary living in the
-# repository.
+# repository. The Balance Lab (streamlit_app.py) is published beside it, at
+# /balance-lab/, as a page that runs in the visitor's browser.
 
 on:
   push:
@@ -14,7 +15,16 @@ on:
       - "tools/materialize_overworld_v2.py"
       - "tools/apply_pixellab_walks.py"
       - "tools/walk_sources/**"
+      - "streamlit_app.py"
+      - "balance_lab/**"
+      - ".streamlit/config.toml"
       - ".github/workflows/godot-web-deploy.yml"
+  # That workflow runs when the engine, its data or the tests change, and commits
+  # the results the Balance Lab shows. Its own commit does not trigger a push event.
+  workflow_run:
+    workflows: ["Balance snapshot"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:
@@ -32,6 +42,10 @@ env:
 
 jobs:
   export:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -96,6 +110,9 @@ jobs:
         run: |
           mkdir -p build/web
           ~/godot/Godot --headless --path game --export-release "Web" ../build/web/index.html
+
+      - name: Build the Balance Lab page
+        run: python balance_lab/build.py build/web/balance-lab
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

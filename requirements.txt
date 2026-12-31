@@ -1,5 +1,5 @@
-# Runtime dependencies for the deployed Balance Lab app.
-# Streamlit Community Cloud entrypoint: streamlit_app.py
+# Runtime dependencies for the Balance Lab app (streamlit_app.py).
+# The published page pins its own versions in balance_lab/build.py.
 # Development/analysis tooling lives in requirements-dev.txt.
 
 pyyaml>=6.0
