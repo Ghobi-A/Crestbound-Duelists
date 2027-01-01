@@ -544,6 +544,7 @@ func run_chapter() -> void:
 		GameState.from_save_dict(selected)
 		expect_battle(play_arrival("court_chamber", "chamber_choir", [0]), "court_sealed_choir")
 		check(GameState.player_class_id == classes[i], "reloading before the Choir preserves the Crest")
+	check_crest_cards(before_choice, classes)
 	# Backing out of the confirm offers the six again; nothing is applied until "Yes".
 	GameState.from_save_dict(before_choice.duplicate(true))
 	check(str(play_arrival("court_chamber", "chamber_choir", [1, 1, 2, 0]).get("cinematic", "")) == "crest_awakening_mage", "choosing again plays the new Crest")
@@ -727,6 +728,48 @@ func run_chapter_two() -> void:
 	GameState.from_save_dict(saved)
 	stage("crossing")
 	check(GameState.has_flag("trial_practical_garrick_control_poor"), "the Marshal's marks are in the save")
+
+
+func check_crest_cards(before_choice: Dictionary, classes: Array) -> void:
+	## Each Crest can be looked over before it is held: the card follows the
+	## cursor, stays for "are you sure?", and is gone once he has answered.
+	GameState.from_save_dict(before_choice.duplicate(true))
+	dialogue.play("chamber_choir")
+	while dialogue.active and not dialogue.is_choosing():
+		check(not dialogue._crests.visible, "no card before the question")
+		dialogue.complete_reveal()
+		dialogue.confirm()
+	var card: CrestPreview = dialogue._crests
+	for i in classes.size():
+		check(card.visible and card.class_id == classes[i], "the card shows %s: %s" % [classes[i], card.class_id])
+		var moves := CrestPreview.moves_of(card.class_id)
+		check(moves.size() == GameData.get_class_record(classes[i]).move_ids.size() + 1, "its moves and its Art: %s" % [moves])
+		for id in moves:
+			var move := GameData.get_move(str(id))
+			check(UiStyle.text_width(CrestPreview.words_for(move), 5) <= CrestPreview.room_for(move), "%s is told in full: %s" % [id, CrestPreview.words_for(move)])
+		var press := InputEventAction.new()
+		press.action = "move_down"
+		press.pressed = true
+		dialogue._unhandled_input(press)
+	check(card.class_id == classes[0], "past the last is the first again")
+	dialogue.choose(3)
+	while dialogue.active and not dialogue.is_choosing():
+		check(card.visible and card.class_id == classes[3] and card._rows.is_empty(), "the card stays, with only his pick, while she asks again")
+		dialogue.complete_reveal()
+		dialogue.confirm()
+	dialogue.choose(1)
+	while dialogue.active and not dialogue.is_choosing():
+		dialogue.complete_reveal()
+		dialogue.confirm()
+	check(dialogue._choice_index == 3 and card.class_id == classes[3], "choosing again starts from the one he looked at")
+	dialogue.choose(0)
+	while dialogue.active and not dialogue.is_choosing():
+		dialogue.complete_reveal()
+		dialogue.confirm()
+	dialogue.choose(0)
+	check(not card.visible, "the card is gone once he holds one")
+	StoryDirector.take_pending()
+	check(GameState.player_class_id == classes[0], "and he holds the one he confirmed")
 
 
 func check_chapter_two_choices() -> void:

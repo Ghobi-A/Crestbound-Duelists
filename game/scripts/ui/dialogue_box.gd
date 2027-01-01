@@ -33,6 +33,7 @@ class_name DialogueBox
 ##   "effects"  StoryDirector effects, applied once its last line is read;
 ##   "choices"  [{"label", "next"?, "effects"?, "show_if"?}] offered under
 ##              the last line; "next" continues with another conversation.
+##              Answers that are Crests open CrestPreview in place of the list.
 
 signal dialogue_finished(key: String)
 signal choice_made(label: String)
@@ -83,6 +84,8 @@ var _speaker_key := ""
 var _choices: Array = []     # the offered choices while the player decides
 var _choice_index := 0
 var _choice_box: Control
+var _crests: CrestPreview      # stands in for the list when the answers are Crests
+var _crest_hint: HintBar
 
 
 func _ready() -> void:
@@ -139,6 +142,10 @@ func _ready() -> void:
 	_choice_box.visible = false
 	_choice_box.draw.connect(_draw_choices)
 	add_child(_choice_box)
+	_crests = CrestPreview.new()
+	add_child(_crests)
+	_crest_hint = HintBar.create(_panel, Rect2(STORY_PANEL_RECT.size.x - 108, STORY_PANEL_RECT.size.y - 10, 100, 8), [["move_v", "Compare"], ["interact", "Choose"]], HORIZONTAL_ALIGNMENT_RIGHT)
+	_crest_hint.visible = false
 
 	visible = false
 
@@ -231,6 +238,8 @@ func _show_current_line() -> void:
 	_speaker_label.text = str(entry.get("speaker", "")).to_upper()
 	var lines: Array = entry.get("lines", [])
 	_speaker_key = str(entry.get("portrait", ""))
+	if not CrestPreview.offers(entry.get("choices", [])):
+		_crests.close()
 	if _line_index == 0:
 		if staged:
 			_stage.enter(_speaker_key, entry.get("shows", []))
@@ -262,7 +271,7 @@ func _show_page(text: String) -> void:
 func complete_reveal() -> void:
 	_text_label.visible_characters = -1
 	revealing = false
-	_advance_hint.visible = true
+	_advance_hint.visible = not is_choosing()
 
 
 func confirm() -> void:
@@ -430,6 +439,10 @@ func _open_choices(offered: Array) -> void:
 	_choices = offered
 	_choice_index = 0
 	_advance_hint.visible = false
+	if CrestPreview.offers(offered):
+		_choice_index = _crests.ask(offered)
+		_crest_hint.visible = true
+		return
 	_choice_box.visible = true
 	_choice_box.queue_redraw()
 
@@ -439,8 +452,11 @@ func choose(index: int) -> void:
 	if _choices.is_empty():
 		return
 	var choice: Dictionary = _choices[clampi(index, 0, _choices.size() - 1)]
+	if _crests.visible:
+		_crests.answered(index)
 	_choices = []
 	_choice_box.visible = false
+	_crest_hint.visible = false
 	AudioRouter.play_sfx("ui", "confirm")
 	choice_made.emit(str(choice.get("label", "")))
 	if choice.has("effects"):
@@ -487,6 +503,7 @@ func _finish() -> void:
 	active = false
 	visible = false
 	revealing = false
+	_crests.close()
 	if staged:
 		AudioRouter.duck(false)
 	_stage.clear()
@@ -505,6 +522,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_choice_index = wrapi(_choice_index + step, 0, _choices.size())
 			AudioRouter.play_sfx("ui", "move", -6.0)
 			_choice_box.queue_redraw()
+			if _crests.visible:
+				_crests.point_at(_choice_index)
 			get_viewport().set_input_as_handled()
 		elif event.is_action_pressed("interact"):
 			get_viewport().set_input_as_handled()
