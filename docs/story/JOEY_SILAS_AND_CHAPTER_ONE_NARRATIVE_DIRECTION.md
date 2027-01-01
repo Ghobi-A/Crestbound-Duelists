@@ -25,13 +25,13 @@ Updated: 2027-01-01. **Story direction and revision brief only. Do not treat as 
 - Preserve each character's distinctive voice. Avoid copying any specific game's dialogue or lines.
 
 ## Chapter One structural critique and revision goal
-**Creator's criticism:** Chapter One currently feels too much like a game about **chasing goats**, rather than a game about **Duelists**.
+**Refined direction:** The existing goat sequences are good and should **remain intact**. The concern is only that the player needs an early Duelist-related frame for Joey's behaviour, so the opening feels connected to his ambitions. Do not turn this into a structural overhaul.
 
 ### Revision priorities
 1. **Establish the Duelist fantasy early.** Make the player's initial understanding of the world include Duelists, their status, risks, and Kai/Joey's contrasting attitudes to them.
-2. **Show Kai's quarry-maintenance life** early: practical work and ridge anomalies can connect village routine to the Hollow Court mystery.
-3. **Compress or reposition goat material.** Retain a brief goat incident to demonstrate Joey's foolishness, friendship with Kai and village personality, but don't let repeated goat recovery dominate the opening's gameplay identity.
-4. **Foreshadow the Crest conflict** through meaningful environmental disturbances, rumours, the ridge, Silas's warnings, institutional presence and Duelist-related consequences.
+2. **Preserve the existing goat material and its pacing.** No cuts, compression or repositioning requested.
+3. **Add a brief preface or incidental dialogue** establishing Joey's interest in an upcoming Duelist trial, or Kai's suspicion that Joey's recent recklessness comes from preparing for it. A small line or exchange before the first goat incident is sufficient; avoid an exposition dump.
+4. **Use the trial reference as light foreshadowing**, not an excuse to add lengthy new scenes. Keep existing ridge and Crest mystery beats.
 5. **Give Joey's ambition explicit presence** before the Hollow Court: he wants to be a Duelist, while Kai does not. Make the irony legible when Kai becomes bonded.
 6. **Preserve the major Chapter One beats** until an actual script rewrite is approved: Almyra's arrival, Joey trapped, Kai's descent, involuntary six-channel bond, initial stabilised pattern, Sealed Choir, classification versus custody, Civara anomaly.
 7. **Maintain pacing and tonal contrast:** grounded village humour should make the later danger matter; don't eliminate everyday life or turn the opening into pure lore exposition.
@@ -44,4 +44,4 @@ Updated: 2027-01-01. **Story direction and revision brief only. Do not treat as 
 - The existing script **does not explicitly state that Silas recognises Joey as a future great Duelist**. That faith is a new character direction to express subtly.
 
 ## Next writing pass
-Produce a scene-by-scene Chapter One pacing and dialogue plan first; compare with the current script, identify goat-heavy sequences, establish Duelist-facing hooks and then revise scenes without losing essential story information. No script edits or gameplay code changes have been made by this document.
+Make a **minimal dialogue insertion** around the existing opening goat sequence to connect Joey's distracted behaviour to his preparation for an upcoming Duelist trial. Possible placement: before Joey's existing 'I had a plan' exchange, or a short Kai observation during it. The exact trial's admission rules and timing are not yet canon. **Do not change the goat quests or existing story structure.** No script edits or gameplay code changes have been made by this document.
