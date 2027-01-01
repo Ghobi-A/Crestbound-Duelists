@@ -44,7 +44,7 @@ placement in `tools/greymere_story_world.py`, `_add_other_end`).
 
 | Beat | Stage | What happens |
 |---|---|---|
-| The shout | cordon | Wick, the smaller goat rustler, is in the square with his hat in his hands. Hobb has met "a man in good boots" who wants the ridge open before the fence goes up. |
+| The shout | cordon | Wick, the smaller goat rustler, is in the square with his hat in his hands. Hobb has taken a stranger's money to open the ridge before the fence goes up. |
 | The hollow | cordon | By the quarry track, with Wick beside Kai. A hired sword, a hex-cutter, and rock that hums louder than it did. |
 | The ledge | cordon | She stops cutting. The rock doesn't. Hold the rope, or go down it. |
 | The choice | cordon | Hobb tells Danfor everything, or Hobb walks. |
@@ -53,6 +53,5 @@ placement in `tools/greymere_story_world.py`, `_add_other_end`).
 | Later | festival | If Hobb walked, he is in the Forum selling bitten maps, and pays what he owes. If he stayed, Almyra has his statement. |
 | If nobody came | aftermath | Wick by the pond, with his arm in a sling. |
 
-New to canon, and provisional: Wick, Hobb, and a buyer in good boots whose
-name nobody learned. He knew the day the fence was going up. Who he works
-for is deliberately open (`docs/rework/CHAPTER_ONE_PROVISIONAL_CANON.md`).
+New to canon, and provisional: Wick and Hobb. The man who paid them is only a
+rumour about a pair of boots, and nothing more will come of him (`docs/rework/CHAPTER_ONE_PROVISIONAL_CANON.md`).

@@ -577,7 +577,8 @@ func run_chapter() -> void:
 	stage("complete")
 	check(str(next.get("cinematic", "")) == "chapter_one_ending" and str(next.get("scene", "")).ends_with("end_of_demo.tscn"), "the ending, then the end-of-demo screen")
 	check(ResourceLoader.exists("res://scenes/ui/end_of_demo.tscn"), "end-of-demo scene exists")
-	check(GameState.quest_state(GameData.datasets.quests.main_classification) == "complete", "Classification complete")
+	var licence: Dictionary = GameData.datasets.quests.main_classification
+	check(GameState.quest_steps_done(licence) == 3 and GameState.quest_state(licence) == "active", "classified, with the Trial and the licence still ahead")
 
 
 # ── Chapter Two, as far as the gate ─────────────────────────────────

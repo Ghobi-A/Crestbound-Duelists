@@ -101,11 +101,37 @@
       "portrait": "tamsin",
       "lines": [
         "I was emotionally involved. That counts.",
+        "Anyway... you're leaving Greymere soon, aren't you? Joey's told everybody. You and him, off to the Trial."
+      ],
+      "show_if": [
+        "fountain_round_3",
+        "!tamsin_first_chat",
+        "stage<aftermath"
+      ]
+    },
+    {
+      "speaker": "Tamsin",
+      "portrait": "tamsin",
+      "lines": [
+        "I was emotionally involved. That counts.",
         "Anyway... you're leaving Greymere soon, aren't you?"
       ],
       "show_if": [
         "fountain_round_3",
-        "!tamsin_first_chat"
+        "!tamsin_first_chat",
+        "stage>=aftermath"
+      ]
+    },
+    {
+      "speaker": "Kai",
+      "portrait": "player",
+      "lines": [
+        "Joey's going. It's the first I've heard about me."
+      ],
+      "show_if": [
+        "fountain_round_3",
+        "!tamsin_first_chat",
+        "stage<aftermath"
       ]
     },
     {
@@ -116,7 +142,40 @@
       ],
       "show_if": [
         "fountain_round_3",
-        "!tamsin_first_chat"
+        "!tamsin_first_chat",
+        "stage>=aftermath"
+      ]
+    },
+    {
+      "speaker": "Tamsin",
+      "portrait": "tamsin",
+      "lines": [
+        "Hmph. Well, if you do, don't come back acting all important. I knew you when you couldn't even skip a stone properly.",
+        "...You would come back, though, wouldn't you?"
+      ],
+      "show_if": [
+        "fountain_round_3",
+        "!tamsin_first_chat",
+        "stage<aftermath"
+      ],
+      "choices": [
+        {
+          "label": "Of course I would.",
+          "effects": {
+            "flags": [
+              "tamsin_warm_reply",
+              "tamsin_first_chat"
+            ]
+          }
+        },
+        {
+          "label": "I'd try.",
+          "effects": {
+            "flags": [
+              "tamsin_first_chat"
+            ]
+          }
+        }
       ]
     },
     {
@@ -128,7 +187,8 @@
       ],
       "show_if": [
         "fountain_round_3",
-        "!tamsin_first_chat"
+        "!tamsin_first_chat",
+        "stage>=aftermath"
       ],
       "choices": [
         {
@@ -202,7 +262,7 @@
       "portrait": "wick",
       "lines": [
         "I'm not here to steal. I told your guard that, and he wrote it down.",
-        "It's Hobb. He's met a man."
+        "It's Hobb. He's taken a man's money."
       ],
       "show_if": [
         "!wick_met"
@@ -212,8 +272,8 @@
       "speaker": "Wick",
       "portrait": "wick",
       "lines": [
-        "Good boots. Never gave a name. He'll pay a hundred crowns for a sack of whatever's down the hole in your hill.",
-        "And now there's a fence going up, so it's got to be today. He's sent two people to make the hole bigger."
+        "Nice boots. Never gave a name. It's a hundred crowns to get that hole in your hill open.",
+        "And now there's a fence going up, so it's got to be today. He's got two people up there making it bigger."
       ],
       "show_if": [
         "!wick_met"
@@ -541,7 +601,7 @@
     {
       "speaker": "",
       "lines": [
-        "Nobody says anything for a while. The cutter has gone, and so has the sword. There's an envelope on his stone, with a good seal on it and no name."
+        "Nobody says anything for a while. The cutter has gone, and so has the sword. There's an envelope on his stone, with no name on it."
       ],
       "staging": "scene"
     },
@@ -556,7 +616,7 @@
       "speaker": "Hobb",
       "portrait": "hobb",
       "lines": [
-        "Never said. I asked him what he wanted with old bronze. He said it wasn't the bronze he was after. It was where it had been."
+        "Never said. I asked him what he wanted with a hole. He gave me ten crowns more, and I found I'd stopped wondering."
       ]
     },
     {
@@ -761,7 +821,8 @@
       "speaker": "Wick",
       "portrait": "wick",
       "lines": [
-        "Is Civara big? Hobb said it's big. If you see a man in good boots, Kai, look at the boots. Then go the other way."
+        "Is Civara big? Hobb said it's big.",
+        "If anybody there asks you to hold something, Kai, have a good look at it first."
       ],
       "show_if": [
         "stage>=festival"
@@ -922,8 +983,8 @@
       "speaker": "Hobb",
       "portrait": "hobb",
       "lines": [
-        "He's here, you know. Good Boots. Tuesday, by the big board. He wasn't asking about bronze this time.",
-        "He was asking who went down for it."
+        "Everybody wants a bit of the Hollow Court this week. Nobody wants to have been down it.",
+        "You'd know. ...You all right, are you?"
       ],
       "show_if": [
         "!hobb_paid"

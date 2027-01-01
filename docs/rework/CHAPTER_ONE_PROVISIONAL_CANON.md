@@ -48,9 +48,15 @@ a chosen one. He goes into the Court for Joey.
 
 For years Joey has slipped through a crack in the ridge hollow to take
 small bronze "found things" (fittings, studs, a cracked bell-tongue) and
-sell them to Gell, who never asks where they came from. When Avelan's
-cordon goes up, Joey assumes his stash will be confiscated and goes back
-for it at dusk. The structural failure traps him below.
+sell them to Gell, who never asks where they came from. He is saving: the
+wagon to the Duelist Trial is thirty crowns and leaves in the morning. When
+Avelan's cordon goes up, his fare is on the wrong side of it, so he goes
+back at dusk. The structural failure traps him below, and the wagon goes
+without him.
+
+He believes he can enter the Trial. He can't: he isn't classified, and he
+can't really fight yet. Almyra and Danfor both know it, and only Joey
+doesn't. What he wanted happens to Kai, who never wanted it.
 
 This fits his canon pattern: Joey creates a problem, Kai removes the
 consequence, and Joey promises to change.
@@ -88,10 +94,10 @@ consequence, and Joey promises to change.
 - **Hobb and Wick** are two chancers from down the road who steal Joey's
   sixth goat, Duchess, and lose her again. Hobb always has a reason. Wick
   holds things.
-- **The man in good boots** pays strangers to open the ridge hollow the day
-  Avelan's fence goes up. He "wasn't after the bronze, he was after where it
-  had been". Nobody learns his name or whom he works for. That is open on
-  purpose, and nothing in Chapter One may answer it.
+- **The man in good boots** is a rumour and nothing more (owner's direction,
+  2027-01-01, `docs/story/`). Gell remembers him, and Hobb took his money.
+  Nobody knows his name, what he wanted or where he went. He is not a
+  character, a clue or a promise, and no later scene should treat him as one.
 - **What they never do:** none of them gets inside the Court, and nothing
   they do causes the incident. That is still Hale's bonding attempt.
 - **In the story:** `side_other_end`; see `docs/SIDE_STORY_RULES.md`.

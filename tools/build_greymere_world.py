@@ -125,7 +125,7 @@ def compile_world():
                   prop("bed",17,5), prop("interior_plant",15,4), prop("crates",17,11)],
            npcs=[],
            chest=(17,9,"joey_chest_opened","The lid won't quite close over the things Joey swears he found. One of them is your own coin purse.",{"crowns":12}),
-           inspect={(8,8):"A deck of cards, a half-finished wager slip and three mugs nobody has washed.",
+           inspect={(8,8):"A deck of cards, a half-finished wager slip, and a Civara broadsheet folded open at the Duelist Trial. Joey has drawn himself into the picture.",
                     (6,4):"The fire is banked low. Joey's ma keeps a pot on it whatever the hour."},
            lights=[(6,3),(8,7),(15,6)]),
       dict(id="kai_house",name="KAI'S HOUSE",subtitle="Home",return_spawn="kai_return",walls=(4,14),

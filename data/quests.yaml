@@ -17,9 +17,9 @@ quests:
     kind: main
     giver: Joey
     summary: >-
-      Joey has a bad idea. Danfor has a lesson. Gell has opinions, Lena has
-      bandages and Silas has a question about the old ridge. Then Joey counts
-      his goats again.
+      It's nearly Trial week, and Joey means to be a Duelist. So far he has
+      lost his ma's goats. Danfor has a lesson, Gell has opinions, Lena has
+      bandages, and Silas has a question about the old ridge.
     start_flag: ""
     steps:
       - {id: goats, text: Round up the goats Joey let loose., flag: goats_rounded}
@@ -35,8 +35,8 @@ quests:
     kind: main
     giver: Elder Silas
     summary: >-
-      Dogs bark at the hill and the well tastes of iron. Avelan has sent a
-      Warden to inspect the ground under Greymere.
+      Dogs bark at the hill and the spring tastes of iron. Avelan has sent a
+      Warden to fence off the ridge, and Joey is taking it very badly.
     start_flag: stage_abnormal
     steps:
       - {id: arrival, text: Meet the inspection party in the square., flag: almyra_arrived}
@@ -47,8 +47,9 @@ quests:
     kind: main
     giver: Elder Silas
     summary: >-
-      The ridge gave way at dusk and Joey went down after his stash. If you
-      hear something calling, do not answer it.
+      The ridge gave way at dusk with Joey under it. He had gone back for the
+      fare that was going to take him to the Trial. If you hear something
+      calling, do not answer it.
     start_flag: incident_started
     steps:
       - {id: stair, text: Get down the Collapsed Stair., flag: court_stair_wisp_won}
@@ -58,17 +59,21 @@ quests:
       - {id: choir, text: Silence the Sealed Choir., flag: court_sealed_choir_won}
 
   - id: main_classification
-    name: Classification
+    name: Obtain Duelist Certification
     kind: main
     giver: Warden Almyra
     summary: >-
-      Custody or classification. Kai chose the road that keeps a door open,
-      and the road leads to Civara.
+      Custody or classification. Kai chose the road that keeps a door open. A
+      licence gets him out of custody. It isn't the same as being free.
     start_flag: custody_choice_made
     steps:
-      - {id: civara, text: Report to the Classification Hall in Civara., flag: arrived_civara}
-      - {id: stabilise, text: Stabilise a resonance pattern., flag: class_stabilised}
+      # The long road: later quests cover the days in between, and the last
+      # step stays open until the Trial itself is built.
+      - {id: civara, text: Travel to Civara., flag: arrived_civara}
+      - {id: classification, text: Complete Crest Classification., flag: civara_classified}
       - {id: assessment, text: Pass the combat assessment., flag: civara_assessment_won}
+      - {id: register, text: Register for the Trial., flag: stage_candidates}
+      - {id: licence, text: Earn a Duelist Licence., flag: duelist_licensed}
 
   # ── Main: Chapter Two, the opening ───────────────────────────────
   - id: main_registration
@@ -124,8 +129,8 @@ quests:
     giver: Wick
     summary: >-
       Wick once stole a goat from you. He's in Greymere with his hat in his
-      hands, because Hobb has met a man in good boots, and the man wants the
-      ridge open before the fence goes up.
+      hands, because Hobb has taken a stranger's money to open up the ridge
+      before the fence goes up, and the ridge has started to hum back.
     start_flag: wick_asked
     lapses: {at: incident, unless: wick_helped}
     guides: wick_helped
@@ -164,7 +169,7 @@ quests:
     giver: Joey
     summary: >-
       Joey has bet a stranger that you can beat the Wandering Challenger
-      twice in one day. He did not ask first.
+      twice in one day. It's for his wagon fare to Civara. He did not ask first.
     start_flag: joey_wager_offered
     lapses: {at: incident, unless: joey_wager_won}   # Joey goes up to the Court
     steps:

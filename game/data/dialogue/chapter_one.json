@@ -46,10 +46,86 @@
   {
    "speaker": "Joey",
    "lines": [
+    "Feet apart. Elbows in. Then you lunge, and the crowd goes..."
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "stage>=morning",
+    "!goats_rounded"
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Joey. Why are you fighting a broom?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=morning",
+    "!goats_rounded"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Training! It's nearly Trial week. I go to Civara, I win a couple, and they make me a Duelist. I've almost got the wagon fare."
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "stage>=morning",
+    "!goats_rounded"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Don't you need a Crest first?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=morning",
+    "!goats_rounded"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "That's what the Trial's for. Probably. Doesn't it get you at all? Fire out of your hands, Kai! People step out of your way!"
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "stage>=morning",
+    "!goats_rounded"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I mend the quarry. People step out of my way already."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=morning",
+    "!goats_rounded"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Joey lunges. The broom goes one way and Joey goes the other. Over in Silas's trees, a goat shouts. Joey goes very still."
+   ],
+   "show_if": [
+    "stage>=morning",
+    "!goats_rounded"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
     "Kai! Before you say anything, I want you to know I had a plan."
    ],
    "portrait": "joey",
-   "staging": "scene",
    "show_if": [
     "stage>=morning",
     "!goats_rounded"
@@ -106,7 +182,7 @@
   {
    "speaker": "Joey",
    "lines": [
-    "Danfor's waiting on you. I'd go before he decides I need a lesson too."
+    "Danfor's waiting on you. I've asked him for a lesson every day since spring, and you get one for chasing goats."
    ],
    "portrait": "joey",
    "show_if": [
@@ -129,7 +205,7 @@
    "speaker": "Joey",
    "lines": [
     "So. Funny thing. I may have bet a traveller that you could beat the Wandering Challenger.",
-    "Twice. In one day. On the south road.",
+    "Twice. In one day. On the south road. It's for my fare.",
     "He's very confident. I was more confident. Please don't make me a liar."
    ],
    "portrait": "joey",
@@ -184,7 +260,7 @@
    "speaker": "Joey",
    "lines": [
     "Twice in one day. I'm a genius. You're also fine, I suppose.",
-    "Half the winnings are yours. A third. A generous quarter."
+    "Half the winnings are yours. A third. A generous quarter. I've got a wagon to pay for."
    ],
    "portrait": "joey",
    "show_if": [
@@ -208,7 +284,8 @@
    "speaker": "Joey",
    "lines": [
     "They're putting a fence round the ridge. Round the whole... round the ridge.",
-    "No reason. I just like the ridge. As a ridge."
+    "No reason. I just like the ridge. As a ridge.",
+    "What's 'classified', anyway? No, don't tell me. I said I was, so I must be."
    ],
    "portrait": "joey",
    "show_if": [
@@ -258,7 +335,27 @@
   {
    "speaker": "Danfor",
    "lines": [
-    "Since you're both up and already out of breath: lesson. Kai first. Joey, you're holding the goats.",
+    "Since you're both up and already out of breath: lesson. Kai first. Joey, you're holding the goats."
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I'm the one going to the Trial!"
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Then you'll want strong arms. Hold the goats."
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
     "Guard up. If you two are going to be stupid, you'll be stupid with your guard up.",
     "There's one I'll call out before I swing it. When I call it, Brace. Don't be brave. Brace."
    ],
@@ -322,7 +419,7 @@
   {
    "speaker": "Danfor",
    "lines": [
-    "Road's open. Trainers out there mostly want a bout and a story to tell about it.",
+    "Road's open. It's Trial season, so half of them out there think they're Duelists. They'll want a bout, and a story to tell about it.",
     "When somebody winds up for something big, Brace. Take it on your guard and you hit back harder after. When they're weak to what you're swinging, they'll stagger."
    ],
    "portrait": "danfor",
@@ -335,7 +432,7 @@
    "speaker": "Danfor",
    "lines": [
     "Dogs won't stop barking at the hill. Silas won't stop looking at it.",
-    "I'd take the dogs."
+    "It's Silas that bothers me."
    ],
    "portrait": "danfor",
    "show_if": [
@@ -362,7 +459,43 @@
   {
    "speaker": "Danfor",
    "lines": [
-    "It's a pass. South road's open. Take a potion, keep your guard up, and come home before dark."
+    "It's a pass."
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Think what that'd be with a Crest, though! He'd have put you through the fountain."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "A Crest won't stop a sword if you've already decided to stand in front of it.",
+    "A Duelist is somebody who can fight, and has a Crest. Everybody forgets the first half."
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I can fight."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "You held five goats for two minutes, and you didn't let go. That's a start. I mean it."
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "South road's open, Kai. Take a potion, keep your guard up, and come home before dark."
    ],
    "portrait": "danfor"
   },
@@ -499,6 +632,19 @@
     "ferris_ledger_found",
     "!ferris_ledger_returned"
    ]
+  },
+  {
+   "speaker": "Old Ferris",
+   "lines": [
+    "I'll tell you something for it, too. There's a candle goes up the ridge, some nights, and comes down again before it's light.",
+    "I write down every lamp in this town. I don't write that one down."
+   ],
+   "portrait": "ferris",
+   "show_if": [
+    "ferris_ledger_found",
+    "!ferris_ledger_returned",
+    "!duchess_found"
+   ]
   }
  ],
  "lena_talk": [
@@ -571,8 +717,63 @@
   {
    "speaker": "Lena",
    "lines": [
-    "There are always goats. Tell him the next one he loses, he finds himself.",
-    "While you're on the road, bring me marshwort from the pond. Green, flat leaves. Not the ones that smell."
+    "There are always goats. Tell him the next one he loses, he finds himself."
+   ],
+   "portrait": "lena",
+   "show_if": [
+    "greymere_spar_danfor_won",
+    "!talked_lena_story"
+   ]
+  },
+  {
+   "speaker": "Lena",
+   "lines": [
+    "He came by yesterday to ask what I'd charge for a broken arm. In advance. For this Trial of his."
+   ],
+   "portrait": "lena",
+   "show_if": [
+    "greymere_spar_danfor_won",
+    "!talked_lena_story"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What did you say?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "greymere_spar_danfor_won",
+    "!talked_lena_story"
+   ]
+  },
+  {
+   "speaker": "Lena",
+   "lines": [
+    "That I'd do it for nothing, if he had the sense to break it here.",
+    "I had a Duelist on that bed once. Nineteen. Lovely manners. They don't put that on the mugs."
+   ],
+   "portrait": "lena",
+   "show_if": [
+    "greymere_spar_danfor_won",
+    "!talked_lena_story"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Well, I'm not going anywhere."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "greymere_spar_danfor_won",
+    "!talked_lena_story"
+   ]
+  },
+  {
+   "speaker": "Lena",
+   "lines": [
+    "Good. Then you can go to the pond, and bring me marshwort. Green, flat leaves. Not the ones that smell."
    ],
    "portrait": "lena",
    "show_if": [
@@ -711,6 +912,49 @@
   {
    "speaker": "Elder Silas",
    "lines": [
+    "Joey was here. He wanted to know what a Crest feels like."
+   ],
+   "portrait": "silas",
+   "show_if": [
+    "stage>=morning",
+    "!talked_silas_ridge"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "He asks everybody that."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=morning",
+    "!talked_silas_ridge"
+   ]
+  },
+  {
+   "speaker": "Elder Silas",
+   "lines": [
+    "He asked ME that. Everybody else, he asks what it does."
+   ],
+   "portrait": "silas",
+   "show_if": [
+    "stage>=morning",
+    "!talked_silas_ridge"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He's rubbing the back of his left hand with his thumb. He's always done that. You've never asked."
+   ],
+   "show_if": [
+    "stage>=morning",
+    "!talked_silas_ridge"
+   ]
+  },
+  {
+   "speaker": "Elder Silas",
+   "lines": [
     "Have you been near the old ridge? Up past the arch. Lately."
    ],
    "portrait": "silas",
@@ -722,7 +966,7 @@
   {
    "speaker": "Kai",
    "lines": [
-    "...No. Why?"
+    "Not since we propped the north face. Why?"
    ],
    "portrait": "player",
    "choices": [
@@ -766,6 +1010,7 @@
   {
    "speaker": "Elder Silas",
    "lines": [
+    "She's good at closing doors. I'll say that for her.",
     "Don't ask me about the Warden, Kai. Not today."
    ],
    "portrait": "silas",
@@ -777,8 +1022,8 @@
   {
    "speaker": "Elder Silas",
    "lines": [
-    "I've seen that light before. Once. A long time ago.",
-    "No. That's all you get. That's all I've got."
+    "The Warden brought two wagons of people and brass to find a way through that hill. Joey has been doing it for years, with a candle.",
+    "I wouldn't mention it to her. I only wanted to say it to somebody."
    ],
    "portrait": "silas",
    "show_if": [
@@ -803,7 +1048,21 @@
    "speaker": "Elder Silas",
    "lines": [
     "Good. Let them. Goats are allowed to be curious.",
-    "If you feel the ground hum up there, or anything else that isn't the wind, you come and tell me."
+    "If you feel the ground hum up there, or anything else that isn't the wind, you come and tell me. Before you tell Joey."
+   ],
+   "portrait": "silas"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Why not Joey?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Elder Silas",
+   "lines": [
+    "Because you'll come back and tell me it hums. Joey will go and find out why."
    ],
    "portrait": "silas",
    "effects": {
@@ -818,7 +1077,21 @@
    "speaker": "Elder Silas",
    "lines": [
     "No. You shouldn't. That's the answer.",
-    "If you feel the ground hum, or anything else that isn't the wind, you come and tell me. Before you tell Joey."
+    "If you feel the ground hum up there, or anything else that isn't the wind, you come and tell me. Before you tell Joey."
+   ],
+   "portrait": "silas"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Why not Joey?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Elder Silas",
+   "lines": [
+    "Because you'll come back and tell me it hums. Joey will go and find out why."
    ],
    "portrait": "silas",
    "effects": {
@@ -1143,6 +1416,20 @@
   {
    "speaker": "Kai",
    "lines": [
+    "That's your fare. For the Trial."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "It's thirty crowns on the wagon. I'm nearly there, Kai. I'm so nearly there."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
     "Nobody goes down there again. Not until I've talked to Silas."
    ],
    "portrait": "player"
@@ -1210,6 +1497,20 @@
   {
    "speaker": "Kai",
    "lines": [
+    "It's your fare, isn't it? For the Trial."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "...It's thirty crowns on the wagon. I'm nearly there, Kai. I'm so nearly there."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
     "Nobody goes down there again. Not until I've talked to Silas."
    ],
    "portrait": "player"
@@ -1256,7 +1557,7 @@
   {
    "speaker": "Gell",
    "lines": [
-    "Kai! Just the man. You've heard about Civara? Course you haven't. Nobody here reads."
+    "Kai! Just the man. It's nearly Trial week in Civara. You've heard? Course you haven't. Nobody here reads."
    ],
    "portrait": "gell",
    "staging": "scene"
@@ -1265,7 +1566,8 @@
    "speaker": "Gell",
    "lines": [
     "Biggest city in Avelan. Every second person a Duelist, and every Duelist with a Crest the size of a dinner plate.",
-    "Throw fire, walk through walls. One fellow turned into a lion. Or had a lion. One of the two."
+    "Throw fire, walk through walls. One fellow turned into a lion. Or had a lion. One of the two.",
+    "Pass the Trial and you've a licence, free soup, and your face on a mug. Fail it, and they're very polite. I've heard how polite."
    ],
    "portrait": "gell"
   },
@@ -1284,10 +1586,33 @@
    "portrait": "gell"
   },
   {
-   "shows": ["joey"],
+   "speaker": "Gell",
+   "lines": [
+    "We get them through here, you know. There was a fellow a while back. Nice boots, expensive coat. Paid a couple of lads to go poking around the ridge."
+   ],
+   "portrait": "gell"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "What was he looking for?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Gell",
+   "lines": [
+    "Didn't say. And they weren't asking, not for what he paid."
+   ],
+   "portrait": "gell"
+  },
+  {
+   "shows": [
+    "joey"
+   ],
    "speaker": "",
    "lines": [
-    "Behind you, Joey admires a brass thimble. Then the brass thimble is no longer on the shelf."
+    "Behind you, Joey takes a sudden interest in a brass thimble. Then the brass thimble is no longer on the shelf."
    ],
    "choices": [
     {
@@ -1307,7 +1632,7 @@
   {
    "speaker": "Gell",
    "lines": [
-    "Now. Favour. The inn wants a crate of lamp oil and I'd rather not carry it. It's by the door. Senna's paying."
+    "Now. Favour. The inn's filling up with Trial folk, and it wants a crate of lamp oil I'd rather not carry. It's by the door. Senna's paying."
    ],
    "portrait": "gell",
    "effects": {
@@ -1358,8 +1683,8 @@
   {
    "speaker": "Gell",
    "lines": [
-    "Put it back, Joey. And Kai, favour.",
-    "The inn wants a crate of lamp oil and I'd rather not carry it. It's by the door. Senna's paying."
+    "Put it back, Joey. You'll never get to Civara a thimble at a time.",
+    "And Kai, favour. The inn wants a crate of lamp oil and I'd rather not carry it. It's by the door. Senna's paying."
    ],
    "portrait": "gell",
    "effects": {
@@ -1431,7 +1756,8 @@
   {
    "speaker": "Goodwife Senna",
    "lines": [
-    "Breakfast's gone, lunch isn't ready, and Ferris has been telling the wolf story again."
+    "Breakfast's gone, lunch isn't ready, and Ferris has been telling the wolf story again.",
+    "Sit down anyway, love. Have I fed you already? I'll feed you again. It won't hurt."
    ],
    "portrait": "senna",
    "show_if": [
@@ -1442,7 +1768,8 @@
   {
    "speaker": "Goodwife Senna",
    "lines": [
-    "Lamps are full, thanks to you. Ferris says I'm wasting oil. Ferris can sit in the dark."
+    "Lamps are full, thanks to you. Ferris says I'm wasting oil. Ferris can sit in the dark.",
+    "They come through every Trial week, in their new boots. I give them all extra. You never know which ones are coming back."
    ],
    "portrait": "senna",
    "show_if": [
@@ -1465,7 +1792,7 @@
   {
    "speaker": "",
    "lines": [
-    "You tell Silas. He listens to all of it and asks you nothing, which is worse.",
+    "You tell Silas about the crack and the hum. You don't say how you found it. He listens to all of it, and then he asks how Joey is, which is worse.",
     "Duchess goes back in her pen. All evening she stands with her face to the ridge."
    ],
    "staging": "scene"
@@ -1498,7 +1825,7 @@
    "speaker": "Elder Silas",
    "lines": [
     "Everyone felt it. Everyone has decided it was the weather.",
-    "It isn't the weather."
+    "They'll have felt it in Civara, too. They'll send somebody. I'm hoping it's nobody I know."
    ],
    "portrait": "silas",
    "effects": {
@@ -1521,6 +1848,13 @@
     "There's been settling. Nobody's in danger. We'd like to keep it that way."
    ],
    "portrait": "elara"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Kai. KAI. That's a Duelist. That's a real one. Look how she's STANDING."
+   ],
+   "portrait": "joey"
   },
   {
    "speaker": "Specialist Hale",
@@ -1547,7 +1881,7 @@
   {
    "speaker": "",
    "lines": [
-    "They look at each other a moment too long. Neither says anything else."
+    "They look at each other a moment too long. Silas puts his left hand in his pocket."
    ]
   },
   {
@@ -1574,8 +1908,55 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
-    "For a few days. I'm sorry for it.",
-    "...You're Kai, aren't you?"
+    "For a few days. It'll be up by dusk. I'm sorry for it."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Dusk TODAY?"
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Everybody looks at Joey."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I like the hill.",
+    "Warden? I'm entering the Trial. The wagon goes in the morning."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Are you classified?"
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Very."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Almyra looks at him for a moment. Then, kindly, she looks at somebody else."
+   ]
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "You're Kai, aren't you?"
    ],
    "portrait": "elara"
   },
@@ -1605,8 +1986,23 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
-    "It's a geological inspection, Kai. Rocks. Very old rocks.",
-    "If that were all of it, I wouldn't have come myself. That's all you get."
+    "Your friend asked me how old you have to be for the Trial. He's old enough. That isn't the trouble.",
+    "He'd have to be classified, and he'd have to be able to fight. I hadn't the heart."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "He's been practising."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "I saw. I was sorry for the broom.",
+    "It's a geological inspection, Kai. Rocks. Very old rocks. If that were all of it, I wouldn't have come myself. That's all you get."
    ],
    "portrait": "elara"
   }
@@ -1616,7 +2012,7 @@
    "speaker": "Specialist Hale",
    "lines": [
     "Readings under the ridge are... loud. Officially: interesting.",
-    "We go down at dusk. Procedure. I'm the procedure."
+    "We go down at dusk. I've checked the rope four times. I'm about to check it again. Not because of anything."
    ],
    "portrait": "hale"
   }
@@ -1698,9 +2094,29 @@
    "portrait": "danfor"
   },
   {
+   "speaker": "",
+   "lines": [
+    "You've got Hale by the coat. You don't remember crossing the steps."
+   ]
+  },
+  {
    "speaker": "Kai",
    "lines": [
-    "He went down. For his... things. He's been going down for years.",
+    "Nobody's in danger. That's what you told us. You stood in our square and said it."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Specialist Hale",
+   "lines": [
+    "Yes. I drafted it."
+   ],
+   "portrait": "hale"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "He's gone back for his fare. Everything he ever sold Gell came out of that hill, and the wagon goes in the morning.",
     "He promised me."
    ],
    "portrait": "player"
@@ -1708,8 +2124,15 @@
   {
    "speaker": "Elder Silas",
    "lines": [
-    "Kai. Listen to me.",
-    "If you hear something calling you, do not answer it."
+    "Let go of the man, Kai.",
+    "Joey will have found the one sensible place to stand. Nobody expects it of him, so nobody thinks to look there. You look there."
+   ],
+   "portrait": "silas"
+  },
+  {
+   "speaker": "Elder Silas",
+   "lines": [
+    "Now listen to me. If you hear something calling you, do not answer it."
    ],
    "portrait": "silas",
    "effects": {
@@ -1742,7 +2165,21 @@
   {
    "speaker": "Danfor",
    "lines": [
-    "You're not going into that without a rope."
+    "It ought to be me going. It would be, on a better leg."
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I prop that hill up for a living. I know how it falls."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Then you know you're not going into it without a rope."
    ],
    "portrait": "danfor",
    "choices": [
@@ -1881,16 +2318,25 @@
    "staging": "scene"
   },
   {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "You stand like a militiaman. Who taught you?"
+   ],
+   "portrait": "elara"
+  },
+  {
    "speaker": "Kai",
    "lines": [
-    "Joey's down here."
+    "Danfor. Joey's down here."
    ],
    "portrait": "player"
   },
   {
    "speaker": "Warden Almyra",
    "lines": [
-    "Then we find Joey. The far passage, past the water. The light's strongest that way.",
+    "Then we find Joey. I don't close a door with somebody behind it.",
+    "Not any more.",
+    "The far passage, past the water. The light's strongest that way.",
     "Stay behind my shield when you can, and in front of it when you can't."
    ],
    "portrait": "elara",
@@ -1918,6 +2364,34 @@
    "effects": {
     "recover": true
    }
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Your friend. He's the one who's 'very' classified."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "He's wanted to be one of you since he could walk."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "And you?"
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I've got a job."
+   ],
+   "portrait": "player"
   },
   {
    "speaker": "Warden Almyra",
@@ -2026,6 +2500,41 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
+    "How did you keep out of their way?"
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Everything in here hums except that plinth. So I got behind that plinth."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "...That's exactly where I'd have put you."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Your fare, Joey."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I had it in my hand. Then the floor went, and I had to pick what to hold on to."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
     "That pillar. The sealed light. It's what's holding the passages shut. Hale's on the other side."
    ],
    "portrait": "elara"
@@ -2103,7 +2612,9 @@
  ],
  "chamber_choir": [
   {
-   "shows": ["joey"],
+   "shows": [
+    "joey"
+   ],
    "speaker": "",
    "lines": [
     "When you can see again, there is light between Joey and the falling stone. Your light.",
@@ -2117,6 +2628,13 @@
     "Warden! The seal broke and the readings went... Kai? Why is the reading coming from Kai?"
    ],
    "portrait": "hale"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "That's a Crest. Kai, that's a CREST. You don't even WANT one!"
+   ],
+   "portrait": "joey"
   },
   {
    "speaker": "Warden Almyra",
@@ -2149,7 +2667,7 @@
    "speaker": "Warden Almyra",
    "portrait": "elara",
    "lines": [
-    "Six patterns are reaching for you. Choose the one you can hold."
+    "Six patterns are reaching for you, and nobody can hold six. Steady one. It's what you'll fight with."
    ],
    "show_if": [
     "!class_stabilised"
@@ -2257,6 +2775,27 @@
   {
    "speaker": "Joey",
    "lines": [
+    "The wagon went. I heard it go over the bridge."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "There'll be another one."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Not for the Trial."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
     "I'm going to change. I mean it this time. I'm going to be a completely different person.",
     "Starting tomorrow. Probably."
    ],
@@ -2273,6 +2812,12 @@
    "speaker": "",
    "lines": [
     "The mark on the back of your hand catches the light. Every colour. Then none."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Silas has a scar in the same place. You've seen it all your life. You thought it was from a kettle."
    ]
   },
   {
@@ -2413,6 +2958,20 @@
   {
    "speaker": "Kai",
    "lines": [
+    "I never wanted to be a Duelist."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "I know. I've met the one who does."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
     "If I take it, can I leave? If it turns out to be the wrong road?"
    ],
    "portrait": "player"
@@ -2478,17 +3037,99 @@
    "portrait": "elara"
   },
   {
+   "speaker": "Kai",
+   "lines": [
+    "So what happens when we get there?"
+   ],
+   "portrait": "player"
+  },
+  {
    "speaker": "Warden Almyra",
    "lines": [
-    "The north road, then. Civara. I'll ride with you as far as the Hall."
+    "First, they classify your Crest. Then you enter the Duelist Trial. Pass that, and you can apply for a licence."
    ],
    "portrait": "elara"
   },
   {
-   "shows": ["joey", "lena"],
+   "speaker": "Kai",
+   "lines": [
+    "And then I can go home?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "You can leave custody. Going home is your decision."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "That's not quite the same thing."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "No. It isn't.",
+    "The north road, then. I'll ride with you as far as the Hall."
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Lena",
+   "lines": [
+    "There's food there for three days."
+   ],
+   "portrait": "lena"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "It's one day's ride."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Lena",
+   "lines": [
+    "I know how far it is."
+   ],
+   "portrait": "lena"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "So you're going. To the Trial. You."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I didn't ask for it, Joey."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I know you didn't. That's the bit I can't get over.",
+    "Watch how they do it. All of it, feet first. Then come home and tell me."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "shows": [
+    "joey",
+    "lena"
+   ],
    "speaker": "",
    "lines": [
-    "Joey waves until the road bends. Lena doesn't wave; she's packed you lunch, which is the same thing."
+    "Joey waves until the road bends. He's looking at the road, not at you. Lena doesn't wave. She says she has bread in the oven, and stands there the whole time."
    ],
    "effects": {
     "flags": [
@@ -2507,7 +3148,8 @@
   {
    "speaker": "Danfor",
    "lines": [
-    "Two roofs and a spring. We'll rebuild the roofs. The spring can fix itself."
+    "Two roofs and a spring. We'll rebuild the roofs. The spring can fix itself.",
+    "You went down for Joey, and you came up with Joey. Whatever else they write about it, that was the job."
    ],
    "portrait": "danfor",
    "show_if": [
@@ -2639,8 +3281,8 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
-    "Danfor sent me a statement about a man in good boots. It's eleven pages, and nine of them are about a pan.",
-    "Somebody knew the day my fence was going up. That's a short list, Kai. Thank you."
+    "Danfor sent me Hobb's statement. It's eleven pages, and nine of them are about a pan.",
+    "I've filed it. Somebody in Civara is going to have to read it out loud."
    ],
    "portrait": "elara",
    "show_if": [
@@ -2667,7 +3309,8 @@
   {
    "speaker": "Kai",
    "lines": [
-    "Nobody's even looking."
+    "Nobody's even looking.",
+    "Joey would be on the floor by now."
    ],
    "portrait": "player"
   },
@@ -2682,6 +3325,7 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
+    "Tomorrow's the Trial registration. Tonight, we get your classification settled. One thing at a time.",
     "The Hall's through the arch. Report to the clerk. I'll be close."
    ],
    "portrait": "elara",
@@ -2883,7 +3527,7 @@
   {
    "speaker": "Liora Sen",
    "lines": [
-    "Six channels. Six. And then you chose one, and it listened.",
+    "Six channels. Six. And then you steadied one, and it listened.",
     "I'll be writing about this for a year."
    ],
    "portrait": "mira",
@@ -3036,7 +3680,7 @@
   {
    "speaker": "Liora Sen",
    "lines": [
-    "Pick one and hold it. Stabilise it. It'll be yours, and you'll be its, and that's that."
+    "Pick one and hold it still. The others won't go anywhere. They'll just stop shouting."
    ],
    "portrait": "mira",
    "choices": [
@@ -3110,7 +3754,7 @@
   {
    "speaker": "",
    "lines": [
-    "You hold one pattern and let the others go. The Crimson column burns steady. The rest go dark."
+    "You hold one pattern and let the others rest. The Crimson column burns steady. The other five dim."
    ]
   },
   {
@@ -3143,7 +3787,7 @@
   {
    "speaker": "",
    "lines": [
-    "You hold one pattern and let the others go. The Azure column burns steady. The rest go dark."
+    "You hold one pattern and let the others rest. The Azure column burns steady. The other five dim."
    ]
   },
   {
@@ -3176,7 +3820,7 @@
   {
    "speaker": "",
    "lines": [
-    "You hold one pattern and let the others go. The Ember column burns steady. The rest go dark."
+    "You hold one pattern and let the others rest. The Ember column burns steady. The other five dim."
    ]
   },
   {
@@ -3209,7 +3853,7 @@
   {
    "speaker": "",
    "lines": [
-    "You hold one pattern and let the others go. The Eclipse column burns steady. The rest go dark."
+    "You hold one pattern and let the others rest. The Eclipse column burns steady. The other five dim."
    ]
   },
   {
@@ -3242,7 +3886,7 @@
   {
    "speaker": "",
    "lines": [
-    "You hold one pattern and let the others go. The Glass column burns steady. The rest go dark."
+    "You hold one pattern and let the others rest. The Glass column burns steady. The other five dim."
    ]
   },
   {
@@ -3275,7 +3919,7 @@
   {
    "speaker": "",
    "lines": [
-    "You hold one pattern and let the others go. The Verdant column burns steady. The rest go dark."
+    "You hold one pattern and let the others rest. The Verdant column burns steady. The other five dim."
    ]
   },
   {
@@ -3595,14 +4239,28 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
-    "Welcome to Civara, Duelist. The hard part starts tomorrow."
+    "Welcome to Civara, Kai. You're classified. The hard part starts tomorrow."
    ],
    "portrait": "elara"
   },
   {
    "speaker": "Kai",
    "lines": [
-    "...Tomorrow's fine."
+    "I know somebody who would have given anything to stand here."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "And you?"
+   ],
+   "portrait": "elara"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I'd have let him."
    ],
    "portrait": "player",
    "effects": {
@@ -3659,9 +4317,19 @@
   },
   {
    "speaker": "Hooded Stranger",
-   "portrait": "stranger",
    "lines": [
-    "You went beneath the hill, didn't you?"
+    "You went beneath the hill."
+   ],
+   "portrait": "stranger",
+   "show_if": [
+    "stage>=aftermath",
+    "!rejected_defeated"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He's stood about this town for years. It's the first thing you've ever heard him say."
    ],
    "show_if": [
     "stage>=aftermath",
@@ -3670,10 +4338,20 @@
   },
   {
    "speaker": "Hooded Stranger",
-   "portrait": "stranger",
    "lines": [
-    "Take the south road out of Greymere. Past the pond, follow the hedge west, then down into the old wolf’s clearing. The unmarked grave is just north of the ruined camp.",
-    "Said the earth wouldn't keep him."
+    "There's a grave. South road, past the pond. Follow the hedge west, then down into the old wolf's clearing. Just north of the ruined camp. No name on it.",
+    "They said the earth wouldn't keep him. They tell it as a story."
+   ],
+   "portrait": "stranger",
+   "show_if": [
+    "stage>=aftermath",
+    "!rejected_defeated"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "His hands have started to shake. He puts them away, and looks at the south gate, and lowers his voice."
    ],
    "show_if": [
     "stage>=aftermath",
@@ -3682,11 +4360,11 @@
   },
   {
    "speaker": "Hooded Stranger",
-   "portrait": "stranger",
    "lines": [
-    "I thought it was just a story. Until last night.",
-    "If you find the grave... leave it alone."
+    "If you find it... leave it alone.",
+    "Don't talk to it. Don't let it hear you thinking about it."
    ],
+   "portrait": "stranger",
    "effects": {
     "flags": [
      "heard_grave_legend"
@@ -3773,7 +4451,7 @@
    "speaker": "Warden Almyra",
    "portrait": "elara",
    "lines": [
-    "Crimson. You're sure? Once it settles, it stays."
+    "Crimson. You're sure? That's the one you'll be fighting with."
    ],
    "choices": [
     {
@@ -3795,7 +4473,7 @@
    "speaker": "Warden Almyra",
    "portrait": "elara",
    "lines": [
-    "Azure. You're sure? Once it settles, it stays."
+    "Azure. You're sure? That's the one you'll be fighting with."
    ],
    "choices": [
     {
@@ -3817,7 +4495,7 @@
    "speaker": "Warden Almyra",
    "portrait": "elara",
    "lines": [
-    "Ember. You're sure? Once it settles, it stays."
+    "Ember. You're sure? That's the one you'll be fighting with."
    ],
    "choices": [
     {
@@ -3839,7 +4517,7 @@
    "speaker": "Warden Almyra",
    "portrait": "elara",
    "lines": [
-    "Eclipse. You're sure? Once it settles, it stays."
+    "Eclipse. You're sure? That's the one you'll be fighting with."
    ],
    "choices": [
     {
@@ -3861,7 +4539,7 @@
    "speaker": "Warden Almyra",
    "portrait": "elara",
    "lines": [
-    "Glass. You're sure? Once it settles, it stays."
+    "Glass. You're sure? That's the one you'll be fighting with."
    ],
    "choices": [
     {
@@ -3883,7 +4561,7 @@
    "speaker": "Warden Almyra",
    "portrait": "elara",
    "lines": [
-    "Verdant. You're sure? Once it settles, it stays."
+    "Verdant. You're sure? That's the one you'll be fighting with."
    ],
    "choices": [
     {
@@ -3990,7 +4668,9 @@
    ]
   },
   {
-   "shows": ["ferris"],
+   "shows": [
+    "ferris"
+   ],
    "speaker": "",
    "lines": [
     "Ferris puts his lamp down. Nobody in Greymere has ever seen him do that. He takes hold."
