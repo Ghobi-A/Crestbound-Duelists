@@ -137,3 +137,9 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Keep his existing grave warning and quiet-hill payoff. A later optional sighting away from Greymere may hint at wider implications; not mandatory canon yet.
 - **Proposed visual beat, not yet approved for implementation:** during the Rejected encounter it briefly looks toward Greymere before turning to Kai.
 - This is character direction only. Existing Chapter One dialogue, visuals and mechanics remain unchanged pending a separate implementation pass.
+
+## Tamsin — optional Greymere romance (owner direction, 2027-01-01)
+- Tamsin is the young woman by Greymere's spring who runs the three-ripple minigame. A potential, **optional** love interest for Kai.
+- Personality inspiration: Whitney from Pokémon — very feminine/girly, bubbly, competitive, playful, sometimes dramatic and pouty when she loses, but sincere and warm. Write original dialogue rather than copying Whitney's lines.
+- Childhood acquaintance who teases Kai comfortably; genuine interest appears gradually. No forced romance, immediate confession or mandatory relationship.
+- Implemented an initial post-minigame conversation in `game/data/dialogue/side_quests.json` after `fountain_round_3`, with a warm or noncommittal response and repeat greetings. Future visits can develop a longer optional relationship, but no romance system is implemented yet.
