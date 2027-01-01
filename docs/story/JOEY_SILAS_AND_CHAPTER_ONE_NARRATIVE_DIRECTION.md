@@ -143,3 +143,9 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Personality inspiration: Whitney from Pokémon — very feminine/girly, bubbly, competitive, playful, sometimes dramatic and pouty when she loses, but sincere and warm. Write original dialogue rather than copying Whitney's lines.
 - Childhood acquaintance who teases Kai comfortably; genuine interest appears gradually. No forced romance, immediate confession or mandatory relationship.
 - Implemented an initial post-minigame conversation in `game/data/dialogue/side_quests.json` after `fountain_round_3`, with a warm or noncommittal response and repeat greetings. Future visits can develop a longer optional relationship, but no romance system is implemented yet.
+
+## Man in good boots — incidental Greymere rumour (owner direction, 2027-01-01)
+- Treat the unidentified well-dressed man mentioned in older Chapter One notes as a **passing comment**, not a named character, recurring antagonist, or promised plot thread.
+- A local such as Gell may casually recall that a stranger with expensive boots paid a couple of people to investigate the ridge hollow. Nobody knows his name, what he wanted, or where he went; leave all three unresolved.
+- Suggested flavour dialogue (not yet implemented): Gell: “There was a fellow came through a while back. Nice boots, expensive coat. Paid a couple of lads to go poking around the ridge.” Kai: “What was he looking for?” Gell: “Didn't say. And they weren't asking, not for what he paid.”
+- No additional character design, quest, mechanics, or game-content changes needed.
