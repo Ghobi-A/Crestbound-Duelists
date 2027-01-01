@@ -254,6 +254,20 @@ def scenario_specs():
     buyers = _l.load_encounters()["route01_buyers"]
     specs.append({"id": "ridge_with_wick", "seed": 1846, "level": 2, "players": [c("kai_unbonded", level=2, passives=["other_end"]), c("wick_road", level=2)],
                   "enemies": buyers["enemy_party"], "battlefield_effect": buyers["battlefield_effect"]})
+    # Kai close to falling: what lies under the Court lends him its Crest and
+    # moves and takes them back; once bonded, his own Crest answers.
+    stair = _l.load_encounters()["court_stair_pair"]
+    for seed in range(3):
+        specs.append({"id": f"crest_surge_{seed}", "seed": 1850 + seed, "level": 3, "policy": "setup" if seed == 2 else "tactical",
+                      "players": [c("kai_unbonded", level=3, passives=["it_answers"], current_hp=44 + 8 * seed, move_ids=["kai_strike", "trip", "wild_swing"])],
+                      "enemies": stair["enemy_party"], "inventory": {"potion": 1}})
+    specs.append({"id": "crest_surge_bonded", "seed": 1853, "level": 5, "start_resonance": 60,
+                  "players": [c("kai_unsettled", level=4, current_hp=50), c("almyra", level=5)], "enemies": husk["enemy_party"]})
+    for seed, class_id in enumerate(["warrior", "sorcerer"]):
+        specs.append({"id": f"crest_undone_{seed}", "seed": 1860 + seed, "level": 6, "players": [dict(_duelist("Kai", class_id, level=6), current_hp=70)],
+                      "enemies": [c("the_rejected")], "player_passives": ["defy_rejection", "pattern_undone"], "inventory": {"potion": 1}})
+    specs.append({"id": "ridge_answers", "seed": 1870, "level": 2, "players": [c("kai_unbonded", level=2, current_hp=60)],
+                  "enemies": [c("greymaw")], "player_passives": ["ridge_answers"], "inventory": {"potion": 1}})
     court = _l.load_encounters()["hollow_court_battle"]
     for seed in range(2):
         specs.append({"id": f"hollow_court_3v3_{seed}", "seed": 1600 + seed,

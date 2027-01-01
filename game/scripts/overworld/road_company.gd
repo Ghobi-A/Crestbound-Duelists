@@ -9,14 +9,15 @@ class_name RoadCompany
 ##              spots: [{tile, facing, flag, flee: [[x, y], ...], reach?, show_if?, speaker?, line?}]
 ##              It stands on the first spot whose flag is not set; when Kai
 ##              comes within `reach` tiles it bolts along `flee`, and the flag
-##              moves it on to the next. Coming on a later spot first (off the
+##              moves it on to the next. There is only ever one of it: it runs
+##              all the way to where it stops next, and stands there. Coming on a later spot first (off the
 ##              road, say) counts as having missed the ones before it.
 ##   barks      [{id, speaker, lines, area?, show_if?}]  one or more captions,
 ##              spoken once each (flag heard_<id>), on arriving or on
 ##              stepping into `area`
 
 const TILE := 16
-const BOLT_SPEED := 9.5    # tiles per second
+const BOLT_SPEED := 13.5   # tiles per second; Kai runs at about 12
 const START := 0.22        # the look it gives him first
 const IN_VIEW := 9         # tiles either way that the screen shows
 
@@ -110,6 +111,10 @@ static func _centre(tile: Vector2i) -> Vector2:
 # ── Runaways ─────────────────────────────────────────────────────────
 
 func _refresh_runaway() -> void:
+	var bolting: bool = _runaway.get("bolting", false)
+	_show_doubles(not bolting)
+	if bolting:
+		return   # still on its way to the next spot: _stand_still() comes back here
 	var record := {}
 	var spot := {}
 	for candidate in _map.definition.get("runaways", []):
@@ -122,7 +127,7 @@ func _refresh_runaway() -> void:
 			break
 	if spot == _runaway.get("spot", {}):
 		return
-	if not _runaway.is_empty() and not _runaway.get("bolting", false):
+	if not _runaway.is_empty():
 		_runaway.node.queue_free()
 	_runaway = {}
 	if spot.is_empty():
@@ -136,6 +141,31 @@ func _refresh_runaway() -> void:
 	_runaway = {"record": record, "spot": spot, "node": node, "sprite": sprite}
 
 
+func _show_doubles(shown: bool) -> void:
+	## People of the map who are the runaway at a later point in the story
+	## (Duchess, tied up at the camp) wait until it has got there.
+	for record in _map.definition.get("runaways", []):
+		for npc: OverworldNPC in _map._npc_tiles.values():
+			if npc.npc_name == str(record.name):
+				npc.visible = shown
+
+
+func _next_stop(called: String) -> Vector2i:
+	## Where the runaway stands next, or (-1, -1) if it is gone for now.
+	for record in _map.definition.get("runaways", []):
+		if str(record.name) != called or not WorldCatalog.present(record):
+			continue
+		for spot in record.spots:
+			if not GameState.has_flag(str(spot.flag)):
+				if WorldCatalog.present(spot):
+					return WorldCatalog.tile(spot.tile)
+				break
+	for npc: OverworldNPC in _map._npc_tiles.values():
+		if npc.npc_name == called:
+			return npc.tile
+	return Vector2i(-1, -1)
+
+
 func _miss_earlier_spots(tile: Vector2i) -> void:
 	for record in _map.definition.get("runaways", []):
 		if not WorldCatalog.present(record):
@@ -145,9 +175,10 @@ func _miss_earlier_spots(tile: Vector2i) -> void:
 			if GameState.has_flag(str(spot.flag)):
 				continue
 			var away := (WorldCatalog.tile(spot.tile) - tile).abs()
-			if not missed.is_empty() and maxi(away.x, away.y) <= IN_VIEW:
+			if not missed.is_empty() and maxi(away.x, away.y) <= IN_VIEW + 2:
 				for flag in missed:
 					GameState.set_flag(str(flag))
+				_map._refresh_people()
 				_refresh_runaway()
 				_hud.refresh_objective()
 				return
@@ -155,6 +186,8 @@ func _miss_earlier_spots(tile: Vector2i) -> void:
 
 
 func _startle(tile: Vector2i) -> void:
+	if _runaway.get("bolting", false):
+		return
 	_miss_earlier_spots(tile)
 	if _runaway.is_empty():
 		return
@@ -163,24 +196,27 @@ func _startle(tile: Vector2i) -> void:
 		return
 	var spot: Dictionary = _runaway.spot
 	_runaway["bolting"] = true
-	_bolt(_runaway.node, _runaway.sprite, spot, tile)
 	GameState.set_flag(str(spot.flag))
 	if str(spot.get("line", "")) != "":
 		_hud.say(str(spot.get("speaker", "Kai")), [str(spot.line)])
-	_refresh_runaway()
 	_map._refresh_people()
+	_refresh_runaway()
+	_bolt(_runaway.node, _runaway.sprite, spot, tile, _next_stop(str(_runaway.record.name)))
 	_hud.refresh_objective()
 
 
-func _bolt(node: Node2D, sprite: OverworldSprite, spot: Dictionary, from: Vector2i) -> void:
-	## Looks at Kai, hops, and goes: a leg for each corner of its way out.
+func _bolt(node: Node2D, sprite: OverworldSprite, spot: Dictionary, from: Vector2i, stop: Vector2i) -> void:
+	## Looks at Kai, hops, and goes: a leg for each corner of its way out, and
+	## on along open ground to wherever it will be found next.
 	sprite.set_facing(_quarter(from - WorldCatalog.tile(spot.tile)))
 	var run := node.create_tween()
 	run.tween_property(node, "position:y", node.position.y - 5.0, START * 0.35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).set_delay(START * 0.4)
 	run.tween_property(node, "position:y", node.position.y, START * 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	var at := WorldCatalog.tile(spot.tile)
-	for corner in spot.flee:
-		var next := WorldCatalog.tile(corner)
+	var corners: Array = spot.flee.map(func(corner): return WorldCatalog.tile(corner))
+	if stop != Vector2i(-1, -1):
+		corners.append_array(_map._scene._route(corners[-1], stop).slice(1))
+	for next: Vector2i in corners:
 		var tiles := Vector2(next - at).length()
 		run.tween_callback(sprite.set_facing.bind(_quarter(next - at)))
 		run.tween_method(func(amount: float) -> void:
@@ -189,8 +225,12 @@ func _bolt(node: Node2D, sprite: OverworldSprite, spot: Dictionary, from: Vector
 			sprite.set_walk_phase(fposmod(paces, 1.0), int(paces) % 2)
 			, 0.0, 1.0, tiles / BOLT_SPEED)
 		at = next
-	run.tween_property(node, "modulate:a", 0.0, 0.18)
-	run.tween_callback(node.queue_free)
+	if stop == Vector2i(-1, -1):
+		run.tween_property(node, "modulate:a", 0.0, 0.18)
+	run.tween_callback(func() -> void:
+		node.queue_free()
+		_runaway = {}
+		_refresh_runaway())
 
 
 static func _quarter(direction: Vector2i) -> Vector2i:

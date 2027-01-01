@@ -153,6 +153,22 @@
    },
    "elements": [
     {
+     "type": "mist",
+     "at": [
+      -60,
+      210
+     ],
+     "size": [
+      810,
+      200
+     ],
+     "color": "#ff8b1f",
+     "drift": 0.05,
+     "fade": 0.0,
+     "alpha": 0.3,
+     "depth": 0.7
+    },
+    {
      "type": "motes",
      "at": [
       0,
@@ -268,14 +284,14 @@
    "shade": "#6a6a78",
    "camera": {
     "from": [
-     344,
-     192,
-     1.0
+     360,
+     194,
+     1.05
     ],
     "to": [
-     336,
-     190,
-     1.06
+     330,
+     188,
+     1.16
     ]
    },
    "elements": [
@@ -295,6 +311,22 @@
      "rate": 0.5
     },
     {
+     "type": "mist",
+     "at": [
+      -60,
+      130
+     ],
+     "size": [
+      810,
+      260
+     ],
+     "color": "#ff8b1f",
+     "drift": 0.03,
+     "fade": 0.0,
+     "alpha": 0.35,
+     "depth": 0.5
+    },
+    {
      "type": "sprite",
      "key": "res://assets/ui/art/characters/kai_mage",
      "at": [
@@ -308,7 +340,10 @@
      "scale": 0.509,
      "start": 0.1,
      "end": 7.6,
-     "fade": 0.5
+     "fade": 0.5,
+     "ease": "out",
+     "by": 3.2,
+     "depth": 1.1
     },
     {
      "type": "motes",
@@ -328,7 +363,8 @@
      "drift": 0.3,
      "start": 0.0,
      "end": 7.6,
-     "fade": 0.8
+     "fade": 0.8,
+     "depth": 1.4
     }
    ]
   }
@@ -355,6 +391,15 @@
   }
  ],
  "titles": [
+  {
+   "crest": 7.5,
+   "x": 80,
+   "y": 28,
+   "start": 11.9,
+   "end": 17.5,
+   "fade": 0.8,
+   "color": "#e6c27a"
+  },
   {
    "text": "EMBER CREST",
    "x": 80,

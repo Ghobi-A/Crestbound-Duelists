@@ -70,6 +70,7 @@ const SCENE_PATHS := {
 	"menu_entities": "res://scenes/overworld/greymere.tscn",
 	"menu_inventory": "res://scenes/overworld/greymere.tscn",
 	"menu_journal": "res://scenes/overworld/greymere.tscn",
+	"menu_map": "res://scenes/overworld/greymere.tscn",
 	"menu_lore": "res://scenes/overworld/greymere.tscn",
 	"minigame_goats": "res://scenes/overworld/greymere.tscn",
 	"minigame_fountain": "res://scenes/overworld/greymere.tscn",
@@ -255,6 +256,12 @@ func _ready() -> void:
 		scene._minigame._refresh()
 		scene._minigame.set_process(false)
 	elif target.begins_with("menu_"):
+		for argument in OS.get_cmdline_user_args():
+			# --member=hale: the page as it stands for him, travelling with Kai.
+			if argument.begins_with("--member="):
+				GameState.party = [GameState.party[0]]
+				GameState.add_member("guest", argument.trim_prefix("--member="))
+				scene._pause.member_index = 1
 		if target == "menu_lore":
 			for lore_id in ["shard_waystone", "shard_pond_stone", "shard_rings"]:
 				GameState.read_lore(lore_id)

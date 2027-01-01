@@ -8,7 +8,7 @@ game/data/dialogue/chapter_two.json.
 """
 
 from build_greymere_world import entrance, house_chest, npc, prop, rect, spawn
-from civara_world import CITY_BLOCKED, terrace
+from civara_world import CITY_BLOCKED, city_edge, terrace
 
 PAVED = {"path_symbols": ":^%", "path_material": "paving"}
 CREST = "crest"
@@ -113,9 +113,9 @@ def _accord_hall():
             npc("Provost Rusk", "rusk", "ch2_rusk", 18, 9, (-1, 0)),
             dict(npc("Liora Sen", "mira", "ch2_medical", 8, 12, (-1, 0)), show_if=["!medical_done"]),
             dict(npc("Applicant", "visitor_lass", "ch2_applicant", 7, 8, (0, -1)), show_if=["stage<practicals"]),
-            _resident("Hall Attendant", "city_guard", 3, 7,
+            _resident("Hall Attendant", "hall_attendant", 3, 7,
                       "One at a time, hands open, nothing in your pockets. If it answers, you'll know. People always ask how they'll know. They know.", (0, 1)),
-            _resident("Farm Hand", "visitor_lad", 10, 10,
+            _resident("Farm Hand", "farm_hand", 10, 10,
                       "Eleven days' walk. My gran came in her year and nothing answered, so she had a look at the fountain and went home. She still talks about the fountain.", (0, -1),
                       show_if=["stage<duel"]),
             _resident("Nervous Father", "merchant", 10, 12,
@@ -145,7 +145,7 @@ def _candidates_lodge():
             dict(npc("Rin", "rin", "ch2_night_rin", 9, 8, (-1, 0)), show_if=["stage>=lodge_night", "stage<crossing"]),
             _resident("Lodge Keeper", "lodge_keeper", 3, 9,
                       "Boots off, blades on the rack, no duels indoors. Breakfast is before you'd like it to be.", (0, 1)),
-            _resident("Off-duty Duelist", "visitor_duelist", 11, 6,
+            _resident("Off-duty Duelist", "off_duty_duelist", 11, 6,
                       "I was certified six years ago. I still come back for Trial week. Nobody will ever look at you again the way this city does tonight.", (-1, 0),
                       show_if=["stage<lodge_night"]),
             dict(npc("Marek", "marek", "ch2_marek", 5, 6, (0, 1)), show_if=["stage>=lodge_night", "stage<crossing"]),
@@ -179,7 +179,7 @@ def _forum():
                                       ("house_chalk", 31), ("house_rose_m", 38)], 6)
     # Planted beds either side of the fountain.
     for x in (11, 25):
-        rect(grid, x, 16, 4, 5, ".")
+        rect(grid, x, 16, 3, 5, ".")
     # The terrace ends above the canal; steps go down to Lower Civara.
     rect(grid, 0, 25, 40, 1, ":")
     rect(grid, 0, 26, 40, 3, "~")
@@ -190,12 +190,11 @@ def _forum():
     return _place(
         "civara_forum", "GRAND FORUM", "Civara, in Trial week", grid,
         painted=dict(PAVED), facades=9, blocked_symbols=CITY_BLOCKED,
-        props=behind + [prop(name, x, 8) for name, x in houses]
-        + [prop("accord_hall", 19, 9), prop("tree", 14, 8), prop("tree", 25, 8)]
+        props=city_edge(grid, 9) + behind + [prop(name, x, 8) for name, x in houses]
+        + [prop("accord_hall", 19, 9)]
         + [prop("fountain", 19, 18), prop("stall_badges", 7, 15), prop("stall_green", 7, 20), prop("stall_crimson", 32, 19),
            prop("odds_board", 31, 13), prop("notice", 28, 12)]
-        + [prop("tree", x, 19) for x in (13, 27)] + [prop("hedge", x, 20) for x in (13, 27)]
-        + [prop("hedge", x, 16) for x in (12, 26)]
+        + [prop("hedge", x, y) for x in (12, 26) for y in (16, 18, 20)]
         + [prop("standard", x, 11) for x in (15, 23)]
         + [prop("balustrade", x, 25) for x in (1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 34, 37)]
         + [prop("barrels", x, y) for x, y in [(10, 9), (29, 9), (5, 17), (34, 16)]]
@@ -212,15 +211,15 @@ def _forum():
                       "Steps down to Lower Civara. Nothing festive that way unless you're fond of laundry.", (0, -1)),
             _resident("Visitor from Solharbor", "visitor_lady", 21, 22,
                       "In Solharbor we'd have sold the fountain by now. Very handsome, though. What does it earn?", (0, -1)),
-            _resident("Belgrave Officer", "visitor_duelist", 11, 12,
+            _resident("Belgrave Officer", "belgrave_officer", 11, 12,
                       "At home we parade ours in ranks. Here they put them on a poster. I'm told the poster is the kinder one.", (0, 1)),
             _resident("Lamplighter", "lamplighter", 5, 11,
                       "Crest-fire. Never needs oil, never blows out. There's a bearer at the end of every street keeping his row lit. It's honest work. Don't ask him about holidays.", (0, 1)),
-            _resident("Festival-goer", "visitor_lass", 14, 14,
+            _resident("Festival-goer", "festival_goer", 14, 14,
                       "We come every year! I had a favourite once. She was certified and then she was posted somewhere, and nobody at the stall could tell me where.", (1, 0)),
             # He said he'd see Kai right (tools/greymere_story_world.py, _add_other_end).
-            dict(npc("Hobb", "visitor_duelist", "hobb_civara", 31, 18, (-1, 0)), show_if=["hobb_walked"]),
-            _resident("Small Boy", "child", 22, 20,
+            dict(npc("Hobb", "hobb", "hobb_civara", 31, 18, (-1, 0)), show_if=["hobb_walked"]),
+            _resident("Small Boy", "small_boy", 22, 20,
                       "I'm going to be S-rank. I've already got the gloves.", (0, 1)),
         ],
         spawn_points={
@@ -282,13 +281,13 @@ def _trial_yard():
     return _place(
         "trial_yard", "TRIAL YARD", "Duelist Quarter", grid,
         painted=dict(PAVED), facades=8, blocked_symbols=CITY_BLOCKED,
-        props=behind + [prop("candidates_lodge", 8, 8), prop("house_chalk", 16, 8), prop("crown_arena", 25, 8), prop("house_rose_m", 32, 8),
-               prop("tree", 19, 7), prop("trial_ring", 19, 19)]
+        props=city_edge(grid, 8) + behind + [prop("candidates_lodge", 8, 8), prop("house_chalk", 16, 8), prop("crown_arena", 25, 8), prop("house_rose_m", 32, 8),
+               prop("trial_ring", 19, 19)]
         + [prop("weapon_rack", 11, 11), prop("weapon_rack", 32, 14)]
         + [prop("training_dummy", x, y) for x, y in [(5, 15), (8, 15), (5, 19), (8, 19)]]
         + [prop("standard", x, y) for x, y in [(12, 15), (26, 15), (12, 23), (26, 23), (20, 10), (30, 10)]]
         + [prop("balustrade", x, 25) for x in range(3, 35, 3)]
-        + [prop("tree", 5, 24), prop("tree", 33, 24), prop("hedge", 9, 24), prop("hedge", 29, 24)]
+        + [prop("hedge", x, y) for x, y in [(4, 22), (4, 24), (9, 24), (29, 24), (33, 22), (33, 24)]]
         + [prop("barrels", x, y) for x, y in [(12, 9), (35, 18)]] + [prop("crates", 34, 18)]
         + [prop("bunting", 16, 4), prop("bunting_short", 32, 4)]
         + lamps,
@@ -303,9 +302,9 @@ def _trial_yard():
             dict(npc("Sorrel", "sorrel", "ch2_sorrel", 30, 21, (0, -1)), show_if=before_night),
             dict(npc("Evander Loring", "evander", "ch2_evander", 29, 16, (1, 0)), show_if=before_night),
             dict(npc("Liora Sen", "mira", "ch2_liora_yard", 16, 11, (0, 1)), show_if=["seep_closed", *before_night]),
-            _resident("Autograph Hunter", "visitor_lady", 22, 11,
+            _resident("Autograph Hunter", "autograph_hunter", 22, 11,
                       "Are you anyone yet? No? Sign it anyway. I've a cousin who sold one of these for a horse.", (0, 1), show_if=before_night),
-            _resident("Yard Steward", "city_guard", 34, 12,
+            _resident("Yard Steward", "yard_steward", 34, 12,
                       "The road to the Crossing opens at first bell tomorrow. Until then it's a wall with a good view.", (-1, 0),
                       show_if=["stage<crossing"]),
         ],
@@ -406,11 +405,11 @@ def _lower_civara():
     return _place(
         "lower_civara", "LOWER CIVARA", "Locks, kitchens, laundries", grid,
         painted=dict(PAVED), facades=9, blocked_symbols=CITY_BLOCKED,
-        props=behind + [prop("house_dusk", 6, 9), prop("house_sky_m", 8, 9), prop("house_ochre", 20, 9), prop("house_sage_m", 22, 9),
-               prop("house_chalk_m", 25, 9), prop("tree", 30, 8), prop("washing", 7, 5), prop("washing_b", 23, 5)]
+        props=city_edge(grid, 9) + behind + [prop("house_dusk", 6, 9), prop("house_sky_m", 8, 9), prop("house_ochre", 20, 9), prop("house_sage_m", 22, 9),
+               prop("house_chalk_m", 25, 9), prop("washing", 7, 5), prop("washing_b", 23, 5)]
         + [prop("crates", x, y) for x, y in [(4, 12), (16, 20), (31, 20)]]
         + [prop("barrels", x, y) for x, y in [(10, 10), (3, 13), (13, 23), (14, 23), (29, 10), (22, 23)]]
-        + [prop("tree", 6, 23), prop("tree", 27, 23), prop("hedge", 9, 21), prop("hedge", 25, 21)]
+        + [prop("hedge", x, y) for x in (5, 8, 25, 28) for y in (21, 23)]
         + lamps,
         npcs=[
             dict(npc("Liora Sen", "mira", "ch2_seep_liora", 23, 13, (1, 0)), show_if=["medical_done", "!seep_closed"]),
@@ -423,11 +422,11 @@ def _lower_civara():
             _resident("Laundress", "laundress", 28, 13,
                       "Three steps gone. She paid for them, mind. She didn't ask what they were for.", (0, 1),
                       show_if=["seep_watched"]),
-            _resident("Lock-keeper", "visitor_trader", 17, 19,
+            _resident("Lock-keeper", "lock_keeper", 17, 19,
                       "Everything the Forum drinks comes down past me first, and everything it's finished with comes down past me after.", (0, -1)),
-            _resident("Kitchen Boy", "child", 11, 19,
+            _resident("Kitchen Boy", "kitchen_boy", 11, 19,
                       "Trial week they hire anyone who can hold a spoon. There's cooks coming from all over. We've got them sleeping on the flour.", (0, 1)),
-            _resident("Porter", "visitor_lad", 4, 19,
+            _resident("Porter", "porter", 4, 19,
                       "Two in five down here went up those steps to be answered, one year or another. You can tell which. They don't look up at the lamps.", (1, 0)),
         ],
         spawn_points={"steps": spawn(14, 1, (0, 1)), "entrance": spawn(14, 1, (0, 1)), "quay": spawn(26, 13, (0, 1))},

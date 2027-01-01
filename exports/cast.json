@@ -276,6 +276,11 @@
       "kai_strike": "counterblow"
     },
     "sprite_key": "kai_unbonded",
+    "stage_passives": {
+      "incident": [
+        "it_answers"
+      ]
+    },
     "stats": {
       "atk": 62,
       "def": 54,
@@ -296,6 +301,9 @@
       "shoulder_check"
     ],
     "name": "Kai",
+    "passives": [
+      "unsteady_crest"
+    ],
     "position": "front",
     "sprite_key": "kai_unbonded",
     "stats": {

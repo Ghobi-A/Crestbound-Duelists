@@ -45,11 +45,15 @@ const DESTINATIONS := {
 	"side_ten_seconds": {"find": ["lower_civara", 23, 13], "close": ["lower_civara", 23, 13]},
 }
 
-const TERRAIN := {
-	".": Color("304a40"), "g": Color("40644b"), ":": Color("7e7771"),
-	"^": Color("9a8a72"), "~": Color("294b65"), "w": Color("795c49"),
-	"#": Color("242e3c"),
-}
+# A painted miniature of each place (tools/build_maps.py), this many pixels a tile.
+const PICTURES := "res://assets/ui/maps/%s.png"
+const PICTURE_TILE := 12.0
+const KAI_MARK := Color("8ff0ff")
+const PASSAGE_MARK := Color("fff0c4")
+const PERSON_MARK := Color("e8f6e4")
+const MARK_INK := Color("0c1420")
+
+static var _pictures: Dictionary = {}
 
 
 static func story_hint() -> Dictionary:
@@ -119,6 +123,9 @@ static func destination(quest: Dictionary) -> Array:
 		return _duchess()
 	if step.get("id") == "almyra" and not GameState.has_flag("court_gallery_husk_won"):
 		return ["court_gallery", 25, 5]   # she is pinned here; the Husk's tile is empty until she is free
+	if step.get("id") == "after" and quest.get("id") == "side_other_end" \
+			and GameState.stage_index(GameState.story_stage) < GameState.stage_index("aftermath"):
+		return []   # he is holding the rope: nobody to find until it is over
 	if step.get("id") == "spar" and quest.get("id") == "side_joey_training" \
 			and GameState.stage_index(GameState.story_stage) >= GameState.stage_index("festival"):
 		# He has left Greymere; nobody knows where until the gate of the Crossing.
@@ -159,36 +166,107 @@ static func local_waypoint(goal: Array) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, player: Vector2i, target: Vector2i, mark := 1.0) -> void:
-	## `mark` scales the player, exit and objective marks (smaller on the minimap).
+static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, player: Vector2i, target: Vector2i, names := false) -> void:
+	## The whole place, as large as `rect` allows.
 	var rows: Array = location.get("rows", [])
 	if rows.is_empty():
 		return
-	var scale := minf(rect.size.x / str(rows[0]).length(), rect.size.y / rows.size())
-	var size := Vector2(str(rows[0]).length(), rows.size()) * scale
-	var origin := rect.get_center() - size * 0.5
-	canvas.draw_rect(rect, Color("121923"))
-	for y in rows.size():
-		var line := str(rows[y])
-		for x in line.length():
-			if line[x] != "_":
-				canvas.draw_rect(Rect2(origin + Vector2(x, y) * scale, Vector2.ONE * scale),
-					TERRAIN.get(line[x], Color("556453")))
-	for prop: Dictionary in location.get("props", []):
-		if not WorldCatalog.present(prop):
-			continue
-		var footprint := WorldCatalog.footprint(prop)
-		if footprint.has_area():
-			canvas.draw_rect(Rect2(origin + Vector2(footprint.position) * scale, Vector2(footprint.size) * scale), Color("263040"))
+	var tiles := Vector2(str(rows[0]).length(), rows.size())
+	var tile := minf(rect.size.x / tiles.x, rect.size.y / tiles.y)
+	var fitted := Rect2(rect.get_center() - tiles * tile * 0.5, tiles * tile)
+	draw_view(canvas, fitted, location, tiles * 0.5, tile, Vector2(player) + Vector2(0.5, 0.5), GameState.player_facing, target, 0.0, names)
+
+
+static func draw_view(canvas: CanvasItem, rect: Rect2, location: Dictionary, centre: Vector2, tile: float,
+		player: Vector2, facing: Vector2i, target: Vector2i, pulse := 0.0, names := false) -> void:
+	## The part of a place round `centre` (in tiles), `tile` canvas pixels to
+	## a tile, held inside the place's own edges. The ground and buildings are
+	## its painted miniature; what can change is drawn on top: ways out,
+	## people, the objective and Kai. Nothing leaves the frame: an objective
+	## out of view becomes an arrow on its edge.
+	var rows: Array = location.get("rows", [])
+	if rows.is_empty():
+		return
+	var tiles := Vector2(str(rows[0]).length(), rows.size())
+	var half := rect.size / tile * 0.5
+	for axis in 2:
+		centre[axis] = tiles[axis] * 0.5 if half[axis] * 2.0 >= tiles[axis] else clampf(centre[axis], half[axis], tiles[axis] - half[axis])
+	var origin := rect.get_center() - centre * tile
+	canvas.draw_rect(rect, MARK_INK)
+	var picture := _picture(str(location.get("id", "")))
+	if picture != null:
+		var shown := rect.intersection(Rect2(origin, tiles * tile))
+		canvas.draw_texture_rect_region(picture, shown, Rect2((shown.position - origin) / tile * PICTURE_TILE, shown.size / tile * PICTURE_TILE))
+	var size := clampf(tile / 3.0, 0.75, 1.25)
+	for person: Dictionary in location.get("npcs", []):
+		var at := origin + (Vector2(WorldCatalog.tile(person.tile)) + Vector2(0.5, 0.5)) * tile
+		if WorldCatalog.present(person) and rect.grow(-1.0).has_point(at):
+			canvas.draw_circle(at, 1.25 * size, MARK_INK, true, -1.0, true)
+			canvas.draw_circle(at, 0.8 * size, PERSON_MARK, true, -1.0, true)
+	var taken: Array[Rect2] = []
 	for passage: Dictionary in location.get("doors", []) + location.get("exits", []):
 		if passage.get("locked", false) or not WorldCatalog.present(passage):
 			continue
-		var cell := WorldCatalog.tile(passage.tile if passage.has("tile") else passage.tiles[0])
-		canvas.draw_circle(origin + (Vector2(cell) + Vector2(0.5, 0.5)) * scale, 1.4 * mark, Color("a2bac8"))
+		var cells: Array = passage.get("tiles", [passage.get("tile", [0, 0])])
+		var middle := (Vector2(WorldCatalog.tile(cells[0])) + Vector2(WorldCatalog.tile(cells[-1]))) * 0.5 + Vector2(0.5, 0.5)
+		var at := origin + middle * tile
+		if not rect.grow(-1.5).has_point(at):
+			continue
+		if passage.has("direction"):
+			_draw_pointer(canvas, at, Vector2(WorldCatalog.tile(passage.direction)), 2.6 * size, PASSAGE_MARK)
+		else:
+			canvas.draw_rect(Rect2(at - Vector2(1.5, 1.9) * size, Vector2(3.0, 3.8) * size), MARK_INK)
+			canvas.draw_rect(Rect2(at - Vector2(0.9, 1.3) * size, Vector2(1.8, 2.6) * size), PASSAGE_MARK)
+		if names:
+			_draw_name(canvas, rect, at, str(WorldCatalog.location(str(passage.destination_location)).get("name", "")), taken)
 	if target.x >= 0:
-		var point := origin + (Vector2(target) + Vector2(0.5, 0.5)) * scale
-		UiStyle.draw_glyph(canvas, "slot_gambit", point, 4.5 * mark, UiStyle.GOLD_BRIGHT)
-	if player.x >= 0:
-		var point := origin + (Vector2(player) + Vector2(0.5, 0.5)) * scale
-		canvas.draw_circle(point, 3.1 * mark, Color("102231"), true, -1.0, true)
-		canvas.draw_circle(point, 1.9 * mark, Color("83e4ff"), true, -1.0, true)
+		var at := origin + (Vector2(target) + Vector2(0.5, 0.5)) * tile
+		var inner := rect.grow(-4.0)
+		if inner.has_point(at):
+			canvas.draw_arc(at, (3.6 + pulse * 2.6) * size, 0.0, TAU, 20, Color(UiStyle.GOLD_BRIGHT, 0.85 * (1.0 - pulse)), 0.8, true)
+			_draw_diamond(canvas, at, 3.1 * size)
+		else:
+			var from := rect.get_center()
+			var way := at - from
+			var reach := minf(inner.size.x * 0.5 / maxf(absf(way.x), 0.001), inner.size.y * 0.5 / maxf(absf(way.y), 0.001))
+			_draw_pointer(canvas, from + way * reach + way.normalized() * sin(pulse * PI) * 1.2, way.normalized(), 3.6, UiStyle.GOLD_BRIGHT)
+	if player.x >= 0.0:
+		_draw_pointer(canvas, origin + player * tile, Vector2(facing) if facing != Vector2i.ZERO else Vector2.DOWN, 3.5 * size, KAI_MARK)
+
+
+static func _picture(id: String) -> Texture2D:
+	# Kept, because a canvas does not hold on to what it has drawn.
+	if not _pictures.has(id):
+		_pictures[id] = load(PICTURES % id) if ResourceLoader.exists(PICTURES % id) else null
+	return _pictures[id]
+
+
+static func _draw_pointer(canvas: CanvasItem, at: Vector2, way: Vector2, size: float, colour: Color) -> void:
+	## An arrowhead with a notched tail, inked all round.
+	var side := way.orthogonal()
+	for layer: Array in [[size + 1.1, MARK_INK], [size, colour]]:
+		var r: float = layer[0]
+		canvas.draw_colored_polygon(PackedVector2Array([at + way * r, at - way * r * 0.75 + side * r * 0.78,
+			at - way * r * 0.3, at - way * r * 0.75 - side * r * 0.78]), layer[1])
+
+
+static func _draw_diamond(canvas: CanvasItem, at: Vector2, size: float) -> void:
+	for layer: Array in [[size + 1.0, MARK_INK], [size, UiStyle.GOLD_BRIGHT], [size * 0.42, MARK_INK]]:
+		var r: float = layer[0]
+		canvas.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r), at + Vector2(r * 0.82, 0), at + Vector2(0, r), at + Vector2(-r * 0.82, 0)]), layer[1])
+
+
+static func _draw_name(canvas: CanvasItem, rect: Rect2, at: Vector2, name: String, taken: Array[Rect2]) -> void:
+	## Where a way leads, under it, unless another name is already there.
+	name = name.get_slice(" \u2014 ", 0).capitalize().replace("'S", "'s")
+	var width := UiStyle.text_width(name, 5, UiStyle.MEDIUM) + 4.0
+	var box := Rect2(at + Vector2(-width * 0.5, 3.0), Vector2(width, 6.5))
+	box.position.x = clampf(box.position.x, rect.position.x, rect.end.x - width)
+	if box.end.y > rect.end.y:
+		box.position.y = at.y - 9.5
+	for other in taken:
+		if other.intersects(box):
+			return
+	taken.append(box)
+	canvas.draw_rect(box, Color(MARK_INK, 0.78))
+	UiStyle.draw_text(canvas, box.position + Vector2(0, 5.0), name, 5, UiStyle.TEXT, width, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM)

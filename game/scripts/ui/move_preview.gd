@@ -78,7 +78,7 @@ func build() -> void:
 	var stage := BattleStage.new()
 	framing.add_child(stage)
 	stage.build_background(FIELD)
-	sprites = {unit: stage.add_combatant(unit, 1, 1), target: stage.add_combatant(target, 1, 1)}
+	sprites = {unit: stage.add_combatant(unit, 1), target: stage.add_combatant(target, 1)}
 	hud = BattleHud.new()
 	_field.add_child(hud)
 	hud.build_turn_rail([unit, target])

@@ -736,20 +736,38 @@
      "alpha": 0.5
     },
     {
+     "type": "mist",
+     "at": [
+      120,
+      200
+     ],
+     "size": [
+      620,
+      220
+     ],
+     "color": "#c98a3a",
+     "drift": 0.02,
+     "fade": 0.0,
+     "alpha": 0.25,
+     "depth": 0.6
+    },
+    {
      "type": "sprite",
      "key": "res://assets/ui/art/characters/liora",
      "at": [
-      179.2,
+      173.8,
       227.0
      ],
      "to": [
-      201.2,
+      195.8,
       227.0
      ],
-     "scale": 0.946,
+     "scale": 0.471,
      "start": 0.2,
      "end": 6.0,
-     "fade": 0.6
+     "fade": 0.6,
+     "depth": 1.1,
+     "ease": "out"
     },
     {
      "type": "motes",
@@ -815,21 +833,28 @@
    "color": "#e9c17a"
   },
   {
-   "text": "C H A P T E R   O N E",
-   "y": 82,
+   "crest": 9.0,
+   "y": 62,
+   "start": 19.9,
+   "end": 25.6,
+   "fade": 1.2
+  },
+  {
+   "text": "CHAPTER ONE",
+   "y": 86,
    "size": 9,
-   "tracking": 3.0,
-   "start": 20.0,
+   "tracking": 7.0,
+   "start": 20.1,
    "end": 25.6,
    "fade": 1.2,
    "color": "#c9a55a"
   },
   {
    "text": "The Crest at Greymere",
-   "y": 100,
+   "y": 104,
    "size": 14,
    "tracking": 1.0,
-   "start": 20.6,
+   "start": 20.5,
    "end": 25.6,
    "fade": 1.2
   }

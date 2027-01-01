@@ -272,6 +272,7 @@ encounters:
     battle_backdrop: {image: wolf_ridge, light: dusk}
     player_slots: 1
     player_party: [kai]
+    player_passives: [ridge_answers]     # the hum under the ridge, close to falling
     enemy_slots: 1
     pre_battle_positioning: false
     objective: defeat_all
@@ -624,7 +625,8 @@ encounters:
     player_slots: 1
     player_party: [kai]
     # The Crest will not let Kai fall here, once: a taste of the reward.
-    player_passives: [defy_rejection]
+    # Close to falling, he is Unsettled Kai again for a few rounds.
+    player_passives: [defy_rejection, pattern_undone]
     enemy_slots: 1
     pre_battle_positioning: false
     objective: defeat_all

@@ -226,6 +226,14 @@ func set_commands(items: Array) -> void:
 	_refresh_footer()
 
 
+func show_hurry(on: bool) -> void:
+	## A mark beside the round while Confirm runs it at speed, so a fast round
+	## is always something the player can see they asked for.
+	if _chrome.hurry != on:
+		_chrome.hurry = on
+		_chrome.queue_redraw()
+
+
 func set_objective(text: String) -> void:
 	_chrome.objective = text
 	_chrome.queue_redraw()

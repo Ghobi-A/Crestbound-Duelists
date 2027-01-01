@@ -61,6 +61,11 @@ static func key_material(record: Dictionary = {}) -> ShaderMaterial:
 
 static func portrait(key: String, expression := "neutral") -> Texture2D:
 	var record := record_for(key)
+	var aliases: Dictionary = OverworldSprite.authored_manifest().get("aliases", {})
+	var canonical := str(record.get("canonical_id", aliases.get(key, key)))
+	var own := UiArt.picture("portraits", canonical)
+	if own != null:
+		return own
 	if not record.is_empty():
 		var crop := AtlasTexture.new()
 		crop.atlas = atlas(record)
@@ -112,7 +117,10 @@ static func authored_portrait(key: String) -> AtlasTexture:
 static func apply_portrait(node: TextureRect, key: String, expression := "neutral") -> void:
 	node.texture = portrait(key, expression)
 	if not record_for(key).is_empty():
-		node.material = key_material(record_for(key))
+		# A portrait of its own is already cut out; a crop of an atlas is keyed.
+		node.material = key_material(record_for(key) if node.texture is AtlasTexture else {"colour_key": "alpha"})
+		if not node.texture is AtlasTexture:
+			node.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED   # square art fills a tall frame
 	elif node.texture is AtlasTexture:
 		node.material = key_material({"colour_key": "magenta"})
 	else:

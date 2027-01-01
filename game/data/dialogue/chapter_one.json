@@ -961,12 +961,14 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "That's a champion, that is. Look at the shoulders on her. That's a hundred-crown goat."
    ]
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "It ate the map, Hobb."
    ]
@@ -980,6 +982,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Is it? Has it got his name on?"
    ]
@@ -1021,6 +1024,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Two of you. Two of us. I hate it when that comes out even."
    ],
@@ -1040,12 +1044,14 @@
  "duchess_loose": [
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Take her. Take her! She bites in the night!"
    ]
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "She ate the MAP, Hobb."
    ]
@@ -1277,6 +1283,7 @@
    "portrait": "gell"
   },
   {
+   "shows": ["joey"],
    "speaker": "",
    "lines": [
     "Behind you, Joey admires a brass thimble. Then the brass thimble is no longer on the shelf."
@@ -1911,6 +1918,36 @@
    "effects": {
     "recover": true
    }
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "On the stair, and since. When you go down, something lights you up from under the floor. Is that you?"
+   ],
+   "portrait": "elara",
+   "show_if": [
+    "crest_answered"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I thought it was you."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "crest_answered"
+   ]
+  },
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "No."
+   ],
+   "portrait": "elara",
+   "show_if": [
+    "crest_answered"
+   ]
   }
  ],
  "chamber_joey": [
@@ -2034,6 +2071,15 @@
    ]
   },
   {
+   "speaker": "",
+   "lines": [
+    "You know it. It has stood you back up once already today."
+   ],
+   "show_if": [
+    "crest_answered"
+   ]
+  },
+  {
    "speaker": "Kai",
    "lines": [
     "Silas said... don't answer."
@@ -2057,6 +2103,7 @@
  ],
  "chamber_choir": [
   {
+   "shows": ["joey"],
    "speaker": "",
    "lines": [
     "When you can see again, there is light between Joey and the falling stone. Your light.",
@@ -2178,6 +2225,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I never let go. I'd like that written down."
    ],
@@ -2437,6 +2485,7 @@
    "portrait": "elara"
   },
   {
+   "shows": ["joey", "lena"],
    "speaker": "",
    "lines": [
     "Joey waves until the road bends. Lena doesn't wave; she's packed you lunch, which is the same thing."
@@ -2685,6 +2734,7 @@
  "civara_stall": [
   {
    "speaker": "Stall Keeper",
+   "portrait": "visitor_lad",
    "lines": [
     "Tonics, salves, a better price than Gell's. Don't tell Gell."
    ],
@@ -2694,6 +2744,7 @@
   },
   {
    "speaker": "Stall Keeper",
+   "portrait": "visitor_lad",
    "lines": [
     "Festival price! It's the same price. I just say it louder."
    ],
@@ -2705,6 +2756,7 @@
  "civara_registry_clerk": [
   {
    "speaker": "Registry Clerk",
+   "portrait": "registrar",
    "lines": [
     "The Hall can record what your Crest does. If somebody asks to keep you overnight, that's a different form."
    ],
@@ -2714,6 +2766,7 @@
   },
   {
    "speaker": "Registry Clerk",
+   "portrait": "registrar",
    "lines": [
     "Your assessment is filed. The requests to see it are already in the next tray."
    ],
@@ -2724,6 +2777,7 @@
   },
   {
    "speaker": "Registry Clerk",
+   "portrait": "registrar",
    "lines": [
     "Sleep well? That mattress has been under review since the spring.",
     "Bread's on the end of the desk. It's for staff. You may be staff. It isn't clear."
@@ -2735,6 +2789,7 @@
   },
   {
    "speaker": "Registry Clerk",
+   "portrait": "registrar",
    "lines": [
     "The room's yours until somebody decides otherwise. Nobody in this building has decided anything since the spring."
    ],
@@ -2744,6 +2799,7 @@
   },
   {
    "speaker": "Registry Clerk",
+   "portrait": "registrar",
    "lines": [
     "A Warden's survey, delivered by hand. How refreshingly old-fashioned.",
     "Stamped, filed, and she's owed a receipt. So are you, apparently."
@@ -2762,6 +2818,7 @@
  "civara_registry_courier": [
   {
    "speaker": "Waiting Courier",
+   "portrait": "courier",
    "lines": [
     "I brought the same sealed letter to three desks. Every one of them said it belonged to the other two."
    ],
@@ -2771,6 +2828,7 @@
   },
   {
    "speaker": "Waiting Courier",
+   "portrait": "courier",
    "lines": [
     "Day two. Six desks now. The last one asked me to stay for lunch, so I think we're getting somewhere."
    ],
@@ -2782,6 +2840,7 @@
  "civara_provisioner_keeper": [
   {
    "speaker": "Provisioner",
+   "portrait": "provisioner",
    "lines": [
     "Tonics are on the counter. If the Warden's office is paying, I'll need a signature before you touch a bottle."
    ],
@@ -2791,6 +2850,7 @@
   },
   {
    "speaker": "Provisioner",
+   "portrait": "provisioner",
    "lines": [
     "Candidate? Full price, then, and good luck. Once you're certified it's half price, and you won't need it."
    ],
@@ -2802,6 +2862,7 @@
  "civara_provisioner_duelist": [
   {
    "speaker": "Visiting Duelist",
+   "portrait": "visiting_duelist",
    "lines": [
     "At home I show my Crest to cross a checkpoint. Here they asked for my name, my lodging, and who was paying for both."
    ]
@@ -3903,6 +3964,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I've got one. It's been chewed. It holds."
    ],
@@ -3928,6 +3990,7 @@
    ]
   },
   {
+   "shows": ["ferris"],
    "speaker": "",
    "lines": [
     "Ferris puts his lamp down. Nobody in Greymere has ever seen him do that. He takes hold."
@@ -3948,6 +4011,7 @@
   },
   {
    "speaker": "Wandering Challenger",
+   "portrait": "route01_challenger",
    "lines": [
     "He owes me a third go. He has to come back for that."
    ],
@@ -3957,6 +4021,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "I'm in custody."
    ],
@@ -3989,6 +4054,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I've got this end, Kai. I'm not putting it down."
    ],

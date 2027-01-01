@@ -38,7 +38,9 @@ def test_festival_visitors_are_redressed_not_repeated():
     # the two never read as the same person.
     for name, (base, _steps) in rerender.DRESSED.items():
         assert base in NAMES, name
-        for facing, (dressed, plain) in {f: (rerender._frames(name)[f][0], rerender._frames(base)[f][0]) for f in rerender.FACINGS}.items():
+        in_new_clothes, as_drawn = rerender._frames(name), rerender._frames(base)
+        for facing in rerender.FACINGS:
+            dressed, plain = in_new_clothes[facing][0], as_drawn[facing][0]
             assert (dressed[:, :, 3] == plain[:, :, 3]).all(), (name, facing)
             body = plain[:, :, 3] >= 128
             changed = np.abs(dressed[:, :, :3].astype(int) - plain[:, :, :3].astype(int)).max(axis=2)[body] > 24

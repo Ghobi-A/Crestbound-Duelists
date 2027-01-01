@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ditygg3giefep"
-path="res://.godot/imported/visitor_duelist.png-2fc42992eb79abd4b7d7aacbdd1671f2.ctex"
+uid="uid://ehh5lb2a81dx"
+path="res://.godot/imported/marek.png-6f21ff5ad9fb7e4beaafcac998926dd6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/overworld/visitor_duelist.png"
-dest_files=["res://.godot/imported/visitor_duelist.png-2fc42992eb79abd4b7d7aacbdd1671f2.ctex"]
+source_file="res://assets/ui/art/figures/marek.png"
+dest_files=["res://.godot/imported/marek.png-6f21ff5ad9fb7e4beaafcac998926dd6.ctex"]
 
 [params]
 
@@ -23,7 +23,7 @@ compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
 compress/normal_map=0
 compress/channel_pack=0
-mipmaps/generate=false
+mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=0
 roughness/src_normal=""

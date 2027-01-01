@@ -20,6 +20,8 @@ var _base_texture: Texture2D
 # The awakened form's own sheet (<record>_awakened.png), worn while the
 # awakening lasts. Fighters without one keep their ordinary art and the rim.
 var _awake_texture: Texture2D
+var _worn_path := ""               # the sheet being drawn from
+var _own_path := ""                # his own, once he has worn another's
 var _awake_states: Dictionary = {}
 var _awake_slots: Dictionary = {}   # move slot -> the clip a move outside the kit plays
 var _aliases: Dictionary = {}   # move id -> the clip that stands in for it
@@ -189,6 +191,26 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	var sidecar := VisualAsset.sidecar_for(path) if path != "" else {}
 	if sidecar.is_empty() or not ResourceLoader.exists(path):
 		return false
+	_sprite = Sprite2D.new()
+	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_sprite.region_enabled = true
+	_sprite.region_filter_clip_enabled = true
+	_sprite.centered = false
+	_wear(path, sidecar)
+	_attach_rim()
+	_sprite_pivot = Node2D.new()
+	add_child(_sprite_pivot)
+	_sprite_pivot.add_child(_sprite)
+	_feet_y = 0.0
+	_has_sheet = true
+	_apply_frame()
+	return true
+
+
+func _wear(path: String, sidecar: Dictionary) -> void:
+	## The sheet this Duelist is drawn from: its own, or for a while another
+	## form's (an unsettled Crest gives Kai back his old one).
+	_worn_path = path
 	_frame_w = int(sidecar.frame_width)
 	_frame_h = int(sidecar.frame_height)
 	_columns = int(sidecar.get("columns", 0))
@@ -199,33 +221,41 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_display_scale = float(manifest.get("battle_body_display", 39)) / maxf(1.0, float(sidecar.body_height))
 	# Beasts and Riven constructs are drawn at their own size, not a person's.
 	_display_scale *= float(sidecar.get("size", 1.0))
-	_sprite = Sprite2D.new()
 	_sprite.texture = load(path)
-	_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_base_texture = _sprite.texture
 	_aliases = sidecar.get("aliases", {})
 	var awake_path := path.replace(".png", "_awakened.png")
 	var awake := VisualAsset.sidecar_for(awake_path)
+	_awake_texture = null
+	_awake_states = {}
+	_awake_slots = {}
 	if not awake.is_empty() and ResourceLoader.exists(awake_path):
 		_awake_texture = load(awake_path)
 		_awake_states = awake.states.duplicate(true)
 		for state: Dictionary in _awake_states.values():
 			state["awakened"] = true
 		_awake_slots = awake.get("slots", {})
-	_sprite.region_enabled = true
-	_sprite.region_filter_clip_enabled = true
-	_sprite.centered = false
 	_sprite.flip_h = PresentationLayout.needs_flip(str(sidecar.get("native_facing", "right")), unit.team)
 	_sprite.scale = Vector2.ONE * _display_scale
 	_sprite.position = -PresentationLayout.mirrored_anchor(_anchor, _frame_w, _sprite.flip_h) * _display_scale
-	_attach_rim()
-	_sprite_pivot = Node2D.new()
-	add_child(_sprite_pivot)
-	_sprite_pivot.add_child(_sprite)
-	_feet_y = 0.0
-	_has_sheet = true
+
+
+func _dress() -> void:
+	## Out of his own clothes while another form's Crest is his, and back.
+	if _own_path == "" and not unit.surge_return.is_empty():
+		_own_path = _worn_path
+	if _own_path == "":
+		return
+	var path := _own_path
+	if not unit.surge_return.is_empty():
+		path = str(CharacterPresentation.record_for(str(unit.surge_return.looks)).get("battle_sheet", path))
+	if path == _worn_path:
+		return
+	_awake_form = false
+	_frame = 0
+	_frame_clock = 0.0
+	_wear(path, VisualAsset.sidecar_for(path))
 	_apply_frame()
-	return true
 
 
 func _shed_aura_mote() -> void:
@@ -299,7 +329,7 @@ func sync_status_rim() -> void:
 			kind = "guard"
 		elif unit.has_status("deflecting"):
 			kind = "deflect"
-		elif unit.awakened and unit.awakening_rounds_left > 0:
+		elif unit.awakening_active() and not unit.surge_unseen:
 			kind = "awake"
 		elif unit.has_status("hexed"):
 			kind = "hex"
@@ -572,7 +602,8 @@ func refresh() -> void:
 	visible = unit == null or unit.is_alive() or _state == "defeat"
 	if _state == "brace" and unit != null and not unit.is_braced():
 		_release_brace()
-	if _state in ["idle", "brace"] and unit != null:
+	if _state in ["idle", "brace"] and unit != null and not unit.surge_unseen:
+		_dress()
 		set_awakened_form(unit.awakening_active())
 	sync_status_rim()
 	queue_redraw()
@@ -693,6 +724,7 @@ func contact_flash(duration: float) -> void:
 
 func play(state: String, motion := Vector2.ZERO, contact := 0.0, style := "strike", move_id := "", heavy := false) -> void:
 	if state == "awaken":
+		_dress()
 		set_awakened_form(true)   # its clip begins in the old clothes
 	_attack_state = attack_state_for(move_id) if state == "attack" else "attack"
 	_play_serial += 1
@@ -1264,7 +1296,7 @@ func _draw() -> void:
 	var body_size := Vector2(_frame_w, _frame_h) * _display_scale
 	if _rim != null:
 		return  # authored art shows these states as silhouette rims instead
-	if unit.awakened and unit.awakening_rounds_left > 0:
+	if unit.awakening_active() and not unit.surge_unseen:
 		draw_rect(Rect2(body_top_left - Vector2(1, 1), body_size + Vector2(2, 2)),
 			Color(1.0, 0.85, 0.3, 0.85), false, 1.0)
 	if unit.is_braced():

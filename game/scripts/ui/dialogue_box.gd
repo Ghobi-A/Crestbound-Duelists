@@ -20,7 +20,8 @@ class_name DialogueBox
 ## the speakers up large (Kai left, the others right, facing him), and the
 ## panel grows into a nameplate tab over a wider serif text box. Everyday
 ## talk is staged the same way as soon as its speaker has a painting.
-## An entry with "arrives": true keeps its speaker off the stage until then.
+## An entry with "arrives": true keeps its speaker off the stage until then,
+## and "shows": [portrait ids] on narration brings in the people it describes.
 ## Speakers without large art keep their small portrait inside the panel;
 ## signs, narration and unpainted passers-by keep the compact box.
 ##
@@ -35,6 +36,7 @@ class_name DialogueBox
 
 signal dialogue_finished(key: String)
 signal choice_made(label: String)
+signal entry_shown(entries: Array, index: int)   # a speaker begins (SceneCompany brings them over)
 
 const PORTRAIT_PATH := "res://assets/portraits/%s/neutral.png"
 const PORTRAIT_SIZE := Vector2(34, 38)
@@ -229,6 +231,10 @@ func _show_current_line() -> void:
 	_speaker_label.text = str(entry.get("speaker", "")).to_upper()
 	var lines: Array = entry.get("lines", [])
 	_speaker_key = str(entry.get("portrait", ""))
+	if _line_index == 0:
+		if staged:
+			_stage.enter(_speaker_key, entry.get("shows", []))
+		entry_shown.emit(_entries, _entry_index)
 	var on_stage := staged and _stage.has_figure(_speaker_key)
 	_apply_portrait("" if on_stage else _speaker_key, str(entry.get("expression", "neutral")))
 	if staged:
@@ -443,15 +449,14 @@ func choose(index: int) -> void:
 	if next == "" or not _dialogue_data.has(next):
 		_next_entry()
 		return
-	var before := StoryStage.cast_for(_entries)
 	_entries = _present(_dialogue_data[next])
 	_entry_index = 0
 	_line_index = 0
 	if _entries.is_empty():
 		_finish()
 		return
-	if staged and StoryStage.cast_for(_entries) != before:
-		_stage.begin(_entries)
+	if staged:
+		_stage.carry_on(_entries)
 	_show_current_line()
 
 

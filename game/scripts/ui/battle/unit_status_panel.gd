@@ -69,7 +69,7 @@ func status_tag() -> String:
 	## The single most important state, so it always fits under the portrait.
 	if unit.seen_hp() <= 0: return "DOWN"
 	if unit.broken_rounds > 0: return "BREAK"
-	if unit.awakened and unit.awakening_rounds_left > 0: return "AWAKE"
+	if unit.awakening_active() and not unit.surge_unseen: return "AWAKE"
 	if not unit.pending.is_empty(): return "WIND-UP"  # a telegraph lands next round: Brace
 	if unit.has_status("hexed"): return "HEX"
 	if unit.has_status("petrified"): return "STONE"
@@ -178,7 +178,8 @@ func _draw() -> void:
 	if UiStyle.text_width(health, value_size) + 10 <= column:
 		UiStyle.draw_text(self, Vector2(x, hp_line), "HP", 6, UiStyle.TEXT_DIM, column, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.MEDIUM)
 	UiStyle.draw_text(self, Vector2(x, hp_line), health, value_size, ink, column, HORIZONTAL_ALIGNMENT_RIGHT)
-	var has_resonance := not unit.crest_record.is_empty() or not unit.resonance_gain.is_empty()
+	var borrowed := unit.surge_unseen and not unit.surge_return.is_empty()
+	var has_resonance := (not unit.crest_record.is_empty() and not borrowed) or not unit.resonance_gain.is_empty()
 	var bar := Rect2(x, hp_line + 1.3 if wide else 20.5, column, 2.5)
 	if unit.hp_hidden:
 		draw_rect(bar, Color("313144"))
@@ -186,6 +187,10 @@ func _draw() -> void:
 		var low := unit.seen_ratio() <= 0.25
 		UiStyle.draw_bar(self, bar, _hp, UiStyle.HP_LOW if low else UiStyle.HP_FILL,
 			UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT, _hp_trail)
+		var answer := BattleResolver.surge_entry(unit)
+		if not answer.is_empty() and (not unit.awakened or unit.surge_unseen):
+			# A gold notch: below it the Crest answers by itself.
+			draw_rect(Rect2(roundf(bar.position.x + bar.size.x * float(answer.effect.below)) - 0.4, bar.position.y - 0.9, 0.8, bar.size.y + 1.8), UiStyle.GOLD_BRIGHT)
 	if unit.team == "enemy" and alive:
 		# Stagger gauge: a hairline under HP; it flares gold while Broken.
 		var gauge := Rect2(x, bar.end.y + 0.5, column, 1.0)

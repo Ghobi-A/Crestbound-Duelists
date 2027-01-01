@@ -18,6 +18,7 @@ GAME = ROOT / "game"
 DIALOGUE = {}
 for path in sorted((GAME / "data/dialogue").glob("*.json")):
     DIALOGUE.update(json.loads(path.read_text(encoding="utf-8")))
+MAP_SHEETS = json.loads((GAME / "assets/overworld/authored.json").read_text())["aliases"]
 CHARACTERS = json.loads((GAME / "assets/rework/characters.json").read_text())["characters"]
 CHAPTER = {}
 for chapter in ("chapter_one", "chapter_two"):
@@ -61,11 +62,10 @@ def test_staged_speakers_have_large_art_or_an_explicit_portrait_fallback():
     for key in STORY_KEYS:
         for entry in DIALOGUE[key]:
             portrait = entry.get("portrait")
-            if not portrait:
-                continue  # narration
+            if not portrait or not _battle_sheet(portrait) and portrait in MAP_SHEETS:
+                continue  # narration, or townsfolk with their small portrait in the box
             sheet = _battle_sheet(portrait)
-            if portrait in ("clerk", "rusk", "senna"):  # they never fight, so they have a painting only
-                assert (GAME / f"assets/ui/art/characters/{portrait}.png").is_file()
+            if (GAME / f"assets/ui/art/characters/{portrait}.png").is_file():
                 continue
             assert sheet, f"{key}: {portrait} has no battle sheet to stage"
             png = GAME / sheet.removeprefix("res://")

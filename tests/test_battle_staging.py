@@ -92,13 +92,30 @@ def test_front_row_is_closer_to_camera_than_back_row_for_both_teams() -> None:
     assert front_y > back_y, "Front row must render closer to the camera than back row."
 
 
-def test_team_formations_flank_the_combat_lane_split() -> None:
+def _spots(source: str, name: str) -> dict[int, list[float]]:
+    table = re.search(rf"const {name} := \{{(.+)\}}", source)
+    assert table, name
+    return {int(count): [float(x) for x in row.split(",")]
+            for count, row in re.findall(r"(\d): \[([^\]]+)\]", table.group(1))}
+
+
+def test_one_formation_keeps_the_two_sides_apart_in_every_fight() -> None:
     source = LAYOUT_GD.read_text(encoding="utf-8")
-    player_x = _float_const(source, "PLAYER_CENTER_X")
-    enemy_x = _float_const(source, "ENEMY_CENTER_X")
+    party, enemy = _spots(source, "PARTY_SPOTS"), _spots(source, "ENEMY_SPOTS")
     lane_split = _float_const(source, "BATTLE_LANE_SPLIT")
     command_panel_x = _float_const(source, "BATTLE_MENU_LEFT")
-    assert player_x < lane_split < enemy_x < command_panel_x, (
-        "Player and enemy formation centres must sit on opposite halves "
-        "of the playable lane so the two sides read as opposing at a glance."
-    )
+    for count in (1, 2, 3):
+        assert len(party[count]) == len(enemy[count]) == count
+        assert party[count] == sorted(party[count]) and enemy[count] == sorted(enemy[count])
+        assert party[count][-1] == party[1][0], "whoever is nearest the enemy stands on one spot"
+        assert party[count][-1] < lane_split < enemy[count][0]
+        assert enemy[count][-1] < command_panel_x
+    # The nearest two are always more than a body and a half apart.
+    assert min(row[0] for row in enemy.values()) - party[1][0] >= 50
+
+
+def test_no_fighter_or_place_has_a_spot_of_its_own() -> None:
+    scripts = REPO_ROOT / "game" / "scripts"
+    for path in ("presentation/battle_stage.gd", "battle/battle_controller.gd"):
+        source = (scripts / path).read_text(encoding="utf-8")
+        assert not re.search(r"home_position\s*=\s*Vector2|\bhome\.[xy]\s*[+-]?=|return Vector2\(\d", source), path

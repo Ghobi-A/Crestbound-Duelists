@@ -37,7 +37,7 @@ def test_a_cutscene_only_uses_what_exists(name):
     for shot in timeline["shots"]:
         assert shot["start"] + shot["duration"] <= timeline["duration"] + 0.6
         for element in shot["elements"]:
-            assert element["end"] > element["start"], element
+            assert element.get("end", 9999.0) > element.get("start", 0.0), element   # no times: all through the shot
             if element["type"] == "clip":
                 states = json.loads((GAME / f"assets/battle/cast/{element['sheet']}.json").read_text())["states"]
                 assert set(element["states"]) <= set(states)

@@ -11,6 +11,8 @@ const DIRECTORY := "res://assets/environment/painted/"
 const TILE := 16
 const SHRUB_WIDTH := 30.0
 const ROCK_WIDTH := 21.0
+# The stones were painted in full daylight; the banks they lie on were not.
+const ROCK_TONE := Color(0.60, 0.63, 0.68)
 
 
 static func _h(x: int, y: int, salt: int) -> int:
@@ -39,6 +41,7 @@ static func build(parent: Node, rows: Array, occupied: Dictionary, quayside := f
 				if bank != Vector2i.ZERO:
 					var sprite := _sprite(rock, cell, ROCK_WIDTH, _h(x, y, 304))
 					sprite.position += Vector2(bank) * 5.0
+					sprite.modulate = ROCK_TONE
 					parent.add_child(sprite)
 					placed += 1
 	return placed

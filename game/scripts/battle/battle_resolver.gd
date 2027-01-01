@@ -306,6 +306,7 @@ func execute(action: Dictionary) -> Array:
 			events += _execute_windup(actor, action)
 		_:
 			events += _execute_move(actor, action)
+	_check_surges(events)
 	_process_crest_events(events)
 	_check_phases(events)
 	return events
@@ -788,6 +789,52 @@ func _summon(build: Dictionary, events: Array) -> void:
 	events.append({"type": "summon", "unit": unit})
 
 
+# ── A Crest that answers by itself ───────────────────────────────────
+
+static func surge_entry(unit: BattleUnit) -> Dictionary:
+	for entry in unit.passive_effects:
+		if str(entry.effect.get("type", "")) == "crest_surge":
+			return entry
+	return {}
+
+
+func _check_surges(events: Array) -> void:
+	## crest_surge passives: close to falling, the Crest awakens by itself.
+	## Mirrors Python.
+	for unit: BattleUnit in runtime.all_units():
+		if not unit.is_alive() or unit.awakened or unit.has_status("rejected"):
+			continue
+		var entry := surge_entry(unit)
+		if entry.is_empty() or unit.hp_ratio() >= float(entry.effect.below):
+			continue
+		var form: Dictionary = game_data.datasets.cast[str(entry.effect.form)]
+		var settled := not unit.crest_record.is_empty() and unit.crest_id != str(form.crest_id)
+		if unit.crest_record.is_empty() or (settled and bool(entry.effect.get("unsettles", false))):
+			# Not his Crest yet, or no longer settled: he has the form's Crest and moves.
+			unit.surge_return = {"crest_id": unit.crest_id, "crest": unit.crest_record, "moves": unit.moves, "looks": str(form.sprite_key)}
+			unit.crest_id = str(form.crest_id)
+			unit.crest_record = game_data.get_crest(unit.crest_id)
+			unit.moves = form.move_ids.map(func(m): return game_data.get_move(str(m)).duplicate(true))
+		unit.surge(int(entry.effect.rounds) + 1)   # the rest of this round, then `rounds` more
+		events.append({"type": "surge", "unit": unit, "name": entry.passive, "line": str(entry.effect.line)})
+		events.append({"type": "awaken", "actor": unit, "effect": str(unit.awakening_effect().get("type", ""))})
+		var before := unit.hp
+		unit.heal(maxi(1, floori(unit.max_hp * float(entry.effect.mend))))
+		events.append({"type": "heal", "target": unit, "amount": unit.hp - before})
+
+
+func _end_surges(events: Array) -> void:
+	for unit: BattleUnit in runtime.all_units():
+		if unit.surge_return.is_empty() or unit.awakening_active():
+			continue
+		unit.crest_id = str(unit.surge_return.crest_id)
+		unit.crest_record = unit.surge_return.crest
+		unit.moves = unit.surge_return.moves
+		unit.surge_return = {}
+		unit.resonance = 0
+		events.append({"type": "surge_end", "unit": unit, "line": str(surge_entry(unit).effect.end_line)})
+
+
 # ── Round end ────────────────────────────────────────────────────────
 
 func dot_amount(unit: BattleUnit, status: Dictionary) -> int:
@@ -822,6 +869,7 @@ func end_round() -> Array:
 			if recoil > 0:
 				unit.lose_hp(recoil)
 				events.append({"type": "recoil", "target": unit, "amount": recoil})
+	_check_surges(events)
 	for unit in runtime.enemy_units:
 		if unit.broken_rounds > 0:
 			if unit.broken_skipped:
@@ -832,6 +880,7 @@ func end_round() -> Array:
 	for unit in runtime.all_units():
 		if unit.is_alive():
 			unit.on_round_end()
+	_end_surges(events)
 	runtime.round_number += 1
 	_check_phases(events)
 	_process_crest_events(events)

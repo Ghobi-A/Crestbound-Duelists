@@ -44,6 +44,35 @@
      "fade": 0.8
     },
     {
+     "type": "mist",
+     "at": [
+      -60,
+      230
+     ],
+     "size": [
+      810,
+      190
+     ],
+     "color": "#6f8fb4",
+     "drift": 0.02,
+     "fade": 0.0,
+     "alpha": 0.4,
+     "depth": 0.9
+    },
+    {
+     "type": "ring",
+     "at": [
+      344,
+      268
+     ],
+     "radius": 420,
+     "color": "#ffe9a8",
+     "start": 1.5,
+     "end": 3.3,
+     "fade": 0.35,
+     "squash": 0.3
+    },
+    {
      "type": "glow",
      "at": [
       344,
@@ -99,6 +128,21 @@
      "start": 0.0,
      "end": 5.0,
      "fade": 0.8
+    },
+    {
+     "type": "mist",
+     "at": [
+      40,
+      190
+     ],
+     "size": [
+      610,
+      110
+     ],
+     "color": "#ffcf7a",
+     "drift": 0.02,
+     "fade": 0.0,
+     "alpha": 0.35
     },
     {
      "type": "glow",
@@ -231,6 +275,21 @@
      "start": 0.0,
      "end": 4.2,
      "fade": 0.8
+    },
+    {
+     "type": "mist",
+     "at": [
+      -20,
+      200
+     ],
+     "size": [
+      730,
+      120
+     ],
+     "color": "#ffcf7a",
+     "drift": 0.04,
+     "fade": 0.0,
+     "alpha": 0.4
     }
    ]
   },

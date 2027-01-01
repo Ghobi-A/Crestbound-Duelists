@@ -800,8 +800,23 @@ func play_extra_event(event: Dictionary) -> void:
 			AudioRouter.play_sfx("battle", "stagger")
 			if sprites.has(event.target) and event.target.is_alive():
 				sprites[event.target].play("hit", Vector2(0, 3))
+		"surge":
+			await _play_surge(event)
+		"surge_end":
+			# The Crest lets go: he is himself again, and tired.
+			hud.set_message(str(event.line))
+			if sprites.has(event.unit):
+				var tired: DuelistSprite = sprites[event.unit]
+				SpellFx.burst(stage, tired.effect_origin(), palette_accent(event.unit).darkened(0.2))
+				tired.refresh()
+				tired.play("hit", Vector2(0, 3))
+			await get_tree().create_timer(0.7).timeout
 		"awaken":
-			await play_awakening(event.actor, CrestRuntime.awakening_banner_text(event.actor), palette_accent(event.actor))
+			# A Crest that is not yet his is not named.
+			(event.actor as BattleUnit).surge_unseen = false
+			var banner: String = CrestRuntime.awakening_banner_text(event.actor) if (event.actor as BattleUnit).surge_return.is_empty() \
+				else str(BattleResolver.surge_entry(event.actor).passive)
+			await play_awakening(event.actor, banner, palette_accent(event.actor))
 		"survive_lethal":
 			# Defy Rejection / Unnatural Persistence: a knockout that did not take.
 			hud.set_message("%s refuses to fall. (%s)" % [event.unit.display_name, str(event.get("name", ""))])
@@ -928,6 +943,22 @@ static func palette_accent(unit: BattleUnit) -> Color:
 			return Color("57c26b")
 		_:
 			return Color(1.0, 0.85, 0.3)
+
+
+func _play_surge(event: Dictionary) -> void:
+	## Close to falling, the Crest answers by itself. The fight holds its
+	## breath, the ground hums twice, and then the awakening plays.
+	var unit: BattleUnit = event.unit
+	var accent := palette_accent(unit)
+	hud.set_message(str(event.line))
+	AudioRouter.play_sfx("world", "tremor")
+	var bearer: DuelistSprite = sprites.get(unit)
+	for beat in 2:
+		shake(1.4 + beat, Vector2(0.1, 1.0))
+		if bearer != null:
+			_ground_ring(bearer.home_position, accent, 0.45, 30.0 - beat * 12.0, bearer.z_index - 1)
+			_light_floor(bearer.home_position, accent, 0.16 + 0.12 * beat, 0.45)
+		await get_tree().create_timer(0.45).timeout
 
 
 func play_awakening(unit: BattleUnit, banner: String, accent: Color) -> void:

@@ -13,6 +13,10 @@ builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)
 
 
+def _picture(key: str) -> Path:
+    return GAME / f"{key.removeprefix('res://')}.png" if key.startswith("res://") else ASSETS / f"{key}.png"
+
+
 def test_timeline_runs_90_to_125_seconds_in_order():
     assert 90.0 <= TIMELINE["duration"] <= 125.0
     starts = [shot["start"] for shot in TIMELINE["shots"]]
@@ -25,10 +29,51 @@ def test_timeline_runs_90_to_125_seconds_in_order():
 
 def test_every_referenced_asset_exists():
     for shot in TIMELINE["shots"]:
-        assert (ASSETS / f"{shot['image']}.png").exists(), shot["id"]
+        # A shot without a painting is played over black (the title).
+        if "image" in shot:
+            assert _picture(shot["image"]).exists(), shot["id"]
         for element in shot.get("elements", []):
             if "key" in element:
-                assert (ASSETS / f"{element['key']}.png").exists(), element["key"]
+                assert _picture(element["key"]).exists(), element["key"]
+            if "sheet" in element:
+                info = json.loads((GAME / f"assets/battle/cast/{element['sheet']}.json").read_text())
+                assert set(element["states"]) <= set(info["states"]), element["sheet"]
+
+
+def test_no_moment_is_left_empty():
+    # Until the cut to black before the title, a picture is always showing.
+    until = 0.0
+    for shot in TIMELINE["shots"]:
+        if shot["id"] == "title":
+            break
+        assert shot["start"] <= until + 0.001 or shot["start"] == 0.0, shot["id"]
+        until = max(until, shot["start"] + shot["duration"] + shot.get("hold", 0.0))
+    assert until >= 90.0
+
+
+def test_the_lion_gathers_before_it_is_whole():
+    lion = next(e for e in TIMELINE["shots"][0]["elements"] if e.get("key") == "colossus")
+    assert lion["gather_by"] - lion["start"] >= 3.0 and lion["fade"] >= 1.0
+    assert lion["gather_by"] < TIMELINE["shots"][0]["duration"]
+    # A shader that forgets the node's own fade makes it pop in instead.
+    for shader in (GAME / "scripts/cinematics").glob("*.gdshader"):
+        assert "* worn" in shader.read_text(), shader.name
+
+
+def test_paintings_have_depth():
+    from tools import build_cinematic_depth as depth
+
+    for timeline in (GAME / "data/cinematics").glob("*.json"):
+        for shot in json.loads(timeline.read_text(encoding="utf-8"))["shots"]:
+            if "image" in shot:
+                name = shot["image"].split("/")[-1]
+                assert name in depth.PAINTINGS and (depth.OUT / f"{name}.png").exists(), (timeline.stem, name)
+
+
+def test_depth_maps_rebuild_identically(rebuilds_identically):
+    from tools import build_cinematic_depth as depth
+
+    rebuilds_identically([*sorted(depth.OUT.glob("*.png")), depth.OUT.parent / "mist.png"], depth.main)
 
 
 def test_narration_lines_never_overlap_and_each_has_a_voice_slot():

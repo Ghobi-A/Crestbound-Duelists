@@ -54,6 +54,7 @@ class GameData:
     equipment: dict = field(default_factory=dict)
     passives: dict = field(default_factory=dict)
     progression: dict = field(default_factory=dict)
+    cast: dict = field(default_factory=dict)
 
     @classmethod
     def load(cls) -> GameData:
@@ -68,6 +69,7 @@ class GameData:
             equipment=loaders.load_equipment(),
             passives=loaders.load_passives(),
             progression=loaders.load_progression(),
+            cast=loaders.load_cast(),
         )
 
     def cfg(self, key: str) -> Any:
@@ -175,6 +177,7 @@ class Unit:
     status_resist: float = 0.0                           # chance to shrug off a status
     status_immunity: dict = field(default_factory=dict)  # status -> rounds it cannot land
     survived_pending: bool = False
+    surge_return: dict | None = None                     # a borrowed Crest: {crest, moves} to go back to
 
     # ── reference ───────────────────────────────────────────────
     @property
@@ -272,8 +275,9 @@ class Unit:
 
     def command_moves(self) -> list:
         """The commands offered now: while Awakened, the class's Awakened kit
-        (a transformed moveset); otherwise the equipped moves."""
-        if self.awakening_active() and self.awakened_moves:
+        (a transformed moveset); otherwise the equipped moves. Under a
+        borrowed Crest those are the borrowed form's."""
+        if self.awakening_active() and self.awakened_moves and self.surge_return is None:
             return self.awakened_moves
         if self.riposte_rounds > 0 and self.riposte_moves:
             # The guard held: a build may answer with another move (Kai's Strike
@@ -472,6 +476,13 @@ class Unit:
         self.bloom_index = 0
         if self.awakening_effect().get("type") == "resonance_surge":
             self.surge_expose_ready = True
+
+    def surge(self, rounds: int) -> None:
+        """The Crest awakens by itself: the gauge is neither needed nor spent."""
+        held = self.resonance
+        self.awaken()
+        self.resonance = held
+        self.awakening_rounds_left = rounds
 
     def awakening_effect_active(self, effect_type: str) -> bool:
         if not self.awakened or self.awakening_rounds_left <= 0:
@@ -956,6 +967,7 @@ class Battle:
             events += self._execute_windup(actor, action)
         else:
             events += self._execute_move(actor, action)
+        self._check_surges(events)
         self._process_crest_events(events)
         self._check_phases(events)
         return events
@@ -1366,6 +1378,39 @@ class Battle:
                 unit.awakening_announced = True
                 events.append({"type": "awakening_ready", "unit": unit})
 
+    def _check_surges(self, events: list) -> None:
+        """crest_surge passives: close to falling, the Crest awakens by itself."""
+        for unit in self.all_units():
+            if not unit.is_alive() or unit.awakened or unit.has_status("rejected"):
+                continue
+            entry = next((e for e in unit.passive_effects if e["effect"].get("type") == "crest_surge"), None)
+            if entry is None or unit.hp_ratio() >= float(entry["effect"]["below"]):
+                continue
+            form = self.data.cast[entry["effect"]["form"]]
+            settled = bool(unit.crest) and unit.crest["id"] != form["crest_id"]
+            if not unit.crest or (settled and entry["effect"].get("unsettles")):
+                # Not his Crest yet, or no longer settled: he has the form's Crest and moves.
+                unit.surge_return = {"crest": unit.crest, "moves": unit.moves}
+                unit.crest = self.data.crests[form["crest_id"]]
+                unit.moves = [copy.deepcopy(self.data.moves[m]) for m in form["move_ids"]]
+            unit.surge(int(entry["effect"]["rounds"]) + 1)   # the rest of this round, then `rounds` more
+            events.append({"type": "surge", "unit": unit, "name": entry["passive"], "line": entry["effect"]["line"]})
+            events.append({"type": "awaken", "actor": unit, "effect": unit.awakening_effect().get("type", "")})
+            before = unit.hp
+            unit.heal(max(1, math.floor(unit.max_hp * float(entry["effect"]["mend"]))))
+            events.append({"type": "heal", "target": unit, "amount": unit.hp - before})
+
+    def _end_surges(self, events: list) -> None:
+        for unit in self.all_units():
+            if unit.surge_return is None or unit.awakening_active():
+                continue
+            unit.crest = unit.surge_return["crest"]
+            unit.moves = unit.surge_return["moves"]
+            unit.surge_return = None
+            unit.resonance = 0
+            line = next(e["effect"]["end_line"] for e in unit.passive_effects if e["effect"].get("type") == "crest_surge")
+            events.append({"type": "surge_end", "unit": unit, "line": line})
+
     def _check_phases(self, events: list) -> None:
         for unit in list(self.enemy_units):
             if not unit.is_alive() or not unit.phases:
@@ -1420,6 +1465,7 @@ class Battle:
                 if recoil > 0:
                     unit.lose_hp(recoil)
                     events.append({"type": "recoil", "target": unit, "amount": recoil})
+        self._check_surges(events)
         for unit in self.enemy_units:
             if unit.broken_rounds > 0:
                 if unit.broken_skipped:
@@ -1430,6 +1476,7 @@ class Battle:
         for unit in self.all_units():
             if unit.is_alive():
                 unit.on_round_end()
+        self._end_surges(events)
         self.round_number += 1
         self._check_phases(events)
         self._process_crest_events(events)

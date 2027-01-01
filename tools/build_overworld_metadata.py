@@ -26,7 +26,7 @@ ALIASES = {
 }
 # Everyone is drawn 24 px tall but the children, who stand shorter.
 DISPLAY_HEIGHT = 24
-SHORTER = {"child": 19, "card_child": 19}
+SHORTER = {"child": 19, "card_child": 19, "small_boy": 19, "kitchen_boy": 20}
 MAX_ROW_GAP = 4  # empty rows that separate a spark from the body
 
 for class_name in ("warrior", "guardian", "mage", "sorcerer", "assassin"):
@@ -71,9 +71,19 @@ def inspect(path):
             poses.append({"rect": [x0, y0, x1 - x0, y1 - y0],
                           "foot": [(x1 - x0) / 2, bottom - y0]})
         frames[facing] = poses
-    return {"atlas": "res://assets/overworld/" + path.name,
-            "native_body_height": sorted(heights)[len(heights) // 2],
-            "frames": frames, "animation_review": "pending"}
+    entry = {"atlas": "res://assets/overworld/" + path.name,
+             "native_body_height": sorted(heights)[len(heights) // 2],
+             "frames": frames, "animation_review": "pending"}
+    still = [facing for facing, poses in frames.items() if len({_drawing(image, pose["rect"]) for pose in poses}) == 1]
+    if still:
+        # No strides are drawn this way: OverworldSprite steps the whole figure.
+        entry["still"] = still
+    return entry
+
+
+def _drawing(image, rect):
+    x, y, width, height = rect
+    return image.crop((x, y, x + width, y + height)).tobytes()
 
 def main():
     entries = {path.stem: inspect(path) for path in sorted(DIRECTORY.glob("*.png"))}

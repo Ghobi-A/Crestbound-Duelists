@@ -160,12 +160,19 @@ def _frames(folder: Path, state: str) -> list[np.ndarray]:
     return [np.asarray(Image.open(p).convert("RGBA")) for p in paths]
 
 
-def feet(rgba: np.ndarray) -> tuple[float, int]:
+# Beasts: how many rows up from the lowest paw the others reach.
+FOUR_LEGGED = {"greymaw": 34}
+# A cloak trails about 20 pixels behind a person's feet. A beast much longer
+# than that steps nearer when it fights alone, clear of the command list.
+USUAL_REAR, LONG_BODY = 20, 30
+
+
+def feet(rgba: np.ndarray, reach: int = 6) -> tuple[float, int]:
     """Centre x of the lowest body rows and the foot row."""
     opaque = rgba[:, :, 3] >= 128
     rows = np.flatnonzero(opaque.any(axis=1))
     bottom = int(rows[-1])
-    band = opaque[max(0, bottom - 6): bottom + 1]
+    band = opaque[max(0, bottom - reach): bottom + 1]
     return float(np.flatnonzero(band.any(axis=0)).mean()), bottom
 
 
@@ -296,6 +303,13 @@ def build(name: str) -> dict:
             move_id: dict(clip, start=clip["frames"][0], count=len(clip["frames"]))
             for move_id, clip in battle_takes.BORROWED[name].items()
         }
+    if name in FOUR_LEGGED:
+        # It stands on its spot by the middle of all four paws, not the front one.
+        sidecar["anchor"][0] = round(feet(idle[0], FOUR_LEGGED[name])[0], 1)
+    # How far the body reaches behind its feet, in pixels of the battle screen.
+    rear = (sidecar["anchor"][0] - np.flatnonzero((idle[0][:, :, 3] >= 128).any(axis=0))[0]) * json.loads(CHARACTERS.read_text())["battle_body_display"] / sidecar["body_height"] * sidecar.get("size", 1.0)
+    if rear > LONG_BODY:
+        sidecar["step_in"] = round(rear - USUAL_REAR)
     (OUT / f"{name}.json").write_text(json.dumps(sidecar, indent=2) + "\n")
     if name in battle_takes.AWAKENED:
         build_awakened(name, sidecar)

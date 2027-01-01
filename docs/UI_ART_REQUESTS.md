@@ -10,11 +10,14 @@ frame, no drop shadow.
 ## 1. People in conversations: done for Chapter One
 
 Conversations and the Party page use detailed paintings; battles keep the
-sprites. All 25 figures are in, cut from the sheets in `docs/visual_refs/` by
-`tools/build_story_figures.py`. Kai, Joey, Lena, Tamsin and the Clerk come from
-the newest one, `story_standard_sheet.png`, which is the style to match. Unbonded
-Kai has since been replaced by the owner's own picture,
-`story_kai_unbonded.webp`.
+sprites. Everyone who speaks on a staged scene is in: 28 cut from single pictures
+by `tools/build_story_figures.py`, and eight (Almyra, Lena, Liora, the Clerk, the
+Challenger, the Squire, Wick and Hobb) delivered with the Status figures and small
+portraits and brought in by `tools/build_status_art.py`.
+
+**Still wanted:** small portraits for `visitor_lad`, `visitor_lass`, `merchant`,
+`lamplighter`, `laundress` and `traveller`. Until they arrive the game cuts a
+portrait from each one's map sheet.
 
 **For new speakers** (Civara's Registry Clerk, Provisioner, Stall Keeper,
 Waiting Courier and Visiting Duelist are next), attach

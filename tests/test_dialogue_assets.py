@@ -18,6 +18,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 DIALOGUE_DIR = REPO_ROOT / "game" / "data" / "dialogue"
 PORTRAITS_DIR = REPO_ROOT / "game" / "assets" / "portraits"
 PAINTINGS_DIR = REPO_ROOT / "game/assets/ui/art/characters"  # UiArt "characters"
+SMALL_DIR = REPO_ROOT / "game/assets/ui/art/portraits"       # UiArt "portraits"
+MAP_SHEETS = json.loads((REPO_ROOT / "game/assets/overworld/authored.json").read_text())["aliases"]
 EXPRESSIONS = {"neutral", "determined", "injured", "surprised", "intense"}
 
 DIALOGUE_FILES = sorted(DIALOGUE_DIR.glob("*.json"))
@@ -55,7 +57,8 @@ def _record_portrait(portrait: str) -> bool:
 @pytest.mark.parametrize("file_name,key,portrait", _portrait_references())
 def test_dialogue_portrait_asset_exists(file_name: str, key: str, portrait: str) -> None:
     painted = (PAINTINGS_DIR / f"{portrait}.png").is_file()   # StoryStage stands them up large
-    assert painted or _record_portrait(portrait) or (PORTRAITS_DIR / portrait / "neutral.png").is_file(), (
+    small = (SMALL_DIR / f"{portrait}.png").is_file() or portrait in MAP_SHEETS   # or cut from who they are on the map
+    assert painted or small or _record_portrait(portrait) or (PORTRAITS_DIR / portrait / "neutral.png").is_file(), (
         f"{file_name}:{key} references portrait '{portrait}', "
         f"but it has no painting, no character record and no portraits/ folder"
     )

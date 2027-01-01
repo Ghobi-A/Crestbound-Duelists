@@ -17,7 +17,9 @@ var _notice_label: Label
 var _notice_tween: Tween
 var _map: Control                    # the minimap, top right (Settings: Minimap)
 var _map_place: Dictionary = {}
-var _map_tile := Vector2i(-1, -1)
+var _map_at := Vector2(-1, -1)        # where Kai stands, in tiles
+var _map_facing := Vector2i.DOWN
+var _map_beat := 0
 var _map_target := Vector2i(-1, -1)
 var _pending_notices: Array[String] = []
 var _notice_showing := false
@@ -38,7 +40,10 @@ const NOTICE_PADDING := 6.0
 const NOTICE_FONT_SIZE := 6
 const NOTICE_LINE_GAP := 1
 const HUD_HEIGHT := 12.0
-const MAP_ROOM := Vector2(70, 50)     # the most room the minimap may take
+const MAP_SIZE := Vector2(74, 52)     # the minimap, frame and all
+const MAP_FRAME := 2.0
+const MAP_TILE := 3.0                 # canvas pixels to a tile: some 23 by 16 tiles in view
+const MAP_PULSE := 1.6                # seconds between the objective's rings
 const MAP_MARGIN := 6.0
 const OBJECTIVE_WIDTH := 200.0
 
@@ -71,6 +76,10 @@ func _ready() -> void:
 	_notice_label.add_theme_constant_override("line_spacing", NOTICE_LINE_GAP)
 	_map = Control.new()
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_map.size = MAP_SIZE
+	_map.position = Vector2(canvas.x - MAP_SIZE.x - MAP_MARGIN, MAP_MARGIN)
+	_map.clip_contents = true
+	_map.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_map.draw.connect(_draw_minimap)
 	add_child(_map)
 	_caption = Control.new()
@@ -112,16 +121,23 @@ func show_location(place_name: String) -> void:
 	_place_tween.tween_property(_place, "modulate:a", 0.0, 0.8)
 
 
-func show_map(place: Dictionary, tile: Vector2i) -> void:
-	## Called every frame; redraws only when Kai has moved a tile. A room you
-	## can see all of needs no map.
+func show_map(place: Dictionary, at: Vector2, facing: Vector2i) -> void:
+	## Called every frame with where Kai stands, in tiles. A room you can see
+	## all of needs no map.
 	var rows: Array = place.get("rows", [])
 	_map.visible = bool(ComfortSettings.value("minimap")) and not rows.is_empty() and str(rows[0]).length() > 22
-	if not _map.visible or (tile == _map_tile and str(place.get("id", "")) == str(_map_place.get("id", ""))):
+	if not _map.visible:
 		return
-	_map_place = place
-	_map_tile = tile
-	_aim_minimap()
+	if str(place.get("id", "")) != str(_map_place.get("id", "")):
+		_map_place = place
+		_aim_minimap()
+	# It moves as Kai does; standing still, only the objective's ring does.
+	var beat := int(Time.get_ticks_msec() / 60.0)
+	if at != _map_at or facing != _map_facing or (beat != _map_beat and _map_target.x >= 0):
+		_map_at = at
+		_map_facing = facing
+		_map_beat = beat
+		_map.queue_redraw()
 
 
 func _aim_minimap() -> void:
@@ -129,20 +145,18 @@ func _aim_minimap() -> void:
 		return
 	var goal := QuestMap.destination(QuestMap.followed_quest())
 	_map_target = QuestMap.local_waypoint(goal) if not goal.is_empty() else Vector2i(-1, -1)
-	var rows: Array = _map_place.rows
-	var tiles := Vector2(str(rows[0]).length(), rows.size())
-	_map.size = (tiles * minf(MAP_ROOM.x / tiles.x, MAP_ROOM.y / tiles.y)).round()
-	_map.position = Vector2(PresentationLayout.CANVAS.x - _map.size.x - MAP_MARGIN, MAP_MARGIN)
 	_map.queue_redraw()
 
 
 func _draw_minimap() -> void:
 	if _map_place.is_empty():
 		return
-	var plate := Rect2(Vector2(-2, -2), _map.size + Vector2(4, 4))
-	_map.draw_rect(plate, Color(0.04, 0.06, 0.09, 0.85))
-	QuestMap.draw_map(_map, Rect2(Vector2.ZERO, _map.size), _map_place, _map_tile, _map_target, 0.8)
-	_map.draw_rect(plate, Color(UiStyle.GOLD, 0.55), false, 0.8)
+	var plate := Rect2(Vector2.ZERO, MAP_SIZE)
+	var pulse := fmod(Time.get_ticks_msec() / 1000.0, MAP_PULSE) / MAP_PULSE
+	_map.draw_rect(plate, Color(0.04, 0.06, 0.09, 0.9))
+	QuestMap.draw_view(_map, plate.grow(-MAP_FRAME), _map_place, _map_at, MAP_TILE, _map_at, _map_facing, _map_target, pulse)
+	_map.draw_rect(plate.grow(-0.5), Color(UiStyle.GOLD, 0.75), false, 0.8)
+	_map.draw_rect(plate.grow(-MAP_FRAME), Color(0.04, 0.06, 0.09, 0.8), false, 0.7)
 
 
 func say(speaker: String, lines: Array) -> void:

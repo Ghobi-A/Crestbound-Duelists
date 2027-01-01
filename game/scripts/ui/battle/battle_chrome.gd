@@ -11,6 +11,7 @@ const TITLE_WIDTH := 84.0
 var title := ""
 var round_text := ""
 var objective := ""
+var hurry := false              # Confirm is held: the round runs fast
 var footer_left := ""
 var footer_right := ""
 var hints: HintBar
@@ -50,6 +51,10 @@ func _draw() -> void:
 	UiStyle.draw_text(self, TITLE, heading, size, UiStyle.TEXT, TITLE_WIDTH, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.DISPLAY, tracking)
 	UiStyle.draw_fade(self, TITLE + Vector2(0, 2.8), TITLE_WIDTH, Color(UiStyle.GOLD, 0.7))
 	UiStyle.draw_text(self, TITLE + Vector2(0, 10.0), round_text.capitalize(), 6, UiStyle.TEXT_DIM, TITLE_WIDTH, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+	if hurry:
+		var after := TITLE + Vector2(UiStyle.text_width(round_text.capitalize(), 6, UiStyle.INTERFACE) + 7.0, 8.0)
+		for i in 2:
+			UiStyle.draw_pointer(self, after + Vector2(4.0 * i, 0), UiStyle.GOLD_BRIGHT, 2.4)
 	if objective != "":
 		UiStyle.draw_glyph(self, "objective", Vector2(11, 31.0), 1.9, UiStyle.GOLD)
 		UiStyle.draw_text(self, Vector2(20, 33.0), objective, 6, UiStyle.TEXT, 120, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)

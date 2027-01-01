@@ -1384,6 +1384,9 @@
     "player_party": [
       "kai"
     ],
+    "player_passives": [
+      "ridge_answers"
+    ],
     "player_slots": 1,
     "pre_battle_positioning": false,
     "retry": true,
@@ -2786,7 +2789,8 @@
       "kai"
     ],
     "player_passives": [
-      "defy_rejection"
+      "defy_rejection",
+      "pattern_undone"
     ],
     "player_slots": 1,
     "pre_battle_positioning": false,

@@ -3,7 +3,6 @@ extends Node2D
 ## Scene staging owns backgrounds and combatant geometry, never battle resolution.
 
 const REJECTED_DISTORTION := preload("res://scripts/presentation/rejected_distortion.gdshader")
-var _court_floor := false
 var atmosphere: BattleAtmosphere
 var depth: BattleDepth
 var arena: Hd2dArena        # the HD-2D view's stage, when that is on
@@ -12,7 +11,6 @@ var arena: Hd2dArena        # the HD-2D view's stage, when that is on
 func build_background(location: String, own: Dictionary = {}) -> void:
 	## `own` is an encounter's `battle_backdrop`: a corner of the place with
 	## its own picture and its own light.
-	_court_floor = location == "court_chamber"
 	var light := str(own.get("light", "day"))
 	var mood := light if light != "day" else BattleAtmosphere.mood_for(location)
 	atmosphere = BattleAtmosphere.new()
@@ -106,24 +104,17 @@ func distort_background() -> void:
 	add_child(grade)
 
 
-func combatant_home(unit: BattleUnit, count: int, opponent_count: int) -> Vector2:
-	var home := PresentationLayout.stage_position(unit.team, unit.slot_index, count, unit.position, opponent_count)
-	if unit.sprite_key() == "the_rejected":
-		return Vector2(185.0, 117.0)
-	if _court_floor and unit.position != "front":
-		home.y = PresentationLayout.FRONT_Y - 3.0
-	if _court_floor and unit.team == "enemy" and unit.sprite_key() != "sealed_choir":
-		# The Court painting's dais sits at the arena centre; foes stand on the
-		# floor in front of its steps rather than perched on them. The Choir
-		# is the dais's own guardian and keeps its place on it.
-		home.y += 7.0
-	return home
+static func spot(unit: BattleUnit, count: int) -> Vector2:
+	## Where a fighter's feet stand, with `count` on its side.
+	var sheet := str(CharacterPresentation.record_for(unit.sprite_key()).get("battle_sheet", ""))
+	var step_in := float(VisualAsset.sidecar_for(sheet).get("step_in", 0.0)) if sheet != "" else 0.0
+	return PresentationLayout.stage_position(unit.team, unit.slot_index, count, unit.position, step_in)
 
 
-func add_combatant(unit: BattleUnit, count: int, opponent_count: int = 3) -> DuelistSprite:
+func add_combatant(unit: BattleUnit, count: int) -> DuelistSprite:
 	var sprite := DuelistSprite.new()
 	add_child(sprite)
-	var home := combatant_home(unit, count, opponent_count)
+	var home := spot(unit, count)
 	sprite.configure(unit, home)
 	sprite.z_index = int(home.y)
 	if atmosphere != null:

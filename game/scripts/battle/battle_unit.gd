@@ -80,7 +80,9 @@ var brace_pierce_left := 0
 var passive_effects: Array = []   # [{passive, effect}]
 var survive_left := 0
 var survived_pending := false
+var surge_return: Dictionary = {}   # a borrowed Crest: {crest_id, crest, moves} to go back to, and who he `looks` like meanwhile
 var shown_hp := -1       # presentation: HP as the player has seen it land, -1 = as it is
+var surge_unseen := false # presentation: its Crest has answered, but the player has not seen it yet
 var hp_hidden := false   # presentation: the HUD shows ??? (encounter `hide_hp`)
 
 
@@ -326,8 +328,9 @@ func has_debuff() -> bool:
 
 func command_moves() -> Array:
 	## The commands offered this turn: while Awakened, the class's Awakened
-	## kit (a transformed moveset); otherwise the equipped moves. Mirrors Python.
-	if awakening_active() and not awakened_moves.is_empty():
+	## kit (a transformed moveset); otherwise the equipped moves. Under a
+	## borrowed Crest those are the borrowed form's. Mirrors Python.
+	if awakening_active() and not awakened_moves.is_empty() and surge_return.is_empty():
 		return awakened_moves
 	if riposte_rounds > 0 and not riposte_moves.is_empty():
 		# The guard held: a build may answer with another move (Kai's Strike
@@ -625,6 +628,14 @@ func awaken() -> void:
 	bloom_index = 0
 	if str(awakening_effect().get("type", "")) == "resonance_surge":
 		surge_expose_ready = true
+
+
+func surge(rounds: int) -> void:
+	## The Crest awakens by itself: the gauge is neither needed nor spent.
+	var held := resonance
+	awaken()
+	resonance = held
+	awakening_rounds_left = rounds
 
 
 func awakening_effect_active(effect_type: String) -> bool:

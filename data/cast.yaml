@@ -14,6 +14,8 @@
 #   riposte_moves  {move: move} offered instead while a Riposte is ready
 #   ai_profile   enemy decision profile (combat_config.yaml ai_profiles)
 #   phases       boss phases: trigger, moves, rotation, affinity, banner, passives
+#   stage_passives  {story stage: [passive id]}: passives the build has from that
+#                stage of the story on (game_state.gd STORY_STAGES)
 #   tags         e.g. protected (losing them loses), target (defeat_target)
 #
 # Kai's provisional kits follow docs/rework/CHAPTER_ONE_PROVISIONAL_CANON.md:
@@ -28,6 +30,7 @@ cast:
     stats: {hp: 94, atk: 62, def: 54, mag: 40, res: 46, spd: 54}
     move_ids: [kai_strike, shoulder_check, wild_swing]
     riposte_moves: {kai_strike: counterblow}
+    stage_passives: {incident: [it_answers]}   # from the Hollow Court on
     position: front
     sprite_key: kai_unbonded
 
@@ -37,6 +40,7 @@ cast:
     crest_id: unsettled_crest
     stats: {hp: 96, atk: 60, def: 50, mag: 56, res: 48, spd: 54}
     move_ids: [kai_strike, crest_flare, overflow, shoulder_check]
+    passives: [unsteady_crest]
     position: front
     sprite_key: kai_unbonded
 

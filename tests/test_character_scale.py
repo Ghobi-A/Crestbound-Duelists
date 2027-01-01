@@ -13,7 +13,7 @@ spec.loader.exec_module(audit)
 
 
 # The only people drawn shorter than Kai.
-CHILDREN = {"child", "card_child"}
+CHILDREN = {"child", "card_child", "small_boy", "kitchen_boy"}
 
 
 @pytest.fixture(scope="module")
