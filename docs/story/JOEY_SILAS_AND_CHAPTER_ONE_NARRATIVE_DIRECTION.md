@@ -149,3 +149,16 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - A local such as Gell may casually recall that a stranger with expensive boots paid a couple of people to investigate the ridge hollow. Nobody knows his name, what he wanted, or where he went; leave all three unresolved.
 - Suggested flavour dialogue (not yet implemented): Gell: “There was a fellow came through a while back. Nice boots, expensive coat. Paid a couple of lads to go poking around the ridge.” Kai: “What was he looking for?” Gell: “Didn't say. And they weren't asking, not for what he paid.”
 - No additional character design, quest, mechanics, or game-content changes needed.
+
+## Chapter One → Chapter Two transition: clarify why Kai goes to Civara (approved 2027-01-01)
+- Existing story remains: Kai chooses Duelist classification in Civara as his best route away from indefinite custody, not because he initially wants to be a Duelist. Classification comes first, then Trial registration and certification; a licence does not mean unrestricted independence.
+- Add a short **pre-departure** conversation with Almyra after Kai accepts classification. Proposed dialogue:
+  - Kai: “So what happens when we get there?”
+  - Almyra: “First, they classify your Crest. Then you enter the Duelist Trial. Pass that, and you can apply for a licence.”
+  - Kai: “And then I can go home?”
+  - Almyra: “You can leave custody. Going home is your decision.”
+  - Kai: “That's not quite the same thing.”
+  - Almyra: “No. It isn't.”
+- Reinforce on arrival: Almyra: “Tomorrow's the Trial registration. Tonight, we get your classification settled. One thing at a time.”
+- Quest-log objective: **Obtain Duelist Certification**; steps: Travel to Civara → Complete Crest Classification → Register for the Trial → Earn a Duelist Licence.
+- **Narrative direction approved; implementation pending.** Integrate with the existing Civara classification, assessment, and Trial sequence without duplicate scenes or suggesting that D-rank certification grants unconditional independence.
