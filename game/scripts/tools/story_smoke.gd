@@ -754,7 +754,7 @@ func check_crest_cards(before_choice: Dictionary, classes: Array) -> void:
 	check(card.class_id == classes[0], "past the last is the first again")
 	dialogue.choose(3)
 	while dialogue.active and not dialogue.is_choosing():
-		check(card.visible and card.class_id == classes[3], "the card stays while she asks again")
+		check(card.visible and card.class_id == classes[3] and card._rows.is_empty(), "the card stays, with only his pick, while she asks again")
 		dialogue.complete_reveal()
 		dialogue.confirm()
 	dialogue.choose(1)

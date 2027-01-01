@@ -453,7 +453,7 @@ func choose(index: int) -> void:
 		return
 	var choice: Dictionary = _choices[clampi(index, 0, _choices.size() - 1)]
 	if _crests.visible:
-		_crests.point_at(index)
+		_crests.answered(index)
 	_choices = []
 	_choice_box.visible = false
 	_crest_hint.visible = false

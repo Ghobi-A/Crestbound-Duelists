@@ -26,6 +26,7 @@ const CONFIRM := "class_confirm_"
 
 var class_id := ""            # whose card is up
 var _rows: Array = []         # the answers: {label, class, words}
+var _six: Array = []          # the Crests, kept for "let me choose again"
 var _words := ""              # how the six were put to him: "Pressure. Advance, ..."
 var _cursor := 0
 var _asking := false          # the six are gone; "are you sure?"
@@ -106,6 +107,7 @@ func ask(choices: Array) -> int:
 		return {"label": label.get_slice(":", 0), "class": class_of(c), "words": label.get_slice(":", 1).strip_edges() if ":" in label else ""})
 	var classes := _rows.filter(func(r): return r["class"] != "")
 	_asking = classes.size() == 1
+	if not _asking: _six = _rows
 	var start := 0
 	for i in _rows.size():
 		# Back from "let me choose again": on the one he was looking at.
@@ -130,11 +132,23 @@ func point_at(index: int) -> void:
 	_card.queue_redraw()
 
 
+func answered(index: int) -> void:
+	## Between an answer and the next question: only the Crest he picked, or
+	## the six again when he thinks better of it. Nothing to move between yet.
+	point_at(index)
+	_asking = str(_rows[_cursor]["class"]) != ""
+	_rows = [] if _asking else _six
+	for i in _rows.size():
+		if _rows[i]["class"] == class_id: _cursor = i
+	queue_redraw()
+
+
 func close() -> void:
 	visible = false
 	class_id = ""
 	_words = ""
 	_rows = []
+	_six = []
 
 
 # ── Drawing ──────────────────────────────────────────────────────────
