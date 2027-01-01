@@ -128,3 +128,12 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - **Hobb and Wick:** Petty, low-level goons and opportunists. Hobb talks and makes excuses; Wick is the follower/muscle. Preserve their Duchess-goat incident and their small rescue involvement; no major villain arc.
 - **Hooded Stranger — provisional proposal, awaiting further development:** Preserve established Chapter One canon: ordinary Greymere resident who knows an old tale about the Rejected and the grave, but does not know its full identity or what Kai did. Possible elaboration: inherited fragments of a forbidden local account; deliberate silence before the Hollow Court disturbance. Do not lock this speculative backstory until approved. Preserve existing dialogue and the final 'hill feels quiet' line.
 - No changes to game dialogue, scripts or scenes in this documentation update.
+
+## Hooded Stranger — revised owner direction (2027-01-01)
+- **Supersedes** the earlier provisional assumption that he is an entirely ordinary human or an elderly resident. He is a young adult in appearance (roughly late twenties), partially altered by direct exposure to the Rejected or its anomalous resonance.
+- He has personally seen/witnessed the Rejected and survived. The encounter explains his near-silence: traumatic memory, difficulty putting the event into words, and fear of drawing its attention, not a theatrical attempt at mystery.
+- Mostly human, but subtly uncanny: concealed face, unusually pale eyes, careful/slightly unnatural movement. No need for a flashy monster reveal, secret antagonist role or Duelist rank.
+- He knows what he saw, not the Rejected's true identity, origins or why it recognises Kai. Maintain ambiguity around the exact nature of his alteration.
+- Keep his existing grave warning and quiet-hill payoff. A later optional sighting away from Greymere may hint at wider implications; not mandatory canon yet.
+- **Proposed visual beat, not yet approved for implementation:** during the Rejected encounter it briefly looks toward Greymere before turning to Kai.
+- This is character direction only. Existing Chapter One dialogue, visuals and mechanics remain unchanged pending a separate implementation pass.
