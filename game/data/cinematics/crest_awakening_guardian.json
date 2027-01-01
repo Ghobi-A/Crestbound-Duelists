@@ -352,14 +352,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/kai_guardian",
      "at": [
-      208,
+      197,
       218
      ],
      "to": [
-      234,
+      223,
       218
      ],
-     "scale": 0.981,
+     "scale": 0.509,
      "start": 0.1,
      "end": 7.6,
      "fade": 0.5

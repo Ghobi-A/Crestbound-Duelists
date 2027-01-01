@@ -300,14 +300,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/kai_sorcerer",
      "at": [
-      236,
+      210,
       218
      ],
      "to": [
-      262,
+      236,
       218
      ],
-     "scale": 1.02,
+     "scale": 0.509,
      "start": 0.1,
      "end": 7.6,
      "fade": 0.5

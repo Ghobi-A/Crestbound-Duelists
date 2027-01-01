@@ -173,14 +173,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/rin",
      "at": [
-      280.9,
+      280.4,
       287.0
      ],
      "to": [
-      210.9,
+      210.4,
       287.0
      ],
-     "scale": 0.625,
+     "scale": 0.357,
      "start": 0.1,
      "end": 3.6,
      "fade": 0.35,
@@ -190,14 +190,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/garrick",
      "at": [
-      405.9,
+      405.7,
       287.0
      ],
      "to": [
-      335.9,
+      335.7,
       287.0
      ],
-     "scale": 0.625,
+     "scale": 0.357,
      "start": 0.32,
      "end": 3.6,
      "fade": 0.35,
@@ -207,14 +207,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/lucien",
      "at": [
-      528.1,
+      527.0,
       287.0
      ],
      "to": [
-      458.1,
+      457.0,
       287.0
      ],
-     "scale": 0.628,
+     "scale": 0.357,
      "start": 0.54,
      "end": 3.6,
      "fade": 0.35,
@@ -224,14 +224,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/severin",
      "at": [
-      643.4,
+      639.6,
       287.0
      ],
      "to": [
-      573.4,
+      569.6,
       287.0
      ],
-     "scale": 0.625,
+     "scale": 0.357,
      "start": 0.76,
      "end": 3.6,
      "fade": 0.35,
