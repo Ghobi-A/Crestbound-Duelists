@@ -58,3 +58,21 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Duelists should **actually know how to fight**. Possessing a Crest or gaining classification alone must not be equated with practical fighting competence; the relationship between registration, training, assessment and the Trial needs consistent worldbuilding.
 - Joey sincerely believes he can enter and succeed, overestimating his own fighting ability and misunderstanding the process. His later growth requires earned **real combat proficiency**, potentially through cunning, forbidden arts and underhanded tactics rather than raw physical power.
 - Keep the goat opening intact, using brief Duelist-trial preparation dialogue to establish this misconception early. Do not invent specific formal strength thresholds or test rules until designed.
+
+## Warden Almyra — arc and chapter placement (approved 2027-01-01)
+
+**Core:** Almyra is a capable, principled senior Warden and initially a genuine ally to Kai and Liora Sen, but her institutional loyalty gradually conflicts with protecting Kai. She is neither a secret villain nor a permanent party ally. Her conflict with Kai is primarily ideological; **do not require a boss fight against her**.
+
+**Silas connection (creative direction):** As a younger officer she secured the Crest-severance research facility when Silas's experiment failed. She obeyed orders to seal it; people died. Silas believes she should have intervened, while Almyra fears opening it might have caused worse. Their shared guilt and unresolved history underpin their Greymere reunion. This is proposed backstory, not a line already stated in Chapter One.
+
+**Chapter plan:**
+- **Chapter 1 — Greymere:** Warden arrives to inspect ridge; protects Kai and Joey in Hollow Court; offers Kai a legal classification path rather than permanent custody. Preserve existing script.
+- **Chapter 2 — Civara:** Competent mentor, temporary party member and trusted institutional ally; Liora is a close scientific ally. Establish relationships and her professional mastery.
+- **Chapter 3 — Fractures:** Kai and Liora find discrepancies in official Crest research and Silas's severance records. Almyra becomes guarded and admits less than she knows, but remains an ally.
+- **Chapter 4 — The Order:** Avelan orders Kai into indefinite examination/custody. Almyra refuses to arrest him personally but will not help him escape. She warns him of surveillance, withdraws from the active party and becomes neutral/institutional opposition. Stage a tense confrontation without forcing combat.
+- **Chapter 5 onward — Independent investigation:** Almyra remains unavailable as a companion, working inside the Warden system to investigate and quietly impede abusive orders. Her involvement is initially ambiguous; don't erase her from the story.
+- **Late game — Accountability and return:** Her superiors discover her investigation and strip her of command or detain her. She exposes the Crest programme's cover-up, including her own complicity, at substantial personal cost. Possible powerful optional late-game defensive companion; return is earned, not a reset to her old authority.
+
+**Thematic distinction:** Silas left the institution because of guilt; Almyra stayed because of hers. Her redemption requires truth and accountability, not a convenient sacrifice. Liora chooses to accompany Kai when Almyra cannot, making their contrasting loyalties consequential. Timing of individual scenes remains flexible, but **Chapter 4 departure is the preferred structural anchor**.
+
+**Dialogue:** Grounded, restrained, occasionally dryly funny; let her competence and concern emerge through actions, procedure and small details rather than exposition.
