@@ -115,3 +115,9 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Reliable subordinate and colleague of Almyra, without secret personal history or a major independent arc.
 - After the Greymere incident, Hale returns to normal Avelan duties. At most a brief later report, reference or cameo; he is not intended to feature substantially in the story.
 - His function is to make Almyra's investigation feel like a real institutional operation. Preserve existing Chapter One implementation and dialogue.
+
+## Goodwife Senna — elderly Greymere caretaker and optional rest (approved direction, 2027-01-01)
+- Senna is a sweet, elderly Greymere resident who probably should have retired years ago, but keeps looking after neighbours. Gentle, slightly forgetful, occasionally cheeky; treats Kai like a grandson.
+- Gameplay design: let Kai rest at her house to restore HP before his first proper fight. Optional first-fight-only **Well Rested** buff: +10% maximum HP for the next battle. The encounter must remain winnable without it. Allow free resting again while in Greymere, subject to implementation feasibility.
+- Her dialogue should be brief, homely and affectionate, with a little banter about eating and sitting down. No secret power, tragic twist or major story arc.
+- This is an approved design direction, **not yet implemented**. Preserve existing Chapter One dialogue/gameplay until a separate implementation pass.
