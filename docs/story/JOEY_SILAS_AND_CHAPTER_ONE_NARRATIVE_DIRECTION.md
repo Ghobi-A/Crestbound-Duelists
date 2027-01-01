@@ -92,3 +92,11 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Danfor remains a minor supporting character. On return visits to Greymere, he can offer optional sparring, tutorial refreshers and observations on Kai's progress. No secret legendary identity or major arc.
 - Illustrative dialogue (not required in Chapter One): 'A Crest won't stop a sword if you've already decided to stand in front of it.'
 - Preserve the existing Chapter One tutorial dialogue and implementation unless separately approved for revision.
+
+## Lena — Greymere herbalist and Kai's surrogate mother (approved direction, 2027-01-01)
+- Chapter One already establishes Lena as an herbalist/healer (willowbark, nettle, feverbalm, marshwort, Clearwater) who treats Kai's scrapes, checks whether he has eaten, and stands up to the Avelan cordon.
+- Lena is Kai's **mother figure**, having helped raise him during his biological mother's absence. She does not try to replace his mother; she provides the ordinary, dependable care Kai grew up with.
+- Warm but unsentimental, observant, stubborn, practical and quietly formidable. Affection is expressed through food, medicine, instructions and noticing when Kai is not fine.
+- Kai is at ease with her, even when he pretends to resent the fussing. She remains in Greymere, providing healing supplies, letters and a meaningful connection to home. No secret powers or mandatory tragic twist.
+- Possible future departure exchange (illustrative, not implemented): Lena packs three days' supplies for a week's journey and insists Kai learn to look after himself, then gives him more anyway.
+- Preserve existing Chapter One dialogue and gameplay unless specifically requested otherwise.
