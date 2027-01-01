@@ -17,7 +17,7 @@ const DESTINATIONS := {
 		"assessment": ["civara_hall", 6, 6], "register": ["accord_hall", 15, 7], "licence": ["trial_yard", 19, 14],
 	},
 	"main_registration": {
-		"forecourt": ["civara_forecourt", 18, 11], "hall": ["accord_hall", 12, 12], "register": ["accord_hall", 15, 7], "licence": ["trial_yard", 19, 14],
+		"forecourt": ["civara_forecourt", 18, 11], "hall": ["accord_hall", 12, 12], "register": ["accord_hall", 15, 7],
 		"provost": ["accord_hall", 18, 9], "medical": ["accord_hall", 8, 12],
 	},
 	"main_practicals": {
