@@ -121,3 +121,44 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Gameplay design: let Kai rest at her house to restore HP before his first proper fight. Optional first-fight-only **Well Rested** buff: +10% maximum HP for the next battle. The encounter must remain winnable without it. Allow free resting again while in Greymere, subject to implementation feasibility.
 - Her dialogue should be brief, homely and affectionate, with a little banter about eating and sitting down. No secret power, tragic twist or major story arc.
 - This is an approved design direction, **not yet implemented**. Preserve existing Chapter One dialogue/gameplay until a separate implementation pass.
+
+## Remaining Greymere minor cast — approved direction (2027-01-01)
+- **Old Ferris:** Retain his existing role as Greymere's longtime lamplighter, but extend his function into recurring leads for unusual optional interactions, hidden encounters and side quests (similar in spirit to open-world stranger events). He notices things others miss; his background remains largely unknown. Do not imply he is omniscient or automatically supernatural.
+- **Watchman Orrin:** Dependable spear-carrying town guard working with Danfor. Minor background character, helps keep Greymere safe; no independent major arc.
+- **Hobb and Wick:** Petty, low-level goons and opportunists. Hobb talks and makes excuses; Wick is the follower/muscle. Preserve their Duchess-goat incident and their small rescue involvement; no major villain arc.
+- **Hooded Stranger — provisional proposal, awaiting further development:** Preserve established Chapter One canon: ordinary Greymere resident who knows an old tale about the Rejected and the grave, but does not know its full identity or what Kai did. Possible elaboration: inherited fragments of a forbidden local account; deliberate silence before the Hollow Court disturbance. Do not lock this speculative backstory until approved. Preserve existing dialogue and the final 'hill feels quiet' line.
+- No changes to game dialogue, scripts or scenes in this documentation update.
+
+## Hooded Stranger — revised owner direction (2027-01-01)
+- **Supersedes** the earlier provisional assumption that he is an entirely ordinary human or an elderly resident. He is a young adult in appearance (roughly late twenties), partially altered by direct exposure to the Rejected or its anomalous resonance.
+- He has personally seen/witnessed the Rejected and survived. The encounter explains his near-silence: traumatic memory, difficulty putting the event into words, and fear of drawing its attention, not a theatrical attempt at mystery.
+- Mostly human, but subtly uncanny: concealed face, unusually pale eyes, careful/slightly unnatural movement. No need for a flashy monster reveal, secret antagonist role or Duelist rank.
+- He knows what he saw, not the Rejected's true identity, origins or why it recognises Kai. Maintain ambiguity around the exact nature of his alteration.
+- Keep his existing grave warning and quiet-hill payoff. A later optional sighting away from Greymere may hint at wider implications; not mandatory canon yet.
+- **Proposed visual beat, not yet approved for implementation:** during the Rejected encounter it briefly looks toward Greymere before turning to Kai.
+- This is character direction only. Existing Chapter One dialogue, visuals and mechanics remain unchanged pending a separate implementation pass.
+
+## Tamsin — optional Greymere romance (owner direction, 2027-01-01)
+- Tamsin is the young woman by Greymere's spring who runs the three-ripple minigame. A potential, **optional** love interest for Kai.
+- Personality inspiration: Whitney from Pokémon — very feminine/girly, bubbly, competitive, playful, sometimes dramatic and pouty when she loses, but sincere and warm. Write original dialogue rather than copying Whitney's lines.
+- Childhood acquaintance who teases Kai comfortably; genuine interest appears gradually. No forced romance, immediate confession or mandatory relationship.
+- Implemented an initial post-minigame conversation in `game/data/dialogue/side_quests.json` after `fountain_round_3`, with a warm or noncommittal response and repeat greetings. Future visits can develop a longer optional relationship, but no romance system is implemented yet.
+
+## Man in good boots — incidental Greymere rumour (owner direction, 2027-01-01)
+- Treat the unidentified well-dressed man mentioned in older Chapter One notes as a **passing comment**, not a named character, recurring antagonist, or promised plot thread.
+- A local such as Gell may casually recall that a stranger with expensive boots paid a couple of people to investigate the ridge hollow. Nobody knows his name, what he wanted, or where he went; leave all three unresolved.
+- Suggested flavour dialogue (not yet implemented): Gell: “There was a fellow came through a while back. Nice boots, expensive coat. Paid a couple of lads to go poking around the ridge.” Kai: “What was he looking for?” Gell: “Didn't say. And they weren't asking, not for what he paid.”
+- No additional character design, quest, mechanics, or game-content changes needed.
+
+## Chapter One → Chapter Two transition: clarify why Kai goes to Civara (approved 2027-01-01)
+- Existing story remains: Kai chooses Duelist classification in Civara as his best route away from indefinite custody, not because he initially wants to be a Duelist. Classification comes first, then Trial registration and certification; a licence does not mean unrestricted independence.
+- Add a short **pre-departure** conversation with Almyra after Kai accepts classification. Proposed dialogue:
+  - Kai: “So what happens when we get there?”
+  - Almyra: “First, they classify your Crest. Then you enter the Duelist Trial. Pass that, and you can apply for a licence.”
+  - Kai: “And then I can go home?”
+  - Almyra: “You can leave custody. Going home is your decision.”
+  - Kai: “That's not quite the same thing.”
+  - Almyra: “No. It isn't.”
+- Reinforce on arrival: Almyra: “Tomorrow's the Trial registration. Tonight, we get your classification settled. One thing at a time.”
+- Quest-log objective: **Obtain Duelist Certification**; steps: Travel to Civara → Complete Crest Classification → Register for the Trial → Earn a Duelist Licence.
+- **Narrative direction approved; implementation pending.** Integrate with the existing Civara classification, assessment, and Trial sequence without duplicate scenes or suggesting that D-rank certification grants unconditional independence.
