@@ -54,3 +54,13 @@ Kai rescues Joey in the Hollow Court, is involuntarily bonded, stabilises one of
 - Detailed Chapter Two switching rules and the identities of later Crests.
 
 **This file is a reference for future writing and design. It does not modify the playable game.**
+
+## Elder Silas — creative-freedom story direction (2027-01-01)
+User delegated creative freedom ('cf') for Silas's Crest loss and later-story significance. **New working canon, subject to future revision:**
+- Silas was a respected Crest researcher and capable Duelist, especially interested in whether a Crest and bearer could develop conflicting impulses. He investigated apparent traces of previous bearers' memories or instincts within Crests; the precise metaphysics remain an in-world hypothesis, not established universal truth.
+- During an experimental Crest extraction, a subject survived but exhibited alien memories/behaviour, followed by a deadly resonance disaster. Silas was implicated and carries guilt; the full cause remains a later reveal.
+- Silas **voluntarily rejected his own Crest**, undergoing experimental severance after the incident. He survived but lost the ability to channel Crest resonance in combat; he retains sensitivity to disturbances. Exact Crest identity and who conducted severance remain open.
+- Silas sees **Kai as capable, disciplined and observant**, but **greater long-term potential in Joey**, whose unconventional curiosity and lateral thinking impress him despite Joey's foolishness and recklessness. Silas worries Joey could repeat his own mistakes.
+- Silas knows more about the Hollow Court and prior containment/research than he admits; his earlier work becomes important to understanding Kai's multi-pattern bond and how to prevent dangerous destabilisation.
+- Joey may adapt Silas's failed resonance-control techniques into cunning, interference-based dark arts, creating a moral and mentorship conflict.
+- Silas should remain **important and active especially in later chapters**, with accountability and truth-telling rather than an obligatory mentor death. Specific plot mechanics and revelations remain subject to future script/worldbuilding validation.
