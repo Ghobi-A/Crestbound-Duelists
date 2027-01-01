@@ -344,6 +344,11 @@ func _parse_args() -> void:
 			target = arg.trim_prefix("--target=")
 		elif arg.begins_with("--out="):
 			out_dir = arg.trim_prefix("--out=")
+		# The HD-2D picture instead of the painted one: --view=hd2d
+		elif arg.begins_with("--view="):
+			GraphicsSettings._view = arg.trim_prefix("--view=")
+		elif arg.begins_with("--preset="):
+			GraphicsSettings._preset = arg.trim_prefix("--preset=")
 		# Any place in the story: --target=<name> --shot='{"location": ..., "tile": ..., "stage": ...}'
 		elif arg.begins_with("--shot="):
 			written_shot = JSON.parse_string(arg.trim_prefix("--shot="))

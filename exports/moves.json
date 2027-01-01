@@ -82,6 +82,43 @@
     "terrain_effects": [],
     "vfx_key": "fortify_glow"
   },
+  "anchor_knell": {
+    "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "burst",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "anchor_knell",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Knell",
+    "power": 30,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "riven_pulse",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "riven"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "overload_burst"
+  },
   "anchor_pulse": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -411,7 +448,7 @@
     "class_id": "guardian",
     "cooldown_turns": 1,
     "element": "light",
-    "heal_party": 0.12,
+    "heal_party": 0.1,
     "id": "bulwark_hymn",
     "is_buff_move": true,
     "move_type": "magical",
@@ -478,6 +515,43 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "fortify_glow"
+  },
+  "challenger_sky_cut": {
+    "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "call": "This is the one I'm known for!",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "challenger_sky_cut",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Sky Cut",
+    "power": 32,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "lesson"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "slash_arc"
   },
   "choir_collapse": {
     "accuracy": 0.85,
@@ -1139,6 +1213,35 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "focus_aura"
+  },
+  "follow_through": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "class_id": "kai",
+    "cooldown_turns": 1,
+    "id": "follow_through",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Follow Through",
+    "per_debuff_bonus": 0.35,
+    "power": 17,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "combo"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "slash_arc"
   },
   "fortify": {
     "accuracy": 1.0,
@@ -1811,6 +1914,43 @@
     "terrain_effects": [],
     "vfx_key": "shield_impact"
   },
+  "husk_topple": {
+    "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "bash",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "husk_topple",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Topple",
+    "power": 34,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "riven_slam",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "riven"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "avalanche_rocks"
+  },
   "hybrid_strike": {
     "accuracy": 1.0,
     "ai_tags": [
@@ -1876,6 +2016,69 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "armor_shatter"
+  },
+  "joey_point": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "debuff"
+    ],
+    "animation_key": "buff",
+    "area_shape": "single",
+    "class_id": "kai",
+    "cooldown_turns": 1,
+    "id": "joey_point",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Point",
+    "power": 0,
+    "property": "impact",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 1,
+        "status": "exposed",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "debuff",
+      "setup"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "quick_flash"
+  },
+  "joey_stone": {
+    "accuracy": 0.9,
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "bolt",
+    "area_shape": "single",
+    "class_id": "kai",
+    "cooldown_turns": 0,
+    "id": "joey_stone",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Thrown Stone",
+    "power": 11,
+    "property": "impact",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "basic",
+    "status_effects": [],
+    "tags": [
+      "reliable"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "dust_trail"
   },
   "kai_strike": {
     "accuracy": 1.0,
@@ -2902,6 +3105,43 @@
     "terrain_effects": [],
     "vfx_key": "quick_flash"
   },
+  "rowan_big_swing": {
+    "accuracy": 0.95,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "heavy_slash",
+    "area_shape": "single",
+    "call": "Right. Watch this one!",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "rowan_big_swing",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Big Swing",
+    "power": 28,
+    "property": "edge",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "lesson"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "slash_arc"
+  },
   "seawall_crash": {
     "accuracy": 0.95,
     "ai_tags": [
@@ -2933,6 +3173,36 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "avalanche_rocks"
+  },
+  "second_wind": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "buff"
+    ],
+    "animation_key": "buff",
+    "area_shape": "single",
+    "class_id": "kai",
+    "cooldown_turns": 1,
+    "heal_party": 0.1,
+    "id": "second_wind",
+    "is_buff_move": true,
+    "move_type": "physical",
+    "name": "Second Wind",
+    "power": 0,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [],
+    "tags": [
+      "buff",
+      "recovery"
+    ],
+    "target_rule": "self",
+    "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "fortify_glow"
   },
   "shadow_lash": {
     "accuracy": 1.0,
@@ -3166,6 +3436,43 @@
     "target_stat_mods": [],
     "terrain_effects": [],
     "vfx_key": "quick_flash"
+  },
+  "squire_shield_drop": {
+    "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "charge",
+    "area_shape": "single",
+    "call": "Shield coming down. Mind your toes!",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "squire_shield_drop",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Shield Drop",
+    "power": 32,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "lesson"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "shield_impact"
   },
   "starfall": {
     "accuracy": 0.8,
@@ -3542,6 +3849,43 @@
     "terrain_effects": [],
     "vfx_key": "shield_impact"
   },
+  "tough_haymaker": {
+    "accuracy": 0.95,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "charge",
+    "area_shape": "single",
+    "call": "Hold still a second!",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "tough_haymaker",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Haymaker",
+    "power": 30,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "brawler"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
+    "terrain_effects": [],
+    "vfx_key": "dust_trail"
+  },
   "tremor_bash": {
     "accuracy": 0.9,
     "ai_tags": [
@@ -3578,6 +3922,42 @@
     ],
     "terrain_effects": [],
     "vfx_key": "shield_impact"
+  },
+  "trip": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "damage",
+      "debuff"
+    ],
+    "animation_key": "bash",
+    "area_shape": "single",
+    "class_id": "kai",
+    "cooldown_turns": 1,
+    "id": "trip",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Trip",
+    "power": 9,
+    "property": "impact",
+    "range": 1,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "staggers": true,
+    "status_effects": [],
+    "tags": [
+      "debuff",
+      "stagger"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [
+      {
+        "amount": -6,
+        "stat": "spd"
+      }
+    ],
+    "terrain_effects": [],
+    "vfx_key": "dust_trail"
   },
   "turning_point": {
     "accuracy": 0.85,
@@ -3889,6 +4269,45 @@
     "terrain_effects": [],
     "vfx_key": "wild_shimmer"
   },
+  "wick_rope": {
+    "accuracy": 1.0,
+    "ai_tags": [
+      "debuff"
+    ],
+    "animation_key": "bolt",
+    "area_shape": "single",
+    "class_id": "kai",
+    "cooldown_turns": 1,
+    "id": "wick_rope",
+    "is_buff_move": false,
+    "move_type": "physical",
+    "name": "Goat Rope",
+    "power": 9,
+    "property": "impact",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "slot": "signature",
+    "status_effects": [
+      {
+        "duration": 1,
+        "status": "exposed",
+        "target": "enemy"
+      }
+    ],
+    "tags": [
+      "debuff"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [
+      {
+        "amount": -10,
+        "stat": "spd"
+      }
+    ],
+    "terrain_effects": [],
+    "vfx_key": "dust_trail"
+  },
   "wild_card": {
     "accuracy": 0.75,
     "ai_tags": [
@@ -4016,6 +4435,43 @@
     ],
     "target_rule": "enemy",
     "target_stat_mods": [],
+    "terrain_effects": [],
+    "vfx_key": "arcane_bolt"
+  },
+  "wisp_surge": {
+    "accuracy": 1.0,
+    "aftermath_self_statuses": [
+      {
+        "duration": 1,
+        "status": "exposed"
+      }
+    ],
+    "ai_tags": [
+      "damage"
+    ],
+    "animation_key": "bolt",
+    "area_shape": "single",
+    "class_id": "enemy",
+    "cooldown_turns": 1,
+    "id": "wisp_surge",
+    "is_buff_move": false,
+    "move_type": "magical",
+    "name": "Surge",
+    "power": 26,
+    "property": "arcane",
+    "range": 3,
+    "resource_cost": 0,
+    "self_stat_mods": [],
+    "sfx": "riven_hum",
+    "slot": "gambit",
+    "status_effects": [],
+    "tags": [
+      "telegraph",
+      "riven"
+    ],
+    "target_rule": "enemy",
+    "target_stat_mods": [],
+    "telegraph": true,
     "terrain_effects": [],
     "vfx_key": "arcane_bolt"
   },

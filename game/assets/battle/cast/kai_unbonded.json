@@ -95,5 +95,9 @@
       "loop": false,
       "contact": 3
     }
+  },
+  "aliases": {
+    "second_wind": "steady_footing",
+    "follow_through": "wild_swing"
   }
 }

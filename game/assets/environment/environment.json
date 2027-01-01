@@ -1754,6 +1754,106 @@
         1,
         1
       ]
+    },
+    "ridge_face": {
+      "sheet": "res://assets/route01/ridge.png",
+      "region": [
+        0,
+        0,
+        640,
+        480
+      ],
+      "anchor": [
+        320,
+        452
+      ],
+      "width": 80,
+      "collision": [
+        -2,
+        -1,
+        5,
+        2
+      ]
+    },
+    "ridge_crack": {
+      "sheet": "res://assets/route01/ridge.png",
+      "region": [
+        640,
+        0,
+        640,
+        480
+      ],
+      "anchor": [
+        320,
+        452
+      ],
+      "width": 80,
+      "collision": [
+        -2,
+        -1,
+        5,
+        2
+      ]
+    },
+    "camp_fire": {
+      "sheet": "res://assets/route01/ridge.png",
+      "region": [
+        1280,
+        0,
+        320,
+        320
+      ],
+      "anchor": [
+        160,
+        258
+      ],
+      "width": 22,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "court_rope": {
+      "sheet": "res://assets/route01/ridge.png",
+      "region": [
+        1600,
+        0,
+        112,
+        368
+      ],
+      "anchor": [
+        56,
+        356
+      ],
+      "width": 14,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "court_rope_basket": {
+      "sheet": "res://assets/route01/ridge.png",
+      "region": [
+        1712,
+        0,
+        112,
+        368
+      ],
+      "anchor": [
+        56,
+        356
+      ],
+      "width": 14,
+      "collision": [
+        0,
+        0,
+        1,
+        1
+      ]
     }
   }
 }

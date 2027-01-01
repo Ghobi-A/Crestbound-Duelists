@@ -6,7 +6,9 @@
 # when start_flag is empty), each step is done when its flag is set, and
 # the quest is complete when every step is done. The reward is granted
 # once, on completion: crowns, items, charms (equipment), move unlocks for
-# Kai, and flags.
+# Kai, and flags. `lapses: {at, unless}` ends a quest nobody got to: from
+# story stage `at` on it leaves the journal, unless that step was done.
+# `guides: <step flag>`: the HUD follows it from its start until that step.
 
 quests:
   # ── Main ──────────────────────────────────────────────────────────
@@ -16,7 +18,8 @@ quests:
     giver: Joey
     summary: >-
       Joey has a bad idea. Danfor has a lesson. Gell has opinions, Lena has
-      bandages and Silas has a question about the old ridge.
+      bandages and Silas has a question about the old ridge. Then Joey counts
+      his goats again.
     start_flag: ""
     steps:
       - {id: goats, text: Round up the goats Joey let loose., flag: goats_rounded}
@@ -24,6 +27,7 @@ quests:
       - {id: gell, text: Hear Gell out at the shop., flag: talked_gell_story}
       - {id: lena, text: Let Lena see to that scrape., flag: talked_lena_story}
       - {id: silas, text: Answer Elder Silas., flag: talked_silas_ridge}
+      - {id: duchess, text: "Go after Duchess, the sixth goat.", flag: duchess_found}
     reward: {crowns: 20}
 
   - id: main_inspection
@@ -113,6 +117,25 @@ quests:
       - {id: gate, text: Join the others at the gate of the Crossing., flag: chapter_two_opening_complete}
 
   # ── Optional ──────────────────────────────────────────────────────
+  # The rules this one is built to: docs/SIDE_STORY_RULES.md.
+  - id: side_other_end
+    name: The Other End
+    kind: side
+    giver: Wick
+    summary: >-
+      Wick once stole a goat from you. He's in Greymere with his hat in his
+      hands, because Hobb has met a man in good boots, and the man wants the
+      ridge open before the fence goes up.
+    start_flag: wick_asked
+    lapses: {at: incident, unless: wick_helped}
+    guides: wick_helped
+    steps:
+      - {id: hollow, text: "Stop the buyer's people at the ridge hollow, over the bridge, before dusk.", flag: route01_buyers_won}
+      - {id: ledge, text: Get Hobb off the ledge., flag: wick_helped}
+      - {id: rope, text: "Go down for Joey, and leave Wick holding the rope.", flag: rope_held}
+      - {id: after, text: Find Wick in Greymere when it's over., flag: wick_settled}
+    reward: {xp: 25, crowns: 40, items: {hi_potion: 1}}
+
   - id: side_lena_herbs
     name: Lena's Errand
     kind: side
@@ -122,7 +145,7 @@ quests:
     steps:
       - {id: gather, text: Gather marshwort from the reeds on the south edge of the Route 01 pond., flag: herbs_gathered}
       - {id: deliver, text: Bring the marshwort to Lena., flag: herbs_delivered}
-    reward: {crowns: 15, items: {clearwater: 2}}
+    reward: {crowns: 15, items: {clearwater: 2}, unlocks: [second_wind]}
 
   - id: side_gell_crates
     name: Gell's Delivery

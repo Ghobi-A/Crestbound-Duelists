@@ -80,6 +80,7 @@ var brace_pierce_left := 0
 var passive_effects: Array = []   # [{passive, effect}]
 var survive_left := 0
 var survived_pending := false
+var shown_hp := -1       # presentation: HP as the player has seen it land, -1 = as it is
 var hp_hidden := false   # presentation: the HUD shows ??? (encounter `hide_hp`)
 
 
@@ -294,6 +295,11 @@ func is_braced() -> bool:
 	return braced_rounds > 0
 
 
+func covers() -> bool:
+	## Bracing also takes the blows aimed at an unguarded ally (passive cover_on_brace).
+	return not tags.has("protected") and passive_effects.any(func(entry): return str(entry.effect.get("type", "")) == "cover_on_brace")
+
+
 func hp_ratio() -> float:
 	return float(hp) / max_hp
 
@@ -425,9 +431,19 @@ func remove_statuses(names: Array) -> Array:
 	return removed
 
 
+func seen_hp() -> int:
+	## HP on the HUD. A round is resolved before it is played, so the gauges
+	## wait for each blow to land (BattlePresentation.hold_health).
+	return hp if shown_hp < 0 else shown_hp
+
+
+func seen_ratio() -> float:
+	return float(seen_hp()) / max_hp
+
+
 func hp_text(separator := "/") -> String:
 	## HP as the HUD shows it.
-	return "???" if hp_hidden else "%d%s%d" % [hp, separator, max_hp]
+	return "???" if hp_hidden else "%d%s%d" % [seen_hp(), separator, max_hp]
 
 
 func take_damage(amount: int) -> void:

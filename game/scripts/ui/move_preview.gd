@@ -10,7 +10,10 @@ extends Node2D
 const FIGHTERS := [
 	["kai_unbonded", ""], ["kai_unsettled", ""],
 	["kai", "warrior"], ["kai", "guardian"], ["kai", "assassin"], ["kai", "mage"], ["kai", "sorcerer"], ["kai", "neutral"],
-	["almyra", ""], ["hale", ""], ["liora", ""],
+	["almyra", ""], ["hale", ""], ["liora", ""], ["joey", ""],
+	# The other side, with every blow it owns (and the heavies lent to it).
+	["roadside_tough", "", ["tough_haymaker", "rowan_big_swing", "squire_shield_drop", "challenger_sky_cut", "reckless_charge", "danfor_shield_rush"]],
+	["greymaw", "", []], ["riven_wisp", "", []], ["riven_husk", "", []], ["riven_anchor", "", []], ["sealed_choir", "", []],
 ]
 const SWITCH := "(switch form)"
 const LEAVE := "(leave the viewer)"
@@ -65,8 +68,9 @@ func build() -> void:
 	if entry[1] != "":
 		record = {"name": "Kai", "class_id": entry[1], "crest_id": GameState.DEFAULT_CREST_BY_CLASS[entry[1]],
 			"sprite_key": "aren/" + str(entry[1]), "move_ids": _every_move(str(entry[1]))}
-	unit = BattleUnit.create(record, side, GameData)
-	target = BattleUnit.create(GameState.cast_build("danfor"), "enemy" if side == "player" else "player", GameData)
+	var stands := "enemy" if entry.size() > 2 else side
+	unit = BattleUnit.create(record, stands, GameData)
+	target = BattleUnit.create(GameState.cast_build("kai_unbonded" if entry.size() > 2 else "danfor"), "enemy" if stands == "player" else "player", GameData)
 	_field = Node2D.new()
 	add_child(_field)
 	var framing := Node2D.new()
@@ -113,11 +117,31 @@ func set_awakened(on: bool) -> void:
 func moves() -> Array:
 	var list: Array = REACTIONS.duplicate() if _can_awaken() else REACTIONS.slice(1)
 	var known: Array = unit.command_moves().duplicate()
-	if FIGHTERS[fighter][0] == "kai_unbonded" and GameData.has_move("counterblow"):
-		known.append(GameData.get_move("counterblow"))
-		known.append(GameData.get_move("steady_footing"))
+	var entry: Array = FIGHTERS[fighter]
+	if entry.size() > 2:
+		known = _owned_by(str(entry[0]), entry[2]).map(GameData.get_move)
+	elif entry[0] == "joey":
+		known = ["joey_stone", "joey_point"].map(GameData.get_move)
+	elif entry[0] == "kai_unbonded":
+		for id in ["counterblow", "steady_footing", "trip", "follow_through", "second_wind"]:
+			known.append(GameData.get_move(id))
 	_note_sources()
 	return ([SWITCH] if _can_awaken() else []) + known + list + [LEAVE]
+
+
+static func _owned_by(build_id: String, lent: Array) -> Array:
+	## Every move a foe has in any phase, then the lent ones.
+	var record: Dictionary = GameState.cast_build(build_id)
+	var ids: Array = record.get("move_ids", []).duplicate()
+	for phase: Dictionary in record.get("phases", []):
+		for beat: Dictionary in phase.get("rotation", []):
+			ids.append_array(beat.get("pick", [beat.get("move", "")]))
+	ids.append_array(lent)
+	var seen: Array = []
+	for id in ids:
+		if GameData.has_move(str(id)) and not seen.has(str(id)):
+			seen.append(str(id))
+	return seen
 
 
 func _note_sources() -> void:

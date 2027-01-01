@@ -102,5 +102,8 @@
       "loop": false,
       "contact": 2
     }
+  },
+  "aliases": {
+    "second_wind": "brace"
   }
 }

@@ -21,7 +21,7 @@ import json
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from recolour import dress
 
@@ -58,6 +58,31 @@ BASIN = (864, 737, 1302, 850)
 RIPPLE = (891, 889, 1046, 969)
 BAND = (1090, 889, 1271, 969)
 STONE = (1327, 721, 1482, 959)
+
+
+def hobnail(token: Image.Image) -> Image.Image:
+    """A boot nail on the whetstone's own leather loop: drawn here, not on the sheet."""
+    icon = Image.new("RGBA", token.size, (0, 0, 0, 0))
+    loop = token.crop((22, 0, 48, 30))
+    icon.alpha_composite(loop, (22, 0))
+    ImageDraw.Draw(icon).polygon([(0, 14), (24, 14), (30, 24), (30, 48), (0, 48)], fill=(0, 0, 0, 0))
+    big = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
+    pen = ImageDraw.Draw(big)
+    ink, dark, iron, pale, glint = (18, 16, 24, 255), (62, 60, 74, 255), (112, 112, 124, 255), (164, 166, 174, 255), (226, 228, 230, 255)
+    # Shank first, four-sided and tapering, then the domed head over it.
+    pen.polygon([(19, 20), (30, 20), (27, 38), (24, 45), (21, 38)], fill=ink)
+    pen.polygon([(21, 21), (24, 21), (24, 42), (22, 37)], fill=pale)
+    pen.polygon([(25, 21), (28, 21), (26, 37), (25, 41)], fill=dark)
+    pen.pieslice([10, 6, 38, 34], 180, 360, fill=ink)
+    pen.rectangle([10, 19, 38, 23], fill=ink)
+    pen.pieslice([12, 8, 36, 32], 180, 360, fill=iron)
+    pen.rectangle([12, 19, 36, 21], fill=dark)
+    pen.pieslice([14, 9, 30, 27], 180, 300, fill=pale)
+    pen.pieslice([17, 12, 34, 30], 180, 360, fill=iron)
+    pen.rectangle([17, 11, 21, 12], fill=glint)
+    pen.rectangle([15, 13, 17, 15], fill=glint)
+    icon.alpha_composite(big.rotate(-38, resample=Image.NEAREST, center=(24, 24), translate=(-6, 4)))
+    return icon
 
 
 def keyed(image: Image.Image) -> Image.Image:
@@ -161,6 +186,7 @@ def main() -> None:
                 drawn[icon_id] = trimmed(keyed(crop))
     drawn |= {icon_id: dress(drawn[base], steps) for icon_id, (base, steps) in DYED.items()}
     icons = {icon_id: fit(image, ICON, ICON) for icon_id, image in drawn.items()}
+    icons["lucky_hobnail"] = hobnail(icons["whetstone_token"])
     columns = 8
     atlas = Image.new("RGBA", (columns * ICON, -(-len(icons) // columns) * ICON), (0, 0, 0, 0))
     manifest = {"icon_size": ICON, "columns": columns, "atlas": "item_icons.png", "icons": {}}

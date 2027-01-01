@@ -230,6 +230,11 @@ class Unit:
     def is_braced(self) -> bool:
         return self.braced_rounds > 0
 
+    def covers(self) -> bool:
+        """Bracing also takes the blows aimed at an unguarded ally (passive cover_on_brace)."""
+        return "protected" not in self.tags and any(
+            e["effect"].get("type") == "cover_on_brace" for e in self.passive_effects)
+
     def hp_ratio(self) -> float:
         return float(self.hp) / self.max_hp
 
@@ -653,6 +658,10 @@ class Battle:
         measure = (encounter.get("class_scale") or {}).get(str(player_builds[0].get("class_id", "") or "") if player_builds else "", {})
         self.enemy_units = [create_unit(dict(b, level=b.get("level", level), stat_scale=scaled(b.get("stat_scale"), measure)), "enemy", i, data)
                             for i, b in enumerate(encounter.get("enemy_party", []))]
+        # Encounter opening: foes caught from behind start the first round Exposed.
+        if encounter.get("opening") == "surprise":
+            for unit in self.enemy_units:
+                unit.apply_status("exposed", 1)
         objective = data.objectives.get(encounter.get("objective", "defeat_all"), {})
         self.objective_type = str(objective.get("objective_type", "eliminate"))
         self.objective_params = dict(objective.get("params", {}))
@@ -1310,6 +1319,12 @@ class Battle:
                 events.append({"type": "mirror", "unit": unit, "stat": stat_name, "amount": amount})
 
     def _apply_interception(self, actor: Unit, target: Unit, events: list) -> Unit:
+        # Cover: a Braced ally with the passive steps in front of the blow.
+        for ally in self.living(target.team):
+            if ally is not target and ally.is_braced() and not target.is_braced() and ally.covers():
+                events.append({"type": "intercept", "protector": ally, "original_target": target})
+                events.append({"type": "crest", "unit": ally, "event": "ally_protected"})
+                return ally
         for ally in self.living(target.team):
             if ally is target or not ally.is_alive():
                 continue

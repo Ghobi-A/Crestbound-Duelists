@@ -4,9 +4,9 @@ class_name SettingsPanel
 ## the field menu. Up/Down picks a row, Left/Right (or Confirm) changes it;
 ## every change persists at once (AudioSettings, GraphicsSettings, ComfortSettings).
 
-const ROWS := [["Master", "Master volume"], ["Music", "Music"], ["Ambience", "Ambience"], ["SFX", "Effects"], ["Voice", "Voices"], ["text_speed", "Text speed"], ["impact", "Screen shake and flashes"],
-	["minimap", "Minimap"], ["graphics", "Graphics"], ["fullscreen", "Fullscreen"]]
-const CHOICES := ["text_speed", "impact", "minimap", "graphics", "fullscreen"]   # rows with a word, not a level
+const ROWS := [["Master", "Master volume"], ["Music", "Music"], ["Ambience", "Ambience"], ["SFX", "Effects"], ["Voice", "Voices"], ["text_speed", "Text speed"], ["battle_speed", "Battle speed"], ["run", "Run"], ["impact", "Screen shake and flashes"],
+	["minimap", "Minimap"], ["view", "World view"], ["graphics", "Graphics"], ["fullscreen", "Fullscreen"]]
+const CHOICES := ["text_speed", "battle_speed", "run", "impact", "minimap", "view", "graphics", "fullscreen"]   # rows with a word, not a level
 const NOTE_HEIGHT := 9.0
 
 var row := 0
@@ -45,6 +45,10 @@ func change(key: String, direction: int) -> void:
 	if key == "graphics":
 		GraphicsSettings.cycle()
 		note = "Graphics apply on entering an area."
+	elif key == "view":
+		GraphicsSettings.set_view(GraphicsSettings.PAINTED if GraphicsSettings.hd2d() else GraphicsSettings.HD2D)
+		get_tree().call_group(WorldLocation.VIEW_GROUP, "refresh_view")
+		note = "The same world, painted flat or standing in 3D."
 	elif CHOICES.has(key):
 		ComfortSettings.step(key, direction)
 		note = ""
@@ -52,6 +56,13 @@ func change(key: String, direction: int) -> void:
 		AudioSettings.step(key, direction)
 		note = ""
 	AudioRouter.play_sfx("ui", "move", -2.0)
+
+
+static func _choice(key: String) -> String:
+	match key:
+		"graphics": return GraphicsSettings.preset().capitalize()
+		"view": return "HD-2D" if GraphicsSettings.hd2d() else "Painted"
+	return ComfortSettings.label(key)
 
 
 func _draw() -> void:
@@ -69,7 +80,7 @@ func _draw() -> void:
 		UiStyle.draw_text(self, Vector2(band.position.x + 5, baseline), str(rows[i][1]), 7,
 			UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 		if CHOICES.has(key):
-			var choice := GraphicsSettings.preset().capitalize() if key == "graphics" else ComfortSettings.label(key)
+			var choice := _choice(key)
 			# Same arrows on every row: they say "this changes left and right".
 			var middle := value_end - 26.0
 			var arrows := UiStyle.GOLD_BRIGHT if selected else UiStyle.GOLD_DIM

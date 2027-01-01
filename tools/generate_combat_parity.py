@@ -234,6 +234,26 @@ def scenario_specs():
     for seed, class_id in enumerate(["sorcerer", "assassin"]):
         specs.append({"id": f"class_scale_{class_id}", "seed": 1830 + seed, "level": 5, "class_scale": choir["class_scale"],
                       "players": [_duelist("Kai", class_id, level=5), c("almyra", level=5), c("hale", level=5)], "enemies": choir["enemy_party"]})
+    # The road to the Choir: a Braced Warden covers Kai, a Braced Kai covers Joey
+    # (who never covers anyone), foes caught from behind, and the road techniques.
+    husk = _l.load_encounters()["court_gallery_husk"]
+    joey = _l.load_encounters()["court_protect_joey"]
+    for seed in range(2):
+        specs.append({"id": f"cover_almyra_{seed}", "seed": 1840 + seed, "level": 4, "policy": "counter" if seed else "tactical",
+                      "players": [c("kai_unbonded", level=4), c("almyra", level=4)], "enemies": husk["enemy_party"]})
+    specs.append({"id": "cover_joey", "seed": 1842, "level": 4, "players": [c("kai_unbonded", level=4), c("joey", level=4)],
+                  "enemies": joey["enemy_party"], "player_passives": joey["player_passives"],
+                  "objective": "survive_assault", "objective_params": {"turns_required": 5}})
+    for seed in range(2):
+        specs.append({"id": f"surprise_{seed}", "seed": 1843 + seed, "level": 3, "opening": "surprise",
+                      "players": [c("kai_unbonded", level=3, move_ids=["kai_strike", "trip", "follow_through", "second_wind"])],
+                      "policy": "setup" if seed else "tactical",
+                      "enemies": _l.load_encounters()["court_stair_pair"]["enemy_party"]})
+    specs.append({"id": "road_with_joey", "seed": 1845, "level": 2, "players": [c("kai_unbonded", level=2), c("joey_road", level=2)],
+                  "enemies": _l.load_encounters()["route01_rustlers"]["enemy_party"]})
+    buyers = _l.load_encounters()["route01_buyers"]
+    specs.append({"id": "ridge_with_wick", "seed": 1846, "level": 2, "players": [c("kai_unbonded", level=2, passives=["other_end"]), c("wick_road", level=2)],
+                  "enemies": buyers["enemy_party"], "battlefield_effect": buyers["battlefield_effect"]})
     court = _l.load_encounters()["hollow_court_battle"]
     for seed in range(2):
         specs.append({"id": f"hollow_court_3v3_{seed}", "seed": 1600 + seed,
@@ -262,6 +282,8 @@ def record_scenario(spec):
         encounter["start_resonance"] = spec["start_resonance"]
     if spec.get("player_passives"):
         encounter["player_passives"] = spec["player_passives"]
+    if spec.get("opening"):
+        encounter["opening"] = spec["opening"]
     if spec.get("level"):
         encounter["level"] = spec["level"]
     if spec.get("class_scale"):

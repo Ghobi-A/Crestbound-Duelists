@@ -11,6 +11,9 @@
       "shield_toss"
     ],
     "name": "Warden Almyra",
+    "passives": [
+      "wardens_cover"
+    ],
     "position": "front",
     "sprite_key": "elara"
   },
@@ -178,9 +181,53 @@
     "position": "back",
     "sprite_key": "hale"
   },
+  "hired_sword": {
+    "affinity": {
+      "resist": [
+        "impact"
+      ],
+      "weak": [
+        "edge"
+      ]
+    },
+    "ai_profile": "aggressive",
+    "class_id": "guardian",
+    "id": "hired_sword",
+    "move_ids": [
+      "guard_strike",
+      "shield_bash",
+      "tough_haymaker"
+    ],
+    "name": "Hired Sword",
+    "phases": [
+      {
+        "name": "Paid by the Day",
+        "rotation": [
+          {
+            "pick": [
+              "guard_strike",
+              "shield_bash"
+            ]
+          },
+          {
+            "move": "tough_haymaker"
+          }
+        ]
+      }
+    ],
+    "position": "front",
+    "sprite_key": "unbound_mercenary",
+    "stat_scale": {
+      "atk": 1.05,
+      "hp": 0.6
+    }
+  },
   "joey": {
     "class_id": "",
     "id": "joey",
+    "move_ids": [
+      "joey_point"
+    ],
     "name": "Joey",
     "position": "back",
     "sprite_key": "joey",
@@ -195,6 +242,25 @@
     "tags": [
       "protected"
     ]
+  },
+  "joey_road": {
+    "class_id": "",
+    "id": "joey_road",
+    "move_ids": [
+      "joey_stone",
+      "joey_point"
+    ],
+    "name": "Joey",
+    "position": "back",
+    "sprite_key": "joey",
+    "stats": {
+      "atk": 50,
+      "def": 42,
+      "hp": 82,
+      "mag": 20,
+      "res": 38,
+      "spd": 58
+    }
   },
   "kai_unbonded": {
     "class_id": "",
@@ -271,6 +337,63 @@
     "tags": [
       "protected"
     ]
+  },
+  "ridge_cutter": {
+    "ai_profile": "disruptive",
+    "class_id": "sorcerer",
+    "id": "ridge_cutter",
+    "move_ids": [
+      "flame",
+      "hex"
+    ],
+    "name": "The Cutter",
+    "phases": [
+      {
+        "move_ids": [
+          "flame",
+          "hex"
+        ],
+        "name": "Cutting",
+        "rotation": [
+          {
+            "move": "hex"
+          },
+          {
+            "move": "flame"
+          }
+        ]
+      },
+      {
+        "banner": "THE HILL ANSWERS",
+        "move_ids": [
+          "flame",
+          "voidfire"
+        ],
+        "name": "The Hill Answers",
+        "rotation": [
+          {
+            "move": "voidfire"
+          },
+          {
+            "move": "flame"
+          },
+          {
+            "move": "flame"
+          }
+        ],
+        "trigger": {
+          "threshold": 0.5,
+          "type": "hp_below"
+        }
+      }
+    ],
+    "position": "back",
+    "sprite_key": "hexbound_adept",
+    "stat_scale": {
+      "atk": 0.8,
+      "hp": 0.6,
+      "mag": 0.88
+    }
   },
   "rin": {
     "affinity": {
@@ -356,9 +479,29 @@
     "id": "riven_anchor",
     "move_ids": [
       "anchor_pulse",
-      "anchor_seal"
+      "anchor_seal",
+      "anchor_knell"
     ],
     "name": "Riven Anchor",
+    "phases": [
+      {
+        "name": "Sealed",
+        "rotation": [
+          {
+            "move": "anchor_pulse"
+          },
+          {
+            "move": "anchor_knell"
+          },
+          {
+            "pick": [
+              "anchor_pulse",
+              "anchor_seal"
+            ]
+          }
+        ]
+      }
+    ],
     "position": "back",
     "sprite_key": "riven_anchor",
     "stat_scale": {
@@ -389,11 +532,31 @@
     "id": "riven_husk",
     "move_ids": [
       "husk_slam",
-      "husk_grind"
+      "husk_grind",
+      "husk_topple"
     ],
     "name": "Riven Husk",
     "passives": [
       "riven_spines"
+    ],
+    "phases": [
+      {
+        "name": "Standing",
+        "rotation": [
+          {
+            "move": "husk_slam"
+          },
+          {
+            "move": "husk_topple"
+          },
+          {
+            "pick": [
+              "husk_slam",
+              "husk_grind"
+            ]
+          }
+        ]
+      }
     ],
     "position": "front",
     "sprite_key": "riven_husk",
@@ -423,9 +586,32 @@
     "id": "riven_wisp",
     "move_ids": [
       "wisp_flicker",
-      "wisp_chill"
+      "wisp_chill",
+      "wisp_surge"
     ],
     "name": "Riven Wisp",
+    "phases": [
+      {
+        "name": "Adrift",
+        "rotation": [
+          {
+            "pick": [
+              "wisp_flicker",
+              "wisp_chill"
+            ]
+          },
+          {
+            "pick": [
+              "wisp_flicker",
+              "wisp_chill"
+            ]
+          },
+          {
+            "move": "wisp_surge"
+          }
+        ]
+      }
+    ],
     "position": "back",
     "sprite_key": "riven_wisp",
     "stat_scale": {
@@ -437,7 +623,28 @@
     "ai_profile": "aggressive",
     "class_id": "warrior",
     "id": "roadside_tough",
+    "move_ids": [
+      "hilt_strike",
+      "power_slash",
+      "tough_haymaker"
+    ],
     "name": "Roadside Tough",
+    "phases": [
+      {
+        "name": "Brawling",
+        "rotation": [
+          {
+            "pick": [
+              "hilt_strike",
+              "power_slash"
+            ]
+          },
+          {
+            "move": "tough_haymaker"
+          }
+        ]
+      }
+    ],
     "position": "front",
     "sprite_key": "riven_raider",
     "stat_scale": {
@@ -870,5 +1077,24 @@
       "boss",
       "hidden"
     ]
+  },
+  "wick_road": {
+    "class_id": "",
+    "id": "wick_road",
+    "move_ids": [
+      "hilt_strike",
+      "wick_rope"
+    ],
+    "name": "Wick",
+    "position": "front",
+    "sprite_key": "wick",
+    "stats": {
+      "atk": 52,
+      "def": 44,
+      "hp": 96,
+      "mag": 24,
+      "res": 40,
+      "spd": 46
+    }
   }
 }

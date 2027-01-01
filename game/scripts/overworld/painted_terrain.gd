@@ -14,29 +14,34 @@ var path_material := "dirt"
 
 
 func _ready() -> void:
-	var fields_path := DIRECTORY + "fields_%s.png" % location_id
+	material = ground_material(location_id, rows, path_material)
+
+
+static func ground_material(place: String, map_rows: Array, path: String) -> ShaderMaterial:
+	## Everything the ground shader needs to paint `place`, flat or in 3D.
+	var fields_path := DIRECTORY + "fields_%s.png" % place
 	if not ResourceLoader.exists(fields_path):
 		push_error("PaintedTerrain: missing material fields " + fields_path)
-		return
+		return null
 	var shader := ShaderMaterial.new()
 	shader.shader = SHADER
 	shader.set_shader_parameter("fields", load(fields_path))
 	shader.set_shader_parameter("noise_tex", load(DIRECTORY + "noise.png"))
 	for uniform_name in ["grass", "water"]:
 		shader.set_shader_parameter(uniform_name + "_tex", load(DIRECTORY + uniform_name + ".png"))
-	shader.set_shader_parameter("path_tex", load(DIRECTORY + path_material + ".png"))
+	shader.set_shader_parameter("path_tex", load(DIRECTORY + path + ".png"))
 	shader.set_shader_parameter("tall_tex", load(DIRECTORY + "tall_grass.png"))
-	shader.set_shader_parameter("map_tiles", map_tiles())
-	if path_material == "cobble":
+	shader.set_shader_parameter("map_tiles", Vector2(str(map_rows[0]).length(), map_rows.size()))
+	if path == "cobble":
 		shader.set_shader_parameter("moss_tex", load(DIRECTORY + "cobble_moss.png"))
 		shader.set_shader_parameter("mossy", 1.0)
 		shader.set_shader_parameter("path_tiles", 3.4)
-	elif path_material == "paving":
+	elif path == "paving":
 		# Civara: squared slabs laid straight, inside a kerb.
 		shader.set_shader_parameter("formal", 1.0)
 		shader.set_shader_parameter("path_tiles", 6.8)
 	shader.set_shader_parameter("detail", GraphicsSettings.terrain_detail())
-	material = shader
+	return shader
 
 
 func map_tiles() -> Vector2:

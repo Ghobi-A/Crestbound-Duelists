@@ -30,6 +30,9 @@ const ONBOARDING_FLAG := "battle_onboarding_seen"
 const ONBOARDING_TITLE := "BATTLE BASICS"
 const ONBOARDING_BODY := "Choose each Duelist's action and target.\nBrace acts first and reduces incoming damage.\nBuild Resonance to awaken your Crest."
 
+const HURRY_AFTER := 0.25   # seconds Confirm is held before a round speeds up
+const HURRY_RATE := 3.0
+
 enum State { INTRO, SELECT_MENU, SELECT_TARGET, PREVIEW, RESOLVING, RESULT }
 
 var playtest_log := PackedStringArray()
@@ -51,6 +54,9 @@ var pending_move: Dictionary = {}
 var awaken_armed := false   # the unit being commanded Awakens with its action
 var pending_item := ""          # item chosen from the bag, awaiting a target
 var menu_mode := "commands"     # "commands" | "items"
+var last_used: Dictionary = {}  # BattleUnit -> {move_id, target}: where its menu opens next
+var _pace := 1.0                # what this battle multiplies the clock by just now
+var _hurry_held := 0.0
 var stage: Node2D                 # background + unit sprites (shakeable)
 var onboarding: OnboardingPanel
 var presentation: BattlePresentation
@@ -230,6 +236,7 @@ func _open_menu_for_current() -> void:
 	pending_item = ""
 	hud.action_menu.awaken_armed = awaken_armed
 	hud.show_menu(unit, runtime.can_flee(), available_inventory())
+	hud.action_menu.recall(str(last_used.get(unit, {}).get("move_id", "")))
 	var prompts := [["move_v", "Action"], ["interact", "Select"]]
 	if selection_index > 0:
 		prompts.append(["cancel", "Edit previous"])
@@ -240,6 +247,8 @@ func _open_menu_for_current() -> void:
 
 
 func _incoming_telegraph_hint(unit: BattleUnit) -> String:
+	if runtime.round_number == 1 and str(runtime.encounter.get("opening", "")) == "surprise":
+		return "Caught off guard: Exposed until this round ends. Hit hard."
 	for foe in runtime.living("enemy"):
 		var pending: Dictionary = foe.pending
 		if pending.is_empty() or int(pending.due_round) > runtime.round_number:
@@ -303,7 +312,11 @@ func _commit_action(action: Dictionary) -> void:
 	hud.hide_menu()
 	hud.hide_info()
 	selection_index += 1
-	if selection_index >= selection_order.size():
+	if action.kind == "move":
+		last_used[action.actor] = {"move_id": action.actor.move_id_of(action.move), "target": action.target}
+	if selection_order.size() == 1:
+		_resolve_round()   # a plan of one line was just confirmed
+	elif selection_index >= selection_order.size():
 		_open_preview()
 	else:
 		_open_menu_for_current()
@@ -332,7 +345,25 @@ func _reopen_last_selection() -> void:
 	_open_menu_for_current()
 
 
+func _process(delta: float) -> void:
+	# The playback runs at the chosen battle speed, and faster still while
+	# Confirm is held. Choosing is never hurried.
+	if state != State.RESOLVING:
+		_hurry_held = 0.0
+		_set_pace(1.0)
+		return
+	_hurry_held = _hurry_held + delta / _pace if Input.is_action_pressed("interact") else 0.0
+	_set_pace(maxf(ComfortSettings.battle_rate(), HURRY_RATE if _hurry_held >= HURRY_AFTER else 1.0))
+
+
+func _set_pace(pace: float) -> void:
+	if not is_equal_approx(pace, _pace):
+		Engine.time_scale = Engine.time_scale / _pace * pace
+		_pace = pace
+
+
 func _exit_tree() -> void:
+	_set_pace(1.0)
 	if playtest_log.size() > 0:
 		Engine.time_scale = prior_speed
 
@@ -446,7 +477,7 @@ func _menu_input(event: InputEvent) -> void:
 		if pending_move.get("target_rule", "enemy") == "self":
 			_commit_action({"actor": unit, "kind": "move", "move": pending_move, "target": unit})
 			return
-		if target_selector.open(unit, runtime):
+		if target_selector.open(unit, runtime, last_used.get(unit, {}).get("target")):
 			state = State.SELECT_TARGET
 			_refresh_target_info()
 			_refresh_target_highlights()
@@ -545,6 +576,7 @@ func _resolve_round() -> void:
 	state = State.RESOLVING
 	hud.set_phase("ROUND %d — resolution" % runtime.round_number)
 	hud.highlight_unit(null)
+	hud.set_commands([["interact", "Hold: faster"]])
 	_clear_all_highlights()
 	queue_redraw()
 
@@ -558,12 +590,14 @@ func _resolve_round() -> void:
 			break
 		if not action.actor.is_alive():
 			continue
+		presentation.hold_health(runtime.all_units())
 		var events := resolver.execute(action)
 		marks.observe(action, events, runtime)
 		_record_playtest(events)
 		await presentation.play_events(action, events)
 		hud.refresh_rows()
 
+	presentation.hold_health(runtime.all_units())
 	var round_end := resolver.end_round()
 	marks.observe({}, round_end, runtime)
 	_record_playtest(round_end)
@@ -662,8 +696,8 @@ func _finish(player_won: bool) -> void:
 
 func _after_result(choice: String, player_won: bool) -> void:
 	if choice == "retry":
-		# Same battle, same HP and supplies as when it began.
-		GameState.restore_retry_snapshot()
+		# Same battle and supplies as when it began, everyone rested.
+		GameState.ready_retry()
 		SceneTransition.change_scene(BATTLE_SCENE, "spectral")
 		return
 	if GameState.mode == "quick":

@@ -8,6 +8,7 @@ signal stepped_onto(tile: Vector2i)
 
 const TILE := 16
 const STEP_TIME := 0.14
+const RUN_STEP_TIME := 0.085
 const TURN_DELAY := 0.08          # a shorter tap from standing only turns
 const IDLE_BREATH_AFTER := 1.5    # seconds still before the idle breath starts
 const DIRECTIONS := {
@@ -34,7 +35,8 @@ static func sprite_key() -> String:
 	## Kai in his village clothes until Civara stabilises a class.
 	var class_id := str(GameState.player_class_id)
 	return "aren/%s" % class_id if class_id != "" else "kai_unbonded"
-var _stride := 0  # alternates per tile so the feet take turns
+var steps := 0        # tiles walked, so the feet take turns
+var running := false  # decided at the start of each step
 var _held: Array[String] = []     # held move actions, most recent first
 var _hold_time := 0.0
 var _turn_hold := TURN_DELAY      # time since a standing turn; moves once >= TURN_DELAY
@@ -66,17 +68,17 @@ func _process(delta: float) -> void:
 	_track_held_directions()
 	var budget := delta
 	if is_moving():
-		_step_progress += budget / STEP_TIME
+		_step_progress += budget / _step_time()
 		_land_footfall()
 		if _step_progress < 1.0:
 			_place_on_step()
 			return
 		# Carry the leftover time straight into the next step, so a held
 		# direction never stalls for a frame at each tile.
-		budget = (_step_progress - 1.0) * STEP_TIME
+		budget = (_step_progress - 1.0) * _step_time()
 		_step_progress = 1.0
 		position = _step_to
-		_stride = 1 - _stride
+		steps += 1
 		_walked_last_frame = true
 		stepped_onto.emit(tile)
 		# What that step triggered (an encounter, an exit, a dialogue) locks
@@ -120,12 +122,26 @@ func _process(delta: float) -> void:
 			_sprite.rest()
 		return
 	tile = next
+	running = ComfortSettings.runs(Input.is_action_pressed("run"))
+	if running and not GameState.has_flag("has_run"):
+		GameState.set_flag("has_run")
 	_step_from = position
 	_step_to = Vector2(tile * TILE) + Vector2(TILE / 2.0, TILE / 2.0)
-	_step_progress = budget / STEP_TIME
+	_step_progress = budget / _step_time()
 	_footfall_due = true
 	_land_footfall()
 	_place_on_step()
+
+
+func _step_time() -> float:
+	return RUN_STEP_TIME if running else STEP_TIME
+
+
+func gait() -> Vector2:
+	## How far through a footfall (x) and which foot (y). Walking, each tile is
+	## one footfall; running, a longer stride carries over two.
+	var through := clampf(_step_progress, 0.0, 1.0)
+	return Vector2((steps % 2 + through) / 2.0, (steps / 2) % 2) if running else Vector2(through, steps % 2)
 
 
 func _land_footfall() -> void:
@@ -134,6 +150,8 @@ func _land_footfall() -> void:
 	## when a slow frame starts a step already past its midpoint.
 	if _footfall_due and _step_progress >= 0.5:
 		_footfall_due = false
+		if running and steps % 2 == 1:
+			return   # a running stride covers two tiles
 		footfalls += 1
 		AudioRouter.play_sfx("world", footstep_cue())
 
@@ -143,7 +161,12 @@ func _place_on_step() -> void:
 	# together and the character never shimmers against the ground.
 	position = _step_from.lerp(_step_to, _step_progress).round()
 	if _has_sheet:
-		_sprite.set_walk_phase(_step_progress, _stride)
+		_sprite.set_walk_phase(gait().x, int(gait().y))
+
+
+func glide() -> Vector2:
+	## Where he is between two tiles, before rounding to whole pixels (HD-2D).
+	return _step_from.lerp(_step_to, _step_progress) if is_moving() else position
 
 
 func reach() -> void:

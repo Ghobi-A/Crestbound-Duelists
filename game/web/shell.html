@@ -208,9 +208,19 @@ function fitPixelCanvas() {
 	// An upright phone would only fit 1x. With the touch pad up, fill the
 	// width instead: Godot still draws a whole-number multiple (the backing
 	// buffer, sized for the screen's pixel density) and the page scales it.
-	if (document.getElementById('mobile-pad').classList.contains('active') && viewH > viewW) {
-		scale = Math.min((viewW - 8) / 320, (viewH * 0.55) / 180);
-		backing = Math.max(1, Math.floor(scale * (window.devicePixelRatio || 1)));
+	// Held sideways the size on the page stays, and a dense screen gets more
+	// pixels of it, up to 960x540: clear text, and light enough to draw.
+	const dense = window.devicePixelRatio || 1;
+	if (document.getElementById('mobile-pad').classList.contains('active')) {
+		if (viewH > viewW) {
+			scale = Math.min((viewW - 8) / 320, (viewH * 0.55) / 180);
+			backing = Math.max(1, Math.floor(scale * dense));
+		} else {
+			backing = Math.max(scale, Math.min(3, Math.floor(scale * dense)));
+		}
+		// Whole steps stay crisp; anything between is smoothed, not uneven.
+		const step = scale * dense / backing;
+		gdCanvas.style.imageRendering = Math.abs(step - Math.round(step)) < 0.01 ? '' : 'auto';
 	}
 	const width = Math.round(320 * scale);
 	const height = Math.round(180 * scale);

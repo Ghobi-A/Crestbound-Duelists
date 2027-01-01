@@ -17,7 +17,25 @@ const EVERYDAY := {
 	"kai_strike": "cut", "counterblow": "counter", "power_slash": "cut", "hilt_strike": "knock", "quick_strike": "pair",
 	"feint_cut": "pair", "shield_bash": "knock", "guard_strike": "knock", "arcane_bolt": "comet", "flame": "maelstrom",
 	"shadow_lash": "lash", "hybrid_strike": "leaf_cut", "steady_palm": "palm",
+	# Kai before the Crest, and the first night it is his.
+	"shoulder_check": "ram", "wild_swing": "wild", "trip": "trip", "follow_through": "follow", "steady_footing": "plant",
+	"second_wind": "breath", "crest_flare": "flare", "overflow": "spill",
+	# The people he meets on the road.
+	"rowan_big_swing": "wild", "tough_haymaker": "wild", "squire_shield_drop": "drop", "challenger_sky_cut": "sky_cut",
+	"reckless_charge": "ram", "danfor_shield_rush": "ram", "armor_break": "cut", "fortify": "plant", "focus_shift": "focus",
+	"joey_stone": "stone", "joey_point": "point", "wick_rope": "rope",
+	# Almyra and Hale.
+	"avalanche": "quake", "shield_toss": "toss", "hex": "curse", "withering_curse": "curse", "voidfire": "voidfire",
+	# Greymaw.
+	"greymaw_frenzy": "claws", "greymaw_rend": "rend", "greymaw_feint": "claws", "greymaw_lunge": "bite", "greymaw_pounce": "maul",
+	# The Riven, and what they were kept for.
+	"wisp_flicker": "comet", "wisp_chill": "chill", "wisp_surge": "beam", "husk_slam": "fist", "husk_grind": "grind",
+	"husk_topple": "topple", "anchor_pulse": "pulse", "anchor_knell": "knell", "anchor_seal": "seal",
+	"choir_toll": "toll", "choir_dirge": "dirge", "choir_collapse": "topple", "choir_requiem": "requiem",
 }
+## Attacks that gather and let go, whoever throws them (the sounds of it).
+const SPELLS := ["crest_flare", "overflow", "wisp_surge", "wisp_chill", "voidfire", "hex", "withering_curse", "anchor_knell",
+	"choir_dirge", "choir_requiem"]
 
 var show: Node                     # BattlePresentation: shake and floor light
 var caster: DuelistSprite
@@ -725,3 +743,544 @@ func _palm() -> void:
 		CrestFx.blast(self, body, 52.0, colours, over, 0.34, 0.8)
 		CrestFx.shock(self, foot, 76.0, colours, under + 1, 0.38)
 		_leaves(body, 10, 110.0))
+
+
+# -- The road: weight and dust, no Crest --------------------------------
+
+func _kick_up(at: Vector2, count: int, speed: float, way := Vector2.ZERO) -> void:
+	CrestFx.spray(self, at, "dust", CrestFx.DUST, over - 1, {"count": count, "speed": speed, "way": way if way != Vector2.ZERO else Vector2(facing * 0.4, -0.5), "spread": 70.0, "size": 8.0, "life": 0.7, "pull": 14.0})
+
+
+func _rubble(at: Vector2, count: int, speed: float) -> void:
+	CrestFx.spray(self, at, "shard", CrestFx.RUBBLE, over + 1, {"count": count, "speed": speed, "way": Vector2(facing * 0.3, -1.0), "spread": 48.0, "size": 4.6, "life": 0.8, "pull": 330.0})
+
+
+func _stage_left(share: float) -> Vector2:
+	## Somewhere on the line between the two of them.
+	return home.lerp(foot, share)
+
+
+func _ram() -> void:
+	# Three footfalls, then all of the weight at once.
+	for i in 3:
+		_at(contact * (0.42 + 0.18 * i), func() -> void:
+			_kick_up(_stage_left(0.18 + 0.26 * i), 5, 42.0, Vector2(-facing, -0.5)))
+	_at(contact * 0.70, func() -> void:
+		for k in 3:
+			var from := body + Vector2(-facing * (58.0 + 9.0 * k), -9.0 + 9.0 * k)
+			CrestFx.jet(self, from, from + Vector2(facing * 44.0, 0), 2.4, colours, over - 2, 0.05, 0.02, 0.18, {"ragged": 0.2}))
+	_hit(func() -> void:
+		var wall := CrestFx.shock(self, body + Vector2(-facing * 3.0, 0), 94.0, colours, over + 1, 0.40, 1.0, 0.24)
+		wall.scale = Vector2(0.42, 1.0)
+		CrestFx.blast(self, body, 58.0, colours, over, 0.34, 0.4)
+		CrestFx.shock(self, foot, 96.0, colours, under + 1, 0.42)
+		CrestFx.spray(self, body, "spark", colours, over + 1, {"count": 16, "speed": 170.0, "way": Vector2(facing, -0.25), "spread": 34.0, "size": 4.4, "life": 0.4, "pull": 180.0})
+		_kick_up(foot, 14, 84.0, Vector2(facing, -0.35))
+		_shake(2.4))
+
+
+func _wild() -> void:
+	# Far too much swing, and the ground pays for some of it.
+	_at(contact * 0.55, func() -> void: _kick_up(home, 7, 48.0, Vector2(-facing, -0.4)))
+	_swing(118.0, 0.38, 0.0, 0.46, 34.0)
+	_through(4.0, 62.0, 0.30)
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 70.0, colours, over, 0.38, 0.9)
+		CrestFx.shock(self, foot, 118.0, colours, under + 1, 0.46)
+		CrestFx.fissure(self, foot + Vector2(facing * 8.0, 2), 54.0, CrestFx.RUBBLE, under + 1, 0.8)
+		CrestFx.spray(self, body, "spark", colours, over + 2, {"count": 24, "speed": 200.0, "way": Vector2(facing, -0.5), "spread": 40.0, "size": 5.0, "life": 0.45, "pull": 200.0})
+		_rubble(foot, 9, 130.0)
+		_kick_up(foot, 16, 78.0)
+		_shake(3.4, Vector2(facing, 0.6)))
+
+
+func _trip() -> void:
+	# All of it below the knee.
+	_at(contact - 0.05, func() -> void:
+		var hook := CrestFx.slash(self, foot + Vector2(0, -3), 84.0, 0.0 if facing > 0 else PI, colours, over, 0.32, 3.0, 0.34)
+		hook.scale = Vector2(1.0, 0.36)
+		CrestFx.jet(self, foot + Vector2(-facing * 34.0, -3), foot + Vector2(facing * 30.0, -3), 4.0, colours, over + 1, 0.05, 0.03, 0.2, {"ragged": 0.3}))
+	_hit(func() -> void:
+		CrestFx.shock(self, foot, 66.0, colours, under + 1, 0.34)
+		_kick_up(foot, 16, 74.0, Vector2(facing, -0.4))
+		CrestFx.spray(self, foot, "spark", colours, over + 1, {"count": 9, "speed": 120.0, "way": Vector2(facing, -0.9), "spread": 40.0, "size": 3.6, "life": 0.35, "pull": 220.0})
+		# And then he lands.
+		_at(0.24, func() -> void:
+			CrestFx.shock(self, foot, 84.0, CrestFx.DUST, under + 1, 0.4)
+			_kick_up(foot, 10, 52.0)
+			_shake(1.6, Vector2(0, 1.0))))
+
+
+func _follow() -> void:
+	_swing(92.0, -0.70, -0.09, 0.32, 14.0)
+	_swing(112.0, 0.52, 0.0, 0.40, 28.0)
+	_through(5.5, 70.0, -0.10)
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 66.0, colours, over + 1, 0.36, 1.1)
+		CrestFx.shock(self, foot, 104.0, colours, under + 1, 0.44)
+		CrestFx.spray(self, body, "spark", colours, over + 2, {"count": 28, "speed": 210.0, "way": Vector2(facing, -0.15), "spread": 26.0, "size": 5.0, "life": 0.45, "pull": 120.0})
+		_kick_up(foot + Vector2(facing * 14.0, 0), 10, 60.0, Vector2(facing, -0.3))
+		_shake(3.2))
+
+
+func _drop() -> void:
+	# The whole shield, from the top.
+	_at(contact - 0.06, func() -> void:
+		CrestFx.jet(self, body + Vector2(-facing * 6.0, -58.0), foot, 22.0, colours, over, 0.05, 0.02, 0.18, {"ragged": 0.35, "speed": 14.0}))
+	_hit(func() -> void:
+		CrestFx.shock(self, foot, 148.0, colours, under + 1, 0.52)
+		CrestFx.shock(self, foot, 84.0, colours, under + 2, 0.34)
+		CrestFx.blast(self, body + Vector2(0, 8), 62.0, colours, over, 0.36, 0.3)
+		CrestFx.fissure(self, foot, 66.0, CrestFx.RUBBLE, under + 1, 0.9)
+		_rubble(foot, 14, 150.0)
+		_kick_up(foot, 18, 88.0, Vector2(0, -0.6))
+		_shake(3.6, Vector2(0.1, 1.0)))
+
+
+func _sky_cut() -> void:
+	_at(contact * 0.5, func() -> void: _kick_up(home, 8, 56.0, Vector2(0, -0.5)))
+	_at(contact - 0.05, func() -> void:
+		var fall := 1.05 if facing > 0 else PI - 1.05
+		CrestFx.slash(self, body + Vector2(-facing * 24.0, -28.0), 128.0, fall, colours, over, 0.36, 2.6, 0.34)
+		CrestFx.jet(self, body + Vector2(-facing * 30.0, -62.0), foot + Vector2(facing * 6.0, 0), 5.0, colours, over + 1, 0.05, 0.04, 0.22, {"ragged": 0.2}))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 62.0, colours, over, 0.36, 1.0)
+		CrestFx.shock(self, foot, 112.0, colours, under + 1, 0.46)
+		CrestFx.spray(self, body, "spark", colours, over + 2, {"count": 22, "speed": 190.0, "way": Vector2(facing * 0.4, -1.0), "spread": 44.0, "size": 4.8, "life": 0.5, "pull": 260.0})
+		_kick_up(foot, 14, 76.0)
+		_shake(3.2, Vector2(0.2, 1.0)))
+
+
+func _set_feet(strong := 1.0) -> void:
+	## Dust off both heels and a ring that closes in: nobody is moving this one.
+	var ring := CrestFx.shock(self, home, 92.0 * strong, colours, under + 1, 0.5)
+	ring.modulate.a = 0.85
+	for side: float in [-1.0, 1.0]:
+		_kick_up(home + Vector2(side * 8.0, 0), 6, 50.0, Vector2(side, -0.35))
+	CrestFx.spray(self, home + Vector2(0, -6), "spark", colours, over, {"count": 10, "speed": 46.0, "way": Vector2.UP, "spread": 36.0, "size": 3.4, "life": 0.6, "pull": -40.0})
+
+
+func _plant() -> void:
+	_at(contact * 0.45, _set_feet)
+	_at(contact * 0.45, func() -> void: _shake(1.0, Vector2(0, 1.0)))
+	if foot.distance_to(home) > 4.0:
+		_knock()
+
+
+func _breath() -> void:
+	# In for four, out for six.
+	CrestFx.spray(self, home + Vector2(0, -20), "ember", CrestFx.PALETTES.verdant, over, {"count": 14, "speed": 26.0, "way": Vector2.UP, "spread": 60.0, "size": 3.2, "life": 0.9, "pull": -26.0})
+	var ring := CrestFx.shock(self, home, 74.0, CrestFx.PALETTES.verdant, under + 1, contact + 0.35)
+	ring.modulate.a = 0.8
+	_at(contact, func() -> void:
+		CrestFx.pillar(self, home, 58.0, 26.0, CrestFx.PALETTES.verdant, caster.z_index - 1, 0.08, {}, 0.24)
+		CrestFx.shock(self, home, 104.0, CrestFx.PALETTES.verdant, under + 1, 0.55)
+		_light(home, 0.25, 0.6))
+
+
+func _focus() -> void:
+	_pull_in(home + Vector2(0, -20), contact * 0.8, 44.0)
+	_at(contact * 0.8, func() -> void: CrestFx.blast(self, home + Vector2(0, -20), 44.0, colours, caster.z_index - 1, 0.3, 0.6))
+	if foot.distance_to(home) > 4.0:
+		_leaf_cut()
+
+
+func _stone() -> void:
+	# A pocketful of helpful stones, one at a time.
+	var rock := Polygon2D.new()
+	rock.polygon = PackedVector2Array([Vector2(-2.6, -0.6), Vector2(-1.0, -2.4), Vector2(1.7, -2.0), Vector2(2.8, 0.4), Vector2(1.0, 2.2), Vector2(-1.8, 1.7)])
+	rock.color = Color("8d8273")
+	rock.z_index = over
+	rock.scale = Vector2.ONE * 1.7
+	rock.visible = false
+	add_child(rock)
+	var start := contact * 0.52
+	var from := hand + Vector2(0, -7)
+	_at(start, func() -> void:
+		rock.visible = true
+		CrestFx.jet(self, from, body + Vector2(0, -9), 3.0, CrestFx.DUST, over - 1, contact - start, 0.0, 0.16, {"ragged": 0.5})
+		var flight := rock.create_tween()
+		flight.tween_method(func(t: float) -> void:
+			rock.position = from.lerp(body, t) + Vector2(0, -20.0 * sin(PI * t))
+			rock.rotation = t * 9.0 * facing, 0.0, 1.0, contact - start)
+		# It goes on its way afterwards, up and off.
+		flight.tween_method(func(t: float) -> void:
+			rock.position = body + Vector2(-facing * 26.0 * t if landed else facing * 60.0 * t, -22.0 * sin(PI * minf(t * 1.1, 1.0)) + 17.0 * t * t)
+			rock.modulate.a = 1.0 - maxf(0.0, t - 0.7) / 0.3, 0.0, 1.0, 0.42)
+		flight.tween_callback(rock.queue_free))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 34.0, colours, over + 1, 0.26, 1.0)
+		CrestFx.spray(self, body, "shard", CrestFx.RUBBLE, over + 1, {"count": 8, "speed": 110.0, "size": 3.0, "life": 0.5, "pull": 260.0})
+		_shake(1.0))
+
+
+func _point() -> void:
+	# "There! THERE!" A line of light to the place that will hurt.
+	_at(contact * 0.5, func() -> void:
+		CrestFx.jet(self, hand, body, 2.6, colours, over, contact * 0.4, 0.10, 0.25, {"speed": 14.0}))
+	_at(contact, func() -> void:
+		var ring := CrestFx.shock(self, body, 58.0, CrestFx.PALETTES.ember, over + 1, 0.42, 1.0, 0.20)
+		ring.swell(Vector2.ONE * 1.5, Vector2.ONE * 0.6, 0.34)
+		CrestFx.blast(self, body, 26.0, CrestFx.PALETTES.ember, over + 2, 0.30, 1.4))
+
+
+func _rope() -> void:
+	# It has held a goat. Out in a loop, over his shoulders, and pulled tight.
+	var line := Line2D.new()
+	line.width = 1.8
+	line.default_color = Color("b98f58")
+	line.joint_mode = Line2D.LINE_JOINT_ROUND
+	line.z_index = over
+	add_child(line)
+	var from := hand + Vector2(0, -8)
+	var throw := contact * 0.55
+	var draw_to := func(reach: float, noose: float, sag: float) -> void:
+		var points := PackedVector2Array()
+		var end := from.lerp(body + Vector2(0, -3), reach)
+		for i in 9:
+			var t := i / 8.0
+			points.append(from.lerp(end, t) + Vector2(0, sag * sin(PI * t) - 16.0 * sin(PI * reach) * t))
+		var last := points[points.size() - 1]
+		for i in 15:
+			points.append(last + Vector2(cos(PI + TAU * i / 14.0) * noose + noose * facing, sin(TAU * i / 14.0) * noose * 0.42))
+		line.points = points
+	draw_to.call(0.0, 5.0, 0.0)
+	line.visible = false
+	_at(throw, func() -> void:
+		line.visible = true
+		var flight := line.create_tween()
+		flight.tween_method(func(t: float) -> void: draw_to.call(t, 5.0 + 7.0 * t, 7.0 * (1.0 - t)), 0.0, 1.0, contact - throw)
+		if landed:
+			flight.tween_method(func(t: float) -> void: draw_to.call(1.0, lerpf(12.0, 7.0, t), -2.0 * sin(t * TAU * 2.0)), 0.0, 1.0, 0.14).set_ease(Tween.EASE_OUT)
+			flight.tween_interval(0.30)
+		else:
+			flight.tween_method(func(t: float) -> void: draw_to.call(1.0 + 0.12 * t, 12.0, 26.0 * t), 0.0, 1.0, 0.24)
+		flight.tween_property(line, "modulate:a", 0.0, 0.16)
+		flight.tween_callback(line.queue_free))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 30.0, colours, over + 1, 0.24, 0.8)
+		CrestFx.shock(self, foot, 58.0, CrestFx.DUST, under + 1, 0.36)
+		_kick_up(foot, 9, 56.0, Vector2(-facing, -0.4))
+		_shake(1.6, Vector2(-1.0, 0.1)))
+
+
+# -- Almyra and Hale ----------------------------------------------------
+
+func _quake() -> void:
+	# The shield goes into the floor, and the floor goes to him.
+	_at(contact * 0.62, func() -> void:
+		_kick_up(home + Vector2(facing * 12.0, 0), 10, 60.0)
+		CrestFx.shock(self, home + Vector2(facing * 12.0, 0), 84.0, colours, under + 1, 0.4))
+	for i in 3:
+		_at(contact * 0.70 + contact * 0.10 * i, func() -> void:
+			var step := _stage_left(0.42 + 0.22 * i)
+			CrestFx.fissure(self, step, 48.0 + 8.0 * i, CrestFx.RUBBLE, under + 1, 0.9)
+			_rubble(step, 6, 110.0 + 20.0 * i))
+	_hit(func() -> void:
+		CrestFx.geyser(self, foot, Vector2(54, 62), colours, over - 1, 0.08, 0.06, 0.34)
+		CrestFx.blast(self, body, 72.0, colours, over, 0.40, 0.4)
+		CrestFx.shock(self, foot, 136.0, colours, under + 1, 0.5)
+		CrestFx.fissure(self, foot, 82.0, colours, under + 1, 1.1)
+		_rubble(foot, 20, 190.0)
+		_kick_up(foot, 14, 80.0)
+		_shake(4.4, Vector2(0.15, 1.0)))
+
+
+func _toss() -> void:
+	# Out, off his chin, and back to her arm.
+	var disc := Node2D.new()
+	disc.z_index = over + 1
+	disc.visible = false
+	add_child(disc)
+	for ring: Array in [[8.0, colours[0]], [6.6, colours[1]], [2.6, colours[2]]]:
+		var plate := Polygon2D.new()
+		var points := PackedVector2Array()
+		for i in 14:
+			points.append(Vector2.from_angle(TAU * i / 14.0) * float(ring[0]))
+		plate.polygon = points
+		plate.color = ring[1]
+		disc.add_child(plate)
+	disc.scale = Vector2(1.0, 0.5)
+	var start := contact * 0.55
+	_at(start, func() -> void:
+		disc.visible = true
+		CrestFx.jet(self, hand - Vector2(facing * 10.0, 0), body, 6.0, colours, over - 1, contact - start, 0.02, 0.20, {"ragged": 0.4, "speed": 12.0})
+		var flight := disc.create_tween()
+		flight.tween_property(disc, "position", body, contact - start).from(hand).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		flight.tween_method(func(t: float) -> void:
+			disc.position = body.lerp(hand, t) + Vector2(0, -34.0 * sin(PI * t)), 0.0, 1.0, 0.34)
+		flight.tween_callback(disc.queue_free))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 50.0, colours, over + 2, 0.32, 0.9)
+		CrestFx.spray(self, body, "spark", colours, over + 2, {"count": 14, "speed": 160.0, "way": Vector2(-facing * 0.3, -1.0), "spread": 50.0, "size": 4.2, "life": 0.4, "pull": 220.0})
+		_shake(1.8))
+
+
+func _curse() -> void:
+	# It closes on him from outside, and then it is on him.
+	CrestFx.spray(self, hand, "ember", colours, over, {"count": 8, "speed": 30.0, "size": 3.0, "life": 0.5, "pull": 0.0})
+	_at(contact * 0.35, func() -> void:
+		_pull_in(body, contact * 0.6, 52.0)
+		var ring := CrestFx.vortex(self, foot, 92.0, colours, under + 1, {"power": 0.0, "spin": 5.0, "twist": 2.4})
+		ring.scale = Vector2(1.0, 0.34)
+		ring.drive("power", 0.0, 1.0, contact * 0.55)
+		ring.drive("power", 1.0, 0.0, 0.4, contact * 0.65 + 0.25)
+		ring.gone(contact * 0.65 + 0.7))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 48.0, colours, over + 1, 0.42, 0.3)
+		for k in 3:
+			var from := body + Vector2(-15.0 + 15.0 * k, 22.0)
+			CrestFx.jet(self, from, from + Vector2(0, -52.0), 4.0, colours, over, 0.16, 0.08, 0.30, {"hollow": 0.6, "speed": 7.0})
+		_shake(1.6))
+
+
+func _voidfire() -> void:
+	_gathering(34.0, 0.0, contact * 0.7)
+	_at(contact * 0.5, func() -> void: CrestFx.shock(self, foot, 78.0, colours, under + 1, contact * 0.5))
+	_hit(func() -> void:
+		CrestFx.pillar(self, foot, 122.0, 44.0, colours, over - 1, 0.10, {}, 0.24)
+		CrestFx.blast(self, body, 84.0, colours, over + 1, 0.48, 0.8)
+		CrestFx.shock(self, foot, 150.0, colours, under + 1, 0.55)
+		CrestFx.fissure(self, foot, 78.0, colours, under + 1, 1.1)
+		CrestFx.spray(self, foot, "ember", colours, over + 2, {"count": 38, "speed": 150.0, "way": Vector2.UP, "spread": 44.0, "size": 4.2, "life": 1.0, "pull": -30.0})
+		_light(foot, 0.5, 0.7)
+		_shake(4.2, Vector2(0.1, 1.0)))
+
+
+# -- Greymaw ------------------------------------------------------------
+
+func _rake(at: Vector2, way: float, size: float, gap := 9.0) -> void:
+	## Three claws, never quite together.
+	var turned := way if facing > 0 else PI - way
+	var across := Vector2.from_angle(turned + PI / 2.0)
+	for i in 3:
+		_at(0.014 * i, func() -> void:
+			var from := at + across * gap * (i - 1) - Vector2.from_angle(turned) * size * 0.40
+			CrestFx.slash(self, from, size, turned, colours, over + i, 0.32, 2.2, 0.22))
+
+
+func _claws() -> void:
+	_at(contact - 0.05, func() -> void: _rake(body, 0.75, 70.0))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 40.0, colours, over + 3, 0.28, 0.6)
+		CrestFx.spray(self, body, "spark", colours, over + 3, {"count": 14, "speed": 150.0, "way": Vector2(facing, 0.4), "spread": 34.0, "size": 4.0, "life": 0.38, "pull": 200.0})
+		_shake(1.8))
+
+
+func _rend() -> void:
+	_at(contact - 0.12, func() -> void: _rake(body, -0.70, 74.0))
+	_at(contact - 0.03, func() -> void: _rake(body, 0.80, 92.0, 11.0))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 58.0, colours, over + 3, 0.34, 0.8)
+		CrestFx.shock(self, foot, 88.0, colours, under + 1, 0.40)
+		CrestFx.spray(self, body, "spark", colours, over + 3, {"count": 24, "speed": 190.0, "way": Vector2(facing, 0.2), "spread": 44.0, "size": 4.6, "life": 0.45, "pull": 200.0})
+		_shake(2.8))
+
+
+func _bite() -> void:
+	# Two jaws, closing on the same place.
+	_at(contact - 0.06, func() -> void:
+		for row: float in [-1.0, 1.0]:
+			var way := (0.95 if facing > 0 else PI - 0.95) * -row
+			var jaw := CrestFx.slash(self, body + Vector2(-facing * 12.0, row * 24.0), 72.0, way, colours, over + 1, 0.30, 2.0, 0.44)
+			jaw.glide(body + Vector2(-facing * 12.0, row * 24.0), body + Vector2(0, row * 7.0), 0.09)
+			CrestFx.spray(self, body + Vector2(0, row * 15.0), "shard", colours, over + 2, {"count": 5, "speed": 60.0, "way": Vector2(0, -row), "spread": 20.0, "size": 4.0, "life": 0.22, "pull": 0.0}))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 52.0, colours, over, 0.32, 0.5)
+		CrestFx.shock(self, foot, 72.0, colours, under + 1, 0.36)
+		_kick_up(foot, 8, 54.0)
+		_shake(2.2))
+
+
+func _maul() -> void:
+	_at(contact * 0.45, func() -> void: _kick_up(home, 14, 76.0, Vector2(-facing, -0.4)))
+	_at(contact - 0.04, func() -> void: _rake(body, 1.05, 104.0, 13.0))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 74.0, colours, over + 3, 0.40, 0.7)
+		CrestFx.shock(self, foot, 142.0, colours, under + 1, 0.5)
+		CrestFx.fissure(self, foot, 62.0, CrestFx.RUBBLE, under + 1, 0.9)
+		_rubble(foot, 12, 150.0)
+		_kick_up(foot, 20, 92.0, Vector2(facing * 0.3, -0.5))
+		_shake(4.4, Vector2(0.2, 1.0)))
+
+
+# -- The Riven ----------------------------------------------------------
+
+func _chill() -> void:
+	# The warmth goes out of the air round him, and comes back as splinters.
+	_pull_in(body, contact * 0.85, 60.0)
+	_hit(func() -> void:
+		_shatter(body, 14, 110.0)
+		CrestFx.blast(self, body, 44.0, colours, over + 1, 0.34, 0.9)
+		var ring := CrestFx.shock(self, body, 72.0, colours, over + 1, 0.44, 1.0, 0.20)
+		ring.scale = Vector2(0.8, 1.0)
+		CrestFx.shock(self, foot, 68.0, colours, under + 1, 0.4)
+		_shake(1.6))
+
+
+func _beam() -> void:
+	# Everything it has been holding, in one line.
+	_gathering(48.0, 0.0, contact * 0.80)
+	_at(contact - 0.07, func() -> void:
+		CrestFx.jet(self, hand, body + Vector2(facing * 40.0, 0), 28.0, colours, over, 0.07, 0.16, 0.26, {"speed": 14.0, "flare": 0.7, "ragged": 0.5}))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 82.0, colours, over + 1, 0.46, 1.2)
+		CrestFx.shock(self, foot, 118.0, colours, under + 1, 0.48)
+		CrestFx.spray(self, body, "spark", colours, over + 2, {"count": 30, "speed": 220.0, "way": Vector2(facing, -0.1), "spread": 40.0, "size": 4.6, "life": 0.5, "pull": 40.0})
+		_light(foot, 0.4, 0.5)
+		_shake(3.8))
+
+
+func _fist() -> void:
+	_at(contact - 0.06, func() -> void:
+		CrestFx.jet(self, body + Vector2(-facing * 16.0, -46.0), body + Vector2(0, 8), 20.0, colours, over, 0.05, 0.02, 0.18, {"ragged": 0.5, "flare": 0.4}))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 54.0, colours, over + 1, 0.34, 0.5)
+		CrestFx.shock(self, foot, 104.0, colours, under + 1, 0.44)
+		_rubble(foot, 9, 130.0)
+		_kick_up(foot, 10, 64.0)
+		_shake(2.4, Vector2(0.15, 1.0)))
+
+
+func _grind() -> void:
+	for i in 4:
+		_at(contact * (0.58 + 0.10 * i), func() -> void:
+			var step := _stage_left(0.35 + 0.17 * i)
+			CrestFx.fissure(self, step, 44.0 + 6.0 * i, colours, under + 1, 1.0)
+			CrestFx.pillar(self, step, 26.0 + 7.0 * i, 12.0, colours, over - 1, 0.02, {}, 0.24)
+			_rubble(step, 5, 100.0))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 70.0, colours, over + 1, 0.40, 0.7)
+		CrestFx.pillar(self, foot, 86.0, 32.0, colours, over - 1, 0.06, {}, 0.24)
+		CrestFx.shock(self, foot, 128.0, colours, under + 1, 0.5)
+		_rubble(foot, 16, 180.0)
+		_shake(4.0, Vector2(0.2, 1.0)))
+
+
+func _topple() -> void:
+	# It simply lets itself come down on you.
+	_at(contact - 0.08, func() -> void:
+		var fall := 1.15 if facing > 0 else PI - 1.15
+		CrestFx.slash(self, body + Vector2(-facing * 26.0, -30.0), 136.0, fall, colours, over, 0.36, 2.4, 0.42))
+	_hit(func() -> void:
+		CrestFx.blast(self, body + Vector2(0, 8), 90.0, colours, over + 1, 0.46, 0.5)
+		CrestFx.shock(self, foot, 176.0, colours, under + 1, 0.58)
+		CrestFx.shock(self, foot, 92.0, colours, under + 2, 0.36)
+		CrestFx.fissure(self, foot, 104.0, colours, under + 1, 1.2)
+		_rubble(foot, 24, 210.0)
+		_kick_up(foot, 24, 104.0, Vector2(0, -0.6))
+		_light(foot, 0.4, 0.5)
+		_shake(5.4, Vector2(0.1, 1.0)))
+
+
+func _ring_out(size: float, seconds: float) -> void:
+	## One stroke of something very large and a long way down.
+	CrestFx.shock(self, home, size, colours, under + 1, seconds)
+	var halo := CrestFx.shock(self, home + Vector2(0, -26), size * 0.62, colours, caster.z_index - 1, seconds, 1.0, 0.12)
+	halo.modulate.a = 0.7
+
+
+func _pulse() -> void:
+	_at(contact * 0.30, func() -> void: _ring_out(150.0, 0.55))
+	_hit(func() -> void:
+		CrestFx.pillar(self, foot, 62.0, 22.0, colours, over - 1, 0.04, {}, 0.24)
+		CrestFx.blast(self, body, 46.0, colours, over + 1, 0.34, 0.6)
+		CrestFx.shock(self, foot, 74.0, colours, under + 1, 0.40)
+		_shake(1.8, Vector2(0, 1.0)))
+
+
+func _knell() -> void:
+	# Three strokes. The third is for him.
+	for i in 3:
+		_at(contact * (0.16 + 0.30 * i), func() -> void:
+			_ring_out(120.0 + 60.0 * i, 0.62)
+			_shake(1.2 + 0.6 * i, Vector2(0, 1.0)))
+	_hit(func() -> void:
+		CrestFx.pillar(self, foot, 118.0, 42.0, colours, over - 1, 0.09, {}, 0.24)
+		CrestFx.blast(self, body, 86.0, colours, over + 1, 0.46, 1.0)
+		CrestFx.shock(self, foot, 160.0, colours, under + 1, 0.56)
+		CrestFx.fissure(self, foot, 86.0, colours, under + 1, 1.1)
+		CrestFx.spray(self, foot, "ember", colours, over + 2, {"count": 30, "speed": 150.0, "way": Vector2.UP, "spread": 46.0, "size": 4.0, "life": 0.9, "pull": -20.0})
+		_light(foot, 0.45, 0.6)
+		_shake(4.6, Vector2(0, 1.0)))
+
+
+func _seal() -> void:
+	# The bronze closes round it.
+	_pull_in(home + Vector2(0, -24), contact * 0.8, 54.0)
+	for i in 3:
+		_at(contact * 0.35 + 0.09 * i, func() -> void:
+			var band := CrestFx.shock(self, home + Vector2(0, -6.0 - 15.0 * i), 64.0, colours, caster.z_index + 1, 0.55, 0.34, 0.16)
+			band.swell(Vector2.ONE * 1.5, Vector2.ONE * 0.9, 0.42))
+
+
+# -- The Sealed Choir ---------------------------------------------------
+
+func _toll() -> void:
+	for i in 2:
+		_at(contact * (0.30 + 0.26 * i), func() -> void: _ring_out(130.0 + 46.0 * i, 0.60))
+	_hit(func() -> void:
+		var wall := CrestFx.shock(self, body, 88.0, colours, over + 1, 0.42, 1.0, 0.18)
+		wall.scale = Vector2(0.5, 1.0)
+		CrestFx.blast(self, body, 50.0, colours, over, 0.34, 0.4)
+		CrestFx.shock(self, foot, 84.0, colours, under + 1, 0.42)
+		_shake(2.0, Vector2(facing, 0.4)))
+
+
+func _dirge() -> void:
+	# Four voices, one after another, and none of them kind.
+	var mouth := home + Vector2(facing * 14.0, -30)
+	for i in 4:
+		_at(contact * (0.40 + 0.12 * i), func() -> void:
+			var from := mouth + Vector2(0, -13.0 + 9.0 * i)
+			CrestFx.jet(self, from, body + Vector2(0, -8.0 + 5.0 * i), 4.5, colours, over, contact * 0.14, 0.10, 0.26, {"hollow": 0.7, "speed": 9.0, "ragged": 0.3}))
+	_curse()
+
+
+func _requiem() -> void:
+	_at(0.0, func() -> void: _gathering(86.0, 0.0, contact * 0.85))
+	for i in 3:
+		_at(contact * (0.20 + 0.25 * i), func() -> void:
+			_ring_out(150.0 + 70.0 * i, 0.7)
+			_shake(1.4 + 0.6 * i, Vector2(0, 1.0)))
+	_at(contact, func() -> void:
+		CrestFx.shock(self, home, 330.0, colours, under + 1, 0.7)
+		for mark in marks:
+			var at := mark.home_position
+			CrestFx.pillar(self, at, 132.0, 38.0, colours, over - 1, 0.10, {}, 0.24)
+			CrestFx.blast(self, at + Vector2(0, -19), 74.0, colours, over + 1, 0.46, 1.0)
+			CrestFx.fissure(self, at, 74.0, colours, under + 1, 1.1)
+			CrestFx.spray(self, at, "ember", colours, over + 2, {"count": 22, "speed": 140.0, "way": Vector2.UP, "spread": 40.0, "size": 4.0, "life": 1.0, "pull": -24.0})
+		_light(foot, 0.6, 0.8)
+		_shake(5.6, Vector2(0, 1.0)))
+
+
+# -- The first night it is his ------------------------------------------
+
+func _flare() -> void:
+	_gathering(38.0, 0.0, contact * 0.82)
+	_at(contact - 0.06, func() -> void:
+		CrestFx.jet(self, hand, body + Vector2(facing * 16.0, 0), 21.0, colours, over, 0.06, 0.09, 0.24, {"speed": 13.0, "flare": 0.7}))
+	_hit(func() -> void:
+		CrestFx.blast(self, body, 66.0, colours, over + 1, 0.42, 1.2)
+		CrestFx.shock(self, foot, 88.0, colours, under + 1, 0.44)
+		CrestFx.spray(self, body, "spark", colours, over + 2, {"count": 20, "speed": 190.0, "size": 4.2, "life": 0.45, "pull": 0.0, "drag": 110.0})
+		_shake(2.4))
+
+
+func _spill() -> void:
+	var core := home + Vector2(0, -20)
+	_pull_in(core, contact * 0.8, 60.0)
+	var storm := CrestFx.vortex(self, core, 84.0, colours, caster.z_index - 1, {"power": 0.0, "spin": 7.0})
+	storm.drive("power", 0.0, 1.0, contact * 0.6)
+	storm.drive("power", 1.0, 0.0, 0.3, contact)
+	storm.gone(contact + 0.35)
+	_hit(func() -> void:
+		CrestFx.jet(self, core, body + Vector2(facing * 40.0, 0), 36.0, colours, over, 0.06, 0.14, 0.28, {"speed": 14.0, "flare": 0.8, "ragged": 0.6})
+		CrestFx.blast(self, body, 104.0, colours, over + 1, 0.52, 1.3)
+		CrestFx.pillar(self, foot, 92.0, 34.0, colours, over - 1, 0.06, {}, 0.24)
+		CrestFx.shock(self, foot, 156.0, colours, under + 1, 0.58)
+		CrestFx.fissure(self, foot, 84.0, colours, under + 1, 1.1)
+		CrestFx.spray(self, body, "ember", colours, over + 2, {"count": 34, "speed": 210.0, "size": 4.2, "life": 0.9, "pull": 60.0})
+		_light(foot, 0.5, 0.6)
+		_shake(4.6))

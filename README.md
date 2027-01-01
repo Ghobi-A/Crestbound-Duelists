@@ -125,7 +125,8 @@ commits changed generated outputs.
 - **Quick Battle** — pick any class, a Bonded Entity and a challenge (a
   same-class duel, Old Greymaw, the Sealed Choir, a 3v3 skirmish). It
   never touches the story save.
-- **Settings** — volume per channel and the graphics preset.
+- **Settings** — volume per channel, the graphics preset, and World view:
+  HD-2D (the default) or the painted 2D map.
 - **Credits**, **Watch Opening** and **Controls**.
 
 In the field, **X/Esc** opens the menu: party, status, loadouts, Crests,

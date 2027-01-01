@@ -44,14 +44,16 @@ var _air: Node2D            # ambient motes, behind the fighting plane
 var _look: Dictionary
 
 
-func build(stage_: Node2D, mood: String) -> void:
+func build(stage_: Node2D, mood: String, flat := true) -> void:
+	## `flat`: the backdrop is a picture; the HD-2D stage has depth of its own.
 	stage = stage_
 	_framing = stage.get_parent() as Node2D
 	if not GraphicsSettings.lighting():
 		set_process(false)
 		return
 	_look = LOOKS[mood]
-	_build_depth()
+	if flat:
+		_build_depth()
 	_build_particles()
 	_build_foreground(str(_look.foreground))
 

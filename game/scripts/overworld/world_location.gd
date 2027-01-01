@@ -13,6 +13,7 @@ var _turn_back := Vector2i.ZERO  # its step_back, applied when the line closes
 var _trade: TradePanel
 var _minigame: MiniGameOverlay
 var _resident_stage := ""
+var _people: Array = []         # which of the location's npcs stand here now
 var _npc_tiles: Dictionary = {}
 var _blocked: Dictionary = {}
 var _doors: Dictionary = {}
@@ -37,6 +38,12 @@ var _encounter_state: Dictionary = {}
 var _trainers: Dictionary = {}
 var _menu_open := false
 var _pause: PauseMenu
+var _company: RoadCompany       # who walks with Kai, runs from him, or talks as he goes
+const PARTY_SETUP_SCENE := "res://scenes/ui/party_setup.tscn"
+const BATTLE_SCENE := "res://scenes/battle/party_battle.tscn"
+var _pending_opening := ""      # "surprise" when Kai came at them from behind
+const VIEW_GROUP := "world_view"
+var _view: Hd2dWorld            # the 3D picture of this map, when it is chosen
 
 func _ready() -> void:
 	process_priority = 10   # after the player has moved this frame
@@ -63,6 +70,9 @@ func _ready() -> void:
 	_build_camera()
 	_hud = WorldHud.new()
 	add_child(_hud)
+	_company = RoadCompany.new()
+	add_child(_company)
+	_company.setup(self, _hud)
 	_trade = TradePanel.new()
 	add_child(_trade)
 	_minigame = MiniGameOverlay.new()
@@ -73,6 +83,8 @@ func _ready() -> void:
 	_pause.closed.connect(_on_menu_closed)
 	_pause.save_requested.connect(_on_menu_save)
 	_pause.title_requested.connect(func() -> void: SceneTransition.change_scene("res://scenes/boot/boot.tscn"))
+	add_to_group(VIEW_GROUP)
+	refresh_view()
 	_hud.show_location(str(definition.get("hud_name", definition.name)).to_upper())
 	GameState.current_scene = str(definition.scene)
 	GameState.location_id = location_id
@@ -84,6 +96,16 @@ func _ready() -> void:
 	SaveManager.save_game()
 	# Story beats that start as Kai arrives (authored "triggers" with no area).
 	_arrival_triggers()
+
+func refresh_view() -> void:
+	## Shows the map as the "World view" setting says, now and when it changes.
+	var can := definition.has("painted") or definition.has("painted_interior")
+	if GraphicsSettings.hd2d() and can and _view == null:
+		_view = Hd2dWorld.show_for(self)
+	elif not GraphicsSettings.hd2d() and _view != null:
+		_view.free()
+		_view = null
+
 
 func _build_world() -> void:
 	if definition.has("painted"):
@@ -171,18 +193,29 @@ func _refresh_interactions() -> void:
 func _refresh_story_state() -> void:
 	# A conversation can open a pickup or move the cordon without a map load.
 	_refresh_interactions()
-	if _resident_stage != GameState.story_stage:
+	_refresh_people()
+	_company.refresh()
+	_hud.refresh_objective()
+
+
+func _refresh_people() -> void:
+	## Rebuilt only when somebody has come or gone.
+	if _resident_stage != GameState.story_stage or _present_people() != _people:
 		for npc in _npc_tiles.values():
 			remove_child(npc)
 			npc.queue_free()
 		_npc_tiles.clear()
 		_trainers.clear()
 		_build_npcs()
-	_hud.refresh_objective()
+
+
+func _present_people() -> Array:
+	return range(definition.npcs.size()).filter(func(i: int) -> bool: return WorldCatalog.present(definition.npcs[i]))
 
 
 func _build_npcs() -> void:
 	_resident_stage = GameState.story_stage
+	_people = _present_people()
 	for item in definition.npcs:
 		if not WorldCatalog.present(item): continue
 		var npc := OverworldNPC.new()
@@ -420,7 +453,7 @@ func context_verb() -> String:
 		var place := str(destination.get("hud_name", destination.get("name", ""))).trim_prefix("THE ").capitalize()
 		return "%s: %s" % [str(exit.get("verb", "Travel")), place] if place != "" else str(exit.get("verb", "Travel"))
 	var target := _player.tile + _player.facing
-	if _npc_tiles.has(target): return "Talk"
+	if _npc_tiles.has(target): return "Surprise" if _unseen(target) else "Talk"
 	if _doors.has(target): return "Inspect" if _doors[target].locked else str(_doors[target].verb)
 	if _interactions.has(target): return str(_interactions[target].verb)
 	return ""
@@ -463,12 +496,13 @@ func _try_interact() -> void:
 		_player.reach()
 	if _npc_tiles.has(target):
 		# Whoever you talk to turns to face you, whichever side you came from.
+		var unseen := _unseen(target)
 		_npc_tiles[target].face(-_player.facing)
 		if _trainers.has(target):
 			var trainer: Dictionary = _trainers[target]
 			if GameState.has_flag(str(trainer.id) + "_defeated"):
 				_show_text(str(trainer.after), str(trainer.name), str(trainer.get("sprite_key", "")))
-			else: _engage_trainer(trainer, false)
+			else: _engage_trainer(trainer, false, unseen)
 		elif location_id == "gell_shop" and _npc_tiles[target].npc_name == "Gell" \
 				and (GameState.story_stage == "legacy" or GameState.has_flag("talked_gell_story")):
 			# Gell has his say once; after that, talking to him is shopping.
@@ -582,12 +616,22 @@ func _on_dialogue_finished(_key: String) -> void:
 		var encounter := _pending_world_encounter
 		_pending_world_encounter = ""
 		_remember_position()
-		if GameState.begin_world_battle(encounter, _pending_victory_flag):
+		var opening := _pending_opening
+		_pending_opening = ""
+		if GameState.begin_world_battle(encounter, _pending_victory_flag, opening):
 			_player.movement_locked = true
 			SaveManager.save_game()
 			var hidden := bool(GameData.get_encounter(encounter).get("hidden", false))
-			SceneTransition.change_scene("res://scenes/ui/party_setup.tscn", "defeat" if hidden else "spectral")
+			SceneTransition.change_scene(_battle_door(encounter, hidden), "defeat" if hidden else "spectral")
 		_engagement_busy = false
+
+static func _battle_door(encounter_id: String, hidden: bool) -> String:
+	## A Duelist on their own has no line to arrange, so the fight starts at
+	## once. Badly hurt, the party screen still offers the way back.
+	var alone := int(GameData.get_encounter(encounter_id).get("player_slots", 3)) == 1
+	var hurt := GameState.party.is_empty() or GameState.badly_hurt(GameState.party[0], GameState.member_hp(GameState.party[0]))
+	return BATTLE_SCENE if alone and not hurt and not hidden else PARTY_SETUP_SCENE
+
 
 func _on_minigame_finished(_won: bool, lines: Array) -> void:
 	_player.movement_locked = false
@@ -611,6 +655,7 @@ func _remember_position() -> void:
 func _on_player_stepped(tile: Vector2i) -> void:
 	_remember_position()
 	if not encounters_allowed(): return
+	_company.stepped(tile)
 	if _run_triggers(tile, false): return
 	var grace := int(_encounter_state.get("cooldown", 0)) > 0
 	if not grace:
@@ -648,9 +693,18 @@ func _show_text(text: String, speaker: String = "", sprite_key: String = "") -> 
 	_dialogue._dialogue_data[event_key] = [entry]
 	_play_dialogue(event_key)
 
-func _engage_trainer(trainer: Dictionary, alerted: bool) -> void:
+func _unseen(tile: Vector2i) -> bool:
+	## Kai is about to speak to somebody still waiting for a fight, from
+	## anywhere but in front of them.
+	if not _trainers.has(tile) or GameState.has_flag(str(_trainers[tile].id) + "_defeated"):
+		return false
+	return _player.tile - tile != WorldCatalog.tile(_trainers[tile].facing)
+
+
+func _engage_trainer(trainer: Dictionary, alerted: bool, unseen := false) -> void:
 	if not encounters_allowed(): return
 	_engagement_busy = true
+	_pending_opening = "surprise" if unseen else ""
 	_player.movement_locked = true
 	_pending_world_encounter = str(trainer.encounter)
 	_pending_victory_flag = str(trainer.id) + "_defeated"
@@ -665,7 +719,7 @@ func _engage_trainer(trainer: Dictionary, alerted: bool) -> void:
 		await get_tree().create_timer(0.45).timeout
 		if not is_inside_tree(): return
 		marker.queue_free()
-	_show_text(str(trainer.intro), str(trainer.name), str(trainer.get("sprite_key", "")))
+	_show_text(str(trainer.get("surprised", trainer.intro) if unseen else trainer.intro), str(trainer.name), str(trainer.get("sprite_key", "")))
 
 func _location_started() -> void:
 	pass
@@ -678,8 +732,8 @@ func _arrival_triggers() -> void:
 	while SceneTransition._busy:
 		if not is_inside_tree(): return
 		await get_tree().process_frame
-	if is_inside_tree():
-		_run_triggers(_player.tile, true)
+	if is_inside_tree() and not _run_triggers(_player.tile, true):
+		_company.speak(_player.tile, true)
 
 
 func _step_player_back(direction: Vector2i) -> void:

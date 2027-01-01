@@ -1037,7 +1037,7 @@ def load_equipment() -> dict[str, dict]:
     return copy.deepcopy(_equipment())
 
 
-_PASSIVE_EFFECTS = ("survive_lethal", "contact_retaliation")
+_PASSIVE_EFFECTS = ("survive_lethal", "contact_retaliation", "cover_on_brace")
 
 
 @lru_cache(maxsize=1)
@@ -1054,6 +1054,8 @@ def _passives() -> dict[str, dict]:
                 share = effect.get("share")
                 if not isinstance(share, (int, float)) or not 0 < share <= 1:
                     raise DataValidationError(f"{where}: contact_retaliation needs a 'share' in (0, 1].")
+                continue
+            if effect["type"] == "cover_on_brace":
                 continue
             if not isinstance(effect.get("charges"), int) or effect["charges"] < 1:
                 raise DataValidationError(f"{where}: survive_lethal needs a positive integer 'charges'.")
@@ -1238,6 +1240,12 @@ def _quests() -> dict[str, dict]:
             if step["flag"] in seen_flags:
                 raise DataValidationError(f"{where}: step flag '{step['flag']}' is already used by {seen_flags[step['flag']]}.")
             seen_flags[step["flag"]] = quest_id
+        if "guides" in record and record["guides"] not in {step["flag"] for step in steps}:
+            raise DataValidationError(f"{where}: guides must be one of its step flags.")
+        ends = record.get("lapses")
+        if ends is not None and (not isinstance(ends, dict) or set(ends) != {"at", "unless"}
+                                 or ends["unless"] not in {step["flag"] for step in steps}):
+            raise DataValidationError(f"{where}: lapses needs `at` (a story stage) and `unless` (one of its step flags).")
         validate_reward(where, record.get("reward", {}))
     return records
 

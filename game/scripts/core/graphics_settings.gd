@@ -12,7 +12,14 @@ const LOW := "low"
 const PRESETS := [HIGH, MEDIUM, LOW]
 const PATH := "user://settings.cfg"
 
+## How the world is shown: the same map stood up in 3D (scripts/hd2d), which
+## a new player starts with, or painted flat. Both play exactly alike, and
+## Settings > World view changes it at any time.
+const PAINTED := "painted"
+const HD2D := "hd2d"
+
 static var _preset := ""
+static var _view := ""
 
 
 static func preset() -> String:
@@ -38,6 +45,27 @@ static func set_preset(value: String) -> void:
 static func cycle() -> String:
 	set_preset(PRESETS[(PRESETS.find(preset()) + 1) % PRESETS.size()])
 	return preset()
+
+
+static func view() -> String:
+	if _view == "":
+		var config := ConfigFile.new()
+		_view = str(config.get_value("graphics", "view", HD2D)) if config.load(PATH) == OK else HD2D
+		if not _view in [PAINTED, HD2D]:
+			_view = HD2D
+	return _view
+
+
+static func hd2d() -> bool:
+	return view() == HD2D
+
+
+static func set_view(value: String) -> void:
+	_view = HD2D if value == HD2D else PAINTED
+	var config := ConfigFile.new()
+	config.load(PATH)
+	config.set_value("graphics", "view", _view)
+	config.save(PATH)
 
 
 static func terrain_detail() -> float:

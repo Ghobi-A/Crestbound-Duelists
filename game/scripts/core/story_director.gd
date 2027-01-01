@@ -50,7 +50,11 @@ static func apply(effects: Dictionary) -> Array:
 	for member_id in effects.get("leave", []):
 		GameState.remove_member(str(member_id))
 	if effects.has("rewards"):
-		lines += GameState.apply_rewards(effects.rewards)
+		var found := GameState.apply_rewards(effects.rewards)
+		lines += found
+		if not found.is_empty():
+			# Shown once the conversation closes, with the journal's own notices.
+			GameState.quest_updated.emit("", "Received: " + ", ".join(PackedStringArray(found)))
 	if effects.has("pay"):
 		GameState.crowns = maxi(0, GameState.crowns - int(effects.pay))
 	if bool(effects.get("recover", false)):

@@ -9,7 +9,10 @@ const TEXT_SPEEDS := ["slow", "normal", "fast", "instant"]
 const TEXT_RATES := {"slow": 32.0, "normal": 55.0, "fast": 110.0, "instant": INF}
 const IMPACTS := ["full", "reduced", "off"]
 const IMPACT_SCALE := {"full": 1.0, "reduced": 0.4, "off": 0.0}
-const DEFAULTS := {"text_speed": "normal", "impact": "full", "minimap": true, "fullscreen": false}
+const BATTLE_SPEEDS := ["normal", "fast", "faster"]
+const BATTLE_RATES := {"normal": 1.0, "fast": 1.5, "faster": 2.25}
+const RUNS := ["hold", "always"]   # hold the run button to run, or run and hold it to walk
+const DEFAULTS := {"text_speed": "normal", "battle_speed": "normal", "run": "hold", "impact": "full", "minimap": true, "fullscreen": false}
 
 static var _values: Dictionary = {}
 
@@ -19,13 +22,20 @@ static func value(key: String) -> Variant:
 		var config := ConfigFile.new()
 		var loaded := config.load(PATH) == OK
 		for name: String in DEFAULTS:
-			_values[name] = config.get_value("comfort", name, DEFAULTS[name]) if loaded else DEFAULTS[name]
+			_values[name] = config.get_value("comfort", name, _first(name)) if loaded else _first(name)
 		# A hand-edited or damaged file falls back instead of failing.
 		if not TEXT_SPEEDS.has(_values.text_speed): _values.text_speed = DEFAULTS.text_speed
+		if not BATTLE_SPEEDS.has(_values.battle_speed): _values.battle_speed = DEFAULTS.battle_speed
+		if not RUNS.has(_values.run): _values.run = DEFAULTS.run
 		if not IMPACTS.has(_values.impact): _values.impact = DEFAULTS.impact
 		if not _values.minimap is bool: _values.minimap = DEFAULTS.minimap
 		if not _values.fullscreen is bool: _values.fullscreen = DEFAULTS.fullscreen
 	return _values[key]
+
+
+static func _first(key: String) -> Variant:
+	## What a new player starts with. A phone's pad has no run button to hold.
+	return "always" if key == "run" and InputDevice.touch_pad() else DEFAULTS[key]
 
 
 static func set_value(key: String, choice: Variant) -> void:
@@ -40,6 +50,8 @@ static func set_value(key: String, choice: Variant) -> void:
 static func step(key: String, direction: int) -> void:
 	match key:
 		"text_speed": set_value(key, TEXT_SPEEDS[clampi(TEXT_SPEEDS.find(value(key)) + direction, 0, TEXT_SPEEDS.size() - 1)])
+		"battle_speed": set_value(key, BATTLE_SPEEDS[clampi(BATTLE_SPEEDS.find(value(key)) + direction, 0, BATTLE_SPEEDS.size() - 1)])
+		"run": set_value(key, "hold" if value(key) == "always" else "always")
 		"impact": set_value(key, IMPACTS[clampi(IMPACTS.find(value(key)) - direction, 0, IMPACTS.size() - 1)])
 		"minimap": set_value(key, not value(key))
 		"fullscreen":
@@ -50,6 +62,16 @@ static func step(key: String, direction: int) -> void:
 static func text_rate() -> float:
 	## Characters per second.
 	return TEXT_RATES[value("text_speed")]
+
+
+static func battle_rate() -> float:
+	## How fast a round plays out once it is chosen.
+	return BATTLE_RATES[value("battle_speed")]
+
+
+static func runs(held: bool) -> bool:
+	## Whether Kai runs, given whether the run button is down.
+	return held != (value("run") == "always")
 
 
 static func impact() -> float:

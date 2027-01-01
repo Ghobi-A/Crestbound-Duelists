@@ -21,6 +21,17 @@ var _map_tile := Vector2i(-1, -1)
 var _map_target := Vector2i(-1, -1)
 var _pending_notices: Array[String] = []
 var _notice_showing := false
+var _caption: Control               # what is said in passing, foot of the screen
+var _captions: Array = []           # {speaker, line} still to come
+var _caption_speaker := ""
+var _caption_lines: Array = []
+var _caption_time := 0.0
+var _caption_age := 0.0
+const CAPTION_WIDTH := 196.0
+const CAPTION_FONT_SIZE := 7
+const CAPTION_LINE := 9.0
+const CAPTION_MIN := 1.3
+const CAPTION_PER_WORD := 0.23      # an easy reading pace while walking
 const NOTICE_SECONDS := 2.6
 const NOTICE_WIDTH := 180.0
 const NOTICE_PADDING := 6.0
@@ -62,6 +73,11 @@ func _ready() -> void:
 	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_map.draw.connect(_draw_minimap)
 	add_child(_map)
+	_caption = Control.new()
+	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_caption.modulate.a = 0.0
+	_caption.draw.connect(_draw_caption)
+	add_child(_caption)
 	GameState.quest_updated.connect(_on_quest_updated)
 	refresh_objective()
 	add_child(UiDecor.create("fade_right", Rect2(canvas.x - 150, canvas.y - HUD_HEIGHT, 150, HUD_HEIGHT)))
@@ -70,7 +86,12 @@ func _ready() -> void:
 func show_context(verb: String) -> void:
 	# The action you can take right now leads, lit; the menu stays behind it.
 	prompt.colour = UiStyle.TEXT if verb != "" else UiStyle.TEXT_DIM
-	prompt.set_items([["interact", verb], ["cancel", "Menu"]] if verb != "" else [["cancel", "Menu"]])
+	var items: Array = [["cancel", "Menu"]]
+	if verb != "":
+		items.push_front(["interact", verb])
+	elif not GameState.has_flag("has_run") and not InputDevice.touch_pad():
+		items.push_front(["run", "Hold to run"])   # until he has tried it once
+	prompt.set_items(items)
 	prompt.queue_redraw()
 
 func _on_quest_updated(_quest_id: String, text: String) -> void:
@@ -124,6 +145,59 @@ func _draw_minimap() -> void:
 	_map.draw_rect(plate, Color(UiStyle.GOLD, 0.55), false, 0.8)
 
 
+func say(speaker: String, lines: Array) -> void:
+	## Something said in passing: captions over the world, read while walking.
+	## They wait for a conversation or a menu to close, and never hold Kai up.
+	for line in lines:
+		_captions.append({"speaker": speaker, "line": str(line)})
+
+
+func _show_caption() -> void:
+	if _captions.is_empty():
+		return
+	var next: Dictionary = _captions.pop_front()
+	var name_width := UiStyle.text_width(str(next.speaker), CAPTION_FONT_SIZE, UiStyle.DISPLAY)
+	_caption_lines = UiStyle.wrap(str(next.line), CAPTION_WIDTH, CAPTION_FONT_SIZE, UiStyle.MEDIUM)
+	_caption_speaker = str(next.speaker)
+	var wide := name_width
+	for line in _caption_lines:
+		wide = maxf(wide, UiStyle.text_width(line, CAPTION_FONT_SIZE, UiStyle.MEDIUM))
+	var tall := _caption_lines.size() * CAPTION_LINE + (CAPTION_LINE if _caption_speaker != "" else 0.0) + 7.0
+	_caption.size = Vector2(wide + 18.0, tall)
+	_caption.position = Vector2((PresentationLayout.CANVAS.x - _caption.size.x) / 2.0, PresentationLayout.CANVAS.y - HUD_HEIGHT - 4.0 - tall).round()
+	_caption.queue_redraw()
+	_caption_time = CAPTION_MIN + str(next.line).split(" ").size() * CAPTION_PER_WORD
+	_caption_age = 0.0
+
+
+func _draw_caption() -> void:
+	var middle := _caption.size.x / 2.0
+	# Ink that thins out to either side, so the road shows round the words.
+	for side in [-1.0, 1.0]:
+		var edge: float = middle + side * (middle + 14.0)
+		_caption.draw_polygon(PackedVector2Array([Vector2(middle, 0), Vector2(edge, 0), Vector2(edge, _caption.size.y), Vector2(middle, _caption.size.y)]),
+			PackedColorArray([Color(0.03, 0.05, 0.08, 0.78), Color(0.03, 0.05, 0.08, 0.0), Color(0.03, 0.05, 0.08, 0.0), Color(0.03, 0.05, 0.08, 0.78)]))
+	var y := 8.5
+	if _caption_speaker != "":
+		UiStyle.draw_text(_caption, Vector2(0, y), _caption_speaker, CAPTION_FONT_SIZE, UiStyle.GOLD_BRIGHT, _caption.size.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.DISPLAY)
+		y += CAPTION_LINE
+	for line in _caption_lines:
+		UiStyle.draw_text(_caption, Vector2(0, y), line, CAPTION_FONT_SIZE, UiStyle.TEXT, _caption.size.x, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.MEDIUM)
+		y += CAPTION_LINE
+
+
+func _run_captions(delta: float) -> void:
+	if not visible:
+		return
+	if _caption_time <= 0.0:
+		_caption.modulate.a = 0.0
+		_show_caption()
+		return
+	_caption_age += delta
+	_caption_time -= delta
+	_caption.modulate.a = minf(clampf(_caption_age / 0.18, 0.0, 1.0), clampf(_caption_time / 0.3, 0.0, 1.0))
+
+
 func refresh_objective() -> void:
 	_aim_minimap()
 	var objective := QuestMap.objective(QuestMap.followed_quest())
@@ -137,7 +211,8 @@ func refresh_objective() -> void:
 	_notice.position.y = HUD_HEIGHT + (19 if _objective_plate.visible else 3)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_run_captions(delta)
 	if _notice_showing or _pending_notices.is_empty() or not visible:
 		return
 	_show_notice(_pending_notices.pop_front())

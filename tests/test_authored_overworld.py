@@ -11,7 +11,11 @@ def test_all_greymere_and_kai_classes_have_authored_sheets():
         if isinstance(value, dict):
             if "sprite_key" in value:
                 key = value["sprite_key"]
-                if key not in MANIFEST["aliases"]:
+                beast = ROOT / "game/assets/characters" / key / "overworld.json"
+                sheet = json.loads(beast.read_text()).get("sheet", "") if beast.is_file() else ""
+                if sheet:   # an animal, walking on a sheet of its own
+                    assert (ROOT / "game" / sheet.removeprefix("res://")).is_file()
+                elif key not in MANIFEST["aliases"]:
                     record = json.loads((ROOT / "game/assets/rework/characters.json").read_text())["characters"][key]
                     assert record["overworld"] and record["colour_key"] == "alpha"
             for item in value.values():
@@ -24,8 +28,8 @@ def test_all_greymere_and_kai_classes_have_authored_sheets():
         assert "aren/" + name in MANIFEST["aliases"]
 
 def test_frames_have_explicit_facings_bounds_and_feet():
-    # 19 residents and classes, 18 people drawn for Civara and Chapter Two, 11 dressed from other figures.
-    assert len(MANIFEST["entries"]) == 48
+    # 19 residents and classes, 18 people drawn for Civara and Chapter Two, 13 dressed from other figures.
+    assert len(MANIFEST["entries"]) == 50
     for entry in MANIFEST["entries"].values():
         assert (ROOT / "game" / entry["atlas"].removeprefix("res://")).is_file()
         assert entry["native_body_height"] > 0

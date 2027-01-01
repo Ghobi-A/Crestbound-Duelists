@@ -88,9 +88,14 @@
         "flag": "talked_silas_ridge",
         "id": "silas",
         "text": "Answer Elder Silas."
+      },
+      {
+        "flag": "duchess_found",
+        "id": "duchess",
+        "text": "Go after Duchess, the sixth goat."
       }
     ],
-    "summary": "Joey has a bad idea. Danfor has a lesson. Gell has opinions, Lena has bandages and Silas has a question about the old ridge."
+    "summary": "Joey has a bad idea. Danfor has a lesson. Gell has opinions, Lena has bandages and Silas has a question about the old ridge. Then Joey counts his goats again."
   },
   "main_hollow_court": {
     "giver": "Elder Silas",
@@ -473,7 +478,10 @@
       "crowns": 15,
       "items": {
         "clearwater": 2
-      }
+      },
+      "unlocks": [
+        "second_wind"
+      ]
     },
     "start_flag": "lena_herbs_asked",
     "steps": [
@@ -489,6 +497,48 @@
       }
     ],
     "summary": "Lena needs marshwort from the reeds by the Route 01 pond."
+  },
+  "side_other_end": {
+    "giver": "Wick",
+    "guides": "wick_helped",
+    "id": "side_other_end",
+    "kind": "side",
+    "lapses": {
+      "at": "incident",
+      "unless": "wick_helped"
+    },
+    "name": "The Other End",
+    "reward": {
+      "crowns": 40,
+      "items": {
+        "hi_potion": 1
+      },
+      "xp": 25
+    },
+    "start_flag": "wick_asked",
+    "steps": [
+      {
+        "flag": "route01_buyers_won",
+        "id": "hollow",
+        "text": "Stop the buyer's people at the ridge hollow, over the bridge, before dusk."
+      },
+      {
+        "flag": "wick_helped",
+        "id": "ledge",
+        "text": "Get Hobb off the ledge."
+      },
+      {
+        "flag": "rope_held",
+        "id": "rope",
+        "text": "Go down for Joey, and leave Wick holding the rope."
+      },
+      {
+        "flag": "wick_settled",
+        "id": "after",
+        "text": "Find Wick in Greymere when it's over."
+      }
+    ],
+    "summary": "Wick once stole a goat from you. He's in Greymere with his hat in his hands, because Hobb has met a man in good boots, and the man wants the ridge open before the fence goes up."
   },
   "side_ten_seconds": {
     "giver": "Liora Sen",

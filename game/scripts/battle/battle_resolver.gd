@@ -711,7 +711,13 @@ func _mirror_buff(actor: BattleUnit, stat_name: String, amount: int, duration: i
 
 
 func _apply_interception(actor: BattleUnit, target: BattleUnit, events: Array) -> BattleUnit:
-	## Storm Lion: a teammate's entity may take the hit instead.
+	## Cover (a Braced ally with the passive steps in front of the blow), then
+	## Storm Lion: a teammate's entity may take the hit instead. Mirrors Python.
+	for ally in runtime.living(target.team):
+		if ally != target and ally.is_braced() and not target.is_braced() and ally.covers():
+			events.append({"type": "intercept", "protector": ally, "original_target": target})
+			events.append({"type": "crest", "unit": ally, "event": "ally_protected"})
+			return ally
 	for ally in runtime.living(target.team):
 		if ally == target or not ally.is_alive():
 			continue

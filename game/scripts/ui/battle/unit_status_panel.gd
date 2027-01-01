@@ -43,9 +43,9 @@ func refresh() -> void:
 		_portrait.position = frame.position
 		_portrait.size = frame.size
 		_portrait.visible = size.x >= 44
-		_portrait.modulate = Color.WHITE if unit.is_alive() else Color(0.45, 0.45, 0.5)
+		_portrait.modulate = Color.WHITE if unit.seen_hp() > 0 else Color(0.45, 0.45, 0.5)
 	if _hp < 0.0:   # a new card opens on the true values
-		_hp = unit.hp_ratio()
+		_hp = unit.seen_ratio()
 		_hp_trail = _hp
 		_rs = unit.resonance / 100.0
 	set_process(true)
@@ -54,7 +54,7 @@ func refresh() -> void:
 
 func _process(delta: float) -> void:
 	## Gauges move to their new value instead of jumping; numbers never lag.
-	var hp := unit.hp_ratio()
+	var hp := unit.seen_ratio()
 	var resonance := unit.resonance / 100.0
 	if is_equal_approx(_hp, hp) and is_equal_approx(_hp_trail, hp) and is_equal_approx(_rs, resonance):
 		set_process(false)
@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 
 func status_tag() -> String:
 	## The single most important state, so it always fits under the portrait.
-	if not unit.is_alive(): return "DOWN"
+	if unit.seen_hp() <= 0: return "DOWN"
 	if unit.broken_rounds > 0: return "BREAK"
 	if unit.awakened and unit.awakening_rounds_left > 0: return "AWAKE"
 	if not unit.pending.is_empty(): return "WIND-UP"  # a telegraph lands next round: Brace
@@ -183,7 +183,7 @@ func _draw() -> void:
 	if unit.hp_hidden:
 		draw_rect(bar, Color("313144"))
 	else:
-		var low := unit.hp_ratio() <= 0.25
+		var low := unit.seen_ratio() <= 0.25
 		UiStyle.draw_bar(self, bar, _hp, UiStyle.HP_LOW if low else UiStyle.HP_FILL,
 			UiStyle.HP_LOW.lightened(0.2) if low else UiStyle.HP_FILL_LIGHT, _hp_trail)
 	if unit.team == "enemy" and alive:

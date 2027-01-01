@@ -31,7 +31,7 @@ static func build(parent: Node, rows: Array, occupied: Dictionary, quayside := f
 			if symbol == "#" and _touches(rows, cell, func(s): return s != "#" and s != "~") and _h(x, y, 301) % 2 == 0:
 				parent.add_child(_sprite(shrub, cell, SHRUB_WIDTH, _h(x, y, 302)))
 				placed += 1
-			elif symbol == "~" and not quayside and _h(x, y, 303) % 3 == 0:
+			elif symbol == "~" and not quayside and _h(x, y, 303) % 3 == 0 and not _touches(rows, cell, func(s): return s == "="):
 				# Rocks sit on the bank, nudged toward the land they touch, and
 				# sparsely: a narrow creek has a shore on both sides of every
 				# tile, so the old 1-in-2 rate filled it with rows of stones.

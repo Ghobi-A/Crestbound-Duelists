@@ -23,7 +23,8 @@ CHAPTER = {}
 for chapter in ("chapter_one", "chapter_two"):
     CHAPTER.update(json.loads((GAME / f"data/dialogue/{chapter}.json").read_text(encoding="utf-8")))
 LEGACY_KEYS = {"elara_intro", "mira_intro", "court_entrance", "post_battle", "battle_intro"}
-STORY_KEYS = LEGACY_KEYS | {key for key, entries in CHAPTER.items() if any(e.get("staging") for e in entries)}
+SIDE = json.loads((ROOT / "game/data/dialogue/side_quests.json").read_text(encoding="utf-8"))
+STORY_KEYS = LEGACY_KEYS | {key for key, entries in {**CHAPTER, **SIDE}.items() if any(e.get("staging") for e in entries)}
 
 
 def _staged(key: str) -> bool:
@@ -63,7 +64,7 @@ def test_staged_speakers_have_large_art_or_an_explicit_portrait_fallback():
             if not portrait:
                 continue  # narration
             sheet = _battle_sheet(portrait)
-            if portrait in ("clerk", "rusk"):  # they never fight, so they have a painting only
+            if portrait in ("clerk", "rusk", "senna"):  # they never fight, so they have a painting only
                 assert (GAME / f"assets/ui/art/characters/{portrait}.png").is_file()
                 continue
             assert sheet, f"{key}: {portrait} has no battle sheet to stage"

@@ -97,7 +97,10 @@ func _ready() -> void:
 	check("15 crowns" in found and "Potion" in found, "house chest names what was found: %s" % found)
 	check(GameState.collect_world_item(house_chest) == "Nothing else here." and GameState.crowns == purse + 15, "house chest pays once")
 	GameState.inventory["potion"] = 2
-	# Actual step handler performs LOS alert, dialogue and party setup.
+	# Actual step handler performs LOS alert, dialogue and party setup. Alone
+	# and fit, Kai goes straight into the fight; badly hurt, he is shown the
+	# party screen and may still walk away, which is the path driven here.
+	GameState.party[0].current_hp = 1
 	world._player.tile = Vector2i(11,18)
 	world._encounter_state.cooldown = 0
 	world._on_player_stepped(world._player.tile)
@@ -106,7 +109,7 @@ func _ready() -> void:
 	check(world._dialogue.active, "alert opens trainer dialogue")
 	close_dialogue()
 	await settled()
-	check(get_tree().current_scene.scene_file_path == "res://scenes/ui/party_setup.tscn", "trainer reaches actual party setup")
+	check(get_tree().current_scene.scene_file_path == "res://scenes/ui/party_setup.tscn", "a hurt Kai is offered the party screen first")
 	check(not GameState.has_flag("route01_rowan_defeated"), "no premature victory")
 	# Cancel returns safely and does not award a trainer win.
 	var cancel := InputEventAction.new()
@@ -137,19 +140,21 @@ func _ready() -> void:
 	get_tree().current_scene._unhandled_input(cancel)
 	await settled()
 	world.definition.encounter_zones = authored_zones
-	world._player.tile = Vector2i(11,18)
-	world._engage_trainer(world._trainers[Vector2i(11,16)],false)
-	close_dialogue()
-	await settled()
-	var setup: Node = get_tree().current_scene
-	setup._cursor = GameState.party.size()
+	GameState.recover_party()
 	var confirm := InputEventAction.new()
 	confirm.action = "interact"
 	confirm.pressed = true
-	setup._unhandled_input(confirm)
+	# From behind, Rowan is caught off guard and the fight opens that way.
+	world._player.tile = Vector2i(11,15)
+	world._player.facing = Vector2i.DOWN
+	check(world.context_verb().begins_with("Surprise"), "a duelist's back offers a surprise")
+	world._try_interact()
+	close_dialogue()
 	await settled()
 	var battle: Node = get_tree().current_scene
+	check(battle.scene_file_path == "res://scenes/battle/party_battle.tscn", "alone and fit, Kai goes straight into the fight")
 	check(battle.runtime.encounter.id == "route01_rowan", "correct real battle encounter")
+	check(str(battle.runtime.encounter.get("opening", "")) == "surprise", "the surprise reaches the battle")
 	# Test-only HP fixture: actual resolver, AI and result flow still run.
 	for enemy in battle.runtime.enemy_units: enemy.hp = 1
 	for i in 12000:

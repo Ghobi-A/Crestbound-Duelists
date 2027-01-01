@@ -38,7 +38,14 @@ func set_items(hint_items: Array) -> void:
 
 static func item_width(action: String, label: String) -> float:
 	var caps := 2.0 if action in ["move_v", "move_h", "member"] else 1.0
+	if action == "run":
+		return _wide_cap() + 2.5 + UiStyle.text_width(label, 6, UiStyle.INTERFACE) + GAP
 	return CAP * caps + (caps - 1.0) + 2.5 + UiStyle.text_width(label, 6, UiStyle.INTERFACE) + GAP
+
+
+static func _wide_cap() -> float:
+	var word := InputDevice.cap("run")
+	return CAP if word.length() <= 1 else UiStyle.text_width(word, 5, UiStyle.INTERFACE) + 4.0
 
 
 func content_width() -> float:
@@ -61,6 +68,18 @@ func _draw() -> void:
 		var label := str(item[1])
 		if action in ["interact", "cancel"]:
 			x += UiStyle.draw_key_cap(self, Vector2(x, y), InputDevice.cap(action), label, colour)
+			continue
+		if action == "run":
+			# A key with a word on it gets a cap as wide as the word.
+			var wide := _wide_cap()
+			var box := StyleBoxFlat.new()
+			box.bg_color = Color(0.92, 0.9, 0.84, 0.92)
+			box.set_corner_radius_all(3)
+			draw_style_box(box, Rect2(x, y - CAP / 2.0, wide, CAP))
+			UiStyle.draw_text(self, Vector2(x, y + 1.8), InputDevice.cap("run"), 5, Color(0.05, 0.06, 0.09), wide, HORIZONTAL_ALIGNMENT_CENTER, UiStyle.INTERFACE)
+			x += wide + 2.5
+			UiStyle.draw_text(self, Vector2(x, y + 2.0), label, 6, colour, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+			x += UiStyle.text_width(label, 6, UiStyle.INTERFACE) + GAP
 			continue
 		if action == "member":
 			UiStyle.draw_key_cap(self, Vector2(x, y), InputDevice.cap("member_prev"), "", colour)

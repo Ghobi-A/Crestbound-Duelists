@@ -134,6 +134,9 @@ func begin(entries: Array) -> void:
 	var slots: Array = RIGHT_SLOTS.get(cast.size(), [])
 	for i in cast.size():
 		_add_figure(figure_record(cast[i]), float(slots[i]), true, height, ensemble)
+		# "arrives": this speaker walks into the scene with that line.
+		_figures[cast[i]].visible = not entries.any(func(entry: Dictionary) -> bool:
+			return bool(entry.get("arrives", false)) and str(figure_record(str(entry.get("portrait", ""))).get("canonical_id", "")) == cast[i])
 	var material := _backdrop.material as ShaderMaterial
 	material.set_shader_parameter("fade", 0.0)
 	create_tween().tween_method(func(v: float) -> void: material.set_shader_parameter("fade", v), 0.0, 1.0, 0.25)
@@ -166,10 +169,25 @@ func figure_x(portrait_key: String) -> float:
 	return float(_figures[id].get_meta("home").x) if _figures.has(id) else -1.0
 
 
+func open_side() -> float:
+	## Where nobody stands: the left, else the right, else the middle.
+	var middle := PresentationLayout.CANVAS.x / 2.0
+	var left := false
+	var right := false
+	for id in _order:
+		if _figures[id].visible:
+			var x: float = _figures[id].get_meta("home").x
+			left = left or x < middle
+			right = right or x >= middle
+	return 0.0 if not left else (PresentationLayout.CANVAS.x if not right else middle)
+
+
 func focus(portrait_key: String) -> void:
 	## Light the speaker and sink everyone else; narration ("" or a speaker
 	## without large art) leaves the whole cast half-lit.
 	var speaker := str(figure_record(portrait_key).get("canonical_id", ""))
+	if _figures.has(speaker):
+		_figures[speaker].visible = true
 	for id in _order:
 		var holder: Node2D = _figures[id]
 		var home: Vector2 = holder.get_meta("home")

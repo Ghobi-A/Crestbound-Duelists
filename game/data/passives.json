@@ -35,6 +35,18 @@
     "id": "forsaken_thorns",
     "name": "Forsaken Thorns"
   },
+  "other_end": {
+    "category": "story",
+    "description": "Somebody up there is holding the rope. Once per battle, a blow that should finish Kai leaves him on 1 HP instead.",
+    "effects": [
+      {
+        "charges": 1,
+        "type": "survive_lethal"
+      }
+    ],
+    "id": "other_end",
+    "name": "The Other End"
+  },
   "riven_spines": {
     "category": "enemy",
     "description": "Shards of broken stone bristle from its hide. Striking it up close cuts back.",
@@ -47,6 +59,17 @@
     "id": "riven_spines",
     "name": "Riven Spines"
   },
+  "stand_between": {
+    "category": "story",
+    "description": "Nobody gets to Joey except through Kai. Brace, and take the blows meant for him.",
+    "effects": [
+      {
+        "type": "cover_on_brace"
+      }
+    ],
+    "id": "stand_between",
+    "name": "Stand Between"
+  },
   "unnatural_persistence": {
     "category": "enemy",
     "description": "Something refuses to let it fall. It survives one lethal blow.",
@@ -58,5 +81,16 @@
     ],
     "id": "unnatural_persistence",
     "name": "Unnatural Persistence"
+  },
+  "wardens_cover": {
+    "category": "ally",
+    "description": "Brace, and blows aimed at an unguarded ally land on this shield instead.",
+    "effects": [
+      {
+        "type": "cover_on_brace"
+      }
+    ],
+    "id": "wardens_cover",
+    "name": "Warden's Cover"
   }
 }

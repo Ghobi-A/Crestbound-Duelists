@@ -63,6 +63,10 @@
     "head_ratio": 0.273,
     "width_ratio": 0.636
   },
+  "hired_sword": {
+    "head_ratio": 0.284,
+    "width_ratio": 0.534
+  },
   "joey": {
     "head_ratio": 0.302,
     "width_ratio": 0.585
@@ -154,6 +158,10 @@
   "registrar": {
     "head_ratio": 0.331,
     "width_ratio": 0.528
+  },
+  "ridge_cutter": {
+    "head_ratio": 0.324,
+    "width_ratio": 0.629
   },
   "rin": {
     "head_ratio": 0.33,

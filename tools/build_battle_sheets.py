@@ -36,6 +36,7 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import battle_takes
+from recolour import repaint
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = ROOT / "tools/battle_sources"
@@ -138,6 +139,15 @@ NEW_RECORDS = {
 # resident); a beast or Riven construct at its own "display_height" px,
 # which tools/audit_character_scale.py leaves out of the person check.
 OVERWORLD = ROOT / "game/assets/overworld/figures"
+
+
+# Finished sheets worn in other colours: name -> (the sheet, display name,
+# side, recolour.repaint step).
+DYED = {
+    # Wick: the same road, the same trade, a greener cloak.
+    "wick": ("riven_raider", "Wick", "player",
+             {"hues": (325, 8), "sats": (0.42, 1.0), "values": (0.0, 0.66), "new_hue": 98, "sat": 0.62, "value": 1.02}),
+}
 
 
 def _frames(folder: Path, state: str) -> list[np.ndarray]:
@@ -281,16 +291,48 @@ def build(name: str) -> dict:
         sidecar["size"] = NEW_RECORDS[name]["size"]
     if name in battle_takes.ALIASES:
         sidecar["aliases"] = battle_takes.ALIASES[name]
+    if name in battle_takes.BORROWED:
+        sidecar["borrowed"] = {
+            move_id: dict(clip, start=clip["frames"][0], count=len(clip["frames"]))
+            for move_id, clip in battle_takes.BORROWED[name].items()
+        }
     (OUT / f"{name}.json").write_text(json.dumps(sidecar, indent=2) + "\n")
     if name in battle_takes.AWAKENED:
         build_awakened(name, sidecar)
     return sidecar
 
 
+def build_dyed(name: str) -> None:
+    """A finished sheet in other colours: the same frames, clips and measures."""
+    base, _display_name, _side, step = DYED[name]
+    painted = repaint(Image.open(OUT / f"{base}.png").convert("RGBA"), **step)
+    painted.save(OUT / f"{name}.png", optimize=True)
+    sidecar = json.loads((OUT / f"{base}.json").read_text())
+    if name in battle_takes.BORROWED:
+        sidecar["borrowed"] = {move_id: dict(clip, start=clip["frames"][0], count=len(clip["frames"]))
+                               for move_id, clip in battle_takes.BORROWED[name].items()}
+    (OUT / f"{name}.json").write_text(json.dumps(sidecar, indent=2) + "\n")
+
+
+def dyed_record(name: str) -> dict:
+    """The characters.json record of a dyed sheet, measured on its idle pose."""
+    _base, display_name, side, _step = DYED[name]
+    sheet = f"res://assets/battle/cast/{name}.png"
+    sidecar = json.loads((OUT / f"{name}.json").read_text())
+    idle = np.asarray(Image.open(OUT / f"{name}.png").convert("RGBA").crop((0, 0, sidecar["frame_width"], sidecar["frame_height"])))
+    fx, fy = feet(idle)
+    return {"display_name": display_name, "aliases": [], "battle_side": side, "atlas": sheet, "colour_key": "alpha",
+            "battle_rect": [0, 0, idle.shape[1], idle.shape[0]], "foot_anchor": [round(fx, 1), fy + 1],
+            "battle_body_height": measured_height(idle, fy + 1), "portrait_rect": portrait_rect(idle),
+            "battle_sheet": sheet}
+
+
 def build_all(names) -> None:
-    """Every record's sheet. Records are independent, and PNG encoding runs outside the GIL."""
+    """Every record's sheet. Records are independent, and PNG encoding runs
+    outside the GIL. Dyed sheets are painted from finished ones, so go last."""
     with ThreadPoolExecutor() as pool:
-        list(pool.map(build, names))
+        list(pool.map(build, [name for name in names if name not in DYED]))
+        list(pool.map(build_dyed, [name for name in names if name in DYED]))
 
 
 def measured_height(rgba: np.ndarray, foot_y: int) -> int:
@@ -346,7 +388,7 @@ def overworld_strip(name: str, display) -> dict:
 def main() -> None:
     characters = json.loads(CHARACTERS.read_text())
     folders = sorted(p for p in SOURCES.iterdir() if p.is_dir())
-    build_all([folder.name for folder in folders])
+    build_all([folder.name for folder in folders] + list(DYED))
     for folder in folders:
         sheet = f"res://assets/battle/cast/{folder.name}.png"
         meta = NEW_RECORDS.get(folder.name)
@@ -364,6 +406,8 @@ def main() -> None:
                 record["overworld"] = overworld_strip(folder.name, meta["overworld"])
             characters["characters"][folder.name] = record
         characters["characters"][folder.name]["battle_sheet"] = sheet
+    for name in DYED:
+        characters["characters"][name] = dyed_record(name)
     CHARACTERS.write_text(json.dumps(characters, indent=2) + "\n")
 
 

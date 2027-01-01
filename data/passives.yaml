@@ -11,6 +11,10 @@
 #                   a close blow (range <= melee_range) that lands on the
 #                   bearer cuts the attacker back for `share` of the damage.
 #                   Ranged moves never trigger it. Phases can add passives.
+#   cover_on_brace {}
+#                   while the bearer is Braced, an attack aimed at an ally who
+#                   is not Braced lands on the bearer instead (area attacks
+#                   still reach everyone).
 
 passives:
   - id: defy_rejection
@@ -25,6 +29,29 @@ passives:
         resonance: 30
         stat_mods: [{stat: atk, amount: 8}, {stat: mag, amount: 8}]
         duration: 2
+
+  - id: wardens_cover
+    name: Warden's Cover
+    category: ally
+    description: Brace, and blows aimed at an unguarded ally land on this shield instead.
+    effects:
+      - {type: cover_on_brace}
+
+  - id: stand_between
+    name: Stand Between
+    category: story
+    description: Nobody gets to Joey except through Kai. Brace, and take the blows meant for him.
+    effects:
+      - {type: cover_on_brace}
+
+  - id: other_end
+    name: The Other End
+    category: story
+    description: >-
+      Somebody up there is holding the rope. Once per battle, a blow that
+      should finish Kai leaves him on 1 HP instead.
+    effects:
+      - {type: survive_lethal, charges: 1}
 
   - id: unnatural_persistence
     name: Unnatural Persistence

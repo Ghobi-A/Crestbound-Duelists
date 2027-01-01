@@ -3,7 +3,7 @@ extends Node
 ## real renderer and prints one JSON line per scene: load time, CPU and GPU
 ## frame cost (median and 99th percentile), draw calls, nodes and memory.
 ##
-## godot --path game --resolution 1280x720 res://scenes/tools/perf_probe.tscn -- [frames=240] [leak=1]
+## godot --path game --resolution 1280x720 res://scenes/tools/perf_probe.tscn -- [frames=240] [leak=1] [view=hd2d] [preset=high]
 ##
 ## leak=1 instead walks in and out of maps and battles repeatedly and prints
 ## object, node, resource and memory counts per lap: they must level off.
@@ -17,6 +17,8 @@ func _ready() -> void:
 	for argument in OS.get_cmdline_user_args():
 		if argument.begins_with("frames="): frames = int(argument.get_slice("=", 1))
 		if argument == "leak=1": leak = true
+		if argument.begins_with("view="): GraphicsSettings._view = argument.get_slice("=", 1)       # this run only
+		if argument.begins_with("preset="): GraphicsSettings._preset = argument.get_slice("=", 1)
 	get_tree().current_scene = null
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	Engine.max_fps = 0

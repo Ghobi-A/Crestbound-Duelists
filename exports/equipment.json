@@ -281,6 +281,22 @@
     "slot": "accessory",
     "source": "shop"
   },
+  "lucky_hobnail": {
+    "classes": [],
+    "description": "Impact attacks land harder (+10%), Edge attacks are unchanged.",
+    "effects": [
+      {
+        "amount": 0.1,
+        "property": "impact",
+        "type": "property_bonus"
+      }
+    ],
+    "id": "lucky_hobnail",
+    "name": "Lucky Hobnail",
+    "price": 55,
+    "slot": "accessory",
+    "source": "shop"
+  },
   "nightglass_daggers": {
     "classes": [
       "assassin"

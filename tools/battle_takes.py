@@ -188,7 +188,26 @@ ALIASES = {
     "almyra": {"lionfall_verdict": "avalanche"},
     "hale": {"procession_of_antlers": "voidfire"},
     "rin": {"rin_true_edge": "rin_last_courtesy"},
-    "kai_sorcerer": {"flame": "maelstrom"},
+    "kai_sorcerer": {"flame": "maelstrom", "second_wind": "brace"},
+    "kai_warrior": {"second_wind": "brace"},
+    "kai_guardian": {"second_wind": "brace"},
+    "kai_mage": {"second_wind": "brace"},
+    "kai_assassin": {"second_wind": "brace"},
+    "kai_neutral": {"second_wind": "brace"},
+    "kai_unbonded": {"second_wind": "steady_footing", "follow_through": "wild_swing"},
+}
+# Clips put together from frames the sheet already has, in any order.
+BORROWED = {
+    # Joey was only ever drawn to stand, wince and cheer. Leaning back and
+    # coming forward is a throw; both arms up is how he points.
+    "joey": {
+        "joey_stone": {"frames": [8, 9, 9, 9, 26, 27, 27, 26, 8], "fps": 14, "loop": False, "contact": 5},
+        "joey_point": {"frames": [32, 33, 32, 33, 34, 35, 35, 32], "fps": 12, "loop": False, "contact": 3},
+    },
+    # Arm up, round, and let the rope go; then he looks to see where it went.
+    "wick": {
+        "wick_rope": {"frames": [8, 9, 10, 11, 10, 11, 12, 13, 13, 8], "fps": 14, "loop": False, "contact": 6},
+    },
 }
 # Kai's unsettled Crest belongs to no class, so its kit is spelled out.
 AWAKENED_SLOTS = {

@@ -47,5 +47,42 @@
       "fps": 9,
       "loop": false
     }
+  },
+  "borrowed": {
+    "joey_stone": {
+      "frames": [
+        8,
+        9,
+        9,
+        9,
+        26,
+        27,
+        27,
+        26,
+        8
+      ],
+      "fps": 14,
+      "loop": false,
+      "contact": 5,
+      "start": 8,
+      "count": 9
+    },
+    "joey_point": {
+      "frames": [
+        32,
+        33,
+        32,
+        33,
+        34,
+        35,
+        35,
+        32
+      ],
+      "fps": 12,
+      "loop": false,
+      "contact": 3,
+      "start": 32,
+      "count": 8
+    }
   }
 }

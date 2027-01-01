@@ -20,6 +20,10 @@ const AWAKENED_STYLES := {
 # the wait for the blow that carries the damage.
 const LEAD_CUTS := {"kai_strike": [0.6], "bloodrush": [0.42, 0.7], "mirror_flurry": [0.36, 0.52, 0.68, 0.84], "shatterstep": [0.72]}
 
+# How high a blow lifts whoever it lands on.
+const LIFTS := {"undercut_sweep": -10.0, "trip": -12.0, "husk_topple": -8.0, "husk_grind": -6.0, "greymaw_pounce": -7.0,
+	"overflow": -8.0, "wild_swing": -5.0, "tough_haymaker": -5.0, "rowan_big_swing": -5.0, "choir_collapse": -8.0, "avalanche": -7.0}
+
 # Hit-stop: attacker and victim freeze on contact before the reaction plays.
 const CONTACT_HOLD := 0.055
 const CONTACT_HOLD_HEAVY := 0.12
@@ -65,6 +69,25 @@ func configure(stage_: Node2D, hud_: BattleHud, sprites_: Dictionary) -> void:
 	vfx = BattleVfx.new()
 	vfx.z_index = 110
 	stage.add_child(vfx)
+
+
+func hold_health(units: Array) -> void:
+	## Called before a turn is resolved: the gauges keep what the player has
+	## seen until each blow, heal or burn is played.
+	for unit: BattleUnit in units:
+		unit.shown_hp = unit.hp
+
+
+func _show_health(unit: BattleUnit, change: int) -> void:
+	if unit != null and unit.shown_hp >= 0:
+		unit.shown_hp = clampi(unit.shown_hp + change, 0, unit.max_hp)
+		hud.refresh_rows()
+
+
+func _release_health() -> void:
+	for unit: BattleUnit in sprites:
+		unit.shown_hp = -1
+	hud.refresh_rows()
 
 
 func play_events(action: Dictionary, events: Array) -> void:
@@ -118,6 +141,7 @@ func play_events(action: Dictionary, events: Array) -> void:
 				await _play_contact(event.get("actor", target), [event], "physical", "basic")
 			"lifesteal":
 				if sprites.has(event.actor): _float(event.actor, "heal", str(event.amount))
+				_show_health(event.actor, int(event.amount))
 				AudioRouter.play_sfx("battle", "heal")
 			"stat_mod":
 				if sprites.has(event.target): _float(event.target, "status", "%s%+d" % [str(event.stat).to_upper(), event.amount])
@@ -130,6 +154,7 @@ func play_events(action: Dictionary, events: Array) -> void:
 					AudioRouter.play_sfx("battle", "resonance_gain")
 			_:
 				await play_extra_event(event)
+	_release_health()
 	for sprite in sprites.values(): sprite.refresh()
 	sync_threats()
 	var framed := _framing.scale != Vector2.ONE or (_shot_tween != null and _shot_tween.is_running())
@@ -202,6 +227,7 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 				var tint := palette_accent(actor) if actor != null else Color("e2bf78")
 				_ground_ring(struck.position, tint, 0.28, 23.0, struck.z_index - 1)
 		_float(victim, "damage", str(hit.amount))
+		_show_health(victim, -int(hit.amount))
 	var clean_hit := hits.any(func(hit: Dictionary) -> bool: return not hit.target.is_braced())
 	var push := Vector2.RIGHT
 	if not hits.is_empty():
@@ -224,9 +250,8 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 				sprites[victim].play("guard_impact", _reaction_offset(actor, victim, 2.0, 0.0))
 			else:
 				var distance := 9.0 if heavy else (6.5 if weight == "signature" else 4.5)
-				var lift := -2.0 if heavy else 0.0
-				if move_id == "undercut_sweep":
-					lift = -10.0   # swept off their feet
+				# Some blows take the feet away; the rest rock them back.
+				var lift: float = LIFTS.get(move_id, -2.0 if heavy else 0.0)
 				sprites[victim].play("hit", _reaction_offset(actor, victim, distance, lift))
 
 
@@ -365,7 +390,7 @@ func _awakened_beats(actor: BattleUnit, attacker: DuelistSprite, victims: Array[
 func _cast(actor: BattleUnit, attacker: DuelistSprite, defender: DuelistSprite, victims: Array[BattleUnit],
 		clip: String, contact: float, transformed: bool) -> void:
 	## Hands the attack to CrestCast, with the sounds a spell makes on its way.
-	if actor.class_id in ["mage", "sorcerer"]:
+	if CrestCast.SPELLS.has(clip) or actor.class_id in ["mage", "sorcerer"]:
 		var level := 0.0 if transformed else -5.0
 		AudioRouter.play_sfx("battle", "spell_gather", level - 4.0)
 		get_tree().create_timer(contact * 0.7).timeout.connect(func() -> void:
@@ -382,6 +407,14 @@ func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> 
 		if AWAKENED_STYLES.has(clip):
 			return str(AWAKENED_STYLES[clip])
 	match str(move.get("id", "")):
+		"trip": return "sweep"
+		"wild_swing", "follow_through", "rowan_big_swing", "tough_haymaker": return "cleave"
+		"challenger_sky_cut", "squire_shield_drop": return "slam"
+		"reckless_charge", "danfor_shield_rush": return "rush"
+		"shield_toss", "joey_stone", "joey_point", "wick_rope": return "loose"
+		"husk_slam", "husk_grind", "husk_topple": return "slam"
+		"wisp_surge": return "surge"
+		"anchor_pulse", "anchor_knell", "anchor_seal": return "toll"
 		"counterblow": return "counter"
 		"flame": return "channel"   # Maelstrom turns on the spot
 		"undercut_sweep": return "sweep"
@@ -448,7 +481,7 @@ func _contact_timing(attacker: DuelistSprite, style: String, weight: String, mov
 		"pounce": 0.37, "requiem": 0.48, "fracture": 0.43,
 		"whirl": 0.46, "flurry": 0.58, "descend": 0.62, "blink": 0.52, "glint": 0.60,
 		"bulwark": 0.46, "ascend": 0.66, "lash": 0.42, "counter": 0.22,
-		"sweep": 0.33, "bow": 0.39, "storm": 0.50, "loose": 0.39,
+		"sweep": 0.33, "bow": 0.39, "toll": 0.44, "storm": 0.50, "loose": 0.39,
 	}
 	return maxf(authored * 0.76, float(base.get(style, 0.26))) + beats
 
@@ -457,6 +490,8 @@ func _strike_motion(attacker: DuelistSprite, defender: DuelistSprite, style: Str
 	var sign := 1.0 if attacker.unit.team == "player" else -1.0
 	if style == "bow":
 		return Vector2(sign * -3, -1)
+	if style == "toll":
+		return Vector2(sign * 2, 0)   # a standing stone does not walk
 	if style == "storm":
 		return Vector2(0, -9)
 	if style == "channel":
@@ -807,6 +842,7 @@ func play_extra_event(event: Dictionary) -> void:
 				AudioRouter.play_sfx("battle", "resonance_gain")
 		"heal", "revive":
 			_float(event.target, "heal", str(event.amount))
+			_show_health(event.target, int(event.amount))
 			AudioRouter.play_sfx("battle", "heal")
 		"cure":
 			_float(event.target, "status", "CURED")
@@ -823,6 +859,7 @@ func play_extra_event(event: Dictionary) -> void:
 			_float(event.unit, "status", "MIRROR %s+%d" % [str(event.stat).to_upper(), int(event.amount)])
 		"dot", "recoil":
 			_float(event.target, "damage", str(event.amount))
+			_show_health(event.target, -int(event.amount))
 			if sprites.has(event.target):
 				sprites[event.target].contact_flash(0.08)
 				if bool(event.get("ko", false)): sprites[event.target].play("defeat")
@@ -853,6 +890,7 @@ func play_extra_event(event: Dictionary) -> void:
 func play_round_end(events: Array) -> void:
 	for event in events:
 		await play_extra_event(event)
+	_release_health()
 	for sprite in sprites.values(): sprite.refresh()
 	sync_threats()
 

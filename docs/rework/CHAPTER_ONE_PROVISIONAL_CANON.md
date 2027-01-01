@@ -83,6 +83,19 @@ consequence, and Joey promises to change.
   consequence beyond local talk. Defeating it gives Kai a fang that
   Ferris says "remembers the ridge".
 
+### Hobb, Wick and the man in good boots
+
+- **Hobb and Wick** are two chancers from down the road who steal Joey's
+  sixth goat, Duchess, and lose her again. Hobb always has a reason. Wick
+  holds things.
+- **The man in good boots** pays strangers to open the ridge hollow the day
+  Avelan's fence goes up. He "wasn't after the bronze, he was after where it
+  had been". Nobody learns his name or whom he works for. That is open on
+  purpose, and nothing in Chapter One may answer it.
+- **What they never do:** none of them gets inside the Court, and nothing
+  they do causes the incident. That is still Hale's bonding attempt.
+- **In the story:** `side_other_end`; see `docs/SIDE_STORY_RULES.md`.
+
 ### The Hollow Court's interior
 
 The Court is "older, drowned, radial and subtly oriented toward its
