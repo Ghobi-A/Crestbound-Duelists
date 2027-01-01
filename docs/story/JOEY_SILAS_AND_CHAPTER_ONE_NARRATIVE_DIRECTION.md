@@ -52,3 +52,9 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Lightly preface the **existing first goat scene** with Joey's excited preparations and Kai's scepticism; preserve the goat sequence and its humour.
 - Joey's eventual unauthorised entry into Civara can reveal the misunderstanding and set up his unconventional path toward becoming a Duelist.
 - Proposed dialogue about a makeshift training stick and registration is illustrative, **not approved final dialogue**.
+
+## Joey's dual Trial ineligibility and Duelist standards — confirmed (2027-01-01)
+- Joey is **not eligible** for the upcoming Duelist Trial because he lacks **formal Crest classification** and because he is **not strong or combat-trained enough** to be a Duelist.
+- Duelists should **actually know how to fight**. Possessing a Crest or gaining classification alone must not be equated with practical fighting competence; the relationship between registration, training, assessment and the Trial needs consistent worldbuilding.
+- Joey sincerely believes he can enter and succeed, overestimating his own fighting ability and misunderstanding the process. His later growth requires earned **real combat proficiency**, potentially through cunning, forbidden arts and underhanded tactics rather than raw physical power.
+- Keep the goat opening intact, using brief Duelist-trial preparation dialogue to establish this misconception early. Do not invent specific formal strength thresholds or test rules until designed.
