@@ -23,7 +23,6 @@ from scipy import ndimage
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "game/assets/ui/art/characters"
 PARTY = ROOT / "docs/visual_refs/story_cast_sheet.png"
-TOWN = ROOT / "docs/visual_refs/story_townsfolk_sheet.png"
 STANDARD = ROOT / "docs/visual_refs/story_standard_sheet.png"
 GUESTS = ROOT / "docs/visual_refs/story_guests_sheet.png"
 HEIGHT = 350         # about what a conversation shows at 1280x720
@@ -38,42 +37,57 @@ SCRAP = 14           # smaller loose specks are dropped
 FIGURES = {
     PARTY: {
         "almyra": ((8, 0, 440, 368), 364),
-        "kai_assassin": ((440, 0, 780, 368), 364),
-        "kai_guardian": ((900, 0, 1260, 368), 364),
-        "kai_mage": ((8, 366, 440, 720), 715),
-        "kai_neutral": ((470, 366, 880, 720), 715),
-        "kai_sorcerer": ((890, 366, 1440, 720), 715),
-        "kai_warrior": ((225, 722, 660, 1078), 1074),
         "liora": ((810, 720, 1250, 1078), 1074),
     },
     # Drawn head to foot: cut at mid-thigh here.
-    TOWN: {
-        "hale": ((66, 2, 318, 340), 222),
-        "gell": ((66, 378, 280, 754), 618),
-        "silas": ((1150, 4, 1390, 340), 226),
-        "route01_rowan": ((552, 378, 840, 754), 618),
-        "stranger": ((438, 800, 566, 1038), 958),
-        "ferris": ((704, 800, 866, 1038), 962),
-    },
     GUESTS: {
-        "danfor": ((60, 2, 330, 517), 352),
-        "assessor": ((400, 2, 650, 517), 356),
         "route01_squire": ((740, 2, 1000, 517), 356),
         "route01_challenger": ((1060, 2, 1390, 517), 354),
-        "senna": ((55, 575, 250, 1005), 835),
-        "orrin": ((1005, 550, 1185, 1005), 835),
     },
     STANDARD: {
         "clerk": ((480, 2, 745, 660), 420),
-        "tamsin": ((800, 2, 1140, 660), 420),
         "lena": ((1180, 2, 1505, 660), 420),
-        "joey": ((1560, 2, 1935, 660), 420),      # the sheet labels him Gell
     },
 }
 
 # Pictures the owner drew one at a time: {id: (file, height kept)}. Sharper than
 # the sheets, so these are imported with mipmaps.
 DELIVERED = {"kai_unbonded": (ROOT / "docs/visual_refs/story_kai_unbonded.webp", 700)}
+
+# The cast as redrawn in December 2026, one picture each, already cut out:
+# {id: (middle of the head, bottom edge), in the picture's own pixels}. The
+# edge is where the painting each one replaced stopped, so nobody changed size.
+CAST = ROOT / "docs/visual_refs/story_cast_2026_12"
+CAST_HEIGHT = 700
+REDRAWN = {
+    "assessor": (470, 1720),
+    "dagny": (461, 1721),
+    "danfor": (511, 1619),
+    "evander": (512, 1578),
+    "ferris": (527, 996),
+    "garrick": (543, 1536),
+    "gell": (543, 1409),
+    "hale": (503, 1361),
+    "joey": (574, 1461),
+    "kai_assassin": (578, 1348),
+    "kai_guardian": (633, 1287),
+    "kai_mage": (506, 1333),
+    "kai_neutral": (512, 1290),
+    "kai_sorcerer": (677, 1191),
+    "kai_warrior": (651, 1443),
+    "lucien": (496, 1596),
+    "marek": (567, 1414),
+    "orrin": (553, 1330),     # his spear stands over his head
+    "rin": (466, 1747),
+    "route01_rowan": (755, 1043),
+    "rusk": (519, 1562),
+    "senna": (439, 1594),
+    "severin": (452, 1721),
+    "silas": (529, 1229),
+    "sorrel": (481, 1721),
+    "stranger": (508, 1130),
+    "tamsin": (551, 1536),
+}
 
 
 def backdrop(away: np.ndarray, near: int) -> np.ndarray:
@@ -159,8 +173,30 @@ def delivered(path: Path, tall: int) -> Image.Image:
     return image.resize((round(image.width * tall / image.height), tall), Image.LANCZOS).convert("RGBA")
 
 
+def redrawn(path: Path, head: int, bottom: int) -> Image.Image:
+    """One of the redrawn cast: loose specks cleaned off, cut at mid-thigh
+    and the head put in the middle like the rest."""
+    art = np.asarray(Image.open(path).convert("RGBA"))[:bottom].copy()
+    label, count = ndimage.label(art[..., 3] > 40, structure=np.ones((3, 3)))
+    sizes = np.bincount(label.ravel(), minlength=count + 1)
+    keep = sizes > 400
+    keep[0] = False
+    body = keep[label]
+    art[..., 3] = np.where(ndimage.binary_dilation(body, iterations=2), art[..., 3], 0)
+    rows, columns = np.nonzero(body.any(axis=1))[0], np.nonzero(body.any(axis=0))[0]
+    art = art[rows[0]:, columns[0]: columns[-1] + 1]
+    spare = art.shape[1] - 2 * (head - columns[0])
+    art = np.pad(art, ((0, 0), (max(0, spare), max(0, -spare)), (0, 0)))
+    image = Image.fromarray(art).convert("RGBa")
+    return image.resize((round(image.width * CAST_HEIGHT / image.height), CAST_HEIGHT), Image.LANCZOS).convert("RGBA")
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
+    for name, (head, bottom) in REDRAWN.items():
+        image = redrawn(CAST / f"{name}.webp", head, bottom)
+        image.save(OUT / f"{name}.png", optimize=True)
+        print(name, image.size)
     for name, (path, tall) in DELIVERED.items():
         image = delivered(path, tall)
         image.save(OUT / f"{name}.png", optimize=True)

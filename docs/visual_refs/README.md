@@ -90,6 +90,7 @@ remain the source of truth for how Kai looks in play.
 | --- | --- |
 | `kai_concept/kai_class_lineup.png` | Kai in all six class outfits (Warrior, Guardian, Mage, Sorcerer, Assassin, Neutral): silhouettes, palettes, weapons and Crest hand effects |
 | `story_kai_unbonded.webp` | Unbonded Kai's talking picture, drawn by the owner; `tools/build_story_figures.py` cuts it for conversations and the Party page |
+| `story_cast_2026_12/` | 27 of the cast redrawn for conversations, one picture each; `tools/build_story_figures.py` cuts them for conversations and the Party page |
 | `kai_concept/kai_unbonded_turnaround.png` | Unbonded Kai, side and front: blue shirt, brown vest, belts, boots and sword; proportions and costume detail |
 | `kai_concept/kai_key_art_armoured_lancer.png` | Key art: Kai in dark spiked plate with a blue dragon-crest cloak and a barbed spear, on a cliff below a castle |
 | `kai_concept/kai_key_art_violet_caster.png` | Key art: Kai in dark violet robes with a caged-orb staff, casting a violet sigil among ruins |

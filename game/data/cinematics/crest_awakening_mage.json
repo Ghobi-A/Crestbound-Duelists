@@ -298,14 +298,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/kai_mage",
      "at": [
-      192,
+      179,
       218
      ],
      "to": [
-      218,
+      205,
       218
      ],
-     "scale": 1.029,
+     "scale": 0.509,
      "start": 0.1,
      "end": 7.6,
      "fade": 0.5

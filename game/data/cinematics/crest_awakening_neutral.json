@@ -1139,14 +1139,14 @@
      "type": "sprite",
      "key": "res://assets/ui/art/characters/kai_neutral",
      "at": [
-      177,
+      173,
       218
      ],
      "to": [
-      203,
+      199,
       218
      ],
-     "scale": 1.026,
+     "scale": 0.509,
      "start": 0.1,
      "end": 7.6,
      "fade": 0.5
