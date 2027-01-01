@@ -184,6 +184,9 @@ func check_stair_exits() -> void:
 			break
 		var edge := WorldCatalog.tile(passage.tiles[0])
 		var direction := WorldCatalog.tile(passage.direction)
+		if passage.has("show_if"):
+			check(not WorldCatalog.present(passage) and not stair.try_exit(edge, direction), "The Wisp bars the way down")
+			for flag in passage.show_if: GameState.set_flag(str(flag))
 		stair._player.tile = edge
 		stair._player.facing = direction
 		check(stair.context_verb().begins_with(str(passage.verb)), "The stair shows the outward passage interaction")
@@ -273,6 +276,56 @@ func press(node: Node, action: String) -> void:
 	node._unhandled_input(event)
 
 
+func check_loadout(menu: PauseMenu) -> void:
+	## Abilities: a list unrolls from a slot and holds every move to choose from.
+	var page := menu._loadout
+	var kai := GameState.member("kai")
+	var held := func() -> Array: return GameState.equipped_moves(kai).duplicate()
+	var choose := func(id: String) -> void:
+		press(menu, "interact")
+		check(page.picking, "A slot opens its list")
+		for step in page.options().size():
+			if str(page.options()[page.pick].id) == id: break
+			press(menu, "move_down")
+		check(str(page.options()[page.pick].id) == id, "The list offers %s" % (id if id != "" else "an empty slot"))
+		press(menu, "interact")
+		check(not page.picking, "Choosing shuts the list")
+	var before: Array = held.call()
+	check(page.slots().size() == LoadoutPage.MOVE_SLOTS, "All four slots show, the empty ones too")
+	choose.call("steady_footing")
+	check(held.call()[0] == "steady_footing" and held.call().size() == before.size(), "A move takes the chosen slot")
+	choose.call(str(before[0]))
+	check(held.call() == before, "And gives it back")
+	if before.size() > 1:
+		choose.call(str(before[1]))
+		check(held.call()[0] == before[1] and held.call()[1] == before[0], "Two equipped moves change places")
+		choose.call(str(before[0]))
+	if before.size() < LoadoutPage.MOVE_SLOTS:
+		page.slot = before.size()
+		choose.call("steady_footing")
+		check(held.call() == before + ["steady_footing"], "An empty slot takes another move")
+		choose.call("")
+		check(held.call() == before, "And can be left empty again")
+	press(menu, "interact")
+	press(menu, "cancel")
+	check(menu.paged and not page.picking and held.call() == before, "Back shuts the list and keeps the moves")
+	GameState.set_loadout("kai", ["steady_footing"])
+	page.slot = 0
+	check(not page.options().any(func(c): return str(c.id) == ""), "The last move cannot be taken off")
+	GameState.set_loadout("kai", before)
+	# Equip is the same page for gear.
+	GameState.equipment_owned.append("travellers_coat")
+	var worn := GameState.worn_in(kai, "armour")
+	menu.select_tab("Equip")
+	press(menu, "interact")
+	page.slot = 2
+	choose.call("travellers_coat")
+	check(GameState.worn_in(kai, "armour") == "travellers_coat", "Equip wears what is chosen")
+	GameState.equip("kai", worn, "armour")
+	GameState.equipment_owned.erase("travellers_coat")
+	press(menu, "cancel")
+
+
 func check_pause_menu(house: WorldLocation) -> void:
 	## The field menu on the real scene: it opens on Back, blocks the field,
 	## swaps a move in the loadout, changes a volume, and closes.
@@ -286,11 +339,7 @@ func check_pause_menu(house: WorldLocation) -> void:
 	GameState.unlock_move("kai", "steady_footing")
 	menu.select_tab("Abilities")
 	press(menu, "interact")
-	var before: Array = GameState.equipped_moves(GameState.member("kai")).duplicate()
-	press(menu, "move_right")
-	var after: Array = GameState.equipped_moves(GameState.member("kai"))
-	check(after != before and after.has("steady_footing"), "Abilities swaps an unlocked move into the loadout")
-	press(menu, "cancel")
+	check_loadout(menu)
 	menu.select_tab("Settings")
 	press(menu, "interact")
 	var level := AudioSettings.level("Master")
@@ -462,15 +511,16 @@ func run_chapter() -> void:
 	# The Hollow Court.
 	play_arrival("court_stair", "court_stair_arrive")
 	check(not npc("court_stair", "Riven Wisp").is_empty(), "a Wisp waits on the stair")
+	check(not WorldCatalog.present(WorldCatalog.location("court_stair").exits[1]), "the Wisp holds the way down")
 	win("court_stair_wisp", "court_stair_wisp")
-	win("court_stair_pair", "court_stair_pair")
-	check(npc("court_stair", "Riven Wisp").is_empty() and npc("court_stair", "Riven Wisps").is_empty(), "beaten Riven are gone")
+	check(npc("court_stair", "Riven Wisp").is_empty(), "the beaten Riven is gone")
+	check(WorldCatalog.present(WorldCatalog.location("court_stair").exits[1]), "the way down opens")
 	check(not WorldCatalog.present(WorldCatalog.location("court_gallery").exits[1]), "the far passage is guarded")
 	expect_battle(play_arrival("court_gallery", "gallery_almyra", [], Vector2i(22, 5)), "court_gallery_husk")
 	win("court_gallery_husk")
 	play_arrival("court_gallery", "gallery_almyra_freed")
 	check(not GameState.member("almyra").is_empty(), "Almyra joins")
-	win("court_gallery_pair", "court_gallery_pair")
+	play_arrival("court_gallery", "gallery_almyra_rest", [], Vector2i(26, 12))
 	check(WorldCatalog.present(WorldCatalog.location("court_gallery").exits[1]), "the way to the chamber opens")
 	expect_battle(play_arrival("court_chamber", "chamber_joey"), "court_protect_joey")
 	win("court_protect_joey")

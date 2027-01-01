@@ -28,6 +28,7 @@ func _ready() -> void:
 	check_other_end()
 	GameState.advance_stage("aftermath")
 	check_wick_after()
+	check_lapses()
 	check_joey_training()
 	GameState.advance_stage("civara")
 	check_almyra_report()
@@ -217,6 +218,19 @@ func check_other_end() -> void:
 	talk("rope_basket")
 	check(int(GameState.inventory.get("resonance_tonic", 0)) == tonics + 1, "Ferris was helped, so Ferris sends something")
 	check(interact("court_stair", [5, 3]).get("dialogue", "") == "", "the basket is emptied once")
+
+
+func check_lapses() -> void:
+	# What can only be done before the Court opens does not wait in the journal after it.
+	GameState.start_story()
+	GameState.advance_stage("village")
+	var quests: Dictionary = GameData.datasets.quests
+	for flag in ["ferris_rumour_heard", "joey_wager_offered", "gell_crates_asked"]:
+		GameState.set_flag(flag)
+	check(GameState.quest_state(quests.side_grey_wolf) == "active" and GameState.quest_state(quests.side_joey_wager) == "active", "the wolf and the wager are on")
+	GameState.advance_stage("incident")
+	check(GameState.quest_state(quests.side_grey_wolf) == "hidden" and GameState.quest_state(quests.side_joey_wager) == "hidden", "the wolf and the wager lapse with the day")
+	check(GameState.quest_state(quests.side_gell_crates) == "active", "an errand that can wait does")
 
 
 func check_wick_after() -> void:

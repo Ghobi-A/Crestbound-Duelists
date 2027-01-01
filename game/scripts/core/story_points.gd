@@ -14,9 +14,9 @@ const POINTS := {
 		{"name": "Route 01", "stage": "village", "until": "duchess_found", "level": 1, "at": ["route_01", "greymere"], "flags": ["duchess_asked"]},
 		{"name": "The Ridge Foot", "stage": "village", "until": "duchess_found", "level": 2, "at": ["route_01", "ridge_track"], "flags": ["duchess_asked", "duchess_seen_bend", "duchess_seen_pond", "duchess_seen_road", "route01_rowan_defeated"]},
 		{"name": "The inspection arrives", "stage": "abnormal", "until": "almyra_arrived", "level": 2, "at": ["greymere", "route_return"]},
-		{"name": "The cordon", "stage": "cordon", "until": "court_stair_pair_won", "level": 2, "at": ["greymere", "kai_return"]},
-		{"name": "The Collapsed Stair", "stage": "incident", "until": "court_stair_pair_won", "level": 2, "at": ["court_stair", "entrance"]},
-		{"name": "The Drowned Gallery", "stage": "incident", "until": "court_gallery_pair_won", "level": 3, "at": ["court_gallery", "entrance"]},
+		{"name": "The cordon", "stage": "cordon", "until": "court_stair_wisp_won", "level": 2, "at": ["greymere", "kai_return"]},
+		{"name": "The Collapsed Stair", "stage": "incident", "until": "court_stair_wisp_won", "level": 2, "at": ["court_stair", "entrance"]},
+		{"name": "The Drowned Gallery", "stage": "incident", "until": "court_gallery_husk_won", "level": 3, "at": ["court_gallery", "entrance"]},
 		{"name": "Reaching Joey", "stage": "incident", "until": "court_protect_joey_won", "level": 3, "at": ["court_chamber", "entrance"]},
 		{"name": "The Riven Anchor", "stage": "incident", "until": "court_anchor_won", "level": 3, "at": ["court_chamber", "entrance"]},
 		{"name": "The bond, then the Choir", "stage": "incident", "until": "court_sealed_choir_won", "level": 4, "at": ["court_chamber", "entrance"]},
@@ -40,7 +40,7 @@ const QUESTS := ["main_greymere_day", "main_inspection", "main_hollow_court", "m
 const DUCHESS := ["duchess_asked", "duchess_seen_bend", "duchess_seen_pond", "duchess_seen_road", "duchess_seen_camp",
 	"route01_rustlers_won", "duchess_loose", "seen_duchess_loose"]
 ## What a point past the Gallery, or past Chapter One, has also behind it.
-const FREED := ["court_gallery_husk_won", "seen_gallery_almyra_freed", "seen_gallery_almyra_rest"]
+const FREED := ["seen_gallery_almyra_freed", "seen_gallery_almyra_rest"]
 const CHAPTER_ONE := ["chapter_one_complete", "court_sealed_choir_won", "kai_bonded", "custody_choice_made", "civara_classified"]
 
 
@@ -73,11 +73,11 @@ static func flags_for(point: Dictionary) -> Array:
 		flags.append("seen_after_spar")
 	if GameState.stage_index(str(point.stage)) >= GameState.stage_index("incident"):
 		flags.append("incident_started")
-	if flags.has("court_stair_pair_won"):
-		flags.append_array(["court_stair_wisp_won", "seen_court_stair_arrive"])
+	if flags.has("court_stair_wisp_won"):
+		flags.append("seen_court_stair_arrive")
 	if GameState.stage_index(str(point.stage)) >= GameState.stage_index("complete"):
 		flags.append_array(CHAPTER_ONE)
-	if flags.has("court_gallery_pair_won"):
+	if flags.has("court_gallery_husk_won"):
 		flags.append_array(FREED)
 	return flags + point.get("flags", [])
 

@@ -5,9 +5,9 @@ still black water and the Court's gold light. Kai goes down after Joey
 (docs/rework/CHAPTER_ONE_PROVISIONAL_CANON.md):
 
 * court_stair    the Collapsed Stair: Kai drops in, a shrine to rest at,
-                 two Riven fights and the first signs of Joey;
+                 the first signs of Joey, and a Riven standing in the way down;
 * court_gallery  the Drowned Gallery: Almyra pinned under fallen stone, the
-                 old bonding rings, and the Husk guarding the way on;
+                 old bonding rings, and the Husk she was pinned by;
 * court_chamber  the Radial Chamber: Joey cornered, the anchor, the bond and
                  the Sealed Choir.
 
@@ -75,7 +75,7 @@ def _base(id, name, subtitle, grid, **extra):
         "return_grace_steps": 6,
         "hud_name": name,
         # The Radial Chamber's painting; the other rooms name their own.
-        "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
+        "battle_backdrop": "res://assets/battle/backgrounds/radial_chamber.png",
     }
     location.update(extra)
     return location
@@ -97,10 +97,9 @@ def add_court(locations):
         lights=[{"tile": [4, 3], "color": "gold"}, {"tile": [7, 4], "color": "gold"}, {"tile": [18, 4], "color": "gold"},
                 {"tile": [26, 12], "color": "violet"}],
         npcs=[
-            _riven("Riven Wisp", "riven_wisp", "court_stair_wisp", 10, 9, (0, 1)),
-            _riven("Riven Wisps", "riven_wisp", "court_stair_pair", 23, 11, (-1, 0),
-                   intro="Two lights drift apart until you are standing between them.",
-                   after="The dark closes over the place they were."),
+            # The room's one fight, across the only way on.
+            _riven("Riven Wisp", "riven_wisp", "court_stair_wisp", 24, 12, (-1, 0), sight=4,
+                   after="The dark closes over the place it was."),
         ],
         spawn_points={
             "entrance": spawn(4, 4, (0, 1)),
@@ -110,7 +109,8 @@ def add_court(locations):
         },
         exits=[
             _exit([(2, 4), (2, 5)], (-1, 0), "greymere", "court_climb", "Climb"),
-            _exit([(27, 12), (27, 13)], (1, 0), "court_gallery", "entrance", "Descend"),
+            dict(_exit([(27, 12), (27, 13)], (1, 0), "court_gallery", "entrance", "Descend"),
+                 show_if=["court_stair_wisp_won"]),
         ],
         interactions=[
             {"tile": [7, 4], "verb": "Rest", "kind": "recovery", "spawn": "shrine",
@@ -144,10 +144,6 @@ def add_court(locations):
                 {"tile": [28, 12], "color": "gold"}],
         npcs=[
             dict(npc("Warden Almyra", "elara", "", 25, 5, (-1, 0)), show_if=["!court_gallery_husk_won"]),
-            _riven("Riven Husk", "riven_husk", "court_gallery_pair", 25, 12, (-1, 0),
-                   show_if=["court_gallery_husk_won"],
-                   intro="The statue finds its feet. The light off the water climbs it like ivy.",
-                   after="Broken stone, and the water going still."),
         ],
         spawn_points={
             "entrance": spawn(3, 4, (1, 0)),
@@ -157,7 +153,7 @@ def add_court(locations):
         exits=[
             _exit([(2, 4), (2, 5)], (-1, 0), "court_stair", "gallery_return", "Climb"),
             dict(_exit([(29, 12), (29, 13)], (1, 0), "court_chamber", "entrance", "Descend"),
-                 show_if=["court_gallery_pair_won"]),
+                 show_if=["court_gallery_husk_won"]),
         ],
         interactions=[
             # Two of the Eidros carvings (side quest: What the Stones Remember);
@@ -174,8 +170,9 @@ def add_court(locations):
              "show_if": ["!court_gallery_husk_won"]},
             {"id": "gallery_almyra_freed", "dialogue": "gallery_almyra_freed",
              "show_if": ["court_gallery_husk_won"]},
-            # Almyra patches the party up before the fight for Joey.
-            {"id": "gallery_almyra_rest", "dialogue": "gallery_almyra_rest", "show_if": ["court_gallery_pair_won"]},
+            # Almyra patches the party up at the far passage, before the fight for Joey.
+            {"id": "gallery_almyra_rest", "dialogue": "gallery_almyra_rest", "area": [24, 11, 5, 4],
+             "show_if": ["court_gallery_husk_won", "seen_gallery_almyra_freed"]},
         ],
     )
 
@@ -236,11 +233,8 @@ def add_court(locations):
          "lines": ["Up ahead somebody is swearing, quietly and with excellent discipline."]},
         {"id": "gallery_water", "speaker": "Warden Almyra", "area": [15, 7, 2, 3], "show_if": with_almyra,
          "lines": ["Don't touch the water.", "I touched the water. Don't touch it."]},
-        {"id": "gallery_exits", "speaker": "Warden Almyra", "area": [17, 10, 4, 5],
-         "show_if": [*with_almyra, "!court_gallery_pair_won"],
-         "lines": ["I've counted the ways out. There's one, and something is standing in it."]},
         {"id": "gallery_voice", "speaker": "Warden Almyra", "area": [26, 11, 2, 4],
-         "show_if": [*with_almyra, "court_gallery_pair_won"],
+         "show_if": with_almyra,
          "lines": ["If you hear him in there, it isn't him until you can see him."]},
     ]
     for room in (stair, gallery, chamber):

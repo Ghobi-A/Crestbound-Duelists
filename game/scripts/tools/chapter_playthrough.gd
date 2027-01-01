@@ -52,6 +52,10 @@ func _ready() -> void:
 	rng.seed = int(options.seed)
 	seed(int(options.seed))
 	process_priority = -100
+	# How often a player catches the ring: a novice about half the time.
+	TimedPress.autopilot = ["perfect", "good", "good", "", ""] if str(options.skill) == "novice" else ["perfect", "perfect", "good", "good", ""]
+	if str(options.mash) == "1":
+		TimedPress.autopilot = [""]
 	_play.call_deferred()
 
 

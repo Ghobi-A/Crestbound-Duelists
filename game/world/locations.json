@@ -5377,41 +5377,20 @@
           "sprite_key": "riven_wisp",
           "dialogue": "",
           "tile": [
-            10,
-            9
-          ],
-          "facing": [
-            0,
-            1
-          ],
-          "id": "court_stair_wisp",
-          "encounter": "court_stair_wisp",
-          "sight": 3,
-          "intro": "The light knots itself into something that turns toward you.",
-          "after": "Only cold air where it was.",
-          "show_if": [
-            "!court_stair_wisp_defeated"
-          ]
-        },
-        {
-          "name": "Riven Wisps",
-          "sprite_key": "riven_wisp",
-          "dialogue": "",
-          "tile": [
-            23,
-            11
+            24,
+            12
           ],
           "facing": [
             -1,
             0
           ],
-          "id": "court_stair_pair",
-          "encounter": "court_stair_pair",
-          "sight": 3,
-          "intro": "Two lights drift apart until you are standing between them.",
-          "after": "The dark closes over the place they were.",
+          "id": "court_stair_wisp",
+          "encounter": "court_stair_wisp",
+          "sight": 4,
+          "intro": "The light knots itself into something that turns toward you.",
+          "after": "The dark closes over the place it was.",
           "show_if": [
-            "!court_stair_pair_defeated"
+            "!court_stair_wisp_defeated"
           ]
         }
       ],
@@ -5502,7 +5481,10 @@
           "destination_spawn": "entrance",
           "return_spawn": "entrance",
           "transition_type": "fade",
-          "verb": "Descend"
+          "verb": "Descend",
+          "show_if": [
+            "court_stair_wisp_won"
+          ]
         }
       ],
       "interactions": [
@@ -5767,28 +5749,6 @@
           "show_if": [
             "!court_gallery_husk_won"
           ]
-        },
-        {
-          "name": "Riven Husk",
-          "sprite_key": "riven_husk",
-          "dialogue": "",
-          "tile": [
-            25,
-            12
-          ],
-          "facing": [
-            -1,
-            0
-          ],
-          "id": "court_gallery_pair",
-          "encounter": "court_gallery_pair",
-          "sight": 3,
-          "intro": "The statue finds its feet. The light off the water climbs it like ivy.",
-          "after": "Broken stone, and the water going still.",
-          "show_if": [
-            "!court_gallery_pair_defeated",
-            "court_gallery_husk_won"
-          ]
         }
       ],
       "spawn_points": {
@@ -5870,7 +5830,7 @@
           "transition_type": "fade",
           "verb": "Descend",
           "show_if": [
-            "court_gallery_pair_won"
+            "court_gallery_husk_won"
           ]
         }
       ],
@@ -5930,8 +5890,15 @@
         {
           "id": "gallery_almyra_rest",
           "dialogue": "gallery_almyra_rest",
+          "area": [
+            24,
+            11,
+            5,
+            4
+          ],
           "show_if": [
-            "court_gallery_pair_won"
+            "court_gallery_husk_won",
+            "seen_gallery_almyra_freed"
           ]
         }
       ],
@@ -5981,24 +5948,6 @@
           ]
         },
         {
-          "id": "gallery_exits",
-          "speaker": "Warden Almyra",
-          "area": [
-            17,
-            10,
-            4,
-            5
-          ],
-          "show_if": [
-            "court_gallery_husk_won",
-            "stage<aftermath",
-            "!court_gallery_pair_won"
-          ],
-          "lines": [
-            "I've counted the ways out. There's one, and something is standing in it."
-          ]
-        },
-        {
           "id": "gallery_voice",
           "speaker": "Warden Almyra",
           "area": [
@@ -6009,8 +5958,7 @@
           ],
           "show_if": [
             "court_gallery_husk_won",
-            "stage<aftermath",
-            "court_gallery_pair_won"
+            "stage<aftermath"
           ],
           "lines": [
             "If you hear him in there, it isn't him until you can see him."
@@ -6060,7 +6008,7 @@
       },
       "return_grace_steps": 6,
       "hud_name": "THE RADIAL CHAMBER",
-      "battle_backdrop": "res://assets/cinematics/opening/s4_chamber.png",
+      "battle_backdrop": "res://assets/battle/backgrounds/radial_chamber.png",
       "props": [
         {
           "asset": "court_obelisk",

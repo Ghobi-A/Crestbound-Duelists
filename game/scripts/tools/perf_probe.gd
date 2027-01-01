@@ -8,7 +8,7 @@ extends Node
 ## leak=1 instead walks in and out of maps and battles repeatedly and prints
 ## object, node, resource and memory counts per lap: they must level off.
 
-const BATTLES := ["greymere_spar_danfor", "greymaw_den", "court_gallery_pair", "court_sealed_choir", "the_rejected"]
+const BATTLES := ["greymere_spar_danfor", "greymaw_den", "court_gallery_husk", "court_sealed_choir", "the_rejected"]
 var frames := 240
 var leak := false
 

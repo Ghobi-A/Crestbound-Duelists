@@ -107,6 +107,15 @@ stagger_boss_rate: 0.4
 stagger_decay: 15
 stagger_broken_rounds: 1
 stagger_broken_damage: 1.2
+# Timed blows: a ring closes on whoever is about to be struck, and Confirm as
+# it closes makes the party's blow land harder or an enemy's land softer. One
+# press covers everybody that blow hits. A perfect strike also adds
+# timed_perfect_stagger to the gauge. Missing the ring costs nothing.
+timed_strike_good: 1.1
+timed_strike_perfect: 1.25
+timed_guard_good: 0.85
+timed_guard_perfect: 0.65
+timed_perfect_stagger: 8
 # Hybrid moves: hybrid_major x the stronger offence ratio + (1 - hybrid_major) x the weaker.
 hybrid_major: 0.7
 

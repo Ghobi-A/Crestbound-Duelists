@@ -27,7 +27,8 @@ func build(painted: PaintedInterior, world: Hd2dWorld) -> void:
 			continue                      # its own lighting passes: this view has real light
 		var piece := child as Node2D
 		if piece is Sprite2D and (piece as Sprite2D).texture.resource_path.get_file().get_basename() in STANDING:
-			world.add_child(Hd2dProp.stand(piece, piece.texture.resource_path.get_file().get_basename(), lift))
+			# No name: a prop on the map may share one, and would lend it its own solid shape.
+			world.add_child(Hd2dProp.stand(piece, "", lift))
 			continue
 		Hd2dWorld.lay_flat(piece)
 		wet = wet or not piece is Sprite2D

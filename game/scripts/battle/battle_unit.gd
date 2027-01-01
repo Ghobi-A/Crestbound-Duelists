@@ -30,6 +30,7 @@ var moves: Array = []       # equipped move records, in loadout order
 var awakened_moves: Array = []   # the class's Awakened kit (classes.yaml awakened_move_ids)
 var status_specs: Dictionary = {}    # combat_config statuses
 var status_resist := 0.0             # chance to shrug off a status an enemy applies
+var damage_scale := 1.0              # how hard everything it does lands
 var status_immunity: Dictionary = {} # status -> rounds it cannot land
 var stagger := 0                     # enemy stagger gauge, 0-100
 var broken_rounds := 0               # >0: Broken: actions lost, hits land harder
@@ -167,6 +168,7 @@ static func create(build: Dictionary, team_: String, game_data: Node, slot := 0)
 		unit.riposte_moves[str(move_id)] = game_data.get_move(str(swaps[move_id])).duplicate(true)
 	unit.status_specs = game_data.config_dict("statuses")
 	unit.status_resist = float(build.get("status_resist", 0.0))
+	unit.damage_scale = float(build.get("damage_scale", 1.0))
 	unit.awakened_moves = []
 	if not unit.crest_record.is_empty():
 		for move_id in unit.class_record.get("awakened_move_ids", []):

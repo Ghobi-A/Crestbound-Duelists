@@ -9,7 +9,7 @@ const DESTINATIONS := {
 	},
 	"main_inspection": {"arrival": ["greymere", 17, 15], "cordon": ["greymere", 17, 9]},
 	"main_hollow_court": {
-		"stair": ["court_stair", 23, 11], "almyra": ["court_gallery", 25, 12],
+		"stair": ["court_stair", 24, 12], "almyra": ["court_gallery", 25, 5],
 		"joey": ["court_chamber", 19, 7], "seal": ["court_chamber", 12, 4], "choir": ["court_chamber", 12, 4],
 	},
 	"main_classification": {
@@ -35,6 +35,9 @@ const DESTINATIONS := {
 	"side_grey_wolf": {"den": ["route_01", 10, 28]},
 	"side_joey_wager": {"first": ["route_01", 41, 24], "rematch": ["greymere", 15, 20]},
 	"side_ferris_ledger": {"find": ["route_01", 7, 15], "return": ["greymere", 14, 27]},
+	"side_goat_pen": {"pen": ["greymere", 43, 19]},
+	"side_fountain_ripple": {"first": ["greymere", 24, 25], "second": ["greymere", 24, 25], "third": ["greymere", 24, 25]},
+	"side_almyra_report": {"deliver": ["civara_registry", 10, 7]},
 	"side_joey_training": {"crates": ["greymere", 28, 11], "blade": ["greymere", 20, 13], "spar": ["greymere", 14, 14]},
 	"side_lena_herbs": {"gather": ["route_01", 27, 7], "deliver": ["lena_house", 6, 10]},
 	"side_eidros_shards": {
@@ -48,6 +51,8 @@ const DESTINATIONS := {
 # A painted miniature of each place (tools/build_maps.py), this many pixels a tile.
 const PICTURES := "res://assets/ui/maps/%s.png"
 const PICTURE_TILE := 12.0
+const MAIN_MARK := UiStyle.GOLD_BRIGHT
+const SIDE_MARK := Color("d9a6ff")
 const KAI_MARK := Color("8ff0ff")
 const PASSAGE_MARK := Color("fff0c4")
 const PERSON_MARK := Color("e8f6e4")
@@ -83,6 +88,12 @@ static func followed_quest() -> Dictionary:
 	var pinned: Dictionary = quests.get(GameState.tracked_quest_id, {})
 	if not pinned.is_empty() and GameState.quest_state(pinned) == "active":
 		return pinned
+	return story_quest()
+
+
+static func story_quest() -> Dictionary:
+	## The chapter's own quest, {} between two of its journal entries.
+	var quests: Dictionary = GameData.datasets.get("quests", {})
 	if not story_hint().is_empty():
 		return {}
 	var story := {}
@@ -91,6 +102,51 @@ static func followed_quest() -> Dictionary:
 		if str(quest.get("kind", "")) == "main" and GameState.quest_state(quest) == "active":
 			story = quest
 	return story
+
+
+static func followable() -> Array[Dictionary]:
+	## What the HUD could follow now: the story first ({} while only a hint
+	## leads it), then every errand under way.
+	var all: Array[Dictionary] = []
+	var story := story_quest()
+	var followed := followed_quest()
+	if not story.is_empty() or not story_hint().is_empty():
+		all.append(story)
+	for quest: Dictionary in GameData.datasets.get("quests", {}).values():
+		if GameState.quest_state(quest) == "active" and quest != story and (str(quest.kind) == "side" or quest == followed):
+			all.append(quest)
+	return all
+
+
+static func follow(quest: Dictionary) -> void:
+	GameState.tracked_quest_id = "" if quest == story_quest() else str(quest.id)
+
+
+static func follow_next(step: int) -> bool:
+	var all := followable()
+	if all.size() < 2:
+		return false
+	follow(all[wrapi(all.find(followed_quest()) + step, 0, all.size())])
+	return true
+
+
+static func title(quest: Dictionary) -> String:
+	return str(quest.get("name", "The story"))
+
+
+static func hue(quest: Dictionary) -> Color:
+	## Gold for the story, violet for an errand, wherever a quest is marked.
+	return SIDE_MARK if str(quest.get("kind", "main")) == "side" else MAIN_MARK
+
+
+static func other_marks(shown: Dictionary, place: String) -> Array:
+	## [tile, colour] of every other quest whose next step is in `place`.
+	var marks: Array = []
+	for quest in followable():
+		var goal := destination(quest)
+		if quest != shown and not goal.is_empty() and str(goal[0]) == place:
+			marks.append([Vector2i(goal[1], goal[2]), hue(quest)])
+	return marks
 
 
 static func objective(quest: Dictionary) -> Dictionary:
@@ -121,8 +177,6 @@ static func destination(quest: Dictionary) -> Array:
 		return step.get("goal", [])
 	if step.get("id") == "duchess":
 		return _duchess()
-	if step.get("id") == "almyra" and not GameState.has_flag("court_gallery_husk_won"):
-		return ["court_gallery", 25, 5]   # she is pinned here; the Husk's tile is empty until she is free
 	if step.get("id") == "after" and quest.get("id") == "side_other_end" \
 			and GameState.stage_index(GameState.story_stage) < GameState.stage_index("aftermath"):
 		return []   # he is holding the rope: nobody to find until it is over
@@ -166,7 +220,8 @@ static func local_waypoint(goal: Array) -> Vector2i:
 	return Vector2i(-1, -1)
 
 
-static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, player: Vector2i, target: Vector2i, names := false) -> void:
+static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, player: Vector2i, target: Vector2i, names := false,
+		colour := MAIN_MARK, others: Array = []) -> void:
 	## The whole place, as large as `rect` allows.
 	var rows: Array = location.get("rows", [])
 	if rows.is_empty():
@@ -174,11 +229,12 @@ static func draw_map(canvas: CanvasItem, rect: Rect2, location: Dictionary, play
 	var tiles := Vector2(str(rows[0]).length(), rows.size())
 	var tile := minf(rect.size.x / tiles.x, rect.size.y / tiles.y)
 	var fitted := Rect2(rect.get_center() - tiles * tile * 0.5, tiles * tile)
-	draw_view(canvas, fitted, location, tiles * 0.5, tile, Vector2(player) + Vector2(0.5, 0.5), GameState.player_facing, target, 0.0, names)
+	draw_view(canvas, fitted, location, tiles * 0.5, tile, Vector2(player) + Vector2(0.5, 0.5), GameState.player_facing, target, 0.0, names, colour, others)
 
 
 static func draw_view(canvas: CanvasItem, rect: Rect2, location: Dictionary, centre: Vector2, tile: float,
-		player: Vector2, facing: Vector2i, target: Vector2i, pulse := 0.0, names := false) -> void:
+		player: Vector2, facing: Vector2i, target: Vector2i, pulse := 0.0, names := false,
+		colour := MAIN_MARK, others: Array = []) -> void:
 	## The part of a place round `centre` (in tiles), `tile` canvas pixels to
 	## a tile, held inside the place's own edges. The ground and buildings are
 	## its painted miniature; what can change is drawn on top: ways out,
@@ -219,17 +275,21 @@ static func draw_view(canvas: CanvasItem, rect: Rect2, location: Dictionary, cen
 			canvas.draw_rect(Rect2(at - Vector2(0.9, 1.3) * size, Vector2(1.8, 2.6) * size), PASSAGE_MARK)
 		if names:
 			_draw_name(canvas, rect, at, str(WorldCatalog.location(str(passage.destination_location)).get("name", "")), taken)
+	for mark: Array in others:
+		var at := origin + (Vector2(mark[0]) + Vector2(0.5, 0.5)) * tile
+		if mark[0] != target and rect.grow(-3.0).has_point(at):
+			draw_diamond(canvas, at, 2.1 * size, mark[1])
 	if target.x >= 0:
 		var at := origin + (Vector2(target) + Vector2(0.5, 0.5)) * tile
 		var inner := rect.grow(-4.0)
 		if inner.has_point(at):
-			canvas.draw_arc(at, (3.6 + pulse * 2.6) * size, 0.0, TAU, 20, Color(UiStyle.GOLD_BRIGHT, 0.85 * (1.0 - pulse)), 0.8, true)
-			_draw_diamond(canvas, at, 3.1 * size)
+			canvas.draw_arc(at, (3.6 + pulse * 2.6) * size, 0.0, TAU, 20, Color(colour, 0.85 * (1.0 - pulse)), 0.8, true)
+			draw_diamond(canvas, at, 3.1 * size, colour)
 		else:
 			var from := rect.get_center()
 			var way := at - from
 			var reach := minf(inner.size.x * 0.5 / maxf(absf(way.x), 0.001), inner.size.y * 0.5 / maxf(absf(way.y), 0.001))
-			_draw_pointer(canvas, from + way * reach + way.normalized() * sin(pulse * PI) * 1.2, way.normalized(), 3.6, UiStyle.GOLD_BRIGHT)
+			_draw_pointer(canvas, from + way * reach + way.normalized() * sin(pulse * PI) * 1.2, way.normalized(), 3.6, colour)
 	if player.x >= 0.0:
 		_draw_pointer(canvas, origin + player * tile, Vector2(facing) if facing != Vector2i.ZERO else Vector2.DOWN, 3.5 * size, KAI_MARK)
 
@@ -250,8 +310,8 @@ static func _draw_pointer(canvas: CanvasItem, at: Vector2, way: Vector2, size: f
 			at - way * r * 0.3, at - way * r * 0.75 - side * r * 0.78]), layer[1])
 
 
-static func _draw_diamond(canvas: CanvasItem, at: Vector2, size: float) -> void:
-	for layer: Array in [[size + 1.0, MARK_INK], [size, UiStyle.GOLD_BRIGHT], [size * 0.42, MARK_INK]]:
+static func draw_diamond(canvas: CanvasItem, at: Vector2, size: float, colour := MAIN_MARK) -> void:
+	for layer: Array in [[size + 1.0, MARK_INK], [size, colour], [size * 0.42, MARK_INK]]:
 		var r: float = layer[0]
 		canvas.draw_colored_polygon(PackedVector2Array([at + Vector2(0, -r), at + Vector2(r * 0.82, 0), at + Vector2(0, r), at + Vector2(-r * 0.82, 0)]), layer[1])
 

@@ -26,10 +26,11 @@ const FRONT_Y := PresentationLayout.FRONT_Y
 const BACK_Y := PresentationLayout.BACK_Y
 const ONBOARDING_FLAG := "battle_onboarding_seen"
 const ONBOARDING_TITLE := "BATTLE BASICS"
-const ONBOARDING_BODY := "Choose each Duelist's action and target.\nBrace acts first and reduces incoming damage.\nBuild Resonance to awaken your Crest."
+const ONBOARDING_BODY := "Choose each Duelist's action and target.\nBrace acts first and reduces incoming damage.\nBuild Resonance to awaken your Crest.\nAs a ring closes, press Confirm: hit harder, or soften a blow."
 
 const HURRY_AFTER := 0.5    # seconds Confirm is held before a round speeds up
 const HURRY_RATE := 3.0
+const LATE_TAP := 0.2         # a tap meant for the last ring does not choose the next move
 
 enum State { INTRO, SELECT_MENU, SELECT_TARGET, PREVIEW, RESOLVING, RESULT }
 
@@ -63,6 +64,7 @@ var result_presentation: ResultPresentation
 var mark_sheet: MarkSheet
 var _rejected_revealed := false
 var _epilogue_played := false   # an encounter's `epilogue_dialogue` runs once, before the result
+var _deaf := 0.0                # seconds left of LATE_TAP
 var marks := BattleMarks.new()  # what an examiner notes down (an encounter's `assessment`)
 
 
@@ -343,6 +345,7 @@ func _reopen_last_selection() -> void:
 
 
 func _process(delta: float) -> void:
+	_deaf = maxf(0.0, _deaf - delta / Engine.time_scale)
 	# The playback runs at the chosen battle speed, and faster still while
 	# Confirm is held: pressed again for it, or the press that chose the round
 	# would send it racing. Choosing is never hurried.
@@ -412,6 +415,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if dialogue != null and dialogue.active:
 		return
 	if not event.is_pressed() or event.is_echo():
+		return
+	if _deaf > 0.0 and event.is_action_pressed("interact"):
 		return
 	match state:
 		State.SELECT_MENU:
@@ -579,7 +584,7 @@ func _resolve_round() -> void:
 	state = State.RESOLVING
 	hud.set_phase("ROUND %d — resolution" % runtime.round_number)
 	hud.highlight_unit(null)
-	hud.set_commands([["interact", "Hold: faster"]])
+	hud.set_commands([["interact", "Tap as the ring closes  ·  Hold: faster"]] if ComfortSettings.value("timing") else [["interact", "Hold: faster"]])
 	_clear_all_highlights()
 	queue_redraw()
 
@@ -594,16 +599,28 @@ func _resolve_round() -> void:
 		if not action.actor.is_alive():
 			continue
 		presentation.hold_health(runtime.all_units())
+		var timed := resolver.can_time(action)
+		var again := Callable()
+		if timed and ComfortSettings.value("timing"):
+			var before := resolver.remember()
+			again = func(met: String) -> Array:
+				var retold := resolver.execute_again(before, action, met)
+				_remember_surge(retold)
+				return retold
+		elif timed:
+			action["timing"] = "good"   # no rings: every blow is met well enough
 		var events := resolver.execute(action)
 		_remember_surge(events)
+		events = await presentation.play_events(action, events, again)
+		_note_surge(events)
 		marks.observe(action, events, runtime)
 		_record_playtest(events)
-		await presentation.play_events(action, events)
 		hud.refresh_rows()
 
 	presentation.hold_health(runtime.all_units())
 	var round_end := resolver.end_round()
 	_remember_surge(round_end)
+	_note_surge(round_end)
 	marks.observe({}, round_end, runtime)
 	_record_playtest(round_end)
 	await presentation.play_round_end(round_end)
@@ -618,17 +635,22 @@ func _resolve_round() -> void:
 		"defeat":
 			_finish(false)
 		_:
+			_deaf = LATE_TAP
 			_start_selection()
 
 
 func _remember_surge(events: Array) -> void:
-	## Who was there in the Court speaks of it afterwards (dialogue
-	## "crest_answered"); on the ridge and by the grave he was alone.
 	for event: Dictionary in events:
 		if str(event.type) == "surge":
 			(event.unit as BattleUnit).surge_unseen = true   # until its turn in the playback
-			if str(runtime.encounter.get("location", "")).begins_with("court_"):
-				GameState.set_flag("crest_answered")
+
+
+func _note_surge(events: Array) -> void:
+	## Who was there in the Court speaks of it afterwards (dialogue
+	## "crest_answered"); on the ridge and by the grave he was alone.
+	if str(runtime.encounter.get("location", "")).begins_with("court_") \
+			and events.any(func(event: Dictionary) -> bool: return str(event.type) == "surge"):
+		GameState.set_flag("crest_answered")
 
 
 func _on_summoned(unit: BattleUnit) -> void:

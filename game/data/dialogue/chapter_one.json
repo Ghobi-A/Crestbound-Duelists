@@ -416,6 +416,7 @@
    },
    "show_if": [
     "stage>=morning",
+    "stage<incident",
     "!ferris_rumour_heard",
     "!greymaw_den_won"
    ]
@@ -1874,7 +1875,7 @@
   {
    "speaker": "Warden Almyra",
    "lines": [
-    "That's twice I owe Greymere something today. I hate owing. Hold still. Let me dress those wounds."
+    "That's twice I owe Greymere something today. I hate owing."
    ],
    "portrait": "elara",
    "staging": "scene"
@@ -1894,7 +1895,6 @@
    ],
    "portrait": "elara",
    "effects": {
-    "recover": true,
     "join": [
      "almyra"
     ]

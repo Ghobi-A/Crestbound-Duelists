@@ -130,6 +130,8 @@ multipliers = Crest passives (+ Verdant variety, awakening bonuses)
             + 0.25 while the attacker's Riposte is ready
             × 0.5 for a braced target (0.8 on a repeat Brace; Azure guards deeper)
             × 0.5 again for a telegraphed attack released into a Brace
+            × the attacker's own damage_scale (1 unless its build sets one)
+            × the timed blow (below)
 ```
 
 `u` is one draw from the battle's dice stream. Brace scales the hit
@@ -184,6 +186,18 @@ them event for event.
   factors multiplied into every foe's `stat_scale` when the party's first
   member has that class. It lets one fight be equally hard for all six;
   `loaders.py` validates it and both engines apply it.
+- **Harder hitters.** A foe's `damage_scale` multiplies everything it deals.
+  The ATK/(ATK+DEF) ratio flattens, so raising ATK alone barely shows; this
+  is the key to reach for when a fight is too gentle.
+- **Timed blows.** A ring closes on whoever is about to be struck, and
+  Confirm as it closes makes the party's blow land harder or an enemy's
+  softer (`timed_*` in `data/combat_config.yaml`). A perfect strike also
+  adds to the stagger gauge. One press covers everybody the blow hits, and
+  missing the ring costs nothing. `TimedPress` only judges the press; the
+  resolver re-tells the same blow from the same dice, so timing changes the
+  damage and never the luck. In Python a battle takes a `press` function
+  (none: no presses). Settings has a switch: with it off there are no rings
+  and every blow counts as "good", so nobody is shut out by it.
 - **Items** in battle use the Item command (`data/items.yaml`
   `battle_effect`): heal, cure, Resonance or revive.
 - **Charms** (`data/equipment.yaml`) change affinities, initiative,

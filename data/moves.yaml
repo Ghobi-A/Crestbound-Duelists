@@ -1755,6 +1755,32 @@ moves:
     telegraph: true
     aftermath_self_statuses: [{status: exposed, duration: 1}]
 
+  - id: husk_cavein
+    name: Cave-In
+    class_id: enemy
+    move_type: adaptive
+    property: impact
+    slot: gambit
+    power: 46
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: all_enemies
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, riven, area]
+    animation_key: bash
+    vfx_key: avalanche_rocks
+    sfx: riven_slam
+    ai_tags: [damage]
+    telegraph: true
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
   - id: anchor_knell
     name: Knell
     class_id: enemy
@@ -1858,7 +1884,7 @@ moves:
   - id: choir_collapse
     name: Collapse
     class_id: enemy
-    move_type: physical
+    move_type: adaptive
     property: impact
     slot: gambit
     power: 24
@@ -1885,7 +1911,7 @@ moves:
   - id: danfor_shield_rush
     name: Shield Rush
     class_id: enemy
-    move_type: physical
+    move_type: adaptive
     property: impact
     slot: gambit
     power: 42

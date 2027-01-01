@@ -175,6 +175,7 @@ class Unit:
     broken_skipped: bool = False                         # lost an action to Break this round
     ranged_stance: bool = False                          # committed a ranged move this round
     status_resist: float = 0.0                           # chance to shrug off a status
+    damage_scale: float = 1.0                            # how hard everything it does lands
     status_immunity: dict = field(default_factory=dict)  # status -> rounds it cannot land
     survived_pending: bool = False
     surge_return: dict | None = None                     # a borrowed Crest: {crest, moves} to go back to
@@ -526,7 +527,7 @@ def scaled(stat_scale: dict | None, measure: dict) -> dict:
 
 def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit:
     """A battle unit from a build: {name, class_id, crest_id, entity_id,
-    position, move_ids?, stats?, stat_scale?, affinity?, ai_profile?,
+    position, move_ids?, stats?, stat_scale?, damage_scale?, affinity?, ai_profile?,
     phases?, tags?, equipment?, current_hp?, sprite_key?}."""
     class_id = str(build.get("class_id", "") or "")
     class_record = data.classes.get(class_id, {})
@@ -573,6 +574,7 @@ def create_unit(build: dict, team: str, slot_index: int, data: GameData) -> Unit
         resonance_gain=dict(build.get("resonance_gain") or {}) if not crest else {},
         status_specs=data.config.get("statuses", {}),
         status_resist=float(build.get("status_resist", 0.0) or 0.0),
+        damage_scale=float(build.get("damage_scale", 1.0)),
         awakened_moves=[copy.deepcopy(data.moves[m]) for m in class_record.get("awakened_move_ids", [])
                         if m in data.moves] if crest else [],
         riposte_moves={m: copy.deepcopy(data.moves[swap]) for m, swap in (build.get("riposte_moves") or {}).items()},
@@ -651,6 +653,10 @@ class Battle:
         self.dice = dice
         self.inventory = dict(inventory or {})
         self.round_number = 1
+        # How well each blow is met (see timing_factor): action -> "", "good" or
+        # "perfect". None: nobody presses anything.
+        self.press: Callable[[dict], str] | None = None
+        self._timing = ""
         # Encounter `player_passives`: granted to every player unit for this fight only.
         granted = list(encounter.get("player_passives", []) or [])
         player_builds = [
@@ -886,6 +892,7 @@ class Battle:
         else:
             ratio = self.offence_ratio(attacker, defender, resolved, ignore)
         base = float(move.get("power", 0)) * ratio * self.damage_multipliers(attacker, defender, move, previous_move_id)
+        base *= attacker.damage_scale
         if defender.is_braced() and not ignore:
             base *= self.brace_damage_taken(defender)
         if defender.has_status("deflecting"):
@@ -901,6 +908,12 @@ class Battle:
         low = max(1, math.floor(base * float(self.data.cfg("variance_low"))))
         high = max(1, math.floor(base * float(self.data.cfg("variance_high"))))
         return (low, high)
+
+    def timing_factor(self, attacker: Unit) -> float:
+        """A timed blow: the party's land harder, an enemy's land softer."""
+        if self._timing not in ("good", "perfect"):
+            return 1.0
+        return float(self.data.cfg(f"timed_{'strike' if attacker.team == 'player' else 'guard'}_{self._timing}"))
 
     def roll_damage(self, base: float) -> int:
         low = float(self.data.cfg("variance_low"))
@@ -953,6 +966,8 @@ class Battle:
         if actor.broken_rounds > 0:
             actor.broken_skipped = True
             return [{"type": "action_start", "actor": actor, "label": "Broken"}, {"type": "hold", "actor": actor}]
+        # How well the player met this blow: "", "good" or "perfect".
+        self._timing = str(action.get("timing", ""))
         # Awaken rides on the action: the Crest awakens, then the action resolves.
         events = self._execute_awaken(actor) if action.get("awaken") and kind != "awaken" else []
         if kind == "brace":
@@ -1182,7 +1197,7 @@ class Battle:
         affinity = self.affinity_of(target, move)
         pierced = self.pierces_brace(actor, target, move) and not self.move_breaks_brace(move)
         was_braced = target.is_braced()
-        base = self.damage_base(actor, target, move, previous_move_id, release)
+        base = self.damage_base(actor, target, move, previous_move_id, release) * self.timing_factor(actor)
         damage = self.roll_damage(base)
         target.take_damage(damage)
         if pierced:
@@ -1274,6 +1289,8 @@ class Battle:
         gain = float(self.data.cfg("stagger_weak" if affinity == "weak" else "stagger_hit"))
         if move.get("staggers", False) or self.move_breaks_brace(move):
             gain = max(gain, float(self.data.cfg("stagger_break")))
+        if self._timing == "perfect":
+            gain += float(self.data.cfg("timed_perfect_stagger"))
         if "boss" in target.tags:
             gain *= float(self.data.cfg("stagger_boss_rate"))
         target.stagger = min(100, target.stagger + math.floor(gain))
@@ -1610,6 +1627,8 @@ def run_round(battle: Battle, player_actions: list) -> list:
             break
         if not action["actor"].is_alive():
             continue
+        if battle.press is not None:
+            action["timing"] = battle.press(action)
         events.extend(battle.execute(action))
     events.extend(battle.end_round())
     return events

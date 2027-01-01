@@ -131,11 +131,11 @@ def test_it_belongs_to_kai_from_the_hollow_court_until_civara():
 
 
 def test_it_saves_a_fight_he_would_have_lost():
-    encounter = loaders.load_encounters()["court_stair_pair"]
+    encounter = loaders.load_encounters()["court_stair_wisp"]
     build = {k: v for k, v in DATA.cast["kai_unbonded"].items() if k != "id"}
     wins = {}
     for passives in ([], ["it_answers"]):
-        outcomes = [pc.run_battle(pc.Battle(encounter, [dict(build, level=3, current_hp=68, passives=passives)], DATA, pc.Dice(seed)), pc.tactical_policy)["outcome"]
+        outcomes = [pc.run_battle(pc.Battle(encounter, [dict(build, level=3, current_hp=84, passives=passives)], DATA, pc.Dice(seed)), pc.tactical_policy)["outcome"]
                     for seed in range(60)]
         wins[bool(passives)] = outcomes.count("victory")
     assert wins[True] > wins[False] + 15

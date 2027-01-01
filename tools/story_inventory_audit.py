@@ -5,10 +5,10 @@ from pathlib import Path
 
 import slice_balance as sb
 
-# Optional Squire, Greymaw and Wisp pair included. No purchases, chest pickups
+# Optional Squire and Greymaw included. No purchases, chest pickups
 # or grinding. Rest at the fountain after sparring and at the gallery recovery.
 ROUTE = ("greymere_spar_danfor", "route01_squire", "greymaw_den", "court_stair_wisp",
-         "court_stair_pair", "court_gallery_husk", "court_protect_joey", "court_anchor",
+         "court_gallery_husk", "court_protect_joey", "court_anchor",
          "court_sealed_choir", "the_rejected")
 
 

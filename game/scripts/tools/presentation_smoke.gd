@@ -476,9 +476,32 @@ func check_quest_tracking() -> void:
 		"Completed side quests should move to the Completed filter")
 	menu.select_tab("Map")
 	menu.in_content = true
+	# The map lists every quest under way; choosing one has the HUD follow it.
+	var crates: Dictionary = GameData.datasets.quests.side_gell_crates
+	GameState.tracked_quest_id = ""
+	GameState.set_flag(str(crates.start_flag))
+	menu._map.open()
+	check(menu._map.looked_at().get("id") == "main_greymere_day" and map_logic.followable().size() == 2, "The map opens on the quest being followed")
+	menu._content_input(1, 0, false)
+	check(menu._map.looked_at().id == crates.id and GameState.tracked_quest_id == "", "Looking at a quest does not yet follow it")
 	menu._content_input(0, 1, false)
-	check(menu.show_destination, "Map should switch to the objective area")
+	check(menu._map.away, "Map should switch to the objective area")
+	menu._content_input(0, 0, true)
+	check(map_logic.followed_quest() == crates, "Confirm follows an errand from the map")
 	menu._refresh()
+	await get_tree().process_frame
+	var hud := WorldHud.new()
+	add_child(hud)
+	check(map_logic.hue(crates) == hud._map_hue and hud._objective.text == str(crates.steps[0].text), "The HUD and minimap follow the errand")
+	hud.follow_next(1)
+	check(map_logic.followed_quest().id == "main_greymere_day" and hud._quest_name.visible, "The next one is the story again, and the HUD names it")
+	hud.follow_next(-1)
+	GameState.set_flag("spar_done" if GameState.has_flag("goats_rounded") else "goats_rounded")
+	hud.queue_free()
+	GameState.tracked_quest_id = ""
+	for quest_id in GameData.datasets.quests:
+		for step: Dictionary in GameData.datasets.quests[quest_id].steps:
+			check(map_logic.DESTINATIONS.get(quest_id, {}).has(step.id) or step.id in ["duchess"], "%s / %s has no place on the map" % [quest_id, step.id])
 	await get_tree().process_frame
 	menu.queue_free()
 	await get_tree().process_frame

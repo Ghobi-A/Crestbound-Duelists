@@ -99,17 +99,21 @@ def test_court_passages_can_be_reached_from_every_room_spawn():
 def test_almyra_tends_the_party_before_the_fight_for_joey():
     gallery=LOCATIONS["court_gallery"]
     rest=next(x for x in gallery["triggers"] if x["id"]=="gallery_almyra_rest")
-    assert "court_gallery_pair_won" in rest["show_if"]
+    assert "court_gallery_husk_won" in rest["show_if"]
+    x,y,w,h=rest["area"]
+    way_on=next(e for e in gallery["exits"] if e["destination_location"]=="court_chamber")
+    for tile in way_on["tiles"]:
+        assert y<=tile[1]<y+h and tile[0]==x+w, "nobody reaches the chamber without being tended"
     lines=json.loads((ROOT/"game/data/dialogue/chapter_one.json").read_text(encoding="utf-8"))["gallery_almyra_rest"]
     assert '"recover": true' in json.dumps(lines)
 
-def test_gallery_marker_points_at_the_husk():
-    # Moving the Husk without its marker leaves the player without guidance.
+def test_gallery_marker_points_at_almyra():
+    # Moving her without the marker leaves the player without guidance.
     import re
-    husk=next(x for x in LOCATIONS["court_gallery"]["npcs"] if x.get("id")=="court_gallery_pair")
+    almyra=next(x for x in LOCATIONS["court_gallery"]["npcs"] if x["name"]=="Warden Almyra")
     source=(ROOT/"game/scripts/ui/menu/quest_map.gd").read_text(encoding="utf-8")
     marker=re.search(r'"almyra": \["court_gallery", (\d+), (\d+)\]',source)
-    assert [int(marker[1]),int(marker[2])]==husk["tile"]
+    assert [int(marker[1]),int(marker[2])]==almyra["tile"]
 
 
 def test_every_house_chest_opens_once_and_holds_real_items():

@@ -114,10 +114,8 @@ Unbonded, then Unsettled, then the stabilised class.
 | `route01_challenger` | 1v1 | Kai | Wandering Challenger (Warrior) | defeat all | trainer; Joey's wager rematch |
 | `route01_roadside` | 1v2 | Kai | two Roadside Toughs | defeat all | tall grass, random |
 | `greymaw_den` | 1v1 | Kai | Old Greymaw | defeat all | optional boss, phases |
-| `court_stair_wisp` | 1v1 | Kai | Riven Wisp | defeat all | visible on the map |
-| `court_stair_pair` | 1v2 | Kai | two Riven Wisps | defeat all | visible on the map |
-| `court_gallery_husk` | 2v1 | Kai, Almyra | Riven Husk | defeat all | Almyra freed |
-| `court_gallery_pair` | 2v2 | Kai, Almyra | Husk and Wisp | defeat all | |
+| `court_stair_wisp` | 1v1 | Kai | Riven Wisp | defeat all | holds the way down; divides at half health |
+| `court_gallery_husk` | 2v1 | Kai, Almyra | Riven Husk | defeat all | Almyra freed; comes apart, then hits both |
 | `court_protect_joey` | 1+1 vs 3 | Kai, Joey (protected) | three Wisps | survive 5, protect Joey | Joey only Braces |
 | `court_anchor` | 1v2 | Kai | Riven Anchor (target) and a Wisp | defeat target | the seal breaks when the anchor falls |
 | `court_sealed_choir` | 3v1 | Kai, Almyra, Hale | the Sealed Choir | defeat all | three phases; retry from the shrine |
@@ -459,19 +457,22 @@ process them. Each asset is listed in `docs/ASSET_MANIFEST.md`.
 
 Kai's kit follows the chapter: Unbonded until the bond, the stabilised class
 against the Sealed Choir and in Civara. No items unless noted. Raised in
-December 2026 after a playtest found everything but the Rejected easy.
+December 2026, and again in January 2027, after playtests found everything
+but the Rejected easy. These policies never meet a timed blow, and Kai's
+Crest does not answer for them on the stair, so a player does better than
+this table; compare it with itself.
 
 | Encounter | Tactical | Random | Notes |
 |---|---|---|---|
-| Danfor's spar | 100% | 37% | Brace for the rush; damage alone wins about 60% |
-| Rowan / Squire / Challenger | 91% / 99% / 85% | 70% / 21% / 54% | |
-| Roadside 1v2 | 71% | 35% | |
-| Joey's wager / rematch | 76% / 87% | 19% / 13% | |
-| Old Greymaw (2 Potions) | 90% | 0% | 61% without items; random play cannot win |
-| Wisp / Wisp pair | 100% / 100% | 78% / 44% | leaves Kai at a third, then a fifth, of his health |
-| Gallery Husk / pair (with Almyra) | 91% / 87% | 18% / 6% | |
-| Protect Joey / the anchor | 79% / 100% | 57% / 45% | splitting damage at the anchor wins 83% |
-| The Sealed Choir (3 Potions, Clearwater) | 95–100% | 11–37% | 72–92% tactical with no items |
+| Danfor's spar | 100% | 32% | Brace for the rush; damage alone wins about 45% |
+| Rowan / Squire / Challenger | 96% / 99% / 98% | 71% / 1% / 55% | |
+| Roadside 1v2 / rustlers / buyers | 100% / 97% / 96% | 41% / 12% / 47% | |
+| Joey's wager | 99% | 21% | |
+| Old Greymaw (2 Potions) | 93% | 1% | 76% without items; random play cannot win |
+| The Wisp on the stair | 6% | 1% | the one that needs the rings, a Potion or the Crest |
+| Gallery Husk (with Almyra) | 89% | 4% | damage alone never wins |
+| Protect Joey / the anchor | 83% / 100% | 26% / 9% | damage alone at the anchor wins 20% |
+| The Sealed Choir (3 Potions, Clearwater) | 73–91% | 5–36% | 36–85% tactical with no items |
 | Civara assessment, per class | 78–89% | 30–65% | warrior 86, guardian 89, mage 86, sorcerer 85, assassin 87, neutral 78 |
 
 The Choir and the open seep in Lower Civara set `class_scale`, the foes' own

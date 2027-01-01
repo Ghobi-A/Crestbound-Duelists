@@ -351,6 +351,7 @@
         "ai_profile": "defensive",
         "build": "riven_anchor",
         "class_id": "mage",
+        "damage_scale": 1.25,
         "move_ids": [
           "anchor_pulse",
           "anchor_seal",
@@ -407,6 +408,7 @@
         "ai_profile": "disruptive",
         "build": "riven_wisp",
         "class_id": "sorcerer",
+        "damage_scale": 1.25,
         "move_ids": [
           "wisp_flicker",
           "wisp_chill"
@@ -462,10 +464,12 @@
         "ai_profile": "aggressive",
         "build": "riven_husk",
         "class_id": "guardian",
+        "damage_scale": 1.25,
         "move_ids": [
           "husk_slam",
           "husk_grind",
-          "husk_topple"
+          "husk_topple",
+          "husk_cavein"
         ],
         "name": "Riven Husk",
         "passives": [
@@ -488,13 +492,49 @@
                 ]
               }
             ]
+          },
+          {
+            "affinity": {
+              "resist": [
+                "edge",
+                "impact"
+              ],
+              "resist_elements": [
+                "earth"
+              ],
+              "weak": [
+                "arcane"
+              ],
+              "weak_elements": [
+                "fire"
+              ]
+            },
+            "banner": "THE STONE COMES APART",
+            "entry_move": "husk_cavein",
+            "name": "Coming Apart",
+            "rotation": [
+              {
+                "move": "husk_cavein"
+              },
+              {
+                "pick": [
+                  "husk_slam",
+                  "husk_grind"
+                ]
+              }
+            ],
+            "trigger": {
+              "threshold": 0.6,
+              "type": "hp_below"
+            }
           }
         ],
         "position": "front",
         "sprite_key": "riven_husk",
         "stat_scale": {
-          "atk": 1.05,
-          "hp": 1.25
+          "atk": 2.0,
+          "hp": 2.0,
+          "mag": 2.0
         }
       }
     ],
@@ -514,123 +554,11 @@
     "pre_battle_positioning": false,
     "retry": true,
     "rewards": {
-      "crowns": 8,
-      "xp": 14
-    },
-    "victory_dialogue": ""
-  },
-  "court_gallery_pair": {
-    "battlefield_effect": {},
-    "defeat_dialogue": "",
-    "enemy_party": [
-      {
-        "affinity": {
-          "resist": [
-            "impact"
-          ],
-          "resist_elements": [
-            "earth"
-          ],
-          "weak": [
-            "arcane"
-          ],
-          "weak_elements": [
-            "fire"
-          ]
-        },
-        "ai_profile": "aggressive",
-        "build": "riven_husk",
-        "class_id": "guardian",
-        "move_ids": [
-          "husk_slam",
-          "husk_grind",
-          "husk_topple"
-        ],
-        "name": "Riven Husk",
-        "passives": [
-          "riven_spines"
-        ],
-        "phases": [
-          {
-            "name": "Standing",
-            "rotation": [
-              {
-                "move": "husk_slam"
-              },
-              {
-                "move": "husk_topple"
-              },
-              {
-                "pick": [
-                  "husk_slam",
-                  "husk_grind"
-                ]
-              }
-            ]
-          }
-        ],
-        "position": "front",
-        "sprite_key": "riven_husk",
-        "stat_scale": {
-          "atk": 0.95,
-          "hp": 0.62
-        }
-      },
-      {
-        "affinity": {
-          "resist": [
-            "arcane"
-          ],
-          "resist_elements": [
-            "ice",
-            "dark"
-          ],
-          "weak": [
-            "edge"
-          ],
-          "weak_elements": [
-            "light",
-            "fire"
-          ]
-        },
-        "ai_profile": "disruptive",
-        "build": "riven_wisp",
-        "class_id": "sorcerer",
-        "move_ids": [
-          "wisp_flicker",
-          "wisp_chill"
-        ],
-        "name": "Riven Wisp",
-        "phases": [],
-        "position": "back",
-        "sprite_key": "riven_wisp",
-        "stat_scale": {
-          "hp": 0.6,
-          "mag": 0.9
-        }
-      }
-    ],
-    "enemy_slots": 2,
-    "id": "court_gallery_pair",
-    "intro_dialogue": "",
-    "level": 4,
-    "location": "court_gallery",
-    "music": "court_battle",
-    "name": "The Drowned Gallery",
-    "objective": "defeat_all",
-    "player_party": [
-      "kai",
-      "almyra"
-    ],
-    "player_slots": 2,
-    "pre_battle_positioning": true,
-    "retry": true,
-    "rewards": {
-      "crowns": 10,
+      "crowns": 18,
       "items": {
         "clearwater": 1
       },
-      "xp": 12
+      "xp": 26
     },
     "victory_dialogue": ""
   },
@@ -658,6 +586,7 @@
         "ai_profile": "disruptive",
         "build": "riven_wisp",
         "class_id": "sorcerer",
+        "damage_scale": 1.2,
         "move_ids": [
           "wisp_flicker",
           "wisp_chill",
@@ -713,6 +642,7 @@
         "ai_profile": "disruptive",
         "build": "riven_wisp",
         "class_id": "sorcerer",
+        "damage_scale": 1.2,
         "move_ids": [
           "wisp_flicker",
           "wisp_chill",
@@ -762,6 +692,7 @@
         "ai_profile": "disruptive",
         "build": "riven_wisp",
         "class_id": "sorcerer",
+        "damage_scale": 1.2,
         "move_ids": [
           "wisp_flicker",
           "wisp_chill",
@@ -859,6 +790,7 @@
       {
         "build": "sealed_choir",
         "class_id": "neutral",
+        "damage_scale": 1.4,
         "name": "The Sealed Choir",
         "phases": [
           {
@@ -1063,122 +995,6 @@
     "start_resonance": 40,
     "victory_dialogue": ""
   },
-  "court_stair_pair": {
-    "battlefield_effect": {},
-    "defeat_dialogue": "",
-    "enemy_party": [
-      {
-        "affinity": {
-          "resist": [
-            "arcane"
-          ],
-          "resist_elements": [
-            "ice",
-            "dark"
-          ],
-          "weak": [
-            "edge"
-          ],
-          "weak_elements": [
-            "light",
-            "fire"
-          ]
-        },
-        "ai_profile": "disruptive",
-        "build": "riven_wisp",
-        "class_id": "sorcerer",
-        "move_ids": [
-          "wisp_flicker",
-          "wisp_chill",
-          "wisp_surge"
-        ],
-        "name": "Riven Wisp",
-        "phases": [
-          {
-            "name": "Adrift",
-            "rotation": [
-              {
-                "pick": [
-                  "wisp_flicker",
-                  "wisp_chill"
-                ]
-              },
-              {
-                "pick": [
-                  "wisp_flicker",
-                  "wisp_chill"
-                ]
-              },
-              {
-                "move": "wisp_surge"
-              }
-            ]
-          }
-        ],
-        "position": "front",
-        "sprite_key": "riven_wisp",
-        "stat_scale": {
-          "hp": 0.45,
-          "mag": 0.48
-        }
-      },
-      {
-        "affinity": {
-          "resist": [
-            "arcane"
-          ],
-          "resist_elements": [
-            "ice",
-            "dark"
-          ],
-          "weak": [
-            "edge"
-          ],
-          "weak_elements": [
-            "light",
-            "fire"
-          ]
-        },
-        "ai_profile": "disruptive",
-        "build": "riven_wisp",
-        "class_id": "sorcerer",
-        "move_ids": [
-          "wisp_flicker",
-          "wisp_chill"
-        ],
-        "name": "Riven Wisp",
-        "phases": [],
-        "position": "back",
-        "sprite_key": "riven_wisp",
-        "stat_scale": {
-          "hp": 0.31,
-          "mag": 0.45
-        }
-      }
-    ],
-    "enemy_slots": 2,
-    "id": "court_stair_pair",
-    "intro_dialogue": "",
-    "level": 3,
-    "location": "court_stair",
-    "music": "court_battle",
-    "name": "Riven Wisps",
-    "objective": "defeat_all",
-    "player_party": [
-      "kai"
-    ],
-    "player_slots": 1,
-    "pre_battle_positioning": false,
-    "retry": true,
-    "rewards": {
-      "crowns": 8,
-      "items": {
-        "potion": 1
-      },
-      "xp": 12
-    },
-    "victory_dialogue": ""
-  },
   "court_stair_wisp": {
     "battlefield_effect": {},
     "defeat_dialogue": "",
@@ -1214,28 +1030,73 @@
             "name": "Adrift",
             "rotation": [
               {
-                "pick": [
-                  "wisp_flicker",
-                  "wisp_chill"
-                ]
+                "move": "wisp_chill"
+              },
+              {
+                "move": "wisp_surge"
               },
               {
                 "pick": [
                   "wisp_flicker",
                   "wisp_chill"
                 ]
+              }
+            ]
+          },
+          {
+            "banner": "THE LIGHT DIVIDES",
+            "name": "Divided",
+            "rotation": [
+              {
+                "move": "wisp_flicker"
               },
               {
                 "move": "wisp_surge"
               }
-            ]
+            ],
+            "summon": {
+              "affinity": {
+                "resist": [
+                  "arcane"
+                ],
+                "resist_elements": [
+                  "ice",
+                  "dark"
+                ],
+                "weak": [
+                  "edge"
+                ],
+                "weak_elements": [
+                  "light",
+                  "fire"
+                ]
+              },
+              "ai_profile": "disruptive",
+              "class_id": "sorcerer",
+              "level": 3,
+              "move_ids": [
+                "wisp_flicker",
+                "wisp_chill"
+              ],
+              "name": "Riven Shard",
+              "position": "back",
+              "sprite_key": "riven_wisp",
+              "stat_scale": {
+                "hp": 0.3,
+                "mag": 0.9
+              }
+            },
+            "trigger": {
+              "threshold": 0.55,
+              "type": "hp_below"
+            }
           }
         ],
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.66,
-          "mag": 1.08
+          "hp": 0.95,
+          "mag": 1.45
         }
       }
     ],
@@ -1254,8 +1115,11 @@
     "pre_battle_positioning": false,
     "retry": true,
     "rewards": {
-      "crowns": 6,
-      "xp": 10
+      "crowns": 14,
+      "items": {
+        "potion": 1
+      },
+      "xp": 22
     },
     "victory_dialogue": ""
   },
@@ -1279,6 +1143,7 @@
       {
         "build": "greymaw",
         "class_id": "assassin",
+        "damage_scale": 1.1,
         "name": "Old Greymaw",
         "phases": [
           {
@@ -1411,6 +1276,7 @@
         "ai_profile": "defensive",
         "build": "danfor",
         "class_id": "guardian",
+        "damage_scale": 1.3,
         "move_ids": [
           "shield_bash",
           "fortify",
@@ -1570,6 +1436,7 @@
         "ai_profile": "opportunistic",
         "class_id": "warrior",
         "crest_id": "",
+        "damage_scale": 1.4,
         "entity_id": "",
         "move_ids": [
           "power_slash",
@@ -1955,6 +1822,7 @@
         "ai_profile": "aggressive",
         "build": "hired_sword",
         "class_id": "guardian",
+        "damage_scale": 1.1,
         "move_ids": [
           "guard_strike",
           "shield_bash",
@@ -1988,6 +1856,7 @@
         "ai_profile": "disruptive",
         "build": "ridge_cutter",
         "class_id": "sorcerer",
+        "damage_scale": 1.1,
         "move_ids": [
           "flame",
           "hex"
@@ -2082,6 +1951,7 @@
         "ai_profile": "aggressive",
         "class_id": "warrior",
         "crest_id": "",
+        "damage_scale": 1.4,
         "entity_id": "",
         "move_ids": [
           "power_slash",
@@ -2146,6 +2016,7 @@
         "ai_profile": "aggressive",
         "build": "roadside_tough",
         "class_id": "warrior",
+        "damage_scale": 1.9,
         "move_ids": [
           "hilt_strike",
           "power_slash",
@@ -2172,7 +2043,7 @@
         "sprite_key": "riven_raider",
         "stat_scale": {
           "atk": 0.55,
-          "hp": 0.36
+          "hp": 0.41
         }
       }
     ],
@@ -2204,6 +2075,7 @@
         "ai_profile": "aggressive",
         "build": "roadside_tough",
         "class_id": "warrior",
+        "damage_scale": 1.6,
         "move_ids": [
           "hilt_strike",
           "power_slash",
@@ -2237,6 +2109,7 @@
         "ai_profile": "disruptive",
         "build": "roadside_tough",
         "class_id": "neutral",
+        "damage_scale": 1.6,
         "move_ids": [
           "hilt_strike",
           "power_slash",
@@ -2302,6 +2175,7 @@
         "ai_profile": "legacy",
         "class_id": "neutral",
         "crest_id": "",
+        "damage_scale": 1.5,
         "entity_id": "",
         "move_ids": [
           "hybrid_strike",
@@ -2367,6 +2241,7 @@
         "ai_profile": "aggressive",
         "build": "roadside_tough",
         "class_id": "warrior",
+        "damage_scale": 1.6,
         "move_ids": [
           "hilt_strike",
           "power_slash",
@@ -2393,13 +2268,14 @@
         "sprite_key": "riven_raider",
         "stat_scale": {
           "atk": 0.66,
-          "hp": 0.62
+          "hp": 0.68
         }
       },
       {
         "ai_profile": "disruptive",
         "build": "roadside_tough",
         "class_id": "neutral",
+        "damage_scale": 1.6,
         "move_ids": [
           "hybrid_strike",
           "focus_shift"
@@ -2410,7 +2286,7 @@
         "sprite_key": "riven_raider",
         "stat_scale": {
           "atk": 0.5,
-          "hp": 0.42,
+          "hp": 0.46,
           "mag": 0.5
         }
       }
@@ -2455,6 +2331,7 @@
         "ai_profile": "defensive",
         "class_id": "guardian",
         "crest_id": "",
+        "damage_scale": 1.7,
         "entity_id": "",
         "move_ids": [
           "shield_bash",
@@ -2530,6 +2407,7 @@
         "ai_profile": "defensive",
         "build": "roadside_tough",
         "class_id": "guardian",
+        "damage_scale": 2.0,
         "move_ids": [
           "guard_strike",
           "fortify",
@@ -2556,7 +2434,7 @@
         "sprite_key": "riven_raider",
         "stat_scale": {
           "atk": 0.75,
-          "hp": 0.38
+          "hp": 0.44
         }
       }
     ],

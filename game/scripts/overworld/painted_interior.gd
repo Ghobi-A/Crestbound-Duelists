@@ -289,7 +289,7 @@ func _dress_court() -> void:
 		var foot := Vector2(float(tiles[-1][0]), float(tiles[-1][1]) + 1.0) * TILE
 		# The way up out of the Stair is the stair that fell.
 		var fallen := location_id == "court_stair" and int(direction[0]) < 0
-		var stair := _decor_sprite("court_steps" if fallen else "court_stair", foot + Vector2(-6.0 * float(direction[0]), 6 if fallen else 2), -15)
+		var stair := _decor_sprite("court_steps" if fallen else "court_stair", foot + Vector2((-15.0 if fallen else -9.0) * float(direction[0]), 6 if fallen else 2), -15)
 		stair.flip_h = fallen or int(direction[0]) > 0
 		if fallen:
 			stair.modulate = PALE_STONE

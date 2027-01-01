@@ -54,5 +54,16 @@ func pick(count: int) -> int:
 	return mini(count - 1, int(roll() * count))
 
 
+func mark() -> Array:
+	## Where the stream stands, to come back to (BattleResolver.remember).
+	return [_rng.state, _cursor, exhausted]
+
+
+func rewind(to: Array) -> void:
+	_rng.state = to[0]
+	_cursor = to[1]
+	exhausted = to[2]
+
+
 func used() -> int:
 	return _cursor

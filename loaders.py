@@ -162,6 +162,11 @@ _PARTY_NUMBER_KEYS = (
     "stagger_decay",
     "stagger_broken_rounds",
     "stagger_broken_damage",
+    "timed_strike_good",
+    "timed_strike_perfect",
+    "timed_guard_good",
+    "timed_guard_perfect",
+    "timed_perfect_stagger",
     "telegraph_brace_multiplier",
     "brace_damage_multiplier",
     "brace_repeat_damage_multiplier",
@@ -890,6 +895,11 @@ def validate_build(where: str, build: dict) -> None:
     for stat_name, scale in (build.get("stat_scale") or {}).items():
         if stat_name not in STAT_KEYS or not isinstance(scale, (int, float)) or scale <= 0:
             raise DataValidationError(f"{where}: stat_scale entries must be positive numbers for {STAT_KEYS}.")
+    # How hard everything it does lands. ATK and MAG flatten out in the damage
+    # formula, so this is the knob for a foe that hits harder.
+    hardness = build.get("damage_scale", 1.0)
+    if isinstance(hardness, bool) or not isinstance(hardness, (int, float)) or hardness <= 0:
+        raise DataValidationError(f"{where}: damage_scale must be a positive number.")
     level = build.get("level", 1)
     if not isinstance(level, int) or isinstance(level, bool) or level < 1:
         raise DataValidationError(f"{where}: level must be a positive integer.")
@@ -1260,6 +1270,10 @@ def _quests() -> dict[str, dict]:
         for step in steps:
             if not isinstance(step, dict) or not all(isinstance(step.get(k), str) and step.get(k) for k in ("id", "text", "flag")):
                 raise DataValidationError(f"{where}: each step needs id, text and flag.")
+            if set(step) != {"id", "text", "flag"}:
+                # An unquoted comma in the text ends it, and the rest becomes a key.
+                raise DataValidationError(f"{where} step '{step['id']}': unknown key {sorted(set(step) - {'id', 'text', 'flag'})}; "
+                                          "put the text in quotes if it has a comma.")
             if step["flag"] in seen_flags:
                 raise DataValidationError(f"{where}: step flag '{step['flag']}' is already used by {seen_flags[step['flag']]}.")
             seen_flags[step["flag"]] = quest_id

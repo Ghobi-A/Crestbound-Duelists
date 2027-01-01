@@ -30,7 +30,7 @@ const EVERYDAY := {
 	"greymaw_frenzy": "claws", "greymaw_rend": "rend", "greymaw_feint": "claws", "greymaw_lunge": "bite", "greymaw_pounce": "maul",
 	# The Riven, and what they were kept for.
 	"wisp_flicker": "comet", "wisp_chill": "chill", "wisp_surge": "beam", "husk_slam": "fist", "husk_grind": "grind",
-	"husk_topple": "topple", "anchor_pulse": "pulse", "anchor_knell": "knell", "anchor_seal": "seal",
+	"husk_topple": "topple", "husk_cavein": "topple", "anchor_pulse": "pulse", "anchor_knell": "knell", "anchor_seal": "seal",
 	"choir_toll": "toll", "choir_dirge": "dirge", "choir_collapse": "topple", "choir_requiem": "requiem",
 }
 ## Attacks that gather and let go, whoever throws them (the sounds of it).

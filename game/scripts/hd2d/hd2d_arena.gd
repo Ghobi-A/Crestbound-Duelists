@@ -40,6 +40,9 @@ var _shift := Vector2.ZERO
 var _casters: Dictionary = {}     # DuelistSprite -> MeshInstance3D
 var _flash := OmniLight3D.new()
 var _flash_tween: Tween
+var _floor_look: ShaderMaterial
+var _seal_light := 0.0            # of the gold in the floor, at rest
+var _seal_tween: Tween
 var _clock := 0.0
 
 
@@ -105,7 +108,8 @@ func _build_plate(plate: String, location: String, mood: String) -> void:
 	air.carry(_seen(Vector2(160, 84), _plane))
 	var atlas: Texture2D = load(SETS + plate + ".png")
 	var tint := Color(str(WorldCatalog.location(location).get("battle_backdrop_tint", "#ffffff")))
-	_lay_floor(set_, _paint(FLOOR, atlas, tint, [0, 0, 320, 180], [0, 0, set_.plate[0], set_.plate[1]]))
+	_floor_look = _paint(FLOOR, atlas, tint, [0, 0, 320, 180], [0, 0, set_.plate[0], set_.plate[1]])
+	_lay_floor(set_, _floor_look)
 	for piece: Dictionary in set_.pieces:
 		var away := float(piece.depth) if piece.has("depth") else _depth_of_line(float(piece.foot))
 		var area := Rect2(piece.box[0], piece.box[1], float(piece.box[2]) - float(piece.box[0]), float(piece.box[3]) - float(piece.box[1]))
@@ -118,6 +122,11 @@ func _build_plate(plate: String, location: String, mood: String) -> void:
 		_stand(area, away, _paint(PIECE, atlas, tint, piece.box, piece.region))
 	if not GraphicsSettings.lighting():
 		return
+	if set_.has("seal"):
+		_seal_light = float(set_.seal.strength)
+		_floor_look.set_shader_parameter("seal", Vector4(set_.seal.at[0], set_.seal.at[1], set_.seal.reach[0], set_.seal.reach[1]))
+		_floor_look.set_shader_parameter("seal_colour", Hd2d.LAMP_COLOURS[str(set_.seal.colour)])
+		_floor_look.set_shader_parameter("seal_light", _seal_light)
 	for lamp: Dictionary in set_.lamps:
 		_burn(lamp)
 	for beam: Dictionary in set_.beams:
@@ -372,6 +381,20 @@ func _cast() -> void:
 		var along := pose * Vector2(right, frame.end.y) - corner
 		var up := pose * Vector2(left, frame.position.y) - corner
 		caster.transform = Transform3D(Basis(Vector3(along.x, -along.y, 0) * unit, Vector3(up.x, -up.y, 0) * unit, Vector3.BACK), foot + Vector3(corner.x, -corner.y, 0) * unit)
+
+
+func rouse(colour: Color) -> void:
+	## A foe enters a new phase: a seal in the floor flares, and burns on
+	## brighter than before in the new colour.
+	if _seal_light <= 0.0:
+		return
+	_seal_light = minf(_seal_light * 1.5, 2.4)
+	_floor_look.set_shader_parameter("seal_colour", colour)
+	if _seal_tween != null and _seal_tween.is_valid():
+		_seal_tween.kill()
+	_seal_tween = create_tween()
+	_seal_tween.tween_method(func(value: float) -> void: _floor_look.set_shader_parameter("seal_light", value),
+		_seal_light + 3.0 * ComfortSettings.impact(), _seal_light, 1.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
 func flash(at: Vector2, colour: Color, strength: float, seconds: float) -> void:
