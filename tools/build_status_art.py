@@ -9,7 +9,7 @@ pictures in docs/visual_refs/status_art_2027_01.
 * game/assets/ui/art/portraits/<id>.png  the small square portraits: battle
   cards, the turn order, the menus and the plain dialogue box
   (CharacterPresentation.portrait). Townsfolk who never fight have one too.
-* game/assets/overworld/wick.png and his entry in authored.json.
+* game/assets/overworld/wick.png (tools/build_overworld_metadata.py describes it).
 
 Two things happen to a portrait on the way in. The ones cut from keyed atlases
 still carry a rim of the key colour, which is taken out next to the edge only,
@@ -19,7 +19,6 @@ one size: a picture that shows a man to the belt is read at 13 pixels too.
     python tools/build_status_art.py
 """
 
-import json
 import shutil
 from pathlib import Path
 
@@ -100,12 +99,6 @@ def main() -> None:
             picture = portrait(path) if kind == "portraits" else Image.open(path).convert("RGBA")
             picture.save(out / path.name, optimize=True)
     shutil.copyfile(SOURCE / "overworld/wick.png", OVERWORLD / "wick.png")
-    registry = json.loads((OVERWORLD / "authored.json").read_text())
-    delivered = json.loads((SOURCE / "overworld/authored-entry.json").read_text())
-    delivered["entries"]["wick"]["body_height"] = 171   # as tools/audit_character_scale.py measures him
-    registry["entries"] = dict(sorted({**registry["entries"], **delivered["entries"]}.items()))
-    registry["aliases"].update(delivered["aliases"])
-    (OVERWORLD / "authored.json").write_text(json.dumps(registry, indent=2) + "\n")
     print("Wrote", len(list((ART / "figures").glob("*.png"))), "figures,", len(list((ART / "portraits").glob("*.png"))), "portraits and Wick")
 
 
