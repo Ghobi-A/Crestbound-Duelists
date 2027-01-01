@@ -129,6 +129,8 @@ const STORY_SHOTS := {
 	"story_court_gallery": {"location": "court_gallery", "spawn": "almyra", "stage": "incident", "flags": ["seen_court_stair_arrive"]},
 	"story_court_water": {"location": "court_gallery", "tile": [16, 11], "facing": [0, -1], "stage": "incident", "flags": ["seen_court_stair_arrive", "seen_court_gallery_arrive", "court_gallery_husk_won"]},
 	"story_court_chamber": {"location": "court_chamber", "spawn": "entrance", "stage": "incident"},
+	"story_crest_choice": {"location": "court_chamber", "stage": "incident", "tile": [14, 9], "facing": [0, -1], "flags": ["kai_bonded", "court_protect_joey_won", "court_anchor_won", "seen_chamber_joey", "seen_chamber_anchor", "seen_chamber_bond", "seen_chamber_choir"], "profile": "kai_unsettled", "dialogue": "chamber_choir", "crest": 0},
+	"story_crest_sure": {"location": "court_chamber", "stage": "incident", "tile": [14, 9], "facing": [0, -1], "flags": ["kai_bonded", "court_protect_joey_won", "court_anchor_won", "seen_chamber_joey", "seen_chamber_anchor", "seen_chamber_bond", "seen_chamber_choir"], "profile": "kai_unsettled", "dialogue": "chamber_choir", "crest": 4, "sure": true},
 	"story_aftermath": {"location": "greymere", "spawn": "aftermath", "stage": "incident", "flags": ["court_sealed_choir_won", "kai_bonded"], "profile": "kai_unsettled"},
 	"story_civara": {"location": "civara_forecourt", "spawn": "entrance", "stage": "civara"},
 	"story_rejected_grave": {"location": "route_01", "tile": [7, 29], "stage": "aftermath", "facing": [-1, 0], "profile": "kai_unsettled"},
@@ -318,11 +320,32 @@ func _ready() -> void:
 			scene._dialogue.complete_reveal()
 			scene._dialogue.confirm()
 			await _frames(2)
+		if _story_shot().has("crest"):
+			await _look_at_crest(scene._dialogue, int(_story_shot().crest), bool(_story_shot().get("sure", false)))
 		await _frames(SETTLE_FRAMES)
 		scene._dialogue.complete_reveal()
 		await _frames(4)
 	await _capture("baseline_%s" % target)
 	get_tree().quit(0)
+
+
+func _look_at_crest(box: DialogueBox, index: int, sure: bool) -> void:
+	## On to the Crest question, the cursor on one of the six; `sure` picks it
+	## and stops where Almyra asks again.
+	while box.active and not box.is_choosing():
+		box.confirm()
+		await get_tree().process_frame
+	for _row in index:
+		var press := InputEventAction.new()
+		press.action = "move_down"
+		press.pressed = true
+		box._unhandled_input(press)
+		await _frames(2)
+	if sure:
+		box.choose(index)
+		while box.active and not box.is_choosing():
+			box.confirm()
+			await get_tree().process_frame
 
 
 func _drive_battle(scene: Node) -> void:
