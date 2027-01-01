@@ -45,3 +45,10 @@ Updated: 2027-01-01. **Story direction and revision brief only. Do not treat as 
 
 ## Next writing pass
 Make a **minimal dialogue insertion** around the existing opening goat sequence to connect Joey's distracted behaviour to his preparation for an upcoming Duelist trial. Possible placement: before Joey's existing 'I had a plan' exchange, or a short Kai observation during it. The exact trial's admission rules and timing are not yet canon. **Do not change the goat quests or existing story structure.** No script edits or gameplay code changes have been made by this document.
+
+## Joey's Trial misunderstanding — confirmed direction (2027-01-01)
+- Joey genuinely **believes he is eligible for the upcoming Duelist Trial**, but **is not actually eligible**. He misunderstands or overlooks the entry prerequisites rather than knowingly pretending to qualify.
+- The Chapter One script already names **the Trial** in Almyra's explanation of Duelist classification, training, monitored travel and eventual licensing. It **does not define the exact eligibility requirements**; establish those consistently later, without retroactively asserting a specific rule as existing canon.
+- Lightly preface the **existing first goat scene** with Joey's excited preparations and Kai's scepticism; preserve the goat sequence and its humour.
+- Joey's eventual unauthorised entry into Civara can reveal the misunderstanding and set up his unconventional path toward becoming a Duelist.
+- Proposed dialogue about a makeshift training stick and registration is illustrative, **not approved final dialogue**.
