@@ -47,6 +47,8 @@ def _pillar(x):
 # floor: where the floor ends and the distance begins; far: tiles to the back.
 # pieces, from the back: name, foot (the floor line it stands on) or depth
 # (tiles from the lens), outline(s), and glass: windows to cut out of it.
+# seal: the gold laid into the floor round this point glows, and flares when a
+# foe enters a new phase (Hd2dArena.rouse).
 SETS = {
     "greymere_square": {"file": "greymere_square.png", "stand": 121, "floor": 84, "far": 78, "pieces": [
         {"name": "far_trees", "depth": 54, "shape": [[(28, 0), (103, 0), (104, 14), (122, 14), (130, 28), (128, 40), (100, 41), (84, 38), (60, 24), (42, 20), (30, 10)]]},
@@ -114,15 +116,15 @@ SETS = {
         {"name": "pillars", "foot": 116.5, "shape": [_pillar(18.5), _pillar(99.5), _pillar(220), _pillar(301)]},
     ], "lamps": [{"at": (8, 66), "foot": 116, "colour": "warm", "power": 1.1, "fire": True}, {"at": (311, 66), "foot": 116, "colour": "warm", "power": 1.1, "fire": True}],
         "beams": [{"from": (150, 6), "to": (118, 150), "wide": 34, "foot": 117, "colour": "sky", "strength": 0.10}, {"from": (176, 6), "to": (156, 152), "wide": 28, "foot": 117, "colour": "sky", "strength": 0.08}]},
-    "s4_chamber": {"file": "../../cinematics/opening/s4_chamber.png", "stand": 134, "floor": 118, "far": 60, "pieces": [
-        {"name": "ruins", "depth": 44, "shape": [[(82, 60), (98, 44), (104, 60), (120, 72), (134, 74), (140, 40), (150, 46), (170, 50), (182, 52), (190, 74), (230, 72), (232, 86), (210, 92), (206, 110), (100, 112), (96, 90)]]},
-        {"name": "columns", "foot": 122, "shape": [[(52, 38), (80, 36), (74, 50), (72, 56), (72, 104), (74, 122), (52, 122), (56, 52)], [(244, 38), (272, 36), (268, 50), (266, 60), (266, 104), (274, 122), (250, 122), (252, 52)]]},
-        {"name": "obelisks", "foot": 125, "shape": [[(120, 64), (124, 60), (128, 66), (129, 108), (130, 124), (117, 124), (119, 108)], [(193, 66), (198, 61), (202, 66), (202, 108), (206, 126), (190, 126), (194, 108)], [(232, 56), (238, 49), (242, 56), (243, 108), (246, 126), (230, 126), (232, 108)]]},
-        {"name": "small_statue", "foot": 127, "shape": [[(76, 84), (82, 70), (88, 69), (90, 90), (92, 110), (92, 128), (74, 128), (78, 108)]]},
-        {"name": "dais", "foot": 131, "shape": [[(132, 98), (145, 94), (175, 94), (190, 98), (192, 118), (212, 134), (214, 139), (106, 139), (110, 132), (130, 120)]]},
-        {"name": "statues", "foot": 135, "shape": [[(30, 58), (38, 44), (46, 44), (48, 62), (50, 80), (46, 106), (52, 108), (52, 138), (34, 138), (20, 108), (32, 84)], [(276, 48), (284, 43), (292, 52), (294, 84), (302, 108), (290, 138), (272, 138), (272, 108), (278, 104), (274, 68)]]},
-    ], "mist": [{"foot": 121, "high": 24, "colour": (0.6, 0.7, 0.88), "strength": 0.26}, {"foot": 129, "high": 14, "colour": (0.55, 0.64, 0.84), "strength": 0.18}],
-        "beams": [{"from": (160, -10), "to": (160, 112), "wide": 58, "foot": 120, "colour": "moon", "strength": 0.20}]},
+    "radial_chamber": {"file": "radial_chamber.png", "stand": 125, "floor": 102, "far": 60, "pieces": [
+        {"name": "sigil", "depth": 40, "edge": 3, "shape": [[(182, 4), (186, 4), (187, 14), (196, 16), (199, 25), (195, 40), (187, 43), (185, 52), (182, 52), (180, 43), (172, 40), (168, 25), (172, 16), (181, 15)]]},
+        {"name": "arcades", "foot": 102.5, "shape": [[(100, 36), (113, 29), (118, 40), (130, 49), (139, 40), (141, 68), (144, 85), (143, 102), (96, 102), (96, 75)], [(229, 74), (234, 70), (240, 81), (250, 72), (262, 72), (268, 91), (262, 102), (229, 102)]]},
+        {"name": "urns", "foot": 103, "shape": [[(144, 87), (155, 87), (158, 93), (173, 95), (174, 102), (144, 102)], [(198, 92), (208, 92), (211, 95), (231, 95), (231, 102), (198, 102)]]},
+        {"name": "halls", "foot": 106, "shape": [[(0, 0), (106, 0), (102, 19), (104, 57), (101, 79), (100, 92), (110, 102), (92, 104), (30, 108), (0, 108)], [(258, 0), (320, 0), (320, 107), (296, 107), (286, 102), (249, 101), (262, 91), (264, 57), (262, 19)]]},
+    ], "mist": [{"foot": 103, "high": 24, "colour": (0.55, 0.64, 0.92), "strength": 0.24}, {"foot": 112, "high": 13, "colour": (0.56, 0.52, 0.86), "strength": 0.16}],
+        "lamps": [{"at": (31, 83), "foot": 108, "colour": "warm", "power": 0.9, "fire": True}, {"at": (77, 66), "foot": 106, "colour": "warm", "power": 0.6}, {"at": (293, 83), "foot": 107, "colour": "warm", "power": 0.8, "fire": True}],
+        "beams": [{"from": (186, -10), "to": (184, 106), "wide": 46, "foot": 105, "colour": "moon", "strength": 0.16}],
+        "seal": {"at": (184, 134), "reach": (190, 58), "colour": "violet", "strength": 1.3}},
 }
 
 
@@ -252,6 +254,8 @@ def build(plate: str):
     data = {"size": [int(atlas.shape[1]), int(atlas.shape[0])], "plate": [int(size[0]), int(size[1])], "stand": layout["stand"], "floor": layout["floor"], "far": layout["far"], "pieces": pieces}
     for key in ("lamps", "beams", "mist"):
         data[key] = layout.get(key, [])
+    if "seal" in layout:
+        data["seal"] = layout["seal"]
     return paint, masks, Image.fromarray(atlas, "RGBA"), data
 
 

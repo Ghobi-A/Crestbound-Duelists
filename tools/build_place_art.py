@@ -7,6 +7,8 @@ PixelLab pictures, unedited. From them this writes:
 * game/assets/environment/court.png            the Court's basin, stones and rubble
 * game/assets/environment/painted/court_*.png  what PaintedInterior hangs and
   lays there: the breach, its roots, the broken steps, the bridge, the statue
+* radial_chamber.png, where the Court's guardian is fought: the Court as the
+  title screen paints it, closed in under the rock of the opening's chamber
 * the matching entries in environment.json, so a region can never drift
   from the sheet it was cut for
 
@@ -19,6 +21,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 from build_city_art import ENVIRONMENT, OUT, ROOT, pack
 from recolour import repaint
@@ -26,6 +29,8 @@ from recolour import repaint
 BATTLE = ROOT / "tools/painted_sources/battle"
 COURT = ROOT / "tools/painted_sources/court"
 PLATES = ROOT / "game/assets/battle/backgrounds"
+COURT_PAINTING = ROOT / "game/assets/rework/hollow_court.png"
+CHAMBER_PAINTING = ROOT / "tools/cinematic_sources/opening/s4_chamber.png"
 
 # Fighters stand between canvas y 114 and 128. Each picture is raised by this
 # many of its own rows so that its open ground starts behind the back row, and
@@ -106,7 +111,45 @@ def breach() -> Image.Image:
     return Image.fromarray(pixels, "RGBA")
 
 
+def _rise(values, low, high):
+    share = np.clip((values - low) / (high - low), 0, 1)
+    return share * share * (3 - 2 * share)
+
+
+def radial_chamber() -> Image.Image:
+    """The Court's heart: its great ring and seal, underground, lit by a breach.
+
+    The Court painting is cropped so that the ring hangs over the guardian's
+    place on the field (canvas x 184). Its night sky becomes the roof of the
+    cave, and only the light falling through the ring is left bright.
+    """
+    width, height, middle = 688, 384, 0.575
+    court = Image.open(COURT_PAINTING).convert("RGB").crop((0, 62, 1454, 922))
+    court = court.resize((width, court.height), Image.LANCZOS).resize((width, height), Image.LANCZOS)
+    court = np.asarray(court).astype(float)
+    roof = np.asarray(Image.open(CHAMBER_PAINTING).convert("RGB")).astype(float)
+    roof = np.roll(roof, round(width * (middle - 0.5)), axis=1)      # its breach over the ring
+    ys, xs = np.mgrid[0:height, 0:width]
+    bright = ndimage.gaussian_filter(court @ [0.3, 0.59, 0.11], 1.0)
+    cold = court[..., 2] - court[..., 0]
+    air = _rise(bright, 46, 66) * _rise(cold, 14, 26) * (ys < 219)
+    air = ndimage.gaussian_filter(ndimage.median_filter(air, 3), 0.6)[..., None]
+    shaft = np.exp(-(((xs - middle * width) / (70 + ys * 0.28)) ** 2))
+    far = court * (0.34 + 0.72 * shaft)[..., None] * [0.92, 0.94, 1.06]
+    moon = _rise(-np.hypot((xs - 518) / 46, (ys - 4) / 30), -1.3, -0.6)[..., None]
+    far = far * (1 - moon) + roof * 0.8 * moon
+    above = 0.8 * (1 - _rise(ys, 40, 150))[..., None]
+    far = far * (1 - above) + roof * 1.05 * above
+    # Stone away from the shaft sits in the dark; what the candles reach does not.
+    candle = _rise(-cold, 8, 40)
+    shade = (0.80 + 0.30 * shaft) * (1 - candle) + 1.08 * candle
+    near = court * np.where(air[..., 0] > 0.5, 1.0, shade)[..., None]
+    picture = near * (1 - air) + far * air
+    return Image.fromarray(np.clip(np.round(picture), 0, 255).astype(np.uint8), "RGB")
+
+
 def main() -> None:
+    radial_chamber().save(PLATES / "radial_chamber.png", optimize=True)
     for name, (rows, strip) in RAISE.items():
         picture = raised(Image.open(BATTLE / f"{name}.png"), rows, strip)
         if name == "unmarked_grave":
