@@ -33,6 +33,7 @@ GROUND = {
     "stone": ((98, 112, 128), "paving"), "wall": ((58, 52, 58), None), "flowers": ((104, 134, 74), "grass"),
 }
 INK = (18, 24, 30)
+STEP = 8           # how far apart the finished map's shades are
 # Which ground lies over which, and whether its edge is inked.
 ORDER = ["grass", "flowers", "tall", "cobble", "paving", "dirt", "floor", "stone", "water", "deep", "wood", "wall"]
 
@@ -103,7 +104,8 @@ def prop_image(item: dict, assets: dict) -> tuple[Image.Image, int, int]:
         art = Image.composite(turned, art.convert("RGB"), cool).convert("RGBA")
         art.putalpha(alpha)
     size = (max(1, round(w * scale)), max(1, round(h * scale)))
-    small = art.convert("RGBa").resize(size, Image.LANCZOS).convert("RGBA")
+    # Across, then down: left to itself, which comes first depends on the version of Pillow.
+    small = art.convert("RGBa").resize((size[0], h), Image.LANCZOS).resize(size, Image.LANCZOS).convert("RGBA")
     left = (item["tile"][0] + 0.5) * TILE - anchor_x * scale
     top = (item["tile"][1] + 0.5) * TILE - data["anchor"][1] * scale
     return small, round(left), round(top)
@@ -174,7 +176,9 @@ def paint(place: dict, assets: dict) -> Image.Image:
             stand(canvas, *prop_image(item, assets))
     void = Image.fromarray(((names == "") * 255).astype(np.uint8)).resize(size, Image.NEAREST)
     canvas.putalpha(ImageChops.subtract(canvas.getchannel("A"), void))
-    flat = canvas.convert("RGB").quantize(192, method=Image.MEDIANCUT, dither=Image.NONE).convert("RGBA")
+    # Fewer, flatter colours. Pillow's own quantize picks them differently from
+    # one version to the next, and this picture has to rebuild the same anywhere.
+    flat = canvas.convert("RGB").point(lambda v: min(255, (v + STEP // 2) // STEP * STEP)).convert("RGBA")
     flat.putalpha(canvas.getchannel("A").point(lambda v: 255 if v > 127 else 0))
     return flat
 

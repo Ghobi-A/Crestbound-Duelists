@@ -104,6 +104,24 @@ def _shape(sheet: str, state: str) -> Image.Image:
     return alpha.crop(alpha.getbbox())
 
 
+# Pillow draws slanted lines and filled shapes a pixel differently from one
+# version to the next, so the armies' spears and flags are drawn by the row.
+def _spear(draw: ImageDraw.ImageDraw, foot: tuple, tip: tuple, wide: int) -> None:
+    for y in range(round(tip[1]), round(foot[1]) + 1):
+        x = round(tip[0] + (foot[0] - tip[0]) * (y - tip[1]) / (foot[1] - tip[1]))
+        draw.rectangle([x, y, x + wide - 1, y], fill=255)
+
+
+def _fill(draw: ImageDraw.ImageDraw, corners: list) -> None:
+    for y in range(round(min(c[1] for c in corners)), round(max(c[1] for c in corners))):
+        crossings = sorted(
+            a[0] + (b[0] - a[0]) * (y + 0.5 - a[1]) / (b[1] - a[1])
+            for a, b in zip(corners, corners[1:] + corners[:1]) if (a[1] <= y + 0.5) != (b[1] <= y + 0.5))
+        for left, right in zip(crossings[::2], crossings[1::2]):
+            if round(right) > round(left):
+                draw.rectangle([round(left), y, round(right) - 1, y], fill=255)
+
+
 def build_host(name: str, members: list, seed: int, flip: bool) -> None:
     """An army seen against the sky: three ranks, the far ones in the haze,
     with spears and pennants standing over their heads."""
@@ -125,13 +143,13 @@ def build_host(name: str, members: list, seed: int, flip: bool) -> None:
             if rng.rand() < 0.62:
                 lean = (rng.rand() - 0.3) * tall * 0.35
                 tip = (x + shape.width * 0.5 + lean, top - tall * (0.35 + rng.rand() * 0.55))
-                draw.line([(x + shape.width * 0.5, foot - 4), tip], fill=255, width=1 + rank // 2)
+                _spear(draw, (x + shape.width * 0.5, foot - 4), tip, 1 + rank // 2)
                 if rng.rand() < 0.24:
                     fly = tall * (0.5 + rng.rand() * 0.3)
-                    draw.polygon([tip, (tip[0] - fly, tip[1] + tall * 0.12), (tip[0] - fly * 0.8, tip[1] + tall * 0.24),
-                                  (tip[0] - fly, tip[1] + tall * 0.36), (tip[0] - 1, tip[1] + tall * 0.34)], fill=255)
+                    flag = [(0, 0), (-fly, 0.12), (-fly * 0.8, 0.24), (-fly, 0.36), (-1, 0.34)]
+                    _fill(draw, [(tip[0] + dx, tip[1] + tall * down) for dx, down in flag])
             x += shape.width * (0.42 + rng.rand() * 0.25)
-        draw.polygon([(0, foot - 5), (edge, foot - 3), (w, foot + 6), (w, h), (0, h)], fill=255)
+        _fill(draw, [(0, foot - 5), (edge, foot - 3), (w, foot + 6), (w, h), (0, h)])
         picture.paste(Image.new("RGBA", (w, h), (*haze, 255)), (0, 0), alpha)
     _save(picture.transpose(Image.FLIP_LEFT_RIGHT) if flip else picture, OUT / f"{name}.png")
 
