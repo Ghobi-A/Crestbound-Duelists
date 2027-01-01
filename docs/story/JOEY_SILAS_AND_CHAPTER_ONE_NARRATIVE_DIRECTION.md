@@ -108,3 +108,10 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Remains Greymere's shopkeeper, with inventory gradually improving and gossip providing imperfect clues about events elsewhere. No hidden agenda or major character arc.
 - Illustrative banter: Gell says important people pay full price; Kai reminds him locals get discounts; Gell calls it his predicament.
 - Preserve existing Chapter One dialogue and gameplay unless separately requested.
+
+## Specialist Hale — minor Avelan survey officer (approved direction, 2027-01-01)
+- Hale is Almyra's competent, methodical technical specialist in the Greymere/Hollow Court investigation, responsible for survey instruments, measurements and reports.
+- Professional, meticulous, slightly anxious and occasionally dryly funny; more comfortable with technical work than politics or combat.
+- Reliable subordinate and colleague of Almyra, without secret personal history or a major independent arc.
+- After the Greymere incident, Hale returns to normal Avelan duties. At most a brief later report, reference or cameo; he is not intended to feature substantially in the story.
+- His function is to make Almyra's investigation feel like a real institutional operation. Preserve existing Chapter One implementation and dialogue.
