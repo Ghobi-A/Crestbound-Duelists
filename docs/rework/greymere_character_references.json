@@ -689,19 +689,6 @@
       "runtime_sheet": "game/assets/overworld/visitor_lass.png"
     },
     {
-      "id": "visitor_duelist",
-      "display_name": "Off-duty Duelist",
-      "classification": "C",
-      "aliases": [
-        "visitor_duelist"
-      ],
-      "references": [
-        "tools/overworld_sources/rowan/rot_south.png"
-      ],
-      "replacement_status": "in_review",
-      "runtime_sheet": "game/assets/overworld/visitor_duelist.png"
-    },
-    {
       "id": "visitor_trader",
       "display_name": "Odds Keeper",
       "classification": "C",
@@ -830,6 +817,201 @@
       ],
       "replacement_status": "in_review",
       "runtime_sheet": "game/assets/overworld/hired_sword.png"
+    },
+    {
+      "id": "hobb",
+      "display_name": "Hobb",
+      "classification": "C",
+      "aliases": [
+        "hobb"
+      ],
+      "references": [
+        "tools/overworld_sources/rowan/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/hobb.png"
+    },
+    {
+      "id": "courier",
+      "display_name": "Waiting Courier",
+      "classification": "C",
+      "aliases": [
+        "courier"
+      ],
+      "references": [
+        "tools/overworld_sources/gell/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/courier.png"
+    },
+    {
+      "id": "farm_hand",
+      "display_name": "Farm Hand",
+      "classification": "C",
+      "aliases": [
+        "farm_hand"
+      ],
+      "references": [
+        "tools/overworld_sources/joey/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/farm_hand.png"
+    },
+    {
+      "id": "porter",
+      "display_name": "Porter",
+      "classification": "C",
+      "aliases": [
+        "porter"
+      ],
+      "references": [
+        "tools/overworld_sources/garrick/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/porter.png"
+    },
+    {
+      "id": "autograph_hunter",
+      "display_name": "Autograph Hunter",
+      "classification": "C",
+      "aliases": [
+        "autograph_hunter"
+      ],
+      "references": [
+        "tools/overworld_sources/clerk/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/autograph_hunter.png"
+    },
+    {
+      "id": "festival_goer",
+      "display_name": "Festival-goer",
+      "classification": "C",
+      "aliases": [
+        "festival_goer"
+      ],
+      "references": [
+        "tools/overworld_sources/registrar/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/festival_goer.png"
+    },
+    {
+      "id": "lock_keeper",
+      "display_name": "Lock-keeper",
+      "classification": "C",
+      "aliases": [
+        "lock_keeper"
+      ],
+      "references": [
+        "tools/overworld_sources/provisioner/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/lock_keeper.png"
+    },
+    {
+      "id": "kitchen_boy",
+      "display_name": "Kitchen Boy",
+      "classification": "C",
+      "aliases": [
+        "kitchen_boy"
+      ],
+      "references": [
+        "tools/overworld_sources/joey/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/kitchen_boy.png"
+    },
+    {
+      "id": "small_boy",
+      "display_name": "Small Boy",
+      "classification": "C",
+      "aliases": [
+        "small_boy"
+      ],
+      "references": [
+        "tools/overworld_sources/gell/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/small_boy.png"
+    },
+    {
+      "id": "visiting_duelist",
+      "display_name": "Visiting Duelist",
+      "classification": "C",
+      "aliases": [
+        "visiting_duelist"
+      ],
+      "references": [
+        "tools/overworld_sources/squire/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/visiting_duelist.png"
+    },
+    {
+      "id": "off_duty_duelist",
+      "display_name": "Off-duty Duelist",
+      "classification": "C",
+      "aliases": [
+        "off_duty_duelist"
+      ],
+      "references": [
+        "tools/overworld_sources/challenger/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/off_duty_duelist.png"
+    },
+    {
+      "id": "belgrave_officer",
+      "display_name": "Belgrave Officer",
+      "classification": "C",
+      "aliases": [
+        "belgrave_officer"
+      ],
+      "references": [
+        "tools/overworld_sources/danfor/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/belgrave_officer.png"
+    },
+    {
+      "id": "hall_attendant",
+      "display_name": "Hall Attendant",
+      "classification": "C",
+      "aliases": [
+        "hall_attendant"
+      ],
+      "references": [
+        "tools/overworld_sources/city_guard/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/hall_attendant.png"
+    },
+    {
+      "id": "yard_steward",
+      "display_name": "Yard Steward",
+      "classification": "C",
+      "aliases": [
+        "yard_steward"
+      ],
+      "references": [
+        "tools/overworld_sources/orrin/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/yard_steward.png"
+    },
+    {
+      "id": "wick",
+      "display_name": "Wick",
+      "classification": "B",
+      "aliases": [
+        "wick"
+      ],
+      "references": [
+        "docs/visual_refs/status_art_2027_01/overworld/wick.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/wick.png"
     }
   ]
 }

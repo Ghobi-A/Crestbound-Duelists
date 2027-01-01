@@ -196,8 +196,12 @@ static func default_position_for(class_id: String) -> String:
 # ── Roster and builds ────────────────────────────────────────────────
 
 func cast_build(cast_id: String) -> Dictionary:
-	var record: Dictionary = GameData.datasets.get("cast", {}).get(cast_id, {})
-	return record.duplicate(true)
+	var build: Dictionary = GameData.datasets.get("cast", {}).get(cast_id, {}).duplicate(true)
+	# What the story has given this build by now (data/cast.yaml stage_passives).
+	for stage in build.get("stage_passives", {}):
+		if stage_index(story_stage) >= stage_index(str(stage)):
+			build["passives"] = build.get("passives", []) + build.stage_passives[stage]
+	return build
 
 
 func class_moves(class_id: String) -> Array:
@@ -691,6 +695,8 @@ func advance_stage(stage: String) -> void:
 	## Stages only move forward; replaying a beat never rewinds the chapter.
 	if stage_index(stage) > stage_index(story_stage):
 		story_stage = stage
+		if str(GameData.datasets.get("quests", {}).get(tracked_quest_id, {}).get("kind", "")) == "side":
+			tracked_quest_id = ""   # the story has moved on, and the HUD goes with it
 		# Quests and dialogue can key off a stage like any other flag.
 		set_flag("stage_" + stage)
 
@@ -734,6 +740,10 @@ func _update_quests(flag_name: String) -> void:
 				stepped = true
 		if not started and not stepped:
 			continue
+		# Getting on with the main story puts the HUD back on it, whatever
+		# errand was being followed.
+		if str(quest.get("kind", "")) == "main" and tracked_quest_id != str(quest.id):
+			tracked_quest_id = ""
 		# A story that sets off at once (data: `guides: <step flag>`) is what
 		# the HUD follows until that step, unless the player pinned another.
 		if quest.has("guides"):

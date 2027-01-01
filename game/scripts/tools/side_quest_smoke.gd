@@ -198,8 +198,18 @@ func check_other_end() -> void:
 	check(GameState.has_flag("wick_helped") and str(next.get("travel", {}).get("location", "")) == "greymere", "Hobb is off the ledge, and they all go home")
 	check(GameState.tracked_quest_id == "", "and the HUD goes back to the story")
 	check(present_npc("greymere", "Hobb").get("dialogue", "") == "hobb_town" and present_npc("greymere", "Wick").get("dialogue", "") == "wick_town", "both of them are in town")
-	# The breach, and what comes down the rope.
+	# The breach, and what comes down the rope. An errand being followed
+	# gives way to the story, both when it moves on and at each step of it.
+	GameState.set_flag("gell_crates_asked")
+	GameState.tracked_quest_id = "side_gell_crates"
 	GameState.advance_stage("incident")
+	check(GameState.tracked_quest_id == "", "the story moving on takes the tracker back")
+	GameState.tracked_quest_id = "side_gell_crates"
+	GameState.set_flag("crates_picked")
+	check(GameState.tracked_quest_id == "side_gell_crates", "an errand's own steps leave it followed")
+	GameState.set_flag(str(quest("main_hollow_court").steps[0].flag))
+	check(GameState.tracked_quest_id == "", "a step of the main quest takes the tracker back")
+	GameState.flags.erase(str(quest("main_hollow_court").steps[0].flag))
 	next = talk("the_rope")
 	check(str(next.get("travel", {}).get("location", "")) == "court_stair" and GameState.member("kai").get("passives", []).has("other_end"), "Wick holds the rope, and Kai feels it")
 	var tonics := int(GameState.inventory.get("resonance_tonic", 0))

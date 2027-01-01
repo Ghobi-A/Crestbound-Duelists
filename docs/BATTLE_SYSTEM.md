@@ -215,6 +215,17 @@ screen flash and banner. Effects:
 - **Unsettled** (Kai before Civara): Resonance surge; +20% power, the next
   hit Exposes, and 5% max HP recoil each round.
 
+**A Crest that answers by itself** (`passives.yaml crest_surge`): from the
+Hollow Court until Civara, Kai falling below 35% HP (the gold notch on his
+bar) makes the Crest awaken on its own: it gives back a quarter of his HP and
+fights through him for three rounds. It happens once per battle, counts as
+that battle's awakening and does not spend the gauge. Before the bond he has
+no Crest, so the Court lends him one, with its moves, and takes it back
+(`cast.yaml stage_passives`, `form`). Choosing a class in Civara ends it.
+Two fights grant it for themselves (`encounters.yaml player_passives`): Old
+Greymaw's ridge, and the Rejected, where even a settled Crest comes undone
+(`unsettles`) and he has the unsettled form's Crest, moves and looks again.
+
 Generic Resonance (`combat_config.yaml generic_resonance`) rewards every
 Crest-bearer for a weakness hit (+10) and for Bracing a telegraph (+8).
 

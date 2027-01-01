@@ -202,9 +202,9 @@ def _add_duchess(route):
         ],
     })
     route["npcs"] += [
-        dict(npc("Hobb", "visitor_duelist", "duchess_camp", 65, 21, (1, 0)), show_if=here),
-        dict(npc("Wick", "traveller", "duchess_camp", 68, 20, (-1, 0)), show_if=here),
-        dict(npc("Duchess", "goat", "duchess_tied", 69, 22, (-1, 0)), show_if=here),
+        dict(npc("Hobb", "hobb", "duchess_camp", 65, 21, (1, 0)), show_if=here),
+        dict(npc("Wick", "wick", "duchess_camp", 68, 20, (-1, 0)), show_if=here),
+        dict(npc("Duchess", "goat", "duchess_tied", 69, 22, (-1, 0)), show_if=[*here, "duchess_seen_road"]),
         dict(npc("Duchess", "goat", "duchess_hollow", 77, 7, (0, -1)), show_if=["duchess_seen_camp", out]),
     ]
     route["followers"].append({"name": "Joey", "sprite_key": "townsfolk/farmboy",
@@ -253,13 +253,13 @@ def _add_other_end(locations):
     owed, helped = ["route01_rustlers_won", "!wick_helped"], "wick_helped"
     inspecting, after = ["stage>=cordon", "stage<incident"], ["stage>=aftermath"]
     town["npcs"] += [
-        _story_npc("Wick", "traveller", "wick_asks", 19, 15, (-1, 0), [*inspecting, *owed]),
-        _story_npc("Wick", "traveller", "wick_town", 30, 17, (0, 1), [*inspecting, helped]),
-        _story_npc("Hobb", "visitor_duelist", "hobb_town", 22, 11, (0, 1), [*inspecting, "hobb_stays"]),
+        _story_npc("Wick", "wick", "wick_asks", 19, 15, (-1, 0), [*inspecting, *owed]),
+        _story_npc("Wick", "wick", "wick_town", 30, 17, (0, 1), [*inspecting, helped]),
+        _story_npc("Hobb", "hobb", "hobb_town", 22, 11, (0, 1), [*inspecting, "hobb_stays"]),
         # Afterwards: Wick in the town book, Hobb on the roofs, or neither.
-        _story_npc("Wick", "traveller", "wick_town", 15, 19, (0, 1), [*after, helped]),
-        _story_npc("Hobb", "visitor_duelist", "hobb_town", 28, 17, (0, 1), [*after, "hobb_stays"]),
-        _story_npc("Wick", "traveller", "wick_alone", 7, 25, (-1, 0), [*after, "wick_asked", "!wick_helped"]),
+        _story_npc("Wick", "wick", "wick_town", 15, 19, (0, 1), [*after, helped]),
+        _story_npc("Hobb", "hobb", "hobb_town", 28, 17, (0, 1), [*after, "hobb_stays"]),
+        _story_npc("Wick", "wick", "wick_alone", 7, 25, (-1, 0), [*after, "wick_asked", "!wick_helped"]),
     ]
     town["barks"] = town.get("barks", []) + [
         # Nothing on the map says he is there. He shouts.
@@ -273,9 +273,9 @@ def _add_other_end(locations):
     route["npcs"] += [
         dict(npc("The Cutter", "ridge_cutter", "buyers_hollow", 78, 6, (0, -1)), show_if=waiting),
         dict(npc("Hired Sword", "hired_sword", "buyers_hollow", 79, 8, (0, 1)), show_if=waiting),
-        dict(npc("Hobb", "visitor_duelist", "buyers_hollow", 76, 7, (1, 0)), show_if=waiting),
+        dict(npc("Hobb", "hobb", "buyers_hollow", 76, 7, (1, 0)), show_if=waiting),
     ]
-    route["followers"].append({"name": "Wick", "sprite_key": "traveller",
+    route["followers"].append({"name": "Wick", "sprite_key": "wick",
                                "show_if": [asked, "!wick_helped", "stage<incident"]})
     route["triggers"] += [
         {"id": "buyers_hollow", "dialogue": "buyers_hollow", "area": [74, 10, 8, 2], "once": False,

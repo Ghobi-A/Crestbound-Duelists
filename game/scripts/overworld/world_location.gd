@@ -39,6 +39,7 @@ var _trainers: Dictionary = {}
 var _menu_open := false
 var _pause: PauseMenu
 var _company: RoadCompany       # who walks with Kai, runs from him, or talks as he goes
+var _scene: SceneCompany         # who comes over for a conversation
 const PARTY_SETUP_SCENE := "res://scenes/ui/party_setup.tscn"
 const BATTLE_SCENE := "res://scenes/battle/party_battle.tscn"
 var _pending_opening := ""      # "surprise" when Kai came at them from behind
@@ -70,9 +71,13 @@ func _ready() -> void:
 	_build_camera()
 	_hud = WorldHud.new()
 	add_child(_hud)
+	_scene = SceneCompany.new()
+	add_child(_scene)
+	_scene.setup(self)
 	_company = RoadCompany.new()
 	add_child(_company)
 	_company.setup(self, _hud)
+	_dialogue.entry_shown.connect(_scene.gather)
 	_trade = TradePanel.new()
 	add_child(_trade)
 	_minigame = MiniGameOverlay.new()
@@ -311,7 +316,7 @@ func _process(_delta: float) -> void:
 	_camera.position = _camera_follow.round()
 	_hud.visible = not (_dialogue.active or _menu_open)
 	_hud.show_context(context_verb())
-	_hud.show_map(definition, _player.tile)
+	_hud.show_map(definition, _player.position / 16.0, _player.facing)
 
 func _add_reeds() -> void:
 	## Marshwort clumps on gatherable water tiles, so the spot reads at a glance.
@@ -578,6 +583,7 @@ func _on_dialogue_finished(_key: String) -> void:
 	_camera.offset = Vector2.ZERO
 	_player.movement_locked = false
 	_refresh_story_state()
+	_scene.part()
 	# What the conversation set in motion (StoryDirector), once it has closed.
 	var next := StoryDirector.take_pending()
 	if next.has("battle"):

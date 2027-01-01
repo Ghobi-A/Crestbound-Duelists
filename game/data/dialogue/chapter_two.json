@@ -97,6 +97,7 @@
  "civara_upstairs": [
   {
    "speaker": "Registry Clerk",
+   "portrait": "registrar",
    "lines": [
     "Guests only upstairs. You're a registrant. It's a different word, and a different staircase, and it's the same staircase."
    ]
@@ -105,6 +106,7 @@
  "civara_forum_shut": [
   {
    "speaker": "City Guard",
+   "portrait": "city_guard",
    "lines": [
     "Forum's shut while they dress it for Trial week. They've dropped two banners already, and one of them had a lamp in it.",
     "Opens tomorrow, first bell."
@@ -114,6 +116,7 @@
  "civara_forum_guard": [
   {
    "speaker": "City Guard",
+   "portrait": "city_guard",
    "lines": [
     "Forum's shut while they dress it for Trial week. Opens tomorrow, first bell."
    ],
@@ -123,6 +126,7 @@
   },
   {
    "speaker": "City Guard",
+   "portrait": "city_guard",
    "lines": [
     "Straight on for the Grand Forum. Mind your purse, mind the paint, and if a man sells you a champion's glove, it was his."
    ],
@@ -315,6 +319,7 @@
  "ch2_yard_shut": [
   {
    "speaker": "City Guard",
+   "portrait": "city_guard",
    "lines": [
     "Candidates only through the arch. If you want to be one, it's the big door behind the fountain."
    ],
@@ -324,6 +329,7 @@
   },
   {
    "speaker": "City Guard",
+   "portrait": "city_guard",
    "lines": [
     "Registered isn't passed fit. Finish at the Accord Hall, and then I'll get out of your way."
    ],
@@ -344,6 +350,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "Get your Greymere candidate! Climbed out of a collapsed ruin with nothing but his bare hands and his winning smile!"
    ],
@@ -363,6 +370,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "To the life. I had the likeness off the Odds Keeper, by the big board, and he had it from a personal friend."
    ],
@@ -391,6 +399,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "Two hundred sold since first bell. It's the chin."
    ],
@@ -405,6 +414,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "Ask the Odds Keeper if you don't believe me. A personal friend, he said."
    ],
@@ -415,6 +425,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "Well? You've a face like a man with a complaint. Is it him, or isn't it?"
    ],
@@ -435,6 +446,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "The new ones aren't selling. No offence. People liked the other lad."
    ],
@@ -444,6 +456,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "Three hundred and twelve! He's never been more popular. You ought to meet him."
    ],
@@ -461,6 +474,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "...Could you do anything with your chin?"
    ]
@@ -474,6 +488,7 @@
   },
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "Fair enough. New plate by the morning. Here, for your trouble. I'll say you're growing into it."
    ],
@@ -488,6 +503,7 @@
  "ch2_badges_keep": [
   {
    "speaker": "Badge Seller",
+   "portrait": "seller",
    "lines": [
     "I knew it! You can always tell. Here, for your trouble. And have one on the house."
    ]
@@ -508,6 +524,7 @@
  "ch2_cards": [
   {
    "speaker": "Card Collector",
+   "portrait": "card_child",
    "lines": [
     "Are you a Duelist? What's your number?"
    ],
@@ -527,6 +544,7 @@
   },
   {
    "speaker": "Card Collector",
+   "portrait": "card_child",
    "lines": [
     "Everyone's got a number. It's on the card. Marshal Garrick's a ninety-one. He was a ninety-four, but he got old."
    ],
@@ -555,6 +573,7 @@
   },
   {
    "speaker": "Card Collector",
+   "portrait": "card_child",
    "lines": [
     "...Eleven. But it's a good eleven."
    ],
@@ -564,6 +583,7 @@
   },
   {
    "speaker": "Card Collector",
+   "portrait": "card_child",
    "lines": [
     "They've done your card! It's only a small one. You're a nineteen."
    ],
@@ -574,6 +594,7 @@
   },
   {
    "speaker": "Card Collector",
+   "portrait": "card_child",
    "lines": [
     "I told everybody I said nineteen."
    ],
@@ -584,6 +605,7 @@
   },
   {
    "speaker": "Card Collector",
+   "portrait": "card_child",
    "lines": [
     "I saw you lose! It was the BEST one.",
     "You're a twenty-six now. I'm not swapping you."
@@ -605,6 +627,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "That last one's odd. The Belgrave table won't take a bet on him, for or against. They won't say why, either."
    ],
@@ -623,6 +646,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "The Greymere lad? Two hundred to one. I'd have put him lower, but I ran out of board."
    ],
@@ -648,6 +672,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "A personal friend. Sold me the likeness last night, for threepence. Said they'd known each other since they were so high."
    ],
@@ -679,6 +704,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "...Now you mention it."
    ],
@@ -714,6 +740,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "Care to risk something? Trial book's open until the certificates are signed."
    ],
@@ -742,6 +769,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "Your slip's safe. So's my money, I expect."
    ],
@@ -752,6 +780,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "Book's shut for the night. Come back when somebody's been rained on."
    ],
@@ -762,6 +791,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "Your Greymere's come in to sixty. Sixty! Somebody saw him stand up to the Marshal, and somebody else told everybody.",
     "I'd like that slip back. Fifty crowns, now, and no hard feelings."
@@ -799,6 +829,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "Pleasure doing business. I can sleep now."
    ],
@@ -808,6 +839,7 @@
   },
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "Two thousand crowns, if he's certified. I've started being nice to people from Greymere."
    ],
@@ -819,6 +851,7 @@
  "ch2_odds_bet": [
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "On HIM? Well, it's your money. What name shall I put?"
    ]
@@ -848,6 +881,7 @@
  "ch2_odds_kept": [
   {
    "speaker": "Odds Keeper",
+   "portrait": "visitor_trader",
    "lines": [
     "I was afraid you'd say that."
    ]
@@ -865,6 +899,7 @@
   },
   {
    "speaker": "Orsolo Agent",
+   "portrait": "orsolo_agent",
    "lines": [
     "Nobody else in this square knows who you are. I do. That's the service."
    ],
@@ -874,6 +909,7 @@
   },
   {
    "speaker": "Orsolo Agent",
+   "portrait": "orsolo_agent",
    "lines": [
     "The House of Orsolo likes to be early. A jacket, for a promising candidate. A gift! Wear it where people can see. One signature, for the stockroom."
    ],
@@ -902,6 +938,7 @@
   },
   {
    "speaker": "Orsolo Agent",
+   "portrait": "orsolo_agent",
    "lines": [
     "The offer's open. It stays open until it isn't."
    ],
@@ -921,6 +958,7 @@
   },
   {
    "speaker": "Orsolo Agent",
+   "portrait": "orsolo_agent",
    "lines": [
     "It suits you. Stand a little more to the left?"
    ],
@@ -951,6 +989,7 @@
   },
   {
    "speaker": "Orsolo Agent",
+   "portrait": "orsolo_agent",
    "lines": [
     "It doesn't say! That's the beauty of it."
    ],
@@ -980,6 +1019,7 @@
   },
   {
    "speaker": "Orsolo Agent",
+   "portrait": "orsolo_agent",
    "lines": [
     "There. Everybody will be asking where you got it."
    ]
@@ -1004,6 +1044,7 @@
  "ch2_sponsor_refused": [
   {
    "speaker": "Orsolo Agent",
+   "portrait": "orsolo_agent",
    "lines": [
     "Of course! No harm in asking."
    ]
@@ -1042,6 +1083,7 @@
   },
   {
    "speaker": "Hall Attendant",
+   "portrait": "hall_attendant",
    "lines": [
     "Thank you. Next, please."
    ]
@@ -1115,12 +1157,14 @@
  "ch2_applicant": [
   {
    "speaker": "Applicant",
+   "portrait": "visitor_lass",
    "lines": [
     "It's all right. My brother said it'd be like this. You feel silly, and then you feel hungry."
    ]
   },
   {
    "speaker": "Applicant",
+   "portrait": "visitor_lass",
    "lines": [
     "Yours answered, didn't it? What's it like? Being asked."
    ]
@@ -1134,6 +1178,7 @@
   },
   {
    "speaker": "Applicant",
+   "portrait": "visitor_lass",
    "lines": [
     "...Oh. Then that's two of us."
    ]
@@ -1918,6 +1963,7 @@
  "ch2_road_shut": [
   {
    "speaker": "Yard Steward",
+   "portrait": "yard_steward",
    "lines": [
     "Not until first bell. There's a gate at the end of that road, and nobody on the other side of it to open up."
    ]
@@ -3247,6 +3293,7 @@
    ]
   },
   {
+   "shows": ["lucien"],
    "speaker": "",
    "lines": [
     "Lucien Voss is standing six feet away. They don't look at each other. They're being very thorough about it."
@@ -3364,6 +3411,7 @@
    ]
   },
   {
+   "shows": ["rin"],
    "speaker": "",
    "lines": [
     "Rin walks past. Her hand goes up, gets as far as her collar, and turns into a very thorough scratching of the neck."

@@ -22,15 +22,13 @@ const BACKGROUND_HEIGHT := PresentationLayout.BATTLE_HEIGHT
 ## the sides read as opposing at a glance; front/back use one shared
 ## depth convention for both teams — front is always closer to the
 ## camera (larger Y) — so the read is consistent instead of mirrored.
-const PLAYER_CENTER_X := PresentationLayout.PLAYER_CENTER_X
-const ENEMY_CENTER_X := PresentationLayout.ENEMY_CENTER_X
 const FRONT_Y := PresentationLayout.FRONT_Y
 const BACK_Y := PresentationLayout.BACK_Y
 const ONBOARDING_FLAG := "battle_onboarding_seen"
 const ONBOARDING_TITLE := "BATTLE BASICS"
 const ONBOARDING_BODY := "Choose each Duelist's action and target.\nBrace acts first and reduces incoming damage.\nBuild Resonance to awaken your Crest."
 
-const HURRY_AFTER := 0.25   # seconds Confirm is held before a round speeds up
+const HURRY_AFTER := 0.5    # seconds Confirm is held before a round speeds up
 const HURRY_RATE := 3.0
 
 enum State { INTRO, SELECT_MENU, SELECT_TARGET, PREVIEW, RESOLVING, RESULT }
@@ -57,6 +55,7 @@ var menu_mode := "commands"     # "commands" | "items"
 var last_used: Dictionary = {}  # BattleUnit -> {move_id, target}: where its menu opens next
 var _pace := 1.0                # what this battle multiplies the clock by just now
 var _hurry_held := 0.0
+var _hurry_armed := false  # Confirm has been let go since the round began
 var stage: Node2D                 # background + unit sprites (shakeable)
 var onboarding: OnboardingPanel
 var presentation: BattlePresentation
@@ -167,14 +166,12 @@ func _stage_background() -> void:
 func _stage_units() -> void:
 	for unit in runtime.all_units():
 		var count := runtime.player_units.size() if unit.team == "player" else runtime.enemy_units.size()
-		var opposing := runtime.enemy_units.size() if unit.team == "player" else runtime.player_units.size()
-		sprites[unit] = (stage as BattleStage).add_combatant(unit, count, opposing)
+		sprites[unit] = (stage as BattleStage).add_combatant(unit, count)
 
 
 func stage_position(unit: BattleUnit) -> Vector2:
 	var count := runtime.player_units.size() if unit.team == "player" else runtime.enemy_units.size()
-	var opposing := runtime.enemy_units.size() if unit.team == "player" else runtime.player_units.size()
-	return (stage as BattleStage).combatant_home(unit, count, opposing)
+	return BattleStage.spot(unit, count)
 
 
 func _build_hud() -> void:
@@ -347,12 +344,18 @@ func _reopen_last_selection() -> void:
 
 func _process(delta: float) -> void:
 	# The playback runs at the chosen battle speed, and faster still while
-	# Confirm is held. Choosing is never hurried.
+	# Confirm is held: pressed again for it, or the press that chose the round
+	# would send it racing. Choosing is never hurried.
 	if state != State.RESOLVING:
 		_hurry_held = 0.0
+		_hurry_armed = false
+		hud.show_hurry(false)
 		_set_pace(1.0)
 		return
-	_hurry_held = _hurry_held + delta / _pace if Input.is_action_pressed("interact") else 0.0
+	var held := Input.is_action_pressed("interact")
+	_hurry_armed = _hurry_armed or not held
+	_hurry_held = _hurry_held + delta / _pace if held and _hurry_armed else 0.0
+	hud.show_hurry(_hurry_held >= HURRY_AFTER)
 	_set_pace(maxf(ComfortSettings.battle_rate(), HURRY_RATE if _hurry_held >= HURRY_AFTER else 1.0))
 
 
@@ -592,6 +595,7 @@ func _resolve_round() -> void:
 			continue
 		presentation.hold_health(runtime.all_units())
 		var events := resolver.execute(action)
+		_remember_surge(events)
 		marks.observe(action, events, runtime)
 		_record_playtest(events)
 		await presentation.play_events(action, events)
@@ -599,6 +603,7 @@ func _resolve_round() -> void:
 
 	presentation.hold_health(runtime.all_units())
 	var round_end := resolver.end_round()
+	_remember_surge(round_end)
 	marks.observe({}, round_end, runtime)
 	_record_playtest(round_end)
 	await presentation.play_round_end(round_end)
@@ -616,21 +621,25 @@ func _resolve_round() -> void:
 			_start_selection()
 
 
+func _remember_surge(events: Array) -> void:
+	## Who was there in the Court speaks of it afterwards (dialogue
+	## "crest_answered"); on the ridge and by the grave he was alone.
+	for event: Dictionary in events:
+		if str(event.type) == "surge":
+			(event.unit as BattleUnit).surge_unseen = true   # until its turn in the playback
+			if str(runtime.encounter.get("location", "")).begins_with("court_"):
+				GameState.set_flag("crest_answered")
+
+
 func _on_summoned(unit: BattleUnit) -> void:
 	## A boss phase brought a new enemy onto the field.
-	for existing in runtime.all_units():
-		if not sprites.has(existing):
-			sprites[existing] = (stage as BattleStage).add_combatant(existing, runtime.enemy_units.size(), runtime.player_units.size())
-	if runtime.encounter.get("id", "") == "court_sealed_choir":
-		# Re-stage the larger boss and plant its add downstage, in front of it.
-		var boss: DuelistSprite = sprites[runtime.enemy_units[0]]
-		var add: DuelistSprite = sprites[unit]
-		boss.home_position = Vector2(136, 125)
-		add.home_position = Vector2(179, 130)
-		boss.position = boss.home_position
-		add.position = add.home_position
-		boss.z_index = int(boss.home_position.y)
-		add.z_index = int(add.home_position.y)
+	sprites[unit] = (stage as BattleStage).add_combatant(unit, runtime.enemy_units.size())
+	# Those already there step aside to the spots for one more.
+	for other: BattleUnit in runtime.enemy_units:
+		var sprite: DuelistSprite = sprites[other]
+		sprite.home_position = stage_position(other)
+		sprite.position = sprite.home_position
+		sprite.z_index = int(sprite.home_position.y)
 	hud.build_turn_rail(runtime.all_units())
 	hud.refresh_rows()
 

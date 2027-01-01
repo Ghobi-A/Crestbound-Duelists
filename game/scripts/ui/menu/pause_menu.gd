@@ -1092,8 +1092,8 @@ func _draw_map() -> void:
 	var local := id == GameState.location_id
 	var target := QuestMap.local_waypoint(goal) if local else Vector2i(goal[1], goal[2])
 	var chart := Rect2(CONTENT.position + Vector2(6, 18), Vector2(CONTENT.size.x - 12, 89))
-	QuestMap.draw_map(_page, chart, location, GameState.player_tile if local else Vector2i(-1, -1), target)
-	var caption := "You  ·  Exits" if local else "Objective area"
+	QuestMap.draw_map(_page, chart, location, GameState.player_tile if local else Vector2i(-1, -1), target, true)
+	var caption := "Blue arrow: you  ·  Pale marks: ways out" if local else "Objective area"
 	if target.x >= 0:
 		caption += "  ·  Gold marker: %s" % ("Next exit" if local and goal[0] != id else "Objective")
 	_text(CONTENT.position + Vector2(7, 118), caption, 6, UiStyle.TEXT_DIM)

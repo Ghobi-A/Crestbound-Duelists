@@ -30,6 +30,7 @@ var _registered_row := -1
 var _registered_animated := false
 var _facing_rows := false   # a sheet with one facing per row
 var _authored_frames: Dictionary = {}
+var _still: Array = []      # facings drawn without a stride
 
 static var _cached: Dictionary = {}
 
@@ -243,6 +244,7 @@ func _attach_authored(parent: Node2D, entry: Dictionary, registry: Dictionary) -
 		push_error("OverworldSprite: required authored atlas missing: " + path)
 		return false
 	_authored_frames = entry.frames
+	_still = entry.get("still", [])
 	walk_frames = 4
 	mirror_side_for_west = false
 	_sprite = Sprite2D.new()
@@ -347,6 +349,9 @@ func _apply() -> void:
 		frame_width = int(pose.rect[2])
 		frame_height = int(pose.rect[3])
 		_sprite.offset = -Vector2(float(pose.foot[0]), float(pose.foot[1]))
+		if _frame % 2 == 1 and _still.has(_facing):
+			# Somebody only ever drawn standing still rises with each step.
+			_sprite.offset.y -= 1.0 / maxf(0.001, _sprite.scale.y)
 		_sprite.flip_h = false
 		return
 	if _registered_row >= 0:

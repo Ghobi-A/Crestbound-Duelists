@@ -7,6 +7,14 @@
     "head_ratio": 0.267,
     "width_ratio": 0.528
   },
+  "autograph_hunter": {
+    "head_ratio": 0.379,
+    "width_ratio": 0.532
+  },
+  "belgrave_officer": {
+    "head_ratio": 0.308,
+    "width_ratio": 0.645
+  },
   "card_child": {
     "head_ratio": 0.247,
     "width_ratio": 0.536
@@ -31,6 +39,10 @@
     "head_ratio": 0.379,
     "width_ratio": 0.532
   },
+  "courier": {
+    "head_ratio": 0.295,
+    "width_ratio": 0.59
+  },
   "dagny": {
     "head_ratio": 0.32,
     "width_ratio": 0.567
@@ -43,9 +55,17 @@
     "head_ratio": 0.309,
     "width_ratio": 0.584
   },
+  "farm_hand": {
+    "head_ratio": 0.302,
+    "width_ratio": 0.585
+  },
   "ferris": {
     "head_ratio": 0.314,
     "width_ratio": 0.695
+  },
+  "festival_goer": {
+    "head_ratio": 0.331,
+    "width_ratio": 0.528
   },
   "garrick": {
     "head_ratio": 0.287,
@@ -59,6 +79,10 @@
     "head_ratio": 0.27,
     "width_ratio": 0.638
   },
+  "hall_attendant": {
+    "head_ratio": 0.284,
+    "width_ratio": 0.534
+  },
   "hexbound_adept": {
     "head_ratio": 0.273,
     "width_ratio": 0.636
@@ -66,6 +90,10 @@
   "hired_sword": {
     "head_ratio": 0.284,
     "width_ratio": 0.534
+  },
+  "hobb": {
+    "head_ratio": 0.272,
+    "width_ratio": 0.562
   },
   "joey": {
     "head_ratio": 0.302,
@@ -99,6 +127,10 @@
     "head_ratio": 0.281,
     "width_ratio": 0.627
   },
+  "kitchen_boy": {
+    "head_ratio": 0.302,
+    "width_ratio": 0.585
+  },
   "lamplighter": {
     "head_ratio": 0.314,
     "width_ratio": 0.695
@@ -114,6 +146,10 @@
   "liora": {
     "head_ratio": 0.405,
     "width_ratio": 0.656
+  },
+  "lock_keeper": {
+    "head_ratio": 0.309,
+    "width_ratio": 0.567
   },
   "lodge_keeper": {
     "head_ratio": 0.252,
@@ -131,6 +167,10 @@
     "head_ratio": 0.309,
     "width_ratio": 0.601
   },
+  "off_duty_duelist": {
+    "head_ratio": 0.292,
+    "width_ratio": 0.627
+  },
   "orrin": {
     "head_ratio": 0.295,
     "width_ratio": 0.648
@@ -138,6 +178,10 @@
   "orsolo_agent": {
     "head_ratio": 0.27,
     "width_ratio": 0.638
+  },
+  "porter": {
+    "head_ratio": 0.287,
+    "width_ratio": 0.689
   },
   "provisioner": {
     "head_ratio": 0.309,
@@ -195,6 +239,10 @@
     "head_ratio": 0.252,
     "width_ratio": 0.612
   },
+  "small_boy": {
+    "head_ratio": 0.295,
+    "width_ratio": 0.59
+  },
   "sorrel": {
     "head_ratio": 0.318,
     "width_ratio": 0.551
@@ -215,9 +263,9 @@
     "head_ratio": 0.222,
     "width_ratio": 0.733
   },
-  "visitor_duelist": {
-    "head_ratio": 0.272,
-    "width_ratio": 0.562
+  "visiting_duelist": {
+    "head_ratio": 0.267,
+    "width_ratio": 0.767
   },
   "visitor_lad": {
     "head_ratio": 0.295,
@@ -234,5 +282,13 @@
   "visitor_trader": {
     "head_ratio": 0.309,
     "width_ratio": 0.601
+  },
+  "wick": {
+    "head_ratio": 0.269,
+    "width_ratio": 0.655
+  },
+  "yard_steward": {
+    "head_ratio": 0.295,
+    "width_ratio": 0.648
   }
 }

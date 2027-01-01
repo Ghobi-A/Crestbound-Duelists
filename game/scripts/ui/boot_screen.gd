@@ -21,6 +21,7 @@ enum Screen { MENU, CLASS_SELECT, CONTROLS, SETTINGS }
 var _screen: Screen = Screen.MENU
 var _menu_options: Array[String] = []
 var _menu_index := 0
+var _starting_over := false   # New Game was chosen with a save there: ask once
 var _class_index := 0
 var _class_list: Array = []
 
@@ -44,7 +45,7 @@ var _settings: SettingsPanel
 # behind them, so the two can never disagree about where a row sits.
 const MENU_TOP := 74.0
 const MENU_PITCH := 11.0
-const MENU_ROWS := 7   # New Game, Continue (with a save), Quick Battle, Settings, Credits, Watch Opening, Controls
+const MENU_ROWS := 7   # Continue (with a save), New Game, Quick Battle, Settings, Credits, Watch Opening, Controls
 const QUICK_BATTLE_SCENE := "res://scenes/ui/quick_battle.tscn"
 const CREDITS_SCENE := "res://scenes/ui/end_of_demo.tscn"
 const MENU_BAND := Rect2(24, 0, 98, 9)
@@ -60,7 +61,8 @@ func _ready() -> void:
 	_class_list = GameData.class_ids()
 	_menu_options = ["New Game"]
 	if SaveManager.has_compatible_save():
-		_menu_options.append("Recover Save" if SaveManager.backup_needed() else "Continue")
+		# First, and already chosen: a slip of the thumb goes on with the story.
+		_menu_options.push_front("Recover Save" if SaveManager.backup_needed() else "Continue")
 	_menu_options += ["Quick Battle", "Settings", "Credits", "Watch Opening", "Controls"]
 	_refresh()
 
@@ -184,7 +186,7 @@ func _refresh() -> void:
 				row.visible = i < _menu_options.size()
 				if not row.visible:
 					continue
-				row.text = _menu_options[i]
+				row.text = "Erase save?" if _starting_over and _menu_options[i] == "New Game" else str(_menu_options[i])
 				row.add_theme_color_override(
 					"font_color",
 					UiStyle.GOLD_BRIGHT if i == _menu_index else UiStyle.TEXT_DIM
@@ -193,7 +195,7 @@ func _refresh() -> void:
 			PresentationLayout.texture_box(_preview, Rect2(168, 54, 140, 106))
 			# The story starts with Kai in his village clothes.
 			_update_preview("", "kai_unbonded")
-			_hints.set_items([["move_v", "Choose"], ["interact", "Confirm"]])
+			_hints.set_items([["interact", "Start over"], ["cancel", "Keep my save"]] if _starting_over else [["move_v", "Choose"], ["interact", "Confirm"]])
 		Screen.CLASS_SELECT:
 			_body_panel.custom_minimum_size = Vector2(296, 96)
 			_body_panel.size = Vector2(296, 96)
@@ -237,17 +239,7 @@ func _refresh() -> void:
 
 
 func _update_preview(class_id: String, record_key := "") -> void:
-	var record := CharacterPresentation.record_for(record_key if record_key != "" else "aren/%s" % class_id)
-	if record.is_empty():
-		_preview.visible = false
-		return
-	var atlas := AtlasTexture.new()
-	atlas.atlas = CharacterPresentation.atlas(record)
-	atlas.region = CharacterPresentation.rect(record.battle_rect)
-	atlas.filter_clip = true
-	_preview.texture = atlas
-	_preview.material = CharacterPresentation.key_material(record)
-	_preview.visible = true
+	UiArt.apply_figure(_preview, record_key if record_key != "" else "aren/%s" % class_id)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -273,14 +265,23 @@ func _unhandled_input(event: InputEvent) -> void:
 func _menu_input() -> void:
 	if Input.is_action_just_pressed("move_up"):
 		_menu_index = wrapi(_menu_index - 1, 0, _menu_options.size())
+		_starting_over = false
 		AudioRouter.play_sfx("ui", "move")
 	elif Input.is_action_just_pressed("move_down"):
 		_menu_index = wrapi(_menu_index + 1, 0, _menu_options.size())
+		_starting_over = false
 		AudioRouter.play_sfx("ui", "move")
+	elif Input.is_action_just_pressed("cancel") and _starting_over:
+		_starting_over = false
+		AudioRouter.play_sfx("ui", "cancel")
 	elif Input.is_action_just_pressed("interact"):
 		AudioRouter.play_sfx("ui", "confirm")
 		match _menu_options[_menu_index]:
 			"New Game":
+				if SaveManager.has_compatible_save() and not _starting_over:
+					_starting_over = true
+					_refresh()
+					return
 				# Chapter One: Kai's class is chosen in Civara, not here.
 				GameState.start_story()
 				CinematicPlayer.return_scene = GameState.current_scene

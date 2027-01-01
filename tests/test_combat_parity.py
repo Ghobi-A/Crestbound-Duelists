@@ -27,6 +27,7 @@ def test_replays_cover_every_mechanic():
         "type=windup", "type=stagger", "type=phase", "type=summon", "type=intercept", "type=mirror",
         "type=dot", "type=item_used", "status=poison", "status=petrified", "status=frostbound",
         "status=wounded", "type=resisted", "type=dispel", "affinity=weak", "affinity=resist", "pierced=1",
+        "type=surge|", "type=surge_end",
     ):
         assert needle in log, needle
 

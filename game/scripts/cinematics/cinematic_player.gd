@@ -16,6 +16,9 @@ const VIEW := Vector2(320, 180)
 const BAR := 16.0                 # letterbox bar height, top and bottom
 const SKIP_HOLD := 0.9            # seconds Confirm must be held to skip
 const HINT_TIME := 2.5
+const DEPTH := "res://assets/cinematics/depth/"     # tools/build_cinematic_depth.py
+const MIST := "res://assets/cinematics/mist.png"
+const MIDDLE := 0.35              # the depth that stays put as the camera moves
 const NARRATION_VOLUME_DB := -2.0
 
 ## Where the movie leads when it ends or is skipped. The boot screen sets
@@ -42,6 +45,7 @@ var _cues_fired: Dictionary = {}
 var _hold := 0.0
 var _hint_left := 0.0
 var _overlay: Node2D
+var _vignette: Texture2D
 var _pulse_alpha := 0.0
 var _camera_viewport: Viewport
 var _previous_transform_snap := false
@@ -68,6 +72,7 @@ func _ready() -> void:
 	_overlay.z_index = 200
 	_overlay.draw.connect(_draw_overlay)
 	add_child(_overlay)
+	_vignette = _edge_shade()
 	_apply(0.0)
 
 
@@ -139,6 +144,8 @@ func _build_shot(data: Dictionary) -> Dictionary:
 	node.visible = false
 	add_child(node)
 	var size := Vector2(VIEW)
+	var painting: Sprite2D = null
+	var depth: Image = null
 	if data.has("image"):
 		var path := _path(str(data.image))
 		if ResourceLoader.exists(path):
@@ -149,12 +156,55 @@ func _build_shot(data: Dictionary) -> Dictionary:
 			sprite.modulate = Color(str(data.get("shade", "#ffffff")))   # a painting set back behind a figure
 			node.add_child(sprite)
 			size = sprite.texture.get_size()
+			var map := DEPTH + str(data.image).get_file() + ".png"
+			if ResourceLoader.exists(map):
+				var material := ShaderMaterial.new()
+				material.shader = preload("res://scripts/cinematics/parallax.gdshader")
+				material.set_shader_parameter("depth", load(map))
+				material.set_shader_parameter("middle", MIDDLE)
+				sprite.material = material
+				painting = sprite
+				depth = (load(map) as Texture2D).get_image()
+				if depth.is_compressed():
+					depth.decompress()
 	for element in data.get("elements", []):
 		var built := _build_element(element)
 		if built != null:
 			built.set_meta("element", element)
+			built.set_meta("middle", _middle(element))
+			built.set_meta("depths", _depths(element, depth, size))
 			node.add_child(built)
-	return {"data": data, "node": node, "size": size}
+	return {"data": data, "node": node, "size": size, "painting": painting, "slide": Vector2.ZERO, "dolly": 0.0, "focus": size / 2.0}
+
+
+func _middle(element: Dictionary) -> Vector2:
+	## Where an element's picture is, measured from its node: lines are drawn
+	## in the painting's own pixels, and boxes hang from their corner.
+	if element.has("paths"):
+		var sum := Vector2.ZERO
+		for path: Array in element.paths:
+			sum += Vector2(path[0][0], path[0][1])
+		return sum / maxf(1.0, element.paths.size())
+	if element.get("size") is Array:
+		return Vector2(element.size[0], element.size[1]) / 2.0
+	return Vector2.ZERO
+
+
+func _depths(element: Dictionary, map: Image, size: Vector2) -> Vector2:
+	## How near an element is where it starts and where it ends up: its own
+	## `depth` (above 1 is nearer than the painting), or the painting's there,
+	## so a flame stays on its lantern. MIDDLE does not slide.
+	if element.has("depth"):
+		return Vector2.ONE * float(element.depth)
+	if map == null:
+		return Vector2.ONE * MIDDLE
+	var from: Array = element.get("at", element.get("from", [0, 0]))
+	var middle := _middle(element)
+	var near: Array[float] = []
+	for spot: Array in [from, element.get("to", from)]:
+		var share := ((Vector2(spot[0], spot[1]) + middle) / size).clamp(Vector2.ZERO, Vector2.ONE * 0.999)
+		near.append(map.get_pixelv(Vector2i(share * Vector2(map.get_size()))).r)
+	return Vector2(near[0], near[1])
 
 
 func _path(key: String) -> String:
@@ -199,10 +249,12 @@ func _apply(t: float) -> void:
 		node.modulate.a = alpha
 		node.z_index = int(data.get("layer", 0))
 		_place_camera(node, shot.size, data.get("camera", {}), local, length)
+		_deepen(shot, data.get("camera", {}), t)
 		node.position += _jolt(t)
 		for child in node.get_children():
 			if child.has_meta("element"):
 				_update_element(child, child.get_meta("element"), local)
+				_slide(child, shot)
 	_pulse_alpha = 0.0
 	for beat in timeline.get("pulses", []):
 		var dt := t - float(beat)
@@ -230,11 +282,42 @@ func _place_camera(node: Node2D, size: Vector2, camera: Dictionary, local: float
 	node.position = VIEW / 2.0 - centre * scale_value
 
 
+func _deepen(shot: Dictionary, camera: Dictionary, t: float) -> void:
+	## Parallax: how far this moment's camera has come from the middle of its
+	## move, and a slow drift of its own so a held shot is never quite still.
+	var size: Vector2 = shot.size
+	var a: Array = camera.get("from", [size.x / 2.0, size.y / 2.0, 1.0])
+	var b: Array = camera.get("to", a)
+	var node: Node2D = shot.node
+	var centre := (VIEW / 2.0 - node.position) / node.scale.x
+	var middle := Vector2(a[0] + b[0], a[1] + b[1]) / 2.0
+	var reach := Vector2(a[0], a[1]).distance_to(Vector2(b[0], b[1])) / 2.0
+	var away := (centre - middle).limit_length(maxf(reach, 1.0))
+	var drift := Vector2(sin(t * 0.55) * 1.5, sin(t * 0.41 + 1.0) * 0.7) * ComfortSettings.impact()
+	var strength := float(camera.get("depth", 1.0))
+	shot.slide = (-away * minf(0.42, 26.0 / maxf(reach, 1.0)) + drift) * strength
+	var cover := maxf(VIEW.x / size.x, VIEW.y / size.y)
+	shot.dolly = (node.scale.x / cover / maxf(0.01, (float(a[2]) + float(b[2])) / 2.0) - 1.0) * 0.5 * strength
+	shot.focus = centre
+	if shot.painting != null:
+		var material: ShaderMaterial = shot.painting.material
+		material.set_shader_parameter("shift", shot.slide / size)
+		material.set_shader_parameter("dolly", shot.dolly)
+		material.set_shader_parameter("focus", centre / size)
+
+
+func _slide(node: Node2D, shot: Dictionary) -> void:
+	var depths: Vector2 = node.get_meta("depths")
+	var near := lerpf(depths.x, depths.y, float(node.get_meta("travelled", 0.0))) - MIDDLE
+	if not is_zero_approx(near):
+		node.position += (shot.slide + (node.position + node.get_meta("middle") - shot.focus) * float(shot.dolly)) * near
+
+
 # ── Elements (image-pixel coordinates inside their shot) ────────────────
 
 func _build_element(element: Dictionary) -> Node2D:
 	match str(element.type):
-		"sprite", "dissolve":
+		"sprite", "dissolve", "banner":
 			var path := _path(str(element.key))
 			if not ResourceLoader.exists(path):
 				return null
@@ -257,8 +340,37 @@ func _build_element(element: Dictionary) -> Node2D:
 				material.shader = preload("res://scripts/cinematics/dissolve.gdshader")
 				material.set_shader_parameter("glow", Color(str(element.get("color", "#cfe8ff"))))
 				sprite.material = material
-				sprite.add_child(_particles(element, Vector2(sprite.texture.get_size()) * Vector2(1.0 / frames, 1.0)))
+				var whole := Vector2(sprite.texture.get_size()) * Vector2(1.0 / frames, 1.0)
+				sprite.add_child(_particles(element, whole))
+				if element.has("gather_by"):
+					# Light drawn in from all around it while it takes shape.
+					var drawn := _particles(element, whole * 1.5)
+					drawn.direction = Vector2.ZERO
+					drawn.initial_velocity_min = 0.0
+					drawn.initial_velocity_max = 0.0
+					drawn.radial_accel_min = -46.0
+					drawn.radial_accel_max = -18.0
+					drawn.set_meta("gathers", true)
+					sprite.add_child(drawn)
+			elif element.type == "banner":
+				var cloth := ShaderMaterial.new()
+				cloth.shader = preload("res://scripts/cinematics/banner.gdshader")
+				sprite.material = cloth
 			return sprite
+		"mist":
+			var cloud := Sprite2D.new()
+			cloud.texture = load(MIST)
+			cloud.centered = false
+			var box := Vector2(element.size[0], element.size[1])
+			cloud.scale = box / Vector2(cloud.texture.get_size())
+			var fog := ShaderMaterial.new()
+			fog.shader = preload("res://scripts/cinematics/mist.gdshader")
+			fog.set_shader_parameter("tint", Color(str(element.get("color", "#ffffff"))))
+			fog.set_shader_parameter("repeats", box / float(element.get("grain", 260.0)))
+			fog.set_shader_parameter("drift", Vector2(float(element.get("drift", 0.02)), 0.0))
+			fog.set_shader_parameter("feather", float(element.get("feather", 0.3)))
+			cloud.material = fog
+			return cloud
 		"motes":
 			var holder := Node2D.new()
 			holder.add_child(_particles(element, Vector2(element.size[0], element.size[1])))
@@ -371,7 +483,17 @@ func _update_element(node: Node2D, element: Dictionary, local: float) -> void:
 	node.visible = active or bool(element.get("persist", false)) and local > t0
 	var from: Array = element.get("at", element.get("from", [0, 0]))
 	var to: Array = element.get("to", from)
-	node.position = Vector2(lerpf(from[0], to[0], u), lerpf(from[1], to[1], u))
+	# `by` ends the move before the element does; `ease` shapes it.
+	var gone := clampf((local - t0) / maxf(0.01, float(element.get("by", t1)) - t0), 0.0, 1.0)
+	match str(element.get("ease", "linear")):
+		"out": gone = 1.0 - pow(1.0 - gone, 3.0)
+		"in": gone = gone * gone * gone
+		"in_out": gone = smoothstep(0.0, 1.0, gone)
+	node.set_meta("travelled", gone)
+	node.position = Vector2(lerpf(from[0], to[0], gone), lerpf(from[1], to[1], gone))
+	if element.has("bob"):
+		# [height, times a second]: a host's tread, a great beast's breath.
+		node.position.y -= absf(sin(local * PI * float(element.bob[1]))) * float(element.bob[0])
 	var fade := float(element.get("fade", 0.4))
 	var alpha := smoothstep(t0, t0 + fade, local) * (1.0 - smoothstep(t1 - fade, t1, local)) if fade > 0.0 else 1.0
 	if bool(element.get("persist", false)) and local > t1:
@@ -392,12 +514,24 @@ func _update_element(node: Node2D, element: Dictionary, local: float) -> void:
 			node.queue_redraw()
 		"dissolve":
 			# Hold whole until `dissolve_at`, then break apart into light.
-			var at := float(element.get("dissolve_at", t0))
+			# `gather_by` runs it backwards first: light takes the form's shape,
+			# and the form then comes up through the light.
+			var gathers := element.has("gather_by")
+			var at := float(element.get("dissolve_at", t1 if gathers else t0))
 			var progress := clampf((local - at) / maxf(0.01, t1 - at), 0.0, 1.0)
-			((node as Sprite2D).material as ShaderMaterial).set_shader_parameter("progress", progress)
+			var material: ShaderMaterial = (node as Sprite2D).material
+			var gathered := 1.0
+			if gathers and local < at:
+				gathered = smoothstep(0.0, 1.0, (local - t0) / maxf(0.01, float(element.gather_by) - t0))
+				progress = 1.0 - gathered
+				material.set_shader_parameter("light", 1.0 - smoothstep(0.35, 1.0, gathered))
+			material.set_shader_parameter("soft", 0.9 if gathered < 1.0 else 0.0)
+			material.set_shader_parameter("progress", progress)
 			for child in node.get_children():
 				if child is CPUParticles2D:
-					child.emitting = active and local >= at
+					child.emitting = active and (gathered < 0.8 if child.has_meta("gathers") else local >= at)
+		"banner", "mist":
+			((node as Sprite2D).material as ShaderMaterial).set_shader_parameter("clock", local + float(element.get("phase", 0.0)))
 		"motes":
 			for child in node.get_children():
 				if child is CPUParticles2D:
@@ -406,6 +540,7 @@ func _update_element(node: Node2D, element: Dictionary, local: float) -> void:
 			var pulse := float(element.get("pulse", 0.0))
 			var flicker := 1.0 + pulse * sin(local * TAU * float(element.get("rate", 0.5)))
 			node.scale = Vector2.ONE * float(element.get("radius", 24.0)) / 32.0 * lerpf(float(element.get("grow_from", 1.0)), 1.0, u) * flicker
+			node.scale.y *= float(element.get("stretch", 1.0))   # a tall light, for a tall thing lit from within
 		"strokes", "crack":
 			# Paths draw in one after another, each over its own share of the window.
 			var paths := node.get_children()
@@ -457,6 +592,23 @@ func _particles(element: Dictionary, area: Vector2) -> CPUParticles2D:
 	return p
 
 
+func _edge_shade() -> Texture2D:
+	## The picture darkens towards its corners (timeline "vignette", 0 to 1).
+	var gradient := Gradient.new()
+	gradient.set_color(0, Color(0, 0, 0, 0))
+	gradient.add_point(0.55, Color(0, 0, 0, 0))
+	gradient.add_point(0.8, Color(0, 0, 0, 0.35))
+	gradient.set_color(gradient.get_point_count() - 1, Color(0, 0, 0, 0.9))
+	var texture := GradientTexture2D.new()
+	texture.gradient = gradient
+	texture.fill = GradientTexture2D.FILL_RADIAL
+	texture.fill_from = Vector2(0.5, 0.5)
+	texture.fill_to = Vector2(1.06, 1.06)
+	texture.width = 160
+	texture.height = 90
+	return texture
+
+
 func _radial(colour: Color) -> Texture2D:
 	var gradient := Gradient.new()
 	gradient.set_color(0, Color(colour, colour.a))
@@ -476,6 +628,7 @@ func _radial(colour: Color) -> Texture2D:
 func _draw_overlay() -> void:
 	var canvas := _overlay
 	var t := time
+	canvas.draw_texture_rect(_vignette, Rect2(Vector2.ZERO, VIEW), false, Color(1, 1, 1, float(timeline.get("vignette", 0.6))))
 	if _pulse_alpha > 0.0:
 		canvas.draw_rect(Rect2(Vector2.ZERO, VIEW), Color(0.55, 0.62, 0.8, _pulse_alpha * 0.25))
 	for flash in timeline.get("flashes", []):
@@ -508,6 +661,11 @@ func _draw_overlay() -> void:
 	for title in timeline.get("titles", []):
 		var a := _window_alpha(t, title)
 		if a <= 0.0:
+			continue
+		if title.has("crest"):
+			# The game's mark, `crest` pixels in radius, in place of words.
+			UiStyle.draw_crest(canvas, Vector2(VIEW.x / 2.0 + float(title.get("x", 0.0)), float(title.y)), float(title.crest),
+				Color(str(title.get("color", "#e0bd6f")), a))
 			continue
 		var size := int(title.get("size", 14))
 		var tracking := float(title.get("tracking", 4.0))

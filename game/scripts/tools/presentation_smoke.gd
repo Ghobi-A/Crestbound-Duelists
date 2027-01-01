@@ -272,6 +272,9 @@ func check_formations() -> void:
 				var anchor := PresentationLayout.mirrored_anchor(sprite._anchor, sprite._frame_w, sprite._sprite.flip_h)
 				check((sprite._sprite.position + anchor * sprite._display_scale).length() < 0.01, "Foot anchor drift")
 				check(sprite.position.y < PresentationLayout.BATTLE_HEIGHT - 8, "Combatant enters HUD")
+				# One formation for every fight: no fighter and no place moves it.
+				check(sprite.home_position == BattleStage.spot(unit, count), "%s stands off the formation in %s" % [unit.sprite_key(), encounter_id])
+				check(sprite.home_position.y == (PresentationLayout.FRONT_Y if row == "front" or count == 1 else PresentationLayout.BACK_Y), "%s is off the ground line in %s" % [unit.sprite_key(), encounter_id])
 				check(sprite.position.x < PresentationLayout.BATTLE_LANE_SPLIT if unit.team == "player" else sprite.position.x >= PresentationLayout.BATTLE_LANE_SPLIT, "Team crosses its battle lane")
 				check(sprite.position.x < PresentationLayout.BATTLE_MENU_LEFT, "Combatant anchor enters the command lane")
 		stage.queue_free()

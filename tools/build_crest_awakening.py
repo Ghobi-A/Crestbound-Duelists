@@ -58,6 +58,11 @@ def shine(at: list, radius: float, glow: str, start: float, end: float, **more) 
     return {"type": "glow", "at": at, "radius": radius, "color": glow, "start": start, "end": end, "fade": 0.6, **more}
 
 
+def mist(box: list, glow: str, drift: float, **more) -> dict:
+    """Low cloud in a box [x, y, width, height] of the painting."""
+    return {"type": "mist", "at": box[:2], "size": box[2:], "color": glow, "drift": drift, "fade": 0.0, **more}
+
+
 def ring(at: list, radius: float, glow: str, start: float, length: float = 1.3, **more) -> dict:
     return {"type": "ring", "at": at, "radius": radius, "color": glow, "start": start, "end": start + length, "fade": 0.35, **more}
 
@@ -264,9 +269,10 @@ def portrait(class_id: str, glow: str, end: float) -> list:
     y = round(396 - height * scale / 2)
     return [
         shine([226, 190], 300, glow, 0.0, end, alpha=0.75, pulse=0.05, rate=0.5),
+        mist([-60, 130, 810, 260], glow, 0.03, alpha=0.35, depth=0.5),
         {"type": "sprite", "key": f"res://assets/ui/art/characters/kai_{class_id}", "at": [x - 26, y], "to": [x, y],
-         "scale": scale, "start": 0.1, "end": end, "fade": 0.5},
-        motes(glow, 60, 10, 1.7, 0.3, end),
+         "scale": scale, "start": 0.1, "end": end, "fade": 0.5, "ease": "out", "by": 3.2, "depth": 1.1},
+        motes(glow, 60, 10, 1.7, 0.3, end, depth=1.4),
     ]
 
 
@@ -299,13 +305,15 @@ def timeline(class_id: str) -> dict:
              "elements": [motes(glow, 50, 4, 1.3, 0.3, OPENS + 0.4), *flicker,
                           shine(HAND, 80, glow, 3.9, OPENS + 0.6, grow_from=0.2, pulse=0.1, rate=2.2)]},
             {"id": "place", "image": stage["image"], "start": OPENS, "duration": length, "layer": 1,
-             "camera": stage["camera"], "elements": stage["elements"]},
+             "camera": stage["camera"],
+             "elements": [mist([-60, 210, 810, 200], glow, 0.05, alpha=0.3, depth=0.7), *stage["elements"]]},
             {"id": "kai", "image": stage["image"], "start": STANDS, "duration": last, "layer": 2, "shade": "#6a6a78",
-             "camera": {"from": [344, 192, 1.0], "to": [336, 190, 1.06]}, "elements": portrait(class_id, glow, last + 1.0)},
+             "camera": {"from": [360, 194, 1.05], "to": [330, 188, 1.16]}, "elements": portrait(class_id, glow, last + 1.0)},
         ],
         "narration": [{"id": f"c{i}", "start": round(start, 2), "end": round(end, 2), "text": text, **({"x": ASIDE} if i == 3 else {})}
                       for i, (start, end, text) in enumerate(narration, start=1)],
         "titles": [
+            {"crest": 7.5, "x": ASIDE, "y": 28, "start": STANDS + 0.5, "end": DURATION - 0.5, "fade": 0.8, "color": "#e6c27a"},
             {"text": crest["name"].upper(), "x": ASIDE, "y": 52, "size": 13, "tracking": 1.6, "start": STANDS + 0.9, "end": DURATION - 0.5,
              "fade": 0.8, "color": glow},
             {"text": "AWAKENED", "x": ASIDE, "y": 66, "size": 7, "tracking": 4.0, "start": STANDS + 1.5, "end": DURATION - 0.5,

@@ -36,5 +36,6 @@
       "loop": false
     }
   },
-  "size": 1.6
+  "size": 1.6,
+  "step_in": 17
 }

@@ -15,9 +15,11 @@ func _ready() -> void:
 		CinematicPlayer.play_next(args[1], "res://scenes/boot/boot.tscn")
 		args.remove_at(1)
 	var movie: CinematicPlayer = load("res://scenes/cinematics/opening.tscn").instantiate()
-	movie.set_process(false)   # time is driven from here, never ends on its own
-	movie.set_process_unhandled_input(false)
 	add_child(movie)
+	# Time is driven from here and never ends on its own. (Entering the tree
+	# switches processing on, so this comes after.)
+	movie.set_process(false)
+	movie.set_process_unhandled_input(false)
 	for i in range(1, args.size()):
 		var t := float(args[i])
 		movie.time = t
@@ -25,6 +27,6 @@ func _ready() -> void:
 		for _frame in 20:
 			await get_tree().process_frame
 		await RenderingServer.frame_post_draw
-		get_viewport().get_texture().get_image().save_png("%s_%06.1f.png" % [prefix, t])
+		get_viewport().get_texture().get_image().save_png("%s_%07.2f.png" % [prefix, t])
 	print("CINEMATIC_CAPTURE: wrote ", args.size() - 1, " frames")
 	get_tree().quit()

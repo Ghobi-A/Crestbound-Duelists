@@ -52,6 +52,10 @@ def compile_world():
     # East lane: Gell's shop and Joey's family home face it from the north;
     # a quieter path turns south to Kai's house at the edge of town.
     rect(grid,25,16,18,3,":")
+    # It reaches the square behind the inn, whose walls fill the lane's own
+    # west end: two tiles wide past the corner, then back along its roof.
+    rect(grid,27,12,2,4,":")
+    rect(grid,23,12,5,3,":")
     rect(grid,40,19,3,10,":")
     rect(grid,33,28,10,2,":")
     # Playtest: Kai's door had only the long way round to the square. A
@@ -63,11 +67,11 @@ def compile_world():
     props = buildings + [prop("gate",17,5),prop("spring",22,24),prop("notice",20,12)]
     props += [prop("wall",x,8) for x in [12,22]]
     props += [prop("wall",x,29) for x in [10]]
-    props += [prop("crates",x,y) for x,y in [(7,22),(28,21),(28,11),(5,11),(27,14),(43,18)]]
-    props += [prop("hedge",x,y) for x,y in [(13,23),(13,9),(21,9),(28,15),(6,15),(11,28)]]
-    props += [prop("lamp",x,y) for x,y in [(13,21),(26,20),(13,10),(27,10),(15,7),(19,7),(15,28),(20,27),(32,19),(37,19),(39,27)]]
+    props += [prop("crates",x,y) for x,y in [(7,22),(28,21),(28,11),(5,11),(37,22),(43,18)]]
+    props += [prop("hedge",x,y) for x,y in [(13,23),(13,9),(21,9),(34,21),(6,15),(11,28)]]
+    props += [prop("lamp",x,y) for x,y in [(13,21),(26,20),(13,10),(27,10),(15,7),(19,7),(15,28),(21,27),(32,19),(37,19),(39,27)]]
     # Overlapping edge canopies frame every approach without blocking lanes.
-    props += [prop("tree",x,y) for x,y in [(3,6),(3,12),(3,18),(3,31),(30,6),(30,14),(30,20),(10,33),(13,33),(23,33),(28,33),(8,3),(13,3),(22,3),(28,3),(34,3),(40,3),(44,7),(44,13),(44,20),(44,26),(33,33),(39,33),(44,31)]]
+    props += [prop("tree",x,y) for x,y in [(3,6),(3,12),(3,18),(3,31),(30,6),(30,12),(32,24),(10,33),(13,33),(23,33),(28,33),(8,3),(13,3),(22,3),(28,3),(34,3),(40,3),(44,7),(44,13),(44,20),(44,26),(33,33),(39,33),(44,31)]]
     town=dict(id="greymere",name="GREYMERE TOWN",subtitle="Above the Hollow Court",scene="res://scenes/overworld/greymere.tscn",
               rows=["".join(r) for r in grid], music_id="greymere", ambience_id="greymere", interior=False, props=props,
               painted=dict(path_symbols=":^", path_material="cobble"),

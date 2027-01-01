@@ -4,22 +4,861 @@
  "duration": 100.5,
  "shots": [
   {
+   "id": "blessing",
+   "image": "s2_return",
+   "start": 0.0,
+   "duration": 7.0,
+   "fade_in": 2.2,
+   "hold": 1.0,
+   "camera": {
+    "from": [
+     350,
+     176,
+     1.32
+    ],
+    "to": [
+     396,
+     164,
+     1.18
+    ]
+   },
+   "elements": [
+    {
+     "type": "glow",
+     "at": [
+      486,
+      98
+     ],
+     "radius": 120,
+     "color": "#ffe2a8",
+     "start": 0.6,
+     "end": 9.0,
+     "fade": 3.0,
+     "alpha": 0.55,
+     "grow_from": 0.3,
+     "depth": 0.1
+    },
+    {
+     "type": "dissolve",
+     "key": "colossus",
+     "at": [
+      486,
+      100
+     ],
+     "scale": 0.58,
+     "start": 0.7,
+     "end": 9.0,
+     "gather_by": 5.4,
+     "fade": 1.6,
+     "alpha": 0.92,
+     "tint": "#f2e2d2",
+     "color": "#fff0cc",
+     "amount": 90,
+     "lifetime": 2.6,
+     "speed": 8,
+     "mote": 2.0,
+     "depth": 0.1,
+     "bob": [
+      1.2,
+      0.35
+     ]
+    },
+    {
+     "type": "mist",
+     "at": [
+      270,
+      128
+     ],
+     "size": [
+      430,
+      70
+     ],
+     "color": "#ffcf9a",
+     "alpha": 0.7,
+     "drift": 0.03,
+     "start": 0.0,
+     "end": 9.0,
+     "fade": 0.0,
+     "depth": 0.15
+    },
+    {
+     "type": "sprite",
+     "key": "hill",
+     "at": [
+      372,
+      296
+     ],
+     "scale": 1.0,
+     "fade": 0.0,
+     "depth": 1.1
+    },
+    {
+     "type": "clip",
+     "sheet": "hexbound_adept",
+     "states": [
+      "idle"
+     ],
+     "at": [
+      256,
+      228
+     ],
+     "scale": 0.46,
+     "silhouette": "#0d0a12",
+     "reveal": 9999,
+     "fade": 0.0,
+     "depth": 1.1
+    },
+    {
+     "type": "glow",
+     "at": [
+      296,
+      158
+     ],
+     "radius": 15,
+     "color": "#ffd88a",
+     "start": 1.6,
+     "end": 9.0,
+     "fade": 1.2,
+     "pulse": 0.12,
+     "rate": 1.3,
+     "depth": 1.1
+    },
+    {
+     "type": "motes",
+     "at": [
+      180,
+      60
+     ],
+     "size": [
+      420,
+      200
+     ],
+     "amount": 46,
+     "lifetime": 5.0,
+     "speed": 5,
+     "mote": 1.4,
+     "color": "#ffdf9a",
+     "drift": 0.3,
+     "start": 0.5,
+     "end": 9.0,
+     "fade": 1.5,
+     "depth": 1.3
+    }
+   ]
+  },
+  {
+   "id": "kingdoms",
+   "image": "s2_rebuild",
+   "start": 6.9,
+   "duration": 3.4,
+   "fade_in": 1.0,
+   "hold": 0.9,
+   "camera": {
+    "from": [
+     300,
+     240,
+     1.3
+    ],
+    "to": [
+     360,
+     160,
+     1.12
+    ],
+    "ease": "linear"
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      0,
+      40
+     ],
+     "size": [
+      688,
+      300
+     ],
+     "amount": 40,
+     "lifetime": 5.0,
+     "speed": 5,
+     "mote": 1.4,
+     "color": "#ffe6b0",
+     "drift": 0.4
+    }
+   ]
+  },
+  {
+   "id": "banners",
+   "image": "s2_return",
+   "start": 10.1,
+   "duration": 3.2,
+   "fade_in": 0.7,
+   "hold": 0.8,
+   "shade": "#ffd9c4",
+   "camera": {
+    "from": [
+     420,
+     96,
+     2.2
+    ],
+    "to": [
+     440,
+     82,
+     2.05
+    ],
+    "ease": "linear"
+   },
+   "elements": [
+    {
+     "type": "banner",
+     "key": "banner_opulena",
+     "from": [
+      556,
+      330
+     ],
+     "to": [
+      556,
+      142
+     ],
+     "by": 2.0,
+     "ease": "out",
+     "start": 0.55,
+     "scale": 0.44,
+     "fade": 0.0,
+     "depth": 0.9,
+     "phase": 2.1
+    },
+    {
+     "type": "banner",
+     "key": "banner_draco",
+     "from": [
+      388,
+      340
+     ],
+     "to": [
+      388,
+      138
+     ],
+     "by": 1.6,
+     "ease": "out",
+     "start": 0.25,
+     "scale": 0.46,
+     "fade": 0.0,
+     "depth": 1.1,
+     "phase": 0.7
+    },
+    {
+     "type": "banner",
+     "key": "banner_prudentia",
+     "from": [
+      480,
+      350
+     ],
+     "to": [
+      480,
+      140
+     ],
+     "by": 1.8,
+     "ease": "out",
+     "start": 0.4,
+     "scale": 0.5,
+     "fade": 0.0,
+     "depth": 1.4,
+     "phase": 1.4
+    },
+    {
+     "type": "banner",
+     "key": "banner_avelan",
+     "from": [
+      316,
+      360
+     ],
+     "to": [
+      316,
+      146
+     ],
+     "by": 1.4,
+     "ease": "out",
+     "start": 0.1,
+     "scale": 0.56,
+     "fade": 0.0,
+     "depth": 1.8
+    },
+    {
+     "type": "motes",
+     "at": [
+      280,
+      20
+     ],
+     "size": [
+      330,
+      160
+     ],
+     "amount": 26,
+     "lifetime": 5.0,
+     "speed": 12,
+     "mote": 1.4,
+     "color": "#ffd79a",
+     "drift": 0.9,
+     "depth": 1.6
+    }
+   ]
+  },
+  {
+   "id": "hosts",
+   "image": "field_war",
+   "start": 13.1,
+   "duration": 4.3,
+   "fade_in": 0.9,
+   "hold": 0.3,
+   "camera": {
+    "from": [
+     344,
+     122,
+     1.62
+    ],
+    "to": [
+     344,
+     132,
+     1.8
+    ]
+   },
+   "elements": [
+    {
+     "type": "glow",
+     "at": [
+      222,
+      96
+     ],
+     "radius": 90,
+     "color": "#ff8a50",
+     "alpha": 0.55,
+     "pulse": 0.08,
+     "rate": 0.5,
+     "start": 0.3,
+     "end": 9.0,
+     "fade": 1.6,
+     "depth": 0.05
+    },
+    {
+     "type": "glow",
+     "at": [
+      470,
+      92
+     ],
+     "radius": 90,
+     "color": "#ff8a50",
+     "alpha": 0.55,
+     "pulse": 0.08,
+     "rate": 0.6,
+     "start": 0.3,
+     "end": 9.0,
+     "fade": 1.6,
+     "depth": 0.05
+    },
+    {
+     "type": "sprite",
+     "key": "colossus",
+     "from": [
+      214,
+      100
+     ],
+     "to": [
+      228,
+      98
+     ],
+     "scale": 0.52,
+     "flip": true,
+     "tint": "#35121c",
+     "start": 0.4,
+     "end": 9.0,
+     "fade": 1.6,
+     "alpha": 0.9,
+     "bob": [
+      2.0,
+      0.4
+     ],
+     "depth": 0.08
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/entities/ash_seraph/idle",
+     "frames": 2,
+     "fps": 2,
+     "from": [
+      478,
+      96
+     ],
+     "to": [
+      464,
+      92
+     ],
+     "scale": 0.72,
+     "tint": "#35121c",
+     "start": 0.4,
+     "end": 9.0,
+     "fade": 1.6,
+     "alpha": 0.95,
+     "bob": [
+      2.4,
+      0.5
+     ],
+     "depth": 0.08
+    },
+    {
+     "type": "glow",
+     "at": [
+      468,
+      84
+     ],
+     "radius": 8,
+     "color": "#ffb060",
+     "start": 1.2,
+     "end": 9.0,
+     "fade": 1.0,
+     "pulse": 0.3,
+     "rate": 1.1,
+     "depth": 0.08
+    },
+    {
+     "type": "mist",
+     "at": [
+      60,
+      118
+     ],
+     "size": [
+      570,
+      80
+     ],
+     "color": "#a04434",
+     "alpha": 0.8,
+     "drift": 0.03,
+     "fade": 0.0,
+     "depth": 0.3
+    },
+    {
+     "type": "sprite",
+     "key": "host_left",
+     "from": [
+      24,
+      138
+     ],
+     "to": [
+      62,
+      138
+     ],
+     "scale": 1.0,
+     "fade": 0.0,
+     "bob": [
+      1.6,
+      1.5
+     ],
+     "depth": 1.0
+    },
+    {
+     "type": "sprite",
+     "key": "host_right",
+     "from": [
+      666,
+      140
+     ],
+     "to": [
+      628,
+      140
+     ],
+     "scale": 1.0,
+     "fade": 0.0,
+     "bob": [
+      1.6,
+      1.4
+     ],
+     "depth": 1.0
+    },
+    {
+     "type": "motes",
+     "at": [
+      0,
+      60
+     ],
+     "size": [
+      688,
+      300
+     ],
+     "amount": 60,
+     "lifetime": 5.0,
+     "speed": 12,
+     "mote": 1.5,
+     "color": "#ff9a5a",
+     "drift": 0.7,
+     "depth": 1.2
+    }
+   ]
+  },
+  {
+   "id": "charge",
+   "image": "field_war",
+   "start": 17.3,
+   "duration": 1.5,
+   "fade_in": 0.18,
+   "hold": 0.1,
+   "camera": {
+    "from": [
+     344,
+     138,
+     1.8
+    ],
+    "to": [
+     344,
+     150,
+     2.15
+    ],
+    "ease": "linear"
+   },
+   "elements": [
+    {
+     "type": "sprite",
+     "key": "host_left",
+     "from": [
+      40,
+      146
+     ],
+     "to": [
+      196,
+      146
+     ],
+     "ease": "in",
+     "by": 1.6,
+     "scale": 1.1,
+     "fade": 0.0,
+     "bob": [
+      3.2,
+      4.2
+     ],
+     "depth": 0.9
+    },
+    {
+     "type": "sprite",
+     "key": "host_right",
+     "from": [
+      650,
+      148
+     ],
+     "to": [
+      494,
+      148
+     ],
+     "ease": "in",
+     "by": 1.6,
+     "scale": 1.1,
+     "fade": 0.0,
+     "bob": [
+      3.2,
+      3.9
+     ],
+     "depth": 0.9
+    },
+    {
+     "type": "mist",
+     "at": [
+      90,
+      182
+     ],
+     "size": [
+      520,
+      80
+     ],
+     "color": "#8a3a2a",
+     "alpha": 0.8,
+     "drift": 0.12,
+     "fade": 0.3,
+     "depth": 1.1
+    },
+    {
+     "type": "motes",
+     "at": [
+      120,
+      80
+     ],
+     "size": [
+      450,
+      150
+     ],
+     "amount": 60,
+     "lifetime": 1.6,
+     "speed": 40,
+     "mote": 1.7,
+     "color": "#ffb070",
+     "drift": 1.2,
+     "depth": 1.4
+    }
+   ]
+  },
+  {
+   "id": "duel",
+   "image": "field_war",
+   "start": 18.7,
+   "duration": 1.3,
+   "fade_in": 0.1,
+   "hold": 0.06,
+   "camera": {
+    "from": [
+     344,
+     92,
+     2.1
+    ],
+    "to": [
+     344,
+     96,
+     2.35
+    ],
+    "ease": "linear"
+   },
+   "elements": [
+    {
+     "type": "glow",
+     "at": [
+      346,
+      104
+     ],
+     "radius": 90,
+     "color": "#ff8a4a",
+     "alpha": 0.5,
+     "start": 0.0,
+     "end": 3.0,
+     "fade": 0.1,
+     "depth": 0.1
+    },
+    {
+     "type": "clip",
+     "sheet": "danfor",
+     "states": [
+      "attack"
+     ],
+     "from": [
+      256,
+      172
+     ],
+     "to": [
+      290,
+      172
+     ],
+     "by": 0.55,
+     "ease": "out",
+     "scale": 0.62,
+     "silhouette": "#0d0a12",
+     "reveal": 9999,
+     "fade": 0.0,
+     "hold_last": true,
+     "speed": 1.15,
+     "depth": 0.9
+    },
+    {
+     "type": "clip",
+     "sheet": "rin",
+     "states": [
+      "attack"
+     ],
+     "from": [
+      436,
+      172
+     ],
+     "to": [
+      398,
+      172
+     ],
+     "by": 0.55,
+     "ease": "out",
+     "scale": 0.62,
+     "flip": true,
+     "silhouette": "#0d0a12",
+     "reveal": 9999,
+     "fade": 0.0,
+     "hold_last": true,
+     "speed": 1.15,
+     "depth": 0.9
+    },
+    {
+     "type": "sprite",
+     "key": "hill",
+     "at": [
+      430,
+      262
+     ],
+     "scale": 1.0,
+     "fade": 0.0,
+     "depth": 1.0
+    },
+    {
+     "type": "ring",
+     "at": [
+      346,
+      116
+     ],
+     "radius": 150,
+     "squash": 0.9,
+     "color": "#ffd9a0",
+     "start": 0.3,
+     "end": 1.2,
+     "fade": 0.1,
+     "depth": 0.9
+    },
+    {
+     "type": "glow",
+     "at": [
+      346,
+      116
+     ],
+     "radius": 40,
+     "color": "#fff2d0",
+     "start": 0.28,
+     "end": 1.1,
+     "fade": 0.08,
+     "grow_from": 0.2,
+     "depth": 0.9
+    },
+    {
+     "type": "motes",
+     "at": [
+      240,
+      40
+     ],
+     "size": [
+      220,
+      140
+     ],
+     "amount": 50,
+     "lifetime": 1.0,
+     "speed": 46,
+     "mote": 1.4,
+     "color": "#ffc080",
+     "start": 0.3,
+     "end": 1.3,
+     "fade": 0.05,
+     "depth": 1.2
+    }
+   ]
+  },
+  {
+   "id": "giants",
+   "image": "field_war",
+   "start": 19.9,
+   "duration": 1.3,
+   "fade_in": 0.1,
+   "hold": 0.5,
+   "camera": {
+    "from": [
+     344,
+     140,
+     1.35
+    ],
+    "to": [
+     344,
+     120,
+     1.6
+    ],
+    "ease": "linear"
+   },
+   "elements": [
+    {
+     "type": "sprite",
+     "key": "colossus",
+     "from": [
+      168,
+      128
+     ],
+     "to": [
+      282,
+      116
+     ],
+     "by": 0.86,
+     "ease": "in",
+     "scale": 0.95,
+     "flip": true,
+     "tint": "#a9b6d8",
+     "fade": 0.0,
+     "depth": 0.4
+    },
+    {
+     "type": "sprite",
+     "key": "res://assets/entities/ash_seraph/idle",
+     "frames": 2,
+     "fps": 6,
+     "from": [
+      540,
+      112
+     ],
+     "to": [
+      424,
+      116
+     ],
+     "by": 0.86,
+     "ease": "in",
+     "scale": 1.2,
+     "tint": "#d8a890",
+     "fade": 0.0,
+     "depth": 0.4
+    },
+    {
+     "type": "mist",
+     "at": [
+      60,
+      150
+     ],
+     "size": [
+      580,
+      120
+     ],
+     "color": "#5a2420",
+     "alpha": 0.9,
+     "drift": 0.08,
+     "fade": 0.0,
+     "depth": 0.7
+    },
+    {
+     "type": "glow",
+     "at": [
+      352,
+      110
+     ],
+     "radius": 130,
+     "color": "#ffe8c0",
+     "start": 0.8,
+     "end": 2.0,
+     "fade": 0.1,
+     "grow_from": 0.1,
+     "depth": 0.4
+    },
+    {
+     "type": "ring",
+     "at": [
+      352,
+      112
+     ],
+     "radius": 320,
+     "squash": 0.8,
+     "color": "#ffe2b8",
+     "start": 0.84,
+     "end": 1.8,
+     "fade": 0.1,
+     "depth": 0.4
+    }
+   ]
+  },
+  {
    "id": "aftermath",
    "image": "s1_battlefield",
-   "start": 0.0,
-   "duration": 20.5,
-   "fade_in": 3.0,
-   "hold": 1.4,
+   "start": 20.9,
+   "duration": 11.6,
+   "fade_in": 0.6,
    "camera": {
     "from": [
      330,
      200,
-     1.04
+     1.05
     ],
     "to": [
      372,
      214,
-     1.16
+     1.18
     ]
    },
    "elements": [
@@ -32,9 +871,9 @@
      ],
      "scale": 0.42,
      "start": 0.0,
-     "end": 19.5,
-     "dissolve_at": 8.0,
-     "fade": 3.0,
+     "end": 11.4,
+     "dissolve_at": 3.2,
+     "fade": 1.2,
      "alpha": 0.62,
      "tint": "#c2cbe0",
      "color": "#d9ecff",
@@ -45,22 +884,54 @@
      "spread": 0.8
     },
     {
+     "type": "mist",
+     "at": [
+      -40,
+      130
+     ],
+     "size": [
+      780,
+      120
+     ],
+     "color": "#aab4c8",
+     "alpha": 0.35,
+     "drift": 0.015,
+     "fade": 0.0,
+     "depth": 0.2
+    },
+    {
      "type": "sprite",
      "key": "duelist_walk",
      "frames": 8,
      "fps": 7,
      "from": [
-      96,
+      150,
       266
      ],
      "to": [
-      452,
+      398,
       272
      ],
      "scale": 0.86,
-     "start": 2.5,
-     "end": 20.5,
-     "fade": 1.5
+     "start": 0.6,
+     "end": 12.6,
+     "fade": 1.4
+    },
+    {
+     "type": "mist",
+     "at": [
+      -60,
+      250
+     ],
+     "size": [
+      820,
+      170
+     ],
+     "color": "#8d97ac",
+     "alpha": 0.4,
+     "drift": 0.03,
+     "fade": 0.0,
+     "depth": 1.1
     },
     {
      "type": "motes",
@@ -77,130 +948,27 @@
      "speed": 5,
      "mote": 1.6,
      "color": "#ffe3a0",
-     "drift": 0.3,
-     "start": 0.0,
-     "end": 20.5,
-     "fade": 2.0
+     "drift": 0.3
     }
-   ]
-  },
-  {
-   "id": "rebuild",
-   "image": "s2_rebuild",
-   "start": 20.0,
-   "duration": 5.0,
-   "fade_in": 1.4,
-   "hold": 1.4,
-   "camera": {
-    "from": [
-     300,
-     190,
-     1.1
-    ],
-    "to": [
-     392,
-     198,
-     1.1
-    ]
-   }
-  },
-  {
-   "id": "return",
-   "image": "s2_return",
-   "start": 24.8,
-   "duration": 5.0,
-   "fade_in": 1.4,
-   "hold": 1.4,
-   "camera": {
-    "from": [
-     410,
-     205,
-     1.12
-    ],
-    "to": [
-     300,
-     196,
-     1.06
-    ]
-   }
-  },
-  {
-   "id": "scholars",
-   "image": "s2_scholars",
-   "start": 29.6,
-   "duration": 5.0,
-   "fade_in": 1.4,
-   "hold": 1.4,
-   "camera": {
-    "from": [
-     380,
-     230,
-     1.04
-    ],
-    "to": [
-     300,
-     250,
-     1.2
-    ]
-   },
-   "elements": [
-    {
-     "type": "glow",
-     "at": [
-      255,
-      268
-     ],
-     "radius": 34,
-     "color": "#8fe8ff",
-     "pulse": 0.12,
-     "rate": 0.7
-    },
-    {
-     "type": "glow",
-     "at": [
-      250,
-      145
-     ],
-     "radius": 20,
-     "color": "#ffc070",
-     "pulse": 0.08,
-     "rate": 1.6
-    },
-    {
-     "type": "motes",
-     "at": [
-      200,
-      200
-     ],
-     "size": [
-      120,
-      90
-     ],
-     "amount": 24,
-     "lifetime": 3.0,
-     "speed": 4,
-     "mote": 1.2,
-     "color": "#a8f0ff"
-    }
-   ]
+   ],
+   "hold": 1.0
   },
   {
    "id": "hall",
    "image": "s2_hall",
-   "start": 34.4,
-   "duration": 5.4,
-   "fade_in": 1.4,
-   "hold": 1.2,
+   "start": 31.9,
+   "duration": 4.6,
+   "fade_in": 1.2,
    "camera": {
     "from": [
      344,
-     205,
-     1.02
+     210,
+     1.04
     ],
     "to": [
      344,
-     232,
-     1.14
+     228,
+     1.2
     ]
    },
    "elements": [
@@ -221,26 +989,25 @@
      "color": "#e8dcc0",
      "drift": 0.1
     }
-   ]
+   ],
+   "hold": 1.2
   },
   {
    "id": "treaty",
    "image": "s2_treaty",
-   "start": 39.6,
-   "duration": 5.6,
+   "start": 36.3,
+   "duration": 8.4,
    "fade_in": 1.2,
-   "fade_out": 0.0,
-   "hold": 1.0,
    "camera": {
     "from": [
      345,
-     188,
-     1.0
+     190,
+     1.06
     ],
     "to": [
      345,
-     205,
-     1.12
+     212,
+     1.3
     ]
    },
    "elements": [
@@ -1580,8 +2347,8 @@
      ],
      "width": 1.2,
      "color": "#24140c",
-     "start": 1.0,
-     "end": 4.6,
+     "start": 1.8,
+     "end": 7.2,
      "fade": 0.0,
      "persist": true
     },
@@ -1640,25 +2407,225 @@
      "pulse": 0.1,
      "rate": 1.4
     }
+   ],
+   "hold": 1.0
+  },
+  {
+   "id": "return",
+   "image": "s2_return",
+   "start": 44.4,
+   "duration": 5.2,
+   "fade_in": 1.4,
+   "hold": 1.2,
+   "camera": {
+    "from": [
+     400,
+     205,
+     1.26
+    ],
+    "to": [
+     300,
+     200,
+     1.1
+    ]
+   },
+   "elements": [
+    {
+     "type": "glow",
+     "at": [
+      500,
+      175
+     ],
+     "radius": 16,
+     "color": "#ffcf80",
+     "pulse": 0.12,
+     "rate": 1.1
+    },
+    {
+     "type": "glow",
+     "at": [
+      560,
+      182
+     ],
+     "radius": 12,
+     "color": "#ffcf80",
+     "pulse": 0.12,
+     "rate": 0.8
+    },
+    {
+     "type": "motes",
+     "at": [
+      330,
+      200
+     ],
+     "size": [
+      358,
+      180
+     ],
+     "amount": 40,
+     "lifetime": 5.0,
+     "speed": 5,
+     "mote": 1.4,
+     "color": "#ffe2a0",
+     "drift": 0.5
+    }
    ]
+  },
+  {
+   "id": "city",
+   "image": "res://assets/cinematics/chapter_two/view_city",
+   "start": 49.4,
+   "duration": 5.1,
+   "fade_in": 1.2,
+   "hold": 1.0,
+   "camera": {
+    "from": [
+     436,
+     190,
+     1.62
+    ],
+    "to": [
+     400,
+     172,
+     1.34
+    ]
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      200,
+      40
+     ],
+     "size": [
+      460,
+      280
+     ],
+     "amount": 30,
+     "lifetime": 5.0,
+     "speed": 5,
+     "mote": 1.4,
+     "color": "#fff2c8",
+     "drift": 0.5,
+     "depth": 1.2
+    }
+   ]
+  },
+  {
+   "id": "arena",
+   "image": "res://assets/story/view_arena",
+   "start": 54.3,
+   "duration": 4.3,
+   "fade_in": 1.0,
+   "hold": 1.0,
+   "camera": {
+    "from": [
+     344,
+     210,
+     1.06
+    ],
+    "to": [
+     352,
+     232,
+     1.45
+    ]
+   },
+   "elements": [
+    {
+     "type": "motes",
+     "at": [
+      160,
+      150
+     ],
+     "size": [
+      380,
+      150
+     ],
+     "amount": 30,
+     "lifetime": 5.0,
+     "speed": 3,
+     "mote": 1.4,
+     "color": "#ffeec0",
+     "drift": 0.3
+    }
+   ]
+  },
+  {
+   "id": "scholars",
+   "image": "s2_scholars",
+   "start": 58.3,
+   "duration": 3.5,
+   "fade_in": 1.0,
+   "camera": {
+    "from": [
+     370,
+     232,
+     1.08
+    ],
+    "to": [
+     300,
+     250,
+     1.28
+    ]
+   },
+   "elements": [
+    {
+     "type": "glow",
+     "at": [
+      255,
+      268
+     ],
+     "radius": 34,
+     "color": "#8fe8ff",
+     "pulse": 0.12,
+     "rate": 0.7
+    },
+    {
+     "type": "glow",
+     "at": [
+      250,
+      145
+     ],
+     "radius": 20,
+     "color": "#ffc070",
+     "pulse": 0.08,
+     "rate": 1.6
+    },
+    {
+     "type": "motes",
+     "at": [
+      200,
+      200
+     ],
+     "size": [
+      120,
+      90
+     ],
+     "amount": 24,
+     "lifetime": 3.0,
+     "speed": 4,
+     "mote": 1.2,
+     "color": "#a8f0ff"
+    }
+   ],
+   "hold": 0.9
   },
   {
    "id": "avelan",
    "image": "s3_avelan",
-   "start": 45.0,
-   "duration": 6.2,
-   "fade_in": 1.0,
-   "hold": 0.8,
+   "start": 61.6,
+   "duration": 2.9,
+   "fade_in": 0.7,
    "camera": {
     "from": [
-     300,
-     200,
-     1.06
+     320,
+     205,
+     1.1
     ],
     "to": [
-     400,
-     215,
-     1.16
+     390,
+     214,
+     1.22
     ]
    },
    "elements": [
@@ -1717,25 +2684,25 @@
      "pulse": 0.12,
      "rate": 1.9
     }
-   ]
+   ],
+   "hold": 0.7
   },
   {
    "id": "draco",
    "image": "s3_draco",
-   "start": 51.0,
-   "duration": 6.0,
-   "fade_in": 0.8,
-   "hold": 0.8,
+   "start": 64.3,
+   "duration": 2.8,
+   "fade_in": 0.6,
    "camera": {
     "from": [
-     420,
-     230,
-     1.12
+     430,
+     232,
+     1.2
     ],
     "to": [
-     360,
-     220,
-     1.04
+     370,
+     222,
+     1.08
     ]
    },
    "elements": [
@@ -1789,25 +2756,25 @@
      "pulse": 0.15,
      "rate": 1.8
     }
-   ]
+   ],
+   "hold": 0.7
   },
   {
    "id": "prudentia",
    "image": "s3_prudentia",
-   "start": 57.0,
-   "duration": 6.0,
-   "fade_in": 0.8,
-   "hold": 0.8,
+   "start": 66.9,
+   "duration": 2.6,
+   "fade_in": 0.6,
    "camera": {
     "from": [
      344,
-     220,
-     1.0
+     212,
+     1.06
     ],
     "to": [
      344,
-     150,
-     1.22
+     170,
+     1.26
     ]
    },
    "elements": [
@@ -1839,25 +2806,25 @@
      "color": "#c7a8ff",
      "drift": 0.0
     }
-   ]
+   ],
+   "hold": 0.7
   },
   {
    "id": "opulena",
    "image": "s3_opulena",
-   "start": 63.0,
-   "duration": 7.0,
-   "fade_in": 0.8,
-   "fade_out": 1.6,
+   "start": 69.3,
+   "duration": 2.9,
+   "fade_in": 0.6,
    "camera": {
     "from": [
-     300,
-     205,
-     1.05
+     306,
+     200,
+     1.1
     ],
     "to": [
      340,
-     175,
-     1.22
+     178,
+     1.3
     ]
    },
    "elements": [
@@ -1924,15 +2891,15 @@
      "pulse": 0.3,
      "rate": 0.4
     }
-   ]
+   ],
+   "fade_out": 1.1
   },
   {
    "id": "descent",
    "image": "s4_descent",
-   "start": 70.5,
-   "duration": 8.0,
-   "fade_in": 1.8,
-   "hold": 1.2,
+   "start": 71.4,
+   "duration": 7.4,
+   "fade_in": 1.6,
    "camera": {
     "from": [
      172,
@@ -1964,7 +2931,8 @@
      "color": "#bcd4e6",
      "drift": 0.0
     }
-   ]
+   ],
+   "hold": 1.2
   },
   {
    "id": "chamber",
@@ -1975,13 +2943,13 @@
    "camera": {
     "from": [
      344,
-     205,
-     1.0
+     216,
+     1.3
     ],
     "to": [
-     420,
-     188,
-     1.32
+     344,
+     200,
+     1.06
     ]
    },
    "elements": [
@@ -2134,6 +3102,312 @@
      "start": 8.4,
      "end": 10.2,
      "fade": 0.5
+    },
+    {
+     "type": "glow",
+     "at": [
+      93,
+      168
+     ],
+     "radius": 17,
+     "color": "#9fd6ff",
+     "start": 6.0,
+     "end": 13.0,
+     "fade": 0.6,
+     "stretch": 3.4,
+     "pulse": 0.05,
+     "rate": 0.45,
+     "alpha": 0.8
+    },
+    {
+     "type": "glow",
+     "at": [
+      93,
+      168
+     ],
+     "radius": 7,
+     "color": "#e6f6ff",
+     "start": 6.0,
+     "end": 13.0,
+     "fade": 0.35,
+     "stretch": 6.5,
+     "pulse": 0.08,
+     "rate": 0.45,
+     "alpha": 0.55
+    },
+    {
+     "type": "glow",
+     "at": [
+      605,
+      168
+     ],
+     "radius": 17,
+     "color": "#9fd6ff",
+     "start": 6.0,
+     "end": 13.0,
+     "fade": 0.6,
+     "stretch": 3.4,
+     "pulse": 0.05,
+     "rate": 0.45,
+     "alpha": 0.8
+    },
+    {
+     "type": "glow",
+     "at": [
+      605,
+      168
+     ],
+     "radius": 7,
+     "color": "#e6f6ff",
+     "start": 6.0,
+     "end": 13.0,
+     "fade": 0.35,
+     "stretch": 6.5,
+     "pulse": 0.08,
+     "rate": 0.45,
+     "alpha": 0.55
+    },
+    {
+     "type": "glow",
+     "at": [
+      182,
+      192
+     ],
+     "radius": 17,
+     "color": "#9fd6ff",
+     "start": 8.2,
+     "end": 13.0,
+     "fade": 0.6,
+     "stretch": 3.4,
+     "pulse": 0.05,
+     "rate": 0.45,
+     "alpha": 0.8
+    },
+    {
+     "type": "glow",
+     "at": [
+      182,
+      192
+     ],
+     "radius": 7,
+     "color": "#e6f6ff",
+     "start": 8.2,
+     "end": 13.0,
+     "fade": 0.35,
+     "stretch": 6.5,
+     "pulse": 0.08,
+     "rate": 0.45,
+     "alpha": 0.55
+    },
+    {
+     "type": "glow",
+     "at": [
+      508,
+      172
+     ],
+     "radius": 17,
+     "color": "#9fd6ff",
+     "start": 8.2,
+     "end": 13.0,
+     "fade": 0.6,
+     "stretch": 3.4,
+     "pulse": 0.05,
+     "rate": 0.45,
+     "alpha": 0.8
+    },
+    {
+     "type": "glow",
+     "at": [
+      508,
+      172
+     ],
+     "radius": 7,
+     "color": "#e6f6ff",
+     "start": 8.2,
+     "end": 13.0,
+     "fade": 0.35,
+     "stretch": 6.5,
+     "pulse": 0.08,
+     "rate": 0.45,
+     "alpha": 0.55
+    },
+    {
+     "type": "glow",
+     "at": [
+      267,
+      188
+     ],
+     "radius": 17,
+     "color": "#9fd6ff",
+     "start": 10.4,
+     "end": 13.0,
+     "fade": 0.6,
+     "stretch": 3.4,
+     "pulse": 0.05,
+     "rate": 0.45,
+     "alpha": 0.8
+    },
+    {
+     "type": "glow",
+     "at": [
+      267,
+      188
+     ],
+     "radius": 7,
+     "color": "#e6f6ff",
+     "start": 10.4,
+     "end": 13.0,
+     "fade": 0.35,
+     "stretch": 6.5,
+     "pulse": 0.08,
+     "rate": 0.45,
+     "alpha": 0.55
+    },
+    {
+     "type": "glow",
+     "at": [
+      423,
+      188
+     ],
+     "radius": 17,
+     "color": "#9fd6ff",
+     "start": 10.4,
+     "end": 13.0,
+     "fade": 0.6,
+     "stretch": 3.4,
+     "pulse": 0.05,
+     "rate": 0.45,
+     "alpha": 0.8
+    },
+    {
+     "type": "glow",
+     "at": [
+      423,
+      188
+     ],
+     "radius": 7,
+     "color": "#e6f6ff",
+     "start": 10.4,
+     "end": 13.0,
+     "fade": 0.35,
+     "stretch": 6.5,
+     "pulse": 0.08,
+     "rate": 0.45,
+     "alpha": 0.55
+    },
+    {
+     "type": "ring",
+     "at": [
+      344,
+      262
+     ],
+     "radius": 330,
+     "squash": 0.28,
+     "color": "#9fd6ff",
+     "start": 6.0,
+     "end": 8.0,
+     "fade": 0.5,
+     "alpha": 0.5
+    },
+    {
+     "type": "ring",
+     "at": [
+      344,
+      262
+     ],
+     "radius": 360,
+     "squash": 0.28,
+     "color": "#9fd6ff",
+     "start": 8.2,
+     "end": 10.2,
+     "fade": 0.5,
+     "alpha": 0.65
+    },
+    {
+     "type": "ring",
+     "at": [
+      344,
+      262
+     ],
+     "radius": 400,
+     "squash": 0.28,
+     "color": "#9fd6ff",
+     "start": 10.4,
+     "end": 12.0,
+     "fade": 0.3,
+     "alpha": 0.85
+    },
+    {
+     "type": "mist",
+     "at": [
+      -40,
+      250
+     ],
+     "size": [
+      780,
+      160
+     ],
+     "color": "#4a6688",
+     "alpha": 0.45,
+     "drift": 0.02,
+     "fade": 0.0,
+     "depth": 1.0
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "start": 90.9,
+   "duration": 8.6,
+   "fade_in": 1.4,
+   "fade_out": 1.2,
+   "elements": [
+    {
+     "type": "glow",
+     "at": [
+      160,
+      62
+     ],
+     "radius": 64,
+     "color": "#7a5a24",
+     "alpha": 0.55,
+     "pulse": 0.06,
+     "rate": 0.3,
+     "start": 0.2,
+     "end": 8.6,
+     "fade": 1.6,
+     "grow_from": 0.4
+    },
+    {
+     "type": "glow",
+     "at": [
+      160,
+      62
+     ],
+     "radius": 22,
+     "color": "#ffdf9a",
+     "alpha": 0.5,
+     "pulse": 0.1,
+     "rate": 0.45,
+     "start": 0.5,
+     "end": 8.6,
+     "fade": 1.4
+    },
+    {
+     "type": "motes",
+     "at": [
+      20,
+      40
+     ],
+     "size": [
+      280,
+      120
+     ],
+     "amount": 34,
+     "lifetime": 5.0,
+     "speed": 7,
+     "mote": 1.1,
+     "color": "#ffcf80"
     }
    ]
   }
@@ -2190,21 +3464,28 @@
  ],
  "titles": [
   {
-   "text": "C R E S T B O U N D",
-   "y": 88,
-   "size": 16,
-   "tracking": 3.0,
+   "crest": 13.0,
+   "y": 60,
+   "start": 91.1,
+   "end": 99.0,
+   "fade": 1.6
+  },
+  {
+   "text": "CRESTBOUND",
+   "y": 101,
+   "size": 20,
+   "tracking": 6.0,
    "start": 91.5,
-   "end": 97.8,
+   "end": 99.0,
    "fade": 1.4
   },
   {
-   "text": "D U E L I S T S",
-   "y": 104,
+   "text": "DUELISTS",
+   "y": 117,
    "size": 9,
-   "tracking": 3.0,
-   "start": 92.4,
-   "end": 97.8,
+   "tracking": 7.0,
+   "start": 92.6,
+   "end": 99.0,
    "fade": 1.4,
    "color": "#c9a55a"
   }
@@ -2231,6 +3512,12 @@
    "at": 1.5
   },
   {
+   "kind": "battle",
+   "id": "beast_roar",
+   "at": 5.3,
+   "volume_db": -17.0
+  },
+  {
    "kind": "voice",
    "id": "opening/vo_02",
    "at": 7.3
@@ -2239,6 +3526,18 @@
    "kind": "voice",
    "id": "opening/vo_03",
    "at": 13.2
+  },
+  {
+   "kind": "battle",
+   "id": "guard_clang",
+   "at": 19.02,
+   "volume_db": -9.0
+  },
+  {
+   "kind": "battle",
+   "id": "riven_slam",
+   "at": 20.72,
+   "volume_db": -7.0
   },
   {
    "kind": "voice",
@@ -2300,5 +3599,37 @@
    "at": 99.2
   }
  ],
- "end_cues": []
+ "end_cues": [],
+ "vignette": 0.75,
+ "flashes": [
+  {
+   "at": 19.02,
+   "length": 0.45,
+   "color": "#ffe9c8",
+   "alpha": 0.75
+  },
+  {
+   "at": 20.76,
+   "length": 1.5,
+   "color": "#ffffff",
+   "alpha": 1.0
+  }
+ ],
+ "shakes": [
+  {
+   "at": 17.4,
+   "strength": 1.4,
+   "length": 1.5
+  },
+  {
+   "at": 19.02,
+   "strength": 3.0,
+   "length": 0.5
+  },
+  {
+   "at": 20.76,
+   "strength": 5.0,
+   "length": 0.9
+  }
+ ]
 }

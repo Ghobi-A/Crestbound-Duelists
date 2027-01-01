@@ -125,6 +125,22 @@ resonance given shape, not creatures with a will.
 Each takes on the voices and shape of the place. None speaks to Kai or
 recognises him.
 
+### It answers before it is his
+
+On the way down, a Kai close to falling is lit from under the floor and
+fights for a few rounds with a Crest he does not have; then it lets go of
+him. He does not call it and does not know what it is, and nobody explains
+it: Almyra asks, he thought it was her, and the bond reminds him of it if it
+happened. It is an accident of being near the dormant Crest, not a bond, so
+the bond below is still the first time the Crest is his. Afterwards, until
+Civara, the unsettled Crest goes on doing it.
+
+It can happen in two more places. Old Greymaw's ridge hums with the same
+thing, so it may answer for him there first, with nobody to see it. And the
+Rejected knows his Crest: close to falling in front of it, even a Crest that
+has settled in Civara comes loose, and for a few rounds he is as he was
+before. Nobody explains either.
+
 ### The bond and the impossible memory
 
 Kai reaches Joey and the dormant Crest as the chamber collapses. The

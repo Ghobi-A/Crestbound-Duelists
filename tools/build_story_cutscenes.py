@@ -14,7 +14,7 @@ import json
 import math
 import random
 
-from build_crest_awakening import OUT, ROOT, VISIONS, cracks, motes, shine
+from build_crest_awakening import OUT, ROOT, VISIONS, cracks, mist, motes, ring, shine
 
 OPENING = "res://assets/cinematics/opening/"
 CHARACTERS = "res://assets/ui/art/characters/"
@@ -25,6 +25,7 @@ def figure(who: str, at: list, tall: float, start: float, end: float, **more) ->
     """A conversation portrait set into a shot, `at` being the middle of its lower edge."""
     from PIL import Image
 
+    more = {"depth": 1.1, "ease": "out", **more}
     # {kai} is whichever Kai the player has. The pictures differ in size, so the player scales to `tall`.
     if who == "{kai}":
         place = [round(at[0], 1), round(at[1] - tall / 2, 1)]
@@ -55,6 +56,13 @@ def signature(x: float, y: float, seed: int, width: float = 66) -> list:
     return [[round(a, 1), round(b, 1)] for a, b in path]
 
 
+def card(chapter: str, title: str, start: float, end: float, fade: float) -> list:
+    """A chapter's title card, under the game's mark."""
+    return [{"crest": 9.0, "y": 62, "start": start, "end": end, "fade": fade},
+            {"text": chapter, "y": 86, "size": 9, "tracking": 7.0, "start": round(start + 0.2, 2), "end": end, "fade": fade, "color": "#c9a55a"},
+            {"text": title, "y": 104, "size": 14, "tracking": 1.0, "start": round(start + 0.6, 2), "end": end, "fade": fade}]
+
+
 def line(name: str, start: float, end: float, text: str, **more) -> dict:
     return {"id": name, "start": start, "end": end, "text": text, **more}
 
@@ -74,16 +82,17 @@ def bond_memory() -> dict:
         "shots": [
             {"id": "ruin", "image": "s4_chamber", "start": 0.0, "duration": 4.2, "fade_in": 1.0,
              "camera": {"from": [344, 200, 1.0], "to": [344, 194, 1.1]},
-             "elements": [motes("#ffe3a0", 26, 3, 1.2, 0.2, 4.4),
+             "elements": [motes("#ffe3a0", 26, 3, 1.2, 0.2, 4.4), mist([-60, 230, 810, 190], "#6f8fb4", 0.02, alpha=0.4, depth=0.9),
+                          ring([344, 268], 420, "#ffe9a8", 1.5, 1.8, squash=0.3),
                           shine([344, 214], 90, "#ffd36e", 1.0, 4.6, grow_from=0.1, pulse=0.1, rate=0.45)]},
             {"id": "whole", "image": VISIONS + "choir", "start": 2.4, "duration": 4.7, "fade_in": 1.6, "layer": 1,
              "camera": {"from": [344, 194, 1.03], "to": [300, 220, 1.22]},
-             "elements": [motes("#ffe3a0", 70, 6, 1.4, 0.2, 5.0), shine(centre, 120, "#ffd36e", 0.0, 5.0, pulse=0.08, rate=0.45, alpha=0.6),
+             "elements": [motes("#ffe3a0", 70, 6, 1.4, 0.2, 5.0), mist([40, 190, 610, 110], "#ffcf7a", 0.02, alpha=0.35), shine(centre, 120, "#ffd36e", 0.0, 5.0, pulse=0.08, rate=0.45, alpha=0.6),
                           *[shine(at, 22, "#ffb350", 0.4 + 0.15 * i, 5.0, pulse=0.25, rate=0.5 + 0.07 * i, alpha=0.4) for i, at in enumerate(lamps)]]},
             # The faces, from among them: along the left side of the ring, then across to the right.
             {"id": "ring", "image": VISIONS + "choir", "start": 6.7, "duration": 4.0, "fade_in": 0.35, "layer": 2,
              "camera": {"from": [120, 306, 2.2], "to": [540, 306, 2.2]},
-             "elements": [motes("#ffe3a0", 60, 5, 1.2, 0.3, 4.2)]},
+             "elements": [motes("#ffe3a0", 60, 5, 1.2, 0.3, 4.2), mist([-20, 200, 730, 120], "#ffcf7a", 0.04, alpha=0.4)]},
             {"id": "centre", "image": VISIONS + "choir", "start": speaks - 0.3, "duration": 6.7, "fade_in": 0.35, "layer": 3,
              "camera": {"from": [344, 206, 1.9], "to": [344, 196, 3.3], "by": 4.0},
              "elements": [
@@ -140,7 +149,7 @@ def chapter_one_ending() -> dict:
             {"id": "liora", "image": "s3_avelan", "start": 14.0, "duration": 5.4, "fade_in": 0.6, "layer": 4, "shade": "#55525e",
              "camera": {"from": [344, 192, 1.12], "to": [352, 192, 1.18]},
              "elements": [shine([470, 230], 170, "#c98a3a", 0.0, 6.0, pulse=0.08, rate=0.6, alpha=0.5),
-                          figure("liora", [196, 392], 330, 0.2, 6.0, slide=-22),
+                          mist([120, 200, 620, 220], "#c98a3a", 0.02, alpha=0.25, depth=0.6), figure("liora", [196, 392], 330, 0.2, 6.0, slide=-22),
                           motes("#ffe3a0", 36, 3, 1.2, 0.2, 6.0)]},
         ],
         "narration": [line("e1", 2.0, 6.0, "Classified. Stabilised. Assessed.\nCivara writes it all down."),
@@ -148,8 +157,7 @@ def chapter_one_ending() -> dict:
                       line("e3", 10.4, 14.3, "Somewhere in the Hall's archive, Liora Sen\nstarts a new notebook."),
                       line("e4", 14.6, 17.0, "The first page has one word on it.", x=82, say="The first page has one word on it. Anomalous.")],
         "titles": [{"text": "ANOMALOUS", "x": 82, "y": 70, "size": 15, "tracking": 2.0, "start": 16.6, "end": 19.2, "fade": 0.5, "color": "#e9c17a"},
-                   {"text": "C H A P T E R   O N E", "y": 82, "size": 9, "tracking": 3.0, "start": 20.0, "end": 25.6, "fade": 1.2, "color": "#c9a55a"},
-                   {"text": "The Crest at Greymere", "y": 100, "size": 14, "tracking": 1.0, "start": 20.6, "end": 25.6, "fade": 1.2}],
+                   *card("CHAPTER ONE", "The Crest at Greymere", 19.9, 25.6, 1.2)],
         "pulses": [], "flashes": [], "shakes": [{"at": at, "strength": 1.0, "length": 0.25} for _, at, _ in words],
         "fades": [{"start": 18.6, "end": 20.0, "fade": 0.8}, {"start": 25.4, "end": 27.0, "fade": 0.8}],
         "cues": [cue("music", "chapter_ending", 0.0, fade=2.5), *[cue("battle", "brace", at, volume_db=-12.0) for _, at, _ in words],
@@ -173,7 +181,10 @@ def chapter_two_opening() -> dict:
             {"id": "arena", "image": "res://assets/story/view_arena", "start": arena, "duration": 3.4, "fade_in": 0.4, "layer": 1,
              "camera": {"from": [250, 210, 1.25], "to": [420, 196, 1.25]},
              "elements": [motes("#ffe9c0", 40, 4, 1.3, 0.4, 3.6), shine([300, 250], 200, DAWN, 0.0, 3.6, alpha=0.35),
-                          *[figure(who, [x, 412], 250, round(0.1 + 0.22 * i, 2), 3.6, slide=70, fade=0.35, **dark)
+                          *[{"type": "banner", "key": f"{OPENING}banner_{power}", "from": [x, 330], "to": [x, 200], "by": 1.3, "ease": "out",
+                             "start": round(0.12 * i, 2), "end": 4.5, "scale": 0.5, "fade": 0.0, "depth": 0.8, "phase": i * 0.7}
+                            for i, (power, x) in enumerate([("avelan", 160), ("draco", 285), ("prudentia", 410), ("opulena", 535)])],
+                          *[figure(who, [x, 412], 250, round(0.1 + 0.22 * i, 2), 3.6, slide=70, fade=0.35, bob=[2.0, 1.5 + 0.1 * i], **dark)
                             for i, (who, x) in enumerate([("rin", 210), ("garrick", 330), ("lucien", 455), ("severin", 570)])]]},
             {"id": "window", "image": "view_city", "start": window, "duration": 5.9, "fade_in": 0.6, "layer": 2,
              "camera": {"from": [330, 210, 1.5], "to": [344, 192, 1.0], "by": 4.6},
@@ -182,8 +193,7 @@ def chapter_two_opening() -> dict:
         ],
         "narration": [line("o1", 6.2, 10.8, "The first morning of the Trial.\nNobody in Civara sleeps through it."),
                       line("o2", 12.8, 17.8, "Four thousand people have come to be chosen.\nMost of them will be thanked, and go home.")],
-        "titles": [{"text": "C H A P T E R   T W O", "y": 82, "size": 9, "tracking": 3.0, "start": 0.5, "end": 4.7, "fade": 0.9, "color": "#c9a55a"},
-                   {"text": "The Veiled Accord", "y": 100, "size": 14, "tracking": 1.0, "start": 1.0, "end": 4.7, "fade": 0.9}],
+        "titles": card("CHAPTER TWO", "The Veiled Accord", 0.4, 4.7, 0.9),
         "pulses": [], "flashes": [{"at": arena, "length": 0.6, "color": "#fff0cc", "alpha": 0.7}], "shakes": [],
         "fades": [{"start": 19.8, "end": 22.0, "fade": 1.0}],
         "cues": [cue("music", "festival_morning", 0.0, fade=2.0), cue("world", "birdsong", 4.8, volume_db=-8.0),

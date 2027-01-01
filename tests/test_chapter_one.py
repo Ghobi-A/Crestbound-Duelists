@@ -74,7 +74,8 @@ def _set_flags() -> set[str]:
         flags |= set(game["win_flags"]) | {r["flag"] for r in game.get("rounds", [])}
     for entry in loaders.load_lore().values():
         flags |= {entry["flag"], entry.get("starts", entry["flag"])}
-    return flags | {"south_road_closed"}  # set by GameState.start_story
+    # GameState.start_story; the battle controller, when Kai's Crest answers by itself.
+    return flags | {"south_road_closed", "crest_answered"}
 
 
 def test_effects_use_only_known_keys_and_valid_values():

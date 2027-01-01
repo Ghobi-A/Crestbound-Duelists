@@ -1037,7 +1037,7 @@ def load_equipment() -> dict[str, dict]:
     return copy.deepcopy(_equipment())
 
 
-_PASSIVE_EFFECTS = ("survive_lethal", "contact_retaliation", "cover_on_brace")
+_PASSIVE_EFFECTS = ("survive_lethal", "contact_retaliation", "cover_on_brace", "crest_surge")
 
 
 @lru_cache(maxsize=1)
@@ -1056,6 +1056,20 @@ def _passives() -> dict[str, dict]:
                     raise DataValidationError(f"{where}: contact_retaliation needs a 'share' in (0, 1].")
                 continue
             if effect["type"] == "cover_on_brace":
+                continue
+            if effect["type"] == "crest_surge":
+                below = effect.get("below")
+                if not isinstance(below, (int, float)) or not 0 < below < 1:
+                    raise DataValidationError(f"{where}: crest_surge needs 'below', a share of HP in (0, 1).")
+                if not isinstance(effect.get("rounds"), int) or effect["rounds"] < 1:
+                    raise DataValidationError(f"{where}: crest_surge needs a positive integer 'rounds'.")
+                mend = effect.get("mend")
+                if not isinstance(mend, (int, float)) or not 0 < mend <= 1:
+                    raise DataValidationError(f"{where}: crest_surge needs 'mend', a share of HP in (0, 1].")
+                if not isinstance(effect.get("unsettles", False), bool):
+                    raise DataValidationError(f"{where}: crest_surge 'unsettles' is true or false.")
+                if any(not isinstance(effect.get(key), str) or not effect[key] for key in ("form", "line", "end_line")):
+                    raise DataValidationError(f"{where}: crest_surge needs a 'form' (a cast id), a 'line' and an 'end_line'.")
                 continue
             if not isinstance(effect.get("charges"), int) or effect["charges"] < 1:
                 raise DataValidationError(f"{where}: survive_lethal needs a positive integer 'charges'.")
@@ -1198,7 +1212,16 @@ def _cast() -> dict[str, dict]:
         swaps = record.get("riposte_moves", {})
         if not isinstance(swaps, dict) or any(m not in _moves() for pair in swaps.items() for m in pair):
             raise DataValidationError(f"{where}: riposte_moves must map a known move to a known move.")
+        staged = record.get("stage_passives", {})
+        if not isinstance(staged, dict) or any(
+            not isinstance(ids, list) or any(p not in _passives() for p in ids) for ids in staged.values()
+        ):
+            raise DataValidationError(f"{where}: stage_passives must map a story stage to a list of known passive ids.")
         validate_build(where, record)
+    for passive_id, passive in _passives().items():
+        for effect in passive["effects"]:
+            if effect["type"] == "crest_surge" and not records.get(effect["form"], {}).get("crest_id"):
+                raise DataValidationError(f"passives.yaml '{passive_id}': form must be a cast build that bears a Crest.")
     return records
 
 

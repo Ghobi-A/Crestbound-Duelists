@@ -27,9 +27,20 @@ def test_all_greymere_and_kai_classes_have_authored_sheets():
     for name in ("neutral", "warrior", "guardian", "mage", "sorcerer", "assassin"):
         assert "aren/" + name in MANIFEST["aliases"]
 
+def test_nobody_shares_a_face_with_somebody_else():
+    # One sheet is one person. Guards on watch are in uniform; that is the point of one.
+    owners = {}
+    for location in json.loads((ROOT / "game/world/locations.json").read_text(encoding="utf-8"))["locations"].values():
+        for npc in [*location.get("npcs", []), *location.get("followers", [])]:
+            if npc["sprite_key"] in MANIFEST["aliases"]:   # not a beast: one wisp is much like another
+                owners.setdefault(MANIFEST["aliases"][npc["sprite_key"]], set()).add(npc["name"])
+    shared = {key: names for key, names in owners.items() if len(names) > 1}
+    assert shared == {}
+
+
 def test_frames_have_explicit_facings_bounds_and_feet():
-    # 19 residents and classes, 18 people drawn for Civara and Chapter Two, 13 dressed from other figures.
-    assert len(MANIFEST["entries"]) == 50
+    # 19 residents and classes, 18 people drawn for Civara and Chapter Two, 26 dressed from other figures, and Wick.
+    assert len(MANIFEST["entries"]) == 64
     for entry in MANIFEST["entries"].values():
         assert (ROOT / "game" / entry["atlas"].removeprefix("res://")).is_file()
         assert entry["native_body_height"] > 0

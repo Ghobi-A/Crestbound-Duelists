@@ -24,10 +24,38 @@ def terrace(grid, x, width, depth, back, y, gap=()):
     return far + [prop(name, at, y, shade="#79809c") for name, at in back]
 
 
+def city_edge(grid, depth):
+    """A city ends in clipped hedges on its own paving, not in a forest.
+
+    `grid`'s border becomes paving nobody walks, and the hedges that close the
+    street off along its sides and foot are returned. `depth` is the first row
+    of the street, below the house fronts."""
+    for row in grid:
+        row[:] = ["%" if cell == "#" else cell for cell in row]
+    height, width = len(grid), len(grid[0])
+
+    def street(x, y):
+        return 0 <= x < width and 0 <= y < height and grid[y][x] not in CITY_BLOCKED
+
+    hedges = []
+    for first, inward in ((0, 1), (width - 1, -1)):
+        for y in range(depth + 1, height - 1, 2):
+            x = first
+            while 0 <= x < width and grid[y][x] == "%":
+                x += inward
+            if x != first and street(x, y):
+                hedges.append(prop("hedge", x - 2 * inward, y))
+    for y in range(depth + 1, height):
+        for x in range(1, width - 1, 3):
+            if all(street(at, y - 1) and grid[y][at] == "%" for at in (x - 1, x, x + 1)):
+                hedges.append(prop("hedge", x, y))
+    return hedges
+
+
 CLASSES = ["warrior", "guardian", "mage", "sorcerer", "assassin", "neutral"]
 
 
-def civic_interior(location_id, title, return_spawn, props, npcs, interactions):
+def civic_interior(location_id, title, return_spawn, props, npcs, interactions, style="candlelit"):
     grid = [["_" for _ in range(22)] for _ in range(14)]
     rect(grid, 2, 1, 18, 12, "#")
     rect(grid, 3, 3, 16, 9, "w")
@@ -43,7 +71,7 @@ def civic_interior(location_id, title, return_spawn, props, npcs, interactions):
         "interior": True,
         "music_id": "civara",
         "ambience_id": "interior",
-        "painted_interior": {"style": "candlelit"},
+        "painted_interior": {"style": style},
         "props": [item if item["asset"] in ("interior_plant", "wall_door") else dict(item, align_to_footprint=True) for item in props],
         "npcs": npcs,
         "spawn_points": {"entrance": spawn(10, 10, (0, -1))},
@@ -67,6 +95,7 @@ def add_civara(locations):
     rect(grid, 14, 21, 3, 3, ":")
     rect(grid, 26, 11, 4, 3, ":")
     behind = terrace(grid, 5, 20, 8, [("house_cream", 5), ("house_dusk_m", 11), ("house_sky_m", 19), ("house_sage", 25)], 6)
+    edge = city_edge(grid, 8)
     lamps = [(5, 11), (12, 10), (18, 10), (25, 10), (6, 19), (24, 19)]
     forecourt = {
         "id": "civara_forecourt",
@@ -84,8 +113,7 @@ def add_civara(locations):
                   prop("notice", 9, 12), prop("stall_crimson", 22, 16), prop("barrels", 26, 9), prop("barrels", 4, 9)]
         + [prop("crest_lamp", x, y) for x, y in lamps]
         + [prop("standard", x, 9) for x in (11, 19)]
-        + [prop("hedge", x, y) for x, y in [(6, 15), (6, 17), (23, 20), (9, 21), (20, 21)]]
-        + [prop("tree", x, y) for x, y in [(3, 7), (28, 8), (3, 21), (27, 21), (3, 14), (28, 17)]],
+        + [prop("hedge", x, y) for x, y in [(6, 15), (6, 17), (23, 20), (9, 21), (20, 21)]] + edge,
         "npcs": [
             # The Clerk is lent to the Accord Hall for Trial week.
             dict(npc("Avelan Clerk", "clerk", "civara_clerk", 13, 10, (0, 1)), show_if=["stage<festival"]),
@@ -164,7 +192,7 @@ def add_civara(locations):
         "interior": True,
         "music_id": "civara",
         "ambience_id": "interior",
-        "painted_interior": {"style": "classification"},
+        "painted_interior": {"style": "civic"},
         "props": [prop("desk", 10, 5), prop("books", 4, 4), prop("books", 17, 4), prop("table", 15, 9), prop("desk", 5, 9)],
         "npcs": [
             dict(npc("Liora Sen", "mira", "liora_hall", 15, 7, (-1, 0)), show_if=["stage<festival"]),
@@ -206,9 +234,10 @@ def add_civara(locations):
         [prop("wall_door", 12, 2), prop("books", 4, 4), prop("books", 14, 4), prop("books", 17, 4), prop("interior_plant", 6, 3), prop("desk", 10, 5), prop("desk", 5, 9),
          prop("table", 15, 9), prop("interior_plant", 3, 11), prop("interior_plant", 18, 11)],
         [npc("Registry Clerk", "registrar", "civara_registry_clerk", 10, 7),
-         npc("Waiting Courier", "visitor_lad", "civara_registry_courier", 15, 7, (-1, 0))],
+         npc("Waiting Courier", "courier", "civara_registry_courier", 15, 7, (-1, 0))],
         [{"tile": [5, 9], "verb": "Read",
           "text": "A custody form in triplicate. One copy for the Hall, one for the Warden, and one stamped DO NOT RELEASE."}],
+        style="civic",
     )
     # The room upstairs, lent to people the Registry has not decided about.
     registry["doors"].append(dict(entrance("registry_room", 12, 2, "registry_room", "room_return"), verb="Go up",
@@ -220,7 +249,7 @@ def add_civara(locations):
          prop("jars", 15, 4), prop("barrels", 17, 3), prop("barrels", 18, 3), prop("barrels", 18, 4), prop("table", 15, 9), prop("crates", 4, 11), prop("interior_plant", 18, 11)],
         # She serves at the end of her counter, boxed in by her own stock.
         [npc("Provisioner", "provisioner", "civara_provisioner_keeper", 12, 5),
-         npc("Visiting Duelist", "visitor_duelist", "civara_provisioner_duelist", 15, 7, (-1, 0))],
+         npc("Visiting Duelist", "visiting_duelist", "civara_provisioner_duelist", 15, 7, (-1, 0))],
         [{"tile": [10, 5], "verb": "Browse", "kind": "shop", "shop_title": "CIVARA PROVISIONER"},
          {"tile": [9, 5], "verb": "Browse", "kind": "shop", "shop_title": "CIVARA PROVISIONER"},
          {"tile": [15, 9], "verb": "Inspect",

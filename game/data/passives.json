@@ -35,6 +35,23 @@
     "id": "forsaken_thorns",
     "name": "Forsaken Thorns"
   },
+  "it_answers": {
+    "category": "story",
+    "description": "Once per battle, when Kai is close to falling, something under the Court answers for him and fights through him for three rounds. It hurts.",
+    "effects": [
+      {
+        "below": 0.35,
+        "end_line": "It lets go of him. For now.",
+        "form": "kai_unsettled",
+        "line": "Something under the Court answers for him.",
+        "mend": 0.25,
+        "rounds": 3,
+        "type": "crest_surge"
+      }
+    ],
+    "id": "it_answers",
+    "name": "It Answers"
+  },
   "other_end": {
     "category": "story",
     "description": "Somebody up there is holding the rope. Once per battle, a blow that should finish Kai leaves him on 1 HP instead.",
@@ -46,6 +63,41 @@
     ],
     "id": "other_end",
     "name": "The Other End"
+  },
+  "pattern_undone": {
+    "category": "story",
+    "description": "Once in this fight, when Kai is close to falling, his Crest comes loose from its pattern and awakens unsettled for three rounds. It hurts.",
+    "effects": [
+      {
+        "below": 0.35,
+        "end_line": "The Crest finds its pattern again.",
+        "form": "kai_unsettled",
+        "line": "It knows his Crest. The pattern comes undone.",
+        "mend": 0.25,
+        "rounds": 3,
+        "type": "crest_surge",
+        "unsettles": true
+      }
+    ],
+    "id": "pattern_undone",
+    "name": "Pattern Undone"
+  },
+  "ridge_answers": {
+    "category": "story",
+    "description": "Once in this fight, when Kai is close to falling, something under the ridge answers for him and fights through him for three rounds. It hurts.",
+    "effects": [
+      {
+        "below": 0.35,
+        "end_line": "It lets go of him. The ridge is only a ridge.",
+        "form": "kai_unsettled",
+        "line": "Something under the ridge answers for him.",
+        "mend": 0.25,
+        "rounds": 3,
+        "type": "crest_surge"
+      }
+    ],
+    "id": "ridge_answers",
+    "name": "It Answers"
   },
   "riven_spines": {
     "category": "enemy",
@@ -81,6 +133,23 @@
     ],
     "id": "unnatural_persistence",
     "name": "Unnatural Persistence"
+  },
+  "unsteady_crest": {
+    "category": "story",
+    "description": "Once per battle, when Kai is close to falling, his Crest awakens on its own for three rounds, whether or not he has the Resonance. It hurts.",
+    "effects": [
+      {
+        "below": 0.35,
+        "end_line": "The light goes out of him.",
+        "form": "kai_unsettled",
+        "line": "The Crest answers before he can.",
+        "mend": 0.25,
+        "rounds": 3,
+        "type": "crest_surge"
+      }
+    ],
+    "id": "unsteady_crest",
+    "name": "Unsteady Crest"
   },
   "wardens_cover": {
     "category": "ally",

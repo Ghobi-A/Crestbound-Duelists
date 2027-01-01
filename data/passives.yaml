@@ -15,6 +15,16 @@
 #                   while the bearer is Braced, an attack aimed at an ally who
 #                   is not Braced lands on the bearer instead (area attacks
 #                   still reach everyone).
+#   crest_surge {below, rounds, mend, form, line, end_line, unsettles?}
+#                   once per battle, when a hit or the round leaves the bearer
+#                   standing below the share `below` of its HP, its Crest
+#                   awakens by itself for `rounds` full rounds and gives back
+#                   the share `mend` of its HP. The gauge need
+#                   not be full and is not spent, but this is the battle's one
+#                   awakening. A bearer without a Crest takes the Crest and
+#                   the moves of the cast build `form` until it passes, and
+#                   with `unsettles` so does one whose Crest had settled. The
+#                   lines are what the player reads as it comes and goes.
 
 passives:
   - id: defy_rejection
@@ -52,6 +62,72 @@ passives:
       should finish Kai leaves him on 1 HP instead.
     effects:
       - {type: survive_lethal, charges: 1}
+
+  # Kai in the Hollow Court, before the bond: what lies under Greymere
+  # reaches for him whenever he is close to falling (cast.yaml).
+  - id: it_answers
+    name: It Answers
+    category: story
+    description: >-
+      Once per battle, when Kai is close to falling, something under the Court
+      answers for him and fights through him for three rounds. It hurts.
+    effects:
+      - type: crest_surge
+        below: 0.35
+        rounds: 3
+        mend: 0.25
+        form: kai_unsettled
+        line: Something under the Court answers for him.
+        end_line: It lets go of him. For now.
+
+  # After the bond, until Civara settles the Crest into one pattern.
+  - id: unsteady_crest
+    name: Unsteady Crest
+    category: story
+    description: >-
+      Once per battle, when Kai is close to falling, his Crest awakens on its
+      own for three rounds, whether or not he has the Resonance. It hurts.
+    effects:
+      - type: crest_surge
+        below: 0.35
+        rounds: 3
+        mend: 0.25
+        form: kai_unsettled
+        line: The Crest answers before he can.
+        end_line: The light goes out of him.
+
+  # Old Greymaw's ridge hums with the same thing (encounters.yaml greymaw_den).
+  - id: ridge_answers
+    name: It Answers
+    category: story
+    description: >-
+      Once in this fight, when Kai is close to falling, something under the
+      ridge answers for him and fights through him for three rounds. It hurts.
+    effects:
+      - type: crest_surge
+        below: 0.35
+        rounds: 3
+        mend: 0.25
+        form: kai_unsettled
+        line: Something under the ridge answers for him.
+        end_line: It lets go of him. The ridge is only a ridge.
+
+  # Facing the Rejected, even a settled Crest forgets its pattern.
+  - id: pattern_undone
+    name: Pattern Undone
+    category: story
+    description: >-
+      Once in this fight, when Kai is close to falling, his Crest comes loose
+      from its pattern and awakens unsettled for three rounds. It hurts.
+    effects:
+      - type: crest_surge
+        below: 0.35
+        rounds: 3
+        mend: 0.25
+        form: kai_unsettled
+        unsettles: true
+        line: It knows his Crest. The pattern comes undone.
+        end_line: The Crest finds its pattern again.
 
   - id: unnatural_persistence
     name: Unnatural Persistence

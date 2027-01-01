@@ -4,7 +4,7 @@
   "columns": 8,
   "frame_count": 35,
   "anchor": [
-    187.1,
+    136.5,
     211
   ],
   "body_height": 178,
@@ -36,5 +36,6 @@
       "loop": false
     }
   },
-  "size": 1.25
+  "size": 1.25,
+  "step_in": 17
 }

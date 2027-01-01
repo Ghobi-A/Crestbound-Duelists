@@ -159,16 +159,7 @@ func _draw_formation() -> void:
 
 
 func _show_figure(sprite_key: String) -> void:
-	var record := CharacterPresentation.record_for(sprite_key)
-	_figure.visible = not record.is_empty() and record.has("battle_rect")
-	if not _figure.visible:
-		return
-	var crop := AtlasTexture.new()
-	crop.atlas = CharacterPresentation.atlas(record)
-	crop.region = CharacterPresentation.rect(record.battle_rect)
-	crop.filter_clip = true
-	_figure.texture = crop
-	_figure.material = CharacterPresentation.key_material(record)
+	UiArt.apply_figure(_figure, sprite_key)
 
 
 func _refresh_roster() -> void:

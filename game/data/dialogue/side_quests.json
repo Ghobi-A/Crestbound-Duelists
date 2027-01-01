@@ -88,6 +88,7 @@
  "wick_asks": [
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "You're the goat one. With the goat."
    ],
@@ -108,6 +109,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I'm not here to steal. I told your guard that, and he wrote it down.",
     "It's Hobb. He's met a man."
@@ -118,6 +120,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "Good boots. Never gave a name. He'll pay a hundred crowns for a sack of whatever's down the hole in your hill.",
     "And now there's a fence going up, so it's got to be today. He's sent two people to make the hole bigger."
@@ -128,6 +131,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I put my head in it, Kai. It hummed back."
    ],
@@ -164,6 +168,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "He's still up there. I've counted to a thousand twice. I don't think I did it right."
    ],
@@ -193,6 +198,7 @@
  "wick_why": [
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "You're the only one in this town who's ever hit me.",
     "I know where I stand with you."
@@ -223,6 +229,7 @@
  "wick_not_now": [
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "No. No, course. You've got a fence to look at."
    ]
@@ -238,24 +245,28 @@
   },
   {
    "speaker": "The Cutter",
+   "portrait": "hexbound_adept",
    "lines": [
     "It's loosening. Give me a quarter of an hour and you could get a cart in."
    ]
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "A cart! Hear that? ...Wick! Good. Hold this."
    ]
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "It hums, Hobb."
    ]
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Humming's free, Wick."
    ]
@@ -269,6 +280,7 @@
   },
   {
    "speaker": "Hired Sword",
+   "portrait": "unbound_mercenary",
    "lines": [
     "That's what today is for.",
     "I'm paid by the day, lad. Don't make it a long one."
@@ -296,6 +308,7 @@
   },
   {
    "speaker": "The Cutter",
+   "portrait": "hexbound_adept",
    "lines": [
     "I've stopped.",
     "I stopped when you came in."
@@ -312,18 +325,21 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "WICK!"
    ]
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "There's a ledge. He's on a ledge. He's all right. Hobb, don't look down!"
    ]
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "I'M LOOKING DOWN, WICK!"
    ]
@@ -360,12 +376,14 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Mind the sack!"
    ]
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "Let GO of the SACK, Hobb."
    ]
@@ -411,6 +429,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "They're both the one with the sack!"
    ]
@@ -445,30 +464,35 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Never said. I asked him what he wanted with old bronze. He said it wasn't the bronze he was after. It was where it had been."
    ]
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Well! No harm done. Get the pan, Wick."
    ]
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "No."
    ]
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "...No?"
    ]
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "You said hold this, Hobb. And it was a hole.",
     "Kai. You say what happens to him. If it's me, I'll only let him off."
@@ -488,6 +512,7 @@
  "hobb_tells": [
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "The guard? ...Is there food?"
    ]
@@ -501,6 +526,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Is that a yes?"
    ]
@@ -528,6 +554,7 @@
  "hobb_walks": [
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "You're a good lad. I'll see you right. I know I always say that.",
     "I'm saying it slower."
@@ -547,6 +574,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I'll stop here a bit. If your town'll have me. I can carry things. I carried a goat."
    ],
@@ -568,6 +596,7 @@
  "wick_town": [
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I'm carrying for Gell. He says I'm the best he's had. He says it a lot, about the time there's something to carry."
    ],
@@ -577,6 +606,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I can't open my hands. Lena says they'll come back. She's done my hat up for me."
    ],
@@ -598,6 +628,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "I've put a lot of things down, Kai. Jobs. A goat. I thought, not this one.",
     "Danfor's writing me in the town book. He asked me what I do. I said, I hold things. And he wrote that."
@@ -614,6 +645,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "Hobb'll be back. He's left his pan."
    ],
@@ -625,6 +657,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "Hobb's on the roofs. He's never mended a roof. Danfor said he'd guessed."
    ],
@@ -636,6 +669,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "Is Civara big? Hobb said it's big. If you see a man in good boots, Kai, look at the boots. Then go the other way."
    ],
@@ -647,6 +681,7 @@
  "hobb_town": [
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "I'm in custody. It's very nice. There's a chair."
    ],
@@ -656,6 +691,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "I held a rope! Everybody saw. I'd like it taken off the goat."
    ],
@@ -666,6 +702,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Two roofs done. One of them's the right way up."
    ],
@@ -686,6 +723,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "Hobb got out. We both did. Took all night. He didn't stop.",
     "It's all right. You had somewhere to be."
@@ -706,6 +744,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "You'd have had two of us to carry, then. ...Is the lad all right?"
    ],
@@ -730,6 +769,7 @@
   },
   {
    "speaker": "Wick",
+   "portrait": "wick",
    "lines": [
     "Good. That's good."
    ],
@@ -741,6 +781,7 @@
  "hobb_civara": [
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "Genuine map of the Hollow Court! Drawn by a survivor! ...Oh. Hello."
    ],
@@ -761,6 +802,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "That's how you know it's genuine."
    ],
@@ -770,6 +812,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "I said I'd see you right. I've been carrying this about for days, and it's been awful. Take it. Quick, before I think."
    ],
@@ -787,6 +830,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "He's here, you know. Good Boots. Tuesday, by the big board. He wasn't asking about bronze this time.",
     "He was asking who went down for it."
@@ -802,6 +846,7 @@
   },
   {
    "speaker": "Hobb",
+   "portrait": "hobb",
    "lines": [
     "How's Wick? No. Don't tell me. ...Is he eating?"
    ],
