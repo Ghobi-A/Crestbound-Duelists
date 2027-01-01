@@ -76,3 +76,11 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 **Thematic distinction:** Silas left the institution because of guilt; Almyra stayed because of hers. Her redemption requires truth and accountability, not a convenient sacrifice. Liora chooses to accompany Kai when Almyra cannot, making their contrasting loyalties consequential. Timing of individual scenes remains flexible, but **Chapter 4 departure is the preferred structural anchor**.
 
 **Dialogue:** Grounded, restrained, occasionally dryly funny; let her competence and concern emerge through actions, procedure and small details rather than exposition.
+
+## Liora Sen — core ally and selectable combat party (approved 2027-01-01)
+- Liora Sen is a **main story ally and fully playable combat party member** from the Civara/Chapter 2 phase onward. She remains central to Kai's relationships and the Crest research storyline even when not deployed in battle.
+- **Party design inspiration:** Final Fantasy VII-style selection among recruited allies. Kai is ordinarily the fixed protagonist slot; the player chooses the other active combatants from available companions, including Liora, Joey and (when available) Almyra. **Three active fighters** is a provisional design preference, not a final implementation requirement.
+- Inactive companions continue to appear in cutscenes, contribute to exploration and relationships, and participate in major story decisions. Story-specific sequences can require or temporarily exclude particular characters.
+- Liora's provisional combat niche: resonance analysis, disruption and support; design abilities to respect the simultaneous-commitment combat model (avoid unconditional free revelation of enemy choices). Joey eventually specialises in cunning and unconventional tactics; Almyra is a defensive specialist.
+- Liora's broader proposed arc: technically gifted Prudentian resonance consultant; close ally to Kai, whose curiosity creates ethical problems. In Chapter 3 she may inadvertently expose Kai by sharing data with a trusted colleague. In Chapter 4 she chooses to accompany Kai when Almyra stays behind. Her personal growth is toward consent, accountability and ethical research. The specific data-leak plot is still a proposal, not explicitly confirmed.
+- No game code or party system has been changed by this document.
