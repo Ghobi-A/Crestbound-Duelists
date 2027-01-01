@@ -84,3 +84,11 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Liora's provisional combat niche: resonance analysis, disruption and support; design abilities to respect the simultaneous-commitment combat model (avoid unconditional free revelation of enemy choices). Joey eventually specialises in cunning and unconventional tactics; Almyra is a defensive specialist.
 - Liora's broader proposed arc: technically gifted Prudentian resonance consultant; close ally to Kai, whose curiosity creates ethical problems. In Chapter 3 she may inadvertently expose Kai by sharing data with a trusted colleague. In Chapter 4 she chooses to accompany Kai when Almyra stays behind. Her personal growth is toward consent, accountability and ethical research. The specific data-leak plot is still a proposal, not explicitly confirmed.
 - No game code or party system has been changed by this document.
+
+## Danfor — minor Greymere tutorial mentor (creative freedom, 2027-01-01)
+- Danfor is a retired Avelan militia sergeant whose service ended after an injury. He maintains local defences and teaches basic combat in Greymere.
+- Practical, disciplined, dryly funny; values guard, timing, counterattacks and sound judgement over Crest power or showmanship.
+- Kai learned combat fundamentals from Danfor, who sees him as observant and capable, not predestined. Joey's attempts to train with him have been chaotic; Danfor respects Joey's persistence despite his lack of skill.
+- Danfor remains a minor supporting character. On return visits to Greymere, he can offer optional sparring, tutorial refreshers and observations on Kai's progress. No secret legendary identity or major arc.
+- Illustrative dialogue (not required in Chapter One): 'A Crest won't stop a sword if you've already decided to stand in front of it.'
+- Preserve the existing Chapter One tutorial dialogue and implementation unless separately approved for revision.
