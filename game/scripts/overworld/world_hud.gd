@@ -11,6 +11,11 @@ var _place: Control
 var _place_tween: Tween
 var _objective: Label
 var _objective_plate: UiPanel
+var _quest_mark: Control
+var _quest_name: Label               # says which quest, for a moment, when that changes
+var _name_tween: Tween
+var _followed_id := "?"
+var _choices: Array[Dictionary] = []  # quests the HUD could follow
 var prompt: HintBar
 var _notice: UiPanel
 var _notice_label: Label
@@ -21,6 +26,8 @@ var _map_at := Vector2(-1, -1)        # where Kai stands, in tiles
 var _map_facing := Vector2i.DOWN
 var _map_beat := 0
 var _map_target := Vector2i(-1, -1)
+var _map_hue := QuestMap.MAIN_MARK
+var _map_others: Array = []
 var _pending_notices: Array[String] = []
 var _notice_showing := false
 var _caption: Control               # what is said in passing, foot of the screen
@@ -42,6 +49,8 @@ const NOTICE_LINE_GAP := 1
 const HUD_HEIGHT := 12.0
 const MAP_SIZE := Vector2(74, 52)     # the minimap, frame and all
 const MAP_FRAME := 2.0
+const MAP_FOOT := 10.0                 # under it, a pip for each quest to follow
+const NAME_SECONDS := 2.6
 const MAP_TILE := 3.0                 # canvas pixels to a tile: some 23 by 16 tiles in view
 const MAP_PULSE := 1.6                # seconds between the objective's rings
 const MAP_MARGIN := 6.0
@@ -64,7 +73,13 @@ func _ready() -> void:
 	_objective_plate = UiPanel.create(Vector2(6, HUD_HEIGHT + 3), Vector2(186, 14), UiStyle.NEUTRAL, false)
 	_objective_plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_objective_plate)
-	_objective_plate.add_child(UiDecor.create("mark", Rect2(4, 2, 9, 10)))
+	_quest_mark = Control.new()
+	_quest_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_quest_mark.position = Vector2(8.5, 7)
+	_quest_mark.draw.connect(_draw_quest_mark)
+	_objective_plate.add_child(_quest_mark)
+	_quest_name = UiStyle.make_label(_objective_plate, Rect2(16, 1, 166, 8), "", 6, UiStyle.GOLD, UiStyle.INTERFACE)
+	_quest_name.visible = false
 	_objective = UiStyle.make_label(_objective_plate, Rect2(16, 1, 166, 12), "", 7, UiStyle.TEXT, UiStyle.INTERFACE)
 	_objective.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_objective_plate.visible = false
@@ -75,8 +90,11 @@ func _ready() -> void:
 	_notice_label = UiStyle.make_label(_notice, Rect2(NOTICE_PADDING, NOTICE_PADDING, NOTICE_WIDTH - 2 * NOTICE_PADDING, 8), "", NOTICE_FONT_SIZE, UiStyle.TEXT, UiStyle.MEDIUM)
 	_notice_label.add_theme_constant_override("line_spacing", NOTICE_LINE_GAP)
 	_map = Control.new()
-	_map.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_map.size = MAP_SIZE
+	_map.size = MAP_SIZE + Vector2(0, MAP_FOOT)
+	_map.gui_input.connect(func(event: InputEvent) -> void:
+		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			_map.accept_event()
+			follow_next(1))                # a click, or a tap on a phone
 	_map.position = Vector2(canvas.x - MAP_SIZE.x - MAP_MARGIN, MAP_MARGIN)
 	_map.clip_contents = true
 	_map.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -100,6 +118,8 @@ func show_context(verb: String) -> void:
 		items.push_front(["interact", verb])
 	elif not GameState.has_flag("has_run") and not InputDevice.touch_pad():
 		items.push_front(["run", "Hold to run"])   # until he has tried it once
+	elif _choices.size() > 1 and not GameState.has_flag("has_switched_quest") and not InputDevice.touch_pad():
+		items.push_front(["member", "Follow another quest"])
 	prompt.set_items(items)
 	prompt.queue_redraw()
 
@@ -108,6 +128,23 @@ func _on_quest_updated(_quest_id: String, text: String) -> void:
 	# hold each line until the HUD is back, so it is seen and heard.
 	_pending_notices.append(text)
 	refresh_objective()
+
+
+func follow_next(step: int) -> void:
+	## The HUD and the minimap turn to the next quest under way.
+	if not QuestMap.follow_next(step):
+		return
+	GameState.set_flag("has_switched_quest")
+	AudioRouter.play_sfx("ui", "move", -4.0)
+	refresh_objective()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	# Not while a conversation or the menu is up: the HUD is hidden then.
+	var step := int(event.is_action_pressed("member_next")) - int(event.is_action_pressed("member_prev"))
+	if visible and step != 0 and not event.is_echo():
+		get_viewport().set_input_as_handled()
+		follow_next(step)
 
 
 func show_location(place_name: String) -> void:
@@ -141,10 +178,14 @@ func show_map(place: Dictionary, at: Vector2, facing: Vector2i) -> void:
 
 
 func _aim_minimap() -> void:
+	var quest := QuestMap.followed_quest()
+	_map_hue = QuestMap.hue(quest)
+	_map.mouse_filter = Control.MOUSE_FILTER_STOP if _choices.size() > 1 else Control.MOUSE_FILTER_IGNORE
 	if _map_place.is_empty():
 		return
-	var goal := QuestMap.destination(QuestMap.followed_quest())
+	var goal := QuestMap.destination(quest)
 	_map_target = QuestMap.local_waypoint(goal) if not goal.is_empty() else Vector2i(-1, -1)
+	_map_others = QuestMap.other_marks(quest, str(_map_place.get("id", "")))
 	_map.queue_redraw()
 
 
@@ -154,9 +195,28 @@ func _draw_minimap() -> void:
 	var plate := Rect2(Vector2.ZERO, MAP_SIZE)
 	var pulse := fmod(Time.get_ticks_msec() / 1000.0, MAP_PULSE) / MAP_PULSE
 	_map.draw_rect(plate, Color(0.04, 0.06, 0.09, 0.9))
-	QuestMap.draw_view(_map, plate.grow(-MAP_FRAME), _map_place, _map_at, MAP_TILE, _map_at, _map_facing, _map_target, pulse)
+	QuestMap.draw_view(_map, plate.grow(-MAP_FRAME), _map_place, _map_at, MAP_TILE, _map_at, _map_facing, _map_target, pulse, false, _map_hue, _map_others)
 	_map.draw_rect(plate.grow(-0.5), Color(UiStyle.GOLD, 0.75), false, 0.8)
 	_map.draw_rect(plate.grow(-MAP_FRAME), Color(0.04, 0.06, 0.09, 0.8), false, 0.7)
+	if _choices.size() > 1:
+		_draw_choices(Rect2(0, MAP_SIZE.y, MAP_SIZE.x, MAP_FOOT))
+
+
+func _draw_choices(foot: Rect2) -> void:
+	## A pip for each quest under way, the followed one lit, between the keys that turn to another.
+	_map.draw_rect(foot, Color(0.04, 0.06, 0.09, 0.72))
+	var middle := foot.get_center().y + 0.5
+	if InputDevice.touch_pad():
+		UiStyle.draw_text(_map, Vector2(4, middle + 1.8), "Tap", 5, UiStyle.TEXT, -1, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
+	else:
+		UiStyle.draw_key_cap(_map, Vector2(3, middle), InputDevice.cap("member_prev"), "")
+		UiStyle.draw_key_cap(_map, Vector2(foot.end.x - 9.4, middle), InputDevice.cap("member_next"), "")
+	var gap := minf(6.5, 46.0 / _choices.size())
+	var followed := QuestMap.followed_quest()
+	for i in _choices.size():
+		var at := Vector2(foot.get_center().x + (i - (_choices.size() - 1) * 0.5) * gap, middle)
+		var lit := _choices[i] == followed
+		QuestMap.draw_diamond(_map, at, 2.0 if lit else 1.2, QuestMap.hue(_choices[i]) if lit else Color(QuestMap.hue(_choices[i]), 0.55))
 
 
 func say(speaker: String, lines: Array) -> void:
@@ -212,17 +272,56 @@ func _run_captions(delta: float) -> void:
 	_caption.modulate.a = minf(clampf(_caption_age / 0.18, 0.0, 1.0), clampf(_caption_time / 0.3, 0.0, 1.0))
 
 
+func _draw_quest_mark() -> void:
+	# The Crest for the story; an errand has its map mark.
+	if _map_hue == QuestMap.MAIN_MARK:
+		UiStyle.draw_crest(_quest_mark, Vector2.ZERO, 5.0, UiStyle.accent_color(UiStyle.NEUTRAL))
+	else:
+		QuestMap.draw_diamond(_quest_mark, Vector2.ZERO, 3.0, _map_hue)
+
+
+func _name_quest(quest: Dictionary) -> void:
+	## Opens the objective's plate by a line, for which quest this is.
+	if _name_tween:
+		_name_tween.kill()
+	_quest_name.text = QuestMap.title(quest)
+	_quest_name.add_theme_color_override("font_color", QuestMap.hue(quest).lightened(0.15))
+	_set_named(1.0)
+	_name_tween = create_tween()
+	_name_tween.tween_interval(NAME_SECONDS)
+	_name_tween.tween_method(_set_named, 1.0, 0.0, 0.25)
+
+
+func _set_named(amount: float) -> void:
+	_quest_name.visible = amount > 0.0
+	_quest_name.modulate.a = amount
+	_objective.position.y = 1.0 + 7.0 * amount
+	_objective_plate.custom_minimum_size.y = 14.0 + 7.0 * amount
+	_objective_plate.size.y = _objective_plate.custom_minimum_size.y
+	_quest_mark.position.y = _objective_plate.size.y / 2.0
+	_objective_plate.queue_redraw()
+	_notice.position.y = HUD_HEIGHT + (_objective_plate.size.y + 5.0 if _objective_plate.visible else 3.0)
+
+
 func refresh_objective() -> void:
+	_choices = QuestMap.followable()
 	_aim_minimap()
-	var objective := QuestMap.objective(QuestMap.followed_quest())
+	_quest_mark.queue_redraw()
+	var quest := QuestMap.followed_quest()
+	var objective := QuestMap.objective(quest)
 	_objective_plate.visible = not objective.is_empty()
 	_objective.text = str(objective.get("text", ""))
 	# The plate is only as long as its sentence, so it hides less of the town.
-	_objective.size.x = minf(OBJECTIVE_WIDTH, UiStyle.text_width(_objective.text, 7, UiStyle.INTERFACE) + 2.0)
-	_objective_plate.custom_minimum_size = Vector2(_objective.size.x + 21.0, 14)
+	_objective.size.x = minf(OBJECTIVE_WIDTH, maxf(UiStyle.text_width(_objective.text, 7, UiStyle.INTERFACE), UiStyle.text_width(QuestMap.title(quest), 6, UiStyle.INTERFACE) + 2.0 if _choices.size() > 1 else 0.0) + 2.0)
+	_objective_plate.custom_minimum_size = Vector2(_objective.size.x + 21.0, _objective_plate.custom_minimum_size.y)
 	_objective_plate.size = _objective_plate.custom_minimum_size
 	_objective_plate.queue_redraw()
-	_notice.position.y = HUD_HEIGHT + (19 if _objective_plate.visible else 3)
+	_notice.position.y = HUD_HEIGHT + (_objective_plate.size.y + 5.0 if _objective_plate.visible else 3.0)
+	# Turned to another quest, by the player or by the story: say which.
+	var id := str(quest.get("id", ""))
+	if id != _followed_id and _followed_id != "?":
+		_name_quest(quest)
+	_followed_id = id
 
 
 func _process(delta: float) -> void:

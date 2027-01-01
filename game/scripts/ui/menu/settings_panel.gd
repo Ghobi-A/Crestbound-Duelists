@@ -4,9 +4,9 @@ class_name SettingsPanel
 ## the field menu. Up/Down picks a row, Left/Right (or Confirm) changes it;
 ## every change persists at once (AudioSettings, GraphicsSettings, ComfortSettings).
 
-const ROWS := [["Master", "Master volume"], ["Music", "Music"], ["Ambience", "Ambience"], ["SFX", "Effects"], ["Voice", "Voices"], ["text_speed", "Text speed"], ["battle_speed", "Battle speed"], ["run", "Run"], ["impact", "Screen shake and flashes"],
+const ROWS := [["Master", "Master volume"], ["Music", "Music"], ["Ambience", "Ambience"], ["SFX", "Effects"], ["Voice", "Voices"], ["text_speed", "Text speed"], ["battle_speed", "Battle speed"], ["timing", "Timed blows"], ["run", "Run"], ["impact", "Screen shake and flashes"],
 	["minimap", "Minimap"], ["view", "World view"], ["graphics", "Graphics"], ["fullscreen", "Fullscreen"]]
-const CHOICES := ["text_speed", "battle_speed", "run", "impact", "minimap", "view", "graphics", "fullscreen"]   # rows with a word, not a level
+const CHOICES := ["text_speed", "battle_speed", "timing", "run", "impact", "minimap", "view", "graphics", "fullscreen"]   # rows with a word, not a level
 const NOTE_HEIGHT := 9.0
 
 var row := 0
@@ -51,7 +51,7 @@ func change(key: String, direction: int) -> void:
 		note = "The same world, painted flat or standing in 3D."
 	elif CHOICES.has(key):
 		ComfortSettings.step(key, direction)
-		note = ""
+		note = "" if key != "timing" else ("Press Confirm as the ring closes on a blow." if ComfortSettings.value(key) else "No rings. Every blow counts as well timed.")
 	else:
 		AudioSettings.step(key, direction)
 		note = ""

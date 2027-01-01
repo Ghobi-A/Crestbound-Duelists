@@ -47,6 +47,15 @@ owner's mockup of 2026-12-22, used as a reference.)
 - **Field menu.** `PauseLanding` opens over the live world: icon menu left,
   followed quest above it, map and party health right, purse and Crest along
   the foot. Confirm opens a page; Back always returns to the landing.
+- **Abilities and Equip** (`LoadoutPage`): the Duelist stands left, their
+  slots in the middle; choosing one unrolls a list of everything that fits,
+  with the slot it is in now, and weighs it at the right against what the
+  slot holds. Each kind of move has one colour here and in the battle list
+  (`ActionMenu.KINDS`).
+- **Following a quest.** Gold marks the story and violet an errand, on the
+  HUD, the minimap, the menu and the map (`QuestMap.hue`). The shoulder keys,
+  or a tap on the minimap, turn the HUD to the next quest under way, and the
+  Map page lists them all. Getting on with the story always takes the HUD back.
 - **Characters.** Conversations and the Party page use the detailed
   paintings in `assets/ui/art/characters/` (weapons away); battles and the
   other menu pages use the battle figures.

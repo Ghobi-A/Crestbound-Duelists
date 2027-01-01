@@ -67,7 +67,6 @@ const CONTENT := Rect2(86, 20, 226, 136)
 const ART := Rect2(120, 12, 118, 128)      # inside CONTENT; bleeds off the right edge
 const TEXT_COLUMN := 146.0                 # what a page may use beside the illustration
 const MEMBER_TABS := ["Party", "Status", "Abilities", "Equip", "Class", "Entities"]   # pages about one Duelist
-const ART_TABS := ["Status", "Abilities", "Equip"]
 const PARTY_CARDS := 4
 ## The Party page is one full-width spread: who, their painting, their numbers,
 ## and their Crest and loadout along the foot.
@@ -89,7 +88,6 @@ var row := 0
 var member_index := 0
 var status_text := ""
 var journal_filter := 0
-var show_destination := false
 var _landing: PauseLanding
 var _backdrop: UiBackdrop
 var _page: Control
@@ -99,6 +97,8 @@ var _painting: TextureRect      # the Party page's Duelist
 var _portraits: Array[TextureRect] = []
 var _hints: HintBar
 var _settings: SettingsPanel
+var _loadout: LoadoutPage        # Abilities and Equip
+var _map := MapPage.new()
 
 
 func _ready() -> void:
@@ -142,6 +142,11 @@ func _ready() -> void:
 		add_child(portrait)
 		_portraits.append(portrait)
 	_hints = HintBar.create(self, Rect2(0, 166, 320, 12), [])
+	_loadout = LoadoutPage.new()
+	_loadout.visible = false
+	add_child(_loadout)
+	_map.visible = false
+	add_child(_map)
 	_settings = SettingsPanel.new()
 	_settings.position = CONTENT.position + Vector2(5, 19)
 	_settings.size = Vector2(CONTENT.size.x - 10, 110)
@@ -152,7 +157,6 @@ func _ready() -> void:
 
 func open() -> void:
 	visible = true
-	show_destination = false
 	paged = false
 	in_content = false
 	row = 0
@@ -195,10 +199,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Change Duelist without leaving the row: compare gear or moves across the party.
 		if current_tab() in MEMBER_TABS and GameState.party.size() > 1:
 			member_index = wrapi(member_index + shoulder, 0, GameState.party.size())
-			if current_tab() == "Abilities":
-				row = clampi(row, 0, maxi(0, _loadout().size() - 1))
 			status_text = ""
 			AudioRouter.play_sfx("ui", "move", -6.0)
+	elif in_content and current_tab() in LOADOUT_TABS and _loadout.handle(vertical, horizontal, event.is_action_pressed("interact"), event.is_action_pressed("cancel")):
+		pass
 	elif event.is_action_pressed("cancel"):
 		if paged:
 			paged = false
@@ -238,19 +242,6 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 			if vertical + horizontal != 0:
 				member_index = wrapi(member_index + signi(vertical + horizontal), 0, maxi(1, GameState.party.size()))
 				AudioRouter.play_sfx("ui", "move", -6.0)
-		"Abilities":
-			var slots := _loadout().size()
-			if vertical != 0:
-				row = wrapi(row + vertical, 0, maxi(1, slots))
-				AudioRouter.play_sfx("ui", "move", -6.0)
-			elif horizontal != 0 or confirm:
-				_cycle_move(1 if horizontal >= 0 else -1)
-		"Equip":
-			if vertical != 0:
-				row = wrapi(row + vertical, 0, EQUIP_SLOTS.size())
-				AudioRouter.play_sfx("ui", "move", -6.0)
-			elif horizontal != 0 or confirm:
-				_cycle_gear(1 if horizontal >= 0 else -1)
 		"Inventory":
 			var items := _items()
 			if vertical != 0:
@@ -264,8 +255,7 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 				status_text = GameState.use_item(str(items[clampi(row, 0, items.size() - 1)].id), clampi(member_index, 0, GameState.party.size() - 1))
 				AudioRouter.play_sfx("battle", "item", -6.0)
 		"Map":
-			if horizontal != 0 or confirm:
-				show_destination = not show_destination
+			_map.handle(vertical, horizontal, confirm)
 		"Journal":
 			if horizontal != 0:
 				journal_filter = wrapi(journal_filter + horizontal, 0, FILTERS.size())
@@ -275,6 +265,8 @@ func _content_input(vertical: int, horizontal: int, confirm: bool) -> void:
 				if not quests.is_empty() and journal_filter < 2:
 					var id := str(quests[clampi(row, 0, quests.size() - 1)].id)
 					GameState.tracked_quest_id = "" if GameState.tracked_quest_id == id else id
+					status_text = "Following: %s" % QuestMap.title(QuestMap.followed_quest())
+					AudioRouter.play_sfx("ui", "confirm", -6.0)
 			elif vertical != 0:
 				row = clampi(row + vertical, 0, maxi(0, _journal_entries().size() - 1))
 				AudioRouter.play_sfx("ui", "move", -6.0)
@@ -442,11 +434,6 @@ func _member() -> Dictionary:
 	return GameState.party[clampi(member_index, 0, GameState.party.size() - 1)]
 
 
-func _loadout() -> Array:
-	var entry := _member()
-	return [] if entry.is_empty() else GameState.equipped_moves(entry)
-
-
 ## What fills the gauge, in the player's words (crests.yaml resonance_gain keys).
 const RESONANCE_EVENTS := {
 	"damage_taken": "Taking damage", "braced": "Bracing", "gambit_used": "Using a Gambit",
@@ -459,52 +446,8 @@ const CREST_HUES := {
 	"crimson": Color("c8394a"), "azure": Color("3f82d8"), "verdant": Color("3f9e63"), "ember": Color("e0762f"),
 	"glass": Color("9fd6e6"), "eclipse": Color("7a55c4"), "unsettled": Color("a99cc9"),
 }
-const EQUIP_SLOTS := [["main_hand", "Main hand"], ["off_hand", "Off hand"], ["armour", "Armour"], ["accessory", "Charm"]]
-
-
-func _gear_options(slot: String) -> Array:
-	## Nothing, then every owned piece for the slot the member can wear.
-	var entry := _member()
-	var options: Array = [""]
-	for piece_id in GameState.equipment_owned:
-		var piece := GameData.get_equipment(str(piece_id))
-		if str(piece.get("slot", "accessory")) == slot and GameState.can_wear(entry, str(piece_id)):
-			options.append(str(piece_id))
-	return options
-
-
-func _cycle_gear(direction: int) -> void:
-	var entry := _member()
-	if entry.is_empty():
-		return
-	var slot := str(EQUIP_SLOTS[row][0])
-	var options := _gear_options(slot)
-	if options.size() <= 1:
-		status_text = "Nothing owned for this slot that %s can use." % str(GameState.member_build(entry).get("name", ""))
-		AudioRouter.play_sfx("ui", "denied", -6.0)
-		return
-	var at := options.find(GameState.worn_in(entry, slot))
-	var choice := str(options[wrapi(at + direction, 0, options.size())])
-	if GameState.equip(str(entry.id), choice, slot):
-		status_text = "%s equipped." % str(GameData.get_equipment(choice).get("name", choice)) if choice != "" else "Slot cleared."
-		AudioRouter.play_sfx("ui", "unlock", -10.0)
-
-
-func _cycle_move(direction: int) -> void:
-	## Swap the selected slot for the next unlocked move not already equipped.
-	var entry := _member()
-	var loadout := _loadout().duplicate()
-	if entry.is_empty() or loadout.is_empty():
-		return
-	var pool: Array = entry.get("unlocked_moves", []).filter(func(m): return not loadout.has(m) or m == loadout[row])
-	if pool.size() <= 1:
-		status_text = "No other move for this slot yet."
-		return
-	var at := pool.find(loadout[row])
-	loadout[row] = pool[wrapi(at + direction, 0, pool.size())]
-	if GameState.set_loadout(str(entry.id), loadout):
-		status_text = "%s equipped." % str(GameData.get_move(str(loadout[row])).get("name", loadout[row]))
-		AudioRouter.play_sfx("ui", "unlock", -10.0)
+const LOADOUT_TABS := {"Abilities": LoadoutPage.MOVES, "Equip": LoadoutPage.GEAR}
+const OWN_PAGES := ["Abilities", "Equip", "Map"]      # full-screen pages that draw themselves
 
 
 func _items() -> Array:
@@ -538,24 +481,28 @@ func _refresh() -> void:
 		_landing.refresh(tabs, tab)
 		_settings.visible = false
 		_settings.active = false
+		_loadout.visible = false
+		_map.visible = false
 		for portrait in _portraits:
 			portrait.visible = false
 		return
 	var hints: Array = [["move_v", "Tab"], ["cancel", "Back"]]
 	if in_content and current_tab() == "Journal":
-		hints = [["move_h", "Filter"], ["move_v", "Quest"], ["interact", "Track"], ["cancel", "Back"]]
+		hints = [["move_h", "Filter"], ["move_v", "Quest"], ["interact", "Follow"], ["cancel", "Back"]]
 		if journal_filter == LORE_FILTER:
 			hints = [["move_h", "Filter"], ["move_v", "Entry"], ["cancel", "Back"]]
 		elif journal_filter == 2:
 			hints.remove_at(2)
 	elif in_content and current_tab() == "Map":
-		hints = [["move_h", "Area / Objective"], ["cancel", "Back"]]
+		hints = _map.hints()
 	elif in_content and current_tab() == "Inventory":
 		hints = [["move_v", "Item"], ["interact", "Use"], ["cancel", "Back"]]
 		if GameState.party.size() > 1:
 			hints.insert(1, ["move_h", "On whom"])
 	elif in_content and current_tab() == "Party":
 		hints = [["move_v", "Duelist"], ["cancel", "Back"]]
+	elif in_content and current_tab() in LOADOUT_TABS:
+		hints = _loadout.hints()
 	elif in_content:
 		hints = [["move_v", "Choose"], ["move_h", "Change"], ["interact", "Confirm"], ["cancel", "Back"]]
 	elif current_tab() in ENTERABLE:
@@ -565,6 +512,13 @@ func _refresh() -> void:
 	if current_tab() in MEMBER_TABS and GameState.party.size() > 1 and not (in_content and current_tab() == "Party"):
 		hints.insert(hints.size() - 1, ["member", "Duelist"])
 	_hints.set_items(hints)
+	_loadout.visible = current_tab() in LOADOUT_TABS
+	if _loadout.visible:
+		_loadout.show_for(_member(), LOADOUT_TABS[current_tab()])
+	if current_tab() == "Map" and not _map.visible:
+		_map.open()
+	_map.visible = current_tab() == "Map"
+	_map.queue_redraw()
 	_settings.visible = current_tab() == "Settings"
 	_settings.active = in_content and current_tab() == "Settings"
 	_settings.queue_redraw()
@@ -578,8 +532,8 @@ func _refresh_art() -> void:
 	_art.visible = false
 	_painting.visible = false
 	if current_tab() == "Party" and not _member().is_empty():
-		_show_painting(str(GameState.member_build(_member()).get("sprite_key", "")))
-	if current_tab() in ART_TABS and not _member().is_empty():
+		UiArt.apply_painting(_painting, PAINTING.size, str(GameState.member_build(_member()).get("sprite_key", "")), -14.0)
+	if current_tab() == "Status" and not _member().is_empty():
 		UiArt.apply_figure(_art, str(GameState.member_build(_member()).get("sprite_key", "")))
 		_art.modulate = Color(0.72, 0.76, 0.88, 0.85)
 	for i in _portraits.size():
@@ -590,22 +544,6 @@ func _refresh_art() -> void:
 
 func _text(at: Vector2, text: String, size := 7, colour := UiStyle.TEXT, width := -1.0, weight := UiStyle.REGULAR) -> void:
 	UiStyle.draw_text(_page, at, text, size, colour, width, HORIZONTAL_ALIGNMENT_LEFT, weight)
-
-
-func _show_painting(sprite_key: String) -> void:
-	## Head in the middle of the stand, whatever the figure holds out to the
-	## side; a Duelist without a painting stands there as in battle.
-	var picture := UiArt.picture("characters", str(CharacterPresentation.record_for(sprite_key).get("canonical_id", "")))
-	if picture == null:
-		PresentationLayout.texture_box(_painting, Rect2(Vector2(8, 2), PAINTING.size - Vector2(16, 4)))
-		UiArt.apply_figure(_painting, sprite_key)
-		return
-	_painting.texture = picture
-	_painting.material = null
-	_painting.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	var width := picture.get_width() * PAINTING.size.y / picture.get_height()
-	PresentationLayout.texture_box(_painting, Rect2((PAINTING.size.x - width) / 2.0 - 14.0, 1, width, PAINTING.size.y))
-	_painting.visible = true
 
 
 func _who_card(index: int) -> Rect2:
@@ -619,17 +557,21 @@ func _draw_frame() -> void:
 		# The great Crest behind the Duelist.
 		UiStyle.draw_crest(_frame, Vector2(104, 58), 30.0, Color(UiStyle.GOLD, 0.13))
 		return
+	if current_tab() in OWN_PAGES:
+		return
 	UiStyle.draw_panel(_frame, Rect2(6, 20, 76, 138), UiStyle.NEUTRAL, false)
 	UiStyle.draw_panel(_frame, CONTENT, UiStyle.COMMAND)
 
 
 func _draw_page() -> void:
-	UiStyle.draw_heading(_page, Vector2(9, 13), "Party" if current_tab() == "Party" else "Field Menu", 100, 8)
+	UiStyle.draw_heading(_page, Vector2(9, 13), current_tab() if current_tab() == "Party" or current_tab() in OWN_PAGES else "Field Menu", 100, 8)
 	var purse := "%d Crowns" % GameState.crowns
 	UiStyle.draw_text(_page, Vector2(0, 13), purse, 6, UiStyle.TEXT, 310, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 	UiStyle.draw_glyph(_page, "coin", Vector2(310 - UiStyle.text_width(purse, 6, UiStyle.INTERFACE) - 6, 11), 3.0, UiStyle.GOLD)
 	if current_tab() == "Party":
 		_draw_party()
+		return
+	if current_tab() in OWN_PAGES:
 		return
 	var pitch := minf(TAB_PITCH, 132.0 / tabs.size())
 	for i in tabs.size():
@@ -720,7 +662,7 @@ func _draw_numbers(entry: Dictionary, build: Dictionary) -> void:
 	UiStyle.draw_fade(_page, Vector2(x, y - 5), width, Color(UiStyle.GOLD, 0.4))
 	var affinity := _affinity(build)
 	var worn: Array = []
-	for slot in EQUIP_SLOTS:
+	for slot in LoadoutPage.GEAR_SLOTS:
 		var piece := GameState.worn_in(entry, slot[0])
 		if piece != "":
 			worn.append(str(GameData.get_equipment(piece).get("name", piece)))
@@ -741,12 +683,12 @@ func _draw_foot(build: Dictionary) -> void:
 	for i in mini(2, about.size()):
 		_text(Vector2(34, y + 18 + i * 7), about[i], 5, UiStyle.TEXT_DIM)
 	UiStyle.draw_shade(_page, Rect2(119, y + 5, 0.5, FOOT.size.y - 10), Color(UiStyle.GOLD, 0.5), Color(UiStyle.GOLD, 0.15))
-	var moves := _loadout()
+	var moves := GameState.equipped_moves(_member())
 	for i in moves.size():
 		var move := GameData.get_move(str(moves[i]))
 		var cell := Rect2(Vector2(124 + (i % 2) * 94, y + 3.5 + floorf(i / 2.0) * 13), Vector2(91, 12))
 		UiStyle.draw_button(_page, cell, false)
-		UiStyle.draw_glyph(_page, ActionMenu.glyph_for({"kind": "move", "move": move}), cell.position + Vector2(8, 6), 3.2, UiStyle.GOLD)
+		UiStyle.draw_glyph(_page, ActionMenu.glyph_for({"kind": "move", "move": move}), cell.position + Vector2(8, 6), 3.2, ActionMenu.KINDS.get(str(move.get("slot", "")), UiStyle.GOLD))
 		_text(cell.position + Vector2(16, 8.4), str(move.get("name", moves[i])), 6, UiStyle.TEXT, 58, UiStyle.INTERFACE)
 		if int(move.get("power", 0)) > 0:
 			UiStyle.draw_text(_page, cell.position + Vector2(0, 8.4), str(int(move.power)), 6, UiStyle.TEXT_DIM, cell.size.x - 5, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
@@ -785,34 +727,6 @@ func _draw_status() -> void:
 		UiStyle.draw_text(_page, at + Vector2(48, 0), str(lines[i][1]), 6, UiStyle.TEXT, width - 48, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.REGULAR)
 
 
-func _draw_abilities() -> void:
-	_member_heading("Abilities")
-	var loadout := _loadout()
-	var x := CONTENT.position.x + 8
-	for i in loadout.size():
-		var move := GameData.get_move(str(loadout[i]))
-		var focused_row := in_content and i == row
-		var band := Rect2(x - 1, CONTENT.position.y + 19 + i * 20, TEXT_COLUMN + 4, 18.5)
-		if focused_row:
-			UiStyle.draw_selection_band(_page, band)
-		var tile := Rect2(band.position + Vector2(3.5, 2.25), Vector2(14, 14))
-		UiStyle.draw_button(_page, tile, false)
-		UiStyle.draw_glyph(_page, ActionMenu.glyph_for({"kind": "move", "move": move}), tile.get_center(), 4.0, UiStyle.GOLD_BRIGHT if focused_row else UiStyle.GOLD)
-		_text(band.position + Vector2(22, 8.6), str(move.get("name", loadout[i])), 7, UiStyle.GOLD_BRIGHT if focused_row else UiStyle.TEXT, 86, UiStyle.INTERFACE)
-		_text(band.position + Vector2(22, 15.8), "%s  ·  %s" % [str(move.get("slot", "")).capitalize(), str(move.get("property", "")).capitalize()], 5, UiStyle.TEXT_DIM)
-		UiStyle.draw_text(_page, band.position + Vector2(0, 8.6), "Power %d" % int(move.get("power", 0)), 6, UiStyle.TEXT, band.size.x - 5, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
-	if in_content and not loadout.is_empty():
-		# What the focused move does, in the same words the battle menu uses.
-		var focused := GameData.get_move(str(loadout[clampi(row, 0, loadout.size() - 1)]))
-		var lines := UiStyle.wrap(str(ActionMenu._move_meta(focused).effects), TEXT_COLUMN + 14, 6)
-		var top := CONTENT.position.y + 26 + loadout.size() * 20
-		for i in mini(maxi(0, floori((CONTENT.end.y - 28 - top) / 8.0)), lines.size()):
-			_text(Vector2(x, top + 8 * i), lines[i], 6, UiStyle.TEXT)
-	var unlocked: Array = _member().get("unlocked_moves", [])
-	_text(Vector2(x, CONTENT.end.y - 22), "Brace is always ready.  %d moves learned." % unlocked.size(), 6, UiStyle.TEXT_DIM)
-	_text(Vector2(x, CONTENT.end.y - 13), _mastery_line(), 6, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
-
-
 func _mastery_line() -> String:
 	## Kai's class mastery: rank, and the next move it teaches.
 	var class_id := GameState.player_class_id
@@ -825,44 +739,6 @@ func _mastery_line() -> String:
 	if rank < moves.size() and rank < ranks.size():
 		line += "  ·  %s at %d class XP (%d)" % [str(GameData.get_move(str(moves[rank])).get("name", moves[rank])), int(ranks[rank]), int(GameState.class_xp.get(class_id, 0))]
 	return line
-
-
-func _draw_equip() -> void:
-	var build := _member_heading("Equip")
-	if build.is_empty():
-		return
-	var entry := _member()
-	var x := CONTENT.position.x + 8
-	for i in EQUIP_SLOTS.size():
-		var slot := str(EQUIP_SLOTS[i][0])
-		var piece_id := GameState.worn_in(entry, slot)
-		var piece := GameData.get_equipment(piece_id) if piece_id != "" else {}
-		var band := Rect2(x - 3, CONTENT.position.y + 19 + i * 17, TEXT_COLUMN + 8, 15.5)
-		var selected := in_content and i == row
-		if selected:
-			UiStyle.draw_selection_band(_page, band)
-		UiIcons.draw_item(_page, piece_id, Rect2(band.position + Vector2(2, 1), Vector2(13, 13)))
-		_text(band.position + Vector2(18, 7), str(EQUIP_SLOTS[i][1]).to_upper(), 5, UiStyle.GOLD, -1, UiStyle.MEDIUM)
-		_text(band.position + Vector2(18, 13.5), str(piece.get("name", "—")), 7, UiStyle.GOLD_BRIGHT if selected else UiStyle.TEXT, 100, UiStyle.INTERFACE)
-		var kind := str(piece.get("kind", ""))
-		if kind != "":
-			_text(band.position + Vector2(123, 13.5), kind.capitalize(), 6, UiStyle.TEXT_DIM, -1, UiStyle.MEDIUM)
-	var focus_id := GameState.worn_in(entry, str(EQUIP_SLOTS[clampi(row, 0, EQUIP_SLOTS.size() - 1)][0])) if in_content else ""
-	var note := str(GameData.get_equipment(focus_id).get("description", "")) if focus_id != "" else "Gear is bought from traders; each piece suits certain classes."
-	var lines := UiStyle.wrap(note, TEXT_COLUMN, 6)
-	for i in mini(2, lines.size()):
-		_text(Vector2(x, CONTENT.position.y + 99 + 8 * i), lines[i], 6, UiStyle.TEXT_DIM)
-	var stats := GameState.member_stats(entry)
-	var bonus := {}
-	for piece_id in GameState.worn_pieces(entry):
-		for effect in GameData.get_equipment(str(piece_id)).get("effects", []):
-			if str(effect.get("type", "")) == "stat_bonus":
-				bonus[str(effect.stat)] = int(bonus.get(str(effect.stat), 0)) + int(effect.amount)
-	var parts: Array = []
-	for stat in ["atk", "mag", "def", "res", "spd"]:
-		var total := int(stats.get(stat, 0)) + int(bonus.get(stat, 0))
-		parts.append("%s %d%s" % [stat.to_upper(), total, "" if int(bonus.get(stat, 0)) == 0 else " (%+d)" % int(bonus[stat])])
-	_text(Vector2(x, CONTENT.end.y - 13), "  ".join(parts), 6, UiStyle.GOLD, CONTENT.size.x - 16, UiStyle.MEDIUM)
 
 
 func _draw_class() -> void:
@@ -1059,7 +935,7 @@ func _draw_journal() -> void:
 		if i == selected:
 			UiStyle.draw_selection_band(_page, Rect2(x, y, 92, 13))
 		var title := str(quest.name)
-		if quest.id == GameState.tracked_quest_id:
+		if quest.id == QuestMap.followed_quest().get("id", ""):
 			UiIcons.draw_icon(_page, "objective", Vector2(x + 4, y + 2.5), UiStyle.GOLD_BRIGHT)
 			title = "     " + title
 		_text(Vector2(x + 5, y + 9), title, 7, UiStyle.GOLD_BRIGHT if i == selected else UiStyle.TEXT, 88, UiStyle.MEDIUM)
@@ -1079,26 +955,6 @@ func _draw_journal() -> void:
 	if not goal.is_empty():
 		_text(Vector2(detail_x, y + 3), str(WorldCatalog.location(goal[0]).get("name", "")),
 			6, UiStyle.GOLD, 109, UiStyle.MEDIUM)
-
-
-func _draw_map() -> void:
-	var quest := _map_quest()
-	var goal := QuestMap.destination(quest)
-	var id := GameState.location_id
-	if show_destination and not goal.is_empty():
-		id = str(goal[0])
-	var location := WorldCatalog.location(id)
-	_heading("Map  ·  %s" % str(location.get("name", id)))
-	var local := id == GameState.location_id
-	var target := QuestMap.local_waypoint(goal) if local else Vector2i(goal[1], goal[2])
-	var chart := Rect2(CONTENT.position + Vector2(6, 18), Vector2(CONTENT.size.x - 12, 89))
-	QuestMap.draw_map(_page, chart, location, GameState.player_tile if local else Vector2i(-1, -1), target, true)
-	var caption := "Blue arrow: you  ·  Pale marks: ways out" if local else "Objective area"
-	if target.x >= 0:
-		caption += "  ·  Gold marker: %s" % ("Next exit" if local and goal[0] != id else "Objective")
-	_text(CONTENT.position + Vector2(7, 118), caption, 6, UiStyle.TEXT_DIM)
-	var detail := str(QuestMap.objective(quest).get("text", "No active objective"))
-	_text(CONTENT.position + Vector2(7, 129), detail, 7, UiStyle.TEXT, CONTENT.size.x - 14, UiStyle.MEDIUM)
 
 
 func _draw_settings() -> void:

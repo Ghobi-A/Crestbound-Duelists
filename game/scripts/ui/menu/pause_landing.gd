@@ -108,9 +108,11 @@ func _draw_map() -> void:
 	if place.get("rows", []).is_empty():
 		return
 	UiStyle.draw_panel(self, MAP, UiStyle.COMMAND)
-	var goal := QuestMap.destination(QuestMap.followed_quest())
+	var quest := QuestMap.followed_quest()
+	var goal := QuestMap.destination(quest)
 	var at := Vector2(GameState.player_tile) + Vector2(0.5, 0.5)
-	QuestMap.draw_view(self, MAP.grow(-3.5), place, at, 2.6, at, GameState.player_facing, QuestMap.local_waypoint(goal) if not goal.is_empty() else Vector2i(-1, -1))
+	QuestMap.draw_view(self, MAP.grow(-3.5), place, at, 2.6, at, GameState.player_facing, QuestMap.local_waypoint(goal) if not goal.is_empty() else Vector2i(-1, -1),
+		0.0, false, QuestMap.hue(quest), QuestMap.other_marks(quest, GameState.location_id))
 
 
 func _draw_member(index: int) -> void:

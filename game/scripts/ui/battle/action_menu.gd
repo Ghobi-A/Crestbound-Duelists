@@ -15,13 +15,15 @@ const TOUCH_WIDTH := 100.0
 const TOUCH_ROW_PITCH := 11.0
 const DETAIL_TOP := 6.0      # divider to the selected command's title
 const STAT_ROW := 8.0
+# A colour for each kind of move, here and in the field menu (LoadoutPage).
+const KINDS := {"basic": Color("b9c3d4"), "signature": Color("82a9d7"), "gambit": Color("e07a62"), "art": Color("a78bf0")}
+const STATS := {"hp": "HP", "atk": "Attack", "mag": "Magic", "def": "Defense", "res": "Resistance", "spd": "Speed"}
 
 var awaken_armed := false   # Awaken rides on this unit's chosen action
 var entries: Array = []   # {label, kind, move, enabled, note, description}
 var cursor := 0
 var _heading := ""
 var _width := WIDTH
-var _tag_lines := PackedStringArray()
 var _pitch := ROW_PITCH
 var _body_size := 6
 var _details := PackedStringArray()
@@ -42,7 +44,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 			"move_id": unit.move_id_of(move),
 			"enabled": true,
 			"note": "",
-			"description": _describe_move(unit, move),
+			"description": _describe_move(_move_meta(move)),
 			"meta": _move_meta(move),
 		}
 		var cooldown := unit.cooldown_of(move)
@@ -130,36 +132,10 @@ func build_items(_unit: BattleUnit, inventory: Dictionary) -> void:
 	_refresh_layout()
 
 
-func _describe_move(unit: BattleUnit, move: Dictionary) -> String:
-	## First line is the move's slot and type (drawn gold); the rest wraps
-	## into the description panel, which shows at most four lines.
-	var parts: Array[String] = []
-	var heading := [str(move.get("slot", "")).capitalize(), str(move.get("move_type", "")).capitalize()]
-	if str(move.get("property", "")) != "":
-		heading.append(str(move.get("property", "")).capitalize())
-	parts.append("  ·  ".join(heading))
-	var stat_line := "Power %d  ·  Accuracy %d%%" % [
-		int(move.get("power", 0)), roundi(float(move.get("accuracy", 1.0)) * 100)
-	]
-	if int(move.get("speed", 0)) != 0:
-		stat_line += "  ·  Speed %+d" % int(move.get("speed", 0))
-	var effects: Array[String] = []
-	if move.has("description"):
-		effects.append(str(move.description))
-	for mod in move.get("target_stat_mods", []):
-		effects.append("Target %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
-	for mod in move.get("self_stat_mods", []):
-		effects.append("Self %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
-	for effect in move.get("status_effects", []):
-		effects.append(str(effect.get("status", "")).capitalize())
-	if bool(move.get("telegraph", false)):
-		effects.append("Winds up for a round")
-	if str(move.get("target_rule", "enemy")) == "all_enemies":
-		effects.append("Hits every enemy")
-	parts.append(stat_line)
-	if not effects.is_empty():
-		parts.append("  ·  ".join(effects))
-	return "\n".join(parts)
+static func _describe_move(meta: Dictionary) -> String:
+	## A move that can't be used right now, in words: its numbers, then what it does.
+	var numbers := "  ·  ".join(meta.stats.map(func(stat): return str(stat[1])))
+	return numbers + ("\n" + str(meta.effects) if str(meta.effects) != "" else "")
 
 
 static func glyph_for(entry: Dictionary) -> String:
@@ -179,19 +155,9 @@ static func glyph_for(entry: Dictionary) -> String:
 
 
 static func _move_meta(move: Dictionary) -> Dictionary:
-	## The details block: slot, type and property on one line; power and
-	## accuracy as an icon row (speed when the move changes it); then effects.
-	var subtitle := [str(move.get("slot", "")).capitalize(), str(move.get("move_type", "")).capitalize()]
-	if str(move.get("property", "")) != "":
-		subtitle.append(str(move.get("property", "")).capitalize())
-	if str(move.get("element", "")) != "":
-		subtitle.append(str(move.get("element", "")).capitalize())
-	# Reach (combat audit: rows and ranged stance) and the move's own tags.
-	var melee_range := int(GameData.config_value("melee_range"))
-	subtitle.append("Melee" if int(move.get("range", 1)) <= melee_range else "Ranged")
-	for tag in move.get("tags", []):
-		if not ["awakened", "ranged", "buff", "debuff", "heal"].has(str(tag)):
-			subtitle.append(str(tag).replace("_", " ").capitalize())
+	## The details block: three tags (what kind of move, what it strikes with,
+	## its reach); power and accuracy as an icon row (speed when the move
+	## changes it); then what it does, in words.
 	var stats := [["slot_signature", "Power %d" % int(move.get("power", 0))],
 		["accuracy", "%d%%" % roundi(float(move.get("accuracy", 1.0)) * 100)]]
 	if int(move.get("speed", 0)) != 0:
@@ -201,10 +167,9 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 	var effects: Array[String] = []
 	if move.has("description"):
 		effects.append(str(move.description))
-	for mod in move.get("target_stat_mods", []):
-		effects.append("Target %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
-	for mod in move.get("self_stat_mods", []):
-		effects.append("Self %s %+d" % [str(mod.stat).to_upper(), int(mod.amount)])
+	for mods in [["Target's", move.get("target_stat_mods", [])], ["Your", move.get("self_stat_mods", [])]]:
+		if not mods[1].is_empty():
+			effects.append("%s %s" % [mods[0], ", ".join(mods[1].map(func(mod): return "%s %+d" % [STATS.get(str(mod.stat), str(mod.stat)), int(mod.amount)]))])
 	for effect in move.get("status_effects", []):
 		effects.append(str(effect.get("status", "")).capitalize())
 	if bool(move.get("telegraph", false)):
@@ -234,19 +199,18 @@ static func _move_meta(move: Dictionary) -> Dictionary:
 		effects.append("Heals the party %d%% max HP" % roundi(float(move.heal_party) * 100))
 	if move.has("awakened"):
 		effects.append("Awaken with it: free and transformed")
-	return {"tags": subtitle, "stats": stats, "effects": "  ·  ".join(effects)}
+	return {"tags": move_tags(move), "stats": stats, "effects": "  ·  ".join(effects)}
 
 
-static func _wrap_tags(tags: Array, width: float) -> PackedStringArray:
-	## Whole tags only: a line breaks between them, never inside a word.
-	var lines := PackedStringArray()
-	for tag in tags:
-		var joined := str(tag) if lines.is_empty() else lines[-1] + "  ·  " + str(tag)
-		if lines.is_empty() or UiStyle.text_width(joined, 5) > width:
-			lines.append(str(tag))
-		else:
-			lines[-1] = joined
-	return lines
+static func move_tags(move: Dictionary) -> Array:
+	## [words, colour] for each tag: kind, element or property, reach.
+	var tags: Array = [[str(move.get("slot", "basic")).capitalize(), KINDS.get(str(move.get("slot", "basic")), UiStyle.TEXT)]]
+	var nature := str(move.get("element", "")) if str(move.get("element", "")) != "" else str(move.get("property", ""))
+	if nature != "":
+		tags.append([nature.capitalize(), UiStyle.GOLD])
+	if ["enemy", "all_enemies"].has(str(move.get("target_rule", "enemy"))):
+		tags.append(["Melee" if int(move.get("range", 1)) <= int(GameData.config_value("melee_range")) else "Ranged", Color("7c879b")])
+	return tags
 
 
 func move_cursor(delta: int) -> void:
@@ -277,8 +241,7 @@ func _refresh_layout() -> void:
 	# used right now) explains itself in words instead.
 	var text := str(_meta.get("effects", "")) if not _meta.is_empty() else str(entry.description)
 	_details = UiStyle.wrap(text, _width - 14.0, 5) if text != "" else PackedStringArray()
-	_tag_lines = _wrap_tags(_meta.get("tags", []), _width - 14.0)
-	var fixed := DETAIL_TOP + 9.0 + (7.0 + 6.0 * (_tag_lines.size() - 1) + STAT_ROW if not _meta.is_empty() else 0.0)
+	var fixed := DETAIL_TOP + 9.0 + (9.0 + STAT_ROW if not _meta.is_empty() else 0.0)
 	var available := 138.0 - position.y
 	if not entries.is_empty():
 		var max_pitch := (available - BANNER_HEIGHT - 7.0 - fixed - detail_pitch) / entries.size()
@@ -339,7 +302,8 @@ func _draw() -> void:
 		var colour := UiStyle.TEXT if entry.enabled else UiStyle.TEXT_FAINT
 		if i == cursor and entry.enabled:
 			colour = UiStyle.GOLD_BRIGHT
-		var icon_colour := (UiStyle.GOLD_BRIGHT if i == cursor else UiStyle.GOLD) if entry.enabled else UiStyle.TEXT_FAINT
+		var hue: Color = KINDS.get(str(entry.get("move", {}).get("slot", "")), UiStyle.GOLD)
+		var icon_colour := (hue.lightened(0.3) if i == cursor else hue) if entry.enabled else UiStyle.TEXT_FAINT
 		if str(entry.get("kind", "")) == "item" and UiIcons.has_item(str(entry.get("item_id", ""))):
 			var side := minf(row.size.y - 1.0, 9.0)
 			UiIcons.draw_item(self, str(entry.item_id), Rect2(row.position.x + 5.5 - side / 2.0, row.position.y + (row.size.y - side) / 2.0, side, side),
@@ -353,6 +317,10 @@ func _draw() -> void:
 			UiStyle.draw_text(self, Vector2(text_x, row.position.y + row.size.y / 2.0 + 1.8), entry.note, 5,
 				UiStyle.GOLD_BRIGHT if entry.note == "READY" else UiStyle.TEXT_DIM,
 				row.end.x - text_x - 2.0, HORIZONTAL_ALIGNMENT_RIGHT)
+		elif int(entry.get("move", {}).get("power", 0)) > 0:
+			note_width = 10.0
+			UiStyle.draw_text(self, Vector2(text_x, row.position.y + row.size.y / 2.0 + 2.2), str(int(entry.move.power)), _body_size,
+				colour if i == cursor else UiStyle.TEXT_DIM, row.end.x - text_x - 3.0, HORIZONTAL_ALIGNMENT_RIGHT, UiStyle.INTERFACE)
 		UiStyle.draw_text(self, Vector2(text_x, row.position.y + row.size.y / 2.0 + 2.2), str(entry.label), _body_size, colour,
 			row.end.x - text_x - 2.0 - note_width, HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	var footer_y := BANNER_HEIGHT + _pitch * entries.size() + 4.0
@@ -361,10 +329,10 @@ func _draw() -> void:
 	UiStyle.draw_text(self, Vector2(7, y), str(current_entry().label), 7, UiStyle.TEXT, _width - 14,
 		HORIZONTAL_ALIGNMENT_LEFT, UiStyle.INTERFACE)
 	if not _meta.is_empty():
-		y += 7.0
-		for i in _tag_lines.size():
-			y += 6.0 if i > 0 else 0.0
-			UiStyle.draw_text(self, Vector2(7, y), _tag_lines[i], 5, UiStyle.TEXT_DIM, _width - 14)
+		y += 9.0
+		var along := 7.0
+		for tag: Array in _meta.tags:
+			along += UiStyle.draw_tag(self, Vector2(along, y), tag[0], tag[1]) + 2.5
 		y += STAT_ROW
 		var x := 7.0
 		for stat in _meta.stats:

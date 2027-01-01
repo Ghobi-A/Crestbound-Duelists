@@ -34,6 +34,7 @@ extends Node
 ## presses on fixed frame counts, then writes <out>/<name>.png at the window
 ## resolution. Exits with code 0 on success.
 
+const ERRANDS := ["lena_herbs_asked", "gell_crates_asked", "crates_picked", "ferris_ledger_asked", "joey_training_asked"]   # side quests under way
 const SCENE_PATHS := {
 	"route_01": "res://scenes/overworld/route_01.tscn",
 	"route_grass": "res://scenes/overworld/route_01.tscn",
@@ -66,6 +67,8 @@ const SCENE_PATHS := {
 	"menu_status": "res://scenes/overworld/greymere.tscn",
 	"menu_abilities": "res://scenes/overworld/greymere.tscn",
 	"menu_equip": "res://scenes/overworld/greymere.tscn",
+	"menu_abilities_list": "res://scenes/overworld/greymere.tscn",
+	"menu_equip_list": "res://scenes/overworld/greymere.tscn",
 	"menu_class": "res://scenes/overworld/greymere.tscn",
 	"menu_entities": "res://scenes/overworld/greymere.tscn",
 	"menu_inventory": "res://scenes/overworld/greymere.tscn",
@@ -116,13 +119,15 @@ const STORY_SHOTS := {
 	"talk_stranger": {"location": "greymere", "tile": [6, 28], "facing": [0, -1], "stage": "village", "dialogue": "stranger_talk"},
 	"talk_assessor": {"location": "civara_hall", "tile": [7, 6], "facing": [-1, 0], "stage": "aftermath", "dialogue": "assessor_hall"},
 	"story_kai_house": {"location": "kai_house", "spawn": "bed"},
+	"quests_followed": {"location": "greymere", "tile": [17, 18], "facing": [0, 1], "stage": "village", "follow": 2,
+		"flags": ERRANDS},
 	"story_spar": {"location": "greymere", "tile": [15, 21], "facing": [0, -1], "dialogue": "joey_talk"},
 	"story_cordon": {"location": "greymere", "tile": [17, 11], "facing": [0, -1], "stage": "cordon", "flags": ["almyra_arrived", "cordon_up", "seen_almyra_arrives"], "dialogue": "danfor_cordon"},
 	"story_greymaw_den": {"location": "route_01", "tile": [6, 28], "stage": "village", "facing": [1, 0]},
 	"story_waystone": {"location": "greymere", "tile": [33, 8], "stage": "village", "facing": [-1, 0]},
 	"story_court_stair": {"location": "court_stair", "spawn": "entrance", "stage": "incident"},
 	"story_court_gallery": {"location": "court_gallery", "spawn": "almyra", "stage": "incident", "flags": ["seen_court_stair_arrive"]},
-	"story_court_water": {"location": "court_gallery", "tile": [16, 11], "facing": [0, -1], "stage": "incident", "flags": ["seen_court_stair_arrive", "seen_court_gallery_arrive", "court_gallery_husk_won", "court_gallery_pair_won"]},
+	"story_court_water": {"location": "court_gallery", "tile": [16, 11], "facing": [0, -1], "stage": "incident", "flags": ["seen_court_stair_arrive", "seen_court_gallery_arrive", "court_gallery_husk_won"]},
 	"story_court_chamber": {"location": "court_chamber", "spawn": "entrance", "stage": "incident"},
 	"story_aftermath": {"location": "greymere", "spawn": "aftermath", "stage": "incident", "flags": ["court_sealed_choir_won", "kai_bonded"], "profile": "kai_unsettled"},
 	"story_civara": {"location": "civara_forecourt", "spawn": "entrance", "stage": "civara"},
@@ -262,27 +267,48 @@ func _ready() -> void:
 				GameState.party = [GameState.party[0]]
 				GameState.add_member("guest", argument.trim_prefix("--member="))
 				scene._pause.member_index = 1
+		if target in ["menu_map", "menu_journal"]:
+			for flag: String in ERRANDS: GameState.set_flag(flag)
+			scene._hud.follow_next(1)
 		if target == "menu_lore":
 			for lore_id in ["shard_waystone", "shard_pond_stone", "shard_rings"]:
 				GameState.read_lore(lore_id)
-		if target == "menu_equip":
+		if target.begins_with("menu_equip"):
 			# A geared Warrior: weapon, shield, armour and a charm.
 			for piece in ["emberbrand", "round_shield", "ridge_mail", "road_charm"]:
 				GameState.equipment_owned.append(piece)
 				GameState.equip("kai", piece)
+			GameState.equipment_owned.append_array(["iron_longsword", "iron_mace", "travellers_coat"])
 		if target == "menu_inventory":
 			# A stocked bag, so the item icons show.
 			for item_id in ["potion", "hi_potion", "clearwater", "resonance_tonic"]:
 				GameState.inventory[item_id] = int(GameState.inventory.get(item_id, 0)) + 2
 		scene.open_menu()
+		# menu_<tab>_list: with the list for one slot open (--slot=, --pick=).
+		var unrolled := target.ends_with("_list")
+		target = target.trim_suffix("_list")
 		if target == "menu_party_mage":
 			scene._pause.member_index = 2
 			target = "menu_party"
 		scene._pause.select_tab("Journal" if target == "menu_lore" else target.trim_prefix("menu_").capitalize())
+		if unrolled:
+			var page: LoadoutPage = scene._pause._loadout
+			scene._pause.in_content = true
+			for argument in OS.get_cmdline_user_args():
+				if argument.begins_with("--slot="): page.slot = int(argument.trim_prefix("--slot="))
+			page.handle(0, 0, true, false)
+			for argument in OS.get_cmdline_user_args():
+				if argument.begins_with("--pick="): page.handle(int(argument.trim_prefix("--pick=")) - page.pick, 0, false, false)
+			scene._pause._refresh()
 		if target == "menu_lore":
 			scene._pause.in_content = true
 			scene._pause.journal_filter = scene._pause.LORE_FILTER
 			scene._pause._refresh()
+	if _story_shot().has("follow"):
+		# Several quests under way, with the HUD just turned to one of them.
+		InputDevice._touch_checked = true
+		InputDevice._touch_pad = "--touch" in OS.get_cmdline_user_args()
+		scene._hud.follow_next(int(_story_shot().follow))
 	if _story_shot().has("dialogue"):
 		scene._play_dialogue(str(_story_shot().dialogue))
 	await _frames(SETTLE_FRAMES)
