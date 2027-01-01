@@ -100,3 +100,11 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Kai is at ease with her, even when he pretends to resent the fussing. She remains in Greymere, providing healing supplies, letters and a meaningful connection to home. No secret powers or mandatory tragic twist.
 - Possible future departure exchange (illustrative, not implemented): Lena packs three days' supplies for a week's journey and insists Kai learn to look after himself, then gives him more anyway.
 - Preserve existing Chapter One dialogue and gameplay unless specifically requested otherwise.
+
+## Gell — Greymere merchant (creative freedom, 2027-01-01)
+- Gell has run Greymere's general store for over twenty years, selling provisions, tools, travelling supplies and occasional dubious bargains.
+- Talkative, dramatic, nosy, and confident in his knowledge of the wider world despite often mixing truth, exaggeration and traveller gossip. Protective of his profits but ultimately helps the town when needed.
+- Has known Kai since childhood and continues to treat him as a local rather than a celebrity Duelist; occasional reluctant discounts.
+- Remains Greymere's shopkeeper, with inventory gradually improving and gossip providing imperfect clues about events elsewhere. No hidden agenda or major character arc.
+- Illustrative banter: Gell says important people pay full price; Kai reminds him locals get discounts; Gell calls it his predicament.
+- Preserve existing Chapter One dialogue and gameplay unless separately requested.
