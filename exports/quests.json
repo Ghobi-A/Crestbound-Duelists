@@ -105,12 +105,12 @@
     "start_flag": "incident_started",
     "steps": [
       {
-        "flag": "court_stair_pair_won",
+        "flag": "court_stair_wisp_won",
         "id": "stair",
         "text": "Get down the Collapsed Stair."
       },
       {
-        "flag": "court_gallery_pair_won",
+        "flag": "court_gallery_husk_won",
         "id": "almyra",
         "text": "Free Warden Almyra in the Drowned Gallery."
       },
@@ -304,8 +304,7 @@
       {
         "flag": "ferris_ledger_found",
         "id": "find",
-        "just outside Greymere's south gate.": null,
-        "text": "Find Ferris's ledger behind the stone by the first Route 01 signpost"
+        "text": "Find Ferris's ledger behind the stone by the first Route 01 signpost, just outside Greymere's south gate."
       },
       {
         "flag": "ferris_ledger_returned",
@@ -331,10 +330,9 @@
         "text": "Stop the ripple on the gold line once."
       },
       {
-        "faster.": null,
         "flag": "fountain_round_2",
         "id": "second",
-        "text": "Do it again"
+        "text": "Do it again, faster."
       },
       {
         "flag": "fountain_round_3",
@@ -393,6 +391,10 @@
     "giver": "Old Ferris",
     "id": "side_grey_wolf",
     "kind": "side",
+    "lapses": {
+      "at": "incident",
+      "unless": "greymaw_den_won"
+    },
     "name": "The Grey Wolf",
     "reward": {
       "crowns": 20,
@@ -427,8 +429,7 @@
       {
         "flag": "joey_crates_restacked",
         "id": "crates",
-        "near the stalls.": null,
-        "text": "Restack the tipped practice crates east of the square"
+        "text": "Restack the tipped practice crates east of the square, near the stalls."
       },
       {
         "flag": "joey_blade_returned",
@@ -447,6 +448,10 @@
     "giver": "Joey",
     "id": "side_joey_wager",
     "kind": "side",
+    "lapses": {
+      "at": "incident",
+      "unless": "joey_wager_won"
+    },
     "name": "Joey's Wager",
     "reward": {
       "crowns": 25,

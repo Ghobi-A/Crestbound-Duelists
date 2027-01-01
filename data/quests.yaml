@@ -51,8 +51,8 @@ quests:
       hear something calling, do not answer it.
     start_flag: incident_started
     steps:
-      - {id: stair, text: Get down the Collapsed Stair., flag: court_stair_pair_won}
-      - {id: almyra, text: Free Warden Almyra in the Drowned Gallery., flag: court_gallery_pair_won}
+      - {id: stair, text: Get down the Collapsed Stair., flag: court_stair_wisp_won}
+      - {id: almyra, text: Free Warden Almyra in the Drowned Gallery., flag: court_gallery_husk_won}
       - {id: joey, text: Reach Joey., flag: court_protect_joey_won}
       - {id: seal, text: Break the seal on the passage., flag: court_anchor_won}
       - {id: choir, text: Silence the Sealed Choir., flag: court_sealed_choir_won}
@@ -166,6 +166,7 @@ quests:
       Joey has bet a stranger that you can beat the Wandering Challenger
       twice in one day. He did not ask first.
     start_flag: joey_wager_offered
+    lapses: {at: incident, unless: joey_wager_won}   # Joey goes up to the Court
     steps:
       - {id: first, text: Beat the Wandering Challenger on Route 01., flag: route01_challenger_won}
       - {id: rematch, text: Win the rematch Joey arranged., flag: joey_wager_won}
@@ -179,6 +180,7 @@ quests:
       Old Ferris swears Old Greymaw is walking the ridge path again, and
       that the wolf only comes down before the frost.
     start_flag: ferris_rumour_heard
+    lapses: {at: incident, unless: greymaw_den_won}   # the frost comes, and the wolf goes
     steps:
       - {id: den, text: Face Old Greymaw at its den south of the Route 01 road., flag: greymaw_den_won}
     reward: {crowns: 20, flags: [greymaw_story_told]}
@@ -193,7 +195,7 @@ quests:
       once: on the road this morning, somewhere near the outskirts sign.
     start_flag: ferris_ledger_asked
     steps:
-      - {id: find, text: Find Ferris's ledger behind the stone by the first Route 01 signpost, just outside Greymere's south gate., flag: ferris_ledger_found}
+      - {id: find, text: "Find Ferris's ledger behind the stone by the first Route 01 signpost, just outside Greymere's south gate.", flag: ferris_ledger_found}
       - {id: return, text: Bring the ledger back to Old Ferris by Greymere's south gate., flag: ferris_ledger_returned}
     reward: {xp: 10, crowns: 25, equipment: [road_charm]}
 
@@ -235,7 +237,7 @@ quests:
     start_flag: fountain_game_offered
     steps:
       - {id: first, text: Stop the ripple on the gold line once., flag: fountain_round_1}
-      - {id: second, text: Do it again, faster., flag: fountain_round_2}
+      - {id: second, text: "Do it again, faster.", flag: fountain_round_2}
       - {id: third, text: Clear the third and fastest ripple., flag: fountain_round_3}
     reward: {xp: 15}
 
@@ -248,7 +250,7 @@ quests:
       one who needs rescuing. He has a plan. It has three parts.
     start_flag: joey_training_asked
     steps:
-      - {id: crates, text: Restack the tipped practice crates east of the square, near the stalls., flag: joey_crates_restacked}
+      - {id: crates, text: "Restack the tipped practice crates east of the square, near the stalls.", flag: joey_crates_restacked}
       - {id: blade, text: Talk to Danfor in the square to return Joey's borrowed practice blade., flag: joey_blade_returned}
       - {id: spar, text: Find Joey and spar with him., flag: joey_spar_won}
     reward: {xp: 20, crowns: 20, items: {hi_potion: 1}}

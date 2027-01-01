@@ -12,7 +12,7 @@ const IMPACT_SCALE := {"full": 1.0, "reduced": 0.4, "off": 0.0}
 const BATTLE_SPEEDS := ["normal", "fast", "faster"]
 const BATTLE_RATES := {"normal": 1.0, "fast": 1.5, "faster": 2.25}
 const RUNS := ["hold", "always"]   # hold the run button to run, or run and hold it to walk
-const DEFAULTS := {"text_speed": "normal", "battle_speed": "normal", "run": "hold", "impact": "full", "minimap": true, "fullscreen": false}
+const DEFAULTS := {"text_speed": "normal", "battle_speed": "normal", "run": "hold", "impact": "full", "timing": true, "minimap": true, "fullscreen": false}
 
 static var _values: Dictionary = {}
 
@@ -28,6 +28,7 @@ static func value(key: String) -> Variant:
 		if not BATTLE_SPEEDS.has(_values.battle_speed): _values.battle_speed = DEFAULTS.battle_speed
 		if not RUNS.has(_values.run): _values.run = DEFAULTS.run
 		if not IMPACTS.has(_values.impact): _values.impact = DEFAULTS.impact
+		if not _values.timing is bool: _values.timing = DEFAULTS.timing
 		if not _values.minimap is bool: _values.minimap = DEFAULTS.minimap
 		if not _values.fullscreen is bool: _values.fullscreen = DEFAULTS.fullscreen
 	return _values[key]
@@ -53,7 +54,7 @@ static func step(key: String, direction: int) -> void:
 		"battle_speed": set_value(key, BATTLE_SPEEDS[clampi(BATTLE_SPEEDS.find(value(key)) + direction, 0, BATTLE_SPEEDS.size() - 1)])
 		"run": set_value(key, "hold" if value(key) == "always" else "always")
 		"impact": set_value(key, IMPACTS[clampi(IMPACTS.find(value(key)) - direction, 0, IMPACTS.size() - 1)])
-		"minimap": set_value(key, not value(key))
+		"timing", "minimap": set_value(key, not value(key))
 		"fullscreen":
 			set_value(key, not value(key))
 			apply_window()
@@ -93,6 +94,6 @@ static func apply_window() -> void:
 
 
 static func label(key: String) -> String:
-	if key in ["fullscreen", "minimap"]:
+	if key in ["fullscreen", "minimap", "timing"]:
 		return "On" if value(key) else "Off"
 	return str(value(key)).capitalize()

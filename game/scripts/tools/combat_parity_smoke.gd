@@ -84,6 +84,8 @@ func run_replays(data: Node) -> int:
 		var resolver := BattleResolver.new(runtime, data, dice)
 		var log: Array = []
 		var diverged := false
+		var timing: Array = scenario.get("timing", [])
+		var executed := 0
 		for commands in scenario.commands:
 			var living := runtime.living("player")
 			if living.size() != commands.size() or runtime.outcome() != "":
@@ -100,7 +102,21 @@ func run_replays(data: Node) -> int:
 					break
 				if not action.actor.is_alive():
 					continue
-				for event in resolver.execute(action):
+				if not timing.is_empty():
+					action["timing"] = str(timing[executed % timing.size()])
+				executed += 1
+				var events: Array
+				if resolver.can_time(action):
+					# As in a live battle: the blow is resolved, then met, then
+					# resolved anew. Nothing of the first may show in the second.
+					var before := resolver.remember()
+					var met := str(action.get("timing", ""))
+					action["timing"] = "" if met == "perfect" else "perfect"
+					resolver.execute(action)
+					events = resolver.execute_again(before, action, met)
+				else:
+					events = resolver.execute(action)
+				for event in events:
 					log.append(BattleResolver.canonical(event))
 			for event in resolver.end_round():
 				log.append(BattleResolver.canonical(event))

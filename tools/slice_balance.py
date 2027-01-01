@@ -35,7 +35,7 @@ DEFAULT_CREST = {
 }
 SLICE_PREFIXES = ("route01_", "greymaw", "greymere_", "court_", "civara_", "joey_")
 # The supplies a player can have by each boss without grinding: Route 01's
-# chest and the Squire's prize by Greymaw; the stair's pack, the Wisp pair's
+# chest and the Squire's prize by Greymaw; the stair's pack, the Wisp's
 # and the gallery's rewards by the Choir. Bosses are reported with and
 # without them.
 BOSS_SUPPLIES = {

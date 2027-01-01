@@ -21,7 +21,7 @@ const AWAKENED_STYLES := {
 const LEAD_CUTS := {"kai_strike": [0.6], "bloodrush": [0.42, 0.7], "mirror_flurry": [0.36, 0.52, 0.68, 0.84], "shatterstep": [0.72]}
 
 # How high a blow lifts whoever it lands on.
-const LIFTS := {"undercut_sweep": -10.0, "trip": -12.0, "husk_topple": -8.0, "husk_grind": -6.0, "greymaw_pounce": -7.0,
+const LIFTS := {"undercut_sweep": -10.0, "trip": -12.0, "husk_topple": -8.0, "husk_cavein": -10.0, "husk_grind": -6.0, "greymaw_pounce": -7.0,
 	"overflow": -8.0, "wild_swing": -5.0, "tough_haymaker": -5.0, "rowan_big_swing": -5.0, "choir_collapse": -8.0, "avalanche": -7.0}
 
 # Hit-stop: attacker and victim freeze on contact before the reaction plays.
@@ -50,6 +50,8 @@ var _paced_shot := false
 var _art_shot := false
 var _framing: Node2D
 var _stage_shade: ColorRect
+var _press: TimedPress          # the ring on the blow being played
+var _wants_press := false
 var _threats: Dictionary = {}   # caster BattleUnit -> [reticle nodes] while a telegraph is pending
 
 
@@ -90,7 +92,10 @@ func _release_health() -> void:
 	hud.refresh_rows()
 
 
-func play_events(action: Dictionary, events: Array) -> void:
+func play_events(action: Dictionary, events: Array, again := Callable()) -> Array:
+	## Plays an action. With `again` the player may meet its blow as it lands
+	## (TimedPress): `again.call(how well)` resolves it anew, and the rest of
+	## what is shown is what that gave. Returns what was shown.
 	var actor: BattleUnit = action.actor
 	var move: Dictionary = action.get("move", {})
 	var target: BattleUnit = action.get("target")
@@ -101,7 +106,12 @@ func play_events(action: Dictionary, events: Array) -> void:
 	var played_damage := false
 	_paced_shot = false
 	_art_shot = false
-	for event in events:
+	_press = null
+	_wants_press = again.is_valid()
+	var at := -1
+	while at + 1 < events.size():
+		at += 1
+		var event: Dictionary = events[at]
 		match event.type:
 			"action_start":
 				if action.kind != "move":
@@ -110,8 +120,15 @@ func play_events(action: Dictionary, events: Array) -> void:
 				hud.set_message("%s  ·  %s" % [actor.display_name, event.label])
 				if _opens_awakening(events, event):
 					continue
-				if not events.any(func(entry: Dictionary) -> bool: return entry.type == "falter"):
+				# Staggered out of a wind-up, or Broken: the blow never comes.
+				if not events.any(func(entry: Dictionary) -> bool: return entry.type in ["falter", "hold"]):
 					await _play_strike(actor, target, move, impact_kind, weight, events)
+					if _press != null:
+						var met := _press.close()
+						_press = null
+						if met != "":
+							events = again.call(met)
+							_show_met(events, met)
 			"brace":
 				hud.set_message("%s braces" % actor.display_name)
 				if sprites.has(actor): sprites[actor].play("brace")
@@ -165,6 +182,17 @@ func play_events(action: Dictionary, events: Array) -> void:
 		if framed:
 			_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
 		await get_tree().create_timer(RECOVERY).timeout
+	return events
+
+
+func _show_met(events: Array, met: String) -> void:
+	var hit := events.filter(func(entry: Dictionary) -> bool: return entry.type == "damage")
+	if hit.is_empty() or not sprites.has(hit[0].target):
+		return
+	_float(hit[0].target, met, "")
+	AudioRouter.play_sfx("battle", "guard_clang" if hit[0].target.team == "player" else "resonance_gain", -3.0 if met == "perfect" else -9.0)
+	if met == "perfect":
+		shake(1.6)
 
 
 static func _opens_awakening(events: Array, start: Dictionary) -> bool:
@@ -324,6 +352,13 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			var step := (original.home_position - protector.home_position).limit_length(12.0)
 			protector.play("intercept", step, maxf(contact, effect_delay))
 			await get_tree().create_timer(0.13).timeout
+	if _wants_press and defender != null:
+		# On whoever is swung at, hit or miss: the ring never gives a miss away.
+		var lands := maxf(contact, effect_delay)
+		var struck: Array = [defender] if victims.is_empty() else victims.map(func(unit: BattleUnit) -> DuelistSprite: return sprites[unit])
+		_press = TimedPress.open(stage, struck, focus.team == "player", maxf(lands, TimedPress.LEAD))
+		if lands < TimedPress.LEAD:
+			await get_tree().create_timer(TimedPress.LEAD - lands).timeout
 	if effect_delay > contact:
 		_start_impact_effects(victims, key, impact_kind, weight)
 		await get_tree().create_timer(effect_delay - contact).timeout
@@ -412,7 +447,7 @@ func _attack_style(actor: BattleUnit, move: Dictionary, impact_kind: String) -> 
 		"challenger_sky_cut", "squire_shield_drop": return "slam"
 		"reckless_charge", "danfor_shield_rush": return "rush"
 		"shield_toss", "joey_stone", "joey_point", "wick_rope": return "loose"
-		"husk_slam", "husk_grind", "husk_topple": return "slam"
+		"husk_slam", "husk_grind", "husk_topple", "husk_cavein": return "slam"
 		"wisp_surge": return "surge"
 		"anchor_pulse", "anchor_knell", "anchor_seal": return "toll"
 		"counterblow": return "counter"
@@ -789,7 +824,14 @@ func play_extra_event(event: Dictionary) -> void:
 			AudioRouter.play_sfx("battle", "telegraph")
 			await get_tree().create_timer(0.35).timeout
 		"hold":
-			hud.set_message("%s waits, watching." % event.actor.display_name)
+			if (event.actor as BattleUnit).broken_rounds > 0:
+				hud.set_message("%s is Broken and cannot act." % event.actor.display_name)
+				_float(event.actor, "status", "BROKEN")
+				if sprites.has(event.actor):
+					sprites[event.actor].play("hit", Vector2(0, 3))
+				await get_tree().create_timer(0.4).timeout
+			else:
+				hud.set_message("%s waits, watching." % event.actor.display_name)
 		"falter":
 			hud.set_message("%s's attack falters!" % event.actor.display_name)
 			_float(event.actor, "status", "FALTER")
@@ -893,6 +935,7 @@ func play_extra_event(event: Dictionary) -> void:
 			shake(2.5, Vector2(0.2, 1.0))
 			if sprites.has(unit):
 				_light_floor((sprites[unit] as DuelistSprite).home_position, Color(0.86, 0.32, 0.3), 0.3, 0.6)
+			if stage.arena != null: stage.arena.rouse(palette_accent(unit))
 			await get_tree().create_timer(0.6).timeout
 		"summon":
 			summoned.emit(event.unit)
