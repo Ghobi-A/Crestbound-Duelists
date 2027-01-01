@@ -219,5 +219,29 @@ def add_court(locations):
              "show_if": ["kai_bonded", "!court_sealed_choir_won"]},
         ],
     )
+    # Once she is free Almyra walks with Kai, and says what she thinks of it.
+    with_almyra = ["court_gallery_husk_won", "stage<aftermath"]
+    almyra = {"name": "Warden Almyra", "sprite_key": "elara"}
+    stair["followers"] = [dict(almyra, show_if=with_almyra)]
+    gallery["followers"] = [dict(almyra, show_if=with_almyra)]
+    chamber["followers"] = [dict(almyra, show_if=[*with_almyra, "!kai_bonded"])]
+    stair["barks"] = [
+        {"id": "stair_tracks", "speaker": "Kai", "area": [13, 3, 3, 11], "show_if": with_almyra[1:],
+         "lines": ["One pair of boots in the dust. Long strides.", "He always did run toward things."]},
+        {"id": "stair_note", "speaker": "", "area": [19, 3, 2, 11], "show_if": with_almyra[1:],
+         "lines": ["Somewhere below, a single note, held, like somebody waiting to be noticed."]},
+    ]
+    gallery["barks"] = [
+        {"id": "gallery_swearing", "speaker": "", "area": [10, 3, 4, 4], "show_if": ["!court_gallery_husk_won"],
+         "lines": ["Up ahead somebody is swearing, quietly and with excellent discipline."]},
+        {"id": "gallery_water", "speaker": "Warden Almyra", "area": [15, 7, 2, 3], "show_if": with_almyra,
+         "lines": ["Don't touch the water.", "I touched the water. Don't touch it."]},
+        {"id": "gallery_exits", "speaker": "Warden Almyra", "area": [17, 10, 4, 5],
+         "show_if": [*with_almyra, "!court_gallery_pair_won"],
+         "lines": ["I've counted the ways out. There's one, and something is standing in it."]},
+        {"id": "gallery_voice", "speaker": "Warden Almyra", "area": [26, 11, 2, 4],
+         "show_if": [*with_almyra, "court_gallery_pair_won"],
+         "lines": ["If you hear him in there, it isn't him until you can see him."]},
+    ]
     for room in (stair, gallery, chamber):
         locations[room["id"]] = room

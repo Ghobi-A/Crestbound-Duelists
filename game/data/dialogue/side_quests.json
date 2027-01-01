@@ -84,5 +84,835 @@
     "fountain_round_3"
    ]
   }
+ ],
+ "wick_asks": [
+  {
+   "speaker": "Wick",
+   "lines": [
+    "You're the goat one. With the goat."
+   ],
+   "staging": "scene",
+   "show_if": [
+    "!wick_met"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Kai."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!wick_met"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I'm not here to steal. I told your guard that, and he wrote it down.",
+    "It's Hobb. He's met a man."
+   ],
+   "show_if": [
+    "!wick_met"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "Good boots. Never gave a name. He'll pay a hundred crowns for a sack of whatever's down the hole in your hill.",
+    "And now there's a fence going up, so it's got to be today. He's sent two people to make the hole bigger."
+   ],
+   "show_if": [
+    "!wick_met"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I put my head in it, Kai. It hummed back."
+   ],
+   "show_if": [
+    "!wick_met"
+   ],
+   "effects": {
+    "flags": [
+     "wick_met"
+    ]
+   },
+   "choices": [
+    {
+     "label": "Show me.",
+     "effects": {
+      "flags": [
+       "wick_asked"
+      ],
+      "travel": {
+       "location": "route_01",
+       "spawn": "ridge_track"
+      }
+     }
+    },
+    {
+     "label": "Why come to me?",
+     "next": "wick_why"
+    },
+    {
+     "label": "Not now, Wick.",
+     "next": "wick_not_now"
+    }
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "He's still up there. I've counted to a thousand twice. I don't think I did it right."
+   ],
+   "show_if": [
+    "wick_met"
+   ],
+   "choices": [
+    {
+     "label": "Show me.",
+     "effects": {
+      "flags": [
+       "wick_asked"
+      ],
+      "travel": {
+       "location": "route_01",
+       "spawn": "ridge_track"
+      }
+     }
+    },
+    {
+     "label": "Not now, Wick.",
+     "next": "wick_not_now"
+    }
+   ]
+  }
+ ],
+ "wick_why": [
+  {
+   "speaker": "Wick",
+   "lines": [
+    "You're the only one in this town who's ever hit me.",
+    "I know where I stand with you."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "...Where's the hole?"
+   ],
+   "portrait": "player",
+   "choices": [
+    {
+     "label": "Go with him.",
+     "effects": {
+      "flags": [
+       "wick_asked"
+      ],
+      "travel": {
+       "location": "route_01",
+       "spawn": "ridge_track"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "wick_not_now": [
+  {
+   "speaker": "Wick",
+   "lines": [
+    "No. No, course. You've got a fence to look at."
+   ]
+  }
+ ],
+ "buyers_hollow": [
+  {
+   "speaker": "",
+   "lines": [
+    "Three people in the hollow, and none of them from here. One has a sword. One has her palm flat against the rock. One is Hobb."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "The Cutter",
+   "lines": [
+    "It's loosening. Give me a quarter of an hour and you could get a cart in."
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "A cart! Hear that? ...Wick! Good. Hold this."
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "It hums, Hobb."
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Humming's free, Wick."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "The ground's moving under this whole hill. That's what the fence is for."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Hired Sword",
+   "lines": [
+    "That's what today is for.",
+    "I'm paid by the day, lad. Don't make it a long one."
+   ],
+   "choices": [
+    {
+     "label": "Get away from the rock.",
+     "effects": {
+      "battle": "route01_buyers"
+     }
+    },
+    {
+     "label": "Step back."
+    }
+   ]
+  }
+ ],
+ "hobb_ledge": [
+  {
+   "speaker": "",
+   "lines": [
+    "The man with the sword sits down on a stone. A day's a day, he says, and that was one."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "The Cutter",
+   "lines": [
+    "I've stopped.",
+    "I stopped when you came in."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "The rock goes on opening. A hand's width. Then another. Hobb was leaning on it."
+   ],
+   "effects": {
+    "sfx": "world/tremor"
+   }
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "WICK!"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "There's a ledge. He's on a ledge. He's all right. Hobb, don't look down!"
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "I'M LOOKING DOWN, WICK!"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Wick has a rope. You know that rope. It used to have a goat on it."
+   ],
+   "choices": [
+    {
+     "label": "Take the other end. \"Go. I've got you.\"",
+     "next": "ledge_hold"
+    },
+    {
+     "label": "\"You hold it. I'll go down.\"",
+     "next": "ledge_down"
+    }
+   ]
+  }
+ ],
+ "ledge_hold": [
+  {
+   "speaker": "",
+   "lines": [
+    "Elbows in. Feet apart. It's how Danfor tells everybody to stand, and for once you're glad he went on about it."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Wick goes over the edge saying sorry to it. The rope runs through your hands. Then it stops running, because you've stopped letting it."
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Mind the sack!"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "Let GO of the SACK, Hobb."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A sackful of bronze goes down without him. You wait for the splash. When it comes, it rings."
+   ],
+   "choices": [
+    {
+     "label": "Pull them both up.",
+     "next": "hobb_fate"
+    }
+   ]
+  }
+ ],
+ "ledge_down": [
+  {
+   "speaker": "",
+   "lines": [
+    "One arm's length. Two. The cold comes up to meet you, and so does the note."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "It has nearly got hold of a word. It's a short one. You think it might be yours."
+   ],
+   "effects": {
+    "flags": [
+     "heard_the_note"
+    ],
+    "sfx": "world/tremor"
+   }
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Hobb. Give me your hand. The one without the sack."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "They're both the one with the sack!"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Then they aren't. A sackful of bronze goes down without him. You wait for the splash. When it comes, it rings."
+   ],
+   "choices": [
+    {
+     "label": "\"Wick! Pull!\"",
+     "next": "hobb_fate"
+    }
+   ]
+  }
+ ],
+ "hobb_fate": [
+  {
+   "speaker": "",
+   "lines": [
+    "Nobody says anything for a while. The cutter has gone, and so has the sword. There's an envelope on his stone, with a good seal on it and no name."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Who's buying?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Never said. I asked him what he wanted with old bronze. He said it wasn't the bronze he was after. It was where it had been."
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Well! No harm done. Get the pan, Wick."
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "No."
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "...No?"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "You said hold this, Hobb. And it was a hole.",
+    "Kai. You say what happens to him. If it's me, I'll only let him off."
+   ],
+   "choices": [
+    {
+     "label": "\"You're telling Danfor. All of it.\"",
+     "next": "hobb_tells"
+    },
+    {
+     "label": "\"Go on, Hobb. Go.\"",
+     "next": "hobb_walks"
+    }
+   ]
+  }
+ ],
+ "hobb_tells": [
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "The guard? ...Is there food?"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "There's Lena."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Is that a yes?"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "There are forty crowns in the envelope. There was a hundred this morning. You look at Hobb. Hobb looks at the sky."
+   ],
+   "effects": {
+    "flags": [
+     "wick_helped",
+     "hobb_stays"
+    ],
+    "rewards": {
+     "crowns": 40
+    },
+    "travel": {
+     "location": "greymere",
+     "spawn": "route_return"
+    }
+   }
+  }
+ ],
+ "hobb_walks": [
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "You're a good lad. I'll see you right. I know I always say that.",
+    "I'm saying it slower."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "There are forty crowns in the envelope. There was a hundred this morning. You look at Hobb. Hobb looks at the sky."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He goes down over the bridge. He looks back twice. Wick watches him the whole way, and doesn't follow."
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I'll stop here a bit. If your town'll have me. I can carry things. I carried a goat."
+   ],
+   "effects": {
+    "flags": [
+     "wick_helped",
+     "hobb_walked"
+    ],
+    "rewards": {
+     "crowns": 40
+    },
+    "travel": {
+     "location": "greymere",
+     "spawn": "route_return"
+    }
+   }
+  }
+ ],
+ "wick_town": [
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I'm carrying for Gell. He says I'm the best he's had. He says it a lot, about the time there's something to carry."
+   ],
+   "show_if": [
+    "stage<incident"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I can't open my hands. Lena says they'll come back. She's done my hat up for me."
+   ],
+   "show_if": [
+    "stage>=aftermath",
+    "!wick_settled"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "You held it the whole time?"
+   ],
+   "portrait": "player",
+   "show_if": [
+    "stage>=aftermath",
+    "!wick_settled"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I've put a lot of things down, Kai. Jobs. A goat. I thought, not this one.",
+    "Danfor's writing me in the town book. He asked me what I do. I said, I hold things. And he wrote that."
+   ],
+   "show_if": [
+    "stage>=aftermath",
+    "!wick_settled"
+   ],
+   "effects": {
+    "flags": [
+     "wick_settled"
+    ]
+   }
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "Hobb'll be back. He's left his pan."
+   ],
+   "show_if": [
+    "wick_settled",
+    "hobb_walked",
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "Hobb's on the roofs. He's never mended a roof. Danfor said he'd guessed."
+   ],
+   "show_if": [
+    "wick_settled",
+    "hobb_stays",
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "Is Civara big? Hobb said it's big. If you see a man in good boots, Kai, look at the boots. Then go the other way."
+   ],
+   "show_if": [
+    "stage>=festival"
+   ]
+  }
+ ],
+ "hobb_town": [
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "I'm in custody. It's very nice. There's a chair."
+   ],
+   "show_if": [
+    "stage<incident"
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "I held a rope! Everybody saw. I'd like it taken off the goat."
+   ],
+   "show_if": [
+    "stage>=aftermath",
+    "stage<festival"
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Two roofs done. One of them's the right way up."
+   ],
+   "show_if": [
+    "stage>=festival"
+   ]
+  }
+ ],
+ "wick_alone": [
+  {
+   "speaker": "",
+   "lines": [
+    "Wick sits by the pond with his arm in a sling and his hat on his knee."
+   ],
+   "show_if": [
+    "!wick_forgiven"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "Hobb got out. We both did. Took all night. He didn't stop.",
+    "It's all right. You had somewhere to be."
+   ],
+   "show_if": [
+    "!wick_forgiven"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "I should have come."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!wick_forgiven"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "You'd have had two of us to carry, then. ...Is the lad all right?"
+   ],
+   "show_if": [
+    "!wick_forgiven"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "He's all right."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!wick_forgiven"
+   ],
+   "effects": {
+    "flags": [
+     "wick_forgiven"
+    ]
+   }
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "Good. That's good."
+   ],
+   "show_if": [
+    "wick_forgiven"
+   ]
+  }
+ ],
+ "hobb_civara": [
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Genuine map of the Hollow Court! Drawn by a survivor! ...Oh. Hello."
+   ],
+   "staging": "scene",
+   "show_if": [
+    "!hobb_paid"
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "There's a corner missing."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "!hobb_paid"
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "That's how you know it's genuine."
+   ],
+   "show_if": [
+    "!hobb_paid"
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "I said I'd see you right. I've been carrying this about for days, and it's been awful. Take it. Quick, before I think."
+   ],
+   "show_if": [
+    "!hobb_paid"
+   ],
+   "effects": {
+    "rewards": {
+     "crowns": 60,
+     "items": {
+      "hi_potion": 1
+     }
+    }
+   }
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "He's here, you know. Good Boots. Tuesday, by the big board. He wasn't asking about bronze this time.",
+    "He was asking who went down for it."
+   ],
+   "show_if": [
+    "!hobb_paid"
+   ],
+   "effects": {
+    "flags": [
+     "hobb_paid"
+    ]
+   }
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "How's Wick? No. Don't tell me. ...Is he eating?"
+   ],
+   "show_if": [
+    "hobb_paid"
+   ]
+  }
+ ],
+ "rope_basket": [
+  {
+   "speaker": "",
+   "lines": [
+    "A basket. There's a cloth over it, and under the cloth there's most of Greymere."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A bottle, with a note in Lena's square hand. IN FOR FOUR. OUT FOR SIX. EAT."
+   ],
+   "show_if": [
+    "herbs_delivered"
+   ],
+   "effects": {
+    "rewards": {
+     "items": {
+      "clearwater": 1
+     }
+    }
+   }
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A flask of Senna's broth, hot enough to hurt. Somebody has sat on the stopper to be sure of it."
+   ],
+   "show_if": [
+    "crates_delivered"
+   ],
+   "effects": {
+    "rewards": {
+     "items": {
+      "hi_potion": 1
+     }
+    }
+   }
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "A page out of Ferris's ledger, wrapped round something small and lit. It says LENT."
+   ],
+   "show_if": [
+    "ferris_ledger_returned"
+   ],
+   "effects": {
+    "rewards": {
+     "items": {
+      "resonance_tonic": 1
+     }
+    }
+   }
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Smelling salts, from the Challenger. No note. A drawing of two swords and a question mark."
+   ],
+   "show_if": [
+    "joey_wager_won"
+   ],
+   "effects": {
+    "rewards": {
+     "items": {
+      "smelling_salts": 1
+     }
+    }
+   }
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Half a pie, from Hobb. The other half is described, at length, on the paper."
+   ],
+   "show_if": [
+    "hobb_stays"
+   ],
+   "effects": {
+    "rewards": {
+     "items": {
+      "potion": 1
+     }
+    }
+   }
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "And a potion, from Gell. The price is still on it."
+   ],
+   "effects": {
+    "rewards": {
+     "items": {
+      "potion": 1
+     }
+    },
+    "flags": [
+     "basket_opened"
+    ]
+   }
+  }
  ]
 }

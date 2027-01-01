@@ -25,7 +25,9 @@ func _ready() -> void:
 	check_eidros_shards()
 	check_goat_pen()
 	check_fountain()
+	check_other_end()
 	GameState.advance_stage("aftermath")
+	check_wick_after()
 	check_joey_training()
 	GameState.advance_stage("civara")
 	check_almyra_report()
@@ -159,6 +161,58 @@ func check_joey_training() -> void:
 	var level_xp := GameState.xp
 	GameState.set_flag("joey_spar_won")   # the victory flag the world sets after the battle
 	check(complete("side_joey_training") and GameState.xp > level_xp, "the rematch completes Joey's Training")
+
+
+func present_npc(location_id: String, who: String) -> Dictionary:
+	for resident in WorldCatalog.location(location_id).npcs:
+		if str(resident.name) == who and WorldCatalog.present(resident):
+			return resident
+	return {}
+
+
+func check_other_end() -> void:
+	GameState.set_flag("route01_rustlers_won")
+	GameState.advance_stage("cordon")
+	check(str(present_npc("greymere", "Wick").get("dialogue", "")) == "wick_asks", "Wick is in the square while the fence goes up")
+	talk("wick_asks", "Not now, Wick.")
+	check(GameState.quest_state(quest("side_other_end")) == "hidden", "he can be put off")
+	var next := talk("wick_asks", "Show me.")
+	check(str(next.get("travel", {}).get("spawn", "")) == "ridge_track", "he knows a shorter way")
+	check(GameState.quest_state(quest("side_other_end")) == "active", "the other end is in the journal")
+	check(GameState.tracked_quest_id == "side_other_end", "the HUD follows it at once")
+	check(WorldCatalog.location("route_01").followers.any(func(f): return f.name == "Wick" and WorldCatalog.present(f)), "Wick walks with Kai")
+	# Nobody comes: dusk falls, and the journal lets go of it.
+	var before := GameState.to_save_dict()
+	GameState.advance_stage("incident")
+	check(GameState.quest_state(quest("side_other_end")) == "hidden", "left too long, it is over")
+	GameState.advance_stage("aftermath")
+	check(str(present_npc("greymere", "Wick").get("dialogue", "")) == "wick_alone", "and Wick is by the pond with his arm in a sling")
+	GameState.from_save_dict(before)
+	# Somebody comes.
+	check(str(talk("buyers_hollow", "Get away from the rock.").get("battle", "")) == "route01_buyers", "the hollow is a fight")
+	GameState.set_flag("route01_buyers_won")
+	talk("hobb_ledge")
+	talk("ledge_down")
+	talk("hobb_fate")
+	next = talk("hobb_tells")
+	check(GameState.has_flag("wick_helped") and str(next.get("travel", {}).get("location", "")) == "greymere", "Hobb is off the ledge, and they all go home")
+	check(GameState.tracked_quest_id == "", "and the HUD goes back to the story")
+	check(present_npc("greymere", "Hobb").get("dialogue", "") == "hobb_town" and present_npc("greymere", "Wick").get("dialogue", "") == "wick_town", "both of them are in town")
+	# The breach, and what comes down the rope.
+	GameState.advance_stage("incident")
+	next = talk("the_rope")
+	check(str(next.get("travel", {}).get("location", "")) == "court_stair" and GameState.member("kai").get("passives", []).has("other_end"), "Wick holds the rope, and Kai feels it")
+	var tonics := int(GameState.inventory.get("resonance_tonic", 0))
+	check(str(interact("court_stair", [5, 3]).get("dialogue", "")) == "rope_basket", "a basket hangs in the breach")
+	talk("rope_basket")
+	check(int(GameState.inventory.get("resonance_tonic", 0)) == tonics + 1, "Ferris was helped, so Ferris sends something")
+	check(interact("court_stair", [5, 3]).get("dialogue", "") == "", "the basket is emptied once")
+
+
+func check_wick_after() -> void:
+	talk("wick_town")
+	check(complete("side_other_end"), "Wick is in the town book")
+	check(present_npc("civara_forum", "Hobb").is_empty(), "Hobb has roofs to mend")
 
 
 func check_almyra_report() -> void:

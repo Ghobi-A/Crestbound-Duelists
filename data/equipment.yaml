@@ -66,6 +66,14 @@ equipment:
     effects:
       - {type: property_bonus, property: edge, amount: 0.1}
 
+  - id: lucky_hobnail
+    name: Lucky Hobnail
+    description: Impact attacks land harder (+10%), Edge attacks are unchanged.
+    price: 55
+    source: shop
+    effects:
+      - {type: property_bonus, property: impact, amount: 0.1}
+
   - id: lamplighters_glass
     name: Lamplighter's Glass
     description: >-

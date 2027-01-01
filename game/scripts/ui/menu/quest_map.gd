@@ -28,6 +28,9 @@ const DESTINATIONS := {
 		"lodge": ["candidates_lodge", 9, 8], "cards": ["candidates_lodge", 9, 8], "sleep": ["candidates_lodge", 15, 5],
 		"gate": ["crossing_gate", 15, 15],
 	},
+	"side_other_end": {
+		"hollow": ["route_01", 77, 9], "ledge": ["route_01", 77, 9], "rope": ["greymere", 17, 6], "after": ["greymere", 15, 19],
+	},
 	"side_gell_crates": {"pickup": ["gell_shop", 4, 9], "deliver": ["inn", 12, 4]},
 	"side_grey_wolf": {"den": ["route_01", 10, 28]},
 	"side_joey_wager": {"first": ["route_01", 41, 24], "rematch": ["greymere", 15, 20]},
@@ -54,9 +57,7 @@ static func story_hint() -> Dictionary:
 	# Never add a quest, reveal a secret or change the player's pinned quest.
 	match GameState.story_stage:
 		"village":
-			if GameState.has_flag("talked_silas_ridge"):
-				if not GameState.has_flag("route01_rowan_defeated"):
-					return {"text": "Face Rowan on the road south of Greymere.", "goal": ["route_01", 11, 16]}
+			if GameState.has_flag("duchess_found"):
 				return {"text": "Return to Greymere.", "goal": ["greymere", 17, 15]}
 		"cordon":
 			return {"text": "Find Danfor at the north arch.", "goal": ["greymere", 17, 9]}
@@ -97,10 +98,25 @@ static func objective(quest: Dictionary) -> Dictionary:
 	return {}
 
 
+static func _duchess() -> Array:
+	## Wherever the goat was last seen making for, one sighting at a time.
+	if not GameState.has_flag("duchess_asked"):
+		return ["greymere", 17, 15]
+	if GameState.has_flag("route01_rustlers_won"):
+		return ["route_01", 77, 8]
+	for record: Dictionary in WorldCatalog.location("route_01").get("runaways", []):
+		for spot: Dictionary in record.spots:
+			if WorldCatalog.present(spot) and not GameState.has_flag(str(spot.flag)):
+				return ["route_01", int(spot.tile[0]), int(spot.tile[1])]
+	return ["route_01", 61, 22]   # the camp at the Ridge Foot
+
+
 static func destination(quest: Dictionary) -> Array:
 	var step := objective(quest)
 	if quest.is_empty():
 		return step.get("goal", [])
+	if step.get("id") == "duchess":
+		return _duchess()
 	if step.get("id") == "almyra" and not GameState.has_flag("court_gallery_husk_won"):
 		return ["court_gallery", 25, 5]   # she is pinned here; the Husk's tile is empty until she is free
 	if step.get("id") == "spar" and quest.get("id") == "side_joey_training" \

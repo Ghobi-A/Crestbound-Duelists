@@ -20,6 +20,7 @@ class_name DialogueBox
 ## the speakers up large (Kai left, the others right, facing him), and the
 ## panel grows into a nameplate tab over a wider serif text box. Everyday
 ## talk is staged the same way as soon as its speaker has a painting.
+## An entry with "arrives": true keeps its speaker off the stage until then.
 ## Speakers without large art keep their small portrait inside the panel;
 ## signs, narration and unpainted passers-by keep the compact box.
 ##
@@ -40,6 +41,8 @@ const PORTRAIT_SIZE := Vector2(34, 38)
 const PORTRAIT_MARGIN := Vector2(4, 3)
 const TEXT_MARGIN_RIGHT := 6.0
 
+const HURRY_AFTER := 0.35     # seconds Back is held before talk runs on by itself
+const HURRY_PACE := 0.07      # then this long a page
 const PUNCTUATION_PAUSE := 0.1  # extra seconds after . , ! ? ; : and dashes
 const STORY_PANEL_RECT := Rect2(8, 126, 304, 50)
 const STORY_TEXT_RECT := Rect2(10, 6, 284, 32)
@@ -73,6 +76,7 @@ var _tab_label: Label
 var _reveal := 0.0
 var _pause := 0.0
 var _next_blip_character := 1
+var _held := 0.0             # how long Back has been down
 var _speaker_key := ""
 var _choices: Array = []     # the offered choices while the player decides
 var _choice_index := 0
@@ -114,7 +118,7 @@ func _ready() -> void:
 	_text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_text_label.add_theme_constant_override("line_spacing", PresentationLayout.DIALOGUE_LINE_GAP)
 
-	_advance_hint = HintBar.create(_panel, Rect2(0, 0, 65, 8), [["interact", "Continue"]], HORIZONTAL_ALIGNMENT_RIGHT)
+	_advance_hint = HintBar.create(_panel, Rect2(0, 0, 65, 8), [["cancel", "Hold: skip"], ["interact", "Continue"]], HORIZONTAL_ALIGNMENT_RIGHT)
 	_advance_hint.visible = false
 
 	# Story staging sits under the panel; the nameplate tab rides above it.
@@ -265,6 +269,9 @@ func confirm() -> void:
 
 
 func _process(delta: float) -> void:
+	if not active:
+		return
+	_hurry(delta)
 	if not active or not revealing:
 		return
 	if _pause > 0.0:
@@ -288,6 +295,18 @@ func _process(delta: float) -> void:
 		complete_reveal()
 
 
+func _hurry(delta: float) -> void:
+	## Hold Back to run through talk already heard; a question always waits.
+	if is_choosing() or not Input.is_action_pressed("cancel"):
+		_held = 0.0
+		return
+	_held += delta
+	if _held >= HURRY_AFTER:
+		_held -= HURRY_PACE
+		complete_reveal()
+		_advance()
+
+
 func _place_tab(speaker: String) -> void:
 	## Center the nameplate below its figure, within the dialogue panel.
 	_tab.visible = not speaker.is_empty()
@@ -305,7 +324,11 @@ func _place_tab(speaker: String) -> void:
 	var right := STORY_PANEL_RECT.end.x - 6.0 - width
 	if x < 0.0 and _portrait_frame.visible:
 		x = STORY_PANEL_RECT.position.x + _portrait.position.x + _portrait.size.x / 2.0
-	var at := left if x < 0.0 else clampf(x - width / 2.0, left, right)
+	if x < 0.0:
+		# A speaker with no figure keeps clear of whoever is standing there,
+		# or the plate reads as somebody else's name.
+		x = _stage.open_side()
+	var at := clampf(x - width / 2.0, left, right)
 	_tab.position = Vector2(at, STORY_PANEL_RECT.position.y - STORY_TAB_HEIGHT + 2.0)
 	_tab.queue_redraw()
 

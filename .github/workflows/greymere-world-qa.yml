@@ -55,6 +55,11 @@ jobs:
           grep -q 'PROGRESSION_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/progression.log"
           timeout 60s "$GODOT" --headless --path game res://scenes/tools/rejected_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/world-qa/rejected.log"
           grep -q 'REJECTED_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/rejected.log"
+          # Every map and battle stage in the HD-2D view, and the comforts.
+          timeout 60s "$GODOT" --headless --path game res://scenes/tools/hd2d_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/world-qa/hd2d.log"
+          grep -q 'HD2D_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/hd2d.log"
+          timeout 60s "$GODOT" --headless --path game res://scenes/tools/comfort_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/world-qa/comfort.log"
+          grep -q 'COMFORT_SMOKE: 0 failures' "$RUNNER_TEMP/world-qa/comfort.log"
       - name: Export and exercise browser build
         run: |
           curl -fsSL https://github.com/godotengine/godot/releases/download/4.7-stable/Godot_v4.7-stable_export_templates.tpz -o "$RUNNER_TEMP/templates.zip"

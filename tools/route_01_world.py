@@ -1,6 +1,15 @@
-"""Authored Route 01 layout; compiled by build_greymere_world.py."""
+"""Authored Route 01 layout; compiled by build_greymere_world.py.
+
+The road runs west to east from Greymere's south gate to the closed north
+gate. Past the last bend an old quarry track leaves it for the Ridge Foot
+(x 56 and up): a camp by the wayside, a stream off the hill, and the hollow
+where the ridge is cracked. The chapter goes there after a goat.
+"""
 
 from build_greymere_world import npc, prop, rect, spawn
+
+WIDTH = 88
+HEIGHT = 35
 
 
 def add_route(locations):
@@ -27,7 +36,7 @@ def add_route(locations):
             "verb": "Travel",
         }
     ]
-    grid = [["#" for _ in range(60)] for _ in range(35)]
+    grid = [["#" for _ in range(WIDTH)] for _ in range(HEIGHT)]
     # Connected, authored clearings define the route; forest is solid ground collision.
     for clearing in [
         (3, 14, 18, 9),
@@ -39,6 +48,11 @@ def add_route(locations):
         (42, 17, 12, 8),
         (50, 5, 7, 15),
         (25, 2, 15, 7),
+        # The Ridge Foot: the camp, the meadow, the hollow and a nook off it.
+        (60, 18, 13, 11),
+        (72, 16, 14, 13),
+        (68, 4, 18, 10),
+        (58, 8, 9, 5),
     ]:
         rect(grid, *clearing, ".")
     # Old Greymaw's den: a narrow game trail off the western clearing, easy
@@ -46,10 +60,14 @@ def add_route(locations):
     rect(grid, 3, 23, 2, 3, ",")
     rect(grid, 3, 26, 12, 5, ".")
     rect(grid, 5, 27, 6, 2, ",")
-    rect(grid, 0, 0, 60, 2, "#")
-    rect(grid, 0, 33, 60, 2, "#")
-    rect(grid, 0, 0, 2, 35, "#")
-    rect(grid, 58, 0, 2, 35, "#")
+    rect(grid, 67, 9, 1, 2, ".")   # the way into the nook, between two hedges
+    # The stream comes off the hill, widens above the camp and goes west.
+    rect(grid, 58, 14, 28, 2, "~")
+    rect(grid, 62, 13, 6, 4, "~")
+    rect(grid, 0, 0, WIDTH, 2, "#")
+    rect(grid, 0, 33, WIDTH, 2, "#")
+    rect(grid, 0, 0, 2, HEIGHT, "#")
+    rect(grid, WIDTH - 2, 0, 2, HEIGHT, "#")
     for r in [
         (3, 17, 18, 3),
         (18, 10, 3, 10),
@@ -60,11 +78,19 @@ def add_route(locations):
         (24, 24, 17, 3),
         (24, 21, 3, 6),
         (12, 14, 3, 5),
+        # The quarry track, over the plank bridge and up to the crack.
+        (56, 21, 23, 3),
+        (76, 7, 3, 17),
     ]:
         rect(grid, *r, ",")
     rect(grid, 8, 11, 9, 5, "g")
     rect(grid, 25, 13, 10, 6, "g")
     rect(grid, 44, 20, 7, 4, "g")
+    # The bridge carries only its own width; "=" is water with planks over it.
+    rect(grid, 76, 14, 3, 2, "~")
+    rect(grid, 77, 14, 1, 2, "=")
+    rect(grid, 80, 18, 5, 6, "g")
+    rect(grid, 65, 25, 9, 4, "g")
     rect(grid, 27, 3, 10, 5, "~")
     for x, y in [
         (6, 22),
@@ -75,6 +101,10 @@ def add_route(locations):
         (45, 11),
         (48, 29),
         (50, 6),
+        (61, 19),
+        (82, 26),
+        (70, 11),
+        (60, 9),
     ]:
         rect(grid, x, y, 2, 2, "f")
     props = [
@@ -88,11 +118,34 @@ def add_route(locations):
         prop("crates", 46, 27),
         prop("route_rock", 21, 15),
         prop("route_fence", 8, 22),
+        # The west field is fenced along the road as far as Rowan's gate.
+        prop("route_fence", 4, 16),
+        prop("route_fence", 8, 16),
+        prop("route_fence", 10, 16),
         # The den: torn hedges at the trail mouth, a ransacked camp.
         prop("hedge", 6, 25),
         prop("route_rock", 13, 26),
         prop("crates", 12, 29),
         prop("route_chest_open", 5, 30),
+        # The Ridge Foot. The rock is the back of the hill Greymere sits under.
+        prop("route_sign", 58, 20),
+        prop("camp_fire", 66, 19),
+        prop("crates", 70, 20),
+        prop("court_pack", 63, 19),
+        prop("bridge", 77, 15),
+        prop("barrels", 84, 26),
+        prop("ridge_crack", 77, 5),
+        prop("ridge_face", 72, 5),
+        prop("ridge_face", 82, 5),
+        prop("route_rock", 85, 9),
+        prop("route_rock", 69, 7),
+        prop("hedge", 67, 8),
+        prop("hedge", 67, 11),
+        dict(
+            prop("route_chest", 59, 10),
+            collected_asset="route_chest_open",
+            collected_flag="ridge_nook_found",
+        ),
     ]
     props += [
         prop("route_oak", x, y)
@@ -114,6 +167,10 @@ def add_route(locations):
             (3, 13),
             (32, 23),
             (45, 17),
+            (74, 18),
+            (85, 17),
+            (62, 28),
+            (79, 28),
         ]
     ]
     props += [
@@ -126,6 +183,9 @@ def add_route(locations):
             (42, 21),
             (48, 15),
             (51, 15),
+            (64, 24),
+            (74, 25),
+            (80, 13),
         ]
     ]
     # Reuse the same authored tree kit to fill impassable forest interiors.
@@ -139,7 +199,8 @@ def add_route(locations):
             encounter="route01_rowan",
             sight=4,
             intro="Heading into Greymere? Let's see if you've got what it takes!",
-            after="That was a good lesson. Keep an eye on the grass off the road.",
+            surprised="Where did YOU come from? I was watching the road. I was watching it so well!",
+            after="That trip I showed you: save it for when somebody winds up. They can't swing from the floor.",
         ),
         dict(
             npc("Travelling Squire", "route01_squire", "", 22, 10, (-1, 0)),
@@ -147,7 +208,8 @@ def add_route(locations):
             encounter="route01_squire",
             sight=4,
             intro="A good duelist should always be prepared. Show me your technique!",
-            after="Well fought. Supplies from Gell will help on a longer journey.",
+            surprised="Ah! A duelist should always be prepared. I was, er, preparing.",
+            after="Well fought. Plant your feet the way I do and a big swing just rocks you. It's yours to keep.",
         ),
         dict(
             npc("Wandering Challenger", "route01_challenger", "", 41, 24, (-1, 0)),
@@ -155,7 +217,8 @@ def add_route(locations):
             encounter="route01_challenger",
             sight=4,
             intro="I've been waiting for someone worth challenging!",
-            after="A fine match. The road beyond the north gate is closed for now.",
+            surprised="Behind me? Nobody's ever behind me. I choose where I stand very carefully!",
+            after="A fine match. Hit them while they're reeling, and follow through. That's my whole secret.",
         ),
     ]
     greymaw = dict(
@@ -164,6 +227,7 @@ def add_route(locations):
         encounter="greymaw_den",
         sight=3,
         intro="A low growl rolls out of the hollow. Old Greymaw rises — bigger than the stories, its eyes catching a strange gold light.",
+        surprised="He's asleep, or pretending. One ear turns before the rest of him does. Then all of him turns.",
         after="The den is quiet now.",
         # Gone once beaten; out of reach once the cordon closes the chapter's
         # ridge country (docs/VERTICAL_SLICE_SPEC.md, progression gates).
@@ -181,11 +245,13 @@ def add_route(locations):
         "painted": {"path_symbols": ",", "path_material": "dirt"},
         "interior": False,
         "props": props,
-        "lights": [],
+        "lights": [{"tile": [66, 19], "color": "warm"}, {"tile": [77, 6], "color": "crest"}],
         "spawn_points": {
             "greymere": spawn(5, 18, (1, 0)),
             "entrance": spawn(5, 18, (1, 0)),
             "far_end": spawn(54, 9, (0, 1)),
+            "ridge_camp": spawn(66, 20, (0, -1)),
+            "ridge_track": spawn(57, 22, (1, 0)),
         },
         "doors": [],
         "exits": [
@@ -238,12 +304,37 @@ def add_route(locations):
                 "text": "A traveller's camp, torn apart. The bedroll is shredded and the food sack is gone. A Hi-Potion survived, wedged under the chest.",
             },
             {
+                "tile": [58, 20],
+                "verb": "Read",
+                "text": "RIDGE FOOT. Quarry track. Not kept. Underneath, in chalk: MIND THE THIRD BOARD.",
+            },
+            {
+                "tile": [84, 26],
+                "verb": "Search",
+                "kind": "chest",
+                "flag": "quarry_barrel_searched",
+                "item": "smelling_salts",
+                "quantity": 1,
+                "text": "Quarrymen's leavings: a cracked barrel, a boot, half a chisel. And something they'd have needed on a Monday.",
+            },
+            {
+                "tile": [59, 10],
+                "verb": "Open",
+                "kind": "chest",
+                "flag": "ridge_nook_found",
+                "loot": {"crowns": 25, "items": {"hi_potion": 1, "resonance_tonic": 1}},
+                "text": "Somebody hid this well and then, by the dust on it, forgot where.",
+            },
+            {
                 "tile": [10, 28],
                 "verb": "Look",
                 "text": "Old Greymaw's hollow. Grey fur snagged on every root, and the ground still warm. The ridge hums faintly underfoot.",
                 "show_if": ["greymaw_den_defeated"],
             },
         ],
+        "followers": [],
+        "runaways": [],
+        "barks": [],
         "encounter_zones": [
             {
                 "symbol": "g",
@@ -253,7 +344,7 @@ def add_route(locations):
                 # steps (5 s) and never fewer than 24.
                 "probability": 0.06,
                 "cooldown_steps": 24,
-                "encounters": ["route01_roadside"],
+                "encounters": ["route01_roadside", "route01_lone_tough", "route01_toll"],
             }
         ],
     }
@@ -263,11 +354,11 @@ def add_route(locations):
     # Small native-grid fences and stone obstacles extend the shared terrain kit.
     for x, y in [(7, 22), (8, 22), (9, 22)]:
         rect(grid, x, y, 1, 1, "|")
-    for x, y in [(21, 15), (35, 18), (48, 28)]:
+    for x, y in [(21, 15), (35, 18), (48, 28), (75, 11), (80, 9)]:
         rect(grid, x, y, 1, 1, "r")
     # Every blocking stone gets the authored rock art (the terrain no longer
     # paints a procedural block beneath it).
-    props += [prop("route_stone", x, y) for x, y in [(35, 18), (48, 28)]]
+    props += [prop("route_stone", x, y) for x, y in [(35, 18), (48, 28), (75, 11), (80, 9)]]
     route["rows"] = ["".join(row) for row in grid]
     route["blocked_symbols"] = ["#", "~", "_", "|", "r"]
     route["hud_name"] = "GREYMERE OUTSKIRTS"
@@ -287,7 +378,7 @@ def _forest_fill(grid):
     """Deterministic, staggered oak placement over solid forest."""
     oaks = []
     for row, y in enumerate(range(3, 33, 3)):
-        for x in range(3 + (row % 2) * 2, 58, 4):
+        for x in range(3 + (row % 2) * 2, len(grid[0]) - 2, 4):
             jitter = (x * 7 + y * 13) % 3 - 1
             tx = x + jitter
             if all(

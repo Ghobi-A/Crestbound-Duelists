@@ -119,9 +119,20 @@ func check_cordon_refresh() -> void:
 	GameState.start_story()
 	GameState.advance_stage("village")
 	GameState.set_flag("talked_silas_ridge")
-	check(map.destination({}) == ["route_01", 11, 16], "Rowan bridges the village and inspection")
-	GameState.set_flag("route01_rowan_defeated")
-	check(map.destination({}) == ["greymere", 17, 15], "Return after Rowan")
+	var day: Dictionary = GameData.datasets.quests.main_greymere_day
+	for errand in ["goats_rounded", "greymere_spar_danfor_won", "talked_gell_story", "talked_lena_story"]:
+		GameState.set_flag(errand)
+	# The marker follows the goat from one sighting to the next.
+	check(map.destination(day) == ["greymere", 17, 15], "Joey has news in the square")
+	GameState.set_flag("duchess_asked")
+	check(map.destination(day) == ["route_01", 19, 12], "Duchess was seen at the first bend")
+	for sighting in ["duchess_seen_bend", "duchess_seen_pond", "duchess_seen_road"]:
+		GameState.set_flag(sighting)
+	check(map.destination(day) == ["route_01", 61, 22], "her tracks lead to the camp")
+	GameState.set_flag("route01_rustlers_won")
+	check(map.destination(day) == ["route_01", 77, 8], "and then to the hollow")
+	GameState.set_flag("duchess_found")
+	check(map.destination({}) == ["greymere", 17, 15], "Return after the ridge")
 	GameState.advance_stage("abnormal")
 	var town: WorldLocation = load("res://scenes/overworld/greymere.tscn").instantiate()
 	add_child(town)
@@ -400,7 +411,6 @@ func run_chapter() -> void:
 	check(GameState.has_flag("talked_silas_ridge"), "Silas's question")
 	talk("ferris_talk")
 	check(GameState.has_flag("ferris_rumour_heard"), "Ferris's rumour")
-	check(GameState.quest_state(GameData.datasets.quests.main_greymere_day) == "complete", "A Day in Greymere complete")
 	# Side quests resolve from flags.
 	GameState.set_flag("herbs_gathered")
 	talk("lena_talk")
@@ -416,6 +426,19 @@ func run_chapter() -> void:
 	win("joey_wager")
 	for quest in ["side_lena_herbs", "side_gell_crates", "side_joey_wager"]:
 		check(GameState.quest_state(GameData.datasets.quests[quest]) == "complete", quest + " complete")
+	# The sixth goat: up the road, through the camp and to the hollow.
+	play_arrival("greymere", "duchess_missing", [1])
+	check(GameState.has_flag("duchess_asked"), "Kai goes after Duchess")
+	check(npc("route_01", "Hobb").size() > 0 and arrive("greymere") == "", "two strangers are camped at the Ridge Foot")
+	expect_battle(play_arrival("route_01", "duchess_camp", [0], Vector2i(60, 22)), "route01_rustlers")
+	win("route01_rustlers")
+	play_arrival("route_01", "duchess_loose")
+	check(npc("route_01", "Hobb").is_empty(), "the rustlers leave")
+	check(arrive("route_01", Vector2i(77, 8)) == "", "the hollow waits for Duchess")
+	GameState.set_flag("duchess_seen_camp")
+	var home := play_arrival("route_01", "duchess_hollow", [0], Vector2i(77, 8))
+	check(str(home.get("travel", {}).get("location", "")) == "greymere", "all three go home")
+	check(GameState.quest_state(GameData.datasets.quests.main_greymere_day) == "complete", "A Day in Greymere complete")
 	# Abnormal signs, Almyra's arrival and the cordon.
 	play_arrival("greymere", "abnormal_signs")
 	stage("abnormal")
@@ -433,6 +456,7 @@ func run_chapter() -> void:
 	# The incident.
 	var next := talk("danfor_cordon")
 	stage("incident")
+	check(GameState.has_flag("rope_held"), "somebody holds the rope")
 	check(next.get("travel", {}).get("location", "") == "court_stair", "Kai goes down after Joey")
 	check(npc("greymere", "Danfor").get("dialogue", "") != "danfor_cordon", "the cordon scene does not repeat")
 	# The Hollow Court.

@@ -37,6 +37,17 @@ def test_quest_steps_use_distinct_flags_and_rewards_are_valid():
     assert sum(1 for q in quests.values() if q["kind"] == "side") >= 4
 
 
+def test_a_quest_can_lapse_or_guide_only_by_its_own_steps(monkeypatch):
+    quest = loaders.load_quests()["side_other_end"]
+    flags = [step["flag"] for step in quest["steps"]]
+    assert quest["lapses"] == {"at": "incident", "unless": "wick_helped"} and quest["guides"] == "wick_helped"
+    assert flags.index("wick_helped") < flags.index("rope_held")   # nobody loses it halfway up the rope
+    for broken in ({"lapses": {"at": "incident"}}, {"lapses": {"at": "incident", "unless": "nobody"}}, {"guides": "nobody"}):
+        monkeypatch.setattr(loaders, "_load_records", lambda *_, broken=broken: {"q": {**quest, **broken}})
+        with pytest.raises(DataValidationError):
+            loaders._quests.__wrapped__()
+
+
 def test_kai_kits_follow_the_chapter():
     cast = loaders.load_cast()
     unbonded, unsettled = cast["kai_unbonded"], cast["kai_unsettled"]
@@ -49,7 +60,9 @@ def test_kai_kits_follow_the_chapter():
 
 def test_joey_is_a_protected_non_combatant():
     joey = loaders.load_cast()["joey"]
-    assert "protected" in joey["tags"] and not joey.get("move_ids")
+    # All he ever does in the Court is point (Exposed, no damage).
+    assert "protected" in joey["tags"] and joey["move_ids"] == ["joey_point"]
+    assert loaders.load_moves()["joey_point"]["power"] == 0
 
 
 def test_bosses_have_phases_and_telegraphs():

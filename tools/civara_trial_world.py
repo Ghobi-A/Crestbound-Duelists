@@ -218,6 +218,8 @@ def _forum():
                       "Crest-fire. Never needs oil, never blows out. There's a bearer at the end of every street keeping his row lit. It's honest work. Don't ask him about holidays.", (0, 1)),
             _resident("Festival-goer", "visitor_lass", 14, 14,
                       "We come every year! I had a favourite once. She was certified and then she was posted somewhere, and nobody at the stall could tell me where.", (1, 0)),
+            # He said he'd see Kai right (tools/greymere_story_world.py, _add_other_end).
+            dict(npc("Hobb", "visitor_duelist", "hobb_civara", 31, 18, (-1, 0)), show_if=["hobb_walked"]),
             _resident("Small Boy", "child", 22, 20,
                       "I'm going to be S-rank. I've already got the gloves.", (0, 1)),
         ],

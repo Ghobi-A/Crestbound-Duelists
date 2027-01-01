@@ -1004,6 +1004,154 @@ moves:
     vfx_key: fortify_glow
     ai_tags: [buff]
 
+  # ── Road techniques: what the trainers on Route 01 and Lena teach Kai ──
+  # Four slots, seven moves: the first real loadout choice, made before the
+  # Crest. A learned technique stays his after it (GameState._apply_class).
+  - id: trip
+    name: Trip
+    class_id: kai
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 9
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: [{stat: spd, amount: -6}]
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [debuff, stagger]
+    animation_key: bash
+    vfx_key: dust_trail
+    ai_tags: [damage, debuff]
+    # The other answer to a wind-up: not Brace, but a boot behind the knee.
+    staggers: true
+
+  - id: follow_through
+    name: Follow Through
+    class_id: kai
+    move_type: physical
+    property: edge
+    slot: gambit
+    power: 17
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [combo]
+    animation_key: heavy_slash
+    vfx_key: slash_arc
+    ai_tags: [damage]
+    # Pays for whatever was set up first: Shoulder Check, an opening, Joey pointing.
+    per_debuff_bonus: 0.35
+
+  - id: second_wind
+    name: Second Wind
+    class_id: kai
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: self
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: true
+    status_effects: []
+    terrain_effects: []
+    tags: [buff, recovery]
+    animation_key: buff
+    vfx_key: fortify_glow
+    ai_tags: [buff]
+    # Lena: "In. Hold it. Out. Tell the others."
+    heal_party: 0.1
+
+  # Joey, on the road and in the Court. He cannot fight. He can point.
+  - id: joey_stone
+    name: Thrown Stone
+    class_id: kai
+    move_type: physical
+    property: impact
+    slot: basic
+    power: 11
+    accuracy: 0.9
+    cooldown_turns: 0
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [reliable]
+    animation_key: bolt
+    vfx_key: dust_trail
+    ai_tags: [damage]
+
+  - id: wick_rope
+    name: Goat Rope
+    class_id: kai
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 9
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: [{stat: spd, amount: -10}]
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: exposed, duration: 1, target: enemy}]
+    terrain_effects: []
+    tags: [debuff]
+    animation_key: bolt
+    vfx_key: dust_trail
+    ai_tags: [debuff]
+
+  - id: joey_point
+    name: Point
+    class_id: kai
+    move_type: physical
+    property: impact
+    slot: signature
+    power: 0
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: [{status: exposed, duration: 1, target: enemy}]
+    terrain_effects: []
+    tags: [debuff, setup]
+    animation_key: buff
+    vfx_key: quick_flash
+    ai_tags: [debuff]
+
   - id: crest_flare
     name: Crest Flare
     class_id: kai
@@ -1447,6 +1595,191 @@ moves:
     vfx_key: fortify_glow
     sfx: riven_pulse
     ai_tags: [buff]
+
+  # ── Enemies: the wind-ups between Danfor's lesson and the Choir ─────
+  # Danfor teaches "Brace, then hit back". Everyone after him has one attack
+  # that asks for it. Each leaves its user Exposed, so reading it pays.
+  - id: rowan_big_swing
+    name: Big Swing
+    class_id: enemy
+    move_type: physical
+    property: edge
+    slot: gambit
+    power: 28
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, lesson]
+    animation_key: heavy_slash
+    vfx_key: slash_arc
+    ai_tags: [damage]
+    telegraph: true
+    call: "Right. Watch this one!"
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: squire_shield_drop
+    name: Shield Drop
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: gambit
+    power: 32
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, lesson]
+    animation_key: charge
+    vfx_key: shield_impact
+    ai_tags: [damage]
+    telegraph: true
+    call: "Shield coming down. Mind your toes!"
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: challenger_sky_cut
+    name: Sky Cut
+    class_id: enemy
+    move_type: physical
+    property: edge
+    slot: gambit
+    power: 32
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, lesson]
+    animation_key: heavy_slash
+    vfx_key: slash_arc
+    ai_tags: [damage]
+    telegraph: true
+    call: "This is the one I'm known for!"
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: tough_haymaker
+    name: Haymaker
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: gambit
+    power: 30
+    accuracy: 0.95
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, brawler]
+    animation_key: charge
+    vfx_key: dust_trail
+    ai_tags: [damage]
+    telegraph: true
+    call: "Hold still a second!"
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: wisp_surge
+    name: Surge
+    class_id: enemy
+    move_type: magical
+    property: arcane
+    slot: gambit
+    power: 26
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, riven]
+    animation_key: bolt
+    vfx_key: arcane_bolt
+    sfx: riven_hum
+    ai_tags: [damage]
+    telegraph: true
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: husk_topple
+    name: Topple
+    class_id: enemy
+    move_type: physical
+    property: impact
+    slot: gambit
+    power: 34
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 1
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, riven]
+    animation_key: bash
+    vfx_key: avalanche_rocks
+    sfx: riven_slam
+    ai_tags: [damage]
+    telegraph: true
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
+
+  - id: anchor_knell
+    name: Knell
+    class_id: enemy
+    move_type: magical
+    property: arcane
+    slot: gambit
+    power: 30
+    accuracy: 1.0
+    cooldown_turns: 1
+    range: 3
+    area_shape: single
+    target_rule: enemy
+    resource_cost: 0
+    target_stat_mods: []
+    self_stat_mods: []
+    is_buff_move: false
+    status_effects: []
+    terrain_effects: []
+    tags: [telegraph, riven]
+    animation_key: burst
+    vfx_key: overload_burst
+    sfx: riven_pulse
+    ai_tags: [damage]
+    telegraph: true
+    aftermath_self_statuses: [{status: exposed, duration: 1}]
 
   - id: choir_toll
     name: Toll
@@ -2502,7 +2835,7 @@ moves:
     target_stat_mods: []
     self_stat_mods: [{stat: def, amount: 8}, {stat: res, amount: 8}]
     status_effects: []
-    heal_party: 0.12
+    heal_party: 0.1
     is_buff_move: true
     terrain_effects: []
     tags: [buff, heal]

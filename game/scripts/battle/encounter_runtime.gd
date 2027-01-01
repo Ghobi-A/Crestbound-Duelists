@@ -23,6 +23,10 @@ static func start(encounter_id: String, game_data: Node, game_state: Node) -> En
 	if runtime.encounter.is_empty():
 		push_error("Cannot start unknown encounter '%s'." % encounter_id)
 		return runtime
+	if str(game_state.world_battle.get("opening", "")) != "":
+		# How the fight was joined on the map; the record itself never changes.
+		runtime.encounter = runtime.encounter.duplicate()
+		runtime.encounter["opening"] = str(game_state.world_battle.opening)
 	runtime.inventory = game_state.inventory.duplicate()
 	runtime.configure_objective(game_data)
 	var builds: Array = game_state.encounter_party(runtime.encounter) if game_state.has_method("encounter_party") \
@@ -85,6 +89,9 @@ func build_units(player_builds: Array, enemy_builds: Array, game_data: Node) -> 
 			foe["level"] = level
 		enemy_units.append(BattleUnit.create(foe, "enemy", game_data, i))
 		enemy_units[-1].hp_hidden = bool(encounter.get("hide_hp", false))
+		# Encounter opening: foes caught from behind start the first round Exposed. Mirrors Python.
+		if str(encounter.get("opening", "")) == "surprise":
+			enemy_units[-1].apply_status("exposed", 1)
 
 
 func all_units() -> Array:

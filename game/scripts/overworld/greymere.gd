@@ -1,6 +1,5 @@
 extends WorldLocation
 ## Greymere story integration; map construction is owned by WorldLocation.
-const PARTY_SETUP_SCENE := "res://scenes/ui/party_setup.tscn"
 
 func _location_started() -> void:
 	if GameState.has_flag("post_battle_scene_pending"):

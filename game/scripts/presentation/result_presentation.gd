@@ -43,9 +43,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 	var weak := GameState.weak_retry() if _choices.size() > 1 else {}
 	_choice_top = 66.0
 	if not weak.is_empty():
-		# Retrying from a sliver of HP repeats the loss: lead with recovery.
-		_choice_top = 76.0
-		_cursor = 1
+		_choice_top = 76.0   # room for why it went the way it did
 	var footer_y := 58.0
 	var rows := _reward_rows(rewards) if victory else []
 	if victory:
@@ -84,7 +82,7 @@ func show_result(victory: bool, rewards: Array = [], can_retry := false, silent 
 		UiStyle.draw_ornament(banner, Vector2(middle, 47), 2.4, accent.lightened(0.3)))
 	_label(banner, Rect2(0, 21, WIDTH, 26), key.to_upper(), 20, ink, UiStyle.DISPLAY, HORIZONTAL_ALIGNMENT_CENTER, 3)
 	if not victory:
-		_label(banner, Rect2(0, 51, WIDTH, 10), "Retry keeps your pre-battle HP and items." if can_retry else "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
+		_label(banner, Rect2(0, 51, WIDTH, 10), "Retry starts rested, with your items back." if can_retry else "The party has fallen", 7, UiStyle.TEXT_DIM, UiStyle.REGULAR)
 	if not weak.is_empty():
 		_label(banner, Rect2(0, 62, WIDTH, 10), "%s began this fight at %d / %d HP." % [weak.name, weak.hp, weak.max], 7, UiStyle.HP_LOW, UiStyle.MEDIUM)
 	if victory:

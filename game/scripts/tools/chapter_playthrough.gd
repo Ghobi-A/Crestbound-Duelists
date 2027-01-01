@@ -106,11 +106,13 @@ func _hold(action: String) -> void:
 	_release()
 	held = action
 	Input.action_press(action)
+	Input.action_press("run")   # the corner of the screen says how; everyone does
 
 
 func _release() -> void:
 	if held != "":
 		Input.action_release(held)
+		Input.action_release("run")
 		held = ""
 
 
@@ -410,11 +412,14 @@ func _go(map: WorldLocation, errand: Dictionary) -> void:
 		await_shot = ""
 	var player := map._player
 	var stuck := 0
+	var known := GameState.flags.size()
 	while is_instance_valid(map) and get_tree().current_scene == map and not map.movement_blocked():
 		_track_progress()
 		if ended:
 			_release()
 			return
+		if errand.why == "marker" and GameState.flags.size() != known:
+			return   # what the marker showed has moved on (a goat, say): look again
 		var path := _path(map, player.tile, target)
 		if path.is_empty():
 			_release()

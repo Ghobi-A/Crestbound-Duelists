@@ -29,6 +29,8 @@ const PALETTES := {
 	"pale_glass": [Color("0e3f5e"), Color("58cfee"), Color("ffffff"), Color("d6c9ff")],
 	"verdant": [Color("0b3d1c"), Color("48cf62"), Color("f3ffd6"), Color("c8f06a")],
 	"unsettled": [Color("2a0d4a"), Color("a66bff"), Color("ffe9a8"), Color("ffc64a")],
+	"riven": [Color("2b0f45"), Color("ffae2c"), Color("fff3c4"), Color("a066ff")],
+	"beast": [Color("30070a"), Color("d9cfc0"), Color("ffffff"), Color("ff5b3a")],
 	"plain": [Color("4a4034"), Color("d8c49a"), Color("ffffff"), Color("fff1c8")],
 }
 
@@ -78,7 +80,13 @@ class Quad extends ColorRect:
 
 
 static func palette(unit: BattleUnit) -> Array:
-	## The Crest's colours. A caster with no Crest still throws its class's own.
+	## The Crest's colours. A caster with no Crest still throws its class's own,
+	## and what never had one has the colours of what it is.
+	var key := unit.sprite_key()
+	if key.begins_with("riven_") and key != "riven_raider" or key == "sealed_choir":
+		return PALETTES.riven
+	if key == "greymaw":
+		return PALETTES.beast
 	if unit.crest_record.is_empty() and unit.class_id in ["mage", "sorcerer"]:
 		return PALETTES.ember if unit.class_id == "mage" else PALETTES.violet_black
 	return PALETTES.get(str(unit.crest_record.get("visual_theme", {}).get("palette", "")), PALETTES.plain)
@@ -150,10 +158,10 @@ static func jet(parent: Node, from: Vector2, to: Vector2, width: float, colours:
 	return torrent
 
 
-static func pillar(parent: Node, foot: Vector2, height: float, width: float, colours: Array, z: int, hold := 0.18, params := {}) -> Quad:
+static func pillar(parent: Node, foot: Vector2, height: float, width: float, colours: Array, z: int, hold := 0.18, params := {}, fall := 0.40) -> Quad:
 	var settings := {"flare": -0.35, "speed": 6.0}
 	settings.merge(params, true)
-	return jet(parent, foot + Vector2(0, 3), foot - Vector2(0, height), width, colours, z, 0.11, hold, 0.40, settings)
+	return jet(parent, foot + Vector2(0, 3), foot - Vector2(0, height), width, colours, z, 0.11, hold, fall, settings)
 
 
 static func wave(parent: Node, foot: Vector2, size: Vector2, facing: float, colours: Array, z: int) -> Quad:

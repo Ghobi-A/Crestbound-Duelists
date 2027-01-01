@@ -192,7 +192,8 @@ func _setup_animated_sprite(record: Dictionary) -> bool:
 	_frame_w = int(sidecar.frame_width)
 	_frame_h = int(sidecar.frame_height)
 	_columns = int(sidecar.get("columns", 0))
-	_states = sidecar.states
+	_states = sidecar.states.duplicate()
+	_states.merge(sidecar.get("borrowed", {}))   # clips made of frames it already has
 	_anchor = Vector2(sidecar.anchor[0], sidecar.anchor[1])
 	var manifest := CharacterPresentation.manifest()
 	_display_scale = float(manifest.get("battle_body_display", 39)) / maxf(1.0, float(sidecar.body_height))
@@ -543,6 +544,8 @@ func _apply_frame() -> void:
 		return
 	var state: Dictionary = _effective_state(_state)
 	var index := int(state.get("start", 0)) + _frame
+	if state.has("frames"):
+		index = int(state.frames[mini(_frame, state.frames.size() - 1)])
 	if _columns > 0:
 		_sprite.texture = _awake_texture if state.has("awakened") else _base_texture
 		_sprite.region_rect = Rect2((index % _columns) * _frame_w, (index / _columns) * _frame_h, _frame_w, _frame_h)
@@ -921,6 +924,13 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 			load_pose = Vector2(-facing * 3.0, 1.0)
 			waypoint = motion * 0.52 + Vector2(0, -3)
 			follow = Vector2(-facing * 3.0, 0)
+		"toll":
+			# A standing stone: it only shudders, down and then up.
+			anticipation = 0.60
+			load_pose = Vector2(-facing * 1.0, 2)
+			waypoint = Vector2(0, 3)
+			follow = Vector2(0, -2)
+			recovery = 0.30
 		"sweep":
 			# Undercut Sweep: drop low, skim in under the guard, rise out of it.
 			anticipation = 0.30
@@ -1025,6 +1035,7 @@ func _animate_attack(motion: Vector2, contact: float, style: String, heavy: bool
 	_queue_trail(style, heavy, load_time, approach + release)
 	var profiles := {
 		"sweep": [Vector2(1.13, 0.77), -17.0, Vector2(1.16, 0.82), 22.0, 15.0],
+		"toll": [Vector2(1.03, 0.96), 0.0, Vector2(0.97, 1.05), 0.0, 0.0],
 		"bow": [Vector2(0.94, 1.05), -12.0, Vector2(1.08, 0.96), 4.0, -6.0],
 		"storm": [Vector2(0.92, 1.05), -27.0, Vector2(1.09, 1.09), 28.0, 8.0],
 		"cleave": [Vector2(1.08, 0.89), -13.0, Vector2(1.12, 0.98), 15.0, 10.0],
@@ -1143,6 +1154,11 @@ func _emit_done(state: String) -> void:
 	animation_finished.emit(state)
 
 
+func shown_sprite() -> Sprite2D:
+	## Whatever picture stands for this unit now (the HD-2D stage casts its shadow).
+	return _sprite if _sprite != null else _entity_sprite
+
+
 func _draw_contact_shadow() -> void:
 	## Grounds every unit on the arena floor. Sized from the manifest's
 	## frame width rather than a fixed constant, so a future sprite-size
@@ -1155,8 +1171,9 @@ func _draw_contact_shadow() -> void:
 	var feet := Vector2(0.0, _feet_y)  # roughly where the sprite's feet sit below home_position
 	var soft := _soft_shadow_texture()
 	var cast := Vector2(half_w * 0.16, half_h * 0.22)
-	draw_texture_rect(soft, Rect2(feet + cast - Vector2(half_w * 1.18, half_h * 1.12),
-		Vector2(half_w * 2.36, half_h * 2.24)), false, Color(1, 1, 1, 0.74))
+	if not GraphicsSettings.hd2d():      # there the sun casts it
+		draw_texture_rect(soft, Rect2(feet + cast - Vector2(half_w * 1.18, half_h * 1.12),
+			Vector2(half_w * 2.36, half_h * 2.24)), false, Color(1, 1, 1, 0.74))
 	draw_texture_rect(soft, Rect2(feet - Vector2(half_w * 0.62, half_h * 0.55),
 		Vector2(half_w * 1.24, half_h * 1.1)), false, Color(1, 1, 1, 0.66))
 

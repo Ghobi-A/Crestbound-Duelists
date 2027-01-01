@@ -11,7 +11,7 @@ ROUTE = WORLD["route_01"]
 
 
 def test_route_dimensions_and_bidirectional_safe_spawns():
-    assert len(ROUTE["rows"]) == 35 and all(len(row) == 60 for row in ROUTE["rows"])
+    assert len(ROUTE["rows"]) == 35 and all(len(row) == 88 for row in ROUTE["rows"])
     for source, dest in [("greymere", "route_01"), ("route_01", "greymere")]:
         exit = next(
             d for d in WORLD[source]["exits"] if d["destination_location"] == dest

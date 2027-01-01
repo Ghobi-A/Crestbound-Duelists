@@ -8,9 +8,10 @@ var targets: Array = []
 var index := 0
 
 
-func open(attacker: BattleUnit, runtime: EncounterRuntime) -> bool:
+func open(attacker: BattleUnit, runtime: EncounterRuntime, preferred: BattleUnit = null) -> bool:
+	## Opens on `preferred` (whoever was struck last) while it still stands.
 	targets = runtime.living("enemy" if attacker.team == "player" else "player")
-	index = 0
+	index = maxi(0, targets.find(preferred))
 	return not targets.is_empty()
 
 

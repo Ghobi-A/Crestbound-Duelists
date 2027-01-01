@@ -17,7 +17,7 @@ MOVES = {m["id"]: m for m in yaml.safe_load((ROOT / "data/moves.yaml").read_text
 CLASSES = {c["id"]: c for c in yaml.safe_load((ROOT / "data/classes.yaml").read_text())["classes"]}
 TAKES = builder.battle_takes
 FORMS = sorted(TAKES.AWAKENED)
-ANIMATED = sorted(p.name for p in builder.SOURCES.iterdir() if p.is_dir())
+ANIMATED = sorted([p.name for p in builder.SOURCES.iterdir() if p.is_dir()] + list(builder.DYED))
 
 
 def _sheet(name):
@@ -64,7 +64,7 @@ def test_every_state_fits_its_sheet_and_frames_are_not_empty():
             # Story-only figures (and Joey, who never attacks) hold their idle
             # pose for the states they have no frames for.
             held = (state in builder.STATES and state not in TAKES.NORMAL.get(name, {})
-                    and not list((builder.SOURCES / name).glob(f"{state}_*.png")))
+                    and not list((builder.SOURCES / builder.DYED.get(name, [name])[0]).glob(f"{state}_*.png")))
             assert not held or name in builder.NEW_RECORDS, (name, state)
             assert info["count"] >= (1 if held else 4), (name, state)
             assert info["start"] + info["count"] <= min(capacity, sidecar["frame_count"]), (name, state)

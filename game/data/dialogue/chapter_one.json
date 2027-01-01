@@ -117,6 +117,17 @@
   {
    "speaker": "Joey",
    "lines": [
+    "South road. I'd be there already, but Ma's at the window. I'm being innocent at her."
+   ],
+   "portrait": "joey",
+   "show_if": [
+    "duchess_asked",
+    "!duchess_found"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
     "So. Funny thing. I may have bet a traveller that you could beat the Wandering Challenger.",
     "Twice. In one day. On the south road.",
     "He's very confident. I was more confident. Please don't make me a liar."
@@ -612,7 +623,8 @@
    "speaker": "Lena",
    "lines": [
     "That's the right one. You did know.",
-    "Here. Clearwater, for a hex or a fever. Don't save it for a special occasion."
+    "Here. Clearwater, for a hex or a fever. Don't save it for a special occasion.",
+    "And breathe, Kai. You hold your breath when somebody hits you. In for four, out for six. Show me. Again."
    ],
    "portrait": "lena",
    "effects": {
@@ -815,6 +827,424 @@
    }
   }
  ],
+ "duchess_missing": [
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Kai. Kai. I counted the goats again."
+   ],
+   "portrait": "joey",
+   "staging": "scene"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "There were five."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "There were five. There are supposed to be six. I stopped counting at five because I was so pleased about it."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Which one's missing?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "...Duchess."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Somewhere across the square, Danfor puts a hand to his hat."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "She went out of the south gate like she had an appointment. Ma doesn't know yet. Ma can't know, Kai."
+   ],
+   "portrait": "joey",
+   "choices": [
+    {
+     "label": "I'll find her.",
+     "next": "duchess_kind"
+    },
+    {
+     "label": "Lena says you find the next one yourself.",
+     "next": "duchess_lena"
+    }
+   ]
+  }
+ ],
+ "duchess_kind": [
+  {
+   "speaker": "Joey",
+   "lines": [
+    "You're the best friend a man ever lost a goat with. I'll be right behind you. I'll just tell Ma something first. Something else."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Silas told me to keep off the ridge."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "She's on the road. The road isn't the ridge. The road's only near the ridge."
+   ],
+   "portrait": "joey",
+   "effects": {
+    "flags": [
+     "duchess_asked"
+    ]
+   }
+  }
+ ],
+ "duchess_lena": [
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Lena's right. I'll find her. You'll just be there first, being faster."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Silas told me to keep off the ridge."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "She's on the road. The road isn't the ridge. The road's only near the ridge."
+   ],
+   "portrait": "joey",
+   "effects": {
+    "flags": [
+     "duchess_asked"
+    ]
+   }
+  }
+ ],
+ "duchess_tied": [
+  {
+   "speaker": "",
+   "lines": [
+    "Duchess is tied to a crate. The crate has already lost a corner. She looks at you as if you were late."
+   ]
+  }
+ ],
+ "duchess_camp": [
+  {
+   "speaker": "",
+   "lines": [
+    "Two people are arguing at a fire. Duchess is tied to a crate beside them. The crate has already lost a corner."
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "That's a champion, that is. Look at the shoulders on her. That's a hundred-crown goat."
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "It ate the map, Hobb."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "That's my friend's goat."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Is it? Has it got his name on?"
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "DUCHESS!"
+   ],
+   "portrait": "joey",
+   "arrives": true
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Joey comes round the bend at a run, with a pocketful of stones and nothing at all to do next."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I'm here. I'm helping. Before you say anything..."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Don't say you've got a plan."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I've got stones."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Two of you. Two of us. I hate it when that comes out even."
+   ],
+   "choices": [
+    {
+     "label": "Stay behind me, Joey.",
+     "effects": {
+      "battle": "route01_rustlers"
+     }
+    },
+    {
+     "label": "Give me a minute."
+    }
+   ]
+  }
+ ],
+ "duchess_loose": [
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "Take her. Take her! She bites in the night!"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "She ate the MAP, Hobb."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "They go west without their pan. Joey unties the rope. Later he will call this a decision."
+   ]
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "There. Good girl. Now we just walk her nicely ho—"
+   ],
+   "portrait": "joey",
+   "effects": {
+    "flags": [
+     "duchess_loose"
+    ]
+   }
+  }
+ ],
+ "duchess_hollow": [
+  {
+   "speaker": "",
+   "lines": [
+    "Duchess stands in front of a crack in the rock. She isn't eating. She isn't doing anything."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "She always does something."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Then you feel it. It comes up through your boots: one long note, too low to hear."
+   ],
+   "effects": {
+    "sfx": "world/tremor"
+   }
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "The ground's humming."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "That's wind. In the... in the rock. It does that. So I'd imagine."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "On a ledge just inside the crack there is a candle stub, and three bronze washers laid out from smallest to largest.",
+    "You look at Joey. Joey looks at the sky."
+   ],
+   "choices": [
+    {
+     "label": "How long have you been going down there?",
+     "next": "duchess_years"
+    },
+    {
+     "label": "Say nothing.",
+     "next": "duchess_quiet"
+    }
+   ]
+  }
+ ],
+ "duchess_years": [
+  {
+   "speaker": "Joey",
+   "lines": [
+    "...Years. Only the top bit. It's old junk, Kai. Gell gives me two crowns apiece and doesn't ask."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Nobody goes down there again. Not until I've talked to Silas."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Nobody. Absolutely. I promise."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He means it. You can tell, because he's so sorry about it.",
+    "For a moment the hum has a shape to it, like somebody about to say your name.",
+    "Duchess sneezes. Then it is only the wind again."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Home. All three of us."
+   ],
+   "portrait": "player",
+   "effects": {
+    "flags": [
+     "duchess_found"
+    ],
+    "rewards": {
+     "xp": 8,
+     "items": {
+      "potion": 1
+     }
+    },
+    "travel": {
+     "location": "greymere",
+     "spawn": "route_return"
+    }
+   }
+  }
+ ],
+ "duchess_quiet": [
+  {
+   "speaker": "Joey",
+   "lines": [
+    "...You're not going to ask?"
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Would you tell me?"
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "I'd tell you something."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Nobody goes down there again. Not until I've talked to Silas."
+   ],
+   "portrait": "player"
+  },
+  {
+   "speaker": "Joey",
+   "lines": [
+    "Nobody. Absolutely. I promise."
+   ],
+   "portrait": "joey"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He means it. You can tell, because he's so sorry about it.",
+    "For a moment the hum has a shape to it, like somebody about to say your name.",
+    "Duchess sneezes. Then it is only the wind again."
+   ]
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "Home. All three of us."
+   ],
+   "portrait": "player",
+   "effects": {
+    "flags": [
+     "duchess_found"
+    ],
+    "rewards": {
+     "xp": 8,
+     "items": {
+      "potion": 1
+     }
+    },
+    "travel": {
+     "location": "greymere",
+     "spawn": "route_return"
+    }
+   }
+  }
+ ],
  "gell_talk": [
   {
    "speaker": "Gell",
@@ -878,6 +1308,35 @@
      "gell_crates_asked"
     ]
    }
+  },
+  {
+   "speaker": "Gell",
+   "lines": [
+    "And you're not walking that road with nothing in your pocket. Take one of these. One. I'm generous, I'm not Senna."
+   ],
+   "portrait": "gell",
+   "choices": [
+    {
+     "label": "The whetstone: Edge hits harder.",
+     "effects": {
+      "rewards": {
+       "equipment": [
+        "whetstone_token"
+       ]
+      }
+     }
+    },
+    {
+     "label": "The hobnail: Impact hits harder.",
+     "effects": {
+      "rewards": {
+       "equipment": [
+        "lucky_hobnail"
+       ]
+      }
+     }
+    }
+   ]
   }
  ],
  "gell_thimble": [
@@ -901,6 +1360,35 @@
      "gell_crates_asked"
     ]
    }
+  },
+  {
+   "speaker": "Gell",
+   "lines": [
+    "And you're not walking that road with nothing in your pocket. Take one of these. One. I'm generous, I'm not Senna."
+   ],
+   "portrait": "gell",
+   "choices": [
+    {
+     "label": "The whetstone: Edge hits harder.",
+     "effects": {
+      "rewards": {
+       "equipment": [
+        "whetstone_token"
+       ]
+      }
+     }
+    },
+    {
+     "label": "The hobnail: Impact hits harder.",
+     "effects": {
+      "rewards": {
+       "equipment": [
+        "lucky_hobnail"
+       ]
+      }
+     }
+    }
+   ]
   }
  ],
  "senna_talk": [
@@ -969,13 +1457,20 @@
   {
    "speaker": "",
    "lines": [
+    "You tell Silas. He listens to all of it and asks you nothing, which is worse.",
+    "Duchess goes back in her pen. All evening she stands with her face to the ridge."
+   ],
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
     "That night the ground hums. Not a quake. A note, low enough to feel in your teeth.",
     "By morning every dog in Greymere is barking at the ridge, and the spring water tastes of iron."
    ],
    "effects": {
     "sfx": "world/tremor"
-   },
-   "staging": "scene"
+   }
   },
   {
    "speaker": "Elder Silas",
@@ -1122,6 +1617,39 @@
   {
    "speaker": "Danfor",
    "lines": [
+    "That man with the hat. Is he yours? He's stood in the square all day, looking at you.",
+    "If you've promised him something, now's the time. It'll be dusk soon."
+   ],
+   "portrait": "danfor",
+   "staging": "scene",
+   "show_if": [
+    "wick_asked",
+    "!wick_helped"
+   ],
+   "choices": [
+    {
+     "label": "\"Give me an hour.\"",
+     "next": "danfor_waits"
+    },
+    {
+     "label": "\"It'll have to wait.\""
+    }
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Your Hobb's told me all of it. Twice. He does the voices."
+   ],
+   "portrait": "danfor",
+   "staging": "scene",
+   "show_if": [
+    "hobb_stays"
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
     "Dusk already. Kai, have you seen Joey? His ma says he went out with a sack and a guilty face."
    ],
    "portrait": "danfor",
@@ -1164,7 +1692,8 @@
   {
    "speaker": "Kai",
    "lines": [
-    "He went down. For his... things. He's been going down for years."
+    "He went down. For his... things. He's been going down for years.",
+    "He promised me."
    ],
    "portrait": "player"
   },
@@ -1180,16 +1709,38 @@
     "flags": [
      "incident_started"
     ]
-   },
+   }
+  },
+  {
+   "speaker": "Kai",
+   "lines": [
+    "It's already got half my name."
+   ],
+   "portrait": "player",
+   "show_if": [
+    "heard_the_note"
+   ]
+  },
+  {
+   "speaker": "Elder Silas",
+   "lines": [
+    "Then don't give it the other half."
+   ],
+   "portrait": "silas",
+   "show_if": [
+    "heard_the_note"
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "You're not going into that without a rope."
+   ],
+   "portrait": "danfor",
    "choices": [
     {
      "label": "Go after Joey.",
-     "effects": {
-      "travel": {
-       "location": "court_stair",
-       "spawn": "entrance"
-      }
-     }
+     "next": "the_rope"
     },
     {
      "label": "Not yet."
@@ -1253,6 +1804,15 @@
    "speaker": "",
    "lines": [
     "The name comes back three times from three directions. None of them sound like you."
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Something comes down the rope behind you, knocking on every stone."
+   ],
+   "show_if": [
+    "rope_held"
    ]
   }
  ],
@@ -1615,6 +2175,15 @@
     "Nobody dead. Nobody. I counted twice."
    ],
    "portrait": "danfor"
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I never let go. I'd like that written down."
+   ],
+   "show_if": [
+    "wick_helped"
+   ]
   },
   {
    "speaker": "Lena",
@@ -2018,6 +2587,17 @@
   }
  ],
  "almyra_aftermath": [
+  {
+   "speaker": "Warden Almyra",
+   "lines": [
+    "Danfor sent me a statement about a man in good boots. It's eleven pages, and nine of them are about a pan.",
+    "Somebody knew the day my fence was going up. That's a short list, Kai. Thank you."
+   ],
+   "portrait": "elara",
+   "show_if": [
+    "hobb_stays"
+   ]
+  },
   {
    "speaker": "Warden Almyra",
    "lines": [
@@ -3292,6 +3872,151 @@
      "next": "class_confirm_neutral"
     }
    ]
+  }
+ ],
+ "danfor_waits": [
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "An hour. I'll count it."
+   ],
+   "portrait": "danfor"
+  }
+ ],
+ "the_rope": [
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Rope! Somebody find me a rope!"
+   ],
+   "portrait": "danfor",
+   "staging": "scene"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "There's a survey line on the Avelan wagon. Danfor has it cut free before anybody can say whose it is."
+   ],
+   "show_if": [
+    "!wick_helped"
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I've got one. It's been chewed. It holds."
+   ],
+   "show_if": [
+    "wick_helped"
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Who's on the other end?"
+   ],
+   "portrait": "danfor"
+  },
+  {
+   "speaker": "Lena",
+   "lines": [
+    "I am."
+   ],
+   "portrait": "lena",
+   "show_if": [
+    "herbs_delivered"
+   ]
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "Ferris puts his lamp down. Nobody in Greymere has ever seen him do that. He takes hold."
+   ],
+   "show_if": [
+    "ferris_ledger_returned"
+   ]
+  },
+  {
+   "speaker": "Goodwife Senna",
+   "lines": [
+    "Move up. I lift pans bigger than you."
+   ],
+   "portrait": "senna",
+   "show_if": [
+    "crates_delivered"
+   ]
+  },
+  {
+   "speaker": "Wandering Challenger",
+   "lines": [
+    "He owes me a third go. He has to come back for that."
+   ],
+   "show_if": [
+    "joey_wager_won"
+   ]
+  },
+  {
+   "speaker": "Hobb",
+   "lines": [
+    "I'm in custody."
+   ],
+   "show_if": [
+    "hobb_stays"
+   ]
+  },
+  {
+   "speaker": "Danfor",
+   "lines": [
+    "Pull, then."
+   ],
+   "portrait": "danfor",
+   "show_if": [
+    "hobb_stays"
+   ]
+  },
+  {
+   "speaker": "Gell",
+   "lines": [
+    "My back! You all know about my back."
+   ],
+   "portrait": "gell"
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "He takes hold anyway."
+   ]
+  },
+  {
+   "speaker": "Wick",
+   "lines": [
+    "I've got this end, Kai. I'm not putting it down."
+   ],
+   "show_if": [
+    "wick_helped"
+   ],
+   "effects": {
+    "rewards": {
+     "passives": [
+      "other_end"
+     ]
+    }
+   }
+  },
+  {
+   "speaker": "",
+   "lines": [
+    "You climb down through the broken arch."
+   ],
+   "effects": {
+    "flags": [
+     "rope_held"
+    ],
+    "travel": {
+     "location": "court_stair",
+     "spawn": "entrance"
+    }
+   }
   }
  ]
 }

@@ -393,8 +393,12 @@ func _apply_class(class_id: String) -> void:
 	kai["crest_id"] = player_crest_id
 	kai["sprite_key"] = "aren/%s" % class_id
 	kai["position"] = default_position_for(class_id)
+	var techniques := learned_techniques(kai)
 	kai["loadout"] = GameData.get_class_record(class_id).get("move_ids", []).duplicate()
 	kai["unlocked_moves"] = GameData.get_class_record(class_id).get("move_ids", []).duplicate()
+	# The Crest replaces the kit he was handed, not what people taught him.
+	for move_id in techniques:
+		unlock_move("kai", str(move_id))
 	class_xp[class_id] = int(class_xp.get(class_id, 0))
 	for move_id in mastery_moves_learned(class_id):
 		unlock_move("kai", str(move_id))
@@ -486,6 +490,29 @@ func unlock_move(member_id: String, move_id: String) -> bool:
 		return false
 	entry.unlocked_moves.append(move_id)
 	return true
+
+
+func learned_techniques(kai: Dictionary) -> Array:
+	## What people taught Kai on the road: his own moves that no story kit
+	## hands him. They stay his whatever Crest he takes.
+	var handed: Array = []
+	for cast_id in ["kai_unbonded", "kai_unsettled"]:
+		handed.append_array(cast_build(cast_id).get("move_ids", []))
+	return kai.get("unlocked_moves", []).filter(func(m): return str(GameData.get_move(str(m)).get("class_id", "")) == "kai" and not handed.has(m))
+
+
+func learn_move(member_id: String, move_id: String) -> String:
+	## Unlocks a move and, when a loadout slot is free, equips it, so a new
+	## technique is ready in the very next fight. Returns the reward line.
+	if not unlock_move(member_id, move_id):
+		return ""
+	var move_name := str(GameData.get_move(move_id).get("name", move_id))
+	var equipped := equipped_moves(member(member_id)).duplicate()
+	if equipped.size() < 4:
+		equipped.append(move_id)
+		if set_loadout(member_id, equipped):
+			return "New move: %s, equipped" % move_name
+	return "New move: %s. Equip it from Abilities" % move_name
 
 
 func set_loadout(member_id: String, move_ids: Array) -> bool:
@@ -630,6 +657,14 @@ func equip(member_id: String, piece_id: String, slot := "accessory") -> bool:
 	return true
 
 
+func wear_if_bare(piece_id: String) -> bool:
+	## A first find goes straight on, so it is never forgotten in the bag.
+	## Kai only, and only into an empty slot; nothing worn is ever swapped.
+	var kai := member("kai")
+	var slot := str(GameData.get_equipment(piece_id).get("slot", "accessory"))
+	return not kai.is_empty() and worn_in(kai, slot) == "" and equip("kai", piece_id)
+
+
 func _drop_unsuitable_gear(entry: Dictionary) -> void:
 	## After a class change: gear the new class can't wear goes back in the bag.
 	for slot in GEAR_SLOTS:
@@ -670,8 +705,16 @@ func quest_state(quest: Dictionary) -> String:
 		return "hidden"
 	for step in quest.get("steps", []):
 		if not has_flag(str(step.flag)):
-			return "active"
+			return "hidden" if _lapsed(quest) else "active"
 	return "complete"
+
+
+func _lapsed(quest: Dictionary) -> bool:
+	## Some people can't wait: past a story stage, an errand nobody got to is
+	## over, and the journal lets go of it (data: `lapses: {at, unless}`).
+	var ends: Dictionary = quest.get("lapses", {})
+	return not ends.is_empty() and not has_flag(str(ends.get("unless", ""))) \
+			and stage_index(story_stage) >= stage_index(str(ends.at))
 
 
 func quest_steps_done(quest: Dictionary) -> int:
@@ -691,6 +734,13 @@ func _update_quests(flag_name: String) -> void:
 				stepped = true
 		if not started and not stepped:
 			continue
+		# A story that sets off at once (data: `guides: <step flag>`) is what
+		# the HUD follows until that step, unless the player pinned another.
+		if quest.has("guides"):
+			if started and tracked_quest_id == "":
+				tracked_quest_id = str(quest.id)
+			elif flag_name == str(quest.guides) and tracked_quest_id == str(quest.id):
+				tracked_quest_id = ""
 		var state := quest_state(quest)
 		if state == "complete" and not quests_rewarded.has(str(quest.id)):
 			quests_rewarded.append(str(quest.id))
@@ -767,7 +817,7 @@ func apply_rewards(reward: Dictionary) -> Array:
 	for charm_id in reward.get("equipment", []):
 		if not equipment_owned.has(charm_id):
 			equipment_owned.append(charm_id)
-			lines.append("Charm: %s" % str(GameData.get_equipment(str(charm_id)).get("name", charm_id)))
+			lines.append("Charm: %s%s" % [str(GameData.get_equipment(str(charm_id)).get("name", charm_id)), " (worn)" if wear_if_bare(str(charm_id)) else ""])
 	for passive_id in reward.get("passives", []):
 		var kai := member("kai")
 		if not kai.is_empty() and not kai.get("passives", []).has(passive_id):
@@ -777,8 +827,9 @@ func apply_rewards(reward: Dictionary) -> Array:
 			var passive := GameData.get_passive(str(passive_id))
 			lines.append("%s: %s" % [str(passive.get("category", "ability")).capitalize(), str(passive.get("name", passive_id))])
 	for move_id in reward.get("unlocks", []):
-		if unlock_move("kai", str(move_id)):
-			lines.append("New move: %s" % str(GameData.get_move(str(move_id)).get("name", move_id)))
+		var learned := learn_move("kai", str(move_id))
+		if learned != "":
+			lines.append(learned)
 	for flag_name in reward.get("flags", []):
 		set_flag(str(flag_name))
 	return lines
@@ -835,6 +886,13 @@ func restore_retry_snapshot() -> void:
 	inventory = retry_snapshot.inventory.duplicate()
 
 
+func ready_retry() -> void:
+	## Try again: the supplies the battle began with, and everyone rested, so
+	## a second attempt is never harder than the first.
+	restore_retry_snapshot()
+	recover_party()
+
+
 func store_battle_results(units: Array, battle_inventory: Dictionary) -> void:
 	## Carry HP (at least 1) and spent items out of a won or fled battle.
 	for unit in units:
@@ -854,7 +912,7 @@ func badly_hurt(entry: Dictionary, hp: int) -> bool:
 
 func weak_retry() -> Dictionary:
 	## The first Duelist whose last battle began badly hurt: {name, hp, max},
-	## or {}. Retry restores exactly that HP, so the results screen says so.
+	## or {}. The results screen says so, since Retry starts rested instead.
 	for entry in party:
 		if retry_snapshot.get("hp", {}).has(str(entry.id)):
 			var hp := int(retry_snapshot.hp[str(entry.id)])
@@ -936,9 +994,10 @@ func collect_world_item(item: Dictionary) -> String:
 		var charm := GameData.get_equipment(charm_id)
 		if charm.is_empty(): return "These supplies are unavailable."
 		if not equipment_owned.has(charm_id): equipment_owned.append(charm_id)
+		var worn := wear_if_bare(charm_id)
 		set_flag(flag)
 		SaveManager.save_game()
-		return "Found a charm: %s." % str(charm.name)
+		return "Found a charm: %s.%s" % [str(charm.name), " Kai puts it on." if worn else ""]
 	var record := ItemCatalog.get_item(id)
 	if flag == "" or quantity < 1 or record.is_empty(): return "These supplies are unavailable."
 	inventory[id] = int(inventory.get(id, 0)) + quantity
@@ -1051,7 +1110,7 @@ func from_save_dict(data: Dictionary) -> void:
 
 # ── Field battles ────────────────────────────────────────────────────
 
-func begin_world_battle(encounter_id: String, victory_flag: String = "") -> bool:
+func begin_world_battle(encounter_id: String, victory_flag: String = "", opening: String = "") -> bool:
 	if not world_battle.is_empty() or GameData.get_encounter(encounter_id).is_empty() or party.is_empty(): return false
 	var map_data := WorldCatalog.location(location_id)
 	world_battle = {
@@ -1063,6 +1122,7 @@ func begin_world_battle(encounter_id: String, victory_flag: String = "") -> bool
 		"facing": player_facing,
 		"victory_flag": victory_flag,
 		"encounter": encounter_id,
+		"opening": opening,   # "surprise": Kai came at them from behind
 	}
 	pending_encounter = encounter_id
 	location_spawn = ""
@@ -1089,6 +1149,10 @@ func finish_world_battle(outcome: String) -> String:
 		for entry in party: entry.erase("current_hp")
 		location_id = str(context.recovery.location)
 		location_spawn = str(context.recovery.spawn)
+		if str(checkpoint.get("location", "")) == str(context.location):
+			# He rested on this very map: wake there, not back at its gate.
+			location_id = str(checkpoint.location)
+			location_spawn = str(checkpoint.spawn)
 		# Some foes leave you somewhere else entirely (encounter `defeat_return`).
 		var elsewhere: Dictionary = GameData.get_encounter(str(context.get("encounter", ""))).get("defeat_return", {})
 		if not elsewhere.is_empty():

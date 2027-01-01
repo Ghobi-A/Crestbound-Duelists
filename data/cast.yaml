@@ -47,6 +47,7 @@ cast:
     crest_id: azure_crest
     entity_id: storm_lion
     move_ids: [shield_bash, fortify, avalanche, shield_toss]        # lionfall_verdict once Entities are on
+    passives: [wardens_cover]   # "Stay behind my shield when you can": her Brace covers the others
     position: front
     sprite_key: elara
 
@@ -64,8 +65,27 @@ cast:
     class_id: ""
     stats: {hp: 110, atk: 30, def: 38, mag: 20, res: 34, spd: 44}
     position: back
+    move_ids: [joey_point]
     tags: [protected]
     sprite_key: joey
+
+  # The same Joey with a pocket full of stones, on a road he was told not to use.
+  - id: joey_road
+    name: Joey
+    class_id: ""
+    stats: {hp: 82, atk: 50, def: 42, mag: 20, res: 38, spd: 58}
+    move_ids: [joey_stone, joey_point]
+    position: back
+    sprite_key: joey
+
+  # Half of the Goat Rustlers, on the other side for once. He has kept the rope.
+  - id: wick_road
+    name: Wick
+    class_id: ""
+    stats: {hp: 96, atk: 52, def: 44, mag: 24, res: 40, spd: 46}
+    move_ids: [hilt_strike, wick_rope]
+    position: front
+    sprite_key: wick
 
   # ── Greymere and Route 01 ─────────────────────────────────────────
   - id: danfor
@@ -81,9 +101,46 @@ cast:
     name: Roadside Tough
     class_id: warrior
     stat_scale: {hp: 0.3, atk: 0.5}
+    move_ids: [hilt_strike, power_slash, tough_haymaker]
     ai_profile: aggressive
+    phases:
+      - name: Brawling
+        rotation: [{pick: [hilt_strike, power_slash]}, {move: tough_haymaker}]
     position: front
     sprite_key: riven_raider
+
+  # Two people paid by the day to open the ridge before the fence went up.
+  - id: hired_sword
+    name: Hired Sword
+    class_id: guardian
+    stat_scale: {hp: 0.6, atk: 1.05}
+    move_ids: [guard_strike, shield_bash, tough_haymaker]
+    ai_profile: aggressive
+    affinity: {weak: [edge], resist: [impact]}
+    phases:
+      - name: Paid by the Day
+        rotation: [{pick: [guard_strike, shield_bash]}, {move: tough_haymaker}]
+    position: front
+    sprite_key: unbound_mercenary
+
+  - id: ridge_cutter
+    name: The Cutter
+    class_id: sorcerer
+    stat_scale: {hp: 0.6, atk: 0.8, mag: 0.88}
+    move_ids: [flame, hex]
+    ai_profile: disruptive
+    phases:
+      - name: Cutting
+        move_ids: [flame, hex]
+        rotation: [{move: hex}, {move: flame}]
+      # She has stopped. The hill has not.
+      - name: The Hill Answers
+        trigger: {type: hp_below, threshold: 0.5}
+        banner: THE HILL ANSWERS
+        move_ids: [flame, voidfire]
+        rotation: [{move: voidfire}, {move: flame}, {move: flame}]
+    position: back
+    sprite_key: hexbound_adept
 
   - id: greymaw
     name: Old Greymaw
@@ -119,7 +176,10 @@ cast:
     name: Riven Wisp
     class_id: sorcerer
     stat_scale: {hp: 0.55, mag: 0.9}
-    move_ids: [wisp_flicker, wisp_chill]
+    move_ids: [wisp_flicker, wisp_chill, wisp_surge]
+    phases:
+      - name: Adrift
+        rotation: [{pick: [wisp_flicker, wisp_chill]}, {pick: [wisp_flicker, wisp_chill]}, {move: wisp_surge}]
     affinity: {weak: [edge], resist: [arcane], weak_elements: [light, fire], resist_elements: [ice, dark]}
     ai_profile: disruptive
     position: back
@@ -129,7 +189,10 @@ cast:
     name: Riven Husk
     class_id: guardian
     stat_scale: {hp: 0.9}
-    move_ids: [husk_slam, husk_grind]
+    move_ids: [husk_slam, husk_grind, husk_topple]
+    phases:
+      - name: Standing
+        rotation: [{move: husk_slam}, {move: husk_topple}, {pick: [husk_slam, husk_grind]}]
     affinity: {weak: [arcane], resist: [impact], weak_elements: [fire], resist_elements: [earth]}
     passives: [riven_spines]
     ai_profile: aggressive
@@ -140,7 +203,10 @@ cast:
     name: Riven Anchor
     class_id: mage
     stat_scale: {hp: 0.8, spd: 0.6}
-    move_ids: [anchor_pulse, anchor_seal]
+    move_ids: [anchor_pulse, anchor_seal, anchor_knell]
+    phases:
+      - name: Sealed
+        rotation: [{move: anchor_pulse}, {move: anchor_knell}, {pick: [anchor_pulse, anchor_seal]}]
     affinity: {weak: [impact], resist: [edge], weak_elements: [thunder], resist_elements: [dark]}
     ai_profile: defensive
     tags: [target]

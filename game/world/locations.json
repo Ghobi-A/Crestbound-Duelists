@@ -882,7 +882,21 @@
           "verb": "Descend",
           "show_if": [
             "stage>=incident",
-            "stage<aftermath"
+            "stage<aftermath",
+            "!rope_held"
+          ],
+          "dialogue": "the_rope"
+        },
+        {
+          "tile": [
+            17,
+            5
+          ],
+          "verb": "Descend",
+          "show_if": [
+            "stage>=incident",
+            "stage<aftermath",
+            "rope_held"
           ],
           "dialogue": "court_descend"
         },
@@ -1262,6 +1276,119 @@
             "stage>=morning",
             "stage>=village"
           ]
+        },
+        {
+          "name": "Wick",
+          "sprite_key": "traveller",
+          "dialogue": "wick_asks",
+          "tile": [
+            19,
+            15
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=morning",
+            "stage>=cordon",
+            "stage<incident",
+            "route01_rustlers_won",
+            "!wick_helped"
+          ]
+        },
+        {
+          "name": "Wick",
+          "sprite_key": "traveller",
+          "dialogue": "wick_town",
+          "tile": [
+            30,
+            17
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=morning",
+            "stage>=cordon",
+            "stage<incident",
+            "wick_helped"
+          ]
+        },
+        {
+          "name": "Hobb",
+          "sprite_key": "visitor_duelist",
+          "dialogue": "hobb_town",
+          "tile": [
+            22,
+            11
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=morning",
+            "stage>=cordon",
+            "stage<incident",
+            "hobb_stays"
+          ]
+        },
+        {
+          "name": "Wick",
+          "sprite_key": "traveller",
+          "dialogue": "wick_town",
+          "tile": [
+            15,
+            19
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=morning",
+            "stage>=aftermath",
+            "wick_helped"
+          ]
+        },
+        {
+          "name": "Hobb",
+          "sprite_key": "visitor_duelist",
+          "dialogue": "hobb_town",
+          "tile": [
+            28,
+            17
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "stage>=morning",
+            "stage>=aftermath",
+            "hobb_stays"
+          ]
+        },
+        {
+          "name": "Wick",
+          "sprite_key": "traveller",
+          "dialogue": "wick_alone",
+          "tile": [
+            7,
+            25
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "stage>=morning",
+            "stage>=aftermath",
+            "wick_asked",
+            "!wick_helped"
+          ]
         }
       ],
       "lights": [
@@ -1396,24 +1523,23 @@
           ]
         },
         {
+          "id": "duchess_missing",
+          "dialogue": "duchess_missing",
+          "once": false,
+          "show_if": [
+            "stage>=village",
+            "stage<abnormal",
+            "talked_silas_ridge",
+            "!duchess_asked"
+          ]
+        },
+        {
           "id": "abnormal_signs",
           "dialogue": "abnormal_signs",
           "show_if": [
             "stage>=village",
             "stage<abnormal",
-            "talked_silas_ridge",
-            "route01_rowan_defeated"
-          ]
-        },
-        {
-          "id": "abnormal_signs_road",
-          "dialogue": "abnormal_signs",
-          "show_if": [
-            "stage>=village",
-            "stage<abnormal",
-            "route01_rowan_defeated",
-            "route01_squire_defeated",
-            "route01_challenger_defeated"
+            "duchess_found"
           ]
         },
         {
@@ -1435,6 +1561,154 @@
           "dialogue": "aftermath",
           "show_if": [
             "court_sealed_choir_won"
+          ]
+        }
+      ],
+      "barks": [
+        {
+          "id": "wick_shouts",
+          "speaker": "Wick",
+          "area": [
+            9,
+            10,
+            16,
+            12
+          ],
+          "show_if": [
+            "stage>=cordon",
+            "stage<incident",
+            "route01_rustlers_won",
+            "!wick_helped",
+            "!wick_met"
+          ],
+          "lines": [
+            "Oi! Goat lad!",
+            "...Please."
+          ]
+        },
+        {
+          "id": "talk_goat",
+          "speaker": "Tamsin",
+          "area": [
+            20,
+            21,
+            6,
+            4
+          ],
+          "show_if": [
+            "route01_rustlers_won",
+            "stage>=abnormal",
+            "stage<incident"
+          ],
+          "lines": [
+            "Is it true you fought two men over a goat?",
+            "Who won? The goat, I mean."
+          ]
+        },
+        {
+          "id": "talk_wolf",
+          "speaker": "Watchman Orrin",
+          "area": [
+            15,
+            7,
+            9,
+            3
+          ],
+          "show_if": [
+            "greymaw_den_won"
+          ],
+          "lines": [
+            "That's him. That's the one with the tooth."
+          ]
+        },
+        {
+          "id": "talk_inn",
+          "speaker": "From the inn window",
+          "area": [
+            20,
+            20,
+            7,
+            3
+          ],
+          "show_if": [
+            "crates_delivered",
+            "stage>=abnormal",
+            "stage<incident"
+          ],
+          "lines": [
+            "That's the lad who carries things for Gell. Somebody should tell him."
+          ]
+        },
+        {
+          "id": "talk_lena",
+          "speaker": "From Lena's window",
+          "area": [
+            7,
+            21,
+            6,
+            3
+          ],
+          "show_if": [
+            "herbs_delivered",
+            "stage>=abnormal",
+            "stage<incident"
+          ],
+          "lines": [
+            "Out for SIX, Kai. That was four."
+          ]
+        },
+        {
+          "id": "talk_lamps",
+          "speaker": "Old Ferris",
+          "area": [
+            12,
+            25,
+            6,
+            5
+          ],
+          "show_if": [
+            "ferris_ledger_returned",
+            "stage>=abnormal",
+            "stage<incident"
+          ],
+          "lines": [
+            "You're in the ledger now. Under 'oil, saved'."
+          ]
+        },
+        {
+          "id": "talk_after",
+          "speaker": "A neighbour, sweeping",
+          "area": [
+            9,
+            12,
+            16,
+            8
+          ],
+          "show_if": [
+            "seen_aftermath",
+            "stage>=aftermath",
+            "stage<civara"
+          ],
+          "lines": [
+            "Don't stare at his hand.",
+            "You're staring at his hand."
+          ]
+        },
+        {
+          "id": "talk_wick",
+          "speaker": "Gell",
+          "area": [
+            30,
+            16,
+            8,
+            3
+          ],
+          "show_if": [
+            "wick_helped",
+            "stage>=aftermath"
+          ],
+          "lines": [
+            "Best carrier I've had. He brings back the CHANGE, Kai."
           ]
         }
       ]
@@ -3036,41 +3310,41 @@
       "subtitle": "The road beyond home",
       "scene": "res://scenes/overworld/route_01.tscn",
       "rows": [
-        "############################################################",
-        "############################################################",
-        "#########################...............####################",
-        "#########################..~~~~~~~~~~...####################",
-        "#########################..~~~~~~~~~~...####################",
-        "#########################..~~~~~~~~~~...##########.......###",
-        "#####################ff##..~~~~~~~~~~...##########ff.###.###",
-        "#####################ff#ff.~~~~~~~~~~...##########ff.,,,.###",
-        "#################.......ff.................#######...,,,.###",
-        "######.....................................#######...,,,.###",
-        "######............,,,,,,,,,,,,,,,,,,,,,,,..#######...,,,.###",
-        "######..ggggggggg.,,,,,,,,,,,,,,,,,,,,,,,..##ff###...,,,.###",
-        "######..ggggggggg.,,,,,,,,,,,,,,,,,,,,,,,..##ff###...,,,.###",
-        "######..ggggggggg.,,,....gggggggggg...,,,..#######...,,,.###",
-        "###.....ggggggggg.,,,....gggggggggg...,,,#########...,,,.###",
-        "###.....ggggggggg.,,,r...gggggggggg...,,,#########...,,,.###",
-        "###.........,,,...,,,....gggggggggg...,,,#########...,,,.###",
-        "###,,,,,,,,,,,,,,,,,,##..gggggggggg...,,,#...........,,,.###",
-        "###,,,,,,,,,,,,,,,,,,##..ggggggggggr..,,,............,,,.###",
-        "###,,,,,,,,,,,,,,,,,,##...............,,,............,,,.###",
-        "###..................##...............,,,...ggggggg..,,,.###",
-        "###..................##.,,,...........,,,...ggggggg..,,,.###",
-        "###...f|||...........##.,,,.......ff..,,,...ggggggg..,,,.###",
-        "###,,#ff###############.,,,.......ff..,,,...ggggggg..,,,.###",
-        "###,,##################.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.###",
-        "###,,####ff############.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.###",
-        "###......ff....########.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.###",
-        "###..,,,,,,....########..................................###",
-        "###..,,,,,,....########.........................r........###",
-        "###............#################################ff##########",
-        "###............#################################ff##########",
-        "############################################################",
-        "############################################################",
-        "############################################################",
-        "############################################################"
+        "########################################################################################",
+        "########################################################################################",
+        "#########################...............################################################",
+        "#########################..~~~~~~~~~~...################################################",
+        "#########################..~~~~~~~~~~...############################..................##",
+        "#########################..~~~~~~~~~~...##########.......###########..................##",
+        "#####################ff##..~~~~~~~~~~...##########ff.###.###########..................##",
+        "#####################ff#ff.~~~~~~~~~~...##########ff.,,,.###########........,,,.......##",
+        "#################.......ff.................#######...,,,.#.........#........,,,.......##",
+        "######.....................................#######...,,,.#..ff..............,,,.r.....##",
+        "######............,,,,,,,,,,,,,,,,,,,,,,,..#######...,,,.#..ff..............,,,.......##",
+        "######..ggggggggg.,,,,,,,,,,,,,,,,,,,,,,,..##ff###...,,,.#.........#..ff...r,,,.......##",
+        "######..ggggggggg.,,,,,,,,,,,,,,,,,,,,,,,..##ff###...,,,.#.........#..ff....,,,.......##",
+        "######..ggggggggg.,,,....gggggggggg...,,,..#######...,,,.#####~~~~~~........,,,.......##",
+        "###.....ggggggggg.,,,....gggggggggg...,,,#########...,,,.#~~~~~~~~~~~~~~~~~~~=~~~~~~~~##",
+        "###.....ggggggggg.,,,r...gggggggggg...,,,#########...,,,.#~~~~~~~~~~~~~~~~~~~=~~~~~~~~##",
+        "###.........,,,...,,,....gggggggggg...,,,#########...,,,.#####~~~~~~####....,,,.......##",
+        "###,,,,,,,,,,,,,,,,,,##..gggggggggg...,,,#...........,,,.###############....,,,.......##",
+        "###,,,,,,,,,,,,,,,,,,##..ggggggggggr..,,,............,,,.###................,,,.ggggg.##",
+        "###,,,,,,,,,,,,,,,,,,##...............,,,............,,,.###.ff.............,,,.ggggg.##",
+        "###..................##...............,,,...ggggggg..,,,.###.ff.............,,,.ggggg.##",
+        "###..................##.,,,...........,,,...ggggggg..,,,,,,,,,,,,,,,,,,,,,,,,,,.ggggg.##",
+        "###...f|||...........##.,,,.......ff..,,,...ggggggg..,,,,,,,,,,,,,,,,,,,,,,,,,,.ggggg.##",
+        "###,,#ff###############.,,,.......ff..,,,...ggggggg..,,,,,,,,,,,,,,,,,,,,,,,,,,.ggggg.##",
+        "###,,##################.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.###..........................##",
+        "###,,####ff############.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.###.....ggggggggg............##",
+        "###......ff....########.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,.###.....ggggggggg........ff..##",
+        "###..,,,,,,....########..................................###.....ggggggggg........ff..##",
+        "###..,,,,,,....########.........................r........###.....ggggggggg............##",
+        "###............#################################ff######################################",
+        "###............#################################ff######################################",
+        "########################################################################################",
+        "########################################################################################",
+        "########################################################################################",
+        "########################################################################################"
       ],
       "music_id": "greymere_route",
       "ambience_id": "route",
@@ -3125,6 +3399,27 @@
           ]
         },
         {
+          "asset": "route_fence",
+          "tile": [
+            4,
+            16
+          ]
+        },
+        {
+          "asset": "route_fence",
+          "tile": [
+            8,
+            16
+          ]
+        },
+        {
+          "asset": "route_fence",
+          "tile": [
+            10,
+            16
+          ]
+        },
+        {
           "asset": "hedge",
           "tile": [
             6,
@@ -3151,6 +3446,106 @@
             5,
             30
           ]
+        },
+        {
+          "asset": "route_sign",
+          "tile": [
+            58,
+            20
+          ]
+        },
+        {
+          "asset": "camp_fire",
+          "tile": [
+            66,
+            19
+          ]
+        },
+        {
+          "asset": "crates",
+          "tile": [
+            70,
+            20
+          ]
+        },
+        {
+          "asset": "court_pack",
+          "tile": [
+            63,
+            19
+          ]
+        },
+        {
+          "asset": "bridge",
+          "tile": [
+            77,
+            15
+          ]
+        },
+        {
+          "asset": "barrels",
+          "tile": [
+            84,
+            26
+          ]
+        },
+        {
+          "asset": "ridge_crack",
+          "tile": [
+            77,
+            5
+          ]
+        },
+        {
+          "asset": "ridge_face",
+          "tile": [
+            72,
+            5
+          ]
+        },
+        {
+          "asset": "ridge_face",
+          "tile": [
+            82,
+            5
+          ]
+        },
+        {
+          "asset": "route_rock",
+          "tile": [
+            85,
+            9
+          ]
+        },
+        {
+          "asset": "route_rock",
+          "tile": [
+            69,
+            7
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            67,
+            8
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            67,
+            11
+          ]
+        },
+        {
+          "asset": "route_chest",
+          "tile": [
+            59,
+            10
+          ],
+          "collected_asset": "route_chest_open",
+          "collected_flag": "ridge_nook_found"
         },
         {
           "asset": "route_oak",
@@ -3272,6 +3667,34 @@
           ]
         },
         {
+          "asset": "route_oak",
+          "tile": [
+            74,
+            18
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            85,
+            17
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            62,
+            28
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            79,
+            28
+          ]
+        },
+        {
           "asset": "hedge",
           "tile": [
             22,
@@ -3318,6 +3741,27 @@
           "tile": [
             51,
             15
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            64,
+            24
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            74,
+            25
+          ]
+        },
+        {
+          "asset": "hedge",
+          "tile": [
+            80,
+            13
           ]
         },
         {
@@ -3393,6 +3837,55 @@
         {
           "asset": "route_oak",
           "tile": [
+            60,
+            3
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            62,
+            3
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            67,
+            3
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            72,
+            3
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            74,
+            3
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            79,
+            3
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            84,
+            3
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
             6,
             6
           ]
@@ -3443,6 +3936,20 @@
           "asset": "route_oak",
           "tile": [
             49,
+            6
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            61,
+            6
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            66,
             6
           ]
         },
@@ -3608,6 +4115,55 @@
           ]
         },
         {
+          "asset": "route_oak",
+          "tile": [
+            61,
+            30
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            66,
+            30
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            68,
+            30
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            73,
+            30
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            78,
+            30
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            80,
+            30
+          ]
+        },
+        {
+          "asset": "route_oak",
+          "tile": [
+            85,
+            30
+          ]
+        },
+        {
           "asset": "route_stone",
           "tile": [
             35,
@@ -3619,6 +4175,20 @@
           "tile": [
             48,
             28
+          ]
+        },
+        {
+          "asset": "route_stone",
+          "tile": [
+            75,
+            11
+          ]
+        },
+        {
+          "asset": "route_stone",
+          "tile": [
+            80,
+            9
           ]
         },
         {
@@ -3641,7 +4211,22 @@
           ]
         }
       ],
-      "lights": [],
+      "lights": [
+        {
+          "tile": [
+            66,
+            19
+          ],
+          "color": "warm"
+        },
+        {
+          "tile": [
+            77,
+            6
+          ],
+          "color": "crest"
+        }
+      ],
       "spawn_points": {
         "greymere": {
           "tile": [
@@ -3671,6 +4256,26 @@
           "facing": [
             0,
             1
+          ]
+        },
+        "ridge_camp": {
+          "tile": [
+            66,
+            20
+          ],
+          "facing": [
+            0,
+            -1
+          ]
+        },
+        "ridge_track": {
+          "tile": [
+            57,
+            22
+          ],
+          "facing": [
+            1,
+            0
           ]
         },
         "rejected_grave": {
@@ -3731,7 +4336,8 @@
           "encounter": "route01_rowan",
           "sight": 4,
           "intro": "Heading into Greymere? Let's see if you've got what it takes!",
-          "after": "That was a good lesson. Keep an eye on the grass off the road."
+          "surprised": "Where did YOU come from? I was watching the road. I was watching it so well!",
+          "after": "That trip I showed you: save it for when somebody winds up. They can't swing from the floor."
         },
         {
           "name": "Travelling Squire",
@@ -3749,7 +4355,8 @@
           "encounter": "route01_squire",
           "sight": 4,
           "intro": "A good duelist should always be prepared. Show me your technique!",
-          "after": "Well fought. Supplies from Gell will help on a longer journey."
+          "surprised": "Ah! A duelist should always be prepared. I was, er, preparing.",
+          "after": "Well fought. Plant your feet the way I do and a big swing just rocks you. It's yours to keep."
         },
         {
           "name": "Wandering Challenger",
@@ -3767,7 +4374,8 @@
           "encounter": "route01_challenger",
           "sight": 4,
           "intro": "I've been waiting for someone worth challenging!",
-          "after": "A fine match. The road beyond the north gate is closed for now."
+          "surprised": "Behind me? Nobody's ever behind me. I choose where I stand very carefully!",
+          "after": "A fine match. Hit them while they're reeling, and follow through. That's my whole secret."
         },
         {
           "name": "Old Greymaw",
@@ -3785,6 +4393,7 @@
           "encounter": "greymaw_den",
           "sight": 3,
           "intro": "A low growl rolls out of the hollow. Old Greymaw rises \u2014 bigger than the stories, its eyes catching a strange gold light.",
+          "surprised": "He's asleep, or pretending. One ear turns before the rest of him does. Then all of him turns.",
           "after": "The den is quiet now.",
           "show_if": [
             "!greymaw_den_defeated",
@@ -3804,6 +4413,128 @@
             -1
           ],
           "text": "The main road is safe to follow. Training parties gather in the tall grass. There are supplies along the western clearing."
+        },
+        {
+          "name": "Hobb",
+          "sprite_key": "visitor_duelist",
+          "dialogue": "duchess_camp",
+          "tile": [
+            65,
+            21
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "duchess_asked",
+            "!route01_rustlers_won"
+          ]
+        },
+        {
+          "name": "Wick",
+          "sprite_key": "traveller",
+          "dialogue": "duchess_camp",
+          "tile": [
+            68,
+            20
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "duchess_asked",
+            "!route01_rustlers_won"
+          ]
+        },
+        {
+          "name": "Duchess",
+          "sprite_key": "goat",
+          "dialogue": "duchess_tied",
+          "tile": [
+            69,
+            22
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "duchess_asked",
+            "!route01_rustlers_won"
+          ]
+        },
+        {
+          "name": "Duchess",
+          "sprite_key": "goat",
+          "dialogue": "duchess_hollow",
+          "tile": [
+            77,
+            7
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "show_if": [
+            "duchess_seen_camp",
+            "!duchess_found"
+          ]
+        },
+        {
+          "name": "The Cutter",
+          "sprite_key": "ridge_cutter",
+          "dialogue": "buyers_hollow",
+          "tile": [
+            78,
+            6
+          ],
+          "facing": [
+            0,
+            -1
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ]
+        },
+        {
+          "name": "Hired Sword",
+          "sprite_key": "hired_sword",
+          "dialogue": "buyers_hollow",
+          "tile": [
+            79,
+            8
+          ],
+          "facing": [
+            0,
+            1
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ]
+        },
+        {
+          "name": "Hobb",
+          "sprite_key": "visitor_duelist",
+          "dialogue": "buyers_hollow",
+          "tile": [
+            76,
+            7
+          ],
+          "facing": [
+            1,
+            0
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ]
         }
       ],
       "interactions": [
@@ -3845,6 +4576,43 @@
           "item": "hi_potion",
           "quantity": 1,
           "text": "A traveller's camp, torn apart. The bedroll is shredded and the food sack is gone. A Hi-Potion survived, wedged under the chest."
+        },
+        {
+          "tile": [
+            58,
+            20
+          ],
+          "verb": "Read",
+          "text": "RIDGE FOOT. Quarry track. Not kept. Underneath, in chalk: MIND THE THIRD BOARD."
+        },
+        {
+          "tile": [
+            84,
+            26
+          ],
+          "verb": "Search",
+          "kind": "chest",
+          "flag": "quarry_barrel_searched",
+          "item": "smelling_salts",
+          "quantity": 1,
+          "text": "Quarrymen's leavings: a cracked barrel, a boot, half a chisel. And something they'd have needed on a Monday."
+        },
+        {
+          "tile": [
+            59,
+            10
+          ],
+          "verb": "Open",
+          "kind": "chest",
+          "flag": "ridge_nook_found",
+          "loot": {
+            "crowns": 25,
+            "items": {
+              "hi_potion": 1,
+              "resonance_tonic": 1
+            }
+          },
+          "text": "Somebody hid this well and then, by the dust on it, forgot where."
         },
         {
           "tile": [
@@ -3906,6 +4674,64 @@
         },
         {
           "tile": [
+            66,
+            19
+          ],
+          "verb": "Rest",
+          "kind": "recovery",
+          "spawn": "ridge_camp",
+          "show_if": [
+            "route01_rustlers_won"
+          ],
+          "text": "You sit down at a fire you have now won fairly. It's a good fire. You feel better for it."
+        },
+        {
+          "tile": [
+            66,
+            19
+          ],
+          "verb": "Look",
+          "show_if": [
+            "!route01_rustlers_won"
+          ],
+          "text": "Somebody's fire, still warm. Two bedrolls, one pan, and no sign of anybody who'd own up to them."
+        },
+        {
+          "tile": [
+            77,
+            5
+          ],
+          "verb": "Look",
+          "show_if": [
+            "!duchess_asked"
+          ],
+          "text": "The back of the ridge. There's a crack in it, about as wide as a thin person. Cold air comes out."
+        },
+        {
+          "tile": [
+            77,
+            5
+          ],
+          "verb": "Look",
+          "show_if": [
+            "duchess_found",
+            "stage<aftermath"
+          ],
+          "text": "The crack in the hollow. The candle stub is gone from its ledge. So are the washers."
+        },
+        {
+          "tile": [
+            77,
+            5
+          ],
+          "verb": "Look",
+          "show_if": [
+            "stage>=aftermath"
+          ],
+          "text": "The crack has closed. The rock has come together as neatly as a mouth."
+        },
+        {
+          "tile": [
             27,
             7
           ],
@@ -3947,13 +4773,325 @@
           "text": "Marshwort, growing thick in the reeds at the pond's edge. You cut what Lena asked for and a little more."
         }
       ],
+      "followers": [
+        {
+          "name": "Joey",
+          "sprite_key": "townsfolk/farmboy",
+          "show_if": [
+            "route01_rustlers_won",
+            "duchess_loose",
+            "!duchess_found"
+          ]
+        },
+        {
+          "name": "Wick",
+          "sprite_key": "traveller",
+          "show_if": [
+            "wick_asked",
+            "!wick_helped",
+            "stage<incident"
+          ]
+        }
+      ],
+      "runaways": [
+        {
+          "id": "duchess",
+          "name": "Duchess",
+          "sprite_key": "goat",
+          "reach": 4,
+          "show_if": [
+            "duchess_asked",
+            "!duchess_found"
+          ],
+          "spots": [
+            {
+              "tile": [
+                19,
+                12
+              ],
+              "facing": [
+                -1,
+                0
+              ],
+              "flag": "duchess_seen_bend",
+              "flee": [
+                [
+                  19,
+                  11
+                ],
+                [
+                  32,
+                  11
+                ]
+              ],
+              "line": "Duchess. Duchess, no."
+            },
+            {
+              "tile": [
+                31,
+                9
+              ],
+              "facing": [
+                0,
+                -1
+              ],
+              "flag": "duchess_seen_pond",
+              "flee": [
+                [
+                  34,
+                  11
+                ],
+                [
+                  39,
+                  11
+                ],
+                [
+                  39,
+                  19
+                ]
+              ],
+              "line": "She stopped for a drink. And half of Lena's marshwort."
+            },
+            {
+              "tile": [
+                47,
+                25
+              ],
+              "facing": [
+                1,
+                0
+              ],
+              "flag": "duchess_seen_road",
+              "flee": [
+                [
+                  54,
+                  25
+                ],
+                [
+                  54,
+                  22
+                ],
+                [
+                  64,
+                  22
+                ]
+              ],
+              "line": "East? There's nothing east but the old quarry track."
+            },
+            {
+              "tile": [
+                69,
+                22
+              ],
+              "facing": [
+                -1,
+                0
+              ],
+              "flag": "duchess_seen_camp",
+              "reach": 60,
+              "show_if": [
+                "route01_rustlers_won",
+                "duchess_loose"
+              ],
+              "flee": [
+                [
+                  77,
+                  22
+                ],
+                [
+                  77,
+                  9
+                ]
+              ],
+              "speaker": "Joey",
+              "line": "She does that."
+            }
+          ]
+        }
+      ],
+      "barks": [
+        {
+          "id": "squire_goat",
+          "speaker": "Travelling Squire",
+          "area": [
+            18,
+            10,
+            8,
+            3
+          ],
+          "show_if": [
+            "duchess_seen_bend",
+            "!duchess_seen_road"
+          ],
+          "lines": [
+            "Was that yours? It had right of way."
+          ]
+        },
+        {
+          "id": "duchess_track",
+          "speaker": "Kai",
+          "area": [
+            56,
+            21,
+            2,
+            3
+          ],
+          "show_if": [
+            "duchess_seen_road",
+            "!duchess_found"
+          ],
+          "lines": [
+            "Hoofprints. And two pairs of boots, going the same way."
+          ]
+        },
+        {
+          "id": "joey_bridge",
+          "speaker": "Joey",
+          "area": [
+            76,
+            16,
+            3,
+            2
+          ],
+          "show_if": [
+            "duchess_loose",
+            "!duchess_found"
+          ],
+          "lines": [
+            "Mind the third board.",
+            "I'd imagine. It looks like a third board you'd mind."
+          ]
+        },
+        {
+          "id": "joey_path",
+          "speaker": "Kai",
+          "area": [
+            76,
+            11,
+            3,
+            2
+          ],
+          "show_if": [
+            "duchess_loose",
+            "!duchess_found"
+          ],
+          "lines": [
+            "You know this path very well."
+          ]
+        },
+        {
+          "id": "ridge_water",
+          "speaker": "",
+          "area": [
+            74,
+            16,
+            8,
+            2
+          ],
+          "show_if": [
+            "duchess_asked",
+            "!duchess_loose"
+          ],
+          "lines": [
+            "The stream comes straight off the hill. It smells of coins."
+          ]
+        },
+        {
+          "id": "wick_shortcut",
+          "speaker": "Wick",
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ],
+          "lines": [
+            "Quarry track. Nobody uses it.",
+            "It's how we got your goat out."
+          ]
+        },
+        {
+          "id": "wick_fire",
+          "speaker": "Wick",
+          "area": [
+            61,
+            20,
+            6,
+            4
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ],
+          "lines": [
+            "That was a good fire.",
+            "He's not a bad man. He's always got a reason, that's all."
+          ]
+        },
+        {
+          "id": "wick_board",
+          "speaker": "Kai",
+          "area": [
+            76,
+            16,
+            3,
+            2
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ],
+          "lines": [
+            "Mind the third board."
+          ]
+        },
+        {
+          "id": "wick_board_answer",
+          "speaker": "Wick",
+          "area": [
+            76,
+            13,
+            3,
+            1
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ],
+          "lines": [
+            "I know the third board. I've met it."
+          ]
+        },
+        {
+          "id": "wick_hum",
+          "speaker": "Wick",
+          "area": [
+            74,
+            12,
+            8,
+            1
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ],
+          "lines": [
+            "There. Hear that? It wasn't that loud this morning."
+          ]
+        }
+      ],
       "encounter_zones": [
         {
           "symbol": "g",
           "probability": 0.06,
           "cooldown_steps": 24,
           "encounters": [
-            "route01_roadside"
+            "route01_roadside",
+            "route01_lone_tough",
+            "route01_toll"
           ]
         }
       ],
@@ -3980,6 +5118,78 @@
           "once": false,
           "show_if": [
             "rejected_woke"
+          ]
+        },
+        {
+          "id": "duchess_camp",
+          "dialogue": "duchess_camp",
+          "area": [
+            60,
+            21,
+            2,
+            3
+          ],
+          "once": false,
+          "step_back": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "duchess_asked",
+            "!route01_rustlers_won"
+          ]
+        },
+        {
+          "id": "duchess_loose",
+          "dialogue": "duchess_loose",
+          "show_if": [
+            "route01_rustlers_won",
+            "!duchess_loose"
+          ]
+        },
+        {
+          "id": "duchess_hollow",
+          "dialogue": "duchess_hollow",
+          "area": [
+            74,
+            7,
+            8,
+            2
+          ],
+          "once": false,
+          "show_if": [
+            "duchess_seen_camp",
+            "!duchess_found"
+          ]
+        },
+        {
+          "id": "buyers_hollow",
+          "dialogue": "buyers_hollow",
+          "area": [
+            74,
+            10,
+            8,
+            2
+          ],
+          "once": false,
+          "step_back": [
+            0,
+            1
+          ],
+          "show_if": [
+            "wick_asked",
+            "!route01_buyers_won",
+            "stage<incident"
+          ]
+        },
+        {
+          "id": "hobb_ledge",
+          "dialogue": "hobb_ledge",
+          "once": false,
+          "show_if": [
+            "route01_buyers_won",
+            "!wick_helped",
+            "stage<incident"
           ]
         }
       ],
@@ -4104,6 +5314,29 @@
           "tile": [
             6,
             9
+          ]
+        },
+        {
+          "asset": "court_rope_basket",
+          "tile": [
+            5,
+            3
+          ],
+          "show_if": [
+            "rope_held",
+            "!basket_opened",
+            "stage<aftermath"
+          ]
+        },
+        {
+          "asset": "court_rope",
+          "tile": [
+            5,
+            3
+          ],
+          "show_if": [
+            "basket_opened",
+            "stage<aftermath"
           ]
         }
       ],
@@ -4322,12 +5555,81 @@
           "item": "potion",
           "quantity": 1,
           "text": "A survey pack, dropped in a hurry. Avelan stamps on the straps."
+        },
+        {
+          "tile": [
+            5,
+            3
+          ],
+          "verb": "Open",
+          "dialogue": "rope_basket",
+          "show_if": [
+            "rope_held",
+            "!basket_opened"
+          ]
+        },
+        {
+          "tile": [
+            5,
+            3
+          ],
+          "verb": "Tug",
+          "show_if": [
+            "basket_opened",
+            "stage<aftermath"
+          ],
+          "text": "You give the rope a pull. A long way up, somebody gives it one back."
         }
       ],
       "triggers": [
         {
           "id": "court_stair_arrive",
           "dialogue": "court_stair_arrive"
+        }
+      ],
+      "followers": [
+        {
+          "name": "Warden Almyra",
+          "sprite_key": "elara",
+          "show_if": [
+            "court_gallery_husk_won",
+            "stage<aftermath"
+          ]
+        }
+      ],
+      "barks": [
+        {
+          "id": "stair_tracks",
+          "speaker": "Kai",
+          "area": [
+            13,
+            3,
+            3,
+            11
+          ],
+          "show_if": [
+            "stage<aftermath"
+          ],
+          "lines": [
+            "One pair of boots in the dust. Long strides.",
+            "He always did run toward things."
+          ]
+        },
+        {
+          "id": "stair_note",
+          "speaker": "",
+          "area": [
+            19,
+            3,
+            2,
+            11
+          ],
+          "show_if": [
+            "stage<aftermath"
+          ],
+          "lines": [
+            "Somewhere below, a single note, held, like somebody waiting to be noticed."
+          ]
         }
       ]
     },
@@ -4629,6 +5931,88 @@
           "dialogue": "gallery_almyra_rest",
           "show_if": [
             "court_gallery_pair_won"
+          ]
+        }
+      ],
+      "followers": [
+        {
+          "name": "Warden Almyra",
+          "sprite_key": "elara",
+          "show_if": [
+            "court_gallery_husk_won",
+            "stage<aftermath"
+          ]
+        }
+      ],
+      "barks": [
+        {
+          "id": "gallery_swearing",
+          "speaker": "",
+          "area": [
+            10,
+            3,
+            4,
+            4
+          ],
+          "show_if": [
+            "!court_gallery_husk_won"
+          ],
+          "lines": [
+            "Up ahead somebody is swearing, quietly and with excellent discipline."
+          ]
+        },
+        {
+          "id": "gallery_water",
+          "speaker": "Warden Almyra",
+          "area": [
+            15,
+            7,
+            2,
+            3
+          ],
+          "show_if": [
+            "court_gallery_husk_won",
+            "stage<aftermath"
+          ],
+          "lines": [
+            "Don't touch the water.",
+            "I touched the water. Don't touch it."
+          ]
+        },
+        {
+          "id": "gallery_exits",
+          "speaker": "Warden Almyra",
+          "area": [
+            17,
+            10,
+            4,
+            5
+          ],
+          "show_if": [
+            "court_gallery_husk_won",
+            "stage<aftermath",
+            "!court_gallery_pair_won"
+          ],
+          "lines": [
+            "I've counted the ways out. There's one, and something is standing in it."
+          ]
+        },
+        {
+          "id": "gallery_voice",
+          "speaker": "Warden Almyra",
+          "area": [
+            26,
+            11,
+            2,
+            4
+          ],
+          "show_if": [
+            "court_gallery_husk_won",
+            "stage<aftermath",
+            "court_gallery_pair_won"
+          ],
+          "lines": [
+            "If you hear him in there, it isn't him until you can see him."
           ]
         }
       ]
@@ -4942,6 +6326,17 @@
           "show_if": [
             "kai_bonded",
             "!court_sealed_choir_won"
+          ]
+        }
+      ],
+      "followers": [
+        {
+          "name": "Warden Almyra",
+          "sprite_key": "elara",
+          "show_if": [
+            "court_gallery_husk_won",
+            "stage<aftermath",
+            "!kai_bonded"
           ]
         }
       ]
@@ -8005,6 +9400,22 @@
             0
           ],
           "text": "We come every year! I had a favourite once. She was certified and then she was posted somewhere, and nobody at the stall could tell me where."
+        },
+        {
+          "name": "Hobb",
+          "sprite_key": "visitor_duelist",
+          "dialogue": "hobb_civara",
+          "tile": [
+            31,
+            18
+          ],
+          "facing": [
+            -1,
+            0
+          ],
+          "show_if": [
+            "hobb_walked"
+          ]
         },
         {
           "name": "Small Boy",

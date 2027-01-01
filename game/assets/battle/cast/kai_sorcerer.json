@@ -111,6 +111,7 @@
     }
   },
   "aliases": {
-    "flame": "maelstrom"
+    "flame": "maelstrom",
+    "second_wind": "brace"
   }
 }

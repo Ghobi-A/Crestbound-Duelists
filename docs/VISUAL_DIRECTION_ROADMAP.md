@@ -94,7 +94,9 @@ re-render has to re-baseline its proportions in a reviewed commit.
 
 ### Battle presentation layers (HD-2D)
 
-Battle staging stays 2D on the Compatibility renderer. From back to front:
+A new player sees the 3D view of maps and battles described in
+[HD2D.md](HD2D.md). What follows is the Painted view, chosen in Settings: its
+staging stays 2D on the Compatibility renderer. From back to front:
 
 | Layer | What | Presets |
 | --- | --- | --- |

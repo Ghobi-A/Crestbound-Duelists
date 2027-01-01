@@ -791,6 +791,45 @@
       ],
       "replacement_status": "in_review",
       "runtime_sheet": "game/assets/overworld/traveller.png"
+    },
+    {
+      "id": "duchess",
+      "display_name": "Duchess (Joey's goat)",
+      "classification": "C",
+      "aliases": [
+        "goat"
+      ],
+      "references": [
+        "game/assets/minigames/goat.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/characters/goat/overworld.json"
+    },
+    {
+      "id": "ridge_cutter",
+      "display_name": "The Cutter",
+      "classification": "C",
+      "aliases": [
+        "ridge_cutter"
+      ],
+      "references": [
+        "tools/overworld_sources/stranger/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/ridge_cutter.png"
+    },
+    {
+      "id": "hired_sword",
+      "display_name": "Hired Sword",
+      "classification": "C",
+      "aliases": [
+        "hired_sword"
+      ],
+      "references": [
+        "tools/overworld_sources/city_guard/rot_south.png"
+      ],
+      "replacement_status": "in_review",
+      "runtime_sheet": "game/assets/overworld/hired_sword.png"
     }
   ]
 }

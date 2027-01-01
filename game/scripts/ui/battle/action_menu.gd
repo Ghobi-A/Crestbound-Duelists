@@ -39,6 +39,7 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 			"label": move.get("name", "?"),
 			"kind": "move",
 			"move": move,
+			"move_id": unit.move_id_of(move),
 			"enabled": true,
 			"note": "",
 			"description": _describe_move(unit, move),
@@ -95,6 +96,8 @@ func build_for(unit: BattleUnit, allow_flee := false, inventory: Dictionary = {}
 
 static func _describe_brace(unit: BattleUnit) -> String:
 	var text := "Halves hits this round; a telegraph lands at a quarter. "
+	if unit.covers():
+		text = "Halves hits this round, and takes the ones meant for an ally. "
 	if unit.riposte_moves.is_empty():
 		return text + "A blocked hit readies Riposte: next attack +25%, +10 Resonance. Back-to-back Braces guard less."
 	# Before he has a Crest, Kai's guard earns him another move.
@@ -251,6 +254,15 @@ func move_cursor(delta: int) -> void:
 	# the opening position skips them (see build_for).
 	cursor = wrapi(cursor + delta, 0, entries.size())
 	_refresh_layout()
+
+
+func recall(move_id: String) -> void:
+	## Opens on the move used last, when it can be used again.
+	for i in entries.size():
+		if entries[i].kind == "move" and entries[i].enabled and str(entries[i].get("move_id", "")) == move_id:
+			cursor = i
+			_refresh_layout()
+			return
 
 
 func _refresh_layout() -> void:

@@ -7,8 +7,8 @@ signal changed
 
 var using_pad := false
 
-const KEYBOARD := {"interact": "Z", "cancel": "X", "member_prev": "Q", "member_next": "E"}
-const PAD := {"interact": "A", "cancel": "B", "member_prev": "L", "member_next": "R"}
+const KEYBOARD := {"interact": "Z", "cancel": "X", "run": "Shift", "member_prev": "Q", "member_next": "E"}
+const PAD := {"interact": "A", "cancel": "B", "run": "X", "member_prev": "L", "member_next": "R"}
 
 
 var _touch_pad := false  # the web shell's on-screen A/B pad is showing

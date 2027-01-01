@@ -1,0 +1,10 @@
+{
+ "sheet": "res://assets/minigames/goat.png",
+ "frame_width": 64,
+ "frame_height": 64,
+ "rows": true,
+ "walk_frames": 4,
+ "directions": {"down": 0, "up": 1, "west": 2, "east": 3},
+ "anchor": [32, 61],
+ "display_height": 17
+}

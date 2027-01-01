@@ -65,6 +65,10 @@ def _set_flags() -> set[str]:
                 flags.add(item["flag"])
         for trigger in location.get("triggers", []):
             flags.add("seen_" + trigger["id"])
+        # Seen running (RoadCompany): each sighting has a flag of its own.
+        for runaway in location.get("runaways", []):
+            flags |= {spot["flag"] for spot in runaway["spots"]}
+        flags |= {"heard_" + bark["id"] for bark in location.get("barks", [])}
     # Mini-games (win flags, per-round flags) and Eidros carvings (lore flags).
     for game in loaders.load_minigames().values():
         flags |= set(game["win_flags"]) | {r["flag"] for r in game.get("rounds", [])}
@@ -146,9 +150,11 @@ def test_every_condition_names_a_flag_the_chapter_can_set():
             for choice in entry.get("choices", []):
                 check(key, choice.get("show_if", []))
     for location in LOCATIONS.values():
-        for group in ("npcs", "props", "interactions", "triggers", "doors", "exits"):
+        for group in ("npcs", "props", "interactions", "triggers", "doors", "exits", "followers", "runaways", "barks"):
             for item in location.get(group, []):
                 check((location["id"], group), item.get("show_if", []))
+                for spot in item.get("spots", []):
+                    check((location["id"], group), spot.get("show_if", []))
 
 
 def test_every_quest_flag_can_be_set():
@@ -165,6 +171,18 @@ def test_the_chapter_reaches_every_stage_in_order():
     assert set(advanced) == set(STAGES) - {"morning"}
     # Each stage is entered by exactly one beat.
     assert len(advanced) == len(set(advanced))
+
+
+def test_everyone_kai_helps_before_the_incident_is_on_the_rope():
+    # docs/SIDE_STORY_RULES.md: a side story pays off inside the main one.
+    # Each of these errands puts a hand on the rope and something in the basket.
+    on_the_rope = {flag for entry in CHAPTER["the_rope"] for flag in entry.get("show_if", [])}
+    in_the_basket = {flag for entry in CHAPTER["rope_basket"] for flag in entry.get("show_if", [])}
+    for flag in ("herbs_delivered", "crates_delivered", "ferris_ledger_returned", "joey_wager_won", "hobb_stays"):
+        assert flag in on_the_rope and flag in in_the_basket, flag
+    # And nobody has to have helped anyone: the scene stands without them.
+    bare = [entry for entry in CHAPTER["the_rope"] if not entry.get("show_if")]
+    assert [entry["speaker"] for entry in bare][:2] == ["Danfor", "Danfor"] and "travel" in bare[-1]["effects"]
 
 
 def test_story_battles_send_kai_back_into_the_story():

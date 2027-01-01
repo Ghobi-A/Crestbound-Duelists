@@ -28,6 +28,7 @@ var _rest_scale := Vector2.ZERO   # captured on the first breathe()
 var _frame := 0
 var _registered_row := -1
 var _registered_animated := false
+var _facing_rows := false   # a sheet with one facing per row
 var _authored_frames: Dictionary = {}
 
 static var _cached: Dictionary = {}
@@ -142,11 +143,15 @@ func attach(parent: Node2D, sprite_key: String) -> bool:
 		_apply()
 		return true
 
+	# A sidecar may borrow another sheet (the goat of the round-up), with one
+	# facing per row, and give the body a height of its own.
 	var path := sheet_path(sprite_key)
+	var sidecar := _load_sidecar(path)
+	path = str(sidecar.get("sheet", path))
 	if not ResourceLoader.exists(path):
 		return false
 
-	var sidecar := _load_sidecar(path)
+	_facing_rows = bool(sidecar.get("rows", false))
 	if not sidecar.is_empty():
 		frame_width = int(sidecar.get("frame_width", frame_width))
 		frame_height = int(sidecar.get("frame_height", frame_height))
@@ -174,7 +179,7 @@ func attach(parent: Node2D, sprite_key: String) -> bool:
 	_sprite.region_filter_clip_enabled = true
 	_sprite.centered = false
 	_sprite.offset = -anchor
-	_sprite.scale = Vector2.ONE * 24.0 / maxf(1.0, anchor.y)
+	_sprite.scale = Vector2.ONE * float(sidecar.get("display_height", 24.0)) / maxf(1.0, anchor.y)
 	parent.add_child(_sprite)
 	_apply()
 	return true
@@ -359,6 +364,7 @@ func _apply() -> void:
 		elif not directions.has(row_name):
 			row_name = "side"
 	var start := int(directions.get(row_name, 0))
-	_sprite.region_rect = Rect2((start + _frame) * frame_width, 0, frame_width, frame_height)
+	_sprite.region_rect = Rect2(_frame * frame_width, start * frame_height, frame_width, frame_height) if _facing_rows \
+		else Rect2((start + _frame) * frame_width, 0, frame_width, frame_height)
 	_sprite.flip_h = flip
 	_sprite.offset.x = (anchor.x - frame_width) if flip else -anchor.x

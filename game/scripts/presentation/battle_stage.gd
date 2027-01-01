@@ -6,6 +6,7 @@ const REJECTED_DISTORTION := preload("res://scripts/presentation/rejected_distor
 var _court_floor := false
 var atmosphere: BattleAtmosphere
 var depth: BattleDepth
+var arena: Hd2dArena        # the HD-2D view's stage, when that is on
 
 
 func build_background(location: String, own: Dictionary = {}) -> void:
@@ -19,7 +20,12 @@ func build_background(location: String, own: Dictionary = {}) -> void:
 	atmosphere.build(self, location, mood)
 	depth = BattleDepth.new()
 	add_child(depth)
-	depth.build(self, mood)
+	if GraphicsSettings.hd2d():
+		arena = Hd2dArena.raise(self, location, _plate(location, own).get_file().get_basename(), mood)
+	atmosphere.arena = arena
+	depth.build(self, mood, arena == null)
+	if arena != null:
+		return
 	var outdoor: Dictionary = WorldCatalog.location(location).get("battle_background", {})
 	if own.is_empty() and not outdoor.is_empty():
 		var place: Dictionary = WorldCatalog.location(location)
@@ -40,10 +46,7 @@ func build_background(location: String, own: Dictionary = {}) -> void:
 			prop.z_index = -19
 			add_child(prop)
 		return
-	# A room can name its painted backdrop (the Hollow Court rooms share the
-	# Court's painting; the Classification Hall has its own assessment floor).
-	var backdrop := "res://assets/battle/backgrounds/%s.png" % own.image if own.has("image") else str(WorldCatalog.location(location).get("battle_backdrop", ""))
-	var path := backdrop if backdrop != "" else ("res://assets/rework/hollow_court.png" if location == "hollow_court" else "res://assets/battle/backgrounds/%s.png" % location)
+	var path := _plate(location, own)
 	if not ResourceLoader.exists(path):
 		push_error("BattleStage: required background missing: " + path)
 		return
@@ -56,6 +59,21 @@ func build_background(location: String, own: Dictionary = {}) -> void:
 	# A busy painted plate can be dimmed so the combatants read first.
 	background.modulate = Color(str(WorldCatalog.location(location).get("battle_backdrop_tint", "#ffffff")))
 	add_child(background)
+
+
+static func _plate(location: String, own: Dictionary) -> String:
+	## The painted backdrop, or "" for a place with a battlefield of its own.
+	if own.has("image"):
+		return "res://assets/battle/backgrounds/%s.png" % own.image
+	var place := WorldCatalog.location(location)
+	if not place.get("battle_background", {}).is_empty():
+		return ""
+	# A room can name its painted backdrop (the Hollow Court rooms share the
+	# Court's painting; the Classification Hall has its own assessment floor).
+	var backdrop := str(place.get("battle_backdrop", ""))
+	if backdrop != "":
+		return backdrop
+	return "res://assets/rework/hollow_court.png" if location == "hollow_court" else "res://assets/battle/backgrounds/%s.png" % location
 
 
 static func backdrop_filter(texture: Texture2D) -> CanvasItem.TextureFilter:

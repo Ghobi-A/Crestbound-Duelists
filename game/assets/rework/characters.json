@@ -1144,6 +1144,31 @@
         83
       ],
       "battle_sheet": "res://assets/battle/cast/rin.png"
+    },
+    "wick": {
+      "display_name": "Wick",
+      "aliases": [],
+      "battle_side": "player",
+      "atlas": "res://assets/battle/cast/wick.png",
+      "colour_key": "alpha",
+      "battle_rect": [
+        0,
+        0,
+        256,
+        224
+      ],
+      "foot_anchor": [
+        129.5,
+        217
+      ],
+      "battle_body_height": 159,
+      "portrait_rect": [
+        92,
+        54,
+        67,
+        67
+      ],
+      "battle_sheet": "res://assets/battle/cast/wick.png"
     }
   },
   "overworld_body_heights": {

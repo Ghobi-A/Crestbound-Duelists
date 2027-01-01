@@ -10,6 +10,7 @@ extends Node
 ##     [--enemy-hp=1] [--player-hp=1] [--resonance=100] [--quick] [--touch]
 ##     [--preset=high|medium|low] [--perf] [--shots=12,40,...] [--entity=storm_lion]
 ##
+## --view=hd2d films the HD-2D picture.
 ## --preset applies a graphics preset for this run only (never saved).
 ## --every=0 saves no frames; --shots saves just the listed frame indices.
 ## --perf samples frame, render and memory monitors into <out>/perf.json.
@@ -49,6 +50,8 @@ func _ready() -> void:
 	perf = args.has("perf")
 	if args.has("preset") and GraphicsSettings.PRESETS.has(str(args.preset)):
 		GraphicsSettings._preset = str(args.preset)   # this run only; not persisted
+	if args.has("view"):
+		GraphicsSettings._view = str(args.view)       # painted or hd2d; not persisted either
 	max_frames = int(args.get("max-frames", "900"))
 	DirAccess.make_dir_recursive_absolute(out_dir)
 	if args.has("touch"):
