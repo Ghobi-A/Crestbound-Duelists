@@ -121,3 +121,10 @@ Make a **minimal dialogue insertion** around the existing opening goat sequence 
 - Gameplay design: let Kai rest at her house to restore HP before his first proper fight. Optional first-fight-only **Well Rested** buff: +10% maximum HP for the next battle. The encounter must remain winnable without it. Allow free resting again while in Greymere, subject to implementation feasibility.
 - Her dialogue should be brief, homely and affectionate, with a little banter about eating and sitting down. No secret power, tragic twist or major story arc.
 - This is an approved design direction, **not yet implemented**. Preserve existing Chapter One dialogue/gameplay until a separate implementation pass.
+
+## Remaining Greymere minor cast — approved direction (2027-01-01)
+- **Old Ferris:** Retain his existing role as Greymere's longtime lamplighter, but extend his function into recurring leads for unusual optional interactions, hidden encounters and side quests (similar in spirit to open-world stranger events). He notices things others miss; his background remains largely unknown. Do not imply he is omniscient or automatically supernatural.
+- **Watchman Orrin:** Dependable spear-carrying town guard working with Danfor. Minor background character, helps keep Greymere safe; no independent major arc.
+- **Hobb and Wick:** Petty, low-level goons and opportunists. Hobb talks and makes excuses; Wick is the follower/muscle. Preserve their Duchess-goat incident and their small rescue involvement; no major villain arc.
+- **Hooded Stranger — provisional proposal, awaiting further development:** Preserve established Chapter One canon: ordinary Greymere resident who knows an old tale about the Rejected and the grave, but does not know its full identity or what Kai did. Possible elaboration: inherited fragments of a forbidden local account; deliberate silence before the Hollow Court disturbance. Do not lock this speculative backstory until approved. Preserve existing dialogue and the final 'hill feels quiet' line.
+- No changes to game dialogue, scripts or scenes in this documentation update.
