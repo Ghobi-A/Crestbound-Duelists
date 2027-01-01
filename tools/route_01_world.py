@@ -198,7 +198,7 @@ def add_route(locations):
             id="route01_rowan",
             encounter="route01_rowan",
             sight=4,
-            intro="Heading into Greymere? Let's see if you've got what it takes!",
+            intro="I'm going to the Trial! Next year. Or the one after. Let's see if you've got what it takes!",
             surprised="Where did YOU come from? I was watching the road. I was watching it so well!",
             after="That trip I showed you: save it for when somebody winds up. They can't swing from the floor.",
         ),
@@ -207,8 +207,8 @@ def add_route(locations):
             id="route01_squire",
             encounter="route01_squire",
             sight=4,
-            intro="A good duelist should always be prepared. Show me your technique!",
-            surprised="Ah! A duelist should always be prepared. I was, er, preparing.",
+            intro="A Duelist should always be prepared. I'm not one yet, but I'm extremely prepared. Show me your technique!",
+            surprised="Ah! A Duelist should always be prepared. I was, er, preparing.",
             after="Well fought. Plant your feet the way I do and a big swing just rocks you. It's yours to keep.",
         ),
         dict(
@@ -216,7 +216,7 @@ def add_route(locations):
             id="route01_challenger",
             encounter="route01_challenger",
             sight=4,
-            intro="I've been waiting for someone worth challenging!",
+            intro="Four times I've sat the Trial. Four! I've been waiting for someone worth practising on.",
             surprised="Behind me? Nobody's ever behind me. I choose where I stand very carefully!",
             after="A fine match. Hit them while they're reeling, and follow through. That's my whole secret.",
         ),
@@ -272,7 +272,7 @@ def add_route(locations):
         + [
             dict(
                 npc("Roadside Traveller", "traveller", "", 29, 25, (0, -1)),
-                text="The main road is safe to follow. Training parties gather in the tall grass. There are supplies along the western clearing.",
+                text="The main road is safe to follow. It's nearly Trial week, so anybody with a stick is training in the tall grass. There are supplies along the western clearing.",
             )
         ],
         "interactions": [

@@ -23,8 +23,8 @@ const POINTS := {
 		{"name": "The Sealed Choir", "stage": "incident", "until": "court_sealed_choir_won", "level": 4, "at": ["court_chamber", "entrance"], "kit": "kai_unsettled", "flags": ["kai_bonded", "seen_chamber_bond"]},
 		{"name": "The aftermath", "scene": true, "stage": "incident", "until": "arrived_civara", "level": 5, "at": ["greymere", "aftermath"], "kit": "kai_unsettled", "flags": ["kai_bonded"]},
 		{"name": "Arriving in Civara", "stage": "civara", "until": "arrived_civara", "level": 5, "at": ["civara_forecourt", "entrance"], "kit": "kai_unsettled", "flags": ["kai_bonded", "custody_choice_made"]},
-		{"name": "Choosing a Crest", "stage": "civara", "until": "class_stabilised", "level": 5, "at": ["civara_hall", "entrance"], "kit": "kai_unsettled", "flags": ["kai_bonded", "custody_choice_made"]},
-		{"name": "The ending", "scene": true, "stage": "civara", "until": "", "after": ["main_greymere_day", "main_inspection", "main_hollow_court", "main_classification"], "level": 5, "at": ["civara_hall", "entrance"], "kit": "class", "flags": ["kai_bonded", "custody_choice_made", "civara_classified"]},
+		{"name": "Choosing a Crest", "stage": "civara", "until": "civara_classified", "level": 5, "at": ["civara_hall", "entrance"], "kit": "kai_unsettled", "flags": ["kai_bonded", "custody_choice_made"]},
+		{"name": "The ending", "scene": true, "stage": "civara", "until": "stage_candidates", "level": 5, "at": ["civara_hall", "entrance"], "kit": "class", "flags": ["kai_bonded", "custody_choice_made", "civara_classified"]},
 	],
 	"two": [
 		{"name": "The festival morning", "stage": "festival", "until": "seen_ch2_forecourt", "level": 5, "at": ["registry_room", "bed"], "kit": "class"},
@@ -36,6 +36,9 @@ const POINTS := {
 }
 const QUESTS := ["main_greymere_day", "main_inspection", "main_hollow_court", "main_classification",
 	"main_registration", "main_practicals", "main_first_bell"]
+## The certification quest runs on past the chapter that starts it: these
+## steps are not behind Kai just because a later quest has begun.
+const AHEAD := ["stage_candidates", "duelist_licensed"]
 ## The sixth goat, from Joey's news to the crack in the hollow.
 const DUCHESS := ["duchess_asked", "duchess_seen_bend", "duchess_seen_pond", "duchess_seen_road", "duchess_seen_camp",
 	"route01_rustlers_won", "duchess_loose", "seen_duchess_loose"]
@@ -54,14 +57,13 @@ static func flags_for(point: Dictionary) -> Array:
 	var until := str(point.until)
 	var quests: Dictionary = GameData.datasets.get("quests", {})
 	for id: String in QUESTS:
-		if until == "" and not point.get("after", QUESTS).has(id):
-			break
 		var reached := false
 		for step: Dictionary in quests.get(id, {}).get("steps", []):
 			if str(step.flag) == until:
 				reached = true
 				break
-			flags.append(str(step.flag))
+			if not AHEAD.has(str(step.flag)):
+				flags.append(str(step.flag))
 		if reached:
 			break
 	for stage: String in GameState.STORY_STAGES.slice(0, GameState.stage_index(str(point.stage)) + 1):

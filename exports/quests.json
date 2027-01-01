@@ -3,26 +3,36 @@
     "giver": "Warden Almyra",
     "id": "main_classification",
     "kind": "main",
-    "name": "Classification",
+    "name": "Obtain Duelist Certification",
     "start_flag": "custody_choice_made",
     "steps": [
       {
         "flag": "arrived_civara",
         "id": "civara",
-        "text": "Report to the Classification Hall in Civara."
+        "text": "Travel to Civara."
       },
       {
-        "flag": "class_stabilised",
-        "id": "stabilise",
-        "text": "Stabilise a resonance pattern."
+        "flag": "civara_classified",
+        "id": "classification",
+        "text": "Complete Crest Classification."
       },
       {
         "flag": "civara_assessment_won",
         "id": "assessment",
         "text": "Pass the combat assessment."
+      },
+      {
+        "flag": "stage_candidates",
+        "id": "register",
+        "text": "Register for the Trial."
+      },
+      {
+        "flag": "duelist_licensed",
+        "id": "licence",
+        "text": "Earn a Duelist Licence."
       }
     ],
-    "summary": "Custody or classification. Kai chose the road that keeps a door open, and the road leads to Civara."
+    "summary": "Custody or classification. Kai chose the road that keeps a door open. A licence gets him out of custody. It isn't the same as being free."
   },
   "main_first_bell": {
     "giver": "Marshal Garrick",
@@ -95,7 +105,7 @@
         "text": "Go after Duchess, the sixth goat."
       }
     ],
-    "summary": "Joey has a bad idea. Danfor has a lesson. Gell has opinions, Lena has bandages and Silas has a question about the old ridge. Then Joey counts his goats again."
+    "summary": "It's nearly Trial week, and Joey means to be a Duelist. So far he has lost his ma's goats. Danfor has a lesson, Gell has opinions, Lena has bandages, and Silas has a question about the old ridge."
   },
   "main_hollow_court": {
     "giver": "Elder Silas",
@@ -130,7 +140,7 @@
         "text": "Silence the Sealed Choir."
       }
     ],
-    "summary": "The ridge gave way at dusk and Joey went down after his stash. If you hear something calling, do not answer it."
+    "summary": "The ridge gave way at dusk with Joey under it. He had gone back for the fare that was going to take him to the Trial. If you hear something calling, do not answer it."
   },
   "main_inspection": {
     "giver": "Elder Silas",
@@ -150,7 +160,7 @@
         "text": "Find out what the cordon is for."
       }
     ],
-    "summary": "Dogs bark at the hill and the well tastes of iron. Avelan has sent a Warden to inspect the ground under Greymere."
+    "summary": "Dogs bark at the hill and the spring tastes of iron. Avelan has sent a Warden to fence off the ridge, and Joey is taking it very badly."
   },
   "main_practicals": {
     "giver": "Marshal Garrick",
@@ -472,7 +482,7 @@
         "text": "Win the rematch Joey arranged."
       }
     ],
-    "summary": "Joey has bet a stranger that you can beat the Wandering Challenger twice in one day. He did not ask first."
+    "summary": "Joey has bet a stranger that you can beat the Wandering Challenger twice in one day. It's for his wagon fare to Civara. He did not ask first."
   },
   "side_lena_herbs": {
     "giver": "Lena",
@@ -543,7 +553,7 @@
         "text": "Find Wick in Greymere when it's over."
       }
     ],
-    "summary": "Wick once stole a goat from you. He's in Greymere with his hat in his hands, because Hobb has met a man in good boots, and the man wants the ridge open before the fence goes up."
+    "summary": "Wick once stole a goat from you. He's in Greymere with his hat in his hands, because Hobb has taken a stranger's money to open up the ridge before the fence goes up, and the ridge has started to hum back."
   },
   "side_ten_seconds": {
     "giver": "Liora Sen",

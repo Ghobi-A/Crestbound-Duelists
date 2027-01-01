@@ -163,6 +163,67 @@
       "lines": [
         "I've stood under this arch every day for six years. Never once had to do anything about it.",
         "Warden Almyra changed my watch orders last week. Didn't say why. Didn't like that either."
+      ],
+      "show_if": [
+        "stage<morning"
+      ]
+    },
+    {
+      "speaker": "Watchman Orrin",
+      "portrait": "orrin",
+      "lines": [
+        "I've stood under this arch every day for six years. Never once had to do anything about it.",
+        "Danfor says that's what it looks like when it's going well."
+      ],
+      "show_if": [
+        "stage>=morning",
+        "stage<abnormal"
+      ]
+    },
+    {
+      "speaker": "Watchman Orrin",
+      "portrait": "orrin",
+      "lines": [
+        "Dogs all night. I shouted at them to stop, and then I thought, no. You carry on."
+      ],
+      "show_if": [
+        "stage>=abnormal",
+        "stage<cordon"
+      ]
+    },
+    {
+      "speaker": "Watchman Orrin",
+      "portrait": "orrin",
+      "lines": [
+        "Warden's orders: nobody through the arch. Six years I've had nobody through the arch.",
+        "Joey's asked me twice what time I go for my supper."
+      ],
+      "show_if": [
+        "stage>=cordon",
+        "stage<incident"
+      ]
+    },
+    {
+      "speaker": "Watchman Orrin",
+      "portrait": "orrin",
+      "lines": [
+        "He had a sack, Kai. He said good evening. I said good evening.",
+        "I only went for my supper."
+      ],
+      "show_if": [
+        "stage>=incident",
+        "stage<aftermath"
+      ]
+    },
+    {
+      "speaker": "Watchman Orrin",
+      "portrait": "orrin",
+      "lines": [
+        "Danfor counted everybody twice. I've been counting them again since.",
+        "I take my supper standing up now."
+      ],
+      "show_if": [
+        "stage>=aftermath"
       ]
     }
   ],

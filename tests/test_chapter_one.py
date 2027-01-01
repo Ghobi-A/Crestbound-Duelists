@@ -25,6 +25,7 @@ LOCATIONS = json.loads((GAME / "world/locations.json").read_text())["locations"]
 ENCOUNTERS = loaders.load_encounters()
 STAGES = ["morning", "village", "abnormal", "cordon", "incident", "aftermath", "civara", "complete",
           "festival", "registration", "candidates", "practicals", "duel", "lodge_night", "crossing"]
+NOT_YET = {"duelist_licensed"}
 EFFECT_KEYS = {"flags", "clear_flags", "stage", "profile", "class", "join", "leave", "rewards", "pay", "recover",
                "checkpoint", "music", "sfx", "battle", "travel", "cinematic", "scene", "minigame"}
 
@@ -164,7 +165,9 @@ def test_every_quest_flag_can_be_set():
         if quest.get("start_flag"):
             assert quest["start_flag"] in known, quest["id"]
         for step in quest["steps"]:
-            assert step["flag"] in known, (quest["id"], step["id"])
+            assert step["flag"] in known or step["flag"] in NOT_YET, (quest["id"], step["id"])
+    # The licence is the long goal; the Trial that grants it is not built yet.
+    assert not NOT_YET & known, "built now: take it out of NOT_YET"
 
 
 def test_the_chapter_reaches_every_stage_in_order():
