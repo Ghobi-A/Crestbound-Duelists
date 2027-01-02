@@ -395,7 +395,7 @@
     },
     {
       "speaker": "The Cutter",
-      "portrait": "hexbound_adept",
+      "portrait": "ridge_cutter",
       "lines": [
         "It's loosening. Give me a quarter of an hour and you could get a cart in."
       ]
@@ -430,7 +430,7 @@
     },
     {
       "speaker": "Hired Sword",
-      "portrait": "unbound_mercenary",
+      "portrait": "hired_sword",
       "lines": [
         "That's what today is for.",
         "I'm paid by the day, lad. Don't make it a long one."
@@ -458,7 +458,7 @@
     },
     {
       "speaker": "The Cutter",
-      "portrait": "hexbound_adept",
+      "portrait": "ridge_cutter",
       "lines": [
         "I've stopped.",
         "I stopped when you came in."

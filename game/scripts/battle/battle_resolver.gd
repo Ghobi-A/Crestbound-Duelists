@@ -9,8 +9,7 @@ class_name BattleResolver
 ## An action is a Dictionary:
 ##   {actor: BattleUnit, kind: "move"|"brace"|"item"|"awaken"|"hold"|"windup",
 ##    move: Dictionary or {}, target: BattleUnit or null,
-##    release: bool (a telegraphed move landing), item_id: String,
-##    timing: "" | "good" | "perfect" (how well the player met the blow)}
+##    release: bool (a telegraphed move landing), item_id: String}
 ##
 ## Emitted events (type field): action_start, miss, blocked, damage,
 ## counter, lifesteal, stat_mod, status, brace, ko, crest (a Resonance
@@ -23,7 +22,6 @@ const PRIORITY_KINDS := ["brace", "item", "awaken"]
 var runtime: EncounterRuntime
 var game_data: Node
 var dice: BattleDice
-var _timing := ""      # of the action being executed
 
 
 func _init(runtime_: EncounterRuntime, game_data_: Node, dice_: BattleDice = null) -> void:
@@ -263,13 +261,6 @@ func damage_range(attacker: BattleUnit, defender: BattleUnit, move: Dictionary, 
 	return Vector2i(low, high)
 
 
-func timing_factor(attacker: BattleUnit) -> float:
-	## A timed blow: the party's land harder, an enemy's land softer. Mirrors Python.
-	if not _timing in ["good", "perfect"]:
-		return 1.0
-	return cfg("timed_%s_%s" % ["strike" if attacker.team == "player" else "guard", _timing])
-
-
 func roll_damage(base: float) -> int:
 	var low := cfg("variance_low")
 	var high := cfg("variance_high")
@@ -292,46 +283,6 @@ func plan_enemy_actions() -> Array:
 	return actions
 
 
-# ── Timed blows ──────────────────────────────────────────────────────
-
-func can_time(action: Dictionary) -> bool:
-	## Whether the player has a blow to meet here: theirs landing, or one
-	## landing on them.
-	var actor: BattleUnit = action.actor
-	if str(action.kind) != "move" or not actor.is_alive() or actor.broken_rounds > 0:
-		return false
-	var move: Dictionary = actor.effective_move(action.move)
-	return int(move.get("power", 0)) > 0 and str(move.get("target_rule", "enemy")) != "self"
-
-
-func remember() -> Dictionary:
-	## The battle as it stands. A blow is resolved before it is shown, and the
-	## player meets it while it is shown: the same blow is then resolved again
-	## from here, with the same dice and how well it was met.
-	var units := {}
-	for unit: BattleUnit in runtime.all_units():
-		var state := {}
-		for property in (unit.get_script() as Script).get_script_property_list():
-			if int(property.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE and str(property.name) != "shown_hp":
-				var value: Variant = unit.get(property.name)
-				state[property.name] = value.duplicate(true) if value is Array or value is Dictionary else value
-		units[unit] = state
-	return {"units": units, "players": runtime.player_units.duplicate(), "enemies": runtime.enemy_units.duplicate(),
-		"inventory": runtime.inventory.duplicate(true), "dice": dice.mark()}
-
-
-func execute_again(from: Dictionary, action: Dictionary, timing: String) -> Array:
-	for unit: BattleUnit in from.units:
-		for key: String in from.units[unit]:
-			unit.set(key, from.units[unit][key])
-	runtime.player_units = from.players
-	runtime.enemy_units = from.enemies
-	runtime.inventory = from.inventory
-	dice.rewind(from.dice)
-	action["timing"] = timing
-	return execute(action)
-
-
 # ── Action execution ─────────────────────────────────────────────────
 
 func execute(action: Dictionary) -> Array:
@@ -341,7 +292,6 @@ func execute(action: Dictionary) -> Array:
 	if actor.broken_rounds > 0:
 		actor.broken_skipped = true
 		return [{"type": "action_start", "actor": actor, "label": "Broken"}, {"type": "hold", "actor": actor}]
-	_timing = str(action.get("timing", ""))
 	# Awaken rides on the action: the Crest awakens, then the action resolves.
 	var events: Array = _execute_awaken(actor) if bool(action.get("awaken", false)) and str(action.kind) != "awaken" else []
 	match str(action.kind):
@@ -592,7 +542,7 @@ func _land_hit(actor: BattleUnit, target: BattleUnit, move: Dictionary, previous
 	var affinity := affinity_of(target, move)
 	var pierced := pierces_brace(actor, target, move) and not move_breaks_brace(move)
 	var was_braced := target.is_braced()
-	var base := damage_base(actor, target, move, previous_move_id, release) * timing_factor(actor)
+	var base := damage_base(actor, target, move, previous_move_id, release)
 	var damage := roll_damage(base)
 	target.take_damage(damage)
 	if pierced:
@@ -697,8 +647,6 @@ func _build_stagger(target: BattleUnit, move: Dictionary, affinity: String, even
 	var gain := cfg("stagger_weak" if affinity == "weak" else "stagger_hit")
 	if bool(move.get("staggers", false)) or move_breaks_brace(move):
 		gain = maxf(gain, cfg("stagger_break"))
-	if _timing == "perfect":
-		gain += cfg("timed_perfect_stagger")
 	if target.tags.has("boss"):
 		gain *= cfg("stagger_boss_rate")
 	target.stagger = mini(100, target.stagger + floori(gain))

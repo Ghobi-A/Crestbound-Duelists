@@ -21,8 +21,6 @@ extends Node
 ## records one controlled take through the real battle resolver and presentation.
 ## --member=kai selects the participant within an encounter's player party.
 ##
-## --timing=perfect|good meets every closing ring.
-##
 ## --script names menu labels (case-insensitive prefix) one per player turn,
 ## cycling; "auto" takes the default. Frames go to <out>/f_NNNNN.jpg.
 
@@ -61,8 +59,6 @@ func _ready() -> void:
 		# prompts, roomier command rows), without the browser around it.
 		InputDevice._touch_checked = true
 		InputDevice._touch_pad = true
-	if args.has("timing"):
-		TimedPress.autopilot = [str(args.timing)]   # good or perfect: meets every ring
 	_seed()
 	if args.has("rng-seed"):
 		seed(int(args["rng-seed"]))

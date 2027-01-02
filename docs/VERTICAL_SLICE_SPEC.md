@@ -458,21 +458,22 @@ process them. Each asset is listed in `docs/ASSET_MANIFEST.md`.
 Kai's kit follows the chapter: Unbonded until the bond, the stabilised class
 against the Sealed Choir and in Civara. No items unless noted. Raised in
 December 2026, and again in January 2027, after playtests found everything
-but the Rejected easy. These policies never meet a timed blow, and Kai's
-Crest does not answer for them on the stair, so a player does better than
-this table; compare it with itself.
+but the Rejected easy. The two roadside fights, the stair and the Court's
+rescue were eased a little again when timed blows were taken out, because their numbers
+had counted on a player landing some. Kai's Crest does not answer for these
+policies in the Court, so a player does better there than this table.
 
 | Encounter | Tactical | Random | Notes |
 |---|---|---|---|
 | Danfor's spar | 100% | 32% | Brace for the rush; damage alone wins about 45% |
 | Rowan / Squire / Challenger | 96% / 99% / 98% | 71% / 1% / 55% | |
-| Roadside 1v2 / rustlers / buyers | 100% / 97% / 96% | 41% / 12% / 47% | |
+| Roadside 1v2 / rustlers / buyers | 100% / 100% / 96% | 55% / 31% / 47% | |
 | Joey's wager | 99% | 21% | |
 | Old Greymaw (2 Potions) | 93% | 1% | 76% without items; random play cannot win |
-| The Wisp on the stair | 6% | 1% | the one that needs the rings, a Potion or the Crest |
+| The Wisp on the stair | 56% | 1% | the one that needs a Potion or the Crest; with the Crest's answer, 100% |
 | Gallery Husk (with Almyra) | 89% | 4% | damage alone never wins |
-| Protect Joey / the anchor | 83% / 100% | 26% / 9% | damage alone at the anchor wins 20% |
-| The Sealed Choir (3 Potions, Clearwater) | 73–91% | 5–36% | 36–85% tactical with no items |
+| Protect Joey / the anchor | 95% / 100% | 32% / 9% | damage alone at the anchor wins 20% |
+| The Sealed Choir (3 Potions, Clearwater) | 78–85% | 9–31% | 27–79% tactical with no items; raised in January 2027 after a Mage found it easy |
 | Civara assessment, per class | 78–89% | 30–65% | warrior 86, guardian 89, mage 86, sorcerer 85, assassin 87, neutral 78 |
 
 The Choir and the open seep in Lower Civara set `class_scale`, the foes' own

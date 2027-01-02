@@ -64,6 +64,15 @@ func _refresh_followers() -> void:
 	_gather()
 
 
+func follower(is_them: Callable) -> Node2D:
+	## Whoever walks with Kai and answers to `is_them` (a followers record).
+	var wanted: Array = _map.definition.get("followers", []).filter(WorldCatalog.present)
+	for i in mini(wanted.size(), _followers.size()):
+		if is_them.call(wanted[i]):
+			return _followers[i].node
+	return null
+
+
 func _gather() -> void:
 	## Everyone steps in behind Kai: on arriving, or after a line moves him.
 	var player := _map._player
@@ -75,6 +84,7 @@ func _gather() -> void:
 			at = behind
 		_trail.append(at)
 	for i in _followers.size():
+		_followers[i].node.position = _centre(_trail[i + 1])
 		_followers[i].sprite.set_facing(player.facing)
 		_followers[i].sprite.rest()
 

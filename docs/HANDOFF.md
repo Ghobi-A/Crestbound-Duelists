@@ -55,6 +55,9 @@ judged by ear.
 2. Five first-time players, with sound.
 3. Furniture for Greymere's homes.
 4. The first 14 tracks of the Chapter Two music list.
+5. Proper map sprites for the Cutter and the Hired Sword. The ones in the game are
+   stand-ins the owner has turned down; the first section of `docs/UI_ART_REQUESTS.md`
+   has the request.
 
 ## Rules that are easy to break
 

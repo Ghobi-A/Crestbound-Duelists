@@ -168,8 +168,8 @@ encounters:
     # Greymere's own battle theme (Silent Echoes), not the generic track.
     music: greymere_battle
     enemy_party:
-      - {build: roadside_tough, name: Roadside Tough, damage_scale: 1.6}
-      - {build: roadside_tough, name: Roadside Lookout, position: back, class_id: neutral, ai_profile: disruptive, stat_scale: {hp: 0.3, atk: 0.42, mag: 0.42}, damage_scale: 1.6}
+      - {build: roadside_tough, name: Roadside Tough, damage_scale: 1.4}
+      - {build: roadside_tough, name: Roadside Lookout, position: back, class_id: neutral, ai_profile: disruptive, stat_scale: {hp: 0.3, atk: 0.42, mag: 0.42}, damage_scale: 1.4}
     rewards: {xp: 4, crowns: 8, once: false}
     intro_dialogue: ""
     victory_dialogue: ""
@@ -226,8 +226,8 @@ encounters:
     battlefield_effect: {}
     music: greymere_battle
     enemy_party:
-      - {build: roadside_tough, name: Hobb, stat_scale: {hp: 0.68, atk: 0.66}, damage_scale: 1.6}
-      - {build: roadside_tough, name: Wick, position: back, class_id: neutral, ai_profile: disruptive, stat_scale: {hp: 0.46, atk: 0.5, mag: 0.5}, damage_scale: 1.6, move_ids: [hybrid_strike, focus_shift], phases: []}
+      - {build: roadside_tough, name: Hobb, sprite_key: hobb, stat_scale: {hp: 0.68, atk: 0.66}, damage_scale: 1.4}
+      - {build: roadside_tough, name: Wick, sprite_key: wick, position: back, class_id: neutral, ai_profile: disruptive, stat_scale: {hp: 0.46, atk: 0.5, mag: 0.5}, damage_scale: 1.4, move_ids: [hybrid_strike, focus_shift], phases: []}
     retry: true
     rewards: {xp: 18, crowns: 18, items: {potion: 1}}
     intro_dialogue: ""
@@ -328,7 +328,7 @@ encounters:
       # The Court's one Riven. At half it divides, and the shard it sheds keeps
       # Kai busy while the rest of it winds up.
       - build: riven_wisp
-        stat_scale: {hp: 0.95, mag: 1.45}
+        stat_scale: {hp: 0.8, mag: 1.35}
         phases:
           - name: Adrift
             rotation: [{move: wisp_chill}, {move: wisp_surge}, {pick: [wisp_flicker, wisp_chill]}]
@@ -391,9 +391,9 @@ encounters:
     battlefield_effect: {}
     enemy_party:
       # The three wind up one after another, so every round has one to answer.
-      - {build: riven_wisp, position: front, stat_scale: {hp: 0.7, mag: 1.35}, damage_scale: 1.2}
-      - {build: riven_wisp, stat_scale: {hp: 0.7, mag: 1.35}, damage_scale: 1.2, phases: [{name: Adrift, rotation: [{move: wisp_chill}, {move: wisp_surge}, {move: wisp_flicker}]}]}
-      - {build: riven_wisp, stat_scale: {hp: 0.7, mag: 1.35}, damage_scale: 1.2, phases: [{name: Adrift, rotation: [{move: wisp_surge}, {move: wisp_flicker}, {move: wisp_chill}]}]}
+      - {build: riven_wisp, position: front, stat_scale: {hp: 0.7, mag: 1.35}, damage_scale: 1.1}
+      - {build: riven_wisp, stat_scale: {hp: 0.7, mag: 1.35}, damage_scale: 1.1, phases: [{name: Adrift, rotation: [{move: wisp_chill}, {move: wisp_surge}, {move: wisp_flicker}]}]}
+      - {build: riven_wisp, stat_scale: {hp: 0.7, mag: 1.35}, damage_scale: 1.1, phases: [{name: Adrift, rotation: [{move: wisp_surge}, {move: wisp_flicker}, {move: wisp_chill}]}]}
     # Kai Braces, and what was meant for Joey lands on Kai.
     player_passives: [stand_between]
     music: court_battle
@@ -451,14 +451,15 @@ encounters:
       - {build: sealed_choir, stat_scale: {hp: 4.8, mag: 2.7, res: 1.1}, damage_scale: 1.4}
     # The same Choir was a walk for the casters and a wall for the Assassin, so
     # each class meets it at its own measure (as with the Assessor and Rin):
-    # good play wins about nine times in ten with the Court's supplies.
+    # careful play with the Court's supplies wins about four times in five, and
+    # only attacking loses more often than not to most of them.
     class_scale:
-      warrior: {hp: 1.1, mag: 1.15}
-      guardian: {hp: 1.1, mag: 1.35}
-      mage: {hp: 1.1, mag: 1.3}
-      sorcerer: {hp: 1.25, mag: 1.6}
-      assassin: {mag: 0.95}
-      neutral: {hp: 1.25, mag: 1.65}
+      warrior: {hp: 1.15, mag: 1.5}
+      guardian: {hp: 1.1, mag: 1.2}
+      mage: {hp: 1.1, mag: 1.6}
+      sorcerer: {hp: 1.25, mag: 1.7}
+      assassin: {mag: 1.0}
+      neutral: {hp: 1.25, mag: 1.8}
     music: choir_boss
     retry: true
     rewards: {xp: 50, flags: [choir_defeated], recover: true}

@@ -32,6 +32,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+from figure_details import embroidered_hood, knights_helm
 from recolour import dress
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -109,12 +110,15 @@ DRESSED = {
     "traveller": ("seller", [_dye((0.0, 0.18), (25, 55), (0.18, 1.0), (0.10, 1.0), 96, 0.75, 0.52),
                              _dye((0.20, 0.62), (195, 240), (0.18, 1.0), (0.08, 1.0), 24, 0.95, 0.80),
                              _dye((0.60, 0.86), (8, 45), (0.25, 0.645), (0.05, 0.50), 212, 0.42, 1.25)]),
-    # The two who came for the ridge: a hooded cutter in violet, a sword in grey.
+    # The two who came for the ridge, as their portraits and battle sprites
+    # have them: a hooded cutter in violet and gold, a knight in dark steel.
     "ridge_cutter": ("stranger", [_dye((0.0, 1.0), (15, 75), (0.08, 0.80), (0.05, 0.50), 276, 1.05, 1.30)]),
-    "hired_sword": ("city_guard", [_dye((0.0, 0.34), (0, 360), (0.0, 0.26), (0.10, 1.0), 228, 1.2, 0.60),
-                                   _dye((0.24, 0.92), (195, 240), (0.25, 1.0), (0.05, 1.0), 260, 0.18, 0.52),
-                                   _dye((0.24, 0.92), (36, 58), (0.35, 1.0), (0.20, 1.0), 24, 0.42, 0.42)]),
+    "hired_sword": ("squire", [_dye((0.0, 1.0), (0, 360), (0.0, 0.26), (0.10, 1.0), 345, 0.45, 0.72),
+                               _dye((0.28, 1.0), (30, 52), (0.55, 1.0), (0.30, 1.0), 300, 0.12, 0.30),
+                               _dye((0.28, 1.0), (4, 32), (0.35, 1.0), (0.05, 1.0), 24, 0.62, 0.58)]),
 }
+# Painted on after the colours: trim, faces and helmets (figure_details.py).
+DETAILS = {"ridge_cutter": embroidered_hood, "hired_sword": knights_helm}
 
 
 def _load(path: Path) -> np.ndarray:
@@ -186,7 +190,8 @@ def _rows(folder: Path) -> dict:
 def _frames(name: str) -> dict:
     if name in DRESSED:
         base, steps = DRESSED[name]
-        return {row: [np.asarray(dress(Image.fromarray(frame, "RGBA"), steps)) for frame in frames]
+        detail = DETAILS.get(name, lambda frame, _facing: frame)
+        return {row: [detail(np.asarray(dress(Image.fromarray(frame, "RGBA"), steps)), row) for frame in frames]
                 for row, frames in _frames(base).items()}
     folder = SOURCES / name
     if (folder / "row_down_0.png").exists():

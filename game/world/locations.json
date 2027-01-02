@@ -6103,15 +6103,15 @@
           "sprite_key": "townsfolk/farmboy",
           "dialogue": "",
           "tile": [
-            19,
-            7
+            14,
+            9
           ],
           "facing": [
             -1,
             0
           ],
           "show_if": [
-            "!kai_bonded"
+            "stage<aftermath"
           ]
         },
         {

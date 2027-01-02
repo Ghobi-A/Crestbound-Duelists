@@ -10,7 +10,7 @@ const DESTINATIONS := {
 	"main_inspection": {"arrival": ["greymere", 17, 15], "cordon": ["greymere", 17, 9]},
 	"main_hollow_court": {
 		"stair": ["court_stair", 24, 12], "almyra": ["court_gallery", 25, 5],
-		"joey": ["court_chamber", 19, 7], "seal": ["court_chamber", 12, 4], "choir": ["court_chamber", 12, 4],
+		"joey": ["court_chamber", 14, 9], "seal": ["court_chamber", 12, 4], "choir": ["court_chamber", 12, 4],
 	},
 	"main_classification": {
 		"civara": ["civara_hall", 15, 7], "classification": ["civara_hall", 15, 7],

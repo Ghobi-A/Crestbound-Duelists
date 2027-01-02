@@ -128,50 +128,6 @@ func _act(scene: Node, action: String) -> void:
 	scene._unhandled_input(event)
 
 
-func _tap() -> void:
-	var event := InputEventAction.new()
-	event.action = "interact"
-	event.pressed = true
-	Input.parse_input_event(event)
-	await get_tree().process_frame
-	event = event.duplicate()
-	event.pressed = false
-	Input.parse_input_event(event)
-	await get_tree().process_frame
-
-
-func check_rings(scene: Node) -> void:
-	## A ring closes on whoever is struck; Confirm as it closes meets the blow.
-	check(TimedPress.judge(0.03) == "perfect" and TimedPress.judge(-0.1) == "good" and TimedPress.judge(0.2) == "", "How near a press came is what it is worth")
-	var foe: BattleUnit = scene.runtime.enemy_units[0]
-	for offset: float in [0.0, -0.1, -0.35]:
-		var ring := TimedPress.open(scene.stage, [scene.sprites[foe]], false, 0.6)
-		ring.set_process(false)   # the clock is set by hand: headless frames are uneven
-		ring._clock = ring._length + offset
-		await _tap()
-		var first := ring.quality
-		ring._clock = ring._length
-		await _tap()
-		check(ring.close() == first and first == TimedPress.judge(offset), "A press %.2f s off is answered once (%s)" % [offset, first])
-		ring.queue_free()
-	# The same blow, met and not met: one set of dice, and only the worth differs.
-	var kai: BattleUnit = scene.runtime.player_units[0]
-	var resolver: BattleResolver = scene.resolver
-	var action := {"actor": kai, "kind": "move", "move": kai.moves[0], "target": foe}
-	check(resolver.can_time(action) and not resolver.can_time({"actor": kai, "kind": "brace", "move": {}, "target": null}), "Blows are timed, a Brace is not")
-	var dealt := {}
-	for met: String in ["", "good", "perfect"]:
-		var before := resolver.remember()
-		resolver.execute(action)
-		var hits := resolver.execute_again(before, action, met).filter(func(e): return e.type == "damage")
-		dealt[met] = int(hits[0].amount) if not hits.is_empty() else 0
-		resolver.execute_again(before, {"actor": kai, "kind": "hold", "move": {}, "target": null}, "")
-	check(dealt[""] > 0 and dealt["good"] >= dealt[""] and dealt["perfect"] > dealt["good"], "Meeting a blow makes it land harder (%s)" % str(dealt))
-	ComfortSettings.step("timing", 1)
-	check(not ComfortSettings.value("timing"), "The rings can be turned off")
-	ComfortSettings.step("timing", 1)
-
-
 func check_lone_fight() -> void:
 	GameState.pending_encounter = "route01_roadside"
 	GameState.party = GameState.party.filter(func(m): return str(m.id) == "kai")
@@ -218,16 +174,12 @@ func check_lone_fight() -> void:
 	check(scene.state == scene.State.SELECT_MENU, "The next round opens")
 	check(is_equal_approx(Engine.time_scale, 1.0), "Choosing is never hurried (%.2f)" % Engine.time_scale)
 	check(menu.current_entry().enabled, "A move still recovering is passed over for one that is ready")
-	_act(scene, "interact")
-	check(scene.state == scene.State.SELECT_MENU, "A tap too late for the last ring does not choose a move")
-	await get_tree().create_timer(0.25).timeout
 	scene.runtime.player_units[0].cooldowns.clear()
 	scene._open_menu_for_current()
 	check(str(menu.current_entry().get("move_id", "")) == chosen, "The menu opens on the move used last")
 	_act(scene, "interact")
 	check(scene.target_selector.current() == struck, "And on the foe struck last")
 	ComfortSettings.set_value("battle_speed", "normal")
-	await check_rings(scene)
 	scene.queue_free()
 	await get_tree().process_frame
 	check(is_equal_approx(Engine.time_scale, 1.0), "Leaving a battle leaves the clock alone")

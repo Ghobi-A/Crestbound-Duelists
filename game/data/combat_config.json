@@ -201,11 +201,6 @@
     }
   },
   "telegraph_brace_multiplier": 0.5,
-  "timed_guard_good": 0.85,
-  "timed_guard_perfect": 0.65,
-  "timed_perfect_stagger": 8,
-  "timed_strike_good": 1.1,
-  "timed_strike_perfect": 1.25,
   "variance_high": 1.0,
   "variance_low": 0.85,
   "weakness_multiplier": 1.3

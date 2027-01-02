@@ -41,8 +41,12 @@ def test_festival_visitors_are_redressed_not_repeated():
         in_new_clothes, as_drawn = rerender._frames(name), rerender._frames(base)
         for facing in rerender.FACINGS:
             dressed, plain = in_new_clothes[facing][0], as_drawn[facing][0]
-            assert (dressed[:, :, 3] == plain[:, :, 3]).all(), (name, facing)
             body = plain[:, :, 3] >= 128
+            if name in rerender.DETAILS:
+                # Given another head as well, so the outline is their own.
+                body &= dressed[:, :, 3] >= 128
+            else:
+                assert (dressed[:, :, 3] == plain[:, :, 3]).all(), (name, facing)
             changed = np.abs(dressed[:, :, :3].astype(int) - plain[:, :, :3].astype(int)).max(axis=2)[body] > 24
             assert changed.mean() > 0.22, (name, facing, round(float(changed.mean()), 2))
 
