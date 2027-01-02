@@ -33,10 +33,8 @@ const BARE_MOVES := ["shoulder_check", "trip", "wick_rope", "joey_stone", "crest
 const SWORD_MOVES := ["hybrid_strike", "steady_palm"]
 # ... and these people (by sheet) have no steel to ring: a wooden sword, a
 # staff, and Joey's bare fists.
-const NO_STEEL := {"route01_rowan": "wood", "garrick": "wood", "joey": "fists"}
+const NO_STEEL := {"route01_rowan": "wood", "hobb": "wood", "garrick": "wood", "joey": "fists"}
 const BLADES := ["kai", "warrior", "assassin"]
-# A glint of steel this long before the ring on an enemy's blow closes.
-const PRESS_CUE_LEAD := 0.32
 
 # How high a blow lifts whoever it lands on.
 const LIFTS := {"undercut_sweep": -10.0, "trip": -12.0, "husk_topple": -8.0, "husk_cavein": -10.0, "husk_grind": -6.0, "greymaw_pounce": -7.0,
@@ -68,8 +66,6 @@ var _paced_shot := false
 var _art_shot := false
 var _framing: Node2D
 var _stage_shade: ColorRect
-var _press: TimedPress          # the ring on the blow being played
-var _wants_press := false
 var _threats: Dictionary = {}   # caster BattleUnit -> [reticle nodes] while a telegraph is pending
 
 
@@ -110,10 +106,7 @@ func _release_health() -> void:
 	hud.refresh_rows()
 
 
-func play_events(action: Dictionary, events: Array, again := Callable()) -> Array:
-	## Plays an action. With `again` the player may meet its blow as it lands
-	## (TimedPress): `again.call(how well)` resolves it anew, and the rest of
-	## what is shown is what that gave. Returns what was shown.
+func play_events(action: Dictionary, events: Array) -> void:
 	var actor: BattleUnit = action.actor
 	var move: Dictionary = action.get("move", {})
 	var target: BattleUnit = action.get("target")
@@ -124,12 +117,7 @@ func play_events(action: Dictionary, events: Array, again := Callable()) -> Arra
 	var played_damage := false
 	_paced_shot = false
 	_art_shot = false
-	_press = null
-	_wants_press = again.is_valid()
-	var at := -1
-	while at + 1 < events.size():
-		at += 1
-		var event: Dictionary = events[at]
+	for event: Dictionary in events:
 		match event.type:
 			"action_start":
 				if action.kind != "move":
@@ -141,12 +129,6 @@ func play_events(action: Dictionary, events: Array, again := Callable()) -> Arra
 				# Staggered out of a wind-up, or Broken: the blow never comes.
 				if not events.any(func(entry: Dictionary) -> bool: return entry.type in ["falter", "hold"]):
 					await _play_strike(actor, target, move, impact_kind, weight, events)
-					if _press != null:
-						var met := _press.close()
-						_press = null
-						if met != "":
-							events = again.call(met)
-							_show_met(events, met)
 			"brace":
 				hud.set_message("%s braces" % actor.display_name)
 				if sprites.has(actor): sprites[actor].play("brace")
@@ -200,25 +182,6 @@ func play_events(action: Dictionary, events: Array, again := Callable()) -> Arra
 		if framed:
 			_frame_shot(PresentationLayout.CANVAS * 0.5, 1.0, 0.0, 0.25)
 		await get_tree().create_timer(RECOVERY).timeout
-	return events
-
-
-func _show_met(events: Array, met: String) -> void:
-	var hit := events.filter(func(entry: Dictionary) -> bool: return entry.type == "damage")
-	if hit.is_empty() or not sprites.has(hit[0].target):
-		return
-	_float(hit[0].target, met, "")
-	var guarding: bool = hit[0].target.team == "player"
-	if met == "perfect":
-		if guarding:
-			AudioRouter.play_sfx("battle", "guard_perfect")
-		else:
-			AudioRouter.play_sfx("battle", "strike_perfect")
-		shake(1.6)
-	elif not guarding:
-		AudioRouter.play_sfx("battle", "resonance_gain", -9.0)
-	elif not hit[0].target.is_braced():   # a braced blow already clangs, louder
-		AudioRouter.play_sfx("battle", "guard_clang", -9.0)
 
 
 static func _opens_awakening(events: Array, start: Dictionary) -> bool:
@@ -389,15 +352,6 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			var step := (original.home_position - protector.home_position).limit_length(12.0)
 			protector.play("intercept", step, maxf(contact, effect_delay))
 			await get_tree().create_timer(0.13).timeout
-	if _wants_press and defender != null:
-		# On whoever is swung at, hit or miss: the ring never gives a miss away.
-		var lands := maxf(contact, effect_delay)
-		var struck: Array = [defender] if victims.is_empty() else victims.map(func(unit: BattleUnit) -> DuelistSprite: return sprites[unit])
-		_press = TimedPress.open(stage, struck, focus.team == "player", maxf(lands, TimedPress.LEAD))
-		if focus.team == "player":
-			_later(maxf(lands, TimedPress.LEAD) - TimedPress.SETTLE - PRESS_CUE_LEAD, "press_cue")
-		if lands < TimedPress.LEAD:
-			await get_tree().create_timer(TimedPress.LEAD - lands).timeout
 	if effect_delay > contact:
 		_start_impact_effects(victims, key, impact_kind, weight)
 		await get_tree().create_timer(effect_delay - contact).timeout

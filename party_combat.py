@@ -653,10 +653,6 @@ class Battle:
         self.dice = dice
         self.inventory = dict(inventory or {})
         self.round_number = 1
-        # How well each blow is met (see timing_factor): action -> "", "good" or
-        # "perfect". None: nobody presses anything.
-        self.press: Callable[[dict], str] | None = None
-        self._timing = ""
         # Encounter `player_passives`: granted to every player unit for this fight only.
         granted = list(encounter.get("player_passives", []) or [])
         player_builds = [
@@ -909,12 +905,6 @@ class Battle:
         high = max(1, math.floor(base * float(self.data.cfg("variance_high"))))
         return (low, high)
 
-    def timing_factor(self, attacker: Unit) -> float:
-        """A timed blow: the party's land harder, an enemy's land softer."""
-        if self._timing not in ("good", "perfect"):
-            return 1.0
-        return float(self.data.cfg(f"timed_{'strike' if attacker.team == 'player' else 'guard'}_{self._timing}"))
-
     def roll_damage(self, base: float) -> int:
         low = float(self.data.cfg("variance_low"))
         high = float(self.data.cfg("variance_high"))
@@ -966,8 +956,6 @@ class Battle:
         if actor.broken_rounds > 0:
             actor.broken_skipped = True
             return [{"type": "action_start", "actor": actor, "label": "Broken"}, {"type": "hold", "actor": actor}]
-        # How well the player met this blow: "", "good" or "perfect".
-        self._timing = str(action.get("timing", ""))
         # Awaken rides on the action: the Crest awakens, then the action resolves.
         events = self._execute_awaken(actor) if action.get("awaken") and kind != "awaken" else []
         if kind == "brace":
@@ -1197,7 +1185,7 @@ class Battle:
         affinity = self.affinity_of(target, move)
         pierced = self.pierces_brace(actor, target, move) and not self.move_breaks_brace(move)
         was_braced = target.is_braced()
-        base = self.damage_base(actor, target, move, previous_move_id, release) * self.timing_factor(actor)
+        base = self.damage_base(actor, target, move, previous_move_id, release)
         damage = self.roll_damage(base)
         target.take_damage(damage)
         if pierced:
@@ -1289,8 +1277,6 @@ class Battle:
         gain = float(self.data.cfg("stagger_weak" if affinity == "weak" else "stagger_hit"))
         if move.get("staggers", False) or self.move_breaks_brace(move):
             gain = max(gain, float(self.data.cfg("stagger_break")))
-        if self._timing == "perfect":
-            gain += float(self.data.cfg("timed_perfect_stagger"))
         if "boss" in target.tags:
             gain *= float(self.data.cfg("stagger_boss_rate"))
         target.stagger = min(100, target.stagger + math.floor(gain))
@@ -1627,8 +1613,6 @@ def run_round(battle: Battle, player_actions: list) -> list:
             break
         if not action["actor"].is_alive():
             continue
-        if battle.press is not None:
-            action["timing"] = battle.press(action)
         events.extend(battle.execute(action))
     events.extend(battle.end_round())
     return events

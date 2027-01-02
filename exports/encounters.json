@@ -586,7 +586,7 @@
         "ai_profile": "disruptive",
         "build": "riven_wisp",
         "class_id": "sorcerer",
-        "damage_scale": 1.2,
+        "damage_scale": 1.1,
         "move_ids": [
           "wisp_flicker",
           "wisp_chill",
@@ -642,7 +642,7 @@
         "ai_profile": "disruptive",
         "build": "riven_wisp",
         "class_id": "sorcerer",
-        "damage_scale": 1.2,
+        "damage_scale": 1.1,
         "move_ids": [
           "wisp_flicker",
           "wisp_chill",
@@ -692,7 +692,7 @@
         "ai_profile": "disruptive",
         "build": "riven_wisp",
         "class_id": "sorcerer",
-        "damage_scale": 1.2,
+        "damage_scale": 1.1,
         "move_ids": [
           "wisp_flicker",
           "wisp_chill",
@@ -762,27 +762,27 @@
     },
     "class_scale": {
       "assassin": {
-        "mag": 0.95
+        "mag": 1.0
       },
       "guardian": {
         "hp": 1.1,
-        "mag": 1.35
+        "mag": 1.2
       },
       "mage": {
         "hp": 1.1,
-        "mag": 1.3
+        "mag": 1.6
       },
       "neutral": {
         "hp": 1.25,
-        "mag": 1.65
+        "mag": 1.8
       },
       "sorcerer": {
         "hp": 1.25,
-        "mag": 1.6
+        "mag": 1.7
       },
       "warrior": {
-        "hp": 1.1,
-        "mag": 1.15
+        "hp": 1.15,
+        "mag": 1.5
       }
     },
     "defeat_dialogue": "",
@@ -1095,8 +1095,8 @@
         "position": "back",
         "sprite_key": "riven_wisp",
         "stat_scale": {
-          "hp": 0.95,
-          "mag": 1.45
+          "hp": 0.8,
+          "mag": 1.35
         }
       }
     ],
@@ -2075,7 +2075,7 @@
         "ai_profile": "aggressive",
         "build": "roadside_tough",
         "class_id": "warrior",
-        "damage_scale": 1.6,
+        "damage_scale": 1.4,
         "move_ids": [
           "hilt_strike",
           "power_slash",
@@ -2109,7 +2109,7 @@
         "ai_profile": "disruptive",
         "build": "roadside_tough",
         "class_id": "neutral",
-        "damage_scale": 1.6,
+        "damage_scale": 1.4,
         "move_ids": [
           "hilt_strike",
           "power_slash",
@@ -2241,7 +2241,7 @@
         "ai_profile": "aggressive",
         "build": "roadside_tough",
         "class_id": "warrior",
-        "damage_scale": 1.6,
+        "damage_scale": 1.4,
         "move_ids": [
           "hilt_strike",
           "power_slash",
@@ -2265,7 +2265,7 @@
           }
         ],
         "position": "front",
-        "sprite_key": "riven_raider",
+        "sprite_key": "hobb",
         "stat_scale": {
           "atk": 0.66,
           "hp": 0.68
@@ -2275,7 +2275,7 @@
         "ai_profile": "disruptive",
         "build": "roadside_tough",
         "class_id": "neutral",
-        "damage_scale": 1.6,
+        "damage_scale": 1.4,
         "move_ids": [
           "hybrid_strike",
           "focus_shift"
@@ -2283,7 +2283,7 @@
         "name": "Wick",
         "phases": [],
         "position": "back",
-        "sprite_key": "riven_raider",
+        "sprite_key": "wick",
         "stat_scale": {
           "atk": 0.5,
           "hp": 0.46,

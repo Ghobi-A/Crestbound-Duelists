@@ -142,11 +142,15 @@ OVERWORLD = ROOT / "game/assets/overworld/figures"
 
 
 # Finished sheets worn in other colours: name -> (the sheet, display name,
-# side, recolour.repaint step).
+# side, recolour.repaint steps).
 DYED = {
     # Wick: the same road, the same trade, a greener cloak.
     "wick": ("riven_raider", "Wick", "player",
-             {"hues": (325, 8), "sats": (0.42, 1.0), "values": (0.0, 0.66), "new_hue": 98, "sat": 0.62, "value": 1.02}),
+             [{"hues": (325, 8), "sats": (0.42, 1.0), "values": (0.0, 0.66), "new_hue": 98, "sat": 0.62, "value": 1.02}]),
+    # Hobb: Rowan's build, with his own burgundy cape and dark hair.
+    "hobb": ("route01_rowan", "Hobb", "enemy",
+             [{"hues": (165, 215), "sats": (0.2, 1.0), "values": (0.0, 1.0), "new_hue": 346, "sat": 0.95, "value": 1.0},
+              {"hues": (4, 26), "sats": (0.72, 1.0), "values": (0.0, 1.0), "new_hue": 16, "sat": 0.52, "value": 0.55}]),
 }
 
 
@@ -318,8 +322,10 @@ def build(name: str) -> dict:
 
 def build_dyed(name: str) -> None:
     """A finished sheet in other colours: the same frames, clips and measures."""
-    base, _display_name, _side, step = DYED[name]
-    painted = repaint(Image.open(OUT / f"{base}.png").convert("RGBA"), **step)
+    base, _display_name, _side, steps = DYED[name]
+    painted = Image.open(OUT / f"{base}.png").convert("RGBA")
+    for step in steps:
+        painted = repaint(painted, **step)
     painted.save(OUT / f"{name}.png", optimize=True)
     sidecar = json.loads((OUT / f"{base}.json").read_text())
     if name in battle_takes.BORROWED:
@@ -330,7 +336,7 @@ def build_dyed(name: str) -> None:
 
 def dyed_record(name: str) -> dict:
     """The characters.json record of a dyed sheet, measured on its idle pose."""
-    _base, display_name, side, _step = DYED[name]
+    _base, display_name, side, _steps = DYED[name]
     sheet = f"res://assets/battle/cast/{name}.png"
     sidecar = json.loads((OUT / f"{name}.json").read_text())
     idle = np.asarray(Image.open(OUT / f"{name}.png").convert("RGBA").crop((0, 0, sidecar["frame_width"], sidecar["frame_height"])))

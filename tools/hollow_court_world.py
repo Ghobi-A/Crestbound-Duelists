@@ -187,7 +187,9 @@ def add_court(locations):
         lights=[{"tile": [12, 8], "color": "gold"}, {"tile": [12, 4], "color": "violet"},
                 {"tile": [4, 12], "color": "gold"}, {"tile": [20, 5], "color": "violet"}],
         npcs=[
-            dict(npc("Joey", "townsfolk/farmboy", "", 19, 7, (-1, 0)), show_if=["!kai_bonded"]),
+            # In the picture from the way in, so he never has to cross the
+            # room to speak, and there until they all leave.
+            dict(npc("Joey", "townsfolk/farmboy", "", 14, 9, (-1, 0)), show_if=["stage<aftermath"]),
             dict(npc("Riven Anchor", "riven_anchor", "", 12, 4, (0, 1)), show_if=["!court_anchor_won"]),
             dict(npc("The Sealed Choir", "sealed_choir", "", 12, 4, (0, 1)),
                  show_if=["court_anchor_won", "kai_bonded", "!court_sealed_choir_won"]),

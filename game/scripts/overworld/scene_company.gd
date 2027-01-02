@@ -9,6 +9,9 @@ class_name SceneCompany
 ## in the scene ("shows": [portrait ids]). "arrives" holds a speaker back until
 ## their own line. Presentation only: nobody here blocks a tile, and the
 ## authored people of the map are only hidden while their double is walking.
+##
+## A conversation that ends in a fight, a film or a game leaves everyone where
+## they stand, and the one that opens afterwards finds them there (`stay`).
 
 const TILE := 16
 const PACE := 5.5           # tiles per second ...
@@ -18,16 +21,32 @@ const DOOR_REACH := 18      # steps from the scene to their own front door
 const FADE := 0.16
 const SIDES: Array[Vector2i] = [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]
 
+static var _left := {}      # {location, kai, people: {person: {tile, key, name}}}: who stood by when it began
+
 var _map: WorldLocation
 var _here: Dictionary = {}  # person -> {node, sprite, spot, walk, leaving}
+var _spoke: Dictionary = {} # person -> {tile, key, name}: people of the map in this conversation
+var _stood: Dictionary = {} # the same, for those still standing there from before the fight
 
 
 func setup(map: WorldLocation) -> void:
 	_map = map
+	if str(_left.get("location", "")) == map.location_id and _left.kai == map._player.tile:
+		_stood = _left.people
+	_left = {}
 
 
 func gather(entries: Array, index: int) -> void:
 	## Called with every new entry of a conversation.
+	if index == 0:
+		for person in _stood:
+			_bring(str(_stood[person].key), str(_stood[person].name))
+		_stood = {}
+		# Straight on from another conversation: whoever this one needs stays.
+		for entry: Dictionary in entries:
+			for key in [str(entry.get("portrait", ""))] + entry.get("shows", []):
+				if _here.has(_person(str(key))):
+					_bring(str(key), "")
 	for i in range(index, mini(index + 2, entries.size())):
 		var entry: Dictionary = entries[i]
 		if i > index and bool(entry.get("arrives", false)):
@@ -39,12 +58,34 @@ func gather(entries: Array, index: int) -> void:
 				_bring(str(key), str(entry.get("speaker", "")) if key == wanted[0] else "")
 
 
+func stay() -> void:
+	## The conversation ends in something else: nobody goes anywhere.
+	var people := _spoke.duplicate()
+	for person in _here:
+		people[person] = {"tile": _here[person].spot, "key": _here[person].key, "name": _here[person].name}
+	_left = {"location": _map.location_id, "kai": _map._player.tile, "people": people}
+
+
+func forget() -> void:
+	## Nothing was said on coming back: whoever stood here has gone.
+	_stood = {}
+
+
 func part() -> void:
 	## The conversation is over and the map is up to date with it.
+	_spoke = {}
+	_left = {}
+	forget()
 	for person in _here:
 		var guest: Dictionary = _here[person]
 		guest.leaving = true
 		var from := _tile_of(guest.node)
+		var mate: Node2D = _map._company.follower(func(record: Dictionary) -> bool: return _is(record, person, str(guest.name)))
+		if mate != null:
+			# They walk with Kai from here on: they fall in behind him.
+			mate.visible = false
+			_walk(person, _route(from, _tile_of(mate)), mate)
+			continue
 		var own := _resident(person, str(guest.name))
 		var route: Array[Vector2i] = []
 		if own != null:
@@ -74,18 +115,22 @@ static func _person(key: String) -> String:
 	return str(aliases.get(key, CharacterPresentation.record_for(key).get("canonical_id", key)))
 
 
+static func _is(record: Dictionary, person: String, called: String) -> bool:
+	return _person(str(record.sprite_key)) == person or (called != "" and str(record.name) == called)
+
+
 func _resident(person: String, called: String) -> OverworldNPC:
 	## Their authored place on this map, if the story has them here now.
 	for i in _map._people:
 		var record: Dictionary = _map.definition.npcs[i]
-		if _person(str(record.sprite_key)) == person or (called != "" and str(record.name) == called):
+		if _is(record, person, called):
 			return _map._npc_tiles.get(WorldCatalog.tile(record.tile))
 	return null
 
 
 func _walks_with_kai(person: String, called: String) -> bool:
 	return _map.definition.get("followers", []).any(func(record: Dictionary) -> bool:
-		return WorldCatalog.present(record) and (_person(str(record.sprite_key)) == person or str(record.name) == called))
+		return WorldCatalog.present(record) and _is(record, person, called))
 
 
 func _bring(key: String, called: String) -> void:
@@ -98,13 +143,18 @@ func _bring(key: String, called: String) -> void:
 			_walk(person, _route(_tile_of(_here[person].node), _here[person].spot), null)
 		return
 	var own := _resident(person, called)
-	if own != null and _frame(-8.0, 44.0).has_point(own.position):
+	var stood: Vector2i = _stood[person].tile if _stood.has(person) else Vector2i(-1, -1)
+	if own != null and (own.tile == stood or (stood.x < 0 and _frame(-8.0, 44.0).has_point(own.position))):
+		_spoke[person] = {"tile": own.tile, "key": key, "name": called}
 		return
-	var spot := _room_by_kai()
+	var waiting := stood.x >= 0 and _map.is_walkable(stood)
+	var spot := stood if waiting else _room_by_kai()
 	if spot == Vector2i(-1, -1):
 		return
 	var route: Array[Vector2i] = []
-	if own != null:
+	if waiting:
+		route = [spot]
+	elif own != null:
 		route = _from_out_of_frame(_route(own.tile, spot))
 	if route.is_empty():
 		route = _way_in(person, spot)
@@ -115,8 +165,8 @@ func _bring(key: String, called: String) -> void:
 		node.queue_free()
 		return
 	node.position = _centre(route[0])
-	node.modulate.a = 0.0
-	_here[person] = {"node": node, "sprite": sprite, "spot": spot, "walk": null, "leaving": false, "name": called}
+	node.modulate.a = 1.0 if waiting else 0.0
+	_here[person] = {"node": node, "sprite": sprite, "spot": spot, "walk": null, "leaving": false, "key": key, "name": called}
 	if own != null:
 		own.visible = false
 	_walk(person, route, null)
@@ -257,7 +307,7 @@ func _room_by_kai() -> Vector2i:
 
 # ── Walking ──────────────────────────────────────────────────────────
 
-func _walk(person: String, route: Array[Vector2i], home: OverworldNPC) -> void:
+func _walk(person: String, route: Array[Vector2i], home: Node2D) -> void:
 	var guest: Dictionary = _here[person]
 	var node: Node2D = guest.node
 	var sprite: OverworldSprite = guest.sprite

@@ -10,17 +10,15 @@ func _ready() -> void:
 
 
 func show_float(unit: BattleUnit, origin: Vector2, kind: String, value := "") -> void:
-	var met := kind in ["perfect", "good"]   # how a blow was met sits over the numbers
-	var lane := 0 if met else int(_lanes.get(unit, 0))
-	if not met:
-		_lanes[unit] = (lane + 1) % 3
+	var lane := int(_lanes.get(unit, 0))
+	_lanes[unit] = (lane + 1) % 3
 	var label := Label.new()
 	label.text = _text(kind, value)
-	label.position = origin + (Vector2(-22, -48) if met else Vector2(-10, -22 - lane * 7))
+	label.position = origin + Vector2(-10, -22 - lane * 7)
 	label.size = Vector2(44, 12)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_override("font", UiStyle.font(UiStyle.SEMIBOLD))
-	label.add_theme_font_size_override("font_size", 9 if kind in ["damage", "heal", "perfect"] else (7 if met else 6))
+	label.add_theme_font_size_override("font_size", 9 if kind in ["damage", "heal"] else 6)
 	label.add_theme_color_override("font_color", _color(kind))
 	label.add_theme_color_override("font_outline_color", Color(0.04, 0.03, 0.07, 0.9))
 	label.add_theme_constant_override("outline_size", 3)
@@ -38,7 +36,6 @@ func _text(kind: String, value: String) -> String:
 		"hex": return "HEX"
 		"miss": return value if value != "" else "MISS"
 		"defeat": return "DOWN"
-		"perfect", "good": return kind.to_upper()
 		_: return value
 
 
@@ -49,6 +46,4 @@ func _color(kind: String) -> Color:
 		"blocked": return PlaceholderPalette.STEEL_GUARD
 		"miss": return PlaceholderPalette.TEXT_DIM
 		"defeat": return Color("b7aec8")
-		"perfect": return Color("ffd983")
-		"good": return Color("e8e2d2")
 		_: return Color("fff1ce")

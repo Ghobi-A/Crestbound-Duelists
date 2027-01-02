@@ -19,7 +19,6 @@ Two fixtures:
 """
 
 import dataclasses
-import itertools
 import json
 import sys
 from pathlib import Path
@@ -269,10 +268,6 @@ def scenario_specs():
                       "enemies": [c("the_rejected")], "player_passives": ["defy_rejection", "pattern_undone"], "inventory": {"potion": 1}})
     specs.append({"id": "ridge_answers", "seed": 1870, "level": 2, "players": [c("kai_unbonded", level=2, current_hp=60)],
                   "enemies": [c("greymaw")], "player_passives": ["ridge_answers"], "inventory": {"potion": 1}})
-    # Timed blows: pressed well, pressed a little off and not pressed at all, by both sides' turns.
-    for seed, timing in enumerate([["perfect"], ["good", "", "perfect"]]):
-        specs.append({"id": f"timed_blows_{seed}", "seed": 1880 + seed, "level": 4, "timing": timing, "policy": "counter" if seed else "tactical",
-                      "players": [c("kai_unbonded", level=4), c("almyra", level=4)], "enemies": husk["enemy_party"]})
     court = _l.load_encounters()["hollow_court_battle"]
     for seed in range(2):
         specs.append({"id": f"hollow_court_3v3_{seed}", "seed": 1600 + seed,
@@ -310,11 +305,6 @@ def record_scenario(spec):
     dice = pc.Dice(spec["seed"])
     battle = pc.Battle(encounter, spec["players"], data, dice, spec.get("inventory", {}))
     commands, log = [], []
-    # Timed blows: how well each executed action is met, in turn, over and over.
-    timing = spec.get("timing", [])
-    if timing:
-        turns = itertools.cycle(timing)
-        battle.press = lambda _action: next(turns)
     while not battle.outcome() and battle.round_number <= MAX_ROUNDS:
         policy = counter_policy if spec.get("policy") == "counter" else pc.POLICIES[spec.get("policy", "tactical")]
         actions = [policy(unit, battle) for unit in battle.living("player")]
@@ -322,7 +312,7 @@ def record_scenario(spec):
         log.extend(pc.canonical(event) for event in pc.run_round(battle, actions))
     return {
         "id": spec["id"], "config": spec.get("config", {}), "encounter": encounter, "players": spec["players"],
-        "inventory": spec.get("inventory", {}), "timing": timing, "commands": commands, "dice": dice.record,
+        "inventory": spec.get("inventory", {}), "commands": commands, "dice": dice.record,
         "log": log, "outcome": battle.outcome() or "timeout", "rounds": battle.rounds_completed(),
     }
 

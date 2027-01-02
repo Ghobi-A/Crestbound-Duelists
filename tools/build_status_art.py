@@ -38,7 +38,7 @@ HEAD_AT = 0.46     # ... and where its middle sits
 # Which key colour each portrait was cut from.
 KEYED = {
     "magenta": ("kai_warrior", "kai_guardian", "kai_mage", "kai_sorcerer", "kai_assassin", "kai_neutral"),
-    "green": ("hexbound_adept",),
+    "green": ("hexbound_adept", "ridge_cutter"),
 }
 # Portraits that show too much of the figure: the head's middle and its height,
 # crown to chin, in the delivered picture.

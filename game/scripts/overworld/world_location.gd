@@ -583,9 +583,12 @@ func _on_dialogue_finished(_key: String) -> void:
 	_camera.offset = Vector2.ZERO
 	_player.movement_locked = false
 	_refresh_story_state()
-	_scene.part()
 	# What the conversation set in motion (StoryDirector), once it has closed.
 	var next := StoryDirector.take_pending()
+	if next.is_empty() and _pending_world_encounter == "":
+		_scene.part()
+	else:
+		_scene.stay()   # they are still there when Kai is back from it
 	if next.has("battle"):
 		_pending_world_encounter = str(next.battle)
 		_pending_victory_flag = str(next.battle) + "_won"
@@ -594,11 +597,13 @@ func _on_dialogue_finished(_key: String) -> void:
 		_remember_position()
 		if not StoryDirector.travel(next.travel):
 			_player.movement_locked = false
+			_scene.part()
 		return
 	elif next.has("minigame"):
 		_player.movement_locked = true
 		if not _minigame.open(str(next.minigame)):
 			_player.movement_locked = false
+			_scene.part()
 		return
 	elif next.has("cinematic") or next.has("scene"):
 		_player.movement_locked = true
@@ -629,6 +634,8 @@ func _on_dialogue_finished(_key: String) -> void:
 			SaveManager.save_game()
 			var hidden := bool(GameData.get_encounter(encounter).get("hidden", false))
 			SceneTransition.change_scene(_battle_door(encounter, hidden), "defeat" if hidden else "spectral")
+		else:
+			_scene.part()   # no fight after all
 		_engagement_busy = false
 
 static func _battle_door(encounter_id: String, hidden: bool) -> String:
@@ -739,6 +746,7 @@ func _arrival_triggers() -> void:
 		if not is_inside_tree(): return
 		await get_tree().process_frame
 	if is_inside_tree() and not _run_triggers(_player.tile, true):
+		_scene.forget()
 		_company.speak(_player.tile, true)
 
 

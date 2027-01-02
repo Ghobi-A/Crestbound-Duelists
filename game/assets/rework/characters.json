@@ -1169,6 +1169,31 @@
         67
       ],
       "battle_sheet": "res://assets/battle/cast/wick.png"
+    },
+    "hobb": {
+      "display_name": "Hobb",
+      "aliases": [],
+      "battle_side": "enemy",
+      "atlas": "res://assets/battle/cast/hobb.png",
+      "colour_key": "alpha",
+      "battle_rect": [
+        0,
+        0,
+        256,
+        224
+      ],
+      "foot_anchor": [
+        137.4,
+        217
+      ],
+      "battle_body_height": 190,
+      "portrait_rect": [
+        98,
+        23,
+        80,
+        80
+      ],
+      "battle_sheet": "res://assets/battle/cast/hobb.png"
     }
   },
   "overworld_body_heights": {
