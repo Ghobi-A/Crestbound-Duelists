@@ -11,6 +11,7 @@ from tools import build_status_art as art
 ROOT = Path(__file__).resolve().parents[1]
 DIALOGUE = [json.loads(path.read_text(encoding="utf-8")) for path in sorted((ROOT / "game/data/dialogue").glob("*.json"))]
 RECORDS = json.loads((ROOT / "game/assets/rework/characters.json").read_text(encoding="utf-8"))["characters"]
+SPARE = {"visitor_duelist"}   # drawn, but nobody in the game wears it yet
 
 
 def test_portraits_follow_their_sources_and_cover_every_duelist():
@@ -18,7 +19,7 @@ def test_portraits_follow_their_sources_and_cover_every_duelist():
     assert set(built) >= set(RECORDS)
     townsfolk = {who for name in DIALOGUE for entries in name.values() for who in (e.get("portrait", "") for e in entries)}
     registry = json.loads((art.OVERWORLD / "authored.json").read_text())
-    assert set(built) <= set(RECORDS) | townsfolk | set(registry["entries"]) | set(registry["aliases"])
+    assert set(built) <= set(RECORDS) | townsfolk | SPARE | set(registry["entries"]) | set(registry["aliases"])
     for name, path in built.items():
         picture = Image.open(path)
         assert picture.size == (art.SIZE, art.SIZE) and picture.mode == "RGBA"

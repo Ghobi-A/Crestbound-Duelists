@@ -2360,7 +2360,6 @@ moves:
     tags: [awakened]
     animation_key: heavy_slash
     vfx_key: slash_arc
-    sfx: art_sweep
     ai_tags: [damage]
 
   - id: bloodrush
@@ -2385,7 +2384,6 @@ moves:
     tags: [awakened]
     animation_key: charge
     vfx_key: cripple_slash
-    sfx: beast_claw
     ai_tags: [damage, buff]
 
   - id: headsmans_leap
@@ -2410,7 +2408,6 @@ moves:
     tags: [awakened]
     animation_key: lunge
     vfx_key: armor_shatter
-    sfx: rejected_crack
     ai_tags: [damage, finisher]
 
   - id: tidewall
@@ -2435,7 +2432,6 @@ moves:
     tags: [awakened]
     animation_key: bash
     vfx_key: shield_impact
-    sfx: art_aegis
     ai_tags: [damage, buff]
 
   - id: aegis_tide
@@ -2459,7 +2455,6 @@ moves:
     tags: [awakened]
     animation_key: guard_up
     vfx_key: fortify_glow
-    sfx: art_aegis
     ai_tags: [buff]
 
   - id: seawall_crash
@@ -2485,7 +2480,6 @@ moves:
     tags: [awakened]
     animation_key: bash
     vfx_key: avalanche_rocks
-    sfx: riven_slam
     ai_tags: [damage, finisher]
 
   - id: flame_lance
@@ -2511,7 +2505,6 @@ moves:
     tags: [awakened]
     animation_key: bolt
     vfx_key: arcane_bolt
-    sfx: art_fireball
     ai_tags: [damage]
 
   - id: ember_rain
@@ -2536,7 +2529,6 @@ moves:
     tags: [awakened]
     animation_key: cast_heavy
     vfx_key: flame_burst
-    sfx: art_fireball
     ai_tags: [damage, status]
 
   - id: sunfall
@@ -2562,7 +2554,6 @@ moves:
     tags: [awakened]
     animation_key: cast_heavy
     vfx_key: overload_burst
-    sfx: art_lightning
     ai_tags: [damage, finisher]
 
   - id: void_chain
@@ -2588,7 +2579,6 @@ moves:
     tags: [awakened]
     animation_key: curse
     vfx_key: hex_sigil
-    sfx: art_lightning
     ai_tags: [damage, debuff]
 
   - id: unweave
@@ -2613,7 +2603,6 @@ moves:
     tags: [awakened]
     animation_key: cast
     vfx_key: mind_shards
-    sfx: riven_pulse
     ai_tags: [damage, debuff]
 
   - id: event_horizon
@@ -2639,7 +2628,6 @@ moves:
     tags: [awakened]
     animation_key: cast_heavy
     vfx_key: voidfire_pillar
-    sfx: rejected_hum
     ai_tags: [damage, finisher]
 
   - id: shatterstep
@@ -2664,7 +2652,6 @@ moves:
     tags: [awakened]
     animation_key: strike
     vfx_key: quick_flash
-    sfx: art_siphon
     ai_tags: [damage]
 
   - id: mirror_flurry
@@ -2689,7 +2676,6 @@ moves:
     tags: [awakened]
     animation_key: slash
     vfx_key: lethal_gleam
-    sfx: beast_claw
     ai_tags: [damage]
 
   - id: final_glint
@@ -2714,7 +2700,6 @@ moves:
     tags: [awakened]
     animation_key: lunge
     vfx_key: lethal_gleam
-    sfx: rejected_crack
     ai_tags: [damage, finisher]
 
   - id: thornlash
@@ -2739,7 +2724,6 @@ moves:
     tags: [awakened]
     animation_key: strike
     vfx_key: hybrid_spark
-    sfx: art_bow
     ai_tags: [damage, debuff]
 
   - id: regrowth
@@ -2764,7 +2748,6 @@ moves:
     tags: [awakened]
     animation_key: buff
     vfx_key: focus_aura
-    sfx: art_aegis
     ai_tags: [heal]
 
   - id: worldroot_verdict
@@ -2790,7 +2773,6 @@ moves:
     tags: [awakened]
     animation_key: cast_heavy
     vfx_key: wild_shimmer
-    sfx: choir_toll
     ai_tags: [damage, finisher]
 
   # ── Mastery moves (data/progression.yaml): learned at class mastery

@@ -28,7 +28,7 @@ def resolves(category: str, cue: str) -> bool:
 
 def _literal_calls() -> set[tuple[str, str]]:
     calls = set()
-    pattern = re.compile(r'AudioRouter\.play_sfx\("(ui|world|battle)", "([a-z_]+)"')
+    pattern = re.compile(r'AudioRouter\.play_sfx\("(ui|world|battle)", "([a-z_]+)"(?!\s*\+)')
     for path in (GAME / "scripts").rglob("*.gd"):
         if "tools" in path.parts:
             continue

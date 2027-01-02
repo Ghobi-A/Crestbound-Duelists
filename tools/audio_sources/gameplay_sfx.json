@@ -125,27 +125,6 @@
       "prompt": "a heavy two-handed weapon wind up and a powerful deep swing whoosh"
     },
     {
-      "id": "battle/hit_physical",
-      "kind": "oneshot",
-      "level": -17.0,
-      "duration": 0.6,
-      "prompt": "a sword strike hitting leather and steel armour, sharp punchy impact, close, dry"
-    },
-    {
-      "id": "battle/hit_magic",
-      "kind": "oneshot",
-      "level": -17.0,
-      "duration": 0.8,
-      "prompt": "a magical energy bolt impact, a crackling bright burst, punchy"
-    },
-    {
-      "id": "battle/hit_heavy",
-      "kind": "oneshot",
-      "level": -15.0,
-      "duration": 0.9,
-      "prompt": "a massive heavy weapon impact on plate armour with a deep crunching thud"
-    },
-    {
       "id": "battle/block",
       "kind": "oneshot",
       "level": -18.0,
@@ -158,13 +137,6 @@
       "level": -21.0,
       "duration": 0.8,
       "prompt": "a warrior raising a metal shield into a guard, armour rattle and a short low metallic ring"
-    },
-    {
-      "id": "battle/miss",
-      "kind": "oneshot",
-      "level": -22.0,
-      "duration": 0.5,
-      "prompt": "a quick weapon swish that misses, a thin fast air whoosh"
     },
     {
       "id": "battle/hex",

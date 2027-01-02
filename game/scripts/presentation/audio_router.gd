@@ -5,7 +5,8 @@ extends Node
 ## A cue may have numbered variants (step_grass_1.ogg ... step_grass_4.ogg)
 ## instead of one file; each play picks one at random, never the same twice
 ## running. Sound effects never pile up: the same cue retriggered within
-## MIN_INTERVAL is dropped, and past MAX_SFX_VOICES the oldest sound is cut.
+## MIN_INTERVAL is dropped, and past MAX_SFX_VOICES the oldest sound is cut
+## (a blow landing is the last thing to go). Heavy blows dip the music.
 ## Footsteps and cursor ticks get a little pitch and level jitter so repeats
 ## don't machine-gun. One ambience bed loops under the music per location.
 ##
@@ -26,7 +27,10 @@ const MAX_VARIANTS := 8
 const MIN_INTERVAL_MS := 45
 const MAX_SFX_VOICES := 8
 # cue prefix -> [pitch spread (+/- ratio), level spread (+/- dB)]
-const JITTER := {"world/step_": [0.06, 1.5], "ui/move": [0.03, 0.0], "battle/hit_": [0.04, 0.0]}
+const JITTER := {"world/step_": [0.06, 1.5], "ui/move": [0.03, 0.0], "battle/hit_": [0.04, 0.0],
+	"battle/swing_": [0.04, 1.0], "battle/impact_": [0.02, 0.0]}
+# The blows themselves: cut for another sound only when nothing else can be.
+const KEEP := ["battle/impact_", "battle/hit_", "battle/guard_", "battle/strike_perfect", "battle/awakening", "battle/ko"]
 
 ## A cue with no file plays this instead; "" means no music (the
 ## location's ambience carries it). Each entry is listed with its Suno
@@ -58,12 +62,14 @@ const MUSIC_FALLBACK := {
 }
 const CROSSFADE := 0.8
 const DUCK_DB := -7.0
+const DIP_BACK := 0.38     # seconds for the music to return after dip()
 
 var _missing: Dictionary = {}
 var _music: AudioStreamPlayer          # the player currently carrying the music
 var _music_spare: AudioStreamPlayer    # the other one, for crossfades
 var _music_cue := ""
 var _music_fade: Tween
+var _dip: Tween
 var _victory_tail: Tween
 var _music_stopping := false
 var _duck_db := 0.0
@@ -151,10 +157,11 @@ func play_sfx(category: String, cue: String, volume_db := 0.0) -> void:
 		_last_variant[key] = index
 	# Voice cap: the oldest effect gives way rather than stacking.
 	while _sfx.size() >= MAX_SFX_VOICES:
-		var oldest: AudioStreamPlayer = _sfx.pop_front()
+		var oldest: AudioStreamPlayer = _sfx.pop_at(_least_needed())
 		if is_instance_valid(oldest):
 			oldest.queue_free()
 	var player := AudioStreamPlayer.new()
+	player.set_meta("cue", key)
 	player.stream = load(str(paths[index]))
 	player.bus = bus_for("SFX")
 	player.volume_db = volume_db
@@ -259,9 +266,32 @@ func remember_music() -> void:
 		_resume = {"cue": _music_cue, "position": _music.get_playback_position()}
 
 
+func _least_needed() -> int:
+	for i in _sfx.size():
+		var cue := str(_sfx[i].get_meta("cue", "")) if is_instance_valid(_sfx[i]) else ""
+		if not KEEP.any(func(prefix: String) -> bool: return cue.begins_with(prefix)):
+			return i
+	return 0
+
+
+func dip(depth_db: float, hold: float) -> void:
+	## Pull the music back for a moment so a heavy blow has the room to itself.
+	## A track already fading is left alone.
+	if not _music.playing or _music_stopping or (_music_fade != null and _music_fade.is_running()):
+		return
+	if _dip != null:
+		_dip.kill()
+	_dip = create_tween()
+	_dip.tween_property(_music, "volume_db", _duck_db + depth_db, 0.03)
+	_dip.tween_interval(hold)
+	_dip.tween_property(_music, "volume_db", _duck_db, DIP_BACK)
+
+
 func duck(on: bool) -> void:
 	## Lower the music under a staged scene; restore it afterwards.
 	_duck_db = DUCK_DB if on else 0.0
+	if _dip != null:
+		_dip.kill()
 	if not _music.playing or _music_stopping:
 		return
 	var tween := create_tween()
@@ -317,4 +347,6 @@ func _cancel_music_fade() -> void:
 		_victory_tail = null
 	if _music_fade != null:
 		_music_fade.kill()
+	if _dip != null:
+		_dip.kill()
 	_music_stopping = false

@@ -38,13 +38,13 @@ HEAD_AT = 0.46     # ... and where its middle sits
 # Which key colour each portrait was cut from.
 KEYED = {
     "magenta": ("kai_warrior", "kai_guardian", "kai_mage", "kai_sorcerer", "kai_assassin", "kai_neutral"),
-    "green": ("unbound_mercenary", "hexbound_adept"),
+    "green": ("hexbound_adept",),
 }
 # Portraits that show too much of the figure: the head's middle and its height,
 # crown to chin, in the delivered picture.
 HEADS = {
     "hale": (118, 64, 106), "joey": (143, 68, 118), "kai_unbonded": (148, 67, 118), "marek": (126, 60, 93),
-    "unbound_mercenary": (135, 74, 112), "wick": (125, 68, 115),
+    "wick": (125, 68, 115),
 }
 
 

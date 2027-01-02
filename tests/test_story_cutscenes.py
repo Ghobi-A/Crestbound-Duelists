@@ -45,7 +45,8 @@ def test_a_cutscene_only_uses_what_exists(name):
         if cue["kind"] == "voice":
             assert (GAME / f"assets/audio/voice/{cue['id']}.ogg").exists(), cue
         elif cue["kind"] in ("battle", "world", "ui"):
-            assert (GAME / f"assets/audio/sfx/{cue['kind']}/{cue['id']}.ogg").exists(), cue
+            sound = GAME / f"assets/audio/sfx/{cue['kind']}/{cue['id']}"   # one file, or numbered takes
+            assert any(sound.with_name(sound.name + end).exists() for end in (".ogg", "_1.ogg")), cue
 
 
 @pytest.mark.parametrize("name", STORY + AWAKENINGS)
