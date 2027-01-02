@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -103,9 +104,23 @@ def test_a_swing_goes_quiet_before_the_blow(role):
     assert levels[-1] < levels.max() - 12.0
 
 
+def test_steel_rides_on_the_air_of_a_swing():
+    t = np.arange(round(0.4 * build.RATE)) / build.RATE
+    air = (np.sin(2 * np.pi * 400 * t) * np.sin(np.pi * t / 0.4) ** 2)[:, None] * 0.2
+    strike = (np.sin(2 * np.pi * 4000 * t) * np.exp(-9 * t))[:, None]   # loudest at once, then fading
+    plain, sword = (build.build_take({"role": "swing"}, *layers) for layers in ((air,), (strike, air)))
+    assert steel_share(plain) < 0.05 < 0.3 < steel_share(sword)
+    levels = build.window_rms_db(sword, 0.02)
+    assert levels[0] < levels.max() - 6.0 and levels[-1] < levels.max() - 12.0
+
+
+def test_every_sword_has_both_layers():
+    assert {cue["id"] for cue in CUES if "air" in cue} == {"swing_kai", "swing_kai_heavy", "swing_warrior", "swing_warrior_heavy"}
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="reads the built sounds with ffmpeg")
 def test_a_sword_swing_rings_with_steel():
     swords = [cue for cue in CUES if "air" in cue]
-    assert {cue["id"] for cue in swords} == {"swing_kai", "swing_kai_heavy", "swing_warrior", "swing_warrior_heavy"}
     for cue in swords:
         for index, out in enumerate(build.outputs_for(cue)):
             air = build.build_take({"role": cue["role"]}, build.layer_for(cue, "air", index))
