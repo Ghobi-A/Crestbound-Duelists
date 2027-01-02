@@ -59,7 +59,8 @@ music's loudest 100 ms sits near −15 dBFS.
   AudioRouter picks a different variant each step, with ±6 % pitch and
   ±1.5 dB jitter.
 - **Stacking guard:** the same cue retriggered within 45 ms is dropped.
-  At most 8 sound effects play at once; past that, the oldest is cut.
+  At most 8 sound effects play at once; past that, the oldest is cut,
+  a landing blow last of all.
 - **Ambience:** each location names its bed in `ambience_id` (Greymere,
   Route 01, interiors). It fades in on arrival, keeps playing across
   places that share it, and stops for battles, the title screen and the
@@ -76,10 +77,10 @@ music's loudest 100 ms sits near −15 dBFS.
 | `world/chest` | Opening a chest |
 | `world/encounter` | A wild encounter or a trainer engaging |
 | `world/court_transition` | Entering the Hollow Court |
-| `battle/physical`, `magic`, `heavy_physical` | An attack's wind-up (`heavy_physical` for gambits) |
-| `battle/hit_physical`, `hit_magic`, `hit_heavy` | The moment of contact |
+| `battle/swing_*`, `impact_*`, `hit_*`, `miss`, `guard_perfect`, `strike_perfect`, `press_cue`, `awakening_*` | The combat sounds: [Combat sound](COMBAT_SOUND.md) |
+| `battle/physical`, `magic`, `heavy_physical` | The wind-up of an attack with no weapon or sound of its own (`heavy_physical` for gambits) |
 | `battle/block` | A hit on a braced target |
-| `battle/brace`, `hex`, `heal`, `miss`, `ko`, `awakening` | Those battle events |
+| `battle/brace`, `hex`, `heal`, `ko`, `awakening` | Those battle events |
 | `battle/victory`, `battle/defeat` | The result screen |
 | `battle/beast_snarl`, `beast_claw`, `beast_roar`, `beast_howl` | Old Greymaw's moves (Lunge and Feint, Rend and Frenzied Rend, Pounce, Howl) |
 | `battle/riven_hum`, `riven_slam`, `riven_pulse` | The Riven Wisp, Husk and Anchor's moves |
@@ -108,7 +109,7 @@ The narration, the opening theme and the opening's own sound effects
 ## Not verified
 
 These levels are measured, not listened to. That includes the creature
-and Resonance cues: their spectrograms and levels were checked, but nobody
+and Resonance cues and every combat sound: their spectrograms and levels were checked, but nobody
 has heard them yet. Judge the mix by ear in the
 game and the web build, and adjust a cue's `level` in the cue list, then
 rebuild.

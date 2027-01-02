@@ -20,6 +20,24 @@ const AWAKENED_STYLES := {
 # the wait for the blow that carries the damage.
 const LEAD_CUTS := {"kai_strike": [0.6], "bloodrush": [0.42, 0.7], "mirror_flurry": [0.36, 0.52, 0.68, 0.84], "shatterstep": [0.72]}
 
+# A swing is heard so that it dies just before its blow lands: the moment of
+# quiet is what makes the hit read as heavy. Seconds from the sound's start to
+# the blow (tools/build_combat_audio.py builds the swings to these lengths).
+const SWING_LEAD := 0.26
+const SWING_LEAD_HEAVY := 0.46
+# Where the burst sits inside the awakening_<class> sounds.
+const AWAKENING_BURST := 0.7
+# What a blow is made with (_arms): these use no blade, whoever throws them ...
+const BARE_MOVES := ["shoulder_check", "trip", "wick_rope", "joey_stone", "crest_flare", "overflow", "tough_haymaker"]
+# ... these are cut with the Neutral form's sword (its other moves are wind) ...
+const SWORD_MOVES := ["hybrid_strike", "steady_palm"]
+# ... and these people (by sheet) have no steel to ring: a wooden sword, a
+# staff, and Joey's bare fists.
+const NO_STEEL := {"route01_rowan": "wood", "garrick": "wood", "joey": "fists"}
+const BLADES := ["kai", "warrior", "assassin"]
+# A glint of steel this long before the ring on an enemy's blow closes.
+const PRESS_CUE_LEAD := 0.32
+
 # How high a blow lifts whoever it lands on.
 const LIFTS := {"undercut_sweep": -10.0, "trip": -12.0, "husk_topple": -8.0, "husk_cavein": -10.0, "husk_grind": -6.0, "greymaw_pounce": -7.0,
 	"overflow": -8.0, "wild_swing": -5.0, "tough_haymaker": -5.0, "rowan_big_swing": -5.0, "choir_collapse": -8.0, "avalanche": -7.0}
@@ -150,7 +168,7 @@ func play_events(action: Dictionary, events: Array, again := Callable()) -> Arra
 			"damage":
 				if not played_damage:
 					var hits := events.filter(func(entry: Dictionary) -> bool: return entry.type == "damage")
-					await _play_contact(actor, hits, impact_kind, weight, actor.move_id_of(move))
+					await _play_contact(actor, hits, impact_kind, weight, move)
 					played_damage = true
 			"counter":
 				if str(event.get("source", "")) == "thorns" and sprites.has(event.actor):
@@ -190,9 +208,17 @@ func _show_met(events: Array, met: String) -> void:
 	if hit.is_empty() or not sprites.has(hit[0].target):
 		return
 	_float(hit[0].target, met, "")
-	AudioRouter.play_sfx("battle", "guard_clang" if hit[0].target.team == "player" else "resonance_gain", -3.0 if met == "perfect" else -9.0)
+	var guarding: bool = hit[0].target.team == "player"
 	if met == "perfect":
+		if guarding:
+			AudioRouter.play_sfx("battle", "guard_perfect")
+		else:
+			AudioRouter.play_sfx("battle", "strike_perfect")
 		shake(1.6)
+	elif not guarding:
+		AudioRouter.play_sfx("battle", "resonance_gain", -9.0)
+	elif not hit[0].target.is_braced():   # a braced blow already clangs, louder
+		AudioRouter.play_sfx("battle", "guard_clang", -9.0)
 
 
 static func _opens_awakening(events: Array, start: Dictionary) -> bool:
@@ -203,11 +229,13 @@ static func _opens_awakening(events: Array, start: Dictionary) -> bool:
 	return at >= 0 and at + 1 < events.size() and str(events[at + 1].get("type", "")) in ["awaken", "fizzle"]
 
 
-func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: String, move_id := "") -> void:
+func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: String, move := {}) -> void:
 	var heavy := weight == "gambit"
 	var hold := CONTACT_HOLD_HEAVY if heavy else CONTACT_HOLD
+	var arms := "" if move.is_empty() else _arms(actor, move)
+	var move_id := str(move.get("id", ""))
 	var impact_cue := "impact_" + move_id
-	var has_move_cue := move_id != "" and AudioRouter.has_cue("battle", impact_cue)
+	var has_move_cue := arms not in NO_STEEL.values() and AudioRouter.has_cue("battle", impact_cue)
 	var played_move_cue := false
 	if sprites.has(actor):
 		sprites[actor].hit_stop(hold)
@@ -234,8 +262,13 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 			if not played_move_cue:
 				AudioRouter.play_sfx("battle", impact_cue)
 				played_move_cue = true
+		elif arms in BLADES:
+			AudioRouter.play_sfx("battle", "hit_blade_heavy" if heavy else "hit_blade")
 		else:
-			AudioRouter.play_sfx("battle", "hit_heavy" if heavy else "hit_" + impact_kind)
+			if heavy or arms != "wood":
+				AudioRouter.play_sfx("battle", "hit_heavy" if heavy else "hit_" + impact_kind)
+			if arms == "wood":
+				AudioRouter.play_sfx("battle", "hit_wood")
 		if not sprites.has(victim):
 			continue
 		var struck: DuelistSprite = sprites[victim]
@@ -257,6 +290,10 @@ func _play_contact(actor: BattleUnit, hits: Array, impact_kind: String, weight: 
 		_float(victim, "damage", str(hit.amount))
 		_show_health(victim, -int(hit.amount))
 	var clean_hit := hits.any(func(hit: Dictionary) -> bool: return not hit.target.is_braced())
+	if decisive:
+		AudioRouter.dip(-8.0, 0.16)
+	elif weight != "basic":
+		AudioRouter.dip(-4.0, 0.08)
 	var push := Vector2.RIGHT
 	if not hits.is_empty():
 		push = _reaction_offset(actor, hits[0].target, 1.0, 0.0)
@@ -357,6 +394,8 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 		var lands := maxf(contact, effect_delay)
 		var struck: Array = [defender] if victims.is_empty() else victims.map(func(unit: BattleUnit) -> DuelistSprite: return sprites[unit])
 		_press = TimedPress.open(stage, struck, focus.team == "player", maxf(lands, TimedPress.LEAD))
+		if focus.team == "player":
+			_later(maxf(lands, TimedPress.LEAD) - TimedPress.SETTLE - PRESS_CUE_LEAD, "press_cue")
 		if lands < TimedPress.LEAD:
 			await get_tree().create_timer(TimedPress.LEAD - lands).timeout
 	if effect_delay > contact:
@@ -385,8 +424,7 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
 	elif attacker != null and impact_kind == "magic" and not casts:
 		_spell_beats(actor, attacker, defender, victims, move, weight, contact, area)
-	var own_sfx := str(move.get("sfx", ""))
-	AudioRouter.play_sfx("battle", own_sfx if own_sfx != "" else ("heavy_physical" if weight == "gambit" else impact_kind))
+	_play_swing(actor, move, impact_kind, weight == "gambit" or transformed, contact)
 	if effect_delay <= contact:
 		if contact > effect_delay:
 			await get_tree().create_timer(contact - effect_delay).timeout
@@ -396,6 +434,56 @@ func _play_strike(actor: BattleUnit, target: BattleUnit, move: Dictionary, impac
 			await get_tree().create_timer(effect_delay).timeout
 	else:
 		await get_tree().create_timer(contact).timeout
+	# A move that strikes nobody (a guard, a roar, a healing) sounds here;
+	# everything else sounds when it lands, in _play_contact.
+	if not events.any(func(entry: Dictionary) -> bool: return entry.type in ["damage", "miss", "blocked"]):
+		AudioRouter.play_sfx("battle", "impact_" + move_id)
+
+
+func _arms(actor: BattleUnit, move: Dictionary) -> String:
+	## What a blow is made with, named as its swing is: a Crest's own weapon,
+	## "kai" for any other sword, "body" for a move with no weapon in it, what
+	## someone without steel has in hand (NO_STEEL), or "" when nothing says.
+	var id := str(move.get("id", ""))
+	if bool(move.get("is_buff_move", false)) or id in BARE_MOVES:
+		return "body"
+	if NO_STEEL.has(actor.sprite_key()) and str(move.get("property", "")) != "arcane":
+		return NO_STEEL[actor.sprite_key()]
+	if id in SWORD_MOVES:
+		return "kai"
+	var school := str(move.get("class_id", ""))
+	if AudioRouter.has_cue("battle", "swing_" + school):
+		return school
+	if str(move.get("sfx", "")) != "":
+		return ""   # a creature: claws and teeth, with a voice of their own
+	if str(move.get("property", "")) == "edge":
+		return "kai"
+	return actor.class_id if AudioRouter.has_cue("battle", "swing_" + actor.class_id) else ""
+
+
+func _play_swing(actor: BattleUnit, move: Dictionary, impact_kind: String, heavy: bool, contact: float) -> void:
+	## The sound of the attack on its way: the move's own (moves.yaml `sfx`),
+	## else the swing of whatever it is made with, else a plain one.
+	var own := str(move.get("sfx", ""))
+	if own != "":
+		AudioRouter.play_sfx("battle", own)
+		return
+	var arms := _arms(actor, move)
+	if arms in NO_STEEL.values():
+		arms = "body"
+	if arms != "":
+		_later(contact - (SWING_LEAD_HEAVY if heavy else SWING_LEAD), "swing_%s%s" % [arms, "_heavy" if heavy else ""])
+		return
+	AudioRouter.play_sfx("battle", "heavy_physical" if heavy else impact_kind)
+
+
+func _later(seconds: float, cue: String, volume_db := 0.0) -> void:
+	if seconds <= 0.0:
+		AudioRouter.play_sfx("battle", cue, volume_db)
+		return
+	get_tree().create_timer(seconds).timeout.connect(func() -> void:
+		if is_instance_valid(stage):
+			AudioRouter.play_sfx("battle", cue, volume_db))
 
 
 func _awakened_beats(actor: BattleUnit, attacker: DuelistSprite, victims: Array[BattleUnit], contact: float, area: bool) -> void:
@@ -411,7 +499,7 @@ func _awakened_beats(actor: BattleUnit, attacker: DuelistSprite, victims: Array[
 				return
 			var struck: DuelistSprite = sprites[victims[0]]
 			struck.contact_flash(0.04)
-			AudioRouter.play_sfx("battle", "hit_physical", -7.0)
+			AudioRouter.play_sfx("battle", "hit_blade", -7.0)
 			shake(1.0))
 	get_tree().create_timer(contact).timeout.connect(func() -> void:
 		if not is_instance_valid(stage):
@@ -1012,7 +1100,15 @@ func play_awakening(unit: BattleUnit, banner: String, accent: Color) -> void:
 		_light_floor(focus.home_position, accent, 0.22, 0.4)
 		await _shot_tween.finished
 	hud.play_awakening_banner(banner, accent)
-	AudioRouter.play_sfx("battle", "awakening")
+	# A Crest's own awakening sounds over the shared one; before Kai has a
+	# Crest there is only the shared one, at full level.
+	var crest_burst := "awakening_" + unit.class_id
+	var has_burst := AudioRouter.has_cue("battle", crest_burst)
+	AudioRouter.play_sfx("battle", "awakening", -5.0 if has_burst else 0.0)
+	AudioRouter.dip(-6.0, 1.2)
+	if has_burst:
+		var breaks := focus.clip_contact("awaken") if focus != null and focus.is_awakened_form() else 0.0
+		_later(breaks - AWAKENING_BURST, crest_burst)
 	if sprites.has(unit):
 		sprites[unit].play_entity_state("awaken")
 		sprites[unit].play("awaken")
