@@ -4,10 +4,10 @@
   "columns": 8,
   "frame_count": 29,
   "anchor": [
-    137.4,
+    134.1,
     217
   ],
-  "body_height": 190,
+  "body_height": 185,
   "native_facing": "right",
   "states": {
     "idle": {

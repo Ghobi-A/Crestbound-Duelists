@@ -7,31 +7,23 @@ change. Until then the current art stays.
 Rules for sections 3 and 4: PNG, **transparent background**, no text, no
 frame, no drop shadow.
 
-## Wanted next: the Cutter and the Hired Sword on the map
+## Hobb and Wick's side quest: new character art
 
-The map sprites of the two strangers in Hobb and Wick's side quest are
-**stand-ins**, and the project owner has looked at them and wants proper art.
-`tools/figure_details.py` puts them together from other figures (Sorrel's face
-in the plain hood, a drawn helm on the squire's plate). Their portraits and
-battle sprites are right, so the map sprites should be drawn after those:
+The Cutter and the Hired Sword have dedicated four-direction walking sheets at
+`game/assets/overworld/ridge_cutter.png` and
+`game/assets/overworld/hired_sword.png`, drawn after their existing portraits
+and battle sprites. Each uses the 1024 x 1024 magenta-keyed map format, sixteen
+256 x 256 frames, with standing and alternate walking poses. They are no
+longer generated from the recoloured stand-ins in
+`tools/rerender_overworld_sheets.py`.
 
-| Save as | Draw after |
-|---|---|
-| `game/assets/overworld/ridge_cutter.png` | `game/assets/ui/art/portraits/ridge_cutter.png` and `game/assets/battle/cast/hexbound_adept.png`: a woman in a deep violet hooded cloak with gold embroidery on the hood, mantle and hem, a round gold clasp, a pendant, dark violet hair over her brow, brown boots |
-| `game/assets/overworld/hired_sword.png` | `game/assets/ui/art/portraits/hired_sword.png` and `game/assets/battle/cast/unbound_mercenary.png`: a knight in worn dark steel with brass edges, closed helm with an angled visor, a dark scarf inside the shoulders, black tabard and kite shield with a pale cross, longsword |
+Hobb has a dedicated battle atlas at `game/assets/battle/cast/hobb.png`,
+drawn after his portrait and map outfit. His eight idle, eight attack,
+seven hit and six defeat frames keep the existing 256 x 224 combat layout.
+The atlas is authored and is not regenerated from Rowan.
+Wick's existing battle and map art is unchanged.
 
-Each is one sheet, 1024 x 1024 on flat magenta (#FF00FF), 4 x 4 frames of
-256 x 256: rows facing down, up, right, left; columns standing, left step,
-standing, right step. Head and face as large as the rest of the cast's (see
-`sorrel.png`, `danfor.png` and `hobb.png` beside them), feet on one line 11
-pixels above the bottom of each frame, hard pixel edges. Then take both names
-out of `DRESSED` and `DETAILS` in `tools/rerender_overworld_sheets.py` (or it
-paints over them), and run `tools/build_overworld_metadata.py` and
-`tools/audit_character_scale.py --write`.
-
-Hobb's battle sprite (`game/assets/battle/cast/hobb.png`) is Rowan's in Hobb's
-colours. It matches him on the map, and his own is welcome too: 256 x 224
-frames facing right, 8 idle, 8 attack, 7 hit and 6 defeat.
+The new sprites are ready for in-game visual review.
 
 ## 1. People in conversations: done for Chapter One
 
