@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T23:23:01+00:00",
-  "git_commit": "872e1d7",
+  "generated_at": "2027-01-02T02:34:38+00:00",
+  "git_commit": "4465a2b",
   "seed": 42,
   "sims_per_matchup": 100000,
   "policy_sims_per_class": 20000,
@@ -1243,7 +1243,7 @@
         ],
         "win_rate": 1.0,
         "rounds_median": 7.0,
-        "hp_left_median": 0.33,
+        "hp_left_median": 0.41,
         "top_action_share": 0.27,
         "top_action": "Wild Swing"
       },
@@ -1255,17 +1255,17 @@
         "kit": "unbonded",
         "policy": "greedy",
         "supplies": {},
-        "wins": 96,
+        "wins": 162,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.4118,
-          0.549
+          0.75,
+          0.8583
         ],
-        "win_rate": 0.48,
-        "rounds_median": 4.0,
-        "hp_left_median": 0.2,
-        "top_action_share": 0.51,
+        "win_rate": 0.81,
+        "rounds_median": 5.0,
+        "hp_left_median": 0.26,
+        "top_action_share": 0.58,
         "top_action": "Strike"
       },
       {
@@ -1285,7 +1285,7 @@
         ],
         "win_rate": 1.0,
         "rounds_median": 7.0,
-        "hp_left_median": 0.33,
+        "hp_left_median": 0.41,
         "top_action_share": 0.27,
         "top_action": "Wild Swing"
       },
@@ -1297,14 +1297,14 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 83,
+        "wins": 108,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3489,
-          0.4843
+          0.4708,
+          0.6077
         ],
-        "win_rate": 0.415,
+        "win_rate": 0.54,
         "rounds_median": 6.0,
         "hp_left_median": 0.24,
         "top_action_share": 0.28,
@@ -1486,17 +1486,17 @@
         "kit": "unbonded",
         "policy": "tactical",
         "supplies": {},
-        "wins": 194,
+        "wins": 200,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.9361,
-          0.9862
+          0.9812,
+          1
         ],
-        "win_rate": 0.97,
+        "win_rate": 1.0,
         "rounds_median": 7.0,
-        "hp_left_median": 0.23,
-        "top_action_share": 0.34,
+        "hp_left_median": 0.35,
+        "top_action_share": 0.35,
         "top_action": "Strike"
       },
       {
@@ -1507,17 +1507,17 @@
         "kit": "unbonded",
         "policy": "greedy",
         "supplies": {},
-        "wins": 128,
+        "wins": 178,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.5714,
-          0.7033
+          0.8391,
+          0.9262
         ],
-        "win_rate": 0.64,
+        "win_rate": 0.89,
         "rounds_median": 6.0,
-        "hp_left_median": 0.01,
-        "top_action_share": 0.54,
+        "hp_left_median": 0.13,
+        "top_action_share": 0.58,
         "top_action": "Strike"
       },
       {
@@ -1528,17 +1528,17 @@
         "kit": "unbonded",
         "policy": "setup",
         "supplies": {},
-        "wins": 194,
+        "wins": 200,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.9361,
-          0.9862
+          0.9812,
+          1
         ],
-        "win_rate": 0.97,
+        "win_rate": 1.0,
         "rounds_median": 7.0,
-        "hp_left_median": 0.23,
-        "top_action_share": 0.34,
+        "hp_left_median": 0.35,
+        "top_action_share": 0.35,
         "top_action": "Strike"
       },
       {
@@ -1549,17 +1549,17 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 23,
+        "wins": 62,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.0779,
-          0.1666
+          0.25,
+          0.3772
         ],
-        "win_rate": 0.115,
-        "rounds_median": 7.0,
-        "hp_left_median": 0.0,
-        "top_action_share": 0.27,
+        "win_rate": 0.31,
+        "rounds_median": 9.0,
+        "hp_left_median": 0.04,
+        "top_action_share": 0.28,
         "top_action": "Strike"
       },
       {
@@ -1914,15 +1914,15 @@
         "kit": "unbonded",
         "policy": "tactical",
         "supplies": {},
-        "wins": 13,
+        "wins": 117,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.0384,
-          0.108
+          0.5157,
+          0.6511
         ],
-        "win_rate": 0.065,
-        "rounds_median": 9.0,
+        "win_rate": 0.585,
+        "rounds_median": 8.0,
         "hp_left_median": 0.11,
         "top_action_share": 0.75,
         "top_action": "Strike"
@@ -1956,15 +1956,15 @@
         "kit": "unbonded",
         "policy": "setup",
         "supplies": {},
-        "wins": 13,
+        "wins": 117,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.0384,
-          0.108
+          0.5157,
+          0.6511
         ],
-        "win_rate": 0.065,
-        "rounds_median": 9.0,
+        "win_rate": 0.585,
+        "rounds_median": 8.0,
         "hp_left_median": 0.11,
         "top_action_share": 0.75,
         "top_action": "Strike"
@@ -1977,18 +1977,18 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 1,
+        "wins": 2,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.0009,
-          0.0278
+          0.0027,
+          0.0357
         ],
-        "win_rate": 0.005,
+        "win_rate": 0.01,
         "rounds_median": 7.0,
         "hp_left_median": 0.06,
-        "top_action_share": 0.26,
-        "top_action": "Brace"
+        "top_action_share": 0.27,
+        "top_action": "Strike"
       },
       {
         "encounter": "court_gallery_husk",
@@ -2082,17 +2082,17 @@
         "kit": "unbonded",
         "policy": "tactical",
         "supplies": {},
-        "wins": 166,
+        "wins": 186,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7718,
-          0.8757
+          0.8859,
+          0.9578
         ],
-        "win_rate": 0.83,
+        "win_rate": 0.93,
         "rounds_median": 5.0,
-        "hp_left_median": 0.7,
-        "top_action_share": 0.92,
+        "hp_left_median": 0.77,
+        "top_action_share": 0.95,
         "top_action": "Strike"
       },
       {
@@ -2103,17 +2103,17 @@
         "kit": "unbonded",
         "policy": "greedy",
         "supplies": {},
-        "wins": 168,
+        "wins": 184,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7829,
-          0.8843
+          0.874,
+          0.9502
         ],
-        "win_rate": 0.84,
+        "win_rate": 0.92,
         "rounds_median": 5.0,
-        "hp_left_median": 0.7,
-        "top_action_share": 0.99,
+        "hp_left_median": 0.77,
+        "top_action_share": 1.0,
         "top_action": "Strike"
       },
       {
@@ -2124,17 +2124,17 @@
         "kit": "unbonded",
         "policy": "setup",
         "supplies": {},
-        "wins": 166,
+        "wins": 186,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7718,
-          0.8757
+          0.8859,
+          0.9578
         ],
-        "win_rate": 0.83,
+        "win_rate": 0.93,
         "rounds_median": 5.0,
-        "hp_left_median": 0.7,
-        "top_action_share": 0.92,
+        "hp_left_median": 0.77,
+        "top_action_share": 0.95,
         "top_action": "Strike"
       },
       {
@@ -2145,16 +2145,16 @@
         "kit": "unbonded",
         "policy": "random",
         "supplies": {},
-        "wins": 52,
+        "wins": 65,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2041,
-          0.3249
+          0.2639,
+          0.3927
         ],
-        "win_rate": 0.26,
-        "rounds_median": 4.0,
-        "hp_left_median": 0.6,
+        "win_rate": 0.325,
+        "rounds_median": 5.0,
+        "hp_left_median": 0.71,
         "top_action_share": 0.33,
         "top_action": "Strike"
       },
@@ -2250,15 +2250,15 @@
         "kit": "warrior",
         "policy": "tactical",
         "supplies": {},
-        "wins": 174,
+        "wins": 163,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.8163,
-          0.9097
+          0.7554,
+          0.8627
         ],
-        "win_rate": 0.87,
-        "rounds_median": 14.0,
+        "win_rate": 0.815,
+        "rounds_median": 15.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.41,
         "top_action": "Undercut Sweep"
@@ -2271,14 +2271,14 @@
         "kit": "warrior",
         "policy": "greedy",
         "supplies": {},
-        "wins": 125,
+        "wins": 108,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.5561,
-          0.6891
+          0.4708,
+          0.6077
         ],
-        "win_rate": 0.625,
+        "win_rate": 0.54,
         "rounds_median": 13.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.44,
@@ -2292,14 +2292,14 @@
         "kit": "warrior",
         "policy": "setup",
         "supplies": {},
-        "wins": 171,
+        "wins": 162,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7995,
-          0.8971
+          0.75,
+          0.8583
         ],
-        "win_rate": 0.855,
+        "win_rate": 0.81,
         "rounds_median": 15.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.41,
@@ -2313,18 +2313,18 @@
         "kit": "warrior",
         "policy": "random",
         "supplies": {},
-        "wins": 53,
+        "wins": 36,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2087,
-          0.3302
+          0.1329,
+          0.2391
         ],
-        "win_rate": 0.265,
-        "rounds_median": 18.0,
+        "win_rate": 0.18,
+        "rounds_median": 17.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.22,
-        "top_action": "Brace"
+        "top_action": "Power Slash"
       },
       {
         "encounter": "court_sealed_choir",
@@ -2334,16 +2334,16 @@
         "kit": "guardian",
         "policy": "tactical",
         "supplies": {},
-        "wins": 104,
+        "wins": 117,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.451,
-          0.5882
+          0.5157,
+          0.6511
         ],
-        "win_rate": 0.52,
+        "win_rate": 0.585,
         "rounds_median": 18.0,
-        "hp_left_median": 0.12,
+        "hp_left_median": 0.09,
         "top_action_share": 0.48,
         "top_action": "Avalanche"
       },
@@ -2355,16 +2355,16 @@
         "kit": "guardian",
         "policy": "greedy",
         "supplies": {},
-        "wins": 98,
+        "wins": 115,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.4216,
-          0.5588
+          0.5057,
+          0.6415
         ],
-        "win_rate": 0.49,
+        "win_rate": 0.575,
         "rounds_median": 15.0,
-        "hp_left_median": 0.16,
+        "hp_left_median": 0.15,
         "top_action_share": 0.52,
         "top_action": "Avalanche"
       },
@@ -2376,16 +2376,16 @@
         "kit": "guardian",
         "policy": "setup",
         "supplies": {},
-        "wins": 89,
+        "wins": 104,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3778,
-          0.5143
+          0.451,
+          0.5882
         ],
-        "win_rate": 0.445,
+        "win_rate": 0.52,
         "rounds_median": 19.0,
-        "hp_left_median": 0.15,
+        "hp_left_median": 0.05,
         "top_action_share": 0.48,
         "top_action": "Avalanche"
       },
@@ -2397,17 +2397,17 @@
         "kit": "guardian",
         "policy": "random",
         "supplies": {},
-        "wins": 13,
+        "wins": 21,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.0384,
-          0.108
+          0.0697,
+          0.1552
         ],
-        "win_rate": 0.065,
+        "win_rate": 0.105,
         "rounds_median": 17.0,
-        "hp_left_median": 0.02,
-        "top_action_share": 0.25,
+        "hp_left_median": 0.06,
+        "top_action_share": 0.24,
         "top_action": "Shield Bash"
       },
       {
@@ -2418,15 +2418,15 @@
         "kit": "mage",
         "policy": "tactical",
         "supplies": {},
-        "wins": 64,
+        "wins": 45,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2593,
-          0.3875
+          0.1726,
+          0.2877
         ],
-        "win_rate": 0.32,
-        "rounds_median": 16.5,
+        "win_rate": 0.225,
+        "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.51,
         "top_action": "Fireball"
@@ -2439,17 +2439,17 @@
         "kit": "mage",
         "policy": "greedy",
         "supplies": {},
-        "wins": 93,
+        "wins": 84,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3972,
-          0.5341
+          0.3537,
+          0.4893
         ],
-        "win_rate": 0.465,
-        "rounds_median": 15.0,
+        "win_rate": 0.42,
+        "rounds_median": 14.0,
         "hp_left_median": 0.0,
-        "top_action_share": 0.51,
+        "top_action_share": 0.52,
         "top_action": "Fireball"
       },
       {
@@ -2460,15 +2460,15 @@
         "kit": "mage",
         "policy": "setup",
         "supplies": {},
-        "wins": 60,
+        "wins": 45,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2407,
-          0.3668
+          0.1726,
+          0.2877
         ],
-        "win_rate": 0.3,
-        "rounds_median": 17.0,
+        "win_rate": 0.225,
+        "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.51,
         "top_action": "Fireball"
@@ -2481,14 +2481,14 @@
         "kit": "mage",
         "policy": "random",
         "supplies": {},
-        "wins": 41,
+        "wins": 32,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.1549,
-          0.2663
+          0.1157,
+          0.2171
         ],
-        "win_rate": 0.205,
+        "win_rate": 0.16,
         "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.21,
@@ -2502,16 +2502,16 @@
         "kit": "sorcerer",
         "policy": "tactical",
         "supplies": {},
-        "wins": 156,
+        "wins": 154,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7176,
-          0.8318
+          0.7069,
+          0.8229
         ],
-        "win_rate": 0.78,
+        "win_rate": 0.77,
         "rounds_median": 16.0,
-        "hp_left_median": 0.24,
+        "hp_left_median": 0.22,
         "top_action_share": 0.35,
         "top_action": "Black Lightning"
       },
@@ -2523,16 +2523,16 @@
         "kit": "sorcerer",
         "policy": "greedy",
         "supplies": {},
-        "wins": 125,
+        "wins": 110,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.5561,
-          0.6891
+          0.4808,
+          0.6174
         ],
-        "win_rate": 0.625,
+        "win_rate": 0.55,
         "rounds_median": 15.0,
-        "hp_left_median": 0.1,
+        "hp_left_median": 0.09,
         "top_action_share": 0.51,
         "top_action": "Black Lightning"
       },
@@ -2544,16 +2544,16 @@
         "kit": "sorcerer",
         "policy": "setup",
         "supplies": {},
-        "wins": 149,
+        "wins": 146,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.6804,
-          0.8004
+          0.6646,
+          0.7868
         ],
-        "win_rate": 0.745,
-        "rounds_median": 16.0,
-        "hp_left_median": 0.25,
+        "win_rate": 0.73,
+        "rounds_median": 17.0,
+        "hp_left_median": 0.22,
         "top_action_share": 0.35,
         "top_action": "Black Lightning"
       },
@@ -2565,16 +2565,16 @@
         "kit": "sorcerer",
         "policy": "random",
         "supplies": {},
-        "wins": 65,
+        "wins": 58,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2639,
-          0.3927
+          0.2315,
+          0.3564
         ],
-        "win_rate": 0.325,
-        "rounds_median": 19.0,
-        "hp_left_median": 0.37,
+        "win_rate": 0.29,
+        "rounds_median": 20.0,
+        "hp_left_median": 0.28,
         "top_action_share": 0.21,
         "top_action": "Brace"
       },
@@ -2586,17 +2586,17 @@
         "kit": "assassin",
         "policy": "tactical",
         "supplies": {},
-        "wins": 75,
+        "wins": 66,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3109,
-          0.4439
+          0.2686,
+          0.3978
         ],
-        "win_rate": 0.375,
-        "rounds_median": 17.0,
+        "win_rate": 0.33,
+        "rounds_median": 16.5,
         "hp_left_median": 0.0,
-        "top_action_share": 0.39,
+        "top_action_share": 0.4,
         "top_action": "Siphon Edge"
       },
       {
@@ -2607,15 +2607,15 @@
         "kit": "assassin",
         "policy": "greedy",
         "supplies": {},
-        "wins": 87,
+        "wins": 85,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3682,
-          0.5043
+          0.3585,
+          0.4943
         ],
-        "win_rate": 0.435,
-        "rounds_median": 15.0,
+        "win_rate": 0.425,
+        "rounds_median": 14.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.42,
         "top_action": "Siphon Edge"
@@ -2628,17 +2628,17 @@
         "kit": "assassin",
         "policy": "setup",
         "supplies": {},
-        "wins": 73,
+        "wins": 62,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3014,
-          0.4337
+          0.25,
+          0.3772
         ],
-        "win_rate": 0.365,
+        "win_rate": 0.31,
         "rounds_median": 17.0,
         "hp_left_median": 0.0,
-        "top_action_share": 0.39,
+        "top_action_share": 0.4,
         "top_action": "Siphon Edge"
       },
       {
@@ -2649,15 +2649,15 @@
         "kit": "assassin",
         "policy": "random",
         "supplies": {},
-        "wins": 34,
+        "wins": 30,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.1243,
-          0.2282
+          0.1071,
+          0.2061
         ],
-        "win_rate": 0.17,
-        "rounds_median": 17.0,
+        "win_rate": 0.15,
+        "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.23,
         "top_action": "Quick Strike"
@@ -2670,16 +2670,16 @@
         "kit": "neutral",
         "policy": "tactical",
         "supplies": {},
-        "wins": 161,
+        "wins": 152,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7446,
-          0.8539
+          0.6963,
+          0.8139
         ],
-        "win_rate": 0.805,
-        "rounds_median": 16.0,
-        "hp_left_median": 0.18,
+        "win_rate": 0.76,
+        "rounds_median": 17.0,
+        "hp_left_median": 0.17,
         "top_action_share": 0.42,
         "top_action": "Wayfarer's Bow"
       },
@@ -2691,16 +2691,16 @@
         "kit": "neutral",
         "policy": "greedy",
         "supplies": {},
-        "wins": 158,
+        "wins": 141,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7284,
-          0.8407
+          0.6384,
+          0.7639
         ],
-        "win_rate": 0.79,
+        "win_rate": 0.705,
         "rounds_median": 15.0,
-        "hp_left_median": 0.24,
+        "hp_left_median": 0.22,
         "top_action_share": 0.48,
         "top_action": "Wayfarer's Bow"
       },
@@ -2712,16 +2712,16 @@
         "kit": "neutral",
         "policy": "setup",
         "supplies": {},
-        "wins": 161,
+        "wins": 155,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7446,
-          0.8539
+          0.7123,
+          0.8274
         ],
-        "win_rate": 0.805,
+        "win_rate": 0.775,
         "rounds_median": 17.0,
-        "hp_left_median": 0.32,
+        "hp_left_median": 0.3,
         "top_action_share": 0.41,
         "top_action": "Wayfarer's Bow"
       },
@@ -2733,16 +2733,16 @@
         "kit": "neutral",
         "policy": "random",
         "supplies": {},
-        "wins": 59,
+        "wins": 58,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2361,
-          0.3616
+          0.2315,
+          0.3564
         ],
-        "win_rate": 0.295,
+        "win_rate": 0.29,
         "rounds_median": 19.0,
-        "hp_left_median": 0.17,
+        "hp_left_median": 0.2,
         "top_action_share": 0.21,
         "top_action": "Brace"
       },
@@ -2757,17 +2757,17 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 181,
+        "wins": 170,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.8564,
-          0.9383
+          0.7939,
+          0.8929
         ],
-        "win_rate": 0.905,
-        "rounds_median": 15.0,
+        "win_rate": 0.85,
+        "rounds_median": 16.0,
         "hp_left_median": 0.0,
-        "top_action_share": 0.37,
+        "top_action_share": 0.36,
         "top_action": "Undercut Sweep"
       },
       {
@@ -2781,14 +2781,14 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 125,
+        "wins": 108,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.5561,
-          0.6891
+          0.4708,
+          0.6077
         ],
-        "win_rate": 0.625,
+        "win_rate": 0.54,
         "rounds_median": 13.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.44,
@@ -2805,17 +2805,17 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 176,
+        "wins": 171,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.8277,
-          0.918
+          0.7995,
+          0.8971
         ],
-        "win_rate": 0.88,
-        "rounds_median": 15.0,
+        "win_rate": 0.855,
+        "rounds_median": 16.0,
         "hp_left_median": 0.0,
-        "top_action_share": 0.37,
+        "top_action_share": 0.36,
         "top_action": "Undercut Sweep"
       },
       {
@@ -2829,18 +2829,18 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 53,
+        "wins": 36,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2087,
-          0.3302
+          0.1329,
+          0.2391
         ],
-        "win_rate": 0.265,
-        "rounds_median": 18.0,
+        "win_rate": 0.18,
+        "rounds_median": 17.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.22,
-        "top_action": "Brace"
+        "top_action": "Power Slash"
       },
       {
         "encounter": "court_sealed_choir",
@@ -2853,16 +2853,16 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 148,
+        "wins": 163,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.6751,
-          0.7959
+          0.7554,
+          0.8627
         ],
-        "win_rate": 0.74,
+        "win_rate": 0.815,
         "rounds_median": 17.0,
-        "hp_left_median": 0.25,
+        "hp_left_median": 0.22,
         "top_action_share": 0.44,
         "top_action": "Avalanche"
       },
@@ -2877,16 +2877,16 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 98,
+        "wins": 115,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.4216,
-          0.5588
+          0.5057,
+          0.6415
         ],
-        "win_rate": 0.49,
+        "win_rate": 0.575,
         "rounds_median": 15.0,
-        "hp_left_median": 0.16,
+        "hp_left_median": 0.15,
         "top_action_share": 0.52,
         "top_action": "Avalanche"
       },
@@ -2901,16 +2901,16 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 143,
+        "wins": 152,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.6488,
-          0.773
+          0.6963,
+          0.8139
         ],
-        "win_rate": 0.715,
+        "win_rate": 0.76,
         "rounds_median": 18.0,
-        "hp_left_median": 0.16,
+        "hp_left_median": 0.19,
         "top_action_share": 0.44,
         "top_action": "Avalanche"
       },
@@ -2925,17 +2925,17 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 13,
+        "wins": 21,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.0384,
-          0.108
+          0.0697,
+          0.1552
         ],
-        "win_rate": 0.065,
+        "win_rate": 0.105,
         "rounds_median": 17.0,
-        "hp_left_median": 0.02,
-        "top_action_share": 0.25,
+        "hp_left_median": 0.06,
+        "top_action_share": 0.24,
         "top_action": "Shield Bash"
       },
       {
@@ -2949,15 +2949,15 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 166,
+        "wins": 160,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7718,
-          0.8757
+          0.7391,
+          0.8495
         ],
-        "win_rate": 0.83,
-        "rounds_median": 15.0,
+        "win_rate": 0.8,
+        "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.42,
         "top_action": "Fireball"
@@ -2973,17 +2973,17 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 93,
+        "wins": 84,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3972,
-          0.5341
+          0.3537,
+          0.4893
         ],
-        "win_rate": 0.465,
-        "rounds_median": 15.0,
+        "win_rate": 0.42,
+        "rounds_median": 14.0,
         "hp_left_median": 0.0,
-        "top_action_share": 0.51,
+        "top_action_share": 0.52,
         "top_action": "Fireball"
       },
       {
@@ -2997,14 +2997,14 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 156,
+        "wins": 150,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7176,
-          0.8318
+          0.6857,
+          0.8049
         ],
-        "win_rate": 0.78,
+        "win_rate": 0.75,
         "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.41,
@@ -3021,14 +3021,14 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 41,
+        "wins": 32,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.1549,
-          0.2663
+          0.1157,
+          0.2171
         ],
-        "win_rate": 0.205,
+        "win_rate": 0.16,
         "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.21,
@@ -3040,6 +3040,102 @@
         "shape": "3v1",
         "objective": "defeat_all",
         "kit": "sorcerer",
+        "policy": "tactical",
+        "supplies": {
+          "potion": 3,
+          "clearwater": 1
+        },
+        "wins": 162,
+        "trials": 200,
+        "timeouts": 0,
+        "win_rate_ci95": [
+          0.75,
+          0.8583
+        ],
+        "win_rate": 0.81,
+        "rounds_median": 16.0,
+        "hp_left_median": 0.21,
+        "top_action_share": 0.32,
+        "top_action": "Black Lightning"
+      },
+      {
+        "encounter": "court_sealed_choir",
+        "name": "The Sealed Choir",
+        "shape": "3v1",
+        "objective": "defeat_all",
+        "kit": "sorcerer",
+        "policy": "greedy",
+        "supplies": {
+          "potion": 3,
+          "clearwater": 1
+        },
+        "wins": 110,
+        "trials": 200,
+        "timeouts": 0,
+        "win_rate_ci95": [
+          0.4808,
+          0.6174
+        ],
+        "win_rate": 0.55,
+        "rounds_median": 15.0,
+        "hp_left_median": 0.09,
+        "top_action_share": 0.51,
+        "top_action": "Black Lightning"
+      },
+      {
+        "encounter": "court_sealed_choir",
+        "name": "The Sealed Choir",
+        "shape": "3v1",
+        "objective": "defeat_all",
+        "kit": "sorcerer",
+        "policy": "setup",
+        "supplies": {
+          "potion": 3,
+          "clearwater": 1
+        },
+        "wins": 161,
+        "trials": 200,
+        "timeouts": 0,
+        "win_rate_ci95": [
+          0.7446,
+          0.8539
+        ],
+        "win_rate": 0.805,
+        "rounds_median": 16.0,
+        "hp_left_median": 0.21,
+        "top_action_share": 0.32,
+        "top_action": "Black Lightning"
+      },
+      {
+        "encounter": "court_sealed_choir",
+        "name": "The Sealed Choir",
+        "shape": "3v1",
+        "objective": "defeat_all",
+        "kit": "sorcerer",
+        "policy": "random",
+        "supplies": {
+          "potion": 3,
+          "clearwater": 1
+        },
+        "wins": 58,
+        "trials": 200,
+        "timeouts": 0,
+        "win_rate_ci95": [
+          0.2315,
+          0.3564
+        ],
+        "win_rate": 0.29,
+        "rounds_median": 20.0,
+        "hp_left_median": 0.28,
+        "top_action_share": 0.21,
+        "top_action": "Brace"
+      },
+      {
+        "encounter": "court_sealed_choir",
+        "name": "The Sealed Choir",
+        "shape": "3v1",
+        "objective": "defeat_all",
+        "kit": "assassin",
         "policy": "tactical",
         "supplies": {
           "potion": 3,
@@ -3054,104 +3150,8 @@
         ],
         "win_rate": 0.835,
         "rounds_median": 16.0,
-        "hp_left_median": 0.25,
-        "top_action_share": 0.32,
-        "top_action": "Black Lightning"
-      },
-      {
-        "encounter": "court_sealed_choir",
-        "name": "The Sealed Choir",
-        "shape": "3v1",
-        "objective": "defeat_all",
-        "kit": "sorcerer",
-        "policy": "greedy",
-        "supplies": {
-          "potion": 3,
-          "clearwater": 1
-        },
-        "wins": 125,
-        "trials": 200,
-        "timeouts": 0,
-        "win_rate_ci95": [
-          0.5561,
-          0.6891
-        ],
-        "win_rate": 0.625,
-        "rounds_median": 15.0,
-        "hp_left_median": 0.1,
-        "top_action_share": 0.51,
-        "top_action": "Black Lightning"
-      },
-      {
-        "encounter": "court_sealed_choir",
-        "name": "The Sealed Choir",
-        "shape": "3v1",
-        "objective": "defeat_all",
-        "kit": "sorcerer",
-        "policy": "setup",
-        "supplies": {
-          "potion": 3,
-          "clearwater": 1
-        },
-        "wins": 165,
-        "trials": 200,
-        "timeouts": 0,
-        "win_rate_ci95": [
-          0.7664,
-          0.8714
-        ],
-        "win_rate": 0.825,
-        "rounds_median": 16.0,
-        "hp_left_median": 0.25,
-        "top_action_share": 0.32,
-        "top_action": "Black Lightning"
-      },
-      {
-        "encounter": "court_sealed_choir",
-        "name": "The Sealed Choir",
-        "shape": "3v1",
-        "objective": "defeat_all",
-        "kit": "sorcerer",
-        "policy": "random",
-        "supplies": {
-          "potion": 3,
-          "clearwater": 1
-        },
-        "wins": 65,
-        "trials": 200,
-        "timeouts": 0,
-        "win_rate_ci95": [
-          0.2639,
-          0.3927
-        ],
-        "win_rate": 0.325,
-        "rounds_median": 19.0,
-        "hp_left_median": 0.37,
-        "top_action_share": 0.21,
-        "top_action": "Brace"
-      },
-      {
-        "encounter": "court_sealed_choir",
-        "name": "The Sealed Choir",
-        "shape": "3v1",
-        "objective": "defeat_all",
-        "kit": "assassin",
-        "policy": "tactical",
-        "supplies": {
-          "potion": 3,
-          "clearwater": 1
-        },
-        "wins": 178,
-        "trials": 200,
-        "timeouts": 0,
-        "win_rate_ci95": [
-          0.8391,
-          0.9262
-        ],
-        "win_rate": 0.89,
-        "rounds_median": 16.0,
         "hp_left_median": 0.0,
-        "top_action_share": 0.29,
+        "top_action_share": 0.28,
         "top_action": "Siphon Edge"
       },
       {
@@ -3165,15 +3165,15 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 87,
+        "wins": 85,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.3682,
-          0.5043
+          0.3585,
+          0.4943
         ],
-        "win_rate": 0.435,
-        "rounds_median": 15.0,
+        "win_rate": 0.425,
+        "rounds_median": 14.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.42,
         "top_action": "Siphon Edge"
@@ -3189,17 +3189,17 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 164,
+        "wins": 145,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7609,
-          0.8671
+          0.6593,
+          0.7822
         ],
-        "win_rate": 0.82,
+        "win_rate": 0.725,
         "rounds_median": 17.0,
         "hp_left_median": 0.0,
-        "top_action_share": 0.29,
+        "top_action_share": 0.28,
         "top_action": "Siphon Edge"
       },
       {
@@ -3213,15 +3213,15 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 34,
+        "wins": 30,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.1243,
-          0.2282
+          0.1071,
+          0.2061
         ],
-        "win_rate": 0.17,
-        "rounds_median": 17.0,
+        "win_rate": 0.15,
+        "rounds_median": 16.0,
         "hp_left_median": 0.0,
         "top_action_share": 0.23,
         "top_action": "Quick Strike"
@@ -3237,16 +3237,16 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 161,
+        "wins": 153,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7446,
-          0.8539
+          0.7016,
+          0.8184
         ],
-        "win_rate": 0.805,
-        "rounds_median": 16.0,
-        "hp_left_median": 0.28,
+        "win_rate": 0.765,
+        "rounds_median": 17.0,
+        "hp_left_median": 0.17,
         "top_action_share": 0.38,
         "top_action": "Wayfarer's Bow"
       },
@@ -3261,16 +3261,16 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 158,
+        "wins": 141,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7284,
-          0.8407
+          0.6384,
+          0.7639
         ],
-        "win_rate": 0.79,
+        "win_rate": 0.705,
         "rounds_median": 15.0,
-        "hp_left_median": 0.24,
+        "hp_left_median": 0.22,
         "top_action_share": 0.48,
         "top_action": "Wayfarer's Bow"
       },
@@ -3285,16 +3285,16 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 166,
+        "wins": 153,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.7718,
-          0.8757
+          0.7016,
+          0.8184
         ],
-        "win_rate": 0.83,
+        "win_rate": 0.765,
         "rounds_median": 17.0,
-        "hp_left_median": 0.26,
+        "hp_left_median": 0.28,
         "top_action_share": 0.37,
         "top_action": "Wayfarer's Bow"
       },
@@ -3309,16 +3309,16 @@
           "potion": 3,
           "clearwater": 1
         },
-        "wins": 59,
+        "wins": 58,
         "trials": 200,
         "timeouts": 0,
         "win_rate_ci95": [
-          0.2361,
-          0.3616
+          0.2315,
+          0.3564
         ],
-        "win_rate": 0.295,
+        "win_rate": 0.29,
         "rounds_median": 19.0,
-        "hp_left_median": 0.17,
+        "hp_left_median": 0.2,
         "top_action_share": 0.21,
         "top_action": "Brace"
       },
@@ -5284,5 +5284,5 @@
       }
     ]
   },
-  "runtime_seconds": 198.3
+  "runtime_seconds": 380.3
 }
