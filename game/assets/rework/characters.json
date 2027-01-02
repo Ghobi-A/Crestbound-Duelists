@@ -1183,15 +1183,15 @@
         224
       ],
       "foot_anchor": [
-        137.4,
+        134.1,
         217
       ],
-      "battle_body_height": 190,
+      "battle_body_height": 185,
       "portrait_rect": [
-        98,
-        23,
-        80,
-        80
+        88,
+        27,
+        79,
+        79
       ],
       "battle_sheet": "res://assets/battle/cast/hobb.png"
     }

@@ -4048,7 +4048,7 @@
     },
     "hired_sword": {
       "atlas": "res://assets/overworld/hired_sword.png",
-      "native_body_height": 210,
+      "native_body_height": 216,
       "frames": {
         "down": [
           {
@@ -4252,13 +4252,7 @@
         ]
       },
       "animation_review": "pending",
-      "still": [
-        "down",
-        "up",
-        "east",
-        "west"
-      ],
-      "body_height": 210
+      "body_height": 216
     },
     "hobb": {
       "atlas": "res://assets/overworld/hobb.png",
@@ -9545,7 +9539,7 @@
     },
     "ridge_cutter": {
       "atlas": "res://assets/overworld/ridge_cutter.png",
-      "native_body_height": 212,
+      "native_body_height": 213,
       "frames": {
         "down": [
           {
@@ -9749,11 +9743,7 @@
         ]
       },
       "animation_review": "pending",
-      "still": [
-        "down",
-        "up"
-      ],
-      "body_height": 210
+      "body_height": 213
     },
     "rin": {
       "atlas": "res://assets/overworld/rin.png",

@@ -147,11 +147,10 @@ DYED = {
     # Wick: the same road, the same trade, a greener cloak.
     "wick": ("riven_raider", "Wick", "player",
              [{"hues": (325, 8), "sats": (0.42, 1.0), "values": (0.0, 0.66), "new_hue": 98, "sat": 0.62, "value": 1.02}]),
-    # Hobb: Rowan's build, with his own burgundy cape and dark hair.
-    "hobb": ("route01_rowan", "Hobb", "enemy",
-             [{"hues": (165, 215), "sats": (0.2, 1.0), "values": (0.0, 1.0), "new_hue": 346, "sat": 0.95, "value": 1.0},
-              {"hues": (4, 26), "sats": (0.72, 1.0), "values": (0.0, 1.0), "new_hue": 16, "sat": 0.52, "value": 0.55}]),
+
 }
+# Complete hand-authored atlases are canonical; the builder must not overwrite them.
+AUTHORED_ATLASES = {"hobb"}
 
 
 def _frames(folder: Path, state: str) -> list[np.ndarray]:
@@ -350,6 +349,7 @@ def dyed_record(name: str) -> dict:
 def build_all(names) -> None:
     """Every record's sheet. Records are independent, and PNG encoding runs
     outside the GIL. Dyed sheets are painted from finished ones, so go last."""
+    names = [name for name in names if name not in AUTHORED_ATLASES]
     with ThreadPoolExecutor() as pool:
         list(pool.map(build, [name for name in names if name not in DYED]))
         list(pool.map(build_dyed, [name for name in names if name in DYED]))
