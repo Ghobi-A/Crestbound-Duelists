@@ -109,7 +109,7 @@ The narration, the opening theme and the opening's own sound effects
 ## Not verified
 
 These levels are measured, not listened to. That includes the creature
-and Resonance cues and every combat sound: their spectrograms and levels were checked, but nobody
+and Resonance cues: their spectrograms and levels were checked, but nobody
 has heard them yet. Judge the mix by ear in the
 game and the web build, and adjust a cue's `level` in the cue list, then
 rebuild.

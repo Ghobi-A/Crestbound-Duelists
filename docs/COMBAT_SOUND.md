@@ -72,10 +72,12 @@ and open the project in Godot once so it imports the result. Several takes
 become numbered variants, and the game never plays the same one twice running.
 To hear any move, open the debug menu and choose **Move preview**.
 
-## Not verified
+## How the takes were chosen
 
-The takes were chosen by measurement (where the blow falls, how long it rings,
-how much steel or bass is in it), not by ear.
+By ear: the project owner picked one take for each cue on 2027-01-02. Only the
+Sorcerer's heavy swing was left open; it keeps the two takes that measured
+best. Swings and hits with one take still vary a little, because `AudioRouter`
+shifts their pitch on each play.
 
 ## Sources
 
